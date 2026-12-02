@@ -60,3 +60,23 @@ centred front to back (the deltoid spans y -0.01 to 0.305).
 **Still visible:** from the front, with the arm raised, a rounded lobe of the pit's torso skin hangs
 below the arm, where the target shows a tight crease. An armpit helper (child of the chest, driven by
 the raise) would tuck it up; it is not built yet.
+
+## v3, after the coordinator's second review
+
+1. **Pit ring.** On the arm's inner and under side, flesh outside the arm's own round and less than 15 cm
+   out along the arm from the joint now belongs to the body (the lat and the pectoral edge). The arm
+   starts past that ring, with a 4 cm blend.
+   - The arm's own inner skin is kept wholly the arm's even after the smoothing passes (676 vertices a
+     build). Before, smoothing crept spine and chest weight back up the inside of the arm, up to half.
+   - The armpit helper bone is not built yet.
+2. **Deltoid cap reduced.** 55% of it rides the deltoid helper, and only above the armpit's height (it
+   was 85%, down to the armpit).
+3. **Collar ends.** They now ride the collarbones wholly, fading to 70% toward the middle.
+
+**Still open, my honest read:**
+- Front close-up: under the raised arm, a large rounded underside still meets the pec. It is smaller
+  than v2, but not the target's tight crease.
+- Not looked at in v3: the dark wedge at the inner elbow, and thinning at the elbows at up160.
+
+`poses_v3/`: out 90, up 120 bent, up 160 and flex at 700 px from front, both three-quarters, back, top
+and game camera.
