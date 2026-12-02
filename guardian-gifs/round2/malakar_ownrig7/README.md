@@ -126,3 +126,22 @@ game camera.
     run thicker, not thinner. The -11% at 80% in up 120 bent is the elbow bend.
 - **Folds.** The worst remaining folds under the collar at out 90 are about 60 degrees, symmetric, at the
   back edge of the deltoid.
+
+## v6: smoothing pass
+
+- **Band borders smoothed.** 6 Laplacian passes over the pit band plus two rings, and over the back of
+  the shoulder (within 20 cm of the joint, behind it). This covers the deltoid's back edge over the
+  teres and lat. Classes further out are untouched.
+- **The pec carries no arm weight.** In front, the arm and helper weight fades to nothing from 11 to 17 cm
+  medial of the joint, given back to the chest. The smoothing had spread 5 to 9% arm weight onto the
+  lower outer edge of the pec, which folded it at up 160.
+- **Pit helper reach.** It goes 17 cm medial of the joint (13 in v5).
+- **Folds,** the largest increase over rest of the angle between neighbouring faces under the collar:
+  - out 90: the back deltoid folds of v5 (55 to 66 degrees) are gone.
+  - up 160: the largest is 59 degrees, at the lat's lower edge by the pit (z 1.76), on a crease that is
+    already 96 degrees at rest. The pec edge fold is gone; it was 139 degrees.
+- **Still there:**
+  - From above, a faint crease low on the front of his left deltoid cap.
+  - The leather points at the collar ends, which I didn't touch.
+- `v6_roar_front.png`, `v6_roar_game.png`: the roar clip at 45%, front and game camera.
+- `v6_girth.txt`: out 90, up 120 bent and up 160.
