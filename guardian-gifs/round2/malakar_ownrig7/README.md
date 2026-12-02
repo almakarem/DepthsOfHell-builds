@@ -217,3 +217,33 @@ game camera.
   - `ingame/`: the chop, block and death in the game.
 - Clip lengths and hit times are unchanged (chop 2.40 s, hit 1.01 s; sweep 1.60 s, hit 0.67 s;
   execute 2.60 s, hit 1.09 s).
+
+## 7c (tripo-rigs 037ec4c)
+
+`final7c/`: `malakar_round7c_review.mp4`, close-ups for both shoulders (`closeups_r/`, `closeups_l/`), both
+hands (`grips/`), the overhead (`overhead/`), the death every third frame with the floor log (`death/`), and
+in-game shots (`ingame/`).
+
+- **Sweep:** rebuilt one-handed as in the example. The right arm carries the axe level at chest-to-waist
+  height and the hips and chest turn through it (-58 to +56 degrees). The left fist swings back as the
+  counterweight. He settles with the axe up. The blade stays at waist height and the left hand is off the
+  haft.
+- **Chop:**
+  - The hands meet low in front of his chest and rise together, elbows down, forward of his face.
+  - The overhead is opened: hands 0.2 U further forward, elbows wider and forward, the haft up-back.
+    The armpit shards in the front views are gone.
+  - At the overhead the left fist is now 0.5 to 0.8 cm off the haft's line and 0 degrees off its axis
+    (it was up to 15 cm off at the strike).
+- **Fingers:**
+  - The old curl (72/95/55) drove the middle joints into the wood (2 cm from the axis against a 3 cm
+    haft) and the tips out the far side.
+  - The new curl (50/42/34) keeps every joint round the haft at 3.4 to 6.4 cm from its axis.
+  - Both fists are pulled onto the haft's real line in every two-handed hold.
+- **Death:**
+  - The catch tips his whole body, thighs too, forward about the knees, so the hips stay inside their
+    cap. The hands reach the floor.
+  - The axe is pinned to the floor at keys every 1/100 of the clip after he lets go.
+  - Still open: frames 27 to 30 (1.1 to 1.25 s) sink 1 to 4 cm; the in-between of kneeling to lying
+    lifts his legs.
+- **Still open:** the collar end points, the crease on the left cap, and a dark crease line at the
+  right armpit in the overhead.
