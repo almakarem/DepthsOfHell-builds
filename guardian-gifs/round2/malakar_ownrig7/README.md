@@ -307,3 +307,40 @@ in-game shots (`ingame/`).
   - The crease on the left cap.
   - The black back close-up camera.
   - In the sweep wind-up the left fist sits 1.8 cm off the haft and 30 degrees off its axis.
+
+## 7e: the coordinator's curve review of 7d (tripo-rigs 03eee80)
+
+`final7e/malakar_round7e_review.mp4`: the attacks and the death are shown in the close three-quarter camera.
+`curves/`: hips position (cm) and hips/chest rotation per frame at 30 fps for the walk, sweep and death, read
+back from malakar_clips.glb.
+
+- **Walk (1.60 s loop):**
+  - The height is one smooth curve, 119 to 126.5 cm. The feet are placed by the leg solver and the body is
+    raised by one constant, measured once; there is no per-key floor snap.
+  - Pelvis yaw up to ±9.7°, chest counter-turning up to ±16°, shoulders rolling.
+  - The free elbow bends 0 to 20° and trails the shoulder; the axe arm rocks after each footfall.
+  - Stride fixed at 0.48 U on both sides (no foot slide). The swing lift is eased where a hip would pass
+    its cap.
+  - One direction change at the heel strike's low point.
+- **Sweep (2.00 s, hit 0.84 s):**
+  - Wind-up: the right foot slides back, the weight shifts onto it, the torso turns 72° right, the hands
+    come up by the right ribs and the axe goes up and back behind his right side. A held beat that keeps
+    breathing.
+  - Swing: the left foot steps in, then the hips unwind with the hands still back, then the arms come out
+    at length in front of him with the edge leading.
+  - Follow-through: round to his left, a catch step with the back foot, an overshoot and a rock back.
+  - arm_in at the extremes (chest frame): wind-up L0/R0, hips unwinding L32/R0, hit L0/R15,
+    follow-through L0/R40. All within 45. The close-ups of both shoulders are in `sweep_closeups/`.
+  - At the hit the left fist sits on the haft's line, 0.8 cm off it, but 77° off its axis.
+- **Death (3.10 s):**
+  - The axe goes first (0.16 to 0.71 s).
+  - The knees give way in one eased sink: hips 119 to 90 cm over 0.5 s, through a half-kneel pose that
+    keeps the knees off the floor, with no hop.
+  - On the knees: sway and sag, never frozen.
+  - The forward tip pivots about the knees (hips 90 to 46 cm and 75 cm forward in one curve). The lying
+    poses are placed on the knees' spot (no slide back) at one fixed height (no tremble).
+  - The flagged single-frame drops of 2 to 6 cm in the death curve are inside the continuous fall, never a
+    change of direction.
+  - Floor: -2.2 to +0.7 cm (`death/angles.txt`).
+- **Checks:** all 15 clips at 0 frames over the caps. Godot: all Malakar suites pass; 4 unrelated
+  failures.
