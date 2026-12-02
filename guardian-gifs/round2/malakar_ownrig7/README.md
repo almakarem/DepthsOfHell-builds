@@ -145,3 +145,35 @@ game camera.
   - The leather points at the collar ends, which I didn't touch.
 - `v6_roar_front.png`, `v6_roar_game.png`: the roar clip at 45%, front and game camera.
 - `v6_girth.txt`: out 90, up 120 bent and up 160.
+
+## Installed (tripo-rigs 74051e5): v6 body and the round 7 clips
+
+`final/`:
+- `malakar_round7_review.mp4`: 60 fps, game camera beside front, on a lit floor.
+  - It opens with a slow shoulder showcase: out 90, up 120 bent, overhead and the roar, the front camera
+    orbiting 50 degrees.
+  - Then all 15 clips at game speed.
+  - Workbench render with studio light; the shadows are faint.
+- `clip_caps.txt`: every clip's key and in-between frames against the caps. 0 frames over, all 15.
+- **Clip lengths and hits** (a one-shot blow lands at 0.42 of the clip):
+  - chop 2.40 s, hit 1.01 s
+  - sweep 1.60 s, hit 0.67 s (new; not yet wired into the attacks)
+  - execute 2.60 s, hit 1.09 s
+  - lash 1.50 s, hit 0.63 s
+  - shackle 1.80 s, hit 0.76 s
+  - chains 1.60 s, hit 0.67 s
+  - roar 2.40 s
+  - block 0.60 s
+  - hit 0.45 s
+  - death 2.30 s
+  - loops: idle 5.0, walk 1.6, march 1.5, charge 0.65, brace 1.0 s
+- `<clip>/`: each clip's most extreme frame as close-ups. `death/`: every third frame of the death, game
+  camera and side.
+- `angles.txt`: the extreme frames' angles, and the death's lowest point per frame. The death is on the
+  floor; frames 3, 9 and 27 dip 1.6 to 2.8 cm under it.
+- `range_l/`, `range_r/`: each joint at its cap. Girth rings against rest:
+  - deltoid ring: -1% at out 90, -10% fwd 90, -15/-17/-15% at up 120/150/160
+  - mid upper arm: within 9%
+  - knee 115, hip forward 40, hip out 30: 0%
+  - forearm roll 80: -16 to -19% at mid forearm, unchanged since round 6. This is still open.
+- `ingame/`: idle, chop, roar, sweep and death held in the game (guardian_look).
