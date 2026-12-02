@@ -103,3 +103,26 @@ lat's outer surface to the arm.
 
 `poses_v4/`: out 90, flex, up 120 bent and up 160, from front, both three-quarters, back, top and the
 game camera.
+
+## v5: pit helper, an in-between bone across the valley
+
+- **Pit helper bone.** `pit.<side>` sits at the joint, in the arm's frame, as a child of the collarbone.
+  - It takes half the arm's swing and none of its twist.
+  - It tucks up and in by up to 2.5 cm as the arm rises, from 40 to 150 degrees of swing, smoothstepped.
+  - The tuck is keyed as a location in the clips.
+- **Valley weights.** Across the valley the weights run trunk > pit > arm: of a trunk/arm blend (1-a, a),
+  the pit helper takes 2a(1-a), half from each side.
+  - The helper is limited to the valley: up to 13 cm medial of the joint and within 1.6 arm radii.
+  - In v5a it reached the scapula, which made the spike on his back.
+- **Classes.** The facing split is unchanged, except that at the back of the pit it starts 2 cm under the
+  joint instead of 6. That removes the asymmetric fold on his left posterior pit.
+- **Cap.** 70% of the deltoid cap's top rides the deltoid helper (55% in v3/v4).
+- **Girth** of the left upper arm against rest, mean radius about the bone of the arm-weighted skin, at 0 to
+  80% toward the elbow (`v5_girth.txt`):
+  - out 90: -11, +5, +11, 0, +1, 0, +1 %
+  - up 120 bent: +3, +8, +17, 0, +2, +2, -11 %
+  - up 160: -2, +16, +8, -5, 0, +3, -6 %
+  - The over-10 values are where the rest radius is smallest, under the deltoid at 10 to 20%, and they now
+    run thicker, not thinner. The -11% at 80% in up 120 bent is the elbow bend.
+- **Folds.** The worst remaining folds under the collar at out 90 are about 60 degrees, symmetric, at the
+  back edge of the deltoid.
