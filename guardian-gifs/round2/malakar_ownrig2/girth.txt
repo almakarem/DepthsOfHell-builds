@@ -1,0 +1,34 @@
+GIRTH pose      deltoid mid_upperarm  mid_forearm    mid_thigh
+GIRTH rest         0.824   +0%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH arm_fwd100e   0.814   -1%   0.787   -0%   0.629   -0%   0.905   +0%
+GIRTH arm_up120e   0.811   -1%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH arm_out90    0.823   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH arm_back30   0.820   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow0       0.820   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow90      0.820   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow140     0.820   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH roll+80      0.820   -0%   0.787   -0%   0.620   -1%   0.905   +0%
+GIRTH roll-80      0.820   -0%   0.787   -0%   0.616   -2%   0.905   +0%
+GIRTH wrist+30     0.820   -0%   0.787   -0%   0.616   -2%   0.905   +0%
+GIRTH wrist-30     0.820   -0%   0.787   -0%   0.616   -2%   0.905   +0%
+GIRTH hip_fwd60    0.824   +0%   0.787   +0%   0.629   +0%   0.905   -0%
+GIRTH hip_out35    0.824   +0%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH knee110      0.824   +0%   0.787   +0%   0.629   +0%   0.905   -0%
+    raise CapError("beyond his proven range: " + ", ".join(over))
+helpers_drive.CapError: beyond his proven range: wrist.r 34 > 30
+GIRTH pose      deltoid mid_upperarm  mid_forearm    mid_thigh
+GIRTH rest         0.825   +0%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH arm_fwd100e   0.816   -1%   0.787   -0%   0.629   -0%   0.905   +0%
+GIRTH arm_up120e   0.815   -1%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH arm_out90    0.824   -0%   0.787   -0%   0.629   -0%   0.905   +0%
+GIRTH arm_back30   0.821   -0%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow0       0.820   -1%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow90      0.820   -1%   0.787   -0%   0.629   +0%   0.905   +0%
+GIRTH elbow140     0.820   -1%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH roll+80      0.820   -1%   0.787   +0%   0.616   -2%   0.905   +0%
+GIRTH roll-80      0.820   -1%   0.787   -0%   0.620   -1%   0.905   +0%
+GIRTH wrist+30     0.820   -1%   0.787   -0%   0.620   -1%   0.905   +0%
+GIRTH wrist-30     0.820   -1%   0.787   -0%   0.620   -1%   0.905   +0%
+GIRTH hip_fwd60    0.825   +0%   0.787   +0%   0.629   +0%   0.905   -0%
+GIRTH hip_out35    0.825   +0%   0.787   +0%   0.629   +0%   0.905   +0%
+GIRTH knee110      0.825   +0%   0.787   +0%   0.629   +0%   0.905   -0%
