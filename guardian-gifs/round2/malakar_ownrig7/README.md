@@ -344,3 +344,33 @@ back from malakar_clips.glb.
   - Floor: -2.2 to +0.7 cm (`death/angles.txt`).
 - **Checks:** all 15 clips at 0 frames over the caps. Godot: all Malakar suites pass; 4 unrelated
   failures.
+
+## 7f: the smoothing pass (tripo-rigs 5fd6a5b)
+
+`final7f/malakar_round7f_review.mp4`, the gate tables `smoothness_before.txt` / `smoothness_after.txt` (read back from
+the exported glb at 60 fps), and the curves at 60 fps in `curves/`.
+
+- **A reusable step, `tools/character_fit/smooth_clips.py`.** The clip builder runs every clip through it.
+  - Cubic eased curves through every key, baked at 60 fps.
+  - Overlap delays: spine 0.05 s, chest 0.085, head 0.12, kilt 0.2, chains 0.24. The free arm in one-handed
+    clips gets a further 0.045 to 0.12 s, shoulder to hand.
+  - The delays fade to zero inside each strike window, so the blow stays fast.
+  - A slow drift on the chest, head and spine (0.8 to 1.4 degrees, whole cycles in loops).
+  - Loops wrap.
+  - Legs keep their own timing.
+  - In the death only the head and cloth lag, because the dropped axe is pinned off the hand.
+- **Caps after smoothing.** A frame the curve carries past a cap falls back to the plain blend of its two
+  keys: 4 to 6 frames each in chop, march, shackle and execute. All 15 clips are at 0 frames over the caps.
+- **Steps.** A foot that changes place between two stances on the floor is lifted in an arc (up to 6 cm,
+  less where a hip cap would be passed) and set down: one foot at a time, the one travelling further.
+- **Gate, before and after.**
+  - Holds of 3 or more frames: idle 44 to 19, chop 13 to 2, execute 16 to 3, shackle 15 to 0, lash 10 to 1,
+    chains 10 to 2, death 8 to 2.
+  - Stop-and-resume frames: 0 everywhere.
+  - Worst jerk outside the strike windows is about the same.
+- **Not yet met:**
+  - Planted-foot slide is still 4 to 88 cm in the one-shot clips, mostly on the foot that does not step and
+    in the death's kneel. The cause is in the clips' poses: the stance changes from key to key.
+  - Worst jerk outside the strike: march 28.6 deg/frame² (left upper arm, frame 17, the hands regripping
+    during the haul).
+- `ingame/`: the game camera with each clip held; the hero stands in front of him in these.
