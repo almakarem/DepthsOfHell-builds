@@ -38,3 +38,25 @@ centred front to back (the deltoid spans y -0.01 to 0.305).
   three-quarters, back, top and game camera.
 - `range/`: the range test (raise 150 and 160, knee 92 and 112 with the kilt hidden).
 - The caps are still to be re-proved on this skeleton, and the clips re-baked.
+
+## v2, after the coordinator's review (no bat wing, deltoid cap, collar)
+
+1. **Armpit (no more bat wing).**
+   - **Cause:** the weighting, not the mesh. The arm's heat share ran down the lat almost to the waist.
+   - **Fix:** under the arm, from the shoulder joint down to the elbow's height, arm or torso is now
+     decided by which the vertex is nearer, each measured against its own thickness. The blend is a
+     narrow band on that line (PIT_BAND 0.12): the underside of the arm is wholly the arm's, and the lat
+     and side ribs are wholly the trunk's.
+2. **Deltoid cap.** The whole cap mass, from the armpit's height up to the top, is 85% on the deltoid
+   helper, which turns half as much as the arm. It now stands as a round cap at the outer corner.
+3. **Collar.** The collar's outer flaps follow the collarbones by 70%.
+4. **Matched comparisons.**
+   - `r7_front_closeup_vs_target.png` and `r7_from_above_vs_target.png` use the same pose and the same
+     camera as proof 5 (centred where the joint was then), cropped to AMSA's band.
+   - `r7_arms_up_front_vs_target.png` uses the target's pose.
+   - `poses_v2/` holds out 90, up 120 bent, up 160 and flex at 700 px from front, both three-quarters,
+     back, top and game camera.
+
+**Still visible:** from the front, with the arm raised, a rounded lobe of the pit's torso skin hangs
+below the arm, where the target shows a tight crease. An armpit helper (child of the chest, driven by
+the raise) would tuck it up; it is not built yet.
