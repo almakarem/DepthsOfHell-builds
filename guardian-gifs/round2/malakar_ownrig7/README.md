@@ -80,3 +80,26 @@ the raise) would tuck it up; it is not built yet.
 
 `poses_v3/`: out 90, up 120 bent, up 160 and flex at 700 px from front, both three-quarters, back, top
 and game camera.
+
+## v4: arm and torso split by which way the skin faces
+
+The v3 lobe was the lat flare: in the A-pose the arm lies against the lat, so the distance tests gave the
+lat's outer surface to the arm.
+
+- **The split.** Under the shoulder, each vertex now goes to the arm or the torso by its smoothed normal:
+  against the radial from the arm's axis, and against the radial from the spine. Arm skin faces away from
+  the arm; the lat and side ribs face the arm or out from the spine.
+  - The split is blurred over 4 edges along the valley, so the faces across the pit stretch together.
+  - Clear of the valley it stays pure through the later smoothing, both ways.
+  - The v3 distance ring is gone.
+- `v4_classes_rest_*.png`: rest pose, coloured by bone. Red is the upper arm, green the deltoid helper,
+  blue the collarbone, grey the trunk. The lat flare is wholly trunk; the arm is a clean tube.
+- **Girth against rest** (left upper arm, mean radius about the bone, 0 to 80% toward the elbow):
+  - out 90: +3, +11, -12, -16, -3, +2, +1 %
+  - up 160: 0, -8, -24, -22, -6, +5, -6 %. The narrowing at 20 to 30% is the inner side, where the lat
+    runs up into the pit.
+- No arm/trunk edge has a weight jump over 0.5 (it was 91 edges).
+- The dark mark at the inner elbow is in the texture. AMSA's target shows it too.
+
+`poses_v4/`: out 90, flex, up 120 bent and up 160, from front, both three-quarters, back, top and the
+game camera.
