@@ -177,3 +177,43 @@ game camera.
   - knee 115, hip forward 40, hip out 30: 0%
   - forearm roll 80: -16 to -19% at mid forearm, unchanged since round 6. This is still open.
 - `ingame/`: idle, chop, roar, sweep and death held in the game (guardian_look).
+
+## 7b: after the coordinator's frame-by-frame review (tripo-rigs 01a9508)
+
+`final7b/`:
+- **Chop.** Two-handed all through. From the wind-up to the heave both fists are on the haft right
+  above his head, the left below the right, the axe head hanging behind his back and the chest opening.
+  - The blow is a deep bow from the hips (new `hip_pitch` in `stand`), the knees giving, both hands on
+    the haft with the blade in the floor ahead.
+  - The hold and the heave keep both hands on.
+  - `grips/`: both hands at each extreme key.
+- **Arm across the chest.** This is a new cap, `arm_in`: degrees the upper arm swings across his chest
+  in front, near level.
+  - Proved at 0, 20, 35 and 45 from front, three-quarter and game camera (`across/`). At 50 a flap
+    opens on the back of the cap, so the cap is 45.
+  - The arm hanging forward-down and inward is clean to 60 (`across/arm_down_inward_sheet.png`).
+  - The deltoid helper follows less of the arm's turn as it reaches across.
+  - Sweep, block and brace are redone inside the cap:
+    - sweep: the torso turns to the weapon's side, and the haft points ahead of him at the blow with
+      both fists low at his belly.
+    - block and brace: the right fist low at his middle, the left up the haft on his own left side.
+  - The second hand now closes on the haft where the haft really lies (the lead wrist's cap had kept
+    it off line, so fists missed the wood).
+- **Death.**
+  - The axe leaves his hand between kneeling and the catch and lies flat on the floor to his right
+    (the hand slot is keyed off his hand). It never passes through him.
+  - The hands go to the floor by his shoulders, and he lands on bent arms with the forearms beside his
+    head.
+  - Extra floor-safe in-betweens: the lowest point per frame (every third frame, `angles.txt`) is
+    -0.2 to +1.4 cm.
+- **Collarbones keyed.** The shoulder rhythm was computed but never keyed into the clips; the
+  collarbones and the hand slots are keyed now.
+- **Video.** `malakar_round7b_review.mp4`: 60 fps, Eevee, key light from the front-left plus fill and
+  rim, floor shadows, the front camera wide enough to keep the axe in frame. Shoulder showcase first,
+  then all 15 clips.
+- **Caps and tests.**
+  - `clip_caps.txt`: 0 frames over the caps in all 15 clips.
+  - The guardian Godot suites all pass.
+  - `ingame/`: the chop, block and death in the game.
+- Clip lengths and hit times are unchanged (chop 2.40 s, hit 1.01 s; sweep 1.60 s, hit 0.67 s;
+  execute 2.60 s, hit 1.09 s).
