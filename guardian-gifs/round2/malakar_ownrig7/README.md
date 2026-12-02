@@ -247,3 +247,63 @@ in-game shots (`ingame/`).
     lifts his legs.
 - **Still open:** the collar end points, the crease on the left cap, and a dark crease line at the
   right armpit in the overhead.
+
+## 7d: AMSA's notes on the 7c video (tripo-rigs 35acbcb)
+
+`final7d/malakar_round7d_review.mp4`: for the attack clips the left panel is a closer three-quarter camera.
+
+- **Axe flipped in his hands** (`data/mob_models.json` rot 0/180/0, about the haft). The cutting edge now
+  leads every strike with the hands in their natural grip. Edge directions measured at the hit:
+  - chop: down (z -0.88)
+  - execute: down (z -0.88)
+  - march: down (z -0.90)
+  - sweep: toward his left, the way the swing travels, and down (x +0.68, z -0.66)
+- **Chop, 2.40 s, hit at 1.01 s:**
+  - A longer wind-up with a held beat at the top.
+  - The strike in 0.1 s, with no easing in the middle.
+  - The head lands on his centre line ahead of him and bites the floor: 7 cm above it at the hit,
+    2 cm into it on the jolt.
+  - Hips drop, chest and head overshoot and bounce back, then a 0.26 s hold sunk low, then a tug that
+    fails a little before the wrench.
+- **Execute, 2.60 s, hit at 1.09 s:** the same impact, bigger: a longer jolt and hold, two tugs.
+- **March, 1.80 s loop, hit at 0.90 s:** two hands throughout.
+  - Step one hauls the axe up over his right shoulder, the torso twisted back.
+  - Step two stamps, and the chop comes high right to low left in front of him (hips, chest, arms, then
+    the head), with a short sunk hold, then he drags it back up.
+- **Charge, 0.65 s loop:** both hands on the haft, axe low across his body, shoulders down, big bouncing
+  steps.
+- **Sweep, 1.90 s, hit at 0.80 s:** two-handed.
+  - The axe is drawn back behind his right side at chest height (`sweep_windup/`), the body wound far
+    round, with a held beat.
+  - Then flat across his front at waist height, edge leading.
+  - The axe's weight carries him round onto a catch step; the shoulders over-rotate and come back.
+- **Walk, 1.60 s loop:**
+  - The body sinks on each heel strike and rises through mid-stance, and shifts over the planted foot.
+  - The pelvis turns with the stride and the chest turns against it; the spine rocks; the head follows
+    late.
+  - The free arm swings with a lag, and the axe settles on the shoulder a beat after each footfall.
+  - The two steps differ slightly (lift). Stride length is the same on both sides, so the planted feet
+    don't slide.
+- **Death, 2.80 s:**
+  - First the axe: the grip opens, it tips, falls and lands with one small bounce while he stands
+    swaying (0.17 to 0.70 s).
+  - Then one eased fall, keyed every 1/100: knees buckle, kneel, hang, tip forward, the hands catch,
+    elbows fold, chest then head down, head settling last.
+  - `death/angles.txt`: the lowest point per frame is -0.9 to +0.7 cm (the chain links at worst); no cap
+    exceeded.
+- **Fixes along the way:**
+  - The floor lift now runs with the helper bones in place; before, the keys sank up to 9 cm once the
+    collarbones moved.
+  - Dense keys play straight between, not curved.
+  - The chain links keep their own width clear of the floor.
+  - Arm-across is measured in the chest frame, so a twisted torso carries the arm with it.
+- **Collar:** the outer flaps take the weights of the skin under them and ride the shoulder in every
+  raise.
+- **Checks:** `clip_caps.txt` shows all 15 clips at 0 frames over the caps. Godot: all Malakar suites
+  pass; 4 unrelated tests fail (portal/network and a Gluttony stack).
+- **Still open:**
+  - The overhead armpit's dark crease line.
+  - The left fingertips seen end-on.
+  - The crease on the left cap.
+  - The black back close-up camera.
+  - In the sweep wind-up the left fist sits 1.8 cm off the haft and 30 degrees off its axis.
