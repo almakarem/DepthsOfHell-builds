@@ -1,0 +1,3213 @@
+{
+ "gid": "lazarus",
+ "glb": "C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/bd17d00c-fa81-4481-978b-540bd81af9dd/scratchpad/lz3/h17.glb",
+ "bones": {
+  "hips": [
+   {
+    "pose": "tilt fwd 20",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.015,
+     0.096,
+     2.108
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "tilt back 15",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.022,
+     1.175
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.519,
+     -0.085,
+     1.053
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.52,
+     -0.087,
+     1.079
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side 12",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.05,
+     0.041,
+     2.018
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "kilt_b": "no poses defined",
+  "kilt_b_lo": "no poses defined",
+  "kilt_f": "no poses defined",
+  "kilt_f_lo": "no poses defined",
+  "kilt_l": "no poses defined",
+  "kilt_l_lo": "no poses defined",
+  "kilt_r": "no poses defined",
+  "kilt_r_lo": "no poses defined",
+  "spine": [
+   {
+    "pose": "bend fwd 25",
+    "max_stretch": 2.32,
+    "edges_bad": 1,
+    "worst_at": [
+     0.11,
+     0.148,
+     1.396
+    ],
+    "angles": {
+     "shoulder_raise.l": 38,
+     "shoulder_back.l": 27,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 38,
+     "shoulder_back.r": 27,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "bend back 15",
+    "max_stretch": 1.88,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.003,
+     -0.199,
+     1.378
+    ],
+    "angles": {
+     "shoulder_raise.l": 27,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 27,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side 15",
+    "max_stretch": 2.75,
+    "edges_bad": 1,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 11,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 40,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -15",
+    "max_stretch": 1.97,
+    "edges_bad": 0,
+    "worst_at": [
+     0.11,
+     0.148,
+     1.396
+    ],
+    "angles": {
+     "shoulder_raise.l": 40,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 11,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist 25",
+    "max_stretch": 2.55,
+    "edges_bad": 3,
+    "worst_at": [
+     -0.234,
+     0.045,
+     1.398
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 15,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist -25",
+    "max_stretch": 3.94,
+    "edges_bad": 6,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 15,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "chest": [
+   {
+    "pose": "bend fwd 25",
+    "max_stretch": 5.25,
+    "edges_bad": 21,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 38,
+     "shoulder_back.l": 27,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 38,
+     "shoulder_back.r": 27,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "bend back 15",
+    "max_stretch": 2.29,
+    "edges_bad": 4,
+    "worst_at": [
+     -0.003,
+     -0.199,
+     1.378
+    ],
+    "angles": {
+     "shoulder_raise.l": 27,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 27,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side 15",
+    "max_stretch": 3.86,
+    "edges_bad": 7,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 11,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 40,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -15",
+    "max_stretch": 3.32,
+    "edges_bad": 10,
+    "worst_at": [
+     0.11,
+     0.148,
+     1.396
+    ],
+    "angles": {
+     "shoulder_raise.l": 40,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 11,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist 25",
+    "max_stretch": 2.55,
+    "edges_bad": 3,
+    "worst_at": [
+     -0.234,
+     0.045,
+     1.398
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 15,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist -25",
+    "max_stretch": 3.94,
+    "edges_bad": 6,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 15,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "head": [
+   {
+    "pose": "nod 25",
+    "max_stretch": 1.27,
+    "edges_bad": 0,
+    "worst_at": [
+     0.115,
+     -0.042,
+     1.902
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "up 25",
+    "max_stretch": 1.45,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.091,
+     -0.083,
+     1.887
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "turn 45",
+    "max_stretch": 1.45,
+    "edges_bad": 0,
+    "worst_at": [
+     0.098,
+     0.036,
+     1.96
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3,
+     "head_turn": 45
+    }
+   },
+   {
+    "pose": "turn -45",
+    "max_stretch": 1.42,
+    "edges_bad": 0,
+    "worst_at": [
+     0.088,
+     0.066,
+     1.97
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3,
+     "head_turn": 45
+    }
+   },
+   {
+    "pose": "tilt 15",
+    "max_stretch": 1.23,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.091,
+     -0.083,
+     1.887
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "upperarm.l": [
+   {
+    "pose": "fwd 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 60,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "fwd 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "fwd 110",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.538,
+     -0.08,
+     1.047
+    ],
+    "angles": {
+     "shoulder_raise.l": 110,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 110",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.581,
+     -0.015,
+     1.015
+    ],
+    "angles": {
+     "shoulder_raise.l": 110,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "up 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.54,
+     -0.04,
+     1.029
+    ],
+    "angles": {
+     "shoulder_raise.l": 140,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "back 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 31,
+     "shoulder_back.l": 30,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "across 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "arm_in.l": 30,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "up 110 bent",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.51,
+     -0.08,
+     1.068
+    ],
+    "angles": {
+     "shoulder_raise.l": 110,
+     "elbow.l": 51,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist in 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.539,
+     -0.017,
+     1.024
+    ],
+    "angles": {
+     "shoulder_raise.l": 60,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist out 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.539,
+     -0.017,
+     1.024
+    ],
+    "angles": {
+     "shoulder_raise.l": 60,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "lowerarm.l": [
+   {
+    "pose": "elbow 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.524,
+     -0.05,
+     1.057
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.529,
+     -0.07,
+     1.053
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 122,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll +80",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.549,
+     -0.01,
+     1.013
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "forearm_roll.l": 80,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll -80",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.541,
+     -0.011,
+     1.025
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "forearm_roll.l": 80,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "hand.l": [
+   {
+    "pose": "flex 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.511,
+     -0.088,
+     1.056
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 12,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "extend 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.538,
+     -0.07,
+     1.044
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 24,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.523,
+     -0.07,
+     1.101
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 20,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 26,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "fingers.l": [
+   {
+    "pose": "fist",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.624,
+     -0.022,
+     0.976
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "thumb curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.523,
+     -0.089,
+     1.047
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "index curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.613,
+     -0.081,
+     1.01
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "middle curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.637,
+     -0.081,
+     0.948
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "ring curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.634,
+     -0.048,
+     0.951
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "pinky curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.628,
+     -0.019,
+     0.98
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "open",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.62,
+     -0.043,
+     1.016
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "upperarm.r": [
+   {
+    "pose": "fwd 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.483,
+     -0.017,
+     1.183
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 60,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "fwd 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.023,
+     1.175
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.088,
+     1.051
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "fwd 110",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.487,
+     -0.023,
+     1.17
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 110,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 110",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.576,
+     -0.007,
+     1.027
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 110,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "up 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.547,
+     -0.016,
+     1.015
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 140,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "back 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.487,
+     -0.023,
+     1.17
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 31,
+     "shoulder_back.r": 30,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "across 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.483,
+     -0.017,
+     1.184
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3,
+     "arm_in.r": 30
+    }
+   },
+   {
+    "pose": "up 110 bent",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.524,
+     -0.09,
+     1.055
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 110,
+     "elbow.r": 51,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist in 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.537,
+     -0.014,
+     1.023
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 60,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist out 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.484,
+     -0.018,
+     1.181
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 60,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "lowerarm.r": [
+   {
+    "pose": "elbow 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.024,
+     1.173
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.484,
+     -0.019,
+     1.182
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 122,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll +80",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.484,
+     -0.019,
+     1.182
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "forearm_roll.r": 80,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll -80",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.579,
+     -0.008,
+     1.016
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "forearm_roll.r": 80,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "hand.r": [
+   {
+    "pose": "flex 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.52,
+     -0.069,
+     1.074
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 12,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "extend 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.52,
+     -0.069,
+     1.074
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 24,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.073,
+     1.052
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 26,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.033,
+     1.046
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 20,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "fingers.r": [
+   {
+    "pose": "fist",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.626,
+     -0.016,
+     0.979
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "thumb curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.532,
+     -0.073,
+     1.068
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "index curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.621,
+     -0.084,
+     1.002
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "middle curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.639,
+     -0.078,
+     0.948
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "ring curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.637,
+     -0.049,
+     0.954
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "pinky curl",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.625,
+     -0.012,
+     0.989
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "open",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.619,
+     -0.013,
+     1.019
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "spring_rope_n_1": [
+   {
+    "pose": "swing fwd 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.022,
+     -0.072,
+     1.867
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing back 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.022,
+     -0.072,
+     1.867
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.022,
+     -0.072,
+     1.867
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.022,
+     -0.072,
+     1.867
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "spring_rope_n_2": [
+   {
+    "pose": "swing fwd 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.072,
+     -0.138,
+     1.693
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing back 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.072,
+     -0.138,
+     1.693
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.518,
+     -0.08,
+     1.069
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.518,
+     -0.08,
+     1.069
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "spring_rope_n_3": [
+   {
+    "pose": "swing fwd 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.518,
+     -0.08,
+     1.069
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing back 30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.518,
+     -0.08,
+     1.069
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.059,
+     -0.139,
+     1.704
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "swing side -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.059,
+     -0.139,
+     1.704
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "upperleg.l": [
+   {
+    "pose": "fwd 30",
+    "max_stretch": 1.58,
+    "edges_bad": 0,
+    "worst_at": [
+     0.148,
+     -0.091,
+     1.304
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 30,
+     "hip_out.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "fwd 45",
+    "max_stretch": 2.27,
+    "edges_bad": 1,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 45,
+     "hip_out.l": 8,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "back 25",
+    "max_stretch": 1.64,
+    "edges_bad": 0,
+    "worst_at": [
+     0.142,
+     0.112,
+     1.239
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_back.l": 25,
+     "hip_out.l": 6,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 25",
+    "max_stretch": 1.5,
+    "edges_bad": 0,
+    "worst_at": [
+     0.16,
+     -0.102,
+     1.304
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_out.l": 25,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.241,
+     0.059,
+     0.06
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.251,
+     -0.179,
+     0.011
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "lowerleg.l": [
+   {
+    "pose": "knee 60",
+    "max_stretch": 1.71,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 30,
+     "hip_out.l": 7,
+     "knee.l": 46,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "knee 100",
+    "max_stretch": 1.71,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 30,
+     "hip_out.l": 7,
+     "knee.l": 85,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "foot.l": [
+   {
+    "pose": "toes up 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.258,
+     -0.212,
+     0.009
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "toes down 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.259,
+     -0.073,
+     0.049
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll 15",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.253,
+     0.049,
+     0.105
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "upperleg.r": [
+   {
+    "pose": "fwd 30",
+    "max_stretch": 1.51,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 30,
+     "hip_out.r": 7
+    }
+   },
+   {
+    "pose": "fwd 45",
+    "max_stretch": 2.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 45,
+     "hip_out.r": 8
+    }
+   },
+   {
+    "pose": "back 25",
+    "max_stretch": 1.63,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.203,
+     0.061,
+     1.237
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_back.r": 25,
+     "hip_out.r": 6
+    }
+   },
+   {
+    "pose": "out 25",
+    "max_stretch": 1.3,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.18,
+     -0.092,
+     1.28
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_out.r": 25
+    }
+   },
+   {
+    "pose": "twist 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.233,
+     -0.058,
+     0.066
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "twist -25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.286,
+     0.049,
+     1.245
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "lowerleg.r": [
+   {
+    "pose": "knee 60",
+    "max_stretch": 1.51,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 30,
+     "hip_out.r": 7,
+     "knee.r": 46
+    }
+   },
+   {
+    "pose": "knee 100",
+    "max_stretch": 1.51,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 30,
+     "hip_out.r": 7,
+     "knee.r": 85
+    }
+   }
+  ],
+  "foot.r": [
+   {
+    "pose": "toes up 25",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.261,
+     -0.041,
+     0.108
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "toes down 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.233,
+     -0.058,
+     0.066
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll 15",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.261,
+     -0.206,
+     0.008
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "wrist.l": [
+   {
+    "pose": "flex 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.511,
+     -0.088,
+     1.056
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 12,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "extend 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.538,
+     -0.07,
+     1.044
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 24,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side +30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.523,
+     -0.07,
+     1.101
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 20,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 26,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll +130",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.561,
+     -0.022,
+     1.01
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "forearm_roll.l": 130,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll -130",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "forearm_roll.l": 130,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.524,
+     -0.05,
+     1.057
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 74,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.529,
+     -0.07,
+     1.053
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 122,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "wrist.r": [
+   {
+    "pose": "flex 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.52,
+     -0.069,
+     1.074
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 12,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "extend 35",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.52,
+     -0.069,
+     1.074
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 24,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side +30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.073,
+     1.052
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 26,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "side -30",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.033,
+     1.046
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 20,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll +130",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.525,
+     -0.088,
+     1.051
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "forearm_roll.r": 130,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "roll -130",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.482,
+     -0.014,
+     1.188
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "forearm_roll.r": 130,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.024,
+     1.173
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 74,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.484,
+     -0.019,
+     1.182
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 122,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "capsarm.l": [
+   {
+    "pose": "raise 160",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.541,
+     0.015,
+     1.182
+    ],
+    "angles": {
+     "shoulder_raise.l": 159,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 160",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.539,
+     -0.018,
+     1.021
+    ],
+    "angles": {
+     "shoulder_raise.l": 159,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "back 50",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.524,
+     -0.073,
+     1.051
+    ],
+    "angles": {
+     "shoulder_raise.l": 51,
+     "shoulder_back.l": 49,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "across 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.511,
+     -0.085,
+     1.051
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "arm_in.l": 60,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbow 145",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.561,
+     -0.01,
+     1.008
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 127,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "wrist flex 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.581,
+     -0.015,
+     1.015
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 7,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "wrist ext 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.526,
+     -0.073,
+     1.053
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "wrist.l": 43,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "capsleg.l": [
+   {
+    "pose": "hip fwd 60",
+    "max_stretch": 2.57,
+    "edges_bad": 3,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 60,
+     "hip_out.l": 11,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "hip back 35",
+    "max_stretch": 1.89,
+    "edges_bad": 0,
+    "worst_at": [
+     0.142,
+     0.112,
+     1.239
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_back.l": 35,
+     "hip_out.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "hip out 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.137,
+     0.091,
+     0.495
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_out.l": 40,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "knee 125",
+    "max_stretch": 1.71,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 30,
+     "hip_out.l": 7,
+     "knee.l": 110,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "capsarm.r": [
+   {
+    "pose": "raise 160",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.483,
+     -0.017,
+     1.183
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 159,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "out 160",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.485,
+     -0.019,
+     1.179
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 159,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "back 50",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.024,
+     1.173
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 51,
+     "shoulder_back.r": 49,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "across 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.485,
+     -0.02,
+     1.18
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3,
+     "arm_in.r": 60
+    }
+   },
+   {
+    "pose": "elbow 145",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.485,
+     -0.02,
+     1.18
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 127,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "wrist flex 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.537,
+     -0.028,
+     1.033
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 7,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "wrist ext 60",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.524,
+     -0.09,
+     1.055
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "wrist.r": 43,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ],
+  "capsleg.r": [
+   {
+    "pose": "hip fwd 60",
+    "max_stretch": 2.16,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 60,
+     "hip_out.r": 11
+    }
+   },
+   {
+    "pose": "hip back 35",
+    "max_stretch": 1.85,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.203,
+     0.061,
+     1.237
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_back.r": 35,
+     "hip_out.r": 7
+    }
+   },
+   {
+    "pose": "hip out 40",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.258,
+     -0.212,
+     0.009
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_out.r": 40
+    }
+   },
+   {
+    "pose": "knee 125",
+    "max_stretch": 1.51,
+    "edges_bad": 0,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 30,
+     "hip_out.r": 7,
+     "knee.r": 110
+    }
+   }
+  ],
+  "combined": [
+   {
+    "pose": "both overhead",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.529,
+     -0.07,
+     1.053
+    ],
+    "angles": {
+     "shoulder_raise.l": 140,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 140,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "both up and in",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.483,
+     -0.018,
+     1.185
+    ],
+    "angles": {
+     "shoulder_raise.l": 154,
+     "elbow.l": 17,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 154,
+     "elbow.r": 17,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "both fwd 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.486,
+     -0.023,
+     1.175
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "both out 90",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     0.527,
+     -0.027,
+     1.042
+    ],
+    "angles": {
+     "shoulder_raise.l": 90,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 90,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "elbows 140",
+    "max_stretch": 1.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.484,
+     -0.019,
+     1.182
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 122,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 122,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   },
+   {
+    "pose": "squat",
+    "max_stretch": 2.63,
+    "edges_bad": 3,
+    "worst_at": [
+     0.165,
+     -0.099,
+     1.244
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 5,
+     "hip_forward.l": 60,
+     "hip_out.l": 17,
+     "knee.l": 72,
+     "shoulder_raise.r": 26,
+     "shoulder_back.r": 5,
+     "hip_forward.r": 60,
+     "hip_out.r": 17,
+     "knee.r": 72
+    }
+   },
+   {
+    "pose": "twist + reach",
+    "max_stretch": 3.66,
+    "edges_bad": 10,
+    "worst_at": [
+     -0.212,
+     0.048,
+     1.408
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_back.l": 25,
+     "wrist.l": 2,
+     "hip_forward.l": 6,
+     "hip_out.l": 3,
+     "shoulder_raise.r": 100,
+     "wrist.r": 2,
+     "hip_forward.r": 6,
+     "hip_out.r": 3
+    }
+   }
+  ]
+ },
+ "driven": {
+  "forearm_tw.l": "driven by helpers_drive: shown on the lowerarm.l sheet",
+  "forearm_tw.r": "driven by helpers_drive: shown on the lowerarm.r sheet"
+ }
+}
