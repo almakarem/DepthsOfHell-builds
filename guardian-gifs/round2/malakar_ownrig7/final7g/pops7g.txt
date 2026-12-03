@@ -1,0 +1,29 @@
+clip changes: 25
+POP 2.02 s  malakar_roar -> chase  upperarm.l 16.4 deg/frame (before: 1.1)
+POP 2.02 s  malakar_roar -> chase  lowerarm.l 20.4 deg/frame (before: 0.9)
+POP 2.03 s  chase -> malakar_walk  upperarm.l 16.4 deg/frame (before: 1.0)
+POP 2.03 s  chase -> malakar_walk  lowerarm.l 21.1 deg/frame (before: 0.8)
+POP 2.10 s  malakar_walk -> malakar_run  upperarm.l 16.4 deg/frame (before: 0.8)
+POP 2.10 s  malakar_walk -> malakar_run  lowerarm.l 21.1 deg/frame (before: 0.8)
+POP 8.30 s  malakar_walk -> malakar_chop  upperarm.r 12.3 deg/frame (before: 2.0)
+POP 11.42 s  malakar_walk -> malakar_sweep  upperarm.l 14.3 deg/frame (before: 1.6)
+POP 15.23 s  malakar_lash -> malakar_walk  upperarm.l 12.3 deg/frame (before: 3.1)
+POP 15.23 s  malakar_lash -> malakar_walk  lowerarm.l 12.1 deg/frame (before: 3.3)
+POP 15.28 s  malakar_walk -> malakar_run  upperarm.l 12.3 deg/frame (before: 2.5)
+POP 15.28 s  malakar_walk -> malakar_run  lowerarm.l 12.1 deg/frame (before: 2.8)
+POP 15.30 s  malakar_run -> malakar_walk  upperarm.l 12.3 deg/frame (before: 2.1)
+POP 15.30 s  malakar_run -> malakar_walk  lowerarm.l 12.1 deg/frame (before: 2.8)
+POP 16.92 s  malakar_shackle -> malakar_chop  upperarm.r 14.5 deg/frame (before: 2.6)
+POP 22.25 s  malakar_execute -> malakar_run  upperarm.l 13.1 deg/frame (before: 2.6)
+POP 22.25 s  malakar_execute -> malakar_run  lowerarm.l 19.9 deg/frame (before: 2.7)
+POP 25.37 s  malakar_walk -> malakar_march  upperarm.r 17.0 deg/frame (before: 2.0)
+POP 25.37 s  malakar_walk -> malakar_march  upperarm.l 21.5 deg/frame (before: 2.6)
+POP 25.37 s  malakar_walk -> malakar_march  lowerarm.l 20.5 deg/frame (before: 2.5)
+POP 25.37 s  malakar_walk -> malakar_march  upperleg.l 16.8 deg/frame (before: 1.6)
+POP 25.37 s  malakar_walk -> malakar_march  upperleg.r 17.5 deg/frame (before: 2.0)
+pops: 22
+--- one-frame spikes (a pose that jumps, not a fast blend) ---
+SPIKE 9.35 s head 10.8 deg (neighbours 3.5, 4.0) inside malakar_chop
+SPIKE 17.98 s head 10.8 deg (neighbours 3.5, 4.0) inside malakar_chop
+SPIKE 25.37 s chest 6.1 deg (neighbours 2.2, 1.1) malakar_walk -> malakar_march
+spikes: 3
