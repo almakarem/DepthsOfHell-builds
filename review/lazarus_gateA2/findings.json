@@ -1,0 +1,373 @@
+[
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "grip on its prop (c1) / game r3 + before_after_1 bottom 'r game'",
+  "what": "Axe hand does not grip: only one or two fingers touch the haft; index and middle hang in the air in front of it; thumb not visibly closing over the haft.",
+  "severity": "reject",
+  "evidence": "hands_r_grip_game_inner.jpg"
+ },
+ {
+  "page": "18_hand_r.jpg / 19_fingers_r.jpg",
+  "tile": "rest, side r2c0 and game r3c0 (also every pose of 19 r2/r3; 'open' c7)",
+  "what": "On the full sheets the axe hand's fingers lie straight across the haft and their tips run well below it: the axe floats against an open palm, not held.",
+  "severity": "reject",
+  "evidence": "fingers_r_grip_rest_side_game_axe_not_gripped.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "grip on its prop (c1) front r0 / back r1; before_after_3 bottom 'grip from inside'",
+  "what": "The shield hand grips the bar's bent corner/end cap, not the leather-wrapped middle; the fingertips stick out off the bar as loose stubs, and from inside the fingers lie flat over the bar instead of curling round it.",
+  "severity": "reject",
+  "evidence": "hands_l_grip_front_back.jpg"
+ },
+ {
+  "page": "15_fingers_l.jpg",
+  "tile": "rest c0, front r0 / back r1 (and every curl column)",
+  "what": "On the fingers sheet one whole digit hangs straight down past the shield bar while the others curl. The finger does not grip and points away from the bar.",
+  "severity": "minor",
+  "evidence": "fingers_l_grip_rest_front_back_straight_finger.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "thumb curl (c12) and index curl (c13), front r0",
+  "what": "When curled, the phalanges come apart: the thumb tip and the index's middle and distal bones float detached, with large gaps and no chain between them. This reads as broken fingers, not 2.8 mm joint gaps.",
+  "severity": "reject",
+  "evidence": "hands_r_thumb_index_curl_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "thumb curl (c12) front/back/game; fist empty (c11) front/back/game",
+  "what": "The thumb bends backwards and outwards, away from the palm, with the tip pointing up and back. In the empty fist the thumb sticks straight out sideways and never closes. This is worse than README item 1, which says the thumb lies 'beside the index'.",
+  "severity": "reject",
+  "evidence": "hands_l_thumbcurl_front_back_game.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "fist empty (c11) front/back/game",
+  "what": "In the empty fist the fingers form a loose open ring, not a fist.",
+  "severity": "minor",
+  "evidence": "hands_l_fist_empty_front_back_game.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "roll +130 / -130 (c8,c9) front r0; also 91_wrist_r r1c5",
+  "what": "The hand and carpals sink into the forearm end blocks. The forearm wrap strands pierce through the palm. At roll +130 (91 r1c5) one wrap strand loops in the air around the hand without touching it. README says 'clean'.",
+  "severity": "reject",
+  "evidence": "hands_r_roll130_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "roll +130 / -130 (c8,c9) front r0 and back r1",
+  "what": "The metacarpals and carpals pass into the forearm ends. At roll the radius and ulna cross, and their flat-faced octagonal end slabs stick out beside the hand. README says 'clean'.",
+  "severity": "reject",
+  "evidence": "hands_l_roll130_back.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "side -30 (c7) / thumb curl (c12), side r2",
+  "what": "When the thumb curls, its phalanges bunch over and into the index metacarpal head, so the pieces overlap.",
+  "severity": "minor",
+  "evidence": "hands_r_side_m30_thumbcurl_side.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "flex 60 (c3) side r2",
+  "what": "One carpal pebble shows flat, faceted cut faces, a hexagonal facet with no rounding.",
+  "severity": "minor",
+  "evidence": "hands_l_side_m30_and_flex60_side.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg / hands_l_3x.jpg",
+  "tile": "grip, 'inner side' row r4 (r) and side/game rows r2,r3 (l); 15_fingers_l rows r2,r3 all columns; 14_hand_l rows r2,r3",
+  "what": "These tiles are filled entirely by shield planks, so the hand cannot be seen. These views could not be checked.",
+  "severity": "minor",
+  "evidence": "hands_l_grip_side_game.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "across 60 (c6) back r1 / side r2; game r3 for across 60 and back 50 (c7)",
+  "what": "The humerus head pops out of the socket. It is a coarse, faceted lump that the acromion and clavicle pass through; from the side the head sits inside the clavicle and ribs. README says the across 60 and back 50 caps are 'clean'.",
+  "severity": "reject",
+  "evidence": "shoulder_l_across60_back_side.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "raise 110 (c2) back r1; raise 160 (c3) front r0; out 160 (c5) side r2",
+  "what": "At raise 110 the humerus head runs into the acromion. At raise 160 the head shows a hard step or lip at the cut cap, so the bone reads as two pieces. At out 160 the head pushes into the clavicle and rib area.",
+  "severity": "reject",
+  "evidence": "shoulder_l_raise160_front_out160_side.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "across 60 / back 50 game r3 (c6,c7)",
+  "what": "Shirt tatter spikes flick out of the humerus head at across 60 and back 50. These poses are outside README item 3, which lists only raise 60-110.",
+  "severity": "minor",
+  "evidence": "shoulder_l_strands_across60_back50_game.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "raise 60 (c1) front r0 / back r1",
+  "what": "The axe blade and its iron collar sit across the shoulder and clavicle and pass into the shoulder under the shirt. The prop clips the body.",
+  "severity": "reject",
+  "evidence": "shoulder_r_raise60_front_back.jpg"
+ },
+ {
+  "page": "16_upperarm_r.jpg",
+  "tile": "out 110 side r2c5",
+  "what": "The axe haft goes straight through the skull, entering behind the eye socket and coming out the back of the head.",
+  "severity": "reject",
+  "evidence": "upperarm_r_out110_side_up140_game.jpg"
+ },
+ {
+  "page": "16_upperarm_r.jpg",
+  "tile": "up 140 game r3c6",
+  "what": "The axe blade cuts into the top of the cranium.",
+  "severity": "reject",
+  "evidence": "upperarm_r_out110_side_up140_game.jpg"
+ },
+ {
+  "page": "97_capsarm_r.jpg",
+  "tile": "across 60 front r0c4",
+  "what": "At the cap pose the axe's back spike touches or enters the side of the skull at the temple.",
+  "severity": "reject",
+  "evidence": "capsarm_r_across60_front_axe_skull_zoom.jpg"
+ },
+ {
+  "page": "12_upperarm_l.jpg",
+  "tile": "up 140 game r3c6",
+  "what": "The shield rim and bar strut lie across the face, through the skull at the eye. props_probe says 'left raise fwd 140: 0', which contradicts this.",
+  "severity": "reject",
+  "evidence": "upperarm_l_fwd110_up140_game.jpg"
+ },
+ {
+  "page": "95_capsarm_l.jpg",
+  "tile": "out 160 game r3c2 (also raise 160 r3c1)",
+  "what": "At out 160 the shield rim cuts into the cranium, and the rim breaks where it enters the skull. At raise 160 the rim sits on or in the top of the skull. props_probe says 'left raise out 160: 0' and README says the cap is clean.",
+  "severity": "reject",
+  "evidence": "capsarm_l_out160_game_shield_in_skull_zoom.jpg"
+ },
+ {
+  "page": "95_capsarm_l.jpg",
+  "tile": "elbow 145 game r3c5",
+  "what": "The shield sits right against the face, with its rim at the cranium. Possible contact; needs a probe.",
+  "severity": "minor",
+  "evidence": "capsarm_l_raise160_out160_elbow145_game.jpg"
+ },
+ {
+  "page": "noose.jpg",
+  "tile": "r arm across 60 front r0c4; both across 60 front r0c5; before_after_5 bottom 'r arm across 60, game'",
+  "what": "The noose knot and tail are drawn in front of the crossing forearm, so the arm is threaded under the rope. README section 4 says 'a crossing arm goes over the rope'. Across 30 is fine.",
+  "severity": "reject",
+  "evidence": "noose_rarm30_front_rarm60_front.jpg"
+ },
+ {
+  "page": "noose.jpg",
+  "tile": "both across 60 lside/rside r1c5,r2c5",
+  "what": "Dark wrap strands and shirt tatter shards spike out around the crossed forearm and shoulder.",
+  "severity": "minor",
+  "evidence": "noose_both60_front_lside_rside.jpg"
+ },
+ {
+  "page": "20/21/22_spring_rope_n_*.jpg",
+  "tile": "all swing columns, all views",
+  "what": "The rope spring bones do nothing. 'swing side -25' is pixel-identical to rest (mean diff 0.01) and the other swings differ by about 1 level. The three rope sheets give the same numbers, so the noose cannot swing in game.",
+  "severity": "minor",
+  "evidence": "rope_n1_rest_vs_swingfwd30_vs_side_m25_front_identical.jpg"
+ },
+ {
+  "page": "10_chest.jpg",
+  "tile": "bend fwd 25 front r0c1 / game r3c1 (sheet label: max edge x5.2, 21 edges > x2.2)",
+  "what": "Black void slits open between the apron and the rope belt, and grey faceted apron and under-skirt shards flick out at the belt. This is the worst stretch on the gate (5.25x), and README does not mention it.",
+  "severity": "reject",
+  "evidence": "chest_bendfwd25_front_game.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "twist 25 (c3) front/side/game; twist -25 (c4) side/game",
+  "what": "The apron top lifts off the rope belt and opens a horizontal black void slit across the waist, much wider than at rest. Apron shards flick at the hip. The sheet label shows twist -25 at x3.9 with 6 edges.",
+  "severity": "reject",
+  "evidence": "trunk_twist25_back_side_game.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "twist -25 side r2c4 / game r3c4 vs rest r2c0",
+  "what": "The belt and apron gap with void shows through. The far arm's tatters spray thin strands.",
+  "severity": "minor",
+  "evidence": "trunk_rest_vs_twistm25_side_game.jpg"
+ },
+ {
+  "page": "hip_l_3x.jpg",
+  "tile": "fwd 60 back r1c1 / game r3c1",
+  "what": "The under-skirt back panel is a flat sheared slab with a hard crease. From the game view a black void hole opens under the rope belt, and flat grey faceted shards stick out of the skirt. README says hip fwd 60 is 'clean'.",
+  "severity": "reject",
+  "evidence": "hip_l_fwd60_back_game.jpg"
+ },
+ {
+  "page": "hip_r_3x.jpg",
+  "tile": "fwd 60 side r2c1 / game r3c1",
+  "what": "The rope belt's strands part into a V, with a black gap between them. From the game view a black void slit runs under the belt.",
+  "severity": "reject",
+  "evidence": "hip_r_fwd60_side_game.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg / skirt_r_leg.jpg",
+  "tile": "fwd 60 (c3) rside/lside r2,r3; back 35 (c5) rside; squat (c8) rside/lside; kneel (c9) rside/lside",
+  "what": "The side skirt panels stick out horizontally as thin rigid blades along the thigh, pointing forward or backward like boards. Cloth does not hang that way. README item 4 covers only slits and thigh showing.",
+  "severity": "reject",
+  "evidence": "skirt_l_fwd60_rside_lside_game.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg",
+  "tile": "back 35 / squat / kneel rside r2c5,c8,c9",
+  "what": "A long thin skirt shard trails horizontally behind or in front of the leg in squat and kneel.",
+  "severity": "reject",
+  "evidence": "skirt_l_back35_squat_kneel_rside.jpg"
+ },
+ {
+  "page": "skirt_r_leg.jpg",
+  "tile": "fwd 45 game r4c2; fwd 60 rside/lside r2c3,r3c3",
+  "what": "The under-skirt sheet over the raised thigh is stretched into a long pale tapered smear. At fwd 60 the panel pokes out flat and horizontal along the femur.",
+  "severity": "reject",
+  "evidence": "skirt_r_fwd45_game_fwd60_rside_lside.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "knee 125 side (r2) and knee 60 side",
+  "what": "At knee 125 the tibia and fibula heads sink into the back of the femoral condyles, so the bones pass through each other. At knee 60 a flat cut-cap ring shows on the tibia head. README says knee 125 is 'clean'.",
+  "severity": "reject",
+  "evidence": "knee_l_side_rest_60_125.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "knee 100 front r0c2 / back r1c2 / game r3c2",
+  "what": "A dark rag shard stabs into the kneecap. A leg-wrap ribbon floats off the shin in a loop, and its strands flick out.",
+  "severity": "minor",
+  "evidence": "knee_l_100_front_back_game.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg / 25_foot_l.jpg",
+  "tile": "toes up 25 front/back; toes down 35 side",
+  "what": "The foot is one skinned lump. At toes up the tarsals and toes smear and melt, with stretched faceted faces. At toes down the heel bulb pops up behind the ankle and the tibia end sinks into the talus. The foot does not read as rigid bones.",
+  "severity": "reject",
+  "evidence": "ankle_l_toesup25_front_back.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "roll 15 front/back",
+  "what": "When the foot rolls, the heel faces stretch, the tibia and fibula sink into the talus, and a thin strand flicks off.",
+  "severity": "minor",
+  "evidence": "ankle_l_roll15_front_back.jpg"
+ },
+ {
+  "page": "25_foot_l.jpg",
+  "tile": "toes up / toes down / roll side r2c1-c3",
+  "what": "The ankle pivot sits wrong: at toes down the calcaneus rises and the tibia sinks into the foot.",
+  "severity": "minor",
+  "evidence": "foot_l_toesup_toesdown_roll_side.jpg"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "elbow 120 side (r2c3), elbow 145 front (r0c4), elbow 90 game (r3c2)",
+  "what": "The forearm ends push into the humerus condyle. The distal humerus is low-poly and faceted and shows a hard seam band where it was cut.",
+  "severity": "minor",
+  "evidence": "elbow_l_90game_120side_145front.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "elbow 120 game r3c3 / 145 game r3c4",
+  "what": "The folded forearm passes behind the apron strap and into the rib cage, so the forearm goes through the torso.",
+  "severity": "reject",
+  "evidence": "elbow_r_120front_120game_145game.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "elbow 90 front/back r0c2,r1c2",
+  "what": "End-on, the fist hides inside the octagonal forearm end and wrap strands spray out of it. This goes beyond README item 2 because the fist intersects the forearm.",
+  "severity": "minor",
+  "evidence": "elbow_r_90_front_back.jpg"
+ },
+ {
+  "page": "skull_2x.jpg",
+  "tile": "turn 45 / turn -45 front r0c3,c4",
+  "what": "The mandible ramus shows a dark gap at the hinge, so the jaw reads as detached from the cranium. Hair cards cut through the cheek at turn -45.",
+  "severity": "minor",
+  "evidence": "skull_turn45_front_nod25_back.jpg"
+ },
+ {
+  "page": "skull_2x.jpg",
+  "tile": "all back views r1 (also at rest)",
+  "what": "Pale hair cards stretch into long spikes down the nape, and a dark crack shows on the occiput. This is present at rest, so it may be the asset.",
+  "severity": "minor",
+  "evidence": "skull_turn45_front_nod25_back.jpg"
+ },
+ {
+  "page": "90_wrist_l.jpg",
+  "tile": "rest game r3c0 (and all game tiles)",
+  "what": "The domed forearm ends show a hard shading step where the domed section starts, and the dome itself is coarsely faceted rather than smooth.",
+  "severity": "minor",
+  "evidence": "wrist_l_rest_game_forearm_notch.jpg"
+ },
+ {
+  "page": "90_wrist_l.jpg",
+  "tile": "rest side r2c0 (all side tiles)",
+  "what": "A black void sliver shows through the under-skirt slit behind the hand even at rest.",
+  "severity": "minor",
+  "evidence": "wrist_l_rest_side_black_hole_behind_hand.jpg"
+ },
+ {
+  "page": "91_wrist_r.jpg",
+  "tile": "roll +130 back r1c5",
+  "what": "A forearm wrap strand floats in a loop around the hand without touching bone.",
+  "severity": "minor",
+  "evidence": "wrist_r_roll130_back_hole_zoom.jpg"
+ },
+ {
+  "page": "99_zz_combined.jpg",
+  "tile": "both overhead side r2c1",
+  "what": "The axe head sticks out at the shield rim with its haft hidden behind the board, which suggests the axe passes through the shield edge. This is ambiguous at this angle; needs a probe.",
+  "severity": "minor",
+  "evidence": "combined_bothoverhead_side.jpg"
+ },
+ {
+  "page": "99_zz_combined.jpg",
+  "tile": "elbows 140 side r2c5",
+  "what": "The shield covers the face, and the skull top shows just above the rim. Possible shield-to-skull contact.",
+  "severity": "minor",
+  "evidence": "combined_elbows140_side.jpg"
+ },
+ {
+  "page": "props_probe.txt",
+  "tile": "PROBE right elbow / right across / right up-and-in",
+  "what": "None of the right-arm probe lines lists any right-arm angle (no elbow.r, arm_in.r or shoulder_raise.r); every line shows only the .l values. Nothing shows the right arm moved, so 'Right (axe) arm clear ... elbow to 145; across 0-60' is unproven. The renders show the axe through the skull (16 out 110 / up 140) and at the temple (97 across 60).",
+  "severity": "reject",
+  "evidence": "upperarm_r_out110_side_up140_game.jpg"
+ },
+ {
+  "page": "props_probe.txt",
+  "tile": "PROBE left knee 0-120 / left elbow 90-145",
+  "what": "The measured knee peaks at 105 and the measured elbow at 127. The probe never reaches the knee 125 or elbow 145 caps it claims are clear.",
+  "severity": "minor",
+  "evidence": "knee_l_side_rest_60_125.jpg"
+ },
+ {
+  "page": "props_probe.txt",
+  "tile": "PROBE left raise fwd/out 60-160",
+  "what": "The probe reports 0 overlaps, but the renders show the shield in the skull at raise or out 140-160 (12 r3c6, 95 r3c2). The probe misses prop-to-skull contact.",
+  "severity": "reject",
+  "evidence": "capsarm_l_out160_game_shield_in_skull_zoom.jpg"
+ },
+ {
+  "page": "props_probe.txt",
+  "tile": "PROBE both up-and-in 100",
+  "what": "535 body overlaps and 993 axe-to-shield overlaps. The README rule covers it ('never both up-and-in'), but the 535 body count at 100 is not reported in the README.",
+  "severity": "minor",
+  "evidence": "capsarm_l_raise160_out160_elbow145_game.jpg"
+ },
+ {
+  "page": "before_after_4_skirt.jpg / before_after_6_shoulder_shirt.jpg",
+  "tile": "top vs bottom rows",
+  "what": "The comparison is not like-for-like. The top (p11) and bottom (p17) rows use different views or poses: skirt side with props vs 'his left' with props hidden, and shirt up 140 vs raise 110/160. The before/after claim cannot be verified.",
+  "severity": "minor",
+  "evidence": "skirt_l_back35_squat_kneel_rside.jpg"
+ }
+]
