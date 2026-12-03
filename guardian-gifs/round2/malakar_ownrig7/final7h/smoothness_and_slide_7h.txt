@@ -1,0 +1,17 @@
+GATE malakar_block    0.60 s | worst jerk 3.69 deg/f^2 (upperarm.r, frame 1) | holds>=3f 0 | stop-resume 0 | axe corners>45 0 (max 32) | planted slide 0.0 cm
+GATE malakar_brace    1.00 s | worst jerk 0.07 deg/f^2 (head, frame 12) | holds>=3f 8 | stop-resume 0 | axe corners>45 0 (max 3) | planted slide 0.0 cm
+GATE malakar_chains   1.60 s | worst jerk 0.96 deg/f^2 (chest, frame 31) | holds>=3f 2 | stop-resume 0 | axe corners>45 4 (max 79) | planted slide 0.0 cm
+GATE malakar_charge   0.65 s | worst jerk 0.38 deg/f^2 (upperarm.l, frame 11) | holds>=3f 0 | stop-resume 0 | axe corners>45 1 (max 127) | planted slide in-place loop
+GATE malakar_chop     2.40 s | worst jerk 4.94 deg/f^2 (upperarm.r, frame 91) | holds>=3f 2 | stop-resume 2 | axe corners>45 5 (max 94) | planted slide 0.0 cm
+KNEES malakar_death planted-knee slide 0.0 cm
+GATE malakar_death    3.10 s | worst jerk 15.66 deg/f^2 (upperarm.r, frame 165) | holds>=3f 7 | stop-resume 0 | axe corners>45 28 (max 180) | planted slide 0.7 cm
+GATE malakar_execute  2.60 s | worst jerk 5.25 deg/f^2 (upperarm.r, frame 78) | holds>=3f 3 | stop-resume 0 | axe corners>45 9 (max 154) | planted slide 0.0 cm
+GATE malakar_hit      0.45 s | worst jerk 1.94 deg/f^2 (head, frame 13) | holds>=3f 0 | stop-resume 1 | axe corners>45 0 (max 33) | planted slide 0.0 cm
+GATE malakar_idle     5.00 s | worst jerk 0.10 deg/f^2 (chest, frame 97) | holds>=3f 22 | stop-resume 0 | axe corners>45 0 (max 0) | planted slide 0.0 cm
+GATE malakar_lash     1.50 s | worst jerk 2.14 deg/f^2 (upperarm.l, frame 45) | holds>=3f 1 | stop-resume 0 | axe corners>45 4 (max 142) | planted slide 0.0 cm
+GATE malakar_march    1.80 s | worst jerk 6.89 deg/f^2 (upperarm.l, frame 9) | holds>=3f 3 | stop-resume 0 | axe corners>45 5 (max 71) | planted slide in-place loop
+GATE malakar_roar     2.40 s | worst jerk 1.31 deg/f^2 (upperarm.l, frame 104) | holds>=3f 0 | stop-resume 0 | axe corners>45 13 (max 134) | planted slide 0.0 cm
+GATE malakar_run      0.73 s | worst jerk 0.22 deg/f^2 (head, frame 26) | holds>=3f 0 | stop-resume 0 | axe corners>45 4 (max 134) | planted slide in-place loop
+GATE malakar_shackle  1.80 s | worst jerk 0.69 deg/f^2 (upperarm.l, frame 53) | holds>=3f 1 | stop-resume 0 | axe corners>45 5 (max 113) | planted slide 0.0 cm
+GATE malakar_sweep    2.00 s | worst jerk 4.01 deg/f^2 (head, frame 58) | holds>=3f 0 | stop-resume 0 | axe corners>45 4 (max 93) | planted slide 0.0 cm
+GATE malakar_walk     1.60 s | worst jerk 0.39 deg/f^2 (upperarm.l, frame 1) | holds>=3f 0 | stop-resume 0 | axe corners>45 1 (max 66) | planted slide in-place loop
