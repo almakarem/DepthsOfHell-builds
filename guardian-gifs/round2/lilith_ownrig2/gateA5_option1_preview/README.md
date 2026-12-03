@@ -27,3 +27,15 @@ The wide sleeve's long hanging flap is torn off a hand's width below the forearm
 - The tiles still report worst edges of x14 to x20 at across 30, reading and up 85. Those are on the upper sleeve at the elbow's inner side, the same area as r74. I have not yet looked at those edges at 3x.
 
 **At rest from the front,** the new edge shows as a row of irregular torn points along the inner side of the forearm, where the long flap used to hang. From the side, she looks as before.
+
+## Clean-up after the coordinator's review (rig rS2)
+
+1. **Up 85 / elbow 90, side: loose sliver behind the forearm.** Fixed. After the cut, `shorten_sleeve` now removes every piece left on its own by the forearm (10 vertices).
+2. **Across 30, side: small dark shard under the forearm.** Fixed by the same step. Both are gone in the new `option1_sleevepage.jpg`.
+3. **Pale patch at the new edge, rest front.** I picked it. It is her own forearm skin (faces weighted 0.9 to 1.0 to the lower arm), seen in the gap between the sleeve's panels on the inside of the forearm. It is not lining or a flat face, and r101 shows the same lighter area at the same spot (`option1_torn_edge_rest_2x.jpg`, front and game, r101 next to option 1). It reads as skin under a torn sleeve. I did not change it.
+4. **Grey-purple fragments round the left shoulder at up 85 and across 30** (`option1_shoulder_3x.jpg`). I picked them:
+   - They are the upper sleeve's back panel: faces weighted fully to the upper arm, at rest z 1.57 to 1.70.
+   - Under the armpit, one face carries a mix of upper arm 0.29, chest 0.24, spine 0.16 and lower arm 0.15. It is stretched where the sleeve meets the robe's side.
+   - They look the same on r101, so they are not new with option 1.
+   - **Still wrong:** they read as broken cloth and should be fixed with the left armpit's weights (sleeve back panel kept off the chest and the forearm). I have not done that yet.
+5. **The x14 to x20 stretch.** It is not at the inner elbow, as I had guessed. The gate's report puts the worst edge at rest (0.206, -0.10, 1.85): the hair strand and hood edge in front of her left shoulder, which the raised arm drags. At 3x it is the dark strand beside her face at across 30, the same in r74 and option 1. No worse than r74, but it is a hair strand on the arm.
