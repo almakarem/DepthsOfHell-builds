@@ -1,0 +1,29 @@
+clip changes: 25
+POP 2.55 s  lilith_run -> lilith_walk  upperleg.l 12.5 deg/frame (before: 1.2)
+POP 22.57 s  lilith_book -> lilith_idle  upperarm.l 16.0 deg/frame (before: 5.3)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  hips 176.9 deg/frame (before: 9.7)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  chest 176.9 deg/frame (before: 9.8)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  head 177.0 deg/frame (before: 9.9)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  upperarm.r 176.6 deg/frame (before: 12.0)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  upperarm.l 177.4 deg/frame (before: 9.9)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  lowerarm.l 176.8 deg/frame (before: 11.3)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  upperleg.l 177.5 deg/frame (before: 11.7)
+POP 23.78 s  lilith_ashstep -> lilith_ashstep_in  upperleg.r 176.9 deg/frame (before: 10.1)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  hips 19.1 deg/frame (before: 5.2)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  chest 19.4 deg/frame (before: 5.2)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  head 20.0 deg/frame (before: 5.2)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  upperarm.r 21.7 deg/frame (before: 6.3)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  upperarm.l 18.2 deg/frame (before: 5.8)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  lowerarm.l 20.7 deg/frame (before: 6.1)
+POP 23.97 s  lilith_ashstep_in -> lilith_twigs  upperleg.l 19.2 deg/frame (before: 5.2)
+pops: 17
+--- one-frame spikes (a pose that jumps, not a fast blend) ---
+SPIKE 23.78 s hips 176.9 deg (neighbours 8.1, 2.3) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s chest 176.9 deg (neighbours 8.2, 2.5) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s head 177.0 deg (neighbours 8.4, 2.9) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s upperarm.r 176.6 deg (neighbours 9.9, 2.8) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s upperarm.l 177.4 deg (neighbours 8.5, 2.4) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s lowerarm.l 176.8 deg (neighbours 9.3, 2.9) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s upperleg.l 177.5 deg (neighbours 7.5, 2.1) lilith_ashstep -> lilith_ashstep_in
+SPIKE 23.78 s upperleg.r 176.9 deg (neighbours 8.5, 2.4) lilith_ashstep -> lilith_ashstep_in
+spikes: 8

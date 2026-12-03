@@ -1,0 +1,21 @@
+GATE lilith_ashstep   1.00 s | worst jerk 1.88 deg/f^2 (upperarm.r, frame 25) | holds>=3f 0 | stop-resume 0 | axe corners>45 0 (max 18) | planted slide 0.0 cm
+GATE lilith_ashstep_in 1.00 s | worst jerk 0.24 deg/f^2 (upperarm.r, frame 25) | holds>=3f 0 | stop-resume 0 | axe corners>45 0 (max 8) | planted slide 0.0 cm
+GATE lilith_block     0.60 s | worst jerk 1.33 deg/f^2 (head, frame 3) | holds>=3f 0 | stop-resume 0 | axe corners>45 0 (max 14) | planted slide 0.0 cm
+GATE lilith_book      1.60 s | worst jerk 3.89 deg/f^2 (head, frame 32) | holds>=3f 2 | stop-resume 0 | axe corners>45 0 (max 22) | planted slide 0.0 cm
+GATE lilith_brew      1.30 s | worst jerk 0.45 deg/f^2 (upperarm.l, frame 39) | holds>=3f 1 | stop-resume 0 | axe corners>45 2 (max 66) | planted slide 0.0 cm
+GATE lilith_charms    1.30 s | worst jerk 1.04 deg/f^2 (head, frame 24) | holds>=3f 1 | stop-resume 0 | axe corners>45 1 (max 64) | planted slide 0.0 cm
+  RUN lilith_death l f10-43 (0.17-0.72 s) 1.6 cm
+  RUN lilith_death r f0-43 (0.00-0.72 s) 1.6 cm
+  KNEE l f86-109 3.1 cm
+  KNEE r f86-110 3.9 cm
+KNEES lilith_death planted-knee slide 3.9 cm
+GATE lilith_death     2.40 s | worst jerk 1.13 deg/f^2 (upperarm.l, frame 2) | holds>=3f 1 | stop-resume 0 | axe corners>45 2 (max 56) | planted slide 1.6 cm
+GATE lilith_hit       0.45 s | worst jerk 1.95 deg/f^2 (head, frame 12) | holds>=3f 0 | stop-resume 0 | axe corners>45 0 (max 41) | planted slide 0.0 cm
+GATE lilith_idle      4.00 s | worst jerk 0.11 deg/f^2 (upperarm.r, frame 126) | holds>=3f 20 | stop-resume 0 | axe corners>45 0 (max 0) | planted slide 0.0 cm
+GATE lilith_pages     1.40 s | worst jerk 5.49 deg/f^2 (upperarm.l, frame 18) | holds>=3f 4 | stop-resume 0 | axe corners>45 3 (max 157) | planted slide 0.0 cm
+GATE lilith_pyre      1.50 s | worst jerk 0.66 deg/f^2 (upperarm.r, frame 30) | holds>=3f 4 | stop-resume 0 | axe corners>45 2 (max 57) | planted slide 0.0 cm
+GATE lilith_roar      2.10 s | worst jerk 1.36 deg/f^2 (upperarm.r, frame 82) | holds>=3f 0 | stop-resume 0 | axe corners>45 6 (max 179) | planted slide 0.0 cm
+GATE lilith_run       0.48 s | worst jerk 7.87 deg/f^2 (upperarm.r, frame 8) | holds>=3f 0 | stop-resume 0 | axe corners>45 2 (max 133) | planted slide in-place loop
+GATE lilith_skycurse  2.20 s | worst jerk 1.45 deg/f^2 (upperarm.r, frame 67) | holds>=3f 0 | stop-resume 0 | axe corners>45 4 (max 80) | planted slide 0.0 cm
+GATE lilith_twigs     1.30 s | worst jerk 9.35 deg/f^2 (upperarm.r, frame 25) | holds>=3f 6 | stop-resume 0 | axe corners>45 0 (max 16) | planted slide 0.0 cm
+GATE lilith_walk      0.80 s | worst jerk 0.18 deg/f^2 (upperarm.l, frame 33) | holds>=3f 2 | stop-resume 0 | axe corners>45 3 (max 56) | planted slide in-place loop
