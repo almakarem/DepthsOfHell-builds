@@ -73,5 +73,4 @@ Tests: all nine pass with r128s temporarily in assets. The committed glb was res
 - Front-armpit edge #1 (x7.5) behind the book.
 - The collar seam at mid-chest (x6) under the hair.
 - The robe in the hollow under the arm (x6.2).
-- `worst10_r127s.jpg` is left over from the r127s build, which has the same weights as r128s. I could not delete it
-  here.
+- (The stale r127s crop was not pushed: r127s has the same weights as r128s.)
