@@ -1,0 +1,380 @@
+[
+ {
+  "page": "shoulder_l_3x.jpg / shoulder_r_3x.jpg / before_after_3_shoulder.jpg",
+  "tile": "raise 140/150/160 front r0c3-5; out 110-160 front r0c6-9; side r2c3-4,c6-8; game r3c4,c5,c7,c8 (both sides); BA3 bottom row",
+  "what": "Humerus head underside is a flat, dark, octagonal faceted cap (a puck) with a hard rim and, on the right, a vertical seam. The head reads as two pieces at every raise/out past 110. README says \"dark but round\"; it is not round.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "shoulder_l_humhead_flatcap_raise140-150_out140-150_front_game.jpg; shoulder_r_humhead_flatcap_raise140_150_front_back.jpg",
+  "a2_status": "A2 reject (head reads as two pieces at the cut cap) NOT fixed"
+ },
+ {
+  "page": "shoulder_l_3x.jpg / shoulder_r_3x.jpg",
+  "tile": "side r2: raise 140 c3, raise 150 c4, out 110-150 c6-c8 (both sides)",
+  "what": "The flat head cap is pressed into the coracoid knobs; humerus head passes into the girdle in side view.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "shoulder_l_humhead_into_coracoid_side_raise140_150.jpg",
+  "a2_status": "A2 reject (head into acromion/clavicle) NOT fixed"
+ },
+ {
+  "page": "shoulder_r_3x.jpg / shoulder_l_3x.jpg",
+  "tile": "out 110/140/150 front r0c6-8 (right); out 110 front (left)",
+  "what": "The lateral end of the clavicle/acromion runs into the top of the humerus head in front view, with a seam where they meet. Item 12 only covers the blade spine in back view.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "shoulder_r_out110_140_clavicle_into_humhead_seam_puck.jpg",
+  "a2_status": "A2 reject (head pushes into clavicle at out 160) NOT fixed (now at 110-150)"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg / knee_ankle_r_3x.jpg",
+  "tile": "knee 60/100/120 front r0c1-c3, game r3c1-c3 (both legs)",
+  "what": "A flat faceted plane on the femur above the patella, a dark flat cut face on the tibial plateau, and a dark pit above the kneecap. Reads as faceted lumps and a hole at the knee from the game camera.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "knee_r_flat_facets_above_patella_tibia_plateau_k60_k100_front.jpg; knee_l_shard_in_kneecap_dark_pit_wrap_strands_k60_k100_k120.jpg",
+  "a2_status": "A2 reject (flat cut-cap ring on tibia head) NOT fixed"
+ },
+ {
+  "page": "hip_l_3x.jpg / hip_r_3x.jpg",
+  "tile": "fwd 45 front r0c1; fwd 70 front r0c2 (both sides)",
+  "what": "Belt rope: at fwd 45 the knot vanishes and the tails shorten to open hollow octagonal tubes; at fwd 70 the rope end is a flat grey octagonal cap, pale white triangular \"teeth\" stick out under the apron edge, and a hole opens in the apron.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "hip_l_fwd70_front_rope_endcap_white_teeth_hole_fingers.jpg; hip_r_fwd45_70_rope_tails_cut_grey_lining_sheets.jpg"
+ },
+ {
+  "page": "hip_l_3x.jpg / hip_r_3x.jpg / skirt_l_leg.jpg / skirt_r_leg.jpg / before_after_5_hip_skirt.jpg",
+  "tile": "hip fwd 45/70 side r2c1-2, game r3c2; skirt fwd 45/70 side, kneel side r2c9/r3c9, skirt_l game r4c3, skirt_r game r4c2; BA5 bottom fwd 70 side",
+  "what": "Large flat untextured grey/black triangular sheets at the hip (likely the new belt_lining), visible from the game camera. They replace the A2 black void slits with flat grey shards.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "hip_l_fwd45_fwd70_side_game_grey_lining_sheets.jpg; skirt_l_kneel_fwd70_grey_lining_triangle_rope_rod.jpg",
+  "a2_status": "A2 hip void/shard rejects NOT fixed (changed form)"
+ },
+ {
+  "page": "skirt_l_leg.jpg / skirt_r_leg.jpg / before_after_5_hip_skirt.jpg",
+  "tile": "fwd 45 r2c2/r3c2, fwd 70 r2c3/r3c3, squat r2c8, kneel side",
+  "what": "Belt rope tail sticks out horizontally forward along the thigh like a rigid rod; it does not hang.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "skirt_l_rigid_side_panels_rope_tail_horizontal_fwd30_45_70_back35.jpg; skirt_l_kneel_fwd70_grey_lining_triangle_rope_rod.jpg"
+ },
+ {
+  "page": "skirt_r_leg.jpg / hip_l_3x.jpg / 25_upperleg_l.jpg",
+  "tile": "skirt_r fwd 45 game r4c2; hip_l fwd 45 side r2c1/game r3c1; 25 c2 game",
+  "what": "Under-skirt over the raised thigh stretched into a long pale tapered smear sheet.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "skirt_r_fwd45_rigid_blades_grey_lining_pale_smear_game.jpg",
+  "a2_status": "A2 reject NOT fixed"
+ },
+ {
+  "page": "trunk_2x.jpg / 10_chest.jpg",
+  "tile": "trunk back r1: bend fwd 30 c1, twist 30 c3, bend+twist 30 c7 (worst); 10_chest bend fwd 25 back r1c1; side views",
+  "what": "Spine comes apart: the lumbar vertebra separates from the thoracic column with a black gap; a bone fragment pokes through the bib in side view. Rest is joined.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "trunk_bend30_back_spine_gap_front_bib_pale_shard.jpg; trunk_spine_apart_bend30_twist30_bendtwist_back_bib_smear.jpg; chest_bend25_back_lumbar_separated_gap_vs_rest.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "bend fwd 30 front r0c1 (x2.7, 10 edges); bend+twist 30 front r0c7 (x3.7, 12 edges)",
+  "what": "Pale sheared triangle and smear on the bib front. README says the bib stays on the chest; it shears.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "trunk_bend30_back_spine_gap_front_bib_pale_shard.jpg; trunk_spine_apart_bend30_twist30_bendtwist_back_bib_smear.jpg",
+  "a2_status": "A2 reject (10_chest bend 25 x5.2 stretch) improved but not clean"
+ },
+ {
+  "page": "noose.jpg",
+  "tile": "l arm across 30 front r0c1 (x2.9)",
+  "what": "Left sleeve rag stretched into a long dark sickle/crescent sheet across the chest.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "noose_l_across30_front_sleeve_rag_stretched_crescent.jpg"
+ },
+ {
+  "page": "elbow_135_wide_rfwd.jpg / elbow_135_wide_rout.jpg / 97_capsarm_r.jpg",
+  "tile": "front tile c0 of both wide pages; 97 c5 front r0 and side r2 (r elbow 135, upper arm fwd/out 20, roll -90 = the README clip-rule pose)",
+  "what": "Axe hand does not grip at the recommended clip-rule pose: fingers stand straight up and extend a full phalanx past the haft, with the haft lying across the straight fingers; from the side the fingers only partly hook over it.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "elbow135_wide_r_axe_hand_fingers_open_not_gripping_front.jpg; capsarm_r_c5_elbow135_roll-90_hand_open_fingers_straight_front_side.jpg"
+ },
+ {
+  "page": "22_spring_rope_n_1.jpg / 23_spring_rope_n_2.jpg",
+  "tile": "swing fwd 30 (c1): side r2, front r0, game r3, links 1 and 2",
+  "what": "Noose rope tail lies inside the ribcage (dark rope seen behind the front ribs in side view); in front and game views the knot and tail vanish into the chest. Item 16 covers only swing back 30.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "spring_rope1_fwd30_tail_inside_ribcage_rest_tail_through_shirt.jpg; spring_rope2_fwd30_side_tail_inside_ribcage.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg / skirt_r_leg.jpg / 96_capsleg_l.jpg / 98_capsleg_r.jpg / 00_hips.jpg / 25 / 28",
+  "tile": "fwd 30/45 side r2c1-2, r3c1-2; back 25/35 r2c4-5, r3c4; 96/98 side r2c2 (hip back 35) and r2c4 (knee 120); 00 tilt fwd 20 side",
+  "what": "Side and back kilt panels stick straight out as thin rigid blades/boards along or behind the thigh. Item 5 lists only fwd 70, squat and kneel; this is on many more poses.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "skirt_l_rigid_side_panels_rope_tail_horizontal_fwd30_45_70_back35.jpg; capsleg_lr_side_back_panel_rigid_blade_hipback35_knee120.jpg",
+  "known_item": "5 (more poses), 15",
+  "a2_status": "A2 reject NOT fixed"
+ },
+ {
+  "page": "hands_r_3x.jpg / hands_l_3x.jpg / before_after_8_hands.jpg",
+  "tile": "roll +130/-130 front r0c8,c9, both hands",
+  "what": "Carpals and metacarpals sit inside a flat, grey, faceted forearm-wrap cuff, with wrap strands spraying. Item 4 describes only strands round the silhouette; it is worse, and on the left hand too. BA8 shows no change from A3.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "hands_r_roll130_front_carpals_in_forearm_cuff.jpg; hands_l_roll130_front_carpals_in_flat_cuff.jpg",
+  "known_item": "4 (worse, both hands)",
+  "a2_status": "A2 rejects (both hands) NOT fixed"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "raise 140-160 back r1c3-5, out 110-150 back r1c7-9",
+  "what": "Blade spine runs across/into the humerus head on the LEFT as strongly as the right; README says left is milder and lists only 150.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "shoulder_l_blade_spine_into_humhead_back_raise_out.jpg",
+  "known_item": "12 (more poses, left not milder)"
+ },
+ {
+  "page": "joints_probe.txt / noose.jpg / before_after_4_noose.jpg",
+  "tile": "across 50; noose both across 50 front r0c5",
+  "what": "Probe gives humerus/chest overlap 144 (l) and 104 (r) at across 50 (51/45 at 40); README is silent on it. In both-across-50 front the two elbow ends meet and overlap at the sternum.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "noose_both_across50_front_elbows_meet_overlap_midline.jpg"
+ },
+ {
+  "page": "elbow_l_3x.jpg / before_after_1_elbow.jpg",
+  "tile": "side r2c1 (e60), r2c4 (e120), r2c5 (e135), game r3c6; BA1 bottom l 135",
+  "what": "Dark triangular notch/hole on the ulna shaft.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_l_side_dark_notch_on_ulna_e60_e120.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "knee 120 thigh fwd 80 side r2c4",
+  "what": "Same dark notch on the tibia head.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "knee_l_k120_thigh80_side_tibia_dark_notch.jpg"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "side r2c2,c4,c5; game r3c4,c5",
+  "what": "Radius head rides up the front of the humerus and pushes into the condyle.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_l_side_game_e100_e135_radius_head_into_condyle.jpg",
+  "a2_status": "A2 minor not fixed"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "back r1c2-c7",
+  "what": "Zigzag sleeve strands.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_l_back_zigzag_sleeve_strands.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "front r0c1-3 (e60/90/100)",
+  "what": "Wrap strands spray from the forearm end at the wrist.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_r_front_e60_e100_wrap_strands_spray.jpg",
+  "a2_status": "A2 minor not fixed"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "front r0c4-c6 (e120/135)",
+  "what": "Forearm end block sits over the humerus condyle with a jagged seam.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_r_front_e120_e135_forearm_block_over_condyle_seam.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "side r2c1-3 (hanging e60/90/100)",
+  "what": "Black void slot under the humerus condyle between humerus and ulna.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_r_forearm_behind_apron_strap_void_slot_e60_e90_e100.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "e135 out 20 side r2c6",
+  "what": "Humerus distal end shows a black flat cut cap.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "elbow_r_side_e135_out20_black_cut_cap.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "game_mirror r4c3-5, c9, c10",
+  "what": "Thin zigzag strand slivers float off the shoulder/shirt.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "shoulder_r_game_mirror_floating_strands.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "raise 60 front r0c1 (x2.9); raise 110 front r0c2 (x4.6); raise 110 back r1c2",
+  "what": "Rag strip wraps the humerus with jagged edges; a floating sliver near the head at raise 110; the shirt over the blade is already drawn horizontal at raise 110 (item 1 lists only 150).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "shoulder_l_raise60_110_front_rag_strip_sliver_back_sheet.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg / before_after_2_knee.jpg",
+  "tile": "front r0c1-3 (knee 60/100/120); BA2 bottom l 120 front",
+  "what": "Dark rag shard stabs down into the kneecap; leg-wrap ribbon flicks/floats at knee 100.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "knee_l_shard_in_kneecap_dark_pit_wrap_strands_k60_k100_k120.jpg",
+  "a2_status": "A2 minors not fixed (more poses)"
+ },
+ {
+  "page": "hands_r_3x.jpg / hands_l_3x.jpg / 91_wrist_r.jpg / 90_wrist_l.jpg / before_after_7_jaw_ends.jpg",
+  "tile": "side and inner views, every column incl. rest; 91/90 side r2; BA7 hands rest back",
+  "what": "Gap at the wrist: the carpals float clear below the radius/ulna ends (new in A4, A3 touched). Carpals have speckled faceted shading.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "hands_r_grip_side_fingers_straight_wrist_gap_faceted_carpals.jpg; hands_l_grip_side_hisright_fingers_straight_thumb_cross_wrist_gap.jpg",
+  "a2_status": "A2 minor (faceted carpals) not fixed"
+ },
+ {
+  "page": "hands_l_3x.jpg / hands_r_3x.jpg",
+  "tile": "thumb curl c12 front r0",
+  "what": "Thumb crosses over the index finger in a \"+\" instead of curling into the palm.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "hands_l_grip_side_hisright_fingers_straight_thumb_cross_wrist_gap.jpg"
+ },
+ {
+  "page": "22_spring_rope_n_1.jpg",
+  "tile": "rest c0 front r0; swing side +-25 c3,c4 front r0",
+  "what": "Noose knot sits under the shirt and the tail stub pokes out through a hole in the shirt at the sternum; at side swings the tail runs diagonally behind the shirt into the bib.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "spring_rope1_fwd30_tail_inside_ribcage_rest_tail_through_shirt.jpg; spring_rope1_side25_tail_behind_shirt_into_bib.jpg"
+ },
+ {
+  "page": "24_spring_rope_n_3.jpg",
+  "tile": "swing back 30 c2: front r0, side r2, game r3",
+  "what": "Rope tail tip pokes out through the bib (rope through cloth). Item 16 covers link 1 into the ribs only.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "spring_rope3_back30_tail_tip_pierces_bib_front_side_game.jpg"
+ },
+ {
+  "page": "00_hips.jpg",
+  "tile": "twist 25 c3 front r0 / back r1",
+  "what": "Axe blade edge tucks behind the side-panel edge in front view while in front of the skirt from the back: blade grazes through the panel edge.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "hips_twist25_axe_blade_grazes_side_panel.jpg"
+ },
+ {
+  "page": "19_lowerarm_r.jpg / 14_lowerarm_l.jpg",
+  "tile": "elbow 140 c2 front r0 / side r2 / game r3 (arm hanging; past the 135 cap and both clip rules)",
+  "what": "Forearm crosses over / into the humerus in side view and is hidden inside it from the front. The pose is outside the glb caps; the bone pages still show it.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "lowerarm_r_elbow140_forearm_through_humerus.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg / _r_3x.jpg",
+  "tile": "side r2c1,c2 (knee 60, 100)",
+  "what": "Femur/tibia front gap already visible at 60 and 100, not only 120.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "knee_l_side_gap_k60_k100_k120.jpg",
+  "known_item": "3, 13 (more poses)"
+ },
+ {
+  "page": "knee_ankle_r_3x.jpg",
+  "tile": "game r3c1,c2 (knee 60, 100)",
+  "what": "Apron fills the game view at knee 60 and 100 too.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "knee_r_flat_facets_above_patella_tibia_plateau_k60_k100_front.jpg",
+  "known_item": "14 (more poses)"
+ },
+ {
+  "page": "elbow_135_wide_rfwd.jpg / elbow_135_wide_rout.jpg",
+  "tile": "left view tile c1 on both pages",
+  "what": "Black hole in the apron/bib below the ribs; also on the rout page, not only rfwd.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "e135wide_left_black_hole.jpg",
+  "known_item": "17 (more poses)"
+ },
+ {
+  "page": "trunk_2x.jpg / hip_*_3x.jpg / before_after_6_trunk.jpg",
+  "tile": "twist 30 side; rest",
+  "what": "Thin black line above the belt, present even at rest and in twist 30 side.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "trunk_spine_apart_bend30_twist30_bendtwist_back_bib_smear.jpg",
+  "known_item": "7 (more poses)"
+ },
+ {
+  "page": "skull_2x.jpg / before_after_7_jaw_ends.jpg",
+  "tile": "turn +-45 c3,c4",
+  "what": "Jaw black triangle unchanged from A3.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "before_after_7_jaw_ends.jpg (page)",
+  "known_item": "6"
+ },
+ {
+  "page": "before_after_7_jaw_ends.jpg / elbow_*_3x.jpg",
+  "tile": "elbow rest front",
+  "what": "Distal humerus seam band still visible.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "before_after_7_jaw_ends.jpg (page)",
+  "known_item": "9"
+ },
+ {
+  "page": "shoulders_150_back.jpg / 95_capsarm_l.jpg / 97_capsarm_r.jpg",
+  "tile": "back view; 95/97 c1,c2 back r1",
+  "what": "Shirt over the blades stretches at raise/out 150.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "shoulder_l_raise60_110_front_rag_strip_sliver_back_sheet.jpg",
+  "known_item": "1"
+ },
+ {
+  "page": "shoulder_*_3x.jpg",
+  "tile": "across 50 side r2c10",
+  "what": "Humerus head a coarse faceted lump.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "noose_both_across50_front_elbows_meet_overlap_midline.jpg",
+  "known_item": "11"
+ },
+ {
+  "page": "skirt_*_leg.jpg / hip_*_3x.jpg",
+  "tile": "fwd 70, squat, kneel",
+  "what": "Apron lifts as one plate; kneel shard; squat pointed sheets.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "skirt_l_kneel_fwd70_grey_lining_triangle_rope_rod.jpg",
+  "known_item": "5, 15"
+ },
+ {
+  "page": "99_zz_combined.jpg",
+  "tile": "both up-and-in c2 (x7.4, 15 edges): shield over skull and axe through shield in side",
+  "what": "Outside clip rule 3, as README says.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "combined_both_up_and_in_front.jpg",
+  "known_item": "clip rule 3"
+ }
+]
