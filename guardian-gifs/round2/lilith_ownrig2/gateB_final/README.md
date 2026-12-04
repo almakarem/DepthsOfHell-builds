@@ -1,4 +1,4 @@
-# Lilith gate B on the final rig (r137, short torn sleeve)
+# Lilith gate B on the final rig r141 (short torn sleeve). All pages, video and six views below are rendered on r141; clips identical to r137 (byte-for-byte). Older notes in this README mentioning r137/r136 refer to earlier renders of the same clips.
 
 The clips are on `lilith-clips` 06eeeb6, with events in fdb49c3. The rig is tripo-rigs 4e88e0d (r137).
 
