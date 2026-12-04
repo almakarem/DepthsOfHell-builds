@@ -1,0 +1,303 @@
+[
+ {
+  "page": "r141 item2_stretch cmp_roar_f50/f52/skycurse_f41/f44/f100 (r141 col)",
+  "tile": "side row1, col1 (r141); clip peaks roar f50, skycurse f41 (in clip range)",
+  "what": "Black-void hole under the right armpit, behind the robe's front rim, GREW in r141: about 3x the near-black area of r140 in the same window (roar f50 1591 vs 477 px; f52 1613 vs 484; sky f41 1419 vs 437; sky f44 1453 vs 439; sky f100 844 vs 265). It now reads as a black wedge through the robe at 3x. The r141 README says it is 'the same size as in r140 (not opened further)'; that is false.",
+  "severity": "reject",
+  "evidence": "ev/r141_gap_roar_f50.png, ev/r141_gap_skycurse_f41.png, ev/r141_gap_skycurse_f100.png"
+ },
+ {
+  "page": "r141 item2_stretch cmp_up140 (r141 col)",
+  "tile": "side row1, col1 (r141); up 140 (beyond the 97 deg clip peak)",
+  "what": "Same void: r140 had 0 near-black px in this window, r141 opens a new black notch (224 px) under the raised right arm.",
+  "severity": "minor",
+  "evidence": "ev/r141_gap_up140.png"
+ },
+ {
+  "page": "r141 item2_stretch cmp_roar_f50 + cmp_up140 (r141 col)",
+  "tile": "back row0 col1 at roar f50 (in range) and up 140; side row1 col1",
+  "what": "The new robe-purple/shade paint bleeds onto the BARE right arm: a dark charcoal/purple smudge sits on the skin of the upper arm's underside where it meets the mantle (back view), and a dark band runs along the arm's lower edge (side). The README says the bare arm stays skin. It reads as dirt or a bruise on the arm, in the exact area the AD rejected before.",
+  "severity": "reject",
+  "evidence": "ev/r141_roarf50_back_r140_vs_r141.png, ev/r141_up140_back_r140_vs_r141.png, ev/r141_roarf50_side_r140_vs_r141.png"
+ },
+ {
+  "page": "r141 item2_stretch cmp_up140 (r141 col)",
+  "tile": "side row1 col1; up 140 (beyond cap)",
+  "what": "The beige band is gone, but the area under the raised arm is now coarse faceted purple polygons with hard flat-shaded facets and a stepped dark wedge at the arm junction. It reads low-poly at 3x.",
+  "severity": "minor",
+  "evidence": "ev/r141_up140_side_r140_vs_r141.png"
+ },
+ {
+  "page": "r141 README / folder",
+  "tile": "n/a",
+  "what": "The r141 README lists sheets/ (16 changed full gate sheets) and diff/ (per-tile diffs, changed_tiles.json), but neither folder exists in gateA7_r141. The rest front/back tiles that the README says changed at the right armpit, and its claim that a dark patch at the front of the armpit was fixed, cannot be checked. The r140 sheets (10_upperarm_r out90/fwd110/out110/up140 side, 09 and 03 rest front) still show the old beige wedge, so the gate sheets have not been re-verified on r141.",
+  "severity": "reject",
+  "evidence": "n/a (missing files)"
+ },
+ {
+  "page": "05_upperarm_l",
+  "tile": "side row2 col1 fwd60, col2 fwd90; game row3 col2; col8 across30 (side/game)",
+  "what": "The LEFT shoulder (mantle and short sleeve) inflates into a lumpy, ribbed 'sausage' balloon whenever the arm comes forward or across. It has stacked horizontal rolls, hard specular bands and no shoulder silhouette. It is well inside the clip range (60-90 deg).",
+  "severity": "reject",
+  "evidence": "ev/ual_fwd60_side.png, ev/ual_fwd90_side.png, ev/ual_fwd90_game.png, ev/ual_across30_side.png"
+ },
+ {
+  "page": "95_sleevepage_l",
+  "tile": "side row2 col6 across30, col7 reading (fwd60+elbow90), col8 up85+elbow90; game row3 col7/col8",
+  "what": "The same left shoulder/sleeve balloon with ribbed rolls on the sleeve page. In 'reading' (a likely gameplay pose) it is the dominant shape in side and game views.",
+  "severity": "reject",
+  "evidence": "ev/slp_reading_side.png, ev/slp_across30_side.png, ev/slp_up85_game.png"
+ },
+ {
+  "page": "96_shoulderpage_l",
+  "tile": "back row1 col1 fwd60; side row2 col1/col2 fwd60/fwd90; game row3 col2 fwd90, col4 across30",
+  "what": "The same balloon seen close: the mantle and sleeve fuse into one swollen ribbed mass, with a 'six-pack' fold pattern in the game view at across30.",
+  "severity": "reject",
+  "evidence": "ev/shp_fwd90_side.png, ev/shp_fwd90_game.png, ev/shp_fwd60_back.png"
+ },
+ {
+  "page": "05_upperarm_l",
+  "tile": "side row2 col6 up 140 (beyond cap)",
+  "what": "Left sleeve and mantle tear into floating flat shards and webs around the raised arm, very visible at gate framing.",
+  "severity": "reject",
+  "evidence": "ev/ual_up140_side.png"
+ },
+ {
+  "page": "05_upperarm_l",
+  "tile": "back row1 col5 out110 (beyond cap); col3 out90",
+  "what": "Flat grey shard triangles hang under the left sleeve, with a flat web between the sleeve and the mantle (smaller at out90).",
+  "severity": "minor",
+  "evidence": "ev/ual_out110_back_shard.png, ev/ual_out90_back_shard.png"
+ },
+ {
+  "page": "05_upperarm_l",
+  "tile": "side row2 col4 fwd110, col9 up110 bent (beyond cap)",
+  "what": "The same shoulder balloon at the over-cap forward raises.",
+  "severity": "minor",
+  "evidence": "ev/ual_fwd60_side.png"
+ },
+ {
+  "page": "05_upperarm_l",
+  "tile": "game row3 col8 across30",
+  "what": "A thin hair strand lies across the forearm/sleeve, and the sleeve hem makes an angular sheet over the forearm.",
+  "severity": "minor",
+  "evidence": "ev/ual_across30_game_hair.png, ev/ual_across30_front_hair.png"
+ },
+ {
+  "page": "90_wrist_l",
+  "tile": "front row0 col5 roll +60; back row1 col5",
+  "what": "The short left sleeve's ragged hem around the forearm fans out into flat, spiky sheet shards (stretched triangles splaying out from the cuff area). This is the 'sleeve sheets' the AD rejected before.",
+  "severity": "reject",
+  "evidence": "ev/wl_rollp60_front.png, ev/wl_rollp60_back.png"
+ },
+ {
+  "page": "90_wrist_l",
+  "tile": "front row0 col6 roll -60, col7 elbow 90",
+  "what": "Smaller flat hem shards under the sleeve, seen from below.",
+  "severity": "minor",
+  "evidence": "ev/wl_rollm60_front.png"
+ },
+ {
+  "page": "90_wrist_l",
+  "tile": "front row0 col1 flex 35; game row3 col1",
+  "what": "The wrist cuff's lower edge folds into the wrist, the wrist pinches thin under the cuff, and the cuff hem flares in the game view.",
+  "severity": "minor",
+  "evidence": "ev/wl_flex35_front.png, ev/wl_flex35_game.png"
+ },
+ {
+  "page": "06_lowerarm_l",
+  "tile": "front row0 col3 forearm roll +80",
+  "what": "A flat purple flap shard sticks out past the wrist, and the book is balanced on the fingertips only.",
+  "severity": "minor",
+  "evidence": "ev/lal_rollp80_front.png"
+ },
+ {
+  "page": "95_sleevepage_l",
+  "tile": "side row2 col2 elbow 90",
+  "what": "The left sleeve's hem above the elbow flattens into a pale flat band with a straight cut edge (sheet-like).",
+  "severity": "minor",
+  "evidence": "ev/slp_e90_side.png"
+ },
+ {
+  "page": "02_chest",
+  "tile": "back row1 col1 bend fwd 25",
+  "what": "A pale grey lining flap under the left sleeve hem is enlarged compared with rest.",
+  "severity": "minor",
+  "evidence": "ev/chest_fwd25_back_lsleeve.png, ev/chest_rest_back_lsleeve.png"
+ },
+ {
+  "page": "02_chest",
+  "tile": "front row0 col5 twist 25",
+  "what": "A pinkish skin/lining sliver shows inside the left sleeve fold.",
+  "severity": "minor",
+  "evidence": "ev/chest_twist25_front_lsleeve.png, ev/chest_rest_front_lsleeve.png"
+ },
+ {
+  "page": "03_head",
+  "tile": "back row1 col1 nod 25",
+  "what": "A hard-edged light rectangular patch appears on the back of the hood (absent at rest): a texture or lining patch is exposed by the nod.",
+  "severity": "reject",
+  "evidence": "ev/head_nod25_back.png, ev/head_rest_back.png"
+ },
+ {
+  "page": "03_head",
+  "tile": "front row0 col3 turn 45",
+  "what": "Turning the head drives the face through the front hair lock: flat black hair cards slice across her right eye and cheek as hard-edged planes.",
+  "severity": "reject",
+  "evidence": "ev/head_turn45_face_haircards.png, ev/head_turn45_front.png"
+ },
+ {
+  "page": "03_head",
+  "tile": "back row1 col3 turn 45, col4 turn -45",
+  "what": "A hard, straight faceted crease at the base of the hood/neck when the head turns.",
+  "severity": "minor",
+  "evidence": "ev/head_turn45_back.png, ev/head_turnm45_back.png"
+ },
+ {
+  "page": "11_lowerarm_r",
+  "tile": "front row0 col3 forearm roll +80",
+  "what": "The staff is not held: the haft runs through the open palm and the fingers stand straight up through it instead of wrapping.",
+  "severity": "reject",
+  "evidence": "ev/lar_rollp80_front_grip.png"
+ },
+ {
+  "page": "11_lowerarm_r",
+  "tile": "front row0 col4 roll -80",
+  "what": "The fingers drape over the haft and the fingertips sink into it.",
+  "severity": "minor",
+  "evidence": "ev/lar_rollm80_front_grip.png"
+ },
+ {
+  "page": "11_lowerarm_r",
+  "tile": "side row2 col1 elbow 90, col2 elbow 140",
+  "what": "The right elbow bends like a rubber hose: no elbow point, a smooth U shape, and the inner crease thins.",
+  "severity": "minor",
+  "evidence": "ev/lar_e90_side.png, ev/lar_e140_side.png"
+ },
+ {
+  "page": "10_upperarm_r",
+  "tile": "front row0 col6 up 140 (beyond cap)",
+  "what": "A hard-edged dark stepped block on the bare right shoulder skin.",
+  "severity": "minor",
+  "evidence": "ev/uar_up140_front_arm.png"
+ },
+ {
+  "page": "10_upperarm_r",
+  "tile": "game row3 col6 up 140 (beyond cap)",
+  "what": "The staff haft lies into or through the top of the hood.",
+  "severity": "minor",
+  "evidence": "ev/uar_up140_game_staff.png"
+ },
+ {
+  "page": "12_hand_r",
+  "tile": "back row1 col2 extend 35",
+  "what": "The back of the hand crumples (creased knuckles), with a skin pinch at the wrist cuff.",
+  "severity": "minor",
+  "evidence": "ev/hr_ext35_back_grip.png"
+ },
+ {
+  "page": "13_fingers_r",
+  "tile": "side row2 col0 rest; col1 fist; game row3 col1",
+  "what": "Base staff grip: the fingers lie flat or open over the haft and the index finger lifts off it. In 'fist' the fingers close above or into the haft and the thumb crumples into a lump (game view).",
+  "severity": "minor",
+  "evidence": "ev/fr_rest_side.png, ev/fr_fist_side.png, ev/fr_fist_game.png"
+ },
+ {
+  "page": "91_wrist_r",
+  "tile": "front row0 col0 rest, col1 flex 35",
+  "what": "A flat-faced dark square block sits inside the cupped right palm (collapsed palm faces or a stray staff end).",
+  "severity": "minor",
+  "evidence": "ev/wr_rest_front_thumb.png, ev/wr_flex35_front_thumb.png"
+ },
+ {
+  "page": "91_wrist_r",
+  "tile": "front row0 col3 side +30",
+  "what": "The index finger and thumb interpenetrate.",
+  "severity": "minor",
+  "evidence": "n/a (seen at half size, 91_wrist_r col3 front)"
+ },
+ {
+  "page": "08_fingers_l",
+  "tile": "front row0 col1 fist, col2 thumb curl; side row2 col1",
+  "what": "The fingers sink into the book spine and the thumb tip pokes through the front cover.",
+  "severity": "minor",
+  "evidence": "ev/fl_fist_front.png, ev/fl_fist_side.png"
+ },
+ {
+  "page": "08_fingers_l",
+  "tile": "front/game col7 open",
+  "what": "With the hand open the fingers splay off the book, and the book rests only against the heel of the palm.",
+  "severity": "minor",
+  "evidence": "n/a (half-size, 08_fingers_l col7)"
+ },
+ {
+  "page": "06_lowerarm_l",
+  "tile": "front row0 col2 elbow 140",
+  "what": "Hair-lock strands pass through or over the book.",
+  "severity": "minor",
+  "evidence": "ev/lal_e140_front.png"
+ },
+ {
+  "page": "95_sleevepage_l",
+  "tile": "side row2 col5 out 85; front row0 col5",
+  "what": "The book hangs from fingertips hooked over the spine, with the palm off the book.",
+  "severity": "minor",
+  "evidence": "ev/slp_out85_side_book.png, ev/slp_out85_front_book.png"
+ },
+ {
+  "page": "99_zz_combined",
+  "tile": "front row0 col6 squat; game row3 col6",
+  "what": "Both thighs/knees pierce the outer robe: skin-coloured wedges push through the torn purple skirt panels at the knees. The cap is not stated for this combined pose; hip/knee caps are 30/60 per gate B.",
+  "severity": "reject",
+  "evidence": "ev/cmb_squat_knees_front.png, ev/cmb_squat_knees_game.png, ev/cmb_rest_knees_game.png"
+ },
+ {
+  "page": "99_zz_combined",
+  "tile": "front row0 col5 elbows 140; back row1 col5",
+  "what": "The staff haft passes through the right side of the hood (the hood occludes the haft from both front and back).",
+  "severity": "minor",
+  "evidence": "ev/cmb_e140_front.png, ev/cmb_e140_back.png"
+ },
+ {
+  "page": "99_zz_combined",
+  "tile": "game row3 col2 both up and in; side row2 col2 (beyond cap)",
+  "what": "The book is pressed into the face and the haft runs down through the head and book area. Mantle and sleeve shards hang off the raised arms.",
+  "severity": "minor",
+  "evidence": "ev/cmb_upin_game_full.png, ev/cmb_upin_front_book.png"
+ },
+ {
+  "page": "14_upperleg_l",
+  "tile": "back row1 col2 fwd 45",
+  "what": "The underskirt stretches into a flat silvery sheet between the legs.",
+  "severity": "minor",
+  "evidence": "ev/ull_fwd45_back_hem.png, ev/ull_rest_back_hem.png"
+ },
+ {
+  "page": "18_upperleg_r",
+  "tile": "game row3 col2 fwd 45",
+  "what": "The underskirt pinches into a dark, glossy crumpled fold over the raised thigh.",
+  "severity": "minor",
+  "evidence": "ev/ulr_fwd45_game.png"
+ },
+ {
+  "page": "17_toes_l",
+  "tile": "game row3 col1 bend up 35",
+  "what": "Faceted flat polygon shading on top of the foot.",
+  "severity": "minor",
+  "evidence": "ev/toesl_up35_game.png"
+ },
+ {
+  "page": "21_toes_r",
+  "tile": "front row0 col1 bend up 35",
+  "what": "A hard horizontal shading seam across the front of the ankle (not present at rest).",
+  "severity": "minor",
+  "evidence": "ev/toesr_up35_front_seam.png, ev/toesr_rest_front.png"
+ },
+ {
+  "page": "20_foot_r / 16_foot_l / 21_toes_r / 17_toes_l",
+  "tile": "col1/col2 all views",
+  "what": "The pose labels are inverted: 'toes down 35' renders dorsiflexed (toes up, sole to camera) and 'toes up 25/35' renders plantarflexed. Either the label or the axis sign is wrong, which matters for the CAPWARN caps.",
+  "severity": "minor",
+  "evidence": "ev/footr_label_flip.png, ev/footr_label_flip_b.png, ev/footr_label_flip_c.png"
+ }
+]
