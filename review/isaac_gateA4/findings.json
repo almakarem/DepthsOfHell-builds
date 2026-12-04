@@ -1,0 +1,655 @@
+[
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "r0c0 rest | front",
+  "what": "Black notch hole in the LEFT sleeve at the elbow at rest, front and back (void shows through). README lists this notch for the right elbow only.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev00_elbow_l_3x_r0c0_rest_front.jpg",
+  "known_status": "known, on more poses than listed (left arm too)"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "r2c2 elbow 90 | side",
+  "what": "Left sleeve side slits open into large dark gashes with torn, sheared panel edges at elbow 60/90/120/130 (side view); at rest they are hairlines, at bend they are open holes several cm long.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev01_elbow_l_3x_r2c2_elbow_90_side.jpg",
+  "known_status": "known item worse (slits open up with bend)"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "r0c4 elbow 130 | front",
+  "what": "Elbow 120/130 front: inner-elbow crease is a hard faceted step with jagged edge; angular shard flaps stick out on the outer sleeve edge. Contradicts README \"clean at 3x through 130\".",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev02_elbow_l_3x_r0c4_elbow_130_front.jpg"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "r1c2 elbow 90 | back",
+  "what": "Back view, every bend 60-130: pale angular shards/flaps poke out of the sleeve outline on the outer side of the elbow (also present at 60 and 120/130).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev03_elbow_l_3x_r1c2_elbow_90_back.jpg"
+ },
+ {
+  "page": "elbow_l_3x.jpg",
+  "tile": "r3c4 elbow 130 | game",
+  "what": "Game view elbow 60-130: sleeve breaks into flat sheared planes with hard facet edges and small bright shard slivers along the crease (worst 120/130). This is the camera players see.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev04_elbow_l_3x_r3c4_elbow_130_game.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "r0c4 elbow 130 | front",
+  "what": "Right elbow 120/130 front: the inner-elbow crease is a hard faceted ledge (flat planes, straight hard edges), not a cloth fold; same on the left. README says clean.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev05_elbow_r_3x_r0c4_elbow_130_front.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "r2c3 elbow 120 | side",
+  "what": "Right elbow 90/120/130 side: the inside of the bend pinches into a dark cavity with sheared spiky facets where forearm sleeve folds into the upper sleeve (self-intersection).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev06_elbow_r_3x_r2c3_elbow_120_side.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "r1c2 elbow 90 | back",
+  "what": "Right elbow back view 60-130: sliver flaps of the sleeve split off along the inner edge (pale shard edges at the outline), matching the left arm.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev07_elbow_r_3x_r1c2_elbow_90_back.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "r3c1 elbow 60 | game",
+  "what": "Right elbow game-view tiles (all 5 poses) are framed on the chest and necklace; the elbow is barely in frame, so the right elbow is not actually reviewed from the game camera. Re-frame.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev08_elbow_r_3x_r3c1_elbow_60_game.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r0c4 raise 140 | front",
+  "what": "Forward raise 140 (and 120) on the left: the capelet crumples at the arm root into a wad of folded, self-intersecting shards with spiky torn edges (front and back views). README claims forward raise 140 is clean at 3x.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev09_shoulder_l_3x_r0c4_raise_140_front.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r3c5 out 90 | game",
+  "what": "Out 90 (inside the allowed range): underside of the left sleeve where it meets the side breaks into a jumble of pale, hard-edged faceted planes; visible in game, front and back views. Not part of the known out 120/140 item.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev10_shoulder_l_3x_r3c5_out_90_game.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r3c1 raise 60 | game",
+  "what": "Pale unpainted patches under the capelet: visible not only in raise 60/90 side views but in the GAME view at raise 60/90, the front view at raise 60, and side views at raise 120/140, across 15 and twist in/out 40.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev11_shoulder_l_3x_r3c1_raise_60_game.jpg",
+  "known_status": "known item, on more poses and views than listed (including the game camera)"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r1c7 out 140 | back",
+  "what": "Out 120/140 hard faceted fold under the arm is also visible from the back (README lists front view only).",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev12_shoulder_l_3x_r1c7_out_140_back.jpg",
+  "known_status": "known item, also in back view"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r4c4 raise 140 | below",
+  "what": "The below row (meant to show the inside of the armpit) is framed on the same spot for every pose and the arm never enters frame even at raise 140 / out 140; the armpit is not actually covered from below. Re-frame before sign-off.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev13_shoulder_l_3x_r4c4_raise_140_below.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r0c8 across 15 | front",
+  "what": "Across 15 front: thin pale shard sliver standing off the sleeve next to the capelet edge.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev14_shoulder_l_3x_r0c8_across_15_front.jpg"
+ },
+ {
+  "page": "shoulder_l_3x.jpg",
+  "tile": "r1c9 back 30 | back",
+  "what": "Back 30 back view: a hard-edged dark angular block (sleeve/coat panel) cuts through the lower shoulder outline with straight polygon edges.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev15_shoulder_l_3x_r1c9_back_30_back.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r0c4 raise 140 | front",
+  "what": "Right forward raise 120/140: capelet bunches into a crumpled collar round the arm root with a curled, torn flap and spiky shards (front and back). Same fault as left; README claims forward raise clean.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev16_shoulder_r_3x_r0c4_raise_140_front.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r0c5 out 90 | front",
+  "what": "Right out 90 (allowed range): pale, hard-edged faceted planes where the sleeve underside meets the side, same as left out 90.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev17_shoulder_r_3x_r0c5_out_90_front.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r1c9 back 30 | back",
+  "what": "Right arm back 30, back view: a pale, unpainted-looking faceted patch with a dark notch at its bottom edge opens behind the right armpit (hard polygon edges, very visible against the dark coat).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev18_shoulder_r_3x_r1c9_back_30_back.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r3c2 raise 90 | game",
+  "what": "Right side pale patches: pale flat faceted panels at the shoulder/collar in the GAME view at raise 60/90 and across 15, in side views at 60/90, and on the sleeve in back view at raise 120/140.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev19_shoulder_r_3x_r3c2_raise_90_game.jpg",
+  "known_status": "known item, on more poses and views than listed (including game camera)"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r3c4 raise 140 | game",
+  "what": "Right shoulder game-view row is framed on the hat brim; the shoulder is hidden behind the brim in every pose, so it is not actually reviewed in the game view. Also raise 140 / out 120-140 bring the sleeve against the brim edge here, a possible brim clip that no other view checks.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev20_shoulder_r_3x_r3c4_raise_140_game.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r4c0 all | below",
+  "what": "Right below row does not show the armpit: same frame in every pose, the arm never appears.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev21_shoulder_r_3x_r4c0_all_below.jpg"
+ },
+ {
+  "page": "shoulder_r_3x.jpg",
+  "tile": "r1c7 out 140 | back",
+  "what": "Out 120/140 fold also visible in back and side views on the right arm, with capelet hem spikes running into the sleeve.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev22_shoulder_r_3x_r1c7_out_140_back.jpg",
+  "known_status": "known item, also in back/side views"
+ },
+ {
+  "page": "grip_3x_staff_right_fist.jpg",
+  "tile": "r0c0 rest (staff in hand) | front",
+  "what": "Rest pose with the staff in the right hand: the fingers curl in the air beside the haft instead of round it (front, back and below views show the haft outside the fist, fingertips floating 1-2 cm off it); inside view shows the fingers almost straight.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev23_grip_3x_staff_right_fist_r0c0_rest_staff_in_hand_front.jpg"
+ },
+ {
+  "page": "grip_3x_staff_right_fist.jpg",
+  "tile": "r1c3 carry | inside",
+  "what": "Carry grip, inside view: the thumb does not reach the haft at all (about 1 cm gap, palm between). Its tip is driven into the palm with a slit/cut where it enters, and below view shows the thumb standing up beside the haft with a faceted pinched tip. README says the thumb reaches the haft; it does not.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev24_grip_3x_staff_right_fist_r1c3_carry_inside.jpg",
+  "known_status": "known item (thumb grip) worse than described: thumb clips into palm and does not touch the haft"
+ },
+ {
+  "page": "grip_3x_staff_right_fist.jpg",
+  "tile": "r1c3 carry | inside",
+  "what": "Carry grip: a skin shard sticks out at the base of the little finger with black void showing between palm and finger (inside view); outside view shows the little finger off the haft with a gap.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev25_grip_3x_staff_right_fist_r1c3_carry_inside.jpg"
+ },
+ {
+  "page": "grip_3x_staff_right_fist.jpg",
+  "tile": "r1c1 carry | back",
+  "what": "Carry back view is fully blocked by the coat (no hand visible), so the back of the grip is unreviewed. Same on the rosary page.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev26_grip_3x_staff_right_fist_r1c1_carry_back.jpg"
+ },
+ {
+  "page": "grip_3x_rosary_left_fist.jpg",
+  "tile": "r1c4 carry | below",
+  "what": "Rosary hand (left) carry: the thumb does not close on the chain; it stands 1-2 cm off with a pinched, faceted tip (below view), and its root shows the same slit as the right hand (inside view).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev27_grip_3x_rosary_left_fist_r1c4_carry_below.jpg"
+ },
+ {
+  "page": "grip_3x_rosary_left_fist.jpg",
+  "tile": "r0c0 rest (rosary drawn) | front",
+  "what": "Rest with rosary drawn: the fingers curl round empty space; the chain hangs at the fingertips/outside the fist instead of in it.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev28_grip_3x_rosary_left_fist_r0c0_rest_rosary_drawn_front.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r0c3 rosary stowed, rest | lside",
+  "what": "Stowed rosary: the cross is buried in the coat at rest (only one arm of it sticks out, lside view) and is fully inside the coat at hip back 20 (l); back view shows the chain ending in a stub where it enters the coat. Same at chest bend/twist, head up, arms out 90, arms up 160. Only hip fwd 30 (l) shows it whole.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev29_stow_page_r0c3_rosary_stowed_rest_lside.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r17c0 staff stowed, arms up 160 | front",
+  "what": "Arms up 160 (staff stowed): open black hole torn across the raised right sleeve at the elbow with a white sliver in it (front); side view shows a long dark blade-like spike rising from the collar through the back of the head and hat brim. Note 160 exceeds the 140 cap, but the page renders it.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev30_stow_page_r17c0_staff_stowed_arms_up_160_front.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r8c4 rosary stowed, arms up 160 | whole front",
+  "what": "Arms up 160 (beyond the 140 cap): both sleeves overlap the hat brim edges in front view and pass beside the brim in side view (brim clip), and the capelet is crumpled into pale torn flaps in back view. Either keep the stow page within the cap or fix.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev31_stow_page_r8c4_rosary_stowed_arms_up_160_whole_front.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r9c5 staff stowed, rest | back",
+  "what": "Black rectangular voids cut into the boot heels in back views (rest, hip fwd 30, other poses).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev32_stow_page_r9c5_staff_stowed_rest_back.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r9c4 staff stowed, all | staff head (by the legs) rows",
+  "what": "The staff head (by the legs) tiles never show the staff: they frame the hem, boots and rosary only, so the lower end of the stowed staff against the coat/legs is unreviewed.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev33_stow_page_r9c4_staff_stowed_all_staff_head_by_the_legs_.jpg"
+ },
+ {
+  "page": "stow_page.jpg",
+  "tile": "r9c10 staff stowed, rest | whole side",
+  "what": "Stowed staff stands about a hand-width off his back on stick-like tabs, reading as a ladder in side view (consistent with the 11.5 cm clearance in stow_check.json).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev34_stow_page_r9c10_staff_stowed_rest_whole_side.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r0c11 fist (empty) | front",
+  "what": "Left fist: the thumb sticks straight out sideways instead of closing over the fingers, its tip crumpled into jagged sliced facets; a pale torn skin shard sits in the palm. Report: stretch x7.7, 173 bad edges. README says fists closed and unchanged/clean.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev35_hands_l_3x_r0c11_fist_empty_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r0c12 thumb curl | front",
+  "what": "Left thumb curl: the thumb collapses into a lump at the base of the palm and a large flat sliced skin flap stands off the palm (front); back view shows the lump bulging out of the wrist; game view shows the torn edge. Stretch x9.9, 242 bad edges.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev36_hands_l_3x_r0c12_thumb_curl_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r0c13 index curl | front",
+  "what": "Index curl: the fingertip separates as a flat floating disc (sliced tip) and the finger loops into a hook; same on the right hand (hands_r index curl front).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev37_hands_l_3x_r0c13_index_curl_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r0c15 ring curl | front",
+  "what": "Single-finger curls (middle, ring, pinky, both hands) bend sideways/backwards into pretzel hooks outside the palm instead of curling into it, with a pinched crease on the pinky. Wrong curl axis.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev38_hands_l_3x_r0c15_ring_curl_front.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "r0c11 fist (empty) | front",
+  "what": "Right fist: thumb sticks out beside the fist rather than over the fingers (front and back); thumb curl game view shows shards at the thumb root.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev39_hands_r_3x_r0c11_fist_empty_front.jpg"
+ },
+ {
+  "page": "hands_r_3x.jpg",
+  "tile": "r1c4 extend 35 | back",
+  "what": "Thumb tip renders as a dark sliced cap (tip cut off) in extend 35 back and roll +80 side on the right hand.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev40_hands_r_3x_r1c4_extend_35_back.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r0c6 side +30 | front",
+  "what": "Wrist side +30 (left) and side -30 (right) barely move the hand (report: wrist 2 deg); the pose does not reach its target, so the side deviation is untested.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev41_hands_l_3x_r0c6_side_30_front.jpg"
+ },
+ {
+  "page": "hands_l_3x.jpg",
+  "tile": "r1c9 roll -80 | back",
+  "what": "Forearm roll +-80 back view: the sleeve near the cuff breaks into crumpled facets and shards (both hands).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev42_hands_l_3x_r1c9_roll_80_back.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "r0c6 toes down 35 | front",
+  "what": "Toes down 35: besides the known hem catch at the heel (back), a flat dark sheared panel floats on the front of the trouser cuff over the boot laces (front view).",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev43_knee_ankle_l_3x_r0c6_toes_down_35_front.jpg",
+  "known_status": "known item (hem/heel at toes down 35) on more views than listed: front view also broken"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "r1c8 roll -15 | back",
+  "what": "Ankle roll +-15, back view: the boot heel breaks into sheared angular plates with a dark wedge between heel and sole (both feet; knee_ankle_r roll 15/-15 back same).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev44_knee_ankle_l_3x_r1c8_roll_15_back.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "r1c4 ankle rest | back",
+  "what": "Black voids at the boot heel at rest (back: dark rectangles at the heel base; side: dark diagonal gap between heel and sole). Both feet, every ankle pose; also visible on stow_page back views.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev45_knee_ankle_l_3x_r1c4_ankle_rest_back.jpg"
+ },
+ {
+  "page": "knee_ankle_r_3x.jpg",
+  "tile": "r0c2 knee 100 | front",
+  "what": "Right knee 60/100 front: a pale, flat unpainted panel (coat lining/backface) shows beside the knee, growing with the bend.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev46_knee_ankle_r_3x_r0c2_knee_100_front.jpg"
+ },
+ {
+  "page": "knee_ankle_l_3x.jpg",
+  "tile": "r1c2 knee 100 | back",
+  "what": "Knee 100 (page sweeps past the 60 cap): lower leg and boot push out through the back of the coat. Out of cap, but the page shows it as tested.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev47_knee_ankle_l_3x_r1c2_knee_100_back.jpg"
+ },
+ {
+  "page": "skull_2x.jpg",
+  "tile": "r1c1 nod 25 | back",
+  "what": "Coat collar at the nape tears open: dark triangular notch holes and jagged stepped edge on the collar back at nod 25 and turn +45; turn -45 crumples the collar into faceted shards. Rest back is smooth apart from mild facets.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev48_skull_2x_r1c1_nod_25_back.jpg"
+ },
+ {
+  "page": "skull_2x.jpg",
+  "tile": "r3c6 tilt -15 | game",
+  "what": "Hat brim front edge has a small sawtooth notch, visible in game camera at tilt -15 and nod 25 (also faint at rest game).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev49_skull_2x_r3c6_tilt_15_game.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "r1c2 bend back 15 | back",
+  "what": "Large pale unpainted/lining-like blotch with jagged edges on the coat back just under the belt at chest bend back 15 (rest back is dark and clean).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev50_trunk_2x_r1c2_bend_back_15_back.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "r1c1 bend fwd 25 | back",
+  "what": "Bend fwd 25 back: coat back breaks into pale faceted planes (upper back and below belt) and the crossing belt strap separates with a pale torn gap at the left buckle.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev51_trunk_2x_r1c1_bend_fwd_25_back.jpg"
+ },
+ {
+  "page": "trunk_2x.jpg",
+  "tile": "r1c4 twist -25 | back",
+  "what": "Twist -25 back: pale faceted shards on the upper back under the capelet and a pale sliver at the left flank.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev52_trunk_2x_r1c4_twist_25_back.jpg"
+ },
+ {
+  "page": "before_after_back.jpg",
+  "tile": "r0c5 arms fwd 90 (NEW) | back",
+  "what": "Arms fwd 90 back: shoulder caps balloon out past the capelet and the capelet back shows pale stretched facets with a crease line down the shoulder blade.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev53_before_after_back_r0c5_arms_fwd_90_new_back.jpg"
+ },
+ {
+  "page": "before_after_front.jpg",
+  "tile": "r1c5 hip fwd 45 (l) (NEW) | front",
+  "what": "Hip fwd 45: the coat opens and a large pale lilac/white lining panel shows between the legs (faint at rest, bright here).",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev54_before_after_front_r1c5_hip_fwd_45_l_new_front.jpg"
+ },
+ {
+  "page": "before_after_front.jpg",
+  "tile": "r0c7 arms up 140 (NEW) | front",
+  "what": "Arms up 140 tiles crop the hands off the top of the frame on front/back/game, so the wrist/hand at this pose is never shown.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev55_before_after_front_r0c7_arms_up_140_new_front.jpg"
+ },
+ {
+  "page": "skirt_r_leg.jpg",
+  "tile": "r4c1 fwd 30 (right hip, within cap) | game",
+  "what": "A detached triangular piece of coat hem floats loose beside the right boot in game view at hip fwd 30 (in cap), fwd 45, fwd 60 and out 25; absent at rest. A hem island is weighted to a different bone than the panel it belongs to.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev56_skirt_r_leg_r4c1_fwd_30_right_hip_within_cap_game.jpg"
+ },
+ {
+  "page": "skirt_r_leg.jpg",
+  "tile": "r1c4 back 25 (right hip; cap 20) | back",
+  "what": "Coat back panel splits along a hard stepped vertical seam with an offset rectangular slab (pale edge) at right hip back 25 and 35. Cap is 20, but the step already reads as a cut at 25; check at 20.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev57_skirt_r_leg_r1c4_back_25_right_hip_cap_20_back.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg",
+  "tile": "r1c8 squat | back",
+  "what": "Squat and kneel (clip-driven poses): buttocks and thighs push through the coat back, leaving pale blotchy facets and lilac lining showing through the panel; kneel reports max edge x12.7 (171 edges). The front view shows the thighs breaking out of the coat flaps.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev58_skirt_l_leg_r1c8_squat_back.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg",
+  "tile": "r2c9 kneel (r knee down) | rside",
+  "what": "Kneel side: raised thigh punches through the coat front, coat panel rips into a tube around the thigh with jagged lining edges.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev59_skirt_l_leg_r2c9_kneel_r_knee_down_rside.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg",
+  "tile": "r0c3 fwd 60 (beyond cap 30) | front",
+  "what": "Beyond-cap hip fwd 45/60: coat front panel is glued to the thigh and stretched into a sock-like tube (max edge x5.7 to x13). Only matters if any clip exceeds the 30 cap.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev60_skirt_l_leg_r0c3_fwd_60_beyond_cap_30_front.jpg"
+ },
+ {
+  "page": "skirt_l_leg.jpg",
+  "tile": "r1c5 back 35 (beyond cap 20) | back",
+  "what": "Beyond-cap hip back 35: dark jagged cut-out on the left coat back panel where the leg pushes through.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev61_skirt_l_leg_r1c5_back_35_beyond_cap_20_back.jpg"
+ },
+ {
+  "page": "isaac_necklace_ingame.mp4",
+  "tile": "in-game frames t=4.5 s, 7.5 s, 10.5 s (staff held low, rosary hand at chest) | game camera",
+  "what": "In game the staff runs diagonally from behind the shoulder to in front of the hip, crossing through the torso, and the far sleeve swells into a round sack-like lump behind the shoulder; the visible hand at the chest is splayed open (no rosary grip readable).",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev_mp4_t7.5_t10.5_staff_through_torso_sleeve_sack.jpg"
+ },
+ {
+  "page": "93_necklace.jpg",
+  "tile": "r0c8 both overhead | front",
+  "what": "Both arms overhead: the coat panel over his left ribs is stretched into a smeared grey translucent-looking sheet across the rib cage (max edge x4.0, 135 edges), and the left sleeve root crumples into torn flaps with a dark pinched pocket.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev63_93_necklace_r0c8_both_overhead_front.jpg"
+ },
+ {
+  "page": "93_necklace.jpg",
+  "tile": "r1c8 both overhead | back",
+  "what": "Capelet back breaks into pale blocky faceted planes at both overhead and bend fwd 50 (back view); faceting is far stronger than at rest.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev64_93_necklace_r1c8_both_overhead_back.jpg"
+ },
+ {
+  "page": "14_spring_necklace_c_1.jpg",
+  "tile": "r0c1 swing fwd 30 | front",
+  "what": "Necklace swing fwd 30: the cross swings into the chest and vanishes inside the body; only the bail and a faint cross-shaped skin print remain (side view shows no cross at all). README says the cross stays on his chest. Same on 15_spring_necklace_c_2.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev65_14_spring_necklace_c_1_r0c1_swing_fwd_30_front.jpg"
+ },
+ {
+  "page": "15_spring_necklace_c_2.jpg",
+  "tile": "r0c3 swing side 25 / -25 | front",
+  "what": "A blurred duplicate cross is baked into the chest skin texture at the rest position, so when the cross swings aside (side +-25, fwd 30) a ghost cross shows on the skin next to the real one.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev66_15_spring_necklace_c_2_r0c3_swing_side_25_25_front.jpg"
+ },
+ {
+  "page": "95_capsarm_l.jpg",
+  "tile": "r0c1 raise 140 (left) | front",
+  "what": "At raise 140, out 140 and across 15 the left coat front over the ribs stretches into a smeared, semi-transparent-looking grey sheet with white streaks (max edge x3.9/x4.0, 93 edges); torn pale flaps at the armpit. Not visible in the 3x shoulder crops because they are framed on the joint.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev67_95_capsarm_l_r0c1_raise_140_left_front.jpg"
+ },
+ {
+  "page": "95_capsarm_l.jpg",
+  "tile": "r2c1 raise 140 (left) | side",
+  "what": "Raise 140 side: pale torn slits all along the left sleeve and the coat side under the arm shatters into dark faceted shards.",
+  "severity": "reject",
+  "known": true,
+  "evidence": "ev68_95_capsarm_l_r2c1_raise_140_left_side.jpg",
+  "known_status": "worse: README lists only small slits at rest"
+ },
+ {
+  "page": "97_capsarm_r.jpg",
+  "tile": "r0c5 elbow 130 (right, staff in hand) | front",
+  "what": "Elbow 130 holding the staff: the haft passes straight through the hat brim on his right side. Cross-check: front view puts the haft about 90 px from the head centre inside the brim span, side view puts it at head-centre depth, and game view shows it vanishing under the brim edge.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev69_97_capsarm_r_r0c5_elbow_130_right_staff_in_hand_front.jpg"
+ },
+ {
+  "page": "99_zz_combined.jpg",
+  "tile": "r3c7 twist + reach (staff in right hand) | game",
+  "what": "Twist + reach: the staff haft runs through the hat brim and into the head. In game view it disappears under the brim edge; front and back views both show it crossing inside the brim span at head depth.",
+  "severity": "reject",
+  "known": false,
+  "evidence": "ev70_99_zz_combined_r3c7_twist_reach_staff_in_right_hand_game.jpg"
+ },
+ {
+  "page": "99_zz_combined.jpg",
+  "tile": "r0c5 elbows 140 (beyond 130 cap) | front",
+  "what": "Elbows 140 (beyond cap): staff over the shoulder grazes/passes the hat brim; max edge x7.0, 65 edges. Combined sheet sweeps past the elbow cap.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev71_99_zz_combined_r0c5_elbows_140_beyond_130_cap_front.jpg"
+ },
+ {
+  "page": "92_shoulderz_r.jpg",
+  "tile": "r0c4 fwd 140 (right) | front",
+  "what": "Right fwd 140: the upper sleeve meets the hat brim edge (front view the brim tip touches the sleeve top with a torn fold; game view the brim edge butts into the arm). This confirms the brim contact suspected on shoulder_r_3x game row; at least grazing, likely a slight clip.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev72_92_shoulderz_r_r0c4_fwd_140_right_front.jpg"
+ },
+ {
+  "page": "94_robe_l.jpg",
+  "tile": "r3c0 all poses | lside",
+  "what": "Coverage gap: on 94_robe_l the lside row is a pixel duplicate of the rside row (mean abs diff 0.4/255 across all 7 columns), so the left side of the robe is never shown on this sheet.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev73_94_robe_l_r3c0_all_poses_lside.jpg"
+ },
+ {
+  "page": "94_robe_r.jpg",
+  "tile": "r1c6 halfsquat | back",
+  "what": "Halfsquat back: the coat back panel shows blotchy faceted light/dark patches where the buttocks press through (max edge x5.6, 86 edges). This is the milder form of the squat/kneel fault.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev74_94_robe_r_r1c6_halfsquat_back.jpg"
+ },
+ {
+  "page": "90_wrist_l.jpg",
+  "tile": "r1c0 rest (all wrist poses) | back",
+  "what": "Black triangular hole in the left sleeve cuff, open to the void, visible at rest and in every wrist pose (back and front views). Probably another unfilled Tripo hole, but the README lists only the elbow notch and the sleeve-side slits.",
+  "severity": "minor",
+  "known": false,
+  "evidence": "ev75_90_wrist_l_r1c0_rest_all_wrist_poses_back.jpg"
+ },
+ {
+  "page": "elbow_r_3x.jpg",
+  "tile": "r0c0 rest | front",
+  "what": "Right elbow black notch at rest, front and back: present as listed.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "ev76_elbow_r_3x_r0c0_rest_front.jpg",
+  "known_status": "known, confirmed, not worse"
+ },
+ {
+  "page": "skirt_r_leg.jpg",
+  "tile": "r0c1 fwd 30 (right hip) | front",
+  "what": "Coat front over the right knee creases and tears at hip fwd 30: present as listed.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "ev77_skirt_r_leg_r0c1_fwd_30_right_hip_front.jpg",
+  "known_status": "known, confirmed, not worse"
+ },
+ {
+  "page": "knee_ankle_r_3x.jpg",
+  "tile": "r1c6 toes down 35 | back",
+  "what": "Hem catching the heel at toes down 35: present as listed (front-view breakage on the left foot is filed separately as worse).",
+  "severity": "minor",
+  "known": true,
+  "evidence": "ev78_knee_ankle_r_3x_r1c6_toes_down_35_back.jpg",
+  "known_status": "known, confirmed"
+ },
+ {
+  "page": "92_shoulderz_l.jpg",
+  "tile": "r2c0 rest (staff in hand) | side",
+  "what": "Empty staff loops stand well off the back on their tabs whenever the staff is in hand; seen on every side view of every sheet.",
+  "severity": "minor",
+  "known": true,
+  "evidence": "ev79_92_shoulderz_l_r2c0_rest_staff_in_hand_side.jpg",
+  "known_status": "known, confirmed, not worse"
+ }
+]
