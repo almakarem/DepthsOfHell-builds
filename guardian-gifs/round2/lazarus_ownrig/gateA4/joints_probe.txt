@@ -1,0 +1,104 @@
+JP rest                                     humerus-forearm.l 194, forearm-chest.l 0, propl 0 []   
+JP l hang 90                                humerus-forearm.l 157, forearm-chest.l 0, propl 0 []   
+JP l hang 100                               humerus-forearm.l 178, forearm-chest.l 0, propl 0 []   
+JP l hang 110                               humerus-forearm.l 191, forearm-chest.l 0, propl 0 []   
+JP l hang 120                               humerus-forearm.l 209, forearm-chest.l 0, propl 0 []   
+JP l hang 135                               humerus-forearm.l 240, forearm-chest.l 0, propl 0 []   
+JP l hang 145                               humerus-forearm.l 449, forearm-chest.l 1, propl 16 [('chest', 16)]   
+JP l fwd20 120                              humerus-forearm.l 207, forearm-chest.l 0, propl 0 []   
+JP l fwd20 135                              humerus-forearm.l 224, forearm-chest.l 0, propl 0 []   
+JP l fwd20 145                              humerus-forearm.l 438, forearm-chest.l 0, propl 66 [('chest', 66)]   
+JP l out20 120                              humerus-forearm.l 207, forearm-chest.l 0, propl 0 []   
+JP l out20 135                              humerus-forearm.l 237, forearm-chest.l 0, propl 0 []   
+JP l out20 145                              humerus-forearm.l 438, forearm-chest.l 0, propl 151 [('chest', 109), ('shoulder.l', 42)]   
+JP l hang swung35 120                       humerus-forearm.l 206, forearm-chest.l 0, propl 0 []   
+JP l hang swung35 135                       humerus-forearm.l 227, forearm-chest.l 0, propl 0 []   
+JP l rest-arm 135                           humerus-forearm.l 239, forearm-chest.l 0, propl 0 []   
+JP rest                                     humerus-forearm.r 192, forearm-chest.r 0, propr 0 []   
+JP r hang 90                                humerus-forearm.r 154, forearm-chest.r 0, propr 0 []   
+JP r hang 100                               humerus-forearm.r 183, forearm-chest.r 0, propr 0 []   
+JP r hang 110                               humerus-forearm.r 200, forearm-chest.r 0, propr 0 []   
+JP r hang 120                               humerus-forearm.r 220, forearm-chest.r 0, propr 0 []   
+JP r hang 135                               humerus-forearm.r 301, forearm-chest.r 33, propr 0 []   
+JP r hang 145                               humerus-forearm.r 511, forearm-chest.r 5, propr 227 [('chest', 227)]   
+JP r fwd20 120                              humerus-forearm.r 221, forearm-chest.r 0, propr 0 []   
+JP r fwd20 135                              humerus-forearm.r 296, forearm-chest.r 0, propr 0 []   
+JP r fwd20 145                              humerus-forearm.r 515, forearm-chest.r 12, propr 121 [('chest', 121)]   
+JP r out20 120                              humerus-forearm.r 222, forearm-chest.r 0, propr 24 [('head', 24)]   
+JP r out20 135                              humerus-forearm.r 300, forearm-chest.r 0, propr 0 []   
+JP r out20 145                              humerus-forearm.r 511, forearm-chest.r 2, propr 367 [('chest', 307), ('shoulder.r', 60)]   
+JP r hang swung35 120                       humerus-forearm.r 216, forearm-chest.r 0, propr 89 [('head', 89)]   
+JP r hang swung35 135                       humerus-forearm.r 272, forearm-chest.r 0, propr 0 []   
+JP r rest-arm 135                           humerus-forearm.r 303, forearm-chest.r 0, propr 0 []   
+JP l across 30                              rope-arm.l 0, humerus-chest.l 0, forearm-chest.l 0   
+JP r across 30                              rope-arm.r 0, humerus-chest.r 24, forearm-chest.r 0   
+JP both across 30                           rope-arm.l 0, rope-arm.r 0   
+JP l across 40                              rope-arm.l 0, humerus-chest.l 51, forearm-chest.l 0   
+JP r across 40                              rope-arm.r 0, humerus-chest.r 45, forearm-chest.r 0   
+JP both across 40                           rope-arm.l 0, rope-arm.r 0   
+JP l across 50                              rope-arm.l 88, humerus-chest.l 144, forearm-chest.l 0   
+JP r across 50                              rope-arm.r 3, humerus-chest.r 104, forearm-chest.r 0   
+JP both across 50                           rope-arm.l 88, rope-arm.r 3   
+JP l across 60                              rope-arm.l 103, humerus-chest.l 250, forearm-chest.l 0   
+JP r across 60                              rope-arm.r 73, humerus-chest.r 239, forearm-chest.r 0   
+JP both across 60                           rope-arm.l 103, rope-arm.r 73   
+JP rest                                     femur-tibia.l 0, patella-femur.l 48, patella-tibia.l 0   
+JP l knee 30                                femur-tibia.l 0, patella-femur.l 42, patella-tibia.l 0   
+JP l knee 60                                femur-tibia.l 0, patella-femur.l 36, patella-tibia.l 0   
+JP l knee 90                                femur-tibia.l 0, patella-femur.l 39, patella-tibia.l 0   
+JP l knee 100                               femur-tibia.l 0, patella-femur.l 41, patella-tibia.l 0   
+JP l knee 110                               femur-tibia.l 0, patella-femur.l 45, patella-tibia.l 0   
+JP l knee 120                               femur-tibia.l 0, patella-femur.l 47, patella-tibia.l 0   
+JP l knee 130                               femur-tibia.l 0, patella-femur.l 53, patella-tibia.l 0   
+JP rest                                     femur-tibia.r 0, patella-femur.r 48, patella-tibia.r 0   
+JP r knee 30                                femur-tibia.r 0, patella-femur.r 42, patella-tibia.r 0   
+JP r knee 60                                femur-tibia.r 0, patella-femur.r 36, patella-tibia.r 0   
+JP r knee 90                                femur-tibia.r 0, patella-femur.r 39, patella-tibia.r 0   
+JP r knee 100                               femur-tibia.r 0, patella-femur.r 41, patella-tibia.r 0   
+JP r knee 110                               femur-tibia.r 0, patella-femur.r 45, patella-tibia.r 0   
+JP r knee 120                               femur-tibia.r 0, patella-femur.r 47, patella-tibia.r 0   
+JP r knee 130                               femur-tibia.r 0, patella-femur.r 53, patella-tibia.r 0   
+JP l rest                                   humerus-girdle.l 0, humerus-chest.l 21, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP l fwd 90                                 humerus-girdle.l 39, humerus-chest.l 0, girdle-chest.l 76, girdle-head.l 0, propl 0 []   
+JP l fwd 110                                humerus-girdle.l 73, humerus-chest.l 0, girdle-chest.l 51, girdle-head.l 0, propl 0 []   
+JP l fwd 120                                humerus-girdle.l 69, humerus-chest.l 0, girdle-chest.l 28, girdle-head.l 0, propl 0 []   
+JP l fwd 130                                humerus-girdle.l 54, humerus-chest.l 0, girdle-chest.l 23, girdle-head.l 0, propl 0 []   
+JP l fwd 140                                humerus-girdle.l 49, humerus-chest.l 0, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP l fwd 150                                humerus-girdle.l 52, humerus-chest.l 0, girdle-chest.l 20, girdle-head.l 0, propl 0 []   
+JP l fwd 160                                humerus-girdle.l 72, humerus-chest.l 0, girdle-chest.l 16, girdle-head.l 0, propl 0 []   
+JP l out 90                                 humerus-girdle.l 51, humerus-chest.l 0, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP l out 110                                humerus-girdle.l 48, humerus-chest.l 0, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP l out 120                                humerus-girdle.l 49, humerus-chest.l 0, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP l out 130                                humerus-girdle.l 50, humerus-chest.l 0, girdle-chest.l 18, girdle-head.l 0, propl 0 []   
+JP l out 140                                humerus-girdle.l 52, humerus-chest.l 0, girdle-chest.l 16, girdle-head.l 0, propl 0 []   
+JP l out 150                                humerus-girdle.l 51, humerus-chest.l 0, girdle-chest.l 14, girdle-head.l 0, propl 0 []   
+JP l out 160                                humerus-girdle.l 65, humerus-chest.l 0, girdle-chest.l 14, girdle-head.l 0, propl 0 []   
+JP l across 30                              humerus-girdle.l 24, humerus-chest.l 0, girdle-chest.l 76, girdle-head.l 0, propl 0 [], rope-arm.l 0   
+JP l across 50                              humerus-girdle.l 43, humerus-chest.l 144, girdle-chest.l 55, girdle-head.l 0, propl 0 [], rope-arm.l 88   
+JP l back 35                                humerus-girdle.l 17, humerus-chest.l 49, girdle-chest.l 22, girdle-head.l 0, propl 0 []   
+JP r rest                                   humerus-girdle.r 0, humerus-chest.r 21, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r fwd 90                                 humerus-girdle.r 39, humerus-chest.r 0, girdle-chest.r 50, girdle-head.r 0, propr 0 []   
+JP r fwd 110                                humerus-girdle.r 69, humerus-chest.r 0, girdle-chest.r 27, girdle-head.r 0, propr 0 []   
+JP r fwd 120                                humerus-girdle.r 69, humerus-chest.r 0, girdle-chest.r 4, girdle-head.r 0, propr 0 []   
+JP r fwd 130                                humerus-girdle.r 54, humerus-chest.r 0, girdle-chest.r 1, girdle-head.r 0, propr 0 []   
+JP r fwd 140                                humerus-girdle.r 49, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r fwd 150                                humerus-girdle.r 52, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r fwd 160                                humerus-girdle.r 72, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 90                                 humerus-girdle.r 51, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 110                                humerus-girdle.r 48, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 120                                humerus-girdle.r 49, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 130                                humerus-girdle.r 50, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 140                                humerus-girdle.r 52, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 150                                humerus-girdle.r 51, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r out 160                                humerus-girdle.r 65, humerus-chest.r 0, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP r across 30                              humerus-girdle.r 24, humerus-chest.r 24, girdle-chest.r 50, girdle-head.r 0, propr 0 [], rope-arm.r 0   
+JP r across 50                              humerus-girdle.r 38, humerus-chest.r 104, girdle-chest.r 27, girdle-head.r 0, propr 0 [], rope-arm.r 3   
+JP r back 35                                humerus-girdle.r 17, humerus-chest.r 49, girdle-chest.r 0, girdle-head.r 0, propr 0 []   
+JP A3 l fwd 60                                 humerus-chest.l 40   
+JP A3 l fwd 90                                 humerus-chest.l 77   
+JP A3 l fwd 120                                humerus-chest.l 109   
+JP A3 l fwd 150                                humerus-chest.l 142   
+JP A3 l out 60                                 humerus-chest.l 52   
+JP A3 l out 90                                 humerus-chest.l 73   
+JP A3 l out 120                                humerus-chest.l 103   
+JP A3 l out 150                                humerus-chest.l 142   
