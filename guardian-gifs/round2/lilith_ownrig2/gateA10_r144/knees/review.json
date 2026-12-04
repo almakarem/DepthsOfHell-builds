@@ -1,0 +1,34 @@
+{
+  "tiles_checked": 171,
+  "rows_checked": 57,
+  "pages_checked": 12,
+  "summary": "No clear knee/thigh-through-cloth in front or side views. One plausible poke-through in game view (twigs 67, left). Recurring small hole or shard with white specular sliver on the upper robe (right hip) in R game views. Some uncertain cases below.",
+  "problems": [
+    {"page": "kneesL_rows25.jpg", "clip": "lilith_twigs", "frame": 67, "view": "game", "verdict": "through", "confidence": "plausible",
+     "what": "A rounded skin shape sticks out past the right side of the robe at knee/lower-thigh height (page ~x1170-1200, y175-235). The dark robe continues well below it, so it is not below the hem. Most likely her left knee pushing out through the robe's side or back. Caveat: it could be her free hand hanging at her side; I could not tell which from this crop."},
+    {"page": "kneesR_rows10.jpg", "clip": "lilith_run", "frame": 14, "view": "game", "verdict": "shard",
+     "what": "A small torn hole on the upper purple robe near the right hip (tile ~x180-210, y100-130 at 1x), with a bright white sliver flaring out of it, plus a faint white streak lower right of it near the charm. Looks like a stretched sliver or backface specular, not skin."},
+    {"page": "kneesR_rows10.jpg", "clip": "lilith_death", "frame": 54, "view": "game", "verdict": "shard",
+     "what": "Same white sliver at the same hole on the upper robe near the right hip, plus a faint white streak near the charm."},
+    {"page": "kneesR_rows15.jpg", "clip": "lilith_walk", "frame": 13, "view": "game", "verdict": "shard",
+     "what": "Same white sliver at the hip hole (weaker here)."},
+    {"page": "kneesR_rows15.jpg", "clip": "lilith_walk", "frame": 16, "view": "game", "verdict": "shard",
+     "what": "Same white sliver at the hip hole, clearly visible, plus a faint white streak near the charm."},
+    {"page": "kneesR_rows15.jpg", "clip": "lilith_death", "frame": 92, "view": "side", "verdict": "ok-note",
+     "what": "Collapsing pose. The back of the robe has ridden up, so the whole thigh and buttock show below its hem. That reads as lifted cloth, not penetration. A dark robe panel wraps diagonally across the front of the thigh and knee; I could not confirm whether it intersects the leg. Several thin loose cloth slivers float off to the left of the body (tile left side, mid-height)."},
+    {"page": "kneesR_rows05.jpg", "clip": "lilith_ashstep_in", "frame": 5, "view": "game", "verdict": "ok-note",
+     "what": "A small skin bulge (the knee) shows at the left silhouette edge of the dark robe, about 40-60px of the 840px zoom above the jagged hem tips. It is probably in a gap between torn panels, but it is borderline: it could be the knee just poking past the robe edge."},
+    {"page": "kneesR_rows20.jpg", "clip": "lilith_ashstep", "frame": 50, "view": "game", "verdict": "ok-note",
+     "what": "Same borderline knee bulge at the left silhouette edge of the dark robe as ashstep_in 5. Probably a panel gap, not confirmed."},
+    {"page": "kneesL_rows05.jpg", "clip": "lilith_brew", "frame": 70, "view": "lside", "verdict": "ok-note",
+     "what": "The far leg at the lower right shows skin under a stair-stepped, square-notched edge of the dark robe. It most likely just ends at the torn hem, but the boxy steps look unlike the other tears, so the cloth may be cutting into the leg there. A glow from the under-skirt also bleeds onto the dark robe next to it."},
+    {"page": "kneesL_rows05.jpg", "clip": "lilith_pyre", "frame": 37, "view": "lside", "verdict": "ok-note",
+     "what": "Same stair-stepped dark-robe edge over the far leg at the lower right as brew 70. Probably the torn hem; low confidence."},
+    {"page": "kneesR_rows05.jpg", "clip": "lilith_ashstep_in", "frame": 5, "view": "front", "verdict": "ok-note",
+     "what": "The pale under-skirt shows a hard horizontal crease or lip above the knees (tile left, about 1/3 down). It is a cloth fold, with no skin through it. Same in ashstep_in 8 and ashstep 47/50 front (R)."}
+  ],
+  "not_judgeable": [
+    "kneesL_rows15.jpg lilith_death frame 121 (all three views): she is lying down and the framing does not show the left knee area clearly. Only robe, props and an arm are visible; no clipping seen.",
+    "Game views are often too dark at the lower dark-robe layer to see subtle intersections."
+  ]
+}
