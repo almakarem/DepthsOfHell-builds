@@ -1,0 +1,19 @@
+Rig identity: build r185 (tripo-rigs c483b06) vs build r193 (tripo-rigs 585a20f), both glbs loaded in Blender.
+- BONES: all 86 bones' rest matrices, heads and tails equal. Armature extras (caps, switches) equal.
+- MESH lilith: 42280 vertices, every position equal (max diff 0.0), every vertex's group weights equal ("weights identical True"), same groups, UVs equal.
+- FACESETS: the 54233 faces compared order-free (vertex indices, UVs, material) are identical.
+  The "topology same False / LOOPDIFF" lines only mean the faces are written in a different order in the file
+  (the same code with the new paint switched off, LIL_PIT_IN=off, also gives a different order from r185); no face changed.
+- IMG: only the colour atlas changed (49101 of 4.19 M texels). Sampled at face centres, 696 of the 707 changed faces lie in the paint ellipsoid round the right armhole; the other 11 change by at most 6/255 (JPEG re-encode noise). The inner lining, normal map and hand textures are equal.
+So the clips (lilith-clips c0e66c2) need no re-bake: the bones and weights they were baked on are unchanged.
+
+BONES same: True 86
+ARM extras same: True
+MESH Icosphere nv 42 42 co max diff 0.0 weights identical True groups same True topology same True fv diff 0 uv max diff 0.0 mats True
+MESH lilith nv 42280 42280 co max diff 0.0 weights identical True groups same True topology same False fv diff 3565 uv max diff 0.0 mats True
+IMG lilith_Color (2048, 2048, 4) texels changed >2/255: 49101 max 0.275
+IMG lilith_inner (512, 512, 4) texels changed >2/255: 0 max 0.0
+IMG lilith_Normal (2048, 2048, 4) texels changed >2/255: 0 max 0.0
+IMG malakar_hands (512, 512, 4) texels changed >2/255: 0 max 0.0
+LOOPDIFF 3565 loops; referenced vertices same position (max diff) 0.36140191555023193 same weights False
+FACESETS equal: True 54233 54233 diff count 0
