@@ -1,0 +1,27 @@
+clip lazarus_idle 3.20 s loop
+clip lazarus_walk 1.10 s loop
+clip lazarus_run 0.72 s loop
+stance: lazarus_roar {'shifted': 0, 'plants_l': 2, 'steps_l': 2, 'steps_r': 2}, 0 frames kept unlocked at a cap
+clip lazarus_roar 2.20 s 
+stance: lazarus_death {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+deathplant: feet planted from frame 34, hips down at frame 106; worst ball miss before 13.4 cm; carried up to 162 cm
+clip lazarus_death 2.20 s 
+stance: lazarus_hit {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip lazarus_hit 0.45 s 
+stance: lazarus_block {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip lazarus_block 0.60 s 
+clip lazarus_brace 1.00 s loop
+clip lazarus_rise 2.60 s 
+stance: lazarus_chop {'shifted': 0, 'plants_l': 2, 'steps_l': 2, 'steps_r': 2}, 0 frames kept unlocked at a cap
+clip lazarus_chop 1.60 s 
+clip lazarus_guard 1.60 s loop
+clip lazarus_charge 0.60 s loop
+stance: lazarus_toss {'shifted': 0, 'plants_l': 2, 'steps_l': 2, 'steps_r': 2}, 0 frames kept unlocked at a cap
+clip lazarus_toss 1.50 s 
+stance: lazarus_roots {'shifted': 17, 'plants_l': 2, 'steps_l': 2, 'steps_r': 1}, 0 frames kept unlocked at a cap
+clip lazarus_roots 1.60 s 
+clip lazarus_burrow 1.40 s 
+clip lazarus_emerge 1.40 s 
+stance: lazarus_graves {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip lazarus_graves 2.00 s 
+clip lazarus_whirl 0.90 s loop
