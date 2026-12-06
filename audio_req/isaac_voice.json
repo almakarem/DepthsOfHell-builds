@@ -1,0 +1,412 @@
+{
+ "_comment": "Request for ElevenLabs takes of Isaac Blackthorn (Depths of Hell, tripo-rigs-isaac gate B). Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. Isaac has NO recorded efforts (no assets/audio/vox_isaac_*) and NO shouts (data/mobs.json isaac has no \"shouts\"): his clips' grunt/roar/breath/death moments are silent until these exist (data/guardian_sounds.json guardians.isaac).",
+ "voice": "isaac",
+ "voice_id": "YJPHo73PtQWfy4O1MX0q",
+ "voice_id_from": "data/voice_cast.json voices.isaac = \"=guardian_male\" -> guardian_male",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/YJPHo73PtQWfy4O1MX0q?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.isaac",
+  "settings": {
+   "pitch": 0.97,
+   "formant": "preserved",
+   "chain": "aecho=0.8:0.7:180|360:0.3|0.2"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'isaac'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.97:formant=preserved,aecho=0.8:0.7:180|360:0.3|0.2,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.97:formant=preserved,aecho=0.8:0.7:180|360:0.3|0.2,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_isaac_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.97:formant=preserved,aecho=0.8:0.7:180|360:0.3|0.2",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json isaac.shouts.<key> with one line per take (the same text repeated) so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap (the clip_events test checks every shout is recorded). Efforts: then set data/guardian_sounds.json guardians.isaac kits to [\"light\", \"voice\"] and drop its silent grunt/roar/breath entries. Godot re-import after.",
+ "items": [
+  {
+   "key": "sunburst",
+   "base": "voice_isaac_shout_sunburst",
+   "kind": "shout",
+   "text": "Behold the light!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_sunburst_0.mp3",
+    "assets/audio/voice_isaac_shout_sunburst_1.mp3",
+    "assets/audio/voice_isaac_shout_sunburst_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_sunburst"
+  },
+  {
+   "key": "pages",
+   "base": "voice_isaac_shout_pages",
+   "kind": "shout",
+   "text": "Read your sins!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_pages_0.mp3",
+    "assets/audio/voice_isaac_shout_pages_1.mp3",
+    "assets/audio/voice_isaac_shout_pages_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_pages"
+  },
+  {
+   "key": "sermon",
+   "base": "voice_isaac_shout_sermon",
+   "kind": "shout",
+   "text": "Hear me, brothers!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_sermon_0.mp3",
+    "assets/audio/voice_isaac_shout_sermon_1.mp3",
+    "assets/audio/voice_isaac_shout_sermon_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_sermon"
+  },
+  {
+   "key": "ring",
+   "base": "voice_isaac_shout_ring",
+   "kind": "shout",
+   "text": "Kneel in the fire!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_ring_0.mp3",
+    "assets/audio/voice_isaac_shout_ring_1.mp3",
+    "assets/audio/voice_isaac_shout_ring_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_ring"
+  },
+  {
+   "key": "brimstone",
+   "base": "voice_isaac_shout_brimstone",
+   "kind": "shout",
+   "text": "Brimstone, fall!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_brimstone_0.mp3",
+    "assets/audio/voice_isaac_shout_brimstone_1.mp3",
+    "assets/audio/voice_isaac_shout_brimstone_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_brimstone"
+  },
+  {
+   "key": "rapture",
+   "base": "voice_isaac_shout_rapture",
+   "kind": "shout",
+   "text": "I am taken up!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_rapture_0.mp3",
+    "assets/audio/voice_isaac_shout_rapture_1.mp3",
+    "assets/audio/voice_isaac_shout_rapture_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_rapture"
+  },
+  {
+   "key": "ray",
+   "base": "voice_isaac_shout_ray",
+   "kind": "shout",
+   "text": "The Watchman sees you!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_ray_0.mp3",
+    "assets/audio/voice_isaac_shout_ray_1.mp3",
+    "assets/audio/voice_isaac_shout_ray_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "isaac_ray"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_isaac_shout_enrage",
+   "kind": "shout",
+   "text": "You will burn for him!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_isaac_shout_enrage_0.mp3",
+    "assets/audio/voice_isaac_shout_enrage_1.mp3",
+    "assets/audio/voice_isaac_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (Enemy._shout('enrage'))"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_isaac_grunt",
+   "kind": "effort",
+   "text": "[short hard grunt of effort] Hrgh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_sunburst / isaac_ring / isaac_brimstone at the hit frame (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_isaac_grunt",
+   "kind": "effort",
+   "text": "[grunts, swinging something heavy] Hah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_sunburst / isaac_ring / isaac_brimstone at the hit frame (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_isaac_grunt",
+   "kind": "effort",
+   "text": "[strained grunt, lifting a great weight] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_sunburst / isaac_ring / isaac_brimstone at the hit frame (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_isaac_grunt",
+   "kind": "effort",
+   "text": "[grunts] Hrah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_sunburst / isaac_ring / isaac_brimstone at the hit frame (guardian_events grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_isaac_hurt",
+   "kind": "effort",
+   "text": "[grunts in pain] Agh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_isaac_hurt",
+   "kind": "effort",
+   "text": "[sharp pained grunt through clenched teeth] Ngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_isaac_hurt",
+   "kind": "effort",
+   "text": "[struck hard, winded] Ughh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "isaac_hit (hit:grunt)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_isaac_roar",
+   "kind": "effort",
+   "text": "[roars in fury, long and raw] RAAAAAAAAGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "isaac_roar 0.72-1.8 s"
+  },
+  {
+   "key": "roar",
+   "base": "vox_isaac_roar",
+   "kind": "effort",
+   "text": "[bellows a furious war cry] HRAAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "isaac_roar 0.72-1.8 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_isaac_breath",
+   "kind": "effort",
+   "text": "[one short heavy breath out] Hhh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "isaac_idle (0.2, 0.7), isaac_death 0.75"
+  },
+  {
+   "key": "breath",
+   "base": "vox_isaac_breath",
+   "kind": "effort",
+   "text": "[slow strained breath out through the nose] Hmmhh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "isaac_idle (0.2, 0.7), isaac_death 0.75"
+  },
+  {
+   "key": "death",
+   "base": "vox_isaac_death",
+   "kind": "effort",
+   "text": "[dying, a long strangled groan of pain] Aaaghhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "isaac_death cry 0.67 s (death:grunt)"
+  },
+  {
+   "key": "death",
+   "base": "vox_isaac_death",
+   "kind": "effort",
+   "text": "[choking out a last cry as the strength leaves] Nnngaaah...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "isaac_death cry 0.67 s (death:grunt)"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_isaac_last_breath",
+   "kind": "effort",
+   "text": "[one last long weak breath out, fading to nothing] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_isaac_last_breath.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "isaac_death (death:breath)"
+  }
+ ],
+ "totals": {
+  "takes": 38,
+  "characters": 992
+ },
+ "gaps": {
+  "_comment": "What Isaac lacks, against data/guardian_sounds.json (kits light/heavy/voice) and the moments in data/guardian_events/isaac.json (tripo-rigs-isaac gate B). Foley gaps are listed for the sound designer; this file asks only for the voice.",
+  "voice": "everything: no vox_isaac_* efforts (grunt, hurt, roar, breath, death, last_breath) and no shouts in mobs.json (only voice_isaac_bark, voice_death_isaac_back*, voice_death_wake_isaac_*). Until then guardians.isaac keeps grunt/roar/breath silent.",
+  "foley": [
+   "steps: no booted, robed step. He wears heavy boots under a long coat; the light kit's step is bare feet, so for now gd_step_heavy (an armoured body) is played 4 dB softer. Wanted: gd_step_boot (4 takes) and a coat swish under it.",
+   "cast: the light kit leaves \"cast\" silent (the spell sounds itself). His spells (sunburst, pages, sermon, ring, brimstone, rapture, ray) have no caster-side sound of their own like Lilith's gd_lilith_hit_*: the game's stock cast sounds play. Wanted: gd_isaac_hit_<spell> for the five attack spells.",
+   "chain: the rosary's beads (isaac_ring, isaac_brimstone: drawn in, thrust out) use chain_rattle (iron) at -17 dB; wanted: gd_rosary_beads (wood/bone beads), 2-3 takes.",
+   "staff: whoosh uses swing_staff and its drop gd_drop_staff (both exist). His spiked iron staff head would want a heavier metal drop (gd_drop_staff_iron) and a staff-to-back stow clack when the rosary comes out (HeldStow swap).",
+   "cloth: no coat bones are springs (cloth events come from spring_coat_*, none exist), so his long coat makes no sound; a gd_coat_swish on the turns (sunburst, pages, hit) is wanted.",
+   "hit: the game's own hit sounds play at \"hit\" (not a gap)."
+  ]
+ }
+}
