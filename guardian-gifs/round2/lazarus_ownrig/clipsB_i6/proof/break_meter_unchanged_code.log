@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Break meter
+  ok   a Break meter holds 100 points
+  ok   it fills
+  ok   a Break empties it and lasts 2.5 s for a Guardian
+  ok   a broken boss takes half again as much damage
+  ok   heavy and dash blows on a broken boss raise it by a tenth each
+  ok   up to double damage
+  ok   the Break ends
+  ok   for two seconds after a Break it can't fill
+  ok   each Break makes the next one need 30 more
+  ok   a skill counts once per cast, however many times it hits
+  ok   it holds for three seconds without a hit
+  ok   then drains
+  ok   a pressured (shocked) boss takes half again as many points
+  ok   berserk Behemoth's meter is half again as big
+  ok   and his Breaks are shorter
+  ok   a combo finisher puts 3 points on a Guardian
+  ok   a crit counts half again
+  FAIL full, the Guardian is broken and kneels
+  FAIL and takes 50% more damage
+  FAIL a 100 hit deals 150 while he's broken
+  FAIL he gets back up and the bonus ends
+  FAIL and fights on
+  ok   ordinary mobs have no Break meter (they flinch instead)
+  ok   Behemoth has a Break meter
+  ok   his phase roar empties it
+  ok   berserk, his meter is bigger
+  ok   all tests ran to the end
+FAILED: 5
