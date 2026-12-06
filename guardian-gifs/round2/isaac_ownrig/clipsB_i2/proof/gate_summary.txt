@@ -1,0 +1,27 @@
+CAPWARN 0
+deathfeet: hips land at frame 93; turn -40 deg as she falls; right foot steps 42 cm (frames 63-79); carried -4..0 cm; worst foot miss 0.1 cm before landing; 0 frames eased off a leg cap []
+FLOOR_TOTAL 0 frames with the body or a prop under the floor (tolerance 0.005 m)
+PROP_GATE done 14 clips
+isaac_block 37 X: {}
+isaac_brimstone 97 X: {}
+isaac_death 145 X: {}
+isaac_hit 28 X: {}
+isaac_idle 241 X: {}
+isaac_pages 79 X: {}
+isaac_rapture 97 X: {}
+isaac_ray 241 X: {}
+isaac_ring 91 X: {}
+isaac_roar 145 X: {}
+isaac_run 41 X: {}
+isaac_sermon 145 X: {}
+isaac_sunburst 97 X: {}
+isaac_walk 73 X: {}
+CROSS_CLIPS_WITH_FAULTS 0
+LAND f93; worst foot slide before landing 0.9 cm/frame at f77 (r)
+DONE
+
+# death travel (dtravel.py, installed clips)
+DTRAVEL f0 hips (0.00, 0.03) head (0.00, -0.02) footprint x -0.65..0.47 y -0.45..0.38
+DTRAVEL f144 hips (0.79, -0.65) head (1.30, -1.27) footprint x -0.24..1.61 y -1.81..0.10
+(Blender metres in his own frame: +x his left, -y his front. Lying, his body reaches up to 1.6 m to his left and 1.8 m to his front from where he stood.)
+tests: 404 ok, 0 FAIL, ALL TESTS PASSED (11 groups)
