@@ -1,11 +1,14 @@
-Spring chains: a position jump (teleport, regroup, knockback) is not swing
+Spring chains: a position jump (teleport, regroup, knockback) is not swing  (tripo-rigs-isaac d0b871e)
   ok   his body and his rosary both swing on springs (2)
   ok   his rosary, cross and robe chains are found (["necklace_c", "robe_bl", "robe_br", "robe_fl", "robe_fr", "rosary_c"])
   ok   moved 6.0 m in one frame: the tips stay hanging (worst 0.019 m off at necklace_c, 0.10 m/s)
   ok   moved 5.4 m in one frame: the tips stay hanging (worst 0.019 m off at robe_fr, 0.10 m/s)
   ok   moved 0.4 m in one frame: the tips stay hanging (worst 0.010 m off at robe_fr, 0.08 m/s)
   ok   the two teleports were seen as jumps by both skeletons' guards (4)
-  ok   a knockback shove does not throw them out, only a sway as he stops (worst 0.313 m at robe_fr)
+  ok   a knockback shove does not throw them out, only a sway as he stops (worst 0.076 m at necklace_c)
   ok   running, his rosary hangs (it leans at most 11 degrees off straight down)
   ok   all tests ran to the end
-ALL TESTS PASSED
+
+Other Guardians' ordinary travel, back to the approved look (180 frames running at run speed with a 90 degree turn, chain tips in the body frame):
+  Lilith (hair, 4 robe tails): max per-frame tip difference vs tripo-rigs 0.0000 m (identical); vs a6f3903 0.95 m
+  Lazarus (noose, belt tails, 4 skirt tails): every chain's max swing identical to tripo-rigs to 0.1 mm; one skirt tail (skirt_br, on the leg capsules) differs by up to 0.08 m for ~10 frames in the turn (float rounding through the centre node); vs a6f3903 1.21 m

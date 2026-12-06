@@ -1,24 +1,30 @@
-# Isaac (the Watchman) - showcase, round i3
+# Isaac (the Watchman) - showcase, round i4
 
-Code: DoH_rigs_c branch `tripo-rigs-isaac` at a6f3903. Rig b8 and caps unchanged.
+Code: DoH_rigs_c branch `tripo-rigs-isaac` at d0b871e (not merged). Rig b8, caps and clips unchanged.
+
+## What changed in i4
+- **Spring guard scoped back.** The i3 `JumpGuard` also cut ordinary travel for every spring group, which changed the approved swing of the other Guardians' cloth and chains. It is now global only for:
+  - a jump over 0.5 m in a frame (teleport, rapture, regroup, respawn, a prop moved to the hand): carried whole,
+  - a knockback shove over 12 m/s: carried, together with the rest of the shove while it slows,
+  - a turn over 50 degrees in a frame: the chains are reset.
+  Ordinary walking and running is felt in full again by every group, as before a6f3903. Only a kind with a `carry` value in `HeroSprings.KINDS` feels less. Just one has it: Isaac's rosary (`carry` 0.92, so the beads feel 8 % of his travel).
+- **Check against tripo-rigs** (`spring_test.txt`): Lilith running with a turn gives the same tips as tripo-rigs frame by frame (0.0000 m). Lazarus gives the same max swing on every chain; one skirt tail is up to 8 cm off for a few frames in the turn (float rounding). The i3 code was 0.95 m and 1.21 m off.
+- **spring_jumps**: teleports of 6 m and 5.4 m and a 0.4 m hop leave the tips within 2 cm. A 24 m/s knockback moves them 0.08 m at most (it was 0.31 m). Running, the rosary leans 11 degrees at most; the test now fails above 15.
+- **Close hit-and-death shot re-filmed (52-61 s).** In i3 a summoned yellow page stood in front of him. The regroup cut now clears his summons (`--clear=1`) and hides the hero (`--hide_hero=1`), so nothing is between the camera and him and his whole fall is in frame. 0-52 s is unchanged (filmed with the i3 springs).
 
 ## Video
-- `isaac_showcase_small.mp4` (12.8 MB, 61 s, 1280x720 60 fps, with sound). The full-quality file is 77 MB, over the 50 MB limit, so it is not pushed; it is at `Documents/Projects/handoff/isaac_showcase.mp4`.
-- In game (Godot, guardian_fight `--open`, seed 11, open floor 11 m clear), his own sounds, labelled:
-  1. 0-16 s, close camera (zoom 6, lowered, `--face` so he faces the camera): roar, walk in, sermon, ray, pages.
-  2. 16-52 s, game camera at zoom 8: every move (roar, walk in, rapture teleport, sunburst, pages, sermon, ring, brimstone, ray), the regroup cut, hit, death.
-  3. 52-61 s, close camera: the hit (knockback) and the death, 2 s held at the end.
-- `contact_sheet.jpg`: a frame every 2 s. `rosary_*.jpg`: crops after the rapture teleport, after the regroup/hit/run (the frames where the rosary used to stick out), and the close hit.
+- `isaac_showcase_small.mp4` (12.3 MB, 61 s, 1280x720 60 fps, with sound). The full-quality file is too big to push; it is at `Documents/Projects/handoff/isaac_showcase.mp4`.
+- In game (Godot, guardian_fight `--open`, seed 11), his own sounds, labelled:
+  1. 0-16 s, close camera (zoom 6, `--face`): roar, walk in, sermon, ray, pages.
+  2. 16-52 s, game camera at zoom 8: every move, the regroup cut, the hit and the death.
+  3. 52-61 s, close camera (new): the hit (knockback) and the death, held 2 s at the end.
+- `contact_sheet.jpg`: a frame every 2 s. The `rosary_*.jpg` crops are from i3.
 
-## Fixes
-- **Rosary sticking straight out (i2 take, about 30.0-30.8 s): fixed in the game code.** The cause was the run, not only the jump: Godot's spring bones drag against the world, so at his run speed (5.25 m/s, just after the hit's knockback) the hip rosary streamed straight out behind him (1.15 m off, measured). `HeroSprings` now has a `JumpGuard` modifier that runs just before the springs every frame and moves their centre node with the skeleton: a jump over 0.5 m in a frame (teleport, rapture, regroup, respawn, a prop moved to the hand) is carried whole, a shove over 12 m/s (knockback) is not felt, and ordinary travel is felt only in part (beads/chains/ropes 8-10 %, cloth 15 %, at most 1.5 m/s). It covers every Guardian and hero with spring bones; nothing else is hooked.
-- Test `spring_jumps` (`spring_test.txt`): teleports of 6 m and 5.4 m and a 0.4 m hop keep every chain tip within 2 cm and 0.1 m/s on the next frames; a 24 m/s knockback moves them 0.31 m at most (a robe tail swaying as he stops; it was 1.67 m); running in his run clip the rosary leans 11 degrees at most.
-- **Death staff drop slowed:** it now falls from his hand in 0.53 s (was about 0.2 s, most of it in 0.1 s), landing before the stagger. Gates (`gates_k5.txt`): CAPWARN 0, prop gate 0 crossings on all 14 clips, FLOOR_TOTAL 0, death plant kept (hips land f93, worst slide 0.9 cm/frame). Events regenerated (drop at 0.6 s).
-
-## Tests
-- Godot import OK. The 11 Guardian groups plus spring_jumps: 412 ok, 0 FAIL, ALL TESTS PASSED. ajvar_rig, hero_look and training_dummy (hero springs): ALL TESTS PASSED.
+## Tests (d0b871e)
+- One run of spring_jumps, ajvar_rig, hero_look, training_dummy and the 11 Guardian groups (guardian_tripo, joint_lock, held_stow, own_clips_only, skinning, mob_models, first_circle_guardians, guardian_clips, clip_events, guardian_death_props, miniboss): 444 ok, 0 FAIL, ALL TESTS PASSED.
+- Death gates as in i3 (`gates_k5.txt`, clips unchanged).
 
 ## Accepted minors
-- At zoom 8 the sermon and ray happen by a wall after his rapture, and he faces away from the camera there; his face shows in the close part.
-- The lying staff rises 4 cm for about 4 frames at f62 of the death. This was already in the earlier bake. The regenerated events now hear it as a faint `bounce` at 1.08 s.
-- In the last close shot a summoned page stands partly in front of his body.
+- At zoom 8 the sermon and ray happen by a wall after his rapture, with his back to the camera. His face shows in the close part. This was not re-filmed.
+- Isaac's robe tails feel his full run again, like every other Guardian's cloth. Only the rosary is held back.
+- The lying staff rises 4 cm for about 4 frames at f62 of the death. This was already in the earlier bake.
