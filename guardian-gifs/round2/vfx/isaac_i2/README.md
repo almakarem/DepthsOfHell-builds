@@ -23,3 +23,32 @@ This answers AMSA's review of round2/vfx/isaac. Game branch `vfx-isaac` at fc6e6
   - Ring, brimstone impacts, rapture and sermon pillars were already on the floor; with the depth test they now sit in the room in 3D too. Brimstone still falls from high above, on purpose.
 
 Open question, for AMSA and the coordinator: the ray is still a 2.4 s sweep. A single 0.5-0.8 s flash would mean changing its hold, from a swept line hitting over time to one hit over the whole cone. Per the coordinator's rule that was not changed without an OK.
+
+---
+
+# i3: the ray is one flash of light
+
+The coordinator approved this change. Game branch `vfx-isaac` at a7f8712, not merged.
+
+**For the phone:** `isaac_i3_before_after.mp4` (10.7 MB, 30 s, with sound). It shows sunburst then ray, each before then after, first on the pale floor at zoom 8 and then on the dark floor at zoom 12.
+"Before" is aee5c69, the version AMSA saw in round2/vfx/isaac. "After" is i3, which includes the i2 sunburst changes.
+Per-attack clips are in `i3/clips/`. Strips are in `i3/stills/`, and review scores are in `i3/review_scores.json`.
+
+**Ray**
+- **Telegraph:** unchanged. Same soft 120-degree, 14 m cone and the same 11 s cooldown.
+- **Wind-up:** the same 1.0 s warning. Light gathers at his chest from 0.3 s into it, then flares at the strike.
+- **The flash:** one flash fills the whole cone on the floor, with a pale-gold heart, a gold fan over a dark umber fan, rising glints and the light breaking up. Sparks, cracks and scorch land across the cone, with a 0.3 shake. It fades in about 0.7 s.
+- **Damage:** one hit to each hero in the cone, at 1.0x damage.
+  - The old sweep ticked 0.5x every 0.3 s while its 1.4 m line was on you. Standing still, that was about 3 hits at 3 m, 2 hits at 4-8 m and 1 hit beyond 8 m (about 1.5 on average over the cone's area).
+  - 1.0x matches a hero standing at the usual 4-8 m.
+- **Clip timing:** the hold is now 0.7 s instead of 2.4 s. The rest of the clip, from the braced aim through the recovery steps, plays at 1.55x instead of 0.9x across the hold plus the 0.8 s recovery, so he no longer stands frozen. The clip's own event times are unchanged.
+- **The yellow player:** that was the i2 additive wedge drawing over him. It wasn't a stuck tint: his hit flash is the normal red 0.15 s. With the floor flash, he is lit only while it is on.
+
+**Fresh independent reviews**, scored out of 27. All are "iterate".
+
+| Effect | Score | Notes |
+|---|---|---|
+| Sun_Shaft | 14 | Short tail, and it reads as a plain laser in the lab. |
+| Light_Flash | 16 | Was 13 before it was laid on the floor. The fan fades rather than erodes. |
+| Staff_Charge | 15 | |
+| Staff_Flare | 17 | |
