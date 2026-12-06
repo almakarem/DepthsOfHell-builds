@@ -1,0 +1,11 @@
+Spring chains: a position jump (teleport, regroup, knockback) is not swing
+  ok   his body and his rosary both swing on springs (2)
+  ok   his rosary, cross and robe chains are found (["necklace_c", "robe_bl", "robe_br", "robe_fl", "robe_fr", "rosary_c"])
+  ok   moved 6.0 m in one frame: the tips stay hanging (worst 0.019 m off at necklace_c, 0.10 m/s)
+  ok   moved 5.4 m in one frame: the tips stay hanging (worst 0.019 m off at robe_fr, 0.10 m/s)
+  ok   moved 0.4 m in one frame: the tips stay hanging (worst 0.010 m off at robe_fr, 0.08 m/s)
+  ok   the two teleports were seen as jumps by both skeletons' guards (4)
+  ok   a knockback shove does not throw them out, only a sway as he stops (worst 0.313 m at robe_fr)
+  ok   running, his rosary hangs (it leans at most 11 degrees off straight down)
+  ok   all tests ran to the end
+ALL TESTS PASSED
