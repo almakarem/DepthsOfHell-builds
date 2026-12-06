@@ -1,0 +1,47 @@
+=== run_job k7 try 1 Sun Dec  6 23:38:59 2026: ['env', 'CAPWARN=1', 'GM_OUT=C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/lcb/k7/c.glb', 'D:/SteamLibrary/steamapps/common/Blender/blender.exe', '-b', '--factory-startup', '-P', 'tools/character_fit/gmoves_c1.py', '--', 'lazarus_chained']
+clip lazarus_chained_idle 2.60 s loop
+clip lazarus_chained_walk 1.00 s loop
+clip lazarus_chained_run 0.72 s loop
+smooth: lazarus_chained_roar 5 frames eased toward the plain blend at a cap
+clip lazarus_chained_roar 2.20 s 
+floorpass: lazarus_chained_idle 156 frames: 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_idle 2.60 s loop
+floorpass: lazarus_chained_walk 60 frames: 1 foot raises, 1 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_walk 1.00 s loop
+floorpass: lazarus_chained_run 43 frames: 5 foot raises, 1 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_run 0.72 s loop
+floorpass: lazarus_chained_roar 133 frames: 207 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 3.96 cm, scapula.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_roar 2.20 s 
+deathplant: knees bent as the legs go back, up to 45 deg
+deathplant: feet planted from frame 34, hips down at frame 87; worst ball miss before 0.1 cm; carried up to 66 cm; knees down at frame 54, travel cut to 0.42 m
+floorpass: lazarus_chained_death settle: 109 frames held up so he never rises once down
+floorpass: lazarus_chained_death 109 frames: 96 foot raises, 127 body lifts (worst 29.9 cm), 105 dropped-prop clamps, 15 frames still under; unkeyed bone places zeroed (most 18.89 cm, scapula.r); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_death 1.80 s 
+floorpass: lazarus_chained_hit 28 frames: 56 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_hit 0.45 s 
+floorpass: lazarus_chained_block 37 frames: 74 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_block 0.60 s 
+floorpass: lazarus_chained_brace 60 frames: 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, upperarm.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_brace 1.00 s loop
+smooth: lazarus_chained_rise 13 frames eased toward the plain blend at a cap
+floorpass: lazarus_chained_rise 157 frames: 121 foot raises, 95 body lifts (worst 8.0 cm), 48 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 2.51 cm, scapula.r); 4 foot raises left to a body lift at a leg cap
+clip lazarus_chained_rise 2.60 s 
+clip lazarus_chained_emerge 1.40 s 
+floorpass: lazarus_chained_sweep 121 frames: 145 foot raises, 15 body lifts (worst 2.9 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 4.99 cm, scapula.l); 15 foot raises left to a body lift at a leg cap
+clip lazarus_chained_sweep 2.00 s 
+smooth: lazarus_chained_cross 14 frames eased toward the plain blend at a cap
+floorpass: lazarus_chained_cross 109 frames: 124 foot raises, 20 body lifts (worst 2.5 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 5.18 cm, scapula.l); 19 foot raises left to a body lift at a leg cap
+clip lazarus_chained_cross 1.80 s 
+floorpass: lazarus_chained_brand 145 frames: 260 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 5.21 cm, scapula.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_brand 2.40 s 
+smooth: lazarus_chained_tripwire 7 frames eased toward the plain blend at a cap
+floorpass: lazarus_chained_tripwire 115 frames: 145 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 7.24 cm, scapula.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_tripwire 1.90 s 
+smooth: lazarus_chained_strangle 11 frames eased toward the plain blend at a cap
+floorpass: lazarus_chained_strangle 127 frames: 176 foot raises, 2 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 5.16 cm, scapula.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_strangle 2.10 s 
+clip lazarus_chained_under 1.40 s 
+floorpass: lazarus_chained_sealbreak 145 frames: 237 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 4.04 cm, scapula.l); 0 foot raises left to a body lift at a leg cap
+clip lazarus_chained_sealbreak 2.40 s 
+floorpass: lazarus_chained_cyclone 54 frames: 7 foot raises, 2 body lifts (worst 3.0 cm), 0 dropped-prop clamps, 0 frames still under; unkeyed bone places zeroed (most 0.00 cm, lowerarm.l); 2 foot raises left to a body lift at a leg cap
+clip lazarus_chained_cyclone 0.90 s loop
