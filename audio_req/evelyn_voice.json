@@ -1,0 +1,426 @@
+{
+ "_comment": "Request for ElevenLabs takes of Evelyn Duskheart, the Fallen Paladin (evelyn; Depths of Hell, tripo-rigs-evelyn gate B). Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. She has NO recorded efforts (no assets/audio/vox_evelyn_*) and NO shouts (data/mobs.json evelyn has no \"shouts\"): her clips' grunt/roar/breath/death and cast moments are silent (data/guardian_sounds.json guardians.evelyn keeps them as silent entries; her foley uses the heavy kit's stand-ins). She has only voice_evelyn_bark, voice_death_evelyn_back(_3) and voice_death_wake_evelyn_0..1.",
+ "voice": "evelyn",
+ "voice_id": "dzQWeDefynNuE5HIodlu",
+ "voice_id_from": "data/voice_cast.json voices.evelyn = \"=guardian_female\" -> guardian_female",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/dzQWeDefynNuE5HIodlu?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.evelyn",
+  "settings": {
+   "pitch": 0.93,
+   "formant": "preserved",
+   "chain": "aecho=0.7:0.5:7|14:0.35|0.25,aecho=0.7:0.4:90:0.2"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'evelyn'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.93:formant=preserved,aecho=0.7:0.5:7|14:0.35|0.25,aecho=0.7:0.4:90:0.2,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.93:formant=preserved,aecho=0.7:0.5:7|14:0.35|0.25,aecho=0.7:0.4:90:0.2,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_evelyn_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.93:formant=preserved,aecho=0.7:0.5:7|14:0.35|0.25,aecho=0.7:0.4:90:0.2",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json evelyn.shouts.<key> (the key is the ability's id, e.g. \"evelyn_combo\", as Enemy._shout(a.id) looks it up; \"enrage\" for MiniBoss's enrage shout) with one line per take (the same text repeated) so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap (the clip_events test checks every shout is recorded). Efforts: then set data/guardian_sounds.json guardians.evelyn kits to [\"heavy\", \"voice\"] and drop its silent grunt/roar/breath entries (keep \"cast\" silent unless her oath and wings get their own cast sounds). Godot re-import after.",
+ "items": [
+  {
+   "key": "evelyn_combo",
+   "base": "voice_evelyn_shout_combo",
+   "kind": "shout",
+   "text": "Kneel before my blade!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_combo_0.mp3",
+    "assets/audio/voice_evelyn_shout_combo_1.mp3",
+    "assets/audio/voice_evelyn_shout_combo_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_combo"
+  },
+  {
+   "key": "evelyn_rush",
+   "base": "voice_evelyn_shout_rush",
+   "kind": "shout",
+   "text": "You cannot outrun judgment!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_rush_0.mp3",
+    "assets/audio/voice_evelyn_shout_rush_1.mp3",
+    "assets/audio/voice_evelyn_shout_rush_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_rush (her charge)"
+  },
+  {
+   "key": "evelyn_parry",
+   "base": "voice_evelyn_shout_parry",
+   "kind": "shout",
+   "text": "Strike, if you dare.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_parry_0.mp3",
+    "assets/audio/voice_evelyn_shout_parry_1.mp3",
+    "assets/audio/voice_evelyn_shout_parry_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_parry (the held guard; the riposte follows)"
+  },
+  {
+   "key": "evelyn_leap",
+   "base": "voice_evelyn_shout_leap",
+   "kind": "shout",
+   "text": "From on high!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_leap_0.mp3",
+    "assets/audio/voice_evelyn_shout_leap_1.mp3",
+    "assets/audio/voice_evelyn_shout_leap_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_leap"
+  },
+  {
+   "key": "evelyn_oath",
+   "base": "voice_evelyn_shout_oath",
+   "kind": "shout",
+   "text": "By my broken oath!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_oath_0.mp3",
+    "assets/audio/voice_evelyn_shout_oath_1.mp3",
+    "assets/audio/voice_evelyn_shout_oath_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_oath (evelyn_plant)"
+  },
+  {
+   "key": "evelyn_bash",
+   "base": "voice_evelyn_shout_bash",
+   "kind": "shout",
+   "text": "Stand aside!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_bash_0.mp3",
+    "assets/audio/voice_evelyn_shout_bash_1.mp3",
+    "assets/audio/voice_evelyn_shout_bash_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_bash"
+  },
+  {
+   "key": "evelyn_wings",
+   "base": "voice_evelyn_shout_wings",
+   "kind": "shout",
+   "text": "Behold what I once was!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_wings_0.mp3",
+    "assets/audio/voice_evelyn_shout_wings_1.mp3",
+    "assets/audio/voice_evelyn_shout_wings_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_wings (enraged)"
+  },
+  {
+   "key": "evelyn_crusade",
+   "base": "voice_evelyn_shout_crusade",
+   "kind": "shout",
+   "text": "My crusade never ends!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_crusade_0.mp3",
+    "assets/audio/voice_evelyn_shout_crusade_1.mp3",
+    "assets/audio/voice_evelyn_shout_crusade_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "evelyn_crusade (enraged; three leaps)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_evelyn_shout_enrage",
+   "kind": "shout",
+   "text": "I fell once. I will not fall again!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_evelyn_shout_enrage_0.mp3",
+    "assets/audio/voice_evelyn_shout_enrage_1.mp3",
+    "assets/audio/voice_evelyn_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "her enrage (Enemy._shout('enrage'))"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_evelyn_grunt",
+   "kind": "effort",
+   "text": "[a sharp grunt of effort, a woman swinging a longsword] Hah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_combo 0.83 / 1.23 / 1.60 s at each blow, riposte 0.27 s, leap 0.45 s (the spring) and 0.75 s (the landing), bash 0.38 s, block 0.12 s (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_evelyn_grunt",
+   "kind": "effort",
+   "text": "[a fierce clipped grunt, driving a shield forward] Hyah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_combo 0.83 / 1.23 / 1.60 s at each blow, riposte 0.27 s, leap 0.45 s (the spring) and 0.75 s (the landing), bash 0.38 s, block 0.12 s (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_evelyn_grunt",
+   "kind": "effort",
+   "text": "[strained grunt through gritted teeth, lunging] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_combo 0.83 / 1.23 / 1.60 s at each blow, riposte 0.27 s, leap 0.45 s (the spring) and 0.75 s (the landing), bash 0.38 s, block 0.12 s (guardian_events grunt)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_evelyn_grunt",
+   "kind": "effort",
+   "text": "[grunts] Hup!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_combo 0.83 / 1.23 / 1.60 s at each blow, riposte 0.27 s, leap 0.45 s (the spring) and 0.75 s (the landing), bash 0.38 s, block 0.12 s (guardian_events grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_evelyn_hurt",
+   "kind": "effort",
+   "text": "[a woman in armour struck hard, a short pained cry] Agh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_evelyn_hurt",
+   "kind": "effort",
+   "text": "[sharp pained hiss through her teeth] Ngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_evelyn_hurt",
+   "kind": "effort",
+   "text": "[winded gasp of pain] Uhh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "evelyn_hit (hit:grunt)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_evelyn_roar",
+   "kind": "effort",
+   "text": "[a fierce battle cry, a fallen knight's fury, long and ringing] RAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "evelyn_roar 1.32-1.98 s (r_cry)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_evelyn_roar",
+   "kind": "effort",
+   "text": "[a war cry rising to a scream of rage] HAAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "evelyn_roar 1.32-1.98 s (r_cry)"
+  },
+  {
+   "key": "breath",
+   "base": "vox_evelyn_breath",
+   "kind": "effort",
+   "text": "[one slow, steady breath out under a helm] Hhhh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "evelyn_idle 0.30 s, evelyn_parry 0.20 s (guardian_events breath)"
+  },
+  {
+   "key": "breath",
+   "base": "vox_evelyn_breath",
+   "kind": "effort",
+   "text": "[a tired breath in through the teeth] Hhhnn.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "evelyn_idle 0.30 s, evelyn_parry 0.20 s (guardian_events breath)"
+  },
+  {
+   "key": "death",
+   "base": "vox_evelyn_death",
+   "kind": "effort",
+   "text": "[a long cry, the strength going out of her] Aaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "evelyn_death cry 0.15 s (death:grunt)"
+  },
+  {
+   "key": "death",
+   "base": "vox_evelyn_death",
+   "kind": "effort",
+   "text": "[a last cry breaking into a gasp] Nnnaaah...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "evelyn_death cry 0.15 s (death:grunt)"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_evelyn_last_breath",
+   "kind": "effort",
+   "text": "[one last long breath out, fading to nothing] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_evelyn_last_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "evelyn_death (death:breath; none keyed yet)"
+  }
+ ],
+ "totals": {
+  "takes": 41,
+  "characters": 1254
+ },
+ "gaps": {
+  "_comment": "What evelyn lacks, against data/guardian_sounds.json (kits light/heavy/voice) and the moments in data/guardian_events/evelyn.json (tripo-rigs-evelyn gate B). Foley gaps are listed for the sound designer; this file asks only for the voice.",
+  "voice": "everything: no vox_evelyn_* efforts (grunt, hurt, roar, breath, death, last_breath) and no shouts in mobs.json (only voice_evelyn_bark, voice_death_evelyn_back*, voice_death_wake_evelyn_*). Until then guardians.evelyn keeps grunt/roar/breath/cast silent.",
+  "foley": [
+   "steps: the heavy kit's armoured step stands in; she wears plate sabatons (wanted: gd_step_plate, 4 takes, light plate on stone).",
+   "sword: gd_whoosh_heavy (an axe) stands in for her longsword; wanted: gd_whoosh_sword (3 takes, a lighter blade) and a gd_sword_ring for the oath's point striking the floor.",
+   "shield: her bash and parry have no board sound; wanted: gd_shield_bash (2 takes, a steel-rimmed shield struck) and gd_shield_parry_ring.",
+   "cloak: her cloak's hinges snap as 'cloth' with the heavy kit's stand-in; wanted: gd_cloak_swish (2 takes, heavy wool).",
+   "cast: her oath (the sword planted) and wings (wings of light) have no caster-side sound; wanted: gd_evelyn_hit_oath and gd_evelyn_hit_wings (2 takes each).",
+   "death: the sword and shield fall as drop/sword and drop/shield on the heavy kit's gd_drop_heavy; wanted: gd_drop_sword_steel and gd_drop_shield_steel (2 takes each)."
+  ]
+ }
+}
