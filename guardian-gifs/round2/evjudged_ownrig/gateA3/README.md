@@ -47,7 +47,7 @@ With both arms raised (combined "both overhead", "both fwd 90", "both out 90"), 
 - Godot import, then the 12 groups (guardian_tripo, joint_lock, held_stow, own_clips_only, skinning, mob_models, first_circle_guardians, guardian_clips, clip_events, guardian_death_props, miniboss, spring_jumps).
   - Result: ALL TESTS PASSED on the first try, with no expectation changes (godot_tests_b24.log).
 - mob_models alone, 3 runs: 3 of 3 passed. "the harpy's wings beat on their own bones" passed all 3 times (mob_models_x3_b24.log).
-  - Across the whole session it failed once in 7 runs: gtest3 try 1, on b20.
+  - Across the whole session it failed once in 8 runs (gtest3 try 1, on b20); the other 7 passed.
   - So it looks like an occasional timing flake, not a rig fault. Not fixed, as asked.
 
 ## Files
