@@ -1,35 +1,154 @@
 {
- "VFX_Evelyn_Rush_Wake": {
+ "VFX_Evelyn_Blade_Arc": {
   "verdict": "iterate",
-  "total_of_27": 11,
+  "total_of_27": 15,
   "scores": {
-   "read": 1,
-   "timing": 1,
+   "read": 2,
+   "timing": 2,
    "layering": 1,
-   "shape_change": 1,
+   "shape_change": 2,
    "motion": 1,
    "placement": 2,
    "tail": 1,
+   "identity": 2,
+   "coherence": 2
+  },
+  "worst": "layering",
+  "fix": "Give each ribbon a gradient across its width: thin white-hot leading edge on the blade path, saturated violet body, darker violet trailing edge that erodes (noise dissolve) over 2-3 frames; today each ribbon is one flat pale-lilac wedge that pops on and off.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review B (a97adf00, r4 takes)": 15
+  }
+ },
+ "VFX_Evelyn_Blade_Impact": {
+  "verdict": "iterate",
+  "total_of_27": 15,
+  "scores": {
+   "read": 2,
+   "timing": 2,
+   "layering": 1,
+   "shape_change": 2,
+   "motion": 1,
+   "placement": 2,
+   "tail": 2,
    "identity": 1,
    "coherence": 2
   },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
+  "worst": "layering",
+  "fix": "Rebuild the crack decal as dark gouged lines with a thin violet-hot glow inside cooling to dark grey, and add a low grey-violet dust puff plus a few dark stone chips; the current cracks are flat white forked lines that read as lightning, not cracked stone.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 10,
+   "review B (a97adf00, r4 takes)": 14
+  }
  },
  "VFX_Evelyn_Charge": {
   "verdict": "iterate",
-  "total_of_27": 11,
+  "total_of_27": 19,
   "scores": {
-   "read": 1,
+   "read": 3,
+   "timing": 1,
+   "layering": 2,
+   "shape_change": 1,
+   "motion": 2,
+   "placement": 3,
+   "tail": 2,
+   "identity": 2,
+   "coherence": 3
+  },
+  "worst": "timing",
+  "fix": "Build inward: start the ring large and faint around the point and contract it over the wind-up while the white core grows from a pinprick to a full star and motes are drawn in; now ring, star and swirl are full size by +0.17 and hold unchanged to +0.68.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review B (a97adf00, r4 takes)": 16
+  }
+ },
+ "VFX_Evelyn_Leap_Impact": {
+  "verdict": "iterate",
+  "total_of_27": 16,
+  "scores": {
+   "read": 2,
    "timing": 1,
    "layering": 1,
+   "shape_change": 2,
+   "motion": 1,
+   "placement": 3,
+   "tail": 2,
+   "identity": 2,
+   "coherence": 2
+  },
+  "worst": "layering",
+  "fix": "Add the missing splash of light at touchdown: a 2-3 frame white-hot core burst at her feet with a saturated violet body, plus a low dust ring and a few thrown chips; currently the landing shows only a thin white ring over a dark scorch with fine cracks.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 16,
+   "review B (a97adf00, r4 takes)": 17
+  }
+ },
+ "VFX_Evelyn_Oath_Line": {
+  "verdict": "iterate",
+  "total_of_27": 18,
+  "scores": {
+   "read": 3,
+   "timing": 2,
+   "layering": 2,
    "shape_change": 1,
    "motion": 1,
-   "placement": 2,
+   "placement": 3,
+   "tail": 1,
+   "identity": 3,
+   "coherence": 2
+  },
+  "worst": "shape_change",
+  "fix": "Make the four lines travel: a white-hot head runs from the point to full length over ~0.15 s, then each line erodes back from the tips (noise dissolve, narrowing) into the glowing cracks; now the bars snap in at full length by +0.10, hold identical to +0.40 and vanish in one tile.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 16,
+   "review B (a97adf00, r4 takes)": 17
+  }
+ },
+ "VFX_Evelyn_Oath_Plant": {
+  "verdict": "iterate",
+  "total_of_27": 17,
+  "scores": {
+   "read": 2,
+   "timing": 2,
+   "layering": 2,
+   "shape_change": 2,
+   "motion": 2,
+   "placement": 3,
    "tail": 1,
    "identity": 1,
    "coherence": 2
   },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
+  "worst": "tail",
+  "fix": "Hold the plant burst longer: after the flash leave a shrinking white-violet glow/pillar at the sword point for ~0.3 s fading to violet embers, so the plant has its own beat instead of being swallowed by the Oath_Line cross one tile later.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 16,
+   "review B (a97adf00, r4 takes)": 18
+  }
+ },
+ "VFX_Evelyn_Rush_Wake": {
+  "verdict": "iterate",
+  "total_of_27": 16,
+  "scores": {
+   "read": 2,
+   "timing": 2,
+   "layering": 1,
+   "shape_change": 2,
+   "motion": 1,
+   "placement": 2,
+   "tail": 2,
+   "identity": 2,
+   "coherence": 2
+  },
+  "worst": "layering",
+  "fix": "Make the afterimage a body-shaped violet silhouette going from white edge to dark violet and breaking up, and give the floor scour a dark scorched core with a glowing violet rim plus dust puffs kicked up along the path; now the afterimage is a flat pale slab and the scour barely shows (on floor 7 the whole effect is nearly invisible).",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review B (a97adf00, r4 takes)": 12
+  }
  },
  "VFX_Evelyn_Shield_Bash": {
   "verdict": "iterate",
@@ -45,102 +164,34 @@
    "identity": 2,
    "coherence": 2
   },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
+  "worst": "tail",
+  "fix": "Let the cone of rings keep expanding and fading over 2-3 more tiles (alpha down, line width thinning) and leave a violet scuff/glow at the impact point; now the rings at +0.22 are gone completely by +0.33, leaving only a few thin cracks and embers.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 19,
+   "review B (a97adf00, r4 takes)": 17
+  }
  },
- "VFX_Evelyn_Blade_Impact": {
+ "VFX_Evelyn_Wings": {
   "verdict": "iterate",
-  "total_of_27": 13,
+  "total_of_27": 17,
   "scores": {
-   "read": 1,
+   "read": 2,
    "timing": 2,
-   "layering": 1,
-   "shape_change": 2,
+   "layering": 2,
+   "shape_change": 1,
    "motion": 2,
    "placement": 1,
-   "tail": 1,
-   "identity": 1,
-   "coherence": 2
-  },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
- },
- "VFX_Evelyn_Leap_Impact": {
-  "verdict": "ship",
-  "total_of_27": 22,
-  "scores": {
-   "read": 3,
-   "timing": 3,
-   "layering": 2,
-   "shape_change": 2,
-   "motion": 2,
-   "placement": 3,
    "tail": 2,
    "identity": 3,
    "coherence": 2
   },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
- },
- "VFX_Evelyn_Wings": {
-  "verdict": "iterate",
-  "total_of_27": 15,
-  "scores": {
-   "read": 1,
-   "timing": 2,
-   "layering": 2,
-   "shape_change": 2,
-   "motion": 2,
-   "placement": 1,
-   "tail": 1,
-   "identity": 2,
-   "coherence": 2
-  },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
- },
- "VFX_Evelyn_Oath_Plant": {
-  "verdict": "iterate",
-  "total_of_27": 15,
-  "scores": {
-   "read": 2,
-   "timing": 2,
-   "layering": 1,
-   "shape_change": 2,
-   "motion": 2,
-   "placement": 2,
-   "tail": 1,
-   "identity": 1,
-   "coherence": 2
-  },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
- },
- "VFX_Evelyn_Blade_Arc": {
-  "verdict": "iterate",
-  "total_of_27": 15,
-  "scores": {
-   "read": 2,
-   "timing": 2,
-   "layering": 2,
-   "shape_change": 2,
-   "motion": 1,
-   "placement": 1,
-   "tail": 1,
-   "identity": 2,
-   "coherence": 2
-  },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
- },
- "VFX_Evelyn_Oath_Line": {
-  "verdict": "iterate",
-  "total_of_27": 11,
-  "scores": {
-   "read": 2,
-   "timing": 2,
-   "layering": 1,
-   "shape_change": 1,
-   "motion": 1,
-   "placement": 0,
-   "tail": 1,
-   "identity": 1,
-   "coherence": 2
-  },
-  "reviewer": "a914d57fb192c7b93 (independent subagent)"
+  "worst": "shape_change",
+  "fix": "Animate a visible beat and bigger span: open the wings from folded to ~3 m over 0.2 s, give one down/up flap with trailing feather tips, then dissolve from the tips into the falling motes; now they appear at ~2 m and hold rigid from +0.24 to +0.96. Also stop the +0.00 flash from lighting her armour.",
+  "reviewer": "ace7d2eaf37cf2500 (independent subagent, in-game captures r5a_f1z8 / r5b_f7z12 / rush5)",
+  "history": {
+   "review A (ac926f21, r3 takes)": 14,
+   "review B (a97adf00, r4 takes)": 20
+  }
  }
 }

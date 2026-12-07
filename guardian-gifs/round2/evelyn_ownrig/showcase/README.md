@@ -1,14 +1,14 @@
 # Evelyn Duskheart showcase
 
-Game branch `tripo-rigs-evelyn` at d9ab92a, not merged. It follows the same pattern as chained Lazarus's showcase.
+Game branch `tripo-rigs-evelyn` at fc0750c, not merged. It follows the same pattern as chained Lazarus's showcase.
 
-- `evelyn_showcase_small.mp4` (11 MB, 73 s, with sound). It has two parts.
-  - **In game.** Floor 1, zoom 8, open floor, with the hero hidden (`--hide_hero=1 --clear=1`). She uses all 8 abilities with her new VFX and sound: combo, rush, parry and riposte, leap, oath, bash, wings, crusade. Then she dies, and she is shown lying dead for 4 s.
+- `evelyn_showcase_small.mp4` (9.9 MB, 74 s, with sound). It has two parts.
+  - **In game.** Floor 1, zoom 8, open floor, with the hero hidden (`--hide_hero=1 --clear=1`). The camera follows her, so the leap and crusade landings are in shot. She uses all 8 abilities with her round 2 VFX and sound: combo, rush, parry and riposte, leap, oath, bash, wings, crusade. Then she dies, and she is shown lying dead for 4 s.
   - **Close shots.** Blender EEVEE, all 16 clips (rig b19, bake k4) under a slowly orbiting camera.
-- `evelyn_showcase_contact.jpg`: frames from both parts.
+- `evelyn_showcase_contact.jpg`: frames every 3 s from both parts.
 
 Her death glow is gone. Two things caused it:
 - the hero's level-up flash next to her;
 - the shared death light sitting inside her chest.
 
-Now she is lit only from outside. See round2/vfx/evelyn/README.md.
+Now she is lit only from outside. See round2/vfx/evelyn/README.md for the VFX and their scores.
