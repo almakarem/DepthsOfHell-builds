@@ -1,6 +1,6 @@
 # Evelyn, the Judged: VFX in tarnished gold and bone-white
 
-Game branch `tripo-rigs-evjudged` at 4a68039, not merged.
+Game branch `tripo-rigs-evjudged` at 85f1d14, not merged.
 
 Her colour is tarnished gold with bone-white: a bone-white core, a gold body, and dark brass and soot under it. Evelyn's is violet and Isaac's is warm gold.
 
@@ -13,13 +13,13 @@ Her colour is tarnished gold with bone-white: a bone-white core, a gold body, an
 
 ## Each attack
 - **Lunge.** A gold streak scours the floor under her stride, with short afterimage ribbons behind her and grit kicked up.
-- **Verdict.** Light gathers on the sword's point during the wind-up. She cleaves the floor at the point, and a thin cut of light runs to the hero. Then the cross comes down: two gold lines with a bone-white core run out both ways from the middle and crack the stone as they go. A shock burst lands at the middle. Every line stops at the first wall.
+- **Verdict.** Light gathers at the sword's point during the wind-up. It is drawn a little toward the camera from the point, so it reads in front of her body, not behind it. She cleaves the floor at the point, and a thin cut of light runs to the hero. Then the cross comes down: two gold lines with a bone-white core run out both ways from the middle and crack the stone as they go. A shock burst lands at the middle. Every line stops at the first wall.
 - **Seal slam.** Her shield slams down with a bone-white flash and a shock ring. A ring of gold runes is branded into the stone round her and cools to brass. Cracks, sparks, dust and chips follow.
 - **Scales.** A blade of light falls on the struck circle: a ring, glowing cracks and chips. The pale-gold safe circle stays on the floor, and it now stops at walls too.
-- **Bound.** Light gathers on the sword's point. Then two gold chains on a soot strip lash out along the floor from the point to the first wall, biting the stone as they go.
+- **Bound.** Light gathers at the sword's point, in front of her body. Then two gold chains on a soot strip lash out along the floor from the point to the first wall, biting the stone as they go.
 - **Crown bash.** A flash and three tilted rings drive forward from the shield's face, with a wedge of dust and grit on the floor in front of her.
 - **Two-handed.** Each blow cuts a gold crescent with a white edge over a trailing soot band and lands on the stone with an impact. The third crescent and impact are the biggest.
-- **Sentence.** A faint gold listening ring lies on the floor round her and stops at walls; it replaces the old bright ring that showed over walls. Each spot she heard struck takes a hit: a ring, a dark crack and glints.
+- **Sentence.** A faint gold listening ring lies on the floor round her and stops at walls; it replaces the old bright ring that showed over walls. Each spot she heard is judged: a blade of light drives down into it and a bone-white column stands there for a moment over a floor flash. Then a gold ring, glowing cracks, sparks and a skirt of dust follow.
 
 ## Rules kept
 - **Placement and depth.**
@@ -57,10 +57,17 @@ Scored by an independent vfx-review subagent on in-game captures, out of 27. The
 
 All 11 read clearly at zoom 8 and zoom 12 in game.
 
+The Sentence_Strike and Charge scores are from before the last pass (below). They were not re-scored; the coordinator approved that pass by eye.
+
 ## Open
 Three effects are below 18. They are accepted as minors, because each reads clearly at the game camera:
 - **Blade_Arc (17).** The crescents are crisp, and the last is the biggest, but there is little secondary motion. A fix would add sparks shed along the arc.
 - **Bound_Line (17).** It reads as two gold rails, not as true chain links. A fix would need a link texture.
-- **Charge (15).** The build on the sword's point is short, and in the takes it is often out of frame or behind her. A fix would make it longer and brighter.
+- **Charge (15).** The build on the sword's point is short. In the last pass it was moved in front of her body (see below); it was not re-scored.
 
 Smaller reviewer notes: the seal's rune disc is a little opaque; scales and sentence strikes look alike; the crown bash's tail is short.
+
+## Last pass
+- **Sentence.** At zoom 8 it showed only a faint ring and then very little. It now has a clear payoff when it lands: a bone-white column of light stands over the struck circle for a moment, over a floor flash, with a bigger contact flash, more sparks and a skirt of dust. The listening ring and the red warnings are unchanged.
+- **Charge.** The sword point is often behind her body from the game camera, so the light was hidden. It is now drawn 0.9 m toward the camera from the point, and it follows the blade each frame. The `vfx_evjudged` test checks that it sits nearer the camera than the point.
+- Everything else is unchanged. The before/after video, the sentence, verdict, scales and bound clips (all clips were re-cut from the new takes), and the showcase were re-rendered.
