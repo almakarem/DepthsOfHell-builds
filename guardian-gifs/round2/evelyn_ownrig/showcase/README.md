@@ -1,9 +1,9 @@
 # Evelyn Duskheart showcase
 
-Game branch `tripo-rigs-evelyn` at fc0750c, not merged. It follows the same pattern as chained Lazarus's showcase.
+Game branch `tripo-rigs-evelyn` at 8ec9dd1, not merged. It follows the same pattern as chained Lazarus's showcase.
 
-- `evelyn_showcase_small.mp4` (9.9 MB, 74 s, with sound). It has two parts.
-  - **In game.** Floor 1, zoom 8, open floor, with the hero hidden (`--hide_hero=1 --clear=1`). The camera follows her, so the leap and crusade landings are in shot. She uses all 8 abilities with her round 2 VFX and sound: combo, rush, parry and riposte, leap, oath, bash, wings, crusade. Then she dies, and she is shown lying dead for 4 s.
+- `evelyn_showcase_small.mp4` (9.8 MB, 73 s, with sound). It has two parts.
+  - **In game.** Floor 1, zoom 8, open floor, with the hero hidden (`--hide_hero=1 --clear=1`). The camera follows her, so the leap and crusade landings are in shot. She uses all 8 abilities with her round 3 VFX and sound: combo, rush, parry and riposte, leap, oath, bash, wings, crusade. Then she dies, and she is shown lying dead for 4 s.
   - **Close shots.** Blender EEVEE, all 16 clips (rig b19, bake k4) under a slowly orbiting camera.
 - `evelyn_showcase_contact.jpg`: frames every 3 s from both parts.
 

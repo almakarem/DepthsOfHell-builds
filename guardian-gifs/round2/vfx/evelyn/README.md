@@ -1,11 +1,21 @@
-# Evelyn VFX: her own dusk light (round 2)
+# Evelyn VFX: her own dusk light (round 3)
 
-Game branch `tripo-rigs-evelyn` at fc0750c, not merged. Her colour is a pale violet-white (#e8e0ff, the colour of her parry and crusade in mobs.json) that cools to deep violet over a dark plum body. Isaac's is gold.
+Game branch `tripo-rigs-evelyn` at 8ec9dd1, not merged. Her colour is a pale violet-white (#e8e0ff, the colour of her parry and crusade in mobs.json) that cools to deep violet over a dark plum body. Isaac's is gold.
 "Before" is her old look (the same build run with `EVELYN_FX=0`). "After" is the new one. Both are real-game captures with sound (`guardian_fight --mob=evelyn --open=4 --face=0 --seed=11 --strike_parry=1`), on floor 1 at zoom 8 and floor 7 at zoom 12.
 
 - **Phone:** `evelyn_vfx_before_after.mp4` (with sound). It plays each attack before, then after: first floor 1 at zoom 8, then floor 7 at zoom 12.
 - `clips/`: one before|after clip per attack and floor, side by side, with the after sound. `evelyn_rush_long_*` are after-only takes where she rushes down the longest clear line of the room (`--face=long --gap=6 --back=4`), so the whole wake shows.
 - `review_scores.json`: the independent review of each effect, scored on in-game captures, with the earlier review totals as history.
+
+## What changed in round 3 (the last effects round)
+- **Bash.** The shield blow now lands clearly: a bright stack of rings runs from the shield's face to the target (a cone of force) over a dark underlayer, a strong flash at contact, sparks and grit sprayed forward, and a bigger impact with dust where it lands. The rings hold longer before they fade.
+- **Rush.** A stronger wake: the floor scour is wider (1.1 m), brighter and dark-rimmed and lasts 0.9 s; the afterimage has a bright crest, a dark rim and a dimmer echo further back; more dust and sparks. It now reads on floor 7 too.
+- **Leap and crusade.** A splash of light bursts out over the floor at the landing, kept low (below her knees) so it never washes over her. The landing ring and crater are unchanged.
+- **Wings.** One clear downstroke after they open (the wings sweep in and down, then spread past open and flare bright), fuller feathers. The span stays 3.2 m.
+- **Combo.** Every blade ribbon has a thin white-hot edge and a dark rim round its violet body; the finisher's arc has a thinner, hotter edge over a wider dark band.
+- **Blade impact.** Dust and stone chips instead of a glowing crack: a bigger dust puff, twice the chips, and only a dark crack that glows for a moment.
+- **Oath plant.** Its tail now outlasts the cross: the column of light stands on after the lines fade, a seal ring glows round the point and motes rise from it.
+- Kept as they were: the charge, the oath's cross of lines, the landing ring, the wings' shape.
 
 ## What changed in round 2
 - **Wings.** Back to about 3 m across (the test measures 3.2 m). Feathered, opening from her shoulder blades, one beat with a soft second dip while they hold (0.75 s), then they break into falling diamond motes of light. Darker plum underlayer and a deeper violet vane, so they read against a pale floor. Depth-tested; nothing lights her.
@@ -22,32 +32,28 @@ Game branch `tripo-rigs-evelyn` at fc0750c, not merged. Her colour is a pale vio
 - **Gameplay unchanged.** Damage, areas, timing and cooldowns are the same.
 - **Fallback.** Without Effekseer (the Classic look), or with `EVELYN_FX=0`, her old look is drawn.
 
-## Scores (independent review, out of 27, on in-game captures)
-| Effect | Review A | Review B | Review C (final) |
-|---|---|---|---|
-| Charge | - | 16 | **19** |
-| Oath_Line | 16 | 17 | **18** |
-| Oath_Plant | 16 | 18 | 17 |
-| Shield_Bash | 19 | 17 | 17 |
-| Wings | 14 | 20 | 17 |
-| Rush_Wake | - | 12 | 16 |
-| Leap_Impact | 16 | 17 | 16 |
-| Blade_Arc | - | 15 | 15 |
-| Blade_Impact | 10 | 14 | 15 |
+## Scores (information only; the coordinator judges by eye)
+One fresh independent reviewer scored round 3 from in-game captures (out of 27). Earlier rounds' reviews are in `review_scores.json`.
 
-Each review was a fresh reviewer that had not seen the others. The same effect moved by up to 6 points between reviewers (Wings 14, 20, 17), so treat single points with care.
+| Effect | Round 2 (review C) | Round 3 |
+|---|---|---|
+| Wings | 17 | 19 |
+| Shield_Bash | 17 | 18 |
+| Oath_Plant | 17 | 18 |
+| Leap_Impact | 16 | 17 |
+| Charge (unchanged) | 19 | 16 |
+| Rush_Wake | 16 | 15 |
+| Oath_Line (unchanged) | 18 | 15 |
+| Blade_Arc | 15 | 14 |
+| Blade_Impact | 15 | 12 |
+
+Charge and Oath_Line did not change between the rounds, yet lost 3 points each: single reviews move by several points.
+The round 3 reviewer saw the first version of the leap's light splash (a tall dome over her legs); it was lowered below her knees before these clips were recorded.
 
 ## Notes
 - Floor 7 is a storm floor: the white flashes that light the whole room are its lightning, not her.
 - On floor 7 the rush is cramped by walls; the wall crash debris and the STUNNED text are the shared game feedback.
 - The oath cross and the landings were kept as they were, as asked.
 
-## Open (next round)
-The reviewer's fixes for those still under 18:
-- Blade_Arc: a hotter edge and darker rim on the ribbon.
-- Blade_Impact: cracks read as lightning; more dust and chips.
-- Rush_Wake: the afterimage is flat; it is faint on floor 7.
-- Oath_Plant: its tail is covered by the cross.
-- Shield_Bash: the rings go too fast; a longer tail.
-- Leap_Impact: no light splash seen.
-- Wings: a clearer beat. The reviewer also flagged, unsure, that her armour might be lit as they open. Nothing adds a light and the test checks it, so this is most likely the wings' own glow showing past her.
+## Open
+This was the last effects round. The round 3 reviewer's remaining notes, for reference: the blade ribbons could erode from the tail; the blade impact reads mostly as the shared gold hit at zoom 8; the rush scour could taper; the oath lines could grow out and erode; the bash rings could be thinner with a violet rim.
