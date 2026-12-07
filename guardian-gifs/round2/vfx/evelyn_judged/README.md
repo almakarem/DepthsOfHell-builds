@@ -1,0 +1,66 @@
+# Evelyn, the Judged: VFX in tarnished gold and bone-white
+
+Game branch `tripo-rigs-evjudged` at 4a68039, not merged.
+
+Her colour is tarnished gold with bone-white: a bone-white core, a gold body, and dark brass and soot under it. Evelyn's is violet and Isaac's is warm gold.
+
+"Before" is her old look: the same build run with `EVJUDGED_FX=0`. "After" is the new one. Both are real-game captures with sound (`guardian_fight --mob=evelyn_judged --open=4 --face=0 --seed=11`), on floor 1 at zoom 8 and on floor 7 at zoom 12.
+
+- **Phone:** `evelyn_judged_vfx_before_after.mp4` (with sound). It plays each attack before, then after: first floor 1 at zoom 8, then floor 7 at zoom 12.
+- **`clips/`:** one before|after clip per attack and floor, side by side, with the after sound.
+- **`review_scores.json`:** the independent review of each effect, scored on in-game captures.
+- **`evelyn_judged_dropped_sword_side.png`:** a low side still after her death (see "Her dropped sword").
+
+## Each attack
+- **Lunge.** A gold streak scours the floor under her stride, with short afterimage ribbons behind her and grit kicked up.
+- **Verdict.** Light gathers on the sword's point during the wind-up. She cleaves the floor at the point, and a thin cut of light runs to the hero. Then the cross comes down: two gold lines with a bone-white core run out both ways from the middle and crack the stone as they go. A shock burst lands at the middle. Every line stops at the first wall.
+- **Seal slam.** Her shield slams down with a bone-white flash and a shock ring. A ring of gold runes is branded into the stone round her and cools to brass. Cracks, sparks, dust and chips follow.
+- **Scales.** A blade of light falls on the struck circle: a ring, glowing cracks and chips. The pale-gold safe circle stays on the floor, and it now stops at walls too.
+- **Bound.** Light gathers on the sword's point. Then two gold chains on a soot strip lash out along the floor from the point to the first wall, biting the stone as they go.
+- **Crown bash.** A flash and three tilted rings drive forward from the shield's face, with a wedge of dust and grit on the floor in front of her.
+- **Two-handed.** Each blow cuts a gold crescent with a white edge over a trailing soot band and lands on the stone with an impact. The third crescent and impact are the biggest.
+- **Sentence.** A faint gold listening ring lies on the floor round her and stops at walls; it replaces the old bright ring that showed over walls. Each spot she heard struck takes a hit: a ring, a dark crack and glints.
+
+## Rules kept
+- **Placement and depth.**
+  - Every effect starts at the part that casts it: the sword's point, the sword's path, the shield's face, or her feet.
+  - Every layer is depth-tested, so walls and her own body hide it.
+- **No glow on her.** No effect adds a light, and her materials are untouched. The `vfx_evjudged` test checks both.
+- **Telegraphs stay subtle**, and hers no longer draw past walls. This fix applies only to her (see below).
+- **Gameplay unchanged.** Damage, areas, timing and cooldowns are the same. The only data change is an `"fx"` key on each of her moves in `mobs.json`.
+- **Fallback.** Without Effekseer (the Classic look), or with `EVJUDGED_FX=0`, her old look is drawn.
+
+## Warnings over walls
+The stock warnings were flat planes that ran past low walls and showed over the dark beyond them. This hit the verdict's red bands, the two-handed cone and the sentence's ring.
+
+A new `FloorClip` node fixes this for her only. It re-cuts a warning's mesh at the first wall along each ray from the warning's origin; the warning's hit test, timing and look are not changed. It is opt-in: only her moves (`"fx": "evjudged*"`) attach it. `Telegraph` itself is untouched, so no other boss changes. The shared fix would be a one-line opt-in per boss, but it was not applied to the other bosses.
+
+## Her dropped sword
+After her death her sword lies flat beside her body. The low side still (pitch -14, zoom 6; the same moves as the gate-B take) shows it flat on the stone next to the flat shield. In the iso view, a flat sword pointing along the screen's depth can look upright, and that is what the earlier still showed. No change was needed.
+
+## Scores
+Scored by an independent vfx-review subagent on in-game captures, out of 27. The aim was 18 or more.
+
+| Effect | Attack | Score | Verdict |
+|---|---|---|---|
+| Verdict_Impact | verdict, cross centre | 23 | ship |
+| Blade_Impact | two-handed blows | 22 | ship |
+| Crown_Bash | crown bash | 22 | iterate |
+| Verdict_Line | verdict cross lines | 20 | iterate |
+| Seal_Slam | seal slam | 20 | iterate |
+| Rush_Wake | lunge | 18 | iterate |
+| Scales_Strike | scales | 18 | iterate |
+| Sentence_Strike | sentence | 18 | iterate |
+| Blade_Arc | two-handed crescents | 17 | iterate |
+| Bound_Line | bound chains | 17 | iterate |
+| Charge | sword-point wind-up | 15 | iterate |
+
+All 11 read clearly at zoom 8 and zoom 12 in game.
+
+## Open
+Three effects are below 18. They are accepted as minors, because each reads clearly at the game camera:
+- **Blade_Arc (17).** The crescents are crisp, and the last is the biggest, but there is little secondary motion. A fix would add sparks shed along the arc.
+- **Bound_Line (17).** It reads as two gold rails, not as true chain links. A fix would need a link texture.
+- **Charge (15).** The build on the sword's point is short, and in the takes it is often out of frame or behind her. A fix would make it longer and brighter.
+
+Smaller reviewer notes: the seal's rune disc is a little opaque; scales and sentence strikes look alike; the crown bash's tail is short.

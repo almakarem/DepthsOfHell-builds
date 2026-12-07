@@ -1,0 +1,245 @@
+{
+ "scale": "9 criteria x 0-3 = 27",
+ "target": 18,
+ "scored_on": "in-game captures (guardian_fight, floor 1, zoom 8), Lab strips secondary",
+ "effects": {
+  "VFX_EvJudged_Blade_Arc": {
+   "total": 17,
+   "verdict": "iterate",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 1,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "motion",
+   "fix": "In game (25.70-26.45 s, all three blows) the white-edged gold crescent reads, thins and fades with a dark band behind it, but nothing can be seen leaving the ribbon: the sparks shed off its end (Lab f4-f16) are too few and too small at zoom 8 and get lost in the impact starburst. Make the arc's spark emitter fire 10-14 sparks from the trailing tip at f2-f8, about twice the current size and gold rather than white, starting fast and then dragged to a stop by f16 with a slight fall, so the arc has its own visible secondary motion.",
+   "reviewer": "a2fabea680d07962a",
+   "evidence_id": "a6fbaf3d2d20497cba7591d615b5d0d4",
+   "round": "round 5, in-game take 5",
+   "earlier_totals": [
+    16,
+    13,
+    15,
+    17
+   ]
+  },
+  "VFX_EvJudged_Blade_Impact": {
+   "total": 22,
+   "verdict": "ship",
+   "scores": {
+    "read": 3,
+    "timing": 3,
+    "layering": 3,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "shape_change",
+   "fix": "From f8 to f28 make the burst body break up asymmetrically (erode the star/flare with a noise mask so one side tears away first) rather than shrinking evenly, so each of the three blows reads as stone cracking open, not the same round orange pop.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "4b9e2ffe818b48faac157a35ac54a2f0",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Rush_Wake": {
+   "total": 18,
+   "verdict": "iterate",
+   "scores": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 1
+   },
+   "worst": "coherence",
+   "fix": "Replace the soft white oval afterimage sprite (in game a floating milky blob above the streak, f1-f20) with a thin stretched ribbon that uses the same hard streak texture and gold-to-white ramp as the floor scour, so both layers share one shape language.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "cfffaac52a8c4d6ab8e440bdd0507d71",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Verdict_Line": {
+   "total": 20,
+   "verdict": "iterate",
+   "scores": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 1,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 3
+   },
+   "worst": "shape_change",
+   "fix": "From f13 to f27 erode the gold body with a scrolling broken-noise mask running outward so each arm breaks into dashes and burns out from the centre to the tips, instead of the uniform bar only thinning and fading.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "e0b4ec9aee364987962d369cdc704ace",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Verdict_Impact": {
+   "total": 23,
+   "verdict": "ship",
+   "scores": {
+    "read": 3,
+    "timing": 3,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "layering",
+   "fix": "At f2-f12 give the shock ring a saturated gold body under its white edge and a darker soot inner rim; in game the ring is a thin pale-white line that nearly disappears against the lit floor.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "0bfd8e3734684f15a228268962ec1f1b",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Seal_Slam": {
+   "total": 20,
+   "verdict": "iterate",
+   "scores": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 1
+   },
+   "worst": "coherence",
+   "fix": "Cut the pale cream fill disc under the seal (in game an opaque milky oval from about f12 to the end that flattens the floor) to a faint gold glow at ~30% alpha that fades out by f40, leaving the gold rune lines and cracks to carry the residue.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "84d23566814e4e348ea0e223a451f215",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Scales_Strike": {
+   "total": 18,
+   "verdict": "iterate",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 1,
+    "coherence": 2
+   },
+   "worst": "identity",
+   "fix": "Make the falling blade of light (f1-f7) visible at the game camera: start it 10-12 frames before contact, make it wider and pan/blade shaped with a gold body, and hold it to f8; in game only the ring-and-cracks landing shows, so it reads the same as Sentence Strike.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "6d968f4feee94d1eacb7bd1eee0a4860",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Bound_Line": {
+   "total": 17,
+   "verdict": "iterate",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 1,
+    "coherence": 2
+   },
+   "worst": "identity",
+   "fix": "In game (19.83-20.34 s) the two rails read as hot gold laser bars with a soot strip between them, but no links show: in grey they would pass for any twin-beam or floor-line attack. Break each cord's texture into clear link segments, oval links with dark gaps about one link long, and scroll the UVs outward from f2 to f24 so the links visibly run toward the tip. Keep the thin white core only on the links, not across the gaps.",
+   "reviewer": "a2fabea680d07962a",
+   "evidence_id": "ab460e3a5fde48179e1a23bb94988bf9",
+   "round": "round 5, in-game take 5",
+   "earlier_totals": [
+    15,
+    12,
+    13,
+    17
+   ]
+  },
+  "VFX_EvJudged_Crown_Bash": {
+   "total": 22,
+   "verdict": "iterate",
+   "scores": {
+    "read": 3,
+    "timing": 3,
+    "layering": 3,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 2,
+    "tail": 1,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "tail",
+   "fix": "Keep the forward dust and grit (and the floor wedge of light) alive from f20 to f44, slowing and settling ahead of her, so the last third is not empty; in game everything except a few embers is gone about 0.2 s after contact.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "e6866c2c7f65499f80c9026f60f59860",
+   "round": "round 1, in-game take 2"
+  },
+  "VFX_EvJudged_Charge": {
+   "total": 15,
+   "verdict": "iterate",
+   "scores": {
+    "read": 2,
+    "timing": 1,
+    "layering": 2,
+    "shape_change": 1,
+    "motion": 1,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "shape_change",
+   "fix": "In game (19.66-19.92 s and 8.61-8.70 s) the charge is one thin pale-gold ring of fixed size with a star glint on the sword point, a sticker that does not build. Make the ring contract: start it at about 2.5x its current radius at f0 and ease it down to 1x by f58, thickening and brightening as it shrinks. Pull the bone-white specks from that outer radius in along the same path so the gathering moves inward, and let the glint flare once at f58-f62.",
+   "reviewer": "a2fabea680d07962a",
+   "evidence_id": "2c2ddbb2090e45ba825b5e6908783f99",
+   "round": "round 5, in-game take 5",
+   "earlier_totals": [
+    16,
+    15,
+    16,
+    15
+   ]
+  },
+  "VFX_EvJudged_Sentence_Strike": {
+   "total": 18,
+   "verdict": "iterate",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 1,
+    "coherence": 2
+   },
+   "worst": "identity",
+   "fix": "Give the drop its own silhouette distinct from Scales Strike: replace the soft vertical column (f1-f6) with a thin hard-edged blade/sword-point shape that stabs in on an angle and leaves a narrow cross-shaped scar at f8-f24, instead of the shared column-ring-cracks sequence.",
+   "reviewer": "ac1a335534ecf44b0",
+   "evidence_id": "fd22093aded346f784fd9d2dff53cf4d",
+   "round": "round 1, in-game take 2"
+  }
+ }
+}
