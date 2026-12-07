@@ -1,0 +1,445 @@
+
+=== run_job gtest5 try 1 Mon Dec  7 07:41:57 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,own_clips_only,skinning,mob_models,first_circle_guardians,guardian_clips,clip_events,guardian_death_props,miniboss,spring_jumps']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+miniboss
+  ok   Lazarus engages and barks
+  ok   Lazarus uses several abilities: ["lazarus_roots", "lazarus_toss", "lazarus_burrow", "lazarus_chop", "lazarus_guard"]
+  ok   Lazarus hurts the player
+  ok   Lazarus enrages under 50% HP
+  ok   Lazarus enraged: a red flush on his lit body, no emission
+  ok   Lazarus enraged: the flush fades within about 1 s, back to his own look
+  ok   Lazarus 'dies' the first time
+  ok   Lazarus rises again
+  ok   the Guardian drops the Hell Key
+  ok   picking up the key opens the stairs
+Guardian clips (their own idle, walk, roar and death)
+  ok   lazarus idles, walks and roars with its own clips
+  ok   lazarus: idle and walk loop, roar and death don't
+  ok   lazarus's walk drives its skeleton (132 tracks)
+  ok   lazarus climbs back up with his own rise
+  ok   lilith idles, walks and roars with its own clips
+  ok   lilith: idle and walk loop, roar and death don't
+  ok   lilith's walk drives its skeleton (81 tracks)
+  ok   malakar idles, walks and roars with its own clips
+  ok   malakar: idle and walk loop, roar and death don't
+  ok   malakar's walk drives its skeleton (89 tracks)
+  ok   isaac idles, walks and roars with its own clips
+  ok   isaac: idle and walk loop, roar and death don't
+  ok   isaac's walk drives its skeleton (77 tracks)
+  ok   evelyn idles, walks and roars with its own clips
+  ok   evelyn: idle and walk loop, roar and death don't
+  ok   evelyn's walk drives its skeleton (23 tracks)
+  ok   lazarus_chained idles, walks and roars with its own clips
+  ok   lazarus_chained: idle and walk loop, roar and death don't
+  ok   lazarus_chained's walk drives its skeleton (22 tracks)
+  ok   lazarus_chained climbs back up with his own rise
+  ok   ravus idles, walks and roars with its own clips
+  ok   ravus: idle and walk loop, roar and death don't
+  ok   ravus's walk drives its skeleton (21 tracks)
+  ok   aria idles, walks and roars with its own clips
+  ok   aria: idle and walk loop, roar and death don't
+  ok   aria's walk drives its skeleton (19 tracks)
+  ok   lucia idles, walks and roars with its own clips
+  ok   lucia: idle and walk loop, roar and death don't
+  ok   lucia's walk drives its skeleton (19 tracks)
+  ok   evelyn_judged idles, walks and roars with its own clips
+  ok   evelyn_judged: idle and walk loop, roar and death don't
+  ok   evelyn_judged's walk drives its skeleton (19 tracks)
+  ok   cerberus idles, walks and roars with its own clips
+  ok   cerberus: idle and walk loop, roar and death don't
+  ok   cerberus's walk drives its skeleton (19 tracks)
+  ok   abbess idles, walks and roars with its own clips
+  ok   abbess: idle and walk loop, roar and death don't
+  ok   abbess's walk drives its skeleton (18 tracks)
+  ok   gorger idles, walks and roars with its own clips
+  ok   gorger: idle and walk loop, roar and death don't
+  ok   gorger's walk drives its skeleton (17 tracks)
+  ok   inquisitor idles, walks and roars with its own clips
+  ok   inquisitor: idle and walk loop, roar and death don't
+  ok   inquisitor's walk drives its skeleton (20 tracks)
+  ok   bell_ringer idles, walks and roars with its own clips
+  ok   bell_ringer: idle and walk loop, roar and death don't
+  ok   bell_ringer's walk drives its skeleton (17 tracks)
+skinning
+  ok   every skinned character mesh is bound to its skeleton []
+  ok   in a floor, the hero's and the monsters' skinned meshes follow their bones []
+mob models (Second Circle, built in Blender)
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+First Circle Guardians
+  ok   1-1: lazarus fights with a moveset of its own
+  ok   lazarus has 7 moves of its own, and 2 more once enraged
+  ok   lazarus's moves play its own keyed clips
+  ok   lazarus fights with several moves (lazarus_roots, lazarus_toss, lazarus_burrow, lazarus_chop) and hurts
+  ok   lazarus enraged learns lazarus_graves, lazarus_whirl
+  ok   lazarus: every move plays through (all)
+  ok   Lazarus's shield holds from the front, he burrows out of reach, roots and graves hold you ({ "guard": true, "root": true, "burrow": true, "crusade": true })
+  ok   1-2: lilith fights with a moveset of its own
+  ok   lilith has 6 moves of its own, and 2 more once enraged
+  ok   lilith's moves play its own keyed clips
+  ok   lilith fights with several moves (lilith_twigs, lilith_charms, lilith_pages, lilith_brew) and hurts
+  ok   lilith enraged learns lilith_skycurse, lilith_book
+  ok   lilith: every move plays through (all)
+  ok   Lilith's book casts on its own
+  ok   1-3: malakar fights with a moveset of its own
+  ok   malakar has 6 moves of its own, and 2 more once enraged
+  ok   malakar's moves play its own keyed clips
+  ok   malakar fights with several moves (malakar_chop, malakar_shackle, malakar_lash, malakar_sweep) and hurts
+  ok   malakar enraged learns malakar_execute, malakar_chains
+  ok   malakar: every move plays through (all)
+  ok   Malakar's shackle drags you in
+  ok   1-4: isaac fights with a moveset of its own
+  ok   isaac has 6 moves of its own, and 1 more once enraged
+  ok   isaac's moves play its own keyed clips
+  ok   isaac fights with several moves (isaac_pages, isaac_ring, isaac_sunburst, isaac_sermon) and hurts
+  ok   isaac enraged learns isaac_ray
+  ok   isaac enraged wears a halo of flame
+  ok   isaac: every move plays through (all)
+  ok   Isaac's sermon calls his followers
+  ok   1-5: evelyn fights with a moveset of its own
+  ok   evelyn has 6 moves of its own, and 2 more once enraged
+  ok   evelyn's moves play its own keyed clips
+  ok   evelyn fights with several moves (evelyn_rush, evelyn_combo, evelyn_bash, evelyn_parry) and hurts
+  ok   evelyn enraged learns evelyn_wings, evelyn_crusade
+  ok   evelyn: every move plays through (all)
+  ok   Evelyn parries, and her crusade leaps three times ({ "parry": true, "riposte": true, "crusade": 3 })
+Guardians: Tripo bodies and their weapons
+  ok   the Tripo body wins, its nulls drop keys, the rest carries over (["glb", "rig", "scale", "clips", "held", "tripo"])
+  ok   the Classic Guardian look falls back to the old body (none here)
+  ok   its weapons go in the named hands at their grip
+  ok   every Blender Guardian weapon loads
+  ok   every Guardian's Tripo body and weapons exist ([])
+  ok   a body with no corrective shapes gets no corrective driver
+  ok   Isaac's body gets the corrective driver for its elbow shapes (4)
+  ok   at rest its elbow corrective is off, bent past 112 degrees it is full (0.00 -> 1.00 at 118)
+  ok   Malakar's body says how fast its walk covers ground
+  ok   walking a fifth faster than its stride plays the walk a fifth faster (malakar_walk x1.20)
+  ok   far above walking pace it runs if it has a run, and never plays faster than its cap (malakar_run x1.50)
+  ok   its march loops, so every chop of the hold is animated
+  ok   his belt tails each bump off a capsule down his hips (2 tails, 2 capsules)
+  ok   the tails' rest place lies outside the hips capsule
+Fitted bodies: no clip stretches, shifts or scales them
+  ok   lazarus: its joints are locked before any other layer
+  ok   lazarus: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+  ok   lilith: its joints are locked before any other layer
+  ok   lilith: every bone stays on its joint at its size through 23 clips (worst 0.000 , scale 0.000, 183 looks)
+  ok   malakar: its joints are locked before any other layer
+  ok   malakar: every bone stays on its joint at its size through 23 clips (worst 0.000 , scale 0.000, 183 looks)
+  ok   isaac: its joints are locked before any other layer
+  ok   isaac: every bone stays on its joint at its size through 21 clips (worst 0.000 , scale 0.000, 167 looks)
+  ok   evelyn: its joints are locked before any other layer
+  ok   evelyn: every bone stays on its joint at its size through 22 clips (worst 0.000 , scale 0.000, 175 looks)
+  ok   lazarus_chained: its joints are locked before any other layer
+  ok   lazarus_chained: every bone stays on its joint at its size through 21 clips (worst 0.000 , scale 0.000, 167 looks)
+  ok   ravus: its joints are locked before any other layer
+  ok   ravus: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   aria: its joints are locked before any other layer
+  ok   aria: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   lucia: its joints are locked before any other layer
+  ok   lucia: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   evelyn_judged: its joints are locked before any other layer
+  ok   evelyn_judged: every bone stays on its joint at its size through 20 clips (worst 0.000 , scale 0.000, 159 looks)
+  ok   cerberus: its joints are locked before any other layer
+  ok   cerberus: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   cerberus: a severed head still shrinks away
+  ok   abbess: its joints are locked before any other layer
+  ok   abbess: every bone stays on its joint at its size through 20 clips (worst 0.000 , scale 0.000, 159 looks)
+  ok   gorger: its joints are locked before any other layer
+  ok   gorger: every bone stays on its joint at its size through 20 clips (worst 0.000 , scale 0.000, 159 looks)
+  ok   inquisitor: its joints are locked before any other layer
+  ok   inquisitor: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   bell_ringer: its joints are locked before any other layer
+  ok   bell_ringer: every bone stays on its joint at its size through 21 clips (worst 0.000 , scale 0.000, 167 looks)
+  ok   @ajvar: its joints are locked before any other layer
+  ok   @ajvar: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+Carried things that are stowed until their own move
+  ok   a stowed thing is still one of the things it carries
+  ok   it starts out stowed
+  ok   stowed, it hangs from the belt bone (on hips)
+  ok   and the empty hand is not treated as holding
+  ok   a clip that uses it brings it to the hand (on handslot.l)
+  ok   seated in the grip
+  ok   and it goes back when the move is over
+  ok   his rosary's chain keeps out of 4 spheres round him (4)
+  ok   an 'away' thing starts in the hand (on handslot.r)
+  ok   it goes to where it is stowed while that clip plays (on chest)
+  ok   and back to the hand after (on handslot.r)
+Fitted bodies play only clips keyed on them
+  ok   lazarus: knows which clips are its own
+  ok   lazarus: no stock clip gets through ()
+  ok   lazarus: has its own idle (asked as Idle_Combat -> 'lazarus_idle')
+  ok   lazarus: has its own move (asked as Walking_D_Skeletons -> 'lazarus_walk')
+  ok   lazarus: has its own death (asked as Death_C_Skeletons -> 'lazarus_death')
+  ok   lazarus: every move has a clip of its own (missing: )
+  ok   lazarus: a hit leaves it in its own clip (lazarus_block)
+  ok   lilith: knows which clips are its own
+  ok   lilith: no stock clip gets through ()
+  ok   lilith: has its own idle (asked as Idle -> 'lilith_idle')
+  ok   lilith: has its own move (asked as Running_A -> 'lilith_walk')
+  ok   lilith: has its own death (asked as Death_A -> 'lilith_death')
+  ok   lilith: every move has a clip of its own (missing: )
+  ok   lilith: a hit leaves it in its own clip (lilith_block)
+    (lilith has no own: brace)
+  ok   malakar: knows which clips are its own
+  ok   malakar: no stock clip gets through ()
+  ok   malakar: has its own idle (asked as 2H_Melee_Idle -> 'malakar_idle')
+  ok   malakar: has its own move (asked as Walking_A -> 'malakar_walk')
+  ok   malakar: has its own death (asked as Death_B -> 'malakar_death')
+  ok   malakar: every move has a clip of its own (missing: )
+  ok   malakar: a hit leaves it in its own clip (malakar_block)
+  ok   isaac: knows which clips are its own
+  ok   isaac: no stock clip gets through ()
+  ok   isaac: has its own idle (asked as Idle_Combat -> 'isaac_idle')
+  ok   isaac: has its own move (asked as Walking_D_Skeletons -> 'isaac_walk')
+  ok   isaac: has its own death (asked as Death_C_Skeletons -> 'isaac_death')
+  ok   isaac: every move has a clip of its own (missing: )
+  ok   isaac: a hit leaves it in its own clip (isaac_block)
+    (isaac has no own: brace)
+  ok   evelyn: knows which clips are its own
+  ok   evelyn: no stock clip gets through ()
+  ok   evelyn: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_idle')
+  ok   evelyn: has its own move (asked as Running_A -> 'evelyn_walk')
+  ok   evelyn: has its own death (asked as Death_B -> 'evelyn_death')
+  ok   evelyn: every move has a clip of its own (missing: )
+  ok   evelyn: a hit leaves it in its own clip (evelyn_block)
+  ok   lazarus_chained: knows which clips are its own
+  ok   lazarus_chained: no stock clip gets through ()
+  ok   lazarus_chained: has its own idle (asked as Idle_Combat -> 'lazarus_chained_idle')
+  ok   lazarus_chained: has its own move (asked as Walking_D_Skeletons -> 'lazarus_chained_walk')
+  ok   lazarus_chained: has its own death (asked as Death_C_Skeletons -> 'lazarus_chained_death')
+  ok   lazarus_chained: every move has a clip of its own (missing: )
+  ok   lazarus_chained: a hit leaves it in its own clip (lazarus_chained_idle)
+    (lazarus_chained has no own: hit, block, brace)
+  ok   ravus: knows which clips are its own
+  ok   ravus: no stock clip gets through ()
+  ok   ravus: has its own idle (asked as Idle -> 'ravus_idle')
+  ok   ravus: has its own move (asked as Running_B -> 'ravus_walk')
+  ok   ravus: has its own death (asked as Death_A -> 'ravus_death')
+  ok   ravus: every move has a clip of its own (missing: )
+  ok   ravus: a hit leaves it in its own clip (ravus_idle)
+    (ravus has no own: hit, block, brace)
+  ok   aria: knows which clips are its own
+  ok   aria: no stock clip gets through ()
+  ok   aria: has its own idle (asked as Idle -> 'aria_idle')
+  ok   aria: has its own move (asked as Running_A -> 'aria_walk')
+  ok   aria: has its own death (asked as Death_A -> 'aria_death')
+  ok   aria: every move has a clip of its own (missing: )
+  ok   aria: a hit leaves it in its own clip (aria_idle)
+    (aria has no own: hit, block, brace)
+  ok   lucia: knows which clips are its own
+  ok   lucia: no stock clip gets through ()
+  ok   lucia: has its own idle (asked as Idle -> 'lucia_idle')
+  ok   lucia: has its own move (asked as Walking_A -> 'lucia_walk')
+  ok   lucia: has its own death (asked as Death_A -> 'lucia_death')
+  ok   lucia: every move has a clip of its own (missing: )
+  ok   lucia: a hit leaves it in its own clip (lucia_idle)
+    (lucia has no own: hit, block, brace)
+  ok   evelyn_judged: knows which clips are its own
+  ok   evelyn_judged: no stock clip gets through ()
+  ok   evelyn_judged: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_judged_idle')
+  ok   evelyn_judged: has its own move (asked as Running_A -> 'evelyn_judged_walk')
+  ok   evelyn_judged: has its own death (asked as Death_B -> 'evelyn_judged_death')
+  ok   evelyn_judged: every move has a clip of its own (missing: )
+  ok   evelyn_judged: a hit leaves it in its own clip (evelyn_judged_idle)
+    (evelyn_judged has no own: hit, block, brace)
+  ok   cerberus: knows which clips are its own
+  ok   cerberus: no stock clip gets through ()
+  ok   cerberus: has its own idle (asked as Idle -> 'cerberus_idle')
+  ok   cerberus: has its own move (asked as Running_A -> 'cerberus_walk')
+  ok   cerberus: has its own death (asked as Death_A -> 'cerberus_death')
+  ok   cerberus: every move has a clip of its own (missing: )
+  ok   cerberus: a hit leaves it in its own clip (own/Hit)
+    (cerberus has no own: hit, block, brace)
+  ok   abbess: knows which clips are its own
+  ok   abbess: no stock clip gets through ()
+  ok   abbess: has its own idle (asked as Idle -> 'abbess_idle')
+  ok   abbess: has its own move (asked as Walking_B -> 'abbess_walk')
+  ok   abbess: has its own death (asked as Death_A -> 'abbess_death')
+  ok   abbess: every move has a clip of its own (missing: )
+  ok   abbess: a hit leaves it in its own clip (abbess_idle)
+    (abbess has no own: hit, block, brace)
+  ok   gorger: knows which clips are its own
+  ok   gorger: no stock clip gets through ()
+  ok   gorger: has its own idle (asked as Idle -> 'gorger_idle')
+  ok   gorger: has its own move (asked as Walking_C -> 'gorger_walk')
+  ok   gorger: has its own death (asked as Death_A -> 'gorger_death')
+  ok   gorger: every move has a clip of its own (missing: )
+  ok   gorger: a hit leaves it in its own clip (own/Hit)
+    (gorger has no own: hit, block, brace)
+  ok   inquisitor: knows which clips are its own
+  ok   inquisitor: no stock clip gets through ()
+  ok   inquisitor: has its own idle (asked as Idle -> 'inquisitor_idle')
+  ok   inquisitor: has its own move (asked as Walking_A -> 'inquisitor_walk')
+  ok   inquisitor: has its own death (asked as Death_A -> 'inquisitor_death')
+  ok   inquisitor: every move has a clip of its own (missing: )
+  ok   inquisitor: a hit leaves it in its own clip (inquisitor_idle)
+    (inquisitor has no own: hit, block, brace)
+  ok   bell_ringer: knows which clips are its own
+  ok   bell_ringer: no stock clip gets through ()
+  ok   bell_ringer: has its own idle (asked as Idle -> 'bell_ringer_idle')
+  ok   bell_ringer: has its own move (asked as Walking_C -> 'bell_ringer_walk')
+  ok   bell_ringer: has its own death (asked as Death_A -> 'bell_ringer_death')
+  ok   bell_ringer: every move has a clip of its own (missing: )
+  ok   bell_ringer: a hit leaves it in its own clip (bell_ringer_idle)
+    (bell_ringer has no own: hit, block, brace)
+  ok   lazarus: the first death drops him (state dead)
+  ok   lazarus: he falls in his own death (lazarus_death)
+  ok   lazarus: he gets back up (state spawning)
+  ok   lazarus: he rises in his own rise (lazarus_rise)
+  ok   lazarus: the second death is his own too (lazarus_death)
+Fitted Guardians: their own clips sound (ClipEvents)
+  ok   Malakar's clips have their moments written down (["isaac", "lazarus", "lilith", "malakar"])
+  ok   isaac: its body listens to its clips
+  ok   isaac: 74 moments, each inside its clip with a sound that exists ([])
+  ok   isaac: no kind of moment was left without a say ([])
+  ok   isaac: every shout is recorded ([])
+  ok   lazarus: its body listens to its clips
+  ok   lazarus: 57 moments, each inside its clip with a sound that exists ([])
+  ok   lazarus: no kind of moment was left without a say ([])
+  ok   lazarus: every shout is recorded ([])
+  ok   lilith: its body listens to its clips
+  ok   lilith: 73 moments, each inside its clip with a sound that exists ([])
+  ok   lilith: no kind of moment was left without a say ([])
+  ok   lilith: every shout is recorded ([])
+  ok   malakar: its body listens to its clips
+  ok   malakar: 156 moments, each inside its clip with a sound that exists ([])
+  ok   malakar: no kind of moment was left without a say ([])
+  ok   malakar: every shout is recorded ([])
+  ok   the chop: both rushes of the axe by 0.95 s, no bite before it lands ([["malakar_chop", "chain"], ["malakar_chop", "step_l"], ["malakar_chop", "whoosh"], ["malakar_chop", "step_r"], ["malakar_chop", "breath"], ["malakar_chop", "whoosh"], ["malakar_chop", "chain"]])
+  ok   the axe bites the floor once as it lands, with one grunt
+  ok   a footfall at the end of the walk's loop sounds as it comes round ([["malakar_walk", "step_l"], ["malakar_walk", "cloth"]])
+  ok   and the other foot in its turn
+  ok   his grunt is a death cry in his death, pain when hit, effort in a swing
+  ok   two knees land as one sound, a hand on the floor is a slap
+  ok   the game knows his swings, roar and death sound themselves
+  ok   a hushed roar stays silent, the rest goes on
+  ok   a stock body keeps the stock sounds
+  ok   Lilith: each spell's clip sounds its own hit ("<spell>:hit" counts, also as "hit" in that clip), her book and a bare "hit" do not ([])
+  ok   Lilith's twigs and pages: no stock cast sound at her on top of her own ({  })
+  ok   a body that does not sound its spells keeps the stock cast sounds (["magic_bolt", "cast_fire"])
+  ok   Isaac: his voice, steps, beads, coat, stow, staff drop and each attack spell's hit sound from his clips; a bare "hit" and the sermon do not ([])
+  ok   Isaac's sunburst: no stock flare at him on top of his own sunburst:hit
+  ok   without his clips' sounds the stock sunburst flare is still there
+Guardians: what drops from their hands at death lies on the floor
+  ok   lilith: its hands' things are watched for a fall
+  ok   lilith: alive, what it holds stays where the clip puts it
+  ok   lilith: the lilith_staff lies beside the body for good (1.92 m off, lowest 0.050 -> 0.050)
+  ok   lilith: the lilith_staff lies down, not stood up (top 0.59 m over the floor, 0.44 in the clip's units)
+  ok   lilith: the lilith_staff shows above the floor (100% of it, lowest 0.050, floor 0.05)
+  ok   lilith: the lilith_book lies beside the body for good (1.37 m off, lowest 0.050 -> 0.050)
+  ok   lilith: the lilith_book lies down, not stood up (top 0.11 m over the floor, 0.08 in the clip's units)
+  ok   lilith: the lilith_book lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   lilith: the lilith_book shows above the floor (99% of it, lowest 0.050, floor 0.05)
+  ok   malakar: its hands' things are watched for a fall
+  ok   malakar: alive, what it holds stays where the clip puts it
+  ok   malakar: the malakar_axe lies beside the body for good (2.32 m off, lowest 0.050 -> 0.050)
+  ok   malakar: the malakar_axe lies down, not stood up (top 0.14 m over the floor, 0.11 in the clip's units)
+  ok   malakar: the malakar_axe lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   malakar: the dropped axe lies on the floor, not in it (99% above)
+  ok   lazarus: its hands' things are watched for a fall
+  ok   lazarus: alive, what it holds stays where the clip puts it
+  ok   lazarus: the lazarus_axe lies beside the body for good (2.04 m off, lowest 0.050 -> 0.050)
+  ok   lazarus: the lazarus_axe lies down, not stood up (top 0.15 m over the floor, 0.08 in the clip's units)
+  ok   lazarus: the lazarus_axe lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   lazarus: the lazarus_shield lies beside the body for good (3.44 m off, lowest 0.139 -> 0.139)
+  ok   lazarus: the lazarus_shield lies down, not stood up (top 0.60 m over the floor, 0.31 in the clip's units)
+    (lazarus: the lazarus_shield stays in the dead hand, 0.00 off its grip)
+  ok   lazarus: dead, his dropped things are settled
+  ok   lazarus: he has his rise clip (lazarus_rise)
+  ok   lazarus: the lazarus_axe does not pop as the rise starts (DroppedProps's share moves 0.000 m)
+  ok   lazarus: the lazarus_shield does not pop as the rise starts (DroppedProps's share moves 0.000 m)
+  ok   lazarus: his axe and shield show on every frame of the rise (0 frames missing)
+  ok   lazarus: nothing he holds is doubled (0 copies)
+  ok   lazarus: they are handed back to the clip smoothly (DroppedProps's share moves at most 0.023 m a frame, lazarus_axe at 7%; the clip's own fastest 0.30 m a frame)
+  ok   lazarus: by the end of the rise nothing is left on the floor for DroppedProps to settle
+  ok   lazarus: his rise ends and he goes back to his idle
+  ok   lazarus: standing (Idle_Combat), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: standing (lazarus_chop), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: standing (lazarus_whirl), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: the lazarus_axe is in his hand
+  ok   lazarus: the lazarus_shield is in his hand
+  ok   lazarus: and still one of each
+  ok   lazarus: his shield hangs from handslot.l
+  ok   a shield stood on its rim (face 0 deg off upright) is laid flat (stood: face normal up -0.00; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   a shield stood on its rim (face 25 deg off upright) is laid flat (stood: face normal up 0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   a shield stood on its rim (face -25 deg off upright) is laid flat (stood: face normal up -0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+Spring chains: a position jump (teleport, regroup, knockback) is not swing
+  ok   his body and his rosary both swing on springs (2)
+  ok   his rosary, cross and robe chains are found (["necklace_c", "robe_bl", "robe_br", "robe_fl", "robe_fr", "rosary_c"])
+  ok   moved 6.0 m in one frame: the tips stay hanging (worst 0.018 m off at necklace_c, 0.10 m/s)
+  ok   moved 5.4 m in one frame: the tips stay hanging (worst 0.019 m off at robe_fr, 0.10 m/s)
+  ok   moved 0.4 m in one frame: the tips stay hanging (worst 0.011 m off at robe_fr, 0.08 m/s)
+  ok   the two teleports were seen as jumps by both skeletons' guards (4)
+  ok   a knockback shove does not throw them out, only a sway as he stops (worst 0.075 m at necklace_c)
+  ok   running, his rosary hangs (it leans at most 11 degrees off straight down)
+  ok   all tests ran to the end
+ALL TESTS PASSED
