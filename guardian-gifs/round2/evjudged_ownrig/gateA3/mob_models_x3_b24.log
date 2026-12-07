@@ -1,0 +1,231 @@
+
+=== run_job mobm1 try 1 Mon Dec  7 07:14:56 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--no-cpu', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=mob_models']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mob models (Second Circle, built in Blender)
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+  ok   all tests ran to the end
+ALL TESTS PASSED
+
+=== run_job mobm2 try 1 Mon Dec  7 07:15:04 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--no-cpu', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=mob_models']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mob models (Second Circle, built in Blender)
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+  ok   all tests ran to the end
+ALL TESTS PASSED
+
+=== run_job mobm3 try 1 Mon Dec  7 07:15:12 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--no-cpu', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=mob_models']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mob models (Second Circle, built in Blender)
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+  ok   all tests ran to the end
+ALL TESTS PASSED
