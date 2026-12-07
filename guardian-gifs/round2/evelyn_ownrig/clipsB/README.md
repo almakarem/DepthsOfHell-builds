@@ -8,7 +8,7 @@ Code is on tripo-rigs-evelyn (not merged), commit bb91d3e. The rig is b19 (gate 
   - idle, roar, combo, riposte, leap, plant, bash and wings: every 8th frame.
   - walk, run, rush, block, brace and parry: every 6th frame.
   - hit: every 4th frame.
-- `evelyn_clipsB_review.mp4`: every clip in turn at 30 fps, the game camera and the front side by side.
+- `evelyn_clipsB_review.mp4`: all 16 clips in turn at 30 fps (28.7 s), the game camera and the front side by side, captioned "Evelyn clipsB (rig b19, bake k4)". Re-rendered 2026-12-07 in the voice/VFX round: the first cut stopped after the hit clip (13 s, 5 clips) and carried a wrong caption.
 - `ingame/evelyn_ingame_take_zoom8_sound.mp4`: guardian_fight in the open floor of a room (`--open=4`), zoom 8, full volume, 60 fps.
   - The order: combo, rush, parry, leap, oath, bash, then the enraged wings and crusade, a hit, and the death at 37.22 s.
   - `ingame/moves.txt` lists the move times.
