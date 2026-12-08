@@ -20,20 +20,24 @@ Final judge: by eye. Full reviewer notes in `review_scores.json`.
 |---|---|---|---|
 | every wind-up | the axe edge (chop, toss, whirl), the axe butt (roots), his left hand (graves, summon) | grave-light gathers on the casting part, riding it frame by frame | - |
 | chop | where the axe bites the floor | soul-blue impact at the axe head (bone-white star, rune ring, cracks, chips), his own hit on the hero; the axe trail is his own feathered trail (no hard-edged panes); no stock arc. The combo's second chop is re-told | 20 |
-| guard | his shield's face | a grave-light ward sitting on the shield (rim ring, turning runes, wisps); a blocked blow flares on the face | 12 |
+| guard | his shield's face | round 3: a 3D dome of grave-light standing out of the shield's face (bright along its silhouette, a ripple running over it), a soft halo round the rim that always faces the camera and wisps orbiting the rim, over the runes on the face; reads from every side, edge-on too; a blocked blow flares on the face | 12 (before round 3) |
 | toss | the axe head | grave earth flung off the axe head along the cone: soul flare, dark clods and bone chips, a bright soul-blue wake on the floor, grey grave dust, landing as a dark fan that fades | 16 |
 | roots | the axe butt's point on the floor | dark crystal roots with soul-blue light burst up along his line, piece by piece outward, stopped at walls | 25 |
 | burrow | his feet | a grave opens as he sinks, furrows torn over him while he tunnels, he bursts out of a grave and leaves his cold scorch | 22 |
-| charge | his shield / his feet | the ward on his shield through the rush, furrows behind him every 1.3 m; warnings stop at walls | 17 |
+| charge | his shield / his feet | the same 3D ward on his shield through the rush, furrows behind him every 1.3 m; warnings stop at walls | 17 (before round 3) |
 | summon | his left hand -> each spot | grave-light in his left hand (no stock purple burst), a soul wisp flies to each spot and a small grave opens where each dead one rises | 19 |
 | graves | his left hand -> each circle | a wisp leaves his left hand for each grave, timed to land at its burst; each grave bursts in blue and leaves his scorch (no stock cracks, debris or chains) | 23 |
-| whirl | the axe / his feet | his trail through the spin and a soul-blue ring round him; no stock slash arc | 17 |
+| whirl | the axe / his feet | round 3: two arcs of grave-light that turn with the axe through the spin (re-read from the axe every frame), bone-white at the axe and fading behind it into soul blue, one at the axe head's height and a fainter one over the floor; his trail, a dark scoured ring and dust at his feet; the old steady ring is gone; no stock slash arc | 17 (before round 3) |
 
-Rounds (2 of the 3 allowed): first look (all effects, seen at floor 1 zoom 8); round 1 (toss much bolder, roots
+Rounds (all 3 allowed): first look (all effects, seen at floor 1 zoom 8); round 1 (toss much bolder, roots
 darker edges, ward softer, furrow wider; the first take after it still showed the old builds because Godot had not
 re-imported them, so it was imported and taken again); round 2 (this one): the ward made smaller and dimmer so it sits
 on the shield instead of a bright disc hiding it, and the toss's wake brighter and longer, with grey grave dust and more
-soul motes so it reads on the dark floor.
+soul motes so it reads on the dark floor; round 3 (the last, guard and whirl only, approved by the coordinator): the
+ward is real 3D geometry (dome, camera-facing halo, orbiting wisps; game meshes `LazarusFx.WardShell`) and the whirl's
+ring is replaced by arcs that turn with the axe (`LazarusFx.WhirlArcs`; the azure ring layer left VFX_Lazarus_Whirl).
+Both are unshaded and additive and test the depth buffer; no Light3D, and nothing on his body's materials. Scores are the
+reviewer's from before round 3 (not rescored).
 
 ## What is here
 
@@ -50,12 +54,15 @@ soul motes so it reads on the dark floor.
   summon read at game speed as his own: the blue bite, the root line, the graves. Every effect rides the casting part
   (axe edge, axe butt, shield face, left hand) frame by frame. The axe trail is the feathered trail with no panes.
 - The chop's axe trail is faint (an overhead chop seen nearly edge-on); the bite carries the move.
-- Guard: the ward lies flat on the shield face, so when the shield is seen edge-on (as in the showcase, with no hero to
-  face) it shows only as a thin cyan rim (reviewer's lowest score, 12). Face-on (charge, most guards at the hero) it
-  reads clearly.
+- Guard (round 3): seen face-on (floor 1 zoom 8) the dome reads as a lit lens on the shield with wisps on its rim;
+  seen edge-on (floor 7 zoom 12, and the charge in the showcase) it stands out of the shield as a bright lens, where it
+  used to be a thin cyan rim. The halo is soft and only shows at the rim. His body next to the shield is not brightened: the
+  mean brightness of his ribs beside the shield stays 55.7-58.1 from +1.0 s to +3.25 s while the ward fades out from
+  +2.9 s (floor 1 zoom 8 guard).
 - Toss: reads as a soul flare at the axe head, dark clods and chips and a short bright wake; when the hero is close the
   wake looks short. At zoom 12 the wake reads along the cone.
-- Whirl: a steady soul-blue ring round him rather than arcs that turn with the spin.
+- Whirl (round 3): the arcs follow the axe round him at game speed at both zooms. On the pink floor they read pale,
+  bone-white more than blue.
 - Charge: the furrows behind him are small next to the bright ward.
 - The orange beam in some clips and the small skeletons are his minions' stock attacks, not his effects. The hero's
   solid red tint when hit is the stock damage feedback; the red floor shapes are his stock warnings.
@@ -68,6 +75,13 @@ soul motes so it reads on the dark floor.
 ## Tests
 
 Full run (the 15 base groups plus vfx_evelyn, vfx_evjudged, wall_debris, vfx_lilith, vfx_malakar and vfx_lazarus),
-no Blender, Godot lock held, failing on SCRIPT ERROR / Parse Error: ALL TESTS PASSED (594 checks, 336 s), on the final
-code. Game commits on vfx-lazarus: 0863e10 (WIP: LazarusFx, 10 effects, the vfx_lazarus test), f76f9b6 (round 2 and
-the freed-handle fix); b6734ed (the Evelyn scorch-fade test fix) is a separate commit on the same branch.
+no Blender, Godot lock held, failing on SCRIPT ERROR / Parse Error: ALL TESTS PASSED (596 checks, 326 s) on the final
+code (round 3). vfx_lazarus now also checks that the ward is a 3D dome standing out of the shield's face (0.48 m deep in
+the test) with a camera-facing halo and orbiting wisps and no light, and that the whirl arcs' head stays on the axe as
+he spins (0.0 rad off at four turns). One earlier run of the full suite failed two Behemoth checks ("the inferno's vents
+rise as columns of fire"), a frame-counting test, while a video encode ran alongside it. Those checks passed in the run
+before it and in this clean re-run; no Lazarus check failed.
+
+Game commits on vfx-lazarus: 0863e10 (WIP: LazarusFx, 10 effects, the vfx_lazarus test), f76f9b6 (round 2 and the
+freed-handle fix), 1ceb198 (round 3: the 3D ward, the whirl arcs, the tests); b6734ed (the Evelyn scorch-fade test fix)
+is a separate commit on the same branch.
