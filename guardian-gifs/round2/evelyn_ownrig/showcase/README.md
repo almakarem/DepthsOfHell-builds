@@ -7,6 +7,14 @@ Game branch `tripo-rigs-evelyn` at 8ec9dd1, not merged. It follows the same patt
   - **Close shots.** Blender EEVEE, all 16 clips (rig b19, bake k4) under a slowly orbiting camera.
 - `evelyn_showcase_contact.jpg`: frames every 3 s from both parts.
 
+## Final review fixes (2026-12-08, game a4c2859 on `tripo-rigs-evjudged`)
+Re-recorded with the same command (camera on her, `--hide_hero=1 --clear=1`) after the final review's fixes:
+- Her rush leaves a soft violet wake and fading afterimages of her. The pale card and the white blocks are gone.
+- Her red warnings stop at the walls.
+- Her leap and crusade landings leave a plum-brown scorch that fades in 3.5 s, instead of a lasting black mark.
+
+The close shots are the same. `evelyn_showcase_small.mp4` is 9.8 MB. See round2/vfx/evelyn/README.md.
+
 Her death glow is gone. Two things caused it:
 - the hero's level-up flash next to her;
 - the shared death light sitting inside her chest.

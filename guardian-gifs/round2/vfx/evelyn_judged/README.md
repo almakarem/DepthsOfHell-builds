@@ -11,6 +11,16 @@ Her colour is tarnished gold with bone-white: a bone-white core, a gold body, an
 - **`review_scores.json`:** the independent review of each effect, scored on in-game captures.
 - **`evelyn_judged_dropped_sword_side.png`:** a low side still after her death (see "Her dropped sword").
 
+## Final review fixes (2026-12-08, game a4c2859 on `tripo-rigs-evjudged`)
+- **Her gold shield read as a flat black disc in game.** It showed gold only in Blender and, in game, for a moment when the death flash lit it.
+  - **Cause:** the shield's own metal map is almost all fully metallic (66% of its pixels are metallic above 0.8; roughness about 0.29). A fully metallic surface shows almost only what it reflects. The game's rooms have no reflection probes or sky, and their environment reflects its near-black background colour (0.02, 0.01, 0.03), so the metal reflects black. Blender's studio world gives it something to reflect.
+  - **Fix (Judged only):** the shield is tuned in her `mob_models.json` "held" entry (`"metallic": 0.4, "roughness": 0.6`, applied by `MobModels.hold`). Metallic now scales its metal map to at most 0.4 and a flat 0.6 roughness replaces its roughness map, so its gold albedo shows under the room light. It now reads as tarnished gold with its emblem visible. No light was added, no emission, and her body is unchanged.
+  - Her sword (the same `evelyn_sword.glb` as Evelyn's, 41% fully metallic) gets `"metallic": 0.5` in her entry only, so its hilt and blade read a little lighter. Her crown is part of her body mesh, which is not metallic (metallic 0, roughness 0.8), so it is unchanged.
+  - Evelyn's own shield and sword entries are untouched.
+- All clips, the phone video and the showcase are re-rendered from new takes.
+- **Before/after stills** of the shield on both floors: `round2/vfx/final_fixes/4_judged_shield_*.jpg`.
+- **Shared cause, not changed for other Guardians:** every held prop whose metal map is mostly fully metallic will read dark in game for the same reason. Share of pixels with metallic above 0.8: evelyn_judged_shield 66%, abbess_crozier 59%, ravus_sabre 51%, abbess_bell 48%, evelyn_sword 41% (Evelyn and the Judged), lucia_sword 40%, gorger_cleaver 38%, evelyn_shield 30% (its gold sun). The rest are 0-14%. The Tripo bodies are not affected: every body material is metallic 0, roughness 0.75-0.9 (malakar_iron 0.35).
+
 ## Each attack
 - **Lunge.** A gold streak scours the floor under her stride, with short afterimage ribbons behind her and grit kicked up.
 - **Verdict.** Light gathers at the sword's point during the wind-up. It is drawn a little toward the camera from the point, so it reads in front of her body, not behind it. She cleaves the floor at the point, and a thin cut of light runs to the hero. Then the cross comes down: two gold lines with a bone-white core run out both ways from the middle and crack the stone as they go. A shock burst lands at the middle. Every line stops at the first wall.

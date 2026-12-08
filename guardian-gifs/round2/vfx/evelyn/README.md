@@ -7,6 +7,17 @@ Game branch `tripo-rigs-evelyn` at 8ec9dd1, not merged. Her colour is a pale vio
 - `clips/`: one before|after clip per attack and floor, side by side, with the after sound. `evelyn_rush_long_*` are after-only takes where she rushes down the longest clear line of the room (`--face=long --gap=6 --back=4`), so the whole wake shows.
 - `review_scores.json`: the independent review of each effect, scored on in-game captures, with the earlier review totals as history.
 
+## Final review fixes (2026-12-08, game a4c2859 on `tripo-rigs-evjudged`)
+The final independent review found three faults in Evelyn's look at the game camera. All clips, the phone video and the showcase are re-rendered from new takes (same seeds and commands as before).
+- **Rush wake.** The old wake read as a texture glitch at zoom 8: an upright pale card behind her and a floor strip of white blocks with square ends. Both are gone (the Effekseer `VFX_Evelyn_Rush_Wake` is no longer played on her rush, and the ribbon afterimage and echo are removed). Now:
+  - **On the floor**, one soft violet band from her feet back along her path, 1.2 m wide. It is alpha blended (deep violet, so a pale floor can't wash it out white), with feathered sides, a dim violet glow down its middle, and tapered ends: it narrows to a point at her feet and at its tail. It fades within 0.9 s.
+  - **Afterimages**: every 0.7 m she runs, a snapshot of her own pose (her body, sword and shield) is left as a violet ghost, brighter at its outline. It appears 0.05 s after she has moved on, so it never lies over her, and it is gone 0.3 s later.
+- **Warnings past walls.** Her red warnings (rush line, oath cross, combo and bash cones, leap, wings and each crusade circle) now use the same FloorClip as the Judged. The part a wall stands in front of is cut away, so nothing is drawn out over the dark beyond a wall. Telegraph itself, the hit tests and the timing are unchanged.
+- **Leap and crusade crater.** Her landings no longer leave the stock pure-black mark that stayed for the rest of the floor and merged into a black smear after the crusade. Each landing now leaves a dark plum-brown scorch with a soft ragged rim at about half opacity. It holds 1.2 s and is gone by 3.5 s. The landing ring, cracks and splash are unchanged.
+- Gameplay values are unchanged.
+- **Before/after stills** at the game camera are in `round2/vfx/final_fixes/` (BEFORE is the round 3 take, AFTER the new one): `1_*` the rush wake (floor 1 zoom 8, floor 7 zoom 12), `2_*` the warnings at the walls (rush on both floors, oath on floor 7), `3_*` the crusade's landings, `4_*` the Judged's shield.
+- **Not changed (noted):** when a rush ends against a wall, the stock wall-stun debris (grey-violet blocks flung 1.5 m ahead) can land out past the wall. It is shared by every charging boss, so it is left as it was.
+
 ## What changed in round 3 (the last effects round)
 - **Bash.** The shield blow now lands clearly: a bright stack of rings runs from the shield's face to the target (a cone of force) over a dark underlayer, a strong flash at contact, sparks and grit sprayed forward, and a bigger impact with dust where it lands. The rings hold longer before they fade.
 - **Rush.** A stronger wake: the floor scour is wider (1.1 m), brighter and dark-rimmed and lasts 0.9 s; the afterimage has a bright crest, a dark rim and a dimmer echo further back; more dust and sparks. It now reads on floor 7 too.
