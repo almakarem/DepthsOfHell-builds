@@ -1,11 +1,151 @@
-{"note": "Fresh independent reviewer (vfx-review rubric), information only; final judge by eye. Floor 1 zoom 8 sheets of the final look (round 1, take n2). Score out of 27 (9 criteria x 3).",
- "reviewer": "vfx-review-subagent-independent", "camera": "floor 1 zoom 8", "effects": {
-  "sweep": {"score": 14, "criteria": {"read": 2, "timing": 2, "layering": 1, "shape_change": 2, "motion": 1, "placement": 2, "tail": 1, "identity": 1, "coherence": 2}, "worst": "layering", "fix": "The trail is one thin, pale teal ribbon that the purple floor almost swallows. Widen it about 2x from 0.65 to 0.90s, give it a white-hot leading edge with a saturated teal body and a dark iron rim, and add 2-3 small chain-link fragments thrown off the axe at contact (0.80s) that keep falling and fade out through 1.05-1.40s, so the tail isn't empty.", "verdict": "revise"},
-  "cross": {"score": 23, "criteria": {"read": 3, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 3, "tail": 3, "identity": 3, "coherence": 3}, "worst": "timing", "fix": "Both cracks are already full length at 0.78s. Have them run out from the axe point along the two warning lines over about 0.10s (0.72 to 0.82s), with a brighter white core at the leading tip, so the hit travels instead of popping in.", "verdict": "ship"},
-  "brand": {"score": 22, "criteria": {"read": 2, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 3, "tail": 3, "identity": 3, "coherence": 3}, "worst": "read", "fix": "The wisp from 0.80 to 0.95s is a tiny teal dot that is hard to see at game zoom. Make it 2-3x bigger with a short trailing chain-link streak, and add a brief white-teal flash at the centre of the ring at 0.95s.", "verdict": "ship"},
-  "tripwire": {"score": 22, "criteria": {"read": 3, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 3, "tail": 2, "identity": 3, "coherence": 3}, "worst": "layering", "fix": "The floor chain is one flat teal tone. Give the links a brighter edge highlight and a dark iron underside, add a soft dark contact shadow under the line, and from about 3.0s fade the links toward dark iron so they don't stay fully lit until 4.0s.", "verdict": "ship"},
-  "strangle": {"score": 22, "criteria": {"read": 3, "timing": 2, "layering": 2, "shape_change": 3, "motion": 2, "placement": 3, "tail": 2, "identity": 3, "coherence": 2}, "worst": "timing", "fix": "The grave burst is hard to see at 0.92s, where a pale teal cloud sits under the hero. Make it a 2-4 frame white-teal flash with outward debris as the cage closes, and leave a small scorch decal under the hero that fades by 2.4s.", "verdict": "ship"},
-  "under": {"score": 23, "criteria": {"read": 2, "timing": 3, "layering": 2, "shape_change": 3, "motion": 2, "placement": 3, "tail": 3, "identity": 3, "coherence": 2}, "worst": "read", "fix": "The sink at 0.50s reads as black cracks only. Add a teal underglow in the cracks from 0.5 to 1.6s so the tunnelling ties into the chain palette, and the black cracks stop looking borrowed from another effect.", "verdict": "ship"},
-  "sealbreak": {"score": 21, "criteria": {"read": 3, "timing": 2, "layering": 2, "shape_change": 3, "motion": 2, "placement": 2, "tail": 2, "identity": 3, "coherence": 2}, "worst": "placement", "fix": "From 1.05 to 1.50s, single loose chain pieces fly far outside the burst and off-screen, and read like stray worms. Keep the flying chains inside the spoke radius, or cut them short, and have them slow and drop to the floor by 1.5s. Also make the hand charge at 0.50-0.90s brighter so the build-up reads.", "verdict": "ship"},
-  "cyclone": {"score": 17, "criteria": {"read": 2, "timing": 2, "layering": 1, "shape_change": 2, "motion": 1, "placement": 3, "tail": 2, "identity": 2, "coherence": 2}, "worst": "motion", "fix": "I can't see any dust, and the 3 floor chains hold the same spiral from 0.90 to 2.80s. Add a ring of pale dust blown outward along the spin direction (fast burst at 0.9s, then slowing). Rotate the spiral and tighten it over time, and add a bright teal-white edge to the faint spin trail.", "verdict": "revise"}
- }}
+{
+ "note": "Fresh independent reviewers (vfx-review rubric), information only; final judge by eye. Floor 1 zoom 8 sheets. Score out of 27 (9 criteria x 3). Sweep and cyclone re-scored by a second fresh reviewer after round 3 (take n4); the other six are from round 1 (take n2), unchanged since.",
+ "reviewer": "vfx-review-subagent-independent",
+ "camera": "floor 1 zoom 8",
+ "effects": {
+  "sweep": {
+   "score": 19,
+   "round": 3,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "read",
+   "fix": "Tint the axe trail in the +0.65s and +0.80s tiles from near-white to the chain-teal of the impact, with a white edge only on the leading lip. As it is, the swing reads as a generic white slash, and the chain-teal identity only shows up at contact.",
+   "verdict": "ship",
+   "notes": "Wind-up glow on the axe at +0.40s, a broad arc at +0.65s, and contact at +0.80s: a white crackle core over a teal ring sitting under the hero, plus the stock red flash. At +0.90s and +1.05s the teal burst breaks into chain fragments and the floor cracks go teal. By +1.40s the links have landed at the hero's feet and a dark scorch is fading, which makes a good tail. The links being flung out and landing are the distinctive beat."
+  },
+  "cross": {
+   "score": 23,
+   "criteria": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 3,
+    "identity": 3,
+    "coherence": 3
+   },
+   "worst": "timing",
+   "fix": "Both cracks are already full length at 0.78s. Have them run out from the axe point along the two warning lines over about 0.10s (0.72 to 0.82s), with a brighter white core at the leading tip, so the hit travels instead of popping in.",
+   "verdict": "ship"
+  },
+  "brand": {
+   "score": 22,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 3,
+    "identity": 3,
+    "coherence": 3
+   },
+   "worst": "read",
+   "fix": "The wisp from 0.80 to 0.95s is a tiny teal dot that is hard to see at game zoom. Make it 2-3x bigger with a short trailing chain-link streak, and add a brief white-teal flash at the centre of the ring at 0.95s.",
+   "verdict": "ship"
+  },
+  "tripwire": {
+   "score": 22,
+   "criteria": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 3
+   },
+   "worst": "layering",
+   "fix": "The floor chain is one flat teal tone. Give the links a brighter edge highlight and a dark iron underside, add a soft dark contact shadow under the line, and from about 3.0s fade the links toward dark iron so they don't stay fully lit until 4.0s.",
+   "verdict": "ship"
+  },
+  "strangle": {
+   "score": 22,
+   "criteria": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "timing",
+   "fix": "The grave burst is hard to see at 0.92s, where a pale teal cloud sits under the hero. Make it a 2-4 frame white-teal flash with outward debris as the cage closes, and leave a small scorch decal under the hero that fades by 2.4s.",
+   "verdict": "ship"
+  },
+  "under": {
+   "score": 23,
+   "criteria": {
+    "read": 2,
+    "timing": 3,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 3,
+    "tail": 3,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "read",
+   "fix": "The sink at 0.50s reads as black cracks only. Add a teal underglow in the cracks from 0.5 to 1.6s so the tunnelling ties into the chain palette, and the black cracks stop looking borrowed from another effect.",
+   "verdict": "ship"
+  },
+  "sealbreak": {
+   "score": 21,
+   "criteria": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "placement",
+   "fix": "From 1.05 to 1.50s, single loose chain pieces fly far outside the burst and off-screen, and read like stray worms. Keep the flying chains inside the spoke radius, or cut them short, and have them slow and drop to the floor by 1.5s. Also make the hand charge at 0.50-0.90s brighter so the build-up reads.",
+   "verdict": "ship"
+  },
+  "cyclone": {
+   "score": 18,
+   "round": 3,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 1,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "layering",
+   "fix": "From +0.90s to +2.80s, give the 3 floor chains a pale cyan-white highlight on the link tops and a dark teal/iron underside, with a soft dark contact shadow on the floor. Right now they read as flat, evenly bright neon-teal bands, with no core, body or rim and no sense of weight. Also dim the outer end of each spiral so the chains fall off in brightness toward the tips.",
+   "verdict": "revise",
+   "notes": "The three-arm chain spiral winding tighter from +0.90s to +2.80s is a strong, distinct identity, and the pale dust pushes outward in a readable way. Problems: every chain tile has the same flat brightness. A dark, blurry smear disc under the boss reads more as a motion-blur artefact than as a deliberate layer (it is the whirl's scoured ring)."
+  }
+ },
+ "round3": {
+  "sweep_before": 14,
+  "cyclone_before": 17
+ }
+}

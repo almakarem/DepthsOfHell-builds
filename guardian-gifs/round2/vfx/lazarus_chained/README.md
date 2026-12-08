@@ -30,23 +30,43 @@ Scores come from a fresh independent reviewer on the final floor 1 zoom 8 sheets
 | move | starts at | look | score |
 |---|---|---|---|
 | every wind-up | the axe edge (sweep, cross, brand, cyclone), his right (axe) hand (tripwire, strangle), both hands (sealbreak) | chain-teal gathers on the casting part, riding it frame by frame | - |
-| sweep | the axe edge | his feathered teal trail and arcs of chain-teal that turn with the axe (round 1: 1.8x stronger, 0.75 s), and a teal hit on the hero; no stock arc | 14 |
+| sweep | the axe edge -> where it bites | round 3: a broad feathered teal trail down the whole axe head, drawn up to his head's height and held 0.4 s; arcs of chain-teal turning with the axe; at contact a teal impact burst at the bite, 6 short runs of real iron links torn off and flung out (tumbling, landing, burning away by 1.6 s), and his teal scorch; a bigger teal hit on the hero; no stock arc | 19 (14 before round 3) |
 | cross | where the axe bites | teal impact at the bite and two teal cracks along his two lines | 23 |
 | brand | axe edge -> the seal | a wisp leaves the axe edge and lands at the strike; a ring of iron links with 4 spokes slams down round the hero, then impact and scorch | 22 |
 | tripwire | his axe hand | a chain thrown from his hand lands on the point of the line nearest him (round 1). The floor chain of links is laid out both ways from there and burns teal while the line lingers | 22 |
 | strangle | his axe hand -> the circle | the thrown chain is held through the root; a cage of 5 chains closes over the hero, then a grave burst and scorch | 22 |
 | under | his feet | a grave opens as he sinks and furrows are torn while he tunnels; he bursts out of a grave with 6 chains torn up, and his scorch is left | 23 |
 | sealbreak | both hands / his body | a charge on both hands; each of his 14 shots is a flying chain; impact, 8 chain spokes and scorch | 21 |
-| cyclone | the axe / his feet | his trail and arcs on the axe, whirl dust, and 3 floor chains spiralling and turning round him | 17 |
+| cyclone | the axe / his feet | his trail and arcs on the axe; round 3: pale grave dust blown outward and round with the spin (soft billboards, mixed, not added); the 3 floor chains wind visibly tighter as the spin goes on (drawn in from the rim, more turns, turning faster) | 18 (17 before round 3) |
 
-Rounds: two of the three allowed were used. The first look (all effects) was seen at floor 1 zoom 8 and floor 7
-zoom 12. Round 1 (this look) made two changes:
+Rounds: all three allowed were used. The first look (all effects) was seen at floor 1 zoom 8 and floor 7
+zoom 12. Round 1 made two changes:
 - The sweep's arcs are 1.8x stronger and last 0.75 s, because the sweep arc was faint at zoom 8.
 - The tripwire's thrown chain now lands on the point of the line nearest him, and the floor chain is laid both ways
   from there. Before, the chain went behind him to the line's far start.
 
 Both changes were seen in game at both zooms. The sweep's arc now reads as a teal crescent on the axe through
 +0.65 to +1.05 s. The thrown chain runs from his hand down onto the line in front of him at +0.65 to +0.78 s.
+
+Round 3 (the last, sweep and cyclone only, approved by the coordinator). At contact the sweep's "after" was weaker
+than the old look's big hit burst, so:
+- **Sweep trail:** it is drawn wider and bolder. It used to fade out above Malakar's height, and his sweep swings
+  the axe at his own head's height, so most of it was lost. It may now be drawn 1.6x higher, each slice is held 0.4 s,
+  and its teal is bolder (0.30,0.98,0.76). It is still feathered and tapered at both ends, never white.
+- **Sweep contact:** at contact there is a teal impact burst where the axe bites. Six short runs of his real 3D links
+  (`LazChainedFx.shards`) are torn off and flung out: they tumble, land on the floor and burn away. His own teal scorch
+  is left, gone by 3.5 s. The hit on the hero is 1.4x bigger.
+- **Cyclone dust:** pale grave dust (`LazChainedFx.Dust`) is blown out from his feet and round with the spin. The
+  puffs fade in and out softly, are depth-tested and use their own random numbers.
+- **Cyclone spiral:** the three floor chains wind tighter through the spin. They are drawn in from 0.98 to 0.62 of
+  the radius at the rim and from 0.42 to 0.14 at the centre, wind from 2.4 to 5.2 rad and turn faster. The link rings
+  are kept as they were.
+
+Seen at floor 1 zoom 8 and floor 7 zoom 12:
+- **Sweep:** the trail is a broad teal fan behind the axe at +0.65 s. The bite bursts in teal at +0.80 s. The flung
+  links read as teal iron tumbling over the hero at +0.90 to +1.05 s and lie at his feet by +1.40 s, with the scorch
+  under them.
+- **Cyclone:** the spiral is visibly wide at +0.9 s and tight at +2.8 s, with soft dust drifting out round him.
 
 ## What is here
 
@@ -70,13 +90,16 @@ Both changes were seen in game at both zooms. The sweep's arc now reads as a tea
   - This is the game's stock hit flash, not his effects, which add no lights.
   - His old-look floor 7 zoom 12 take shows the same flash: the mean frame brightness jumps from about 79 to about
     138 at sweep +2.43 s, strangle +1.53 s and sealbreak +0.10 s.
-  - The new-look take shows the same size of jump (about 79 to 139).
+  - The round 1 new-look take shows the same size of jump (about 79 to 139).
 - **Sealbreak's old look:** it had its own big white ring and orbs that brightened the room. The new look does not.
-- **Sweep (reviewer 14):** it reads, but it is the lightest of his moves. Its trail is a thin pale ribbon on the
-  pink floor and there is little after the blow. The arcs carry the move. Accepted.
-- **Cyclone (reviewer 17):** the reviewer saw no dust and a fixed spiral in the stills.
-  - In motion the 3 floor chains turn with the spin (2.6 rad/s) and draw in and out.
-  - The whirl dust is faint on the pink floor. Accepted.
+- **Sweep (after round 3, reviewer 19, ship):** the reviewer would tint the trail's body more teal. On the pink
+  floor the additive teal reads pale at its brightest; it is never pure white, and the move's identity is carried at
+  contact. Accepted.
+- **Cyclone (after round 3, reviewer 18):**
+  - The reviewer asks for a highlight and underside on the floor chains, and calls them evenly lit. They are the same
+    lit 3D iron links as all his other chains, at a steady burn.
+  - The dark disc under him is the whirl's scoured ring.
+  - Accepted, as round 3 was the last.
 - **Smaller reviewer notes (accepted):**
   - The brand's wisp is small at zoom 8.
   - The cross's cracks appear full length rather than running out.
