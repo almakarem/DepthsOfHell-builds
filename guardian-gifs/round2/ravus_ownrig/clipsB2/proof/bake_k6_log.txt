@@ -1,0 +1,48 @@
+=== run_job k6 try 1 Wed Dec  9 01:31:38 2026: ['env', 'CAPWARN=1', 'RV_ONLY=', 'GM_OUT=C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/ravusb2/k6/c.glb', 'D:/SteamLibrary/steamapps/common/Blender/blender.exe', '-b', '--factory-startup', '-P', 'tools/character_fit/gmoves_c1.py', '--', 'ravus']
+ravus grip: cant 65, blade 29.6 deg off the forearm (was 94.6)
+clip ravus_idle 3.00 s loop
+clip ravus_walk 1.10 s loop
+clip ravus_run 0.72 s loop
+clip ravus_dash 0.50 s loop
+clip ravus_roar 2.20 s 
+clip ravus_hit 0.45 s 
+clip ravus_cuts 1.60 s 
+clip ravus_phase 2.00 s 
+clip ravus_wanted 1.50 s 
+clip ravus_nooses 2.20 s 
+clip ravus_mist 1.20 s 
+clip ravus_wail 2.20 s 
+clip ravus_gallows 2.60 s 
+clip ravus_count 1.60 s 
+floorpass: ravus_idle 180 frames: helpers driven on each; 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_idle 3.00 s loop
+floorpass: ravus_walk 66 frames: helpers driven on each; 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_walk 1.10 s loop
+floorpass: ravus_run 43 frames: helpers driven on each; 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_run 0.72 s loop
+floorpass: ravus_dash 30 frames: helpers driven on each; 0 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_dash 0.50 s loop
+floorpass: ravus_roar 133 frames: helpers driven on each; 244 foot raises, 19 body lifts (worst 2.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_roar 2.20 s 
+floorpass: ravus_hit 28 frames: helpers driven on each; 56 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_hit 0.45 s 
+floorpass: ravus_cuts 97 frames: helpers driven on each; 168 foot raises, 19 body lifts (worst 2.1 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_cuts 1.60 s 
+floorpass: ravus_phase 121 frames: helpers driven on each; 169 foot raises, 50 body lifts (worst 2.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_phase 2.00 s 
+floorpass: ravus_wanted 91 frames: helpers driven on each; 141 foot raises, 0 body lifts (worst 0.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_wanted 1.50 s 
+floorpass: ravus_nooses 133 frames: helpers driven on each; 266 foot raises, 29 body lifts (worst 2.2 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_nooses 2.20 s 
+floorpass: ravus_mist 73 frames: helpers driven on each; 127 foot raises, 30 body lifts (worst 2.4 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_mist 1.20 s 
+floorpass: ravus_wail 133 frames: helpers driven on each; 266 foot raises, 28 body lifts (worst 2.0 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_wail 2.20 s 
+floorpass: ravus_gallows 157 frames: helpers driven on each; 288 foot raises, 32 body lifts (worst 2.6 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_gallows 2.60 s 
+floorpass: ravus_count 97 frames: helpers driven on each; 134 foot raises, 36 body lifts (worst 1.4 cm), 0 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_count 1.60 s 
+floorpass: ravus_death settle: 135 frames held up so he never rises once down
+floorpass: ravus_death 145 frames: helpers driven on each; 192 foot raises, 25 body lifts (worst 2.0 cm), 146 dropped-prop clamps, 0 frames still under; 0 held-blade arm lifts
+clip ravus_death 2.40 s 
+CAPWARN lines: 0
