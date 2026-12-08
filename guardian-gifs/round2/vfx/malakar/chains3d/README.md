@@ -29,20 +29,31 @@ a quad), lit (not unshaded) and opaque, each link turned a quarter from the last
 long and a link's pitch apart; the floor chain lies on the floor and burns out at its end; the lash and
 shackle start at his left hand; the manacle is a solid ring; no Light3D added, body not self-lit.
 
-## Seen in game (judged by eye from the game camera, 2 rounds)
-- Floor 1 zoom 8 and floor 7 zoom 12, all three read as solid metal chains: the oval links and their
-  interlock are clear at both zooms, flat and upright links alternate on the floor, and the chains lie on
-  the stone with shadows. Walls and crates hide them.
-- Round 1 -> 2: the white-hot was too pale (peach/blobby on the shackle's bind), so the hot blend and the
-  glow were lowered and the bind made less hot; the stock dark chain still thrown with the shackle was left
-  out (it lay behind him).
-- Minors: the slam's white-hot reads copper-orange for ~0.3 s before settling to crimson; with the hero
-  right at his feet the shackle chain is short and its links bunch up (reads as chunky links, not a blob).
+## Seen in game (judged by eye from the game camera)
+- Floor 1 zoom 8 and floor 7 zoom 12: the chains move and the lash read as solid metal chains (oval links and
+  their interlock clear at both zooms, flat and upright links in turn on the floor, shadows, hidden by walls
+  and crates).
+- Round 1 -> 2: the white-hot was too pale, so the hot blend and the glow were lowered; the stock dark chain
+  still thrown with the shackle was left out.
+- Review fix (round 3, shackle only; Fable: the shackle read as a thick red-hot serrated bar, its bind loop as
+  an orange blob, its manacle as a red disc):
+  - the shackle's links now match the lash's (size, wire, the same slight twist) and run cooler, so the dark
+    iron shows between them and the holes and the 90-degree turn read; on a short throw it is fewer links at
+    full pitch (never compressed);
+  - the links bound round the hero are their own thinner, smaller, cooler links: a ring of links at zoom 8;
+  - the manacle is a thinner open iron ring, cooler, rocking in flight with its hole towards the camera;
+  - new takes with the hero 4.5 m away show the flight and the manacle (`clips/malakar_shackle_far_*`);
+  - the chains are shown through their whole 8 s linger to the burn-out (`clips/malakar_chains_burnout_*`;
+    in the fight takes he dies ~3 s after the chains and the game stops the scene, so these are chains-only
+    takes with the hero's blows filling the time).
+- Minors: the slam's white-hot reads copper-orange for ~0.3 s before settling to crimson (accepted).
 
 ## Files
-- `clips/malakar_{lash,shackle,chains}_{f1z8,f7z12}.mp4`: before | after side by side, with sound.
-- `malakar_chains3d_phone.mp4` (12 MB): these three moves, before then after, both zooms, with sound.
-- `stills/`: before | after at set times after each move starts (both zooms), plus after-only close-ups.
+- `clips/malakar_{lash,shackle,chains}_{f1z8,f7z12}.mp4`: before | after side by side, with sound (shackle: the review fix).
+- `clips/malakar_shackle_far_{f1z8,f7z12}.mp4`: after, the hero 4.5 m away.
+- `clips/malakar_chains_burnout_{f1z8,f7z12}.mp4`: after, the chains through the whole linger to the burn-out.
+- `malakar_chains3d_phone.mp4` (16 MB): these three moves, before then after, both zooms, then the far shackle (both zooms) and the chains' burn-out, with sound.
+- `stills/`: before | after at set times after each move starts (both zooms; shackle +0.80/+1.0 are the review fix, the older shackle +1.0 still is round 2), after-only close-ups, the far shackle and the burn-out sheets.
 
-Game commit: malakar-chains3d 6ce686e. Full tests (20 groups: the 15 base, vfx_evelyn, vfx_evjudged,
+Game commits: malakar-chains3d 6ce686e (3D chains), bde3513 (shackle review fix; vfx_malakar, vfx, cast_fx, first_guardian: ALL TESTS PASSED, no SCRIPT ERROR / Parse Error). Full tests (20 groups: the 15 base, vfx_evelyn, vfx_evjudged,
 wall_debris, vfx_lilith, vfx_malakar): ALL TESTS PASSED, 578 checks, no SCRIPT ERROR / Parse Error.
