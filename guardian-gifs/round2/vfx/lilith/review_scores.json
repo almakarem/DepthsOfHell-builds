@@ -1,0 +1,150 @@
+{
+ "reviewer": "fresh general-purpose subagent (vfx-review method), in-game sheets only, information only",
+ "source": "real game captures: floor 1 zoom 8 and floor 7 zoom 12",
+ "effects": {
+  "ashstep": {
+   "id": "VFX_Lilith_ashstep",
+   "scores": {
+    "read": 2,
+    "timing": 1,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 17,
+   "verdict": "iterate",
+   "worst": "timing",
+   "fix": "Fire the departure burst (dense dark ash column with green flare at her feet) on the frame she vanishes so it hides her, and play the arrival burst after it; now she has already reappeared behind the hero at +0.30 while the departure spot only shows a small star, and the departure puff peaks at +0.40 together with the arrival."
+  },
+  "book": {
+   "id": "VFX_Lilith_book",
+   "scores": {
+    "read": 1,
+    "timing": 2,
+    "layering": 1,
+    "shape_change": 1,
+    "motion": 2,
+    "placement": 2,
+    "tail": 1,
+    "identity": 1,
+    "coherence": 2
+   },
+   "total": 13,
+   "verdict": "iterate",
+   "worst": "read",
+   "fix": "Scale the hovering grimoire 2-3x with an open-page silhouette, lit green pages, flame along its edges and a glyph ring; at zoom 8 it is a tiny dark slab on top of her hood, and the shots are the same glowing cards as the pages move."
+  },
+  "brew": {
+   "id": "VFX_Lilith_brew",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 1,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 17,
+   "verdict": "iterate",
+   "worst": "motion",
+   "fix": "Add slow rising dark-green fume wisps over each pool and periodic bubble pops with small splashes; the pools are flat static decals with drifting bubble rings from +0.95 to +3.20, so they read as paint rather than a fuming brew."
+  },
+  "charms": {
+   "id": "VFX_Lilith_charms",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 1,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 17,
+   "verdict": "iterate",
+   "worst": "tail",
+   "fix": "After the +3.15 green fire burst add bone-shard debris and dark ash smoke that lingers and drifts up for 0.5-0.8 s with ember fade; bone shards are not visible at all and the burst has no dark residue. Also the smouldering charm itself is only a tiny green spark on each sigil - enlarge it into a visible bone shape with a flame lick."
+  },
+  "pages": {
+   "id": "VFX_Lilith_pages",
+   "scores": {
+    "read": 2,
+    "timing": 1,
+    "layering": 1,
+    "shape_change": 1,
+    "motion": 2,
+    "placement": 2,
+    "tail": 1,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 14,
+   "verdict": "iterate",
+   "worst": "layering",
+   "fix": "Make the pages burn: add licking green flame and a charred dark edge eating inward on each page sprite, plus a dark smoke trail; right now they are flat pale-yellow glowing cards that never change, and no landing burst is visible through +2.00 s."
+  },
+  "pyre": {
+   "id": "VFX_Lilith_pyre",
+   "scores": {
+    "read": 3,
+    "timing": 2,
+    "layering": 3,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "total": 21,
+   "verdict": "ship",
+   "worst": "timing",
+   "fix": "Move the staff-head flare/sigil earlier (before the clot leaves, ~0.3-0.45 s) and show the clot arcing to the circle; at +0.70 the staff sigil and the ground eruption flash at the same moment so the lob is never seen."
+  },
+  "skycurse": {
+   "id": "VFX_Lilith_skycurse",
+   "scores": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 19,
+   "verdict": "ship",
+   "worst": "motion",
+   "fix": "Shorten the trails and enlarge the leading burning-ash head with a dark smoke tail so drops read as falling clots; the long uniform green streaks read like standing pillars at zoom 8."
+  },
+  "twigs": {
+   "id": "VFX_Lilith_twigs",
+   "scores": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 1,
+    "tail": 1,
+    "identity": 2,
+    "coherence": 2
+   },
+   "total": 16,
+   "verdict": "iterate",
+   "worst": "placement",
+   "fix": "Spawn the five twigs at the staff head (where the green gather and sigil already are) instead of her empty left hand, and give each a burst + scorch where it lands inside the 1.0 s window; the darts currently launch from her hand, fly past the hero and leave the frame with no landing burst seen."
+  }
+ }
+}
