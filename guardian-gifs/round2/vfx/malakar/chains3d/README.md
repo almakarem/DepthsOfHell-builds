@@ -53,7 +53,7 @@ shackle start at his left hand; the manacle is a solid ring; no Light3D added, b
 - `clips/malakar_shackle_far_{f1z8,f7z12}.mp4`: after, the hero 4.5 m away.
 - `clips/malakar_chains_burnout_{f1z8,f7z12}.mp4`: after, the chains through the whole linger to the burn-out.
 - `malakar_chains3d_phone.mp4` (16 MB): these three moves, before then after, both zooms, then the far shackle (both zooms) and the chains' burn-out, with sound.
-- `stills/`: before | after at set times after each move starts (both zooms; shackle +0.80/+1.0 are the review fix, the older shackle +1.0 still is round 2), after-only close-ups, the far shackle and the burn-out sheets.
+- `stills/`: before | after at set times after each move starts (both zooms; the shackle stills are the review fix), after-only close-ups, the far shackle and the burn-out sheets.
 
 Game commits: malakar-chains3d 6ce686e (3D chains), bde3513 (shackle review fix; vfx_malakar, vfx, cast_fx, first_guardian: ALL TESTS PASSED, no SCRIPT ERROR / Parse Error). Full tests (20 groups: the 15 base, vfx_evelyn, vfx_evjudged,
 wall_debris, vfx_lilith, vfx_malakar): ALL TESTS PASSED, 578 checks, no SCRIPT ERROR / Parse Error.
