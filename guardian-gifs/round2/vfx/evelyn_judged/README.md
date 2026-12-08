@@ -20,6 +20,7 @@ Her colour is tarnished gold with bone-white: a bone-white core, a gold body, an
 - All clips, the phone video and the showcase are re-rendered from new takes.
 - **Before/after stills** of the shield on both floors: `round2/vfx/final_fixes/4_judged_shield_*.jpg`.
 - **Shared cause, not changed for other Guardians:** every held prop whose metal map is mostly fully metallic will read dark in game for the same reason. Share of pixels with metallic above 0.8: evelyn_judged_shield 66%, abbess_crozier 59%, ravus_sabre 51%, abbess_bell 48%, evelyn_sword 41% (Evelyn and the Judged), lucia_sword 40%, gorger_cleaver 38%, evelyn_shield 30% (its gold sun). The rest are 0-14%. The Tripo bodies are not affected: every body material is metallic 0, roughness 0.75-0.9 (malakar_iron 0.35).
+- **Landing scorch (game `641caaf`).** Her seal slam and the pan of the scales no longer leave the stock lasting black mark. They now leave her own dull bronze scorch with a soft rim, at about half opacity, gone by 3.5 s. It has no light and no emission, and it reads as a stain on the stone, not a hole. Before/after stills (floor 1, zoom 8, the scales at +2 s and +5.5 s): `round2/vfx/final_fixes/5_judged_scorch_*.jpg`.
 
 ## Each attack
 - **Lunge.** A gold streak scours the floor under her stride, with short afterimage ribbons behind her and grit kicked up.
