@@ -52,7 +52,7 @@ Round 3 (the last, sweep and cyclone only, approved by the coordinator). At cont
 than the old look's big hit burst, so:
 - **Sweep trail:** it is drawn wider and bolder. It used to fade out above Malakar's height, and his sweep swings
   the axe at his own head's height, so most of it was lost. It may now be drawn 1.6x higher, each slice is held 0.4 s,
-  and its teal is bolder (0.30,0.98,0.76). It is still feathered and tapered at both ends, never white.
+  and its teal is bolder (0.30,0.98,0.76). It is still feathered and tapered at both ends. Its additive core clips to white for about 0.15 s over floor 1's brightest pink tiles (final review); elsewhere it stays pale aqua.
 - **Sweep contact:** at contact there is a teal impact burst where the axe bites. Six short runs of his real 3D links
   (`LazChainedFx.shards`) are torn off and flung out: they tumble, land on the floor and burn away. His own teal scorch
   is left, gone by 3.5 s. The hit on the hero is 1.4x bigger.
@@ -84,7 +84,7 @@ Seen at floor 1 zoom 8 and floor 7 zoom 12:
 - **How it was seen:** at zoom 8 (floor 1) and zoom 12 (floor 7), frame by frame round each move.
 - **Reads on their own:** all 8 moves read at game speed as his own, and the chains read as real iron links.
 - **Anchoring:** every effect rides its casting part (axe edge, axe hand, both hands, his feet) frame by frame.
-- **Trails and arcs:** the trail and arcs are feathered and tapered with a pale-aqua head, never white and never a
+- **Trails and arcs:** the trail and arcs are feathered and tapered with a pale-aqua head (the sweep core clips briefly to white on floor 1's brightest tiles), never a
   hard-edged pane.
 - **Room flash on floor 7 (not from these effects):** the whole room brightens for about 0.3 s now and then.
   - This is the game's stock hit flash, not his effects, which add no lights.
@@ -93,7 +93,7 @@ Seen at floor 1 zoom 8 and floor 7 zoom 12:
   - The round 1 new-look take shows the same size of jump (about 79 to 139).
 - **Sealbreak's old look:** it had its own big white ring and orbs that brightened the room. The new look does not.
 - **Sweep (after round 3, reviewer 19, ship):** the reviewer would tint the trail's body more teal. On the pink
-  floor the additive teal reads pale at its brightest; it is never pure white, and the move's identity is carried at
+  floor the additive teal reads pale at its brightest; it clips briefly to pure white there (final review: not a must-fix), and the move's identity is carried at
   contact. Accepted.
 - **Cyclone (after round 3, reviewer 18):**
   - The reviewer asks for a highlight and underside on the floor chains, and calls them evenly lit. They are the same
