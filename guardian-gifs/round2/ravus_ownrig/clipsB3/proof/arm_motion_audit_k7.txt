@@ -1,0 +1,54 @@
+AV ravus_count    frames  97  jerk flags 3  loop seam 0.0 deg  max elbow r 103 l 49 wrist r 6 roll r 78 raise r 58
+    upperarm.l f34 jerk 8.2 deg/f (median 1.7)
+    lowerarm.l f34 jerk 13.3 deg/f (median 2.6)
+    hand.l f34 jerk 13.3 deg/f (median 2.6)
+AV ravus_cuts     frames  97  jerk flags 26  loop seam 0.0 deg  max elbow r 103 l 28 wrist r 16 roll r 79 raise r 79
+    upperarm.r f37 jerk 13.2 deg/f (median 2.6)
+    upperarm.r f39 jerk 28.2 deg/f (median 2.6)
+    upperarm.r f62 jerk 10.3 deg/f (median 2.6)
+    lowerarm.r f32 jerk 21.5 deg/f (median 5.3)
+    lowerarm.r f33 jerk 20.6 deg/f (median 5.3)
+    lowerarm.r f35 jerk 20.0 deg/f (median 5.3)
+    lowerarm.r f40 jerk 17.0 deg/f (median 5.3)
+    lowerarm.r f62 jerk 16.9 deg/f (median 5.3)
+AV ravus_dash     frames  31  jerk flags 0  loop seam 0.0 deg  max elbow r 95 l -7 wrist r 6 roll r 67 raise r 34
+AV ravus_death    frames 145  jerk flags 1  loop seam 0.0 deg  max elbow r 108 l 30 wrist r 10 roll r 59 raise r 34
+    handslot.r f23 jerk 6.7 deg/f (median 0.0)
+AV ravus_gallows  frames 157  jerk flags 8  loop seam 0.0 deg  max elbow r 103 l 29 wrist r 16 roll r 79 raise r 76
+    hand.r f57 jerk 8.5 deg/f (median 2.1)
+    hand.r f58 jerk 7.0 deg/f (median 2.1)
+    hand.r f64 jerk 7.2 deg/f (median 2.1)
+    hand.r f65 jerk 7.9 deg/f (median 2.1)
+    handslot.r f57 jerk 8.5 deg/f (median 2.1)
+    handslot.r f58 jerk 7.0 deg/f (median 2.1)
+    handslot.r f64 jerk 7.2 deg/f (median 2.1)
+    handslot.r f65 jerk 7.9 deg/f (median 2.1)
+AV ravus_hit      frames  28  jerk flags 0  loop seam 0.0 deg  max elbow r 103 l 28 wrist r 5 roll r 57 raise r 35
+AV ravus_idle     frames 181  jerk flags 0  loop seam 0.0 deg  max elbow r 104 l 33 wrist r 5 roll r 59 raise r 32
+AV ravus_mist     frames  73  jerk flags 0  loop seam 0.0 deg  max elbow r 114 l 28 wrist r 11 roll r 73 raise r 65
+AV ravus_nooses   frames 133  jerk flags 9  loop seam 0.0 deg  max elbow r 106 l 31 wrist r 14 roll r 78 raise r 72
+    upperarm.l f48 jerk 7.1 deg/f (median 0.8)
+    upperarm.l f54 jerk 6.3 deg/f (median 0.8)
+    upperarm.l f55 jerk 7.0 deg/f (median 0.8)
+    lowerarm.l f48 jerk 6.8 deg/f (median 1.1)
+    lowerarm.l f54 jerk 6.2 deg/f (median 1.1)
+    lowerarm.l f55 jerk 6.9 deg/f (median 1.1)
+    hand.l f48 jerk 6.8 deg/f (median 1.2)
+    hand.l f54 jerk 6.2 deg/f (median 1.2)
+AV ravus_phase    frames 121  jerk flags 0  loop seam 0.0 deg  max elbow r 106 l 28 wrist r 6 roll r 73 raise r 57
+AV ravus_roar     frames 133  jerk flags 0  loop seam 0.0 deg  max elbow r 105 l 59 wrist r 6 roll r 78 raise r 84
+AV ravus_run      frames  44  jerk flags 2  loop seam 0.0 deg  max elbow r 104 l 17 wrist r 7 roll r 66 raise r 33
+    lowerarm.l f38 jerk 6.4 deg/f (median 2.1)
+    hand.l f38 jerk 6.3 deg/f (median 2.1)
+AV ravus_wail     frames 133  jerk flags 9  loop seam 0.0 deg  max elbow r 107 l 81 wrist r 7 roll r 78 raise r 94
+    lowerarm.r f55 jerk 6.0 deg/f (median 1.2)
+    hand.r f55 jerk 6.2 deg/f (median 1.2)
+    handslot.r f55 jerk 6.2 deg/f (median 1.2)
+    lowerarm.l f48 jerk 6.1 deg/f (median 1.4)
+    lowerarm.l f54 jerk 6.3 deg/f (median 1.4)
+    lowerarm.l f55 jerk 7.1 deg/f (median 1.4)
+    hand.l f48 jerk 6.2 deg/f (median 1.4)
+    hand.l f54 jerk 6.3 deg/f (median 1.4)
+AV ravus_walk     frames  67  jerk flags 0  loop seam 0.0 deg  max elbow r 103 l 29 wrist r 5 roll r 58 raise r 30
+AV ravus_wanted   frames  91  jerk flags 0  loop seam 0.0 deg  max elbow r 103 l 92 wrist r 5 roll r 57 raise r 56
+AV_TOTAL jerk flags 58
