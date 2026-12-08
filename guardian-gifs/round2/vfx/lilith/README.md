@@ -56,7 +56,7 @@ hard black shard).
 
 ## Showcase
 
-`showcase/lilith_showcase.mp4` (18.9 MB, 60 fps, with sound): floor 1, zoom 8, `--hide_hero=1 --clear=1`, camera on her, every move then her death, her new look. `showcase/lilith_showcase_sheet.jpg`:
+`showcase/lilith_showcase.mp4` (14.7 MB, 60 fps, with sound; the first 1.9 s with the HUD and the not-yet-hidden hero are trimmed): floor 1, zoom 8, `--hide_hero=1 --clear=1`, camera on her, every move then her death, her new look. `showcase/lilith_showcase_sheet.jpg`:
 two frames per move. The earlier round2 showcase (lilith_ownrig2) shows her old look.
 
 ## Shared fixes (branch vfx-lilith)
