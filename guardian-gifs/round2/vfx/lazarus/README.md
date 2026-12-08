@@ -27,7 +27,7 @@ Final judge: by eye. Full reviewer notes in `review_scores.json`.
 | charge | his shield / his feet | the same 3D ward on his shield through the rush, furrows behind him every 1.3 m; warnings stop at walls | 17 (before round 3) |
 | summon | his left hand -> each spot | grave-light in his left hand (no stock purple burst), a soul wisp flies to each spot and a small grave opens where each dead one rises | 19 |
 | graves | his left hand -> each circle | a wisp leaves his left hand for each grave, timed to land at its burst; each grave bursts in blue and leaves his scorch (no stock cracks, debris or chains) | 23 |
-| whirl | the axe / his feet | round 3: two arcs of grave-light that turn with the axe through the spin (re-read from the axe every frame), bone-white at the axe and fading behind it into soul blue, one at the axe head's height and a fainter one over the floor; his trail, a dark scoured ring and dust at his feet; the old steady ring is gone; no stock slash arc | 17 (before round 3) |
+| whirl | the axe / his feet | round 3: two arcs of grave-light that turn with the axe through the spin (re-read from the axe every frame), pale soul-blue at the axe (final review: its head fades to nothing and thins to a soft point, edges feathered, no white pane) and fading behind it into soul blue, one at the axe head's height and a fainter one over the floor; his trail, a dark scoured ring and dust at his feet; the old steady ring is gone; no stock slash arc | 17 (before round 3) |
 
 Rounds (all 3 allowed): first look (all effects, seen at floor 1 zoom 8); round 1 (toss much bolder, roots
 darker edges, ward softer, furrow wider; the first take after it still showed the old builds because Godot had not
@@ -38,6 +38,20 @@ ward is real 3D geometry (dome, camera-facing halo, orbiting wisps; game meshes 
 ring is replaced by arcs that turn with the axe (`LazarusFx.WhirlArcs`; the azure ring layer left VFX_Lazarus_Whirl).
 Both are unshaded and additive and test the depth buffer; no Light3D, and nothing on his body's materials. Scores are the
 reviewer's from before round 3 (not rescored).
+
+Final-review fixes (verdict FIX; everything else passed): (1) the whirl arc's leading end was an opaque white
+square-cut pane at zoom 8 and 12; its alpha now fades to 0 over the leading 15 %, its width rounds off to a point
+there, both edges are feathered along the bright head third, and its brightest colour is pale soul-blue (158,219,255)
+instead of white. (2) A regular grid of white dots sat on the chop's bite and on every grave (graves, summon, burrow)
+for about 0.3 s: the rising souls drew their texture, a 4x4 sheet of sixteen wisps, whole, so each soul was a 4x4
+grid of dots. Each soul now holds one random wisp of the sheet (VFX_Lazarus_Impact and VFX_Lazarus_Grave rebuilt,
+synced and re-imported before the takes). (3) The ward's halo and wisps are no longer drawn more than 3 cm behind
+the shield's face, so edge-on no teal lands on its back or his forearm (the dome was already all in front).
+Seen at floor 1 zoom 8 and floor 7 zoom 12, frame by frame: the whirl's head is a soft pale-blue tip turning with the
+axe, with no pane; the chop's bite and the graves show single soul wisps, with no lattice. All clips, the phone cut
+and the showcase are re-cut from fresh takes (old look and new look, both floors). The other sheet textures drawn
+whole (grave dust T_AmsaDust on the furrow and toss decals, T_AmsaWind in the whirl's dust) show no repeated
+shapes in game (they read as dark smudges), so they are left as they are.
 
 ## What is here
 
@@ -61,8 +75,8 @@ reviewer's from before round 3 (not rescored).
   +2.9 s (floor 1 zoom 8 guard).
 - Toss: reads as a soul flare at the axe head, dark clods and chips and a short bright wake; when the hero is close the
   wake looks short. At zoom 12 the wake reads along the cone.
-- Whirl (round 3): the arcs follow the axe round him at game speed at both zooms. On the pink floor they read pale,
-  bone-white more than blue.
+- Whirl (round 3, final review): the arcs follow the axe round him at game speed at both zooms, pale blue with a soft
+  tapered head; they read fainter than before on the pink floor.
 - Charge: the furrows behind him are small next to the bright ward.
 - The orange beam in some clips and the small skeletons are his minions' stock attacks, not his effects. The hero's
   solid red tint when hit is the stock damage feedback; the red floor shapes are his stock warnings.
@@ -75,13 +89,17 @@ reviewer's from before round 3 (not rescored).
 ## Tests
 
 Full run (the 15 base groups plus vfx_evelyn, vfx_evjudged, wall_debris, vfx_lilith, vfx_malakar and vfx_lazarus),
-no Blender, Godot lock held, failing on SCRIPT ERROR / Parse Error: ALL TESTS PASSED (596 checks, 326 s) on the final
-code (round 3). vfx_lazarus now also checks that the ward is a 3D dome standing out of the shield's face (0.48 m deep in
+no Blender, Godot lock held, failing on SCRIPT ERROR / Parse Error: ALL TESTS PASSED (602 checks, 320 s) on the final
+code after the final-review fixes, merged with tripo-rigs bde3513 (Malakar's 3D chains; vfx_malakar includes its chain
+checks). vfx_lazarus also checks that the whirl arc's head alpha is 0 at the tip and its width 0 there, its edges are
+feathered, its peak colour is pale blue not white, the souls of the bite and the graves hold one cell of their sheet,
+and the ward's halo is cut at the shield's face plane. Earlier, on round 3: 596 checks, 326 s. vfx_lazarus now also checks that the ward is a 3D dome standing out of the shield's face (0.48 m deep in
 the test) with a camera-facing halo and orbiting wisps and no light, and that the whirl arcs' head stays on the axe as
 he spins (0.0 rad off at four turns). One earlier run of the full suite failed two Behemoth checks ("the inferno's vents
 rise as columns of fire"), a frame-counting test, while a video encode ran alongside it. Those checks passed in the run
 before it and in this clean re-run; no Lazarus check failed.
 
 Game commits on vfx-lazarus: 0863e10 (WIP: LazarusFx, 10 effects, the vfx_lazarus test), f76f9b6 (round 2 and the
-freed-handle fix), 1ceb198 (round 3: the 3D ward, the whirl arcs, the tests); b6734ed (the Evelyn scorch-fade test fix)
+freed-handle fix), 1ceb198 (round 3: the 3D ward, the whirl arcs, the tests), 3865dc6 (final review: whirl arc head, souls lattice,
+ward halo cut), 9c826e9 (merge of tripo-rigs bde3513); b6734ed (the Evelyn scorch-fade test fix)
 is a separate commit on the same branch.
