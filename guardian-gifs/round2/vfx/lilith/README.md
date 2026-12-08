@@ -30,26 +30,33 @@ hard black shard).
 ## What is here
 
 - `clips/lilith_<move>_floor1_zoom8.mp4`, `..._floor7_zoom12.mp4`: before (old look, left) | after (right),
-  in-game, with sound. Skycurse clips come from a skycurse-only take with the hero 5.5 m off (see below).
+  in-game, with sound. All from the full fight takes at the normal gap.
 - `lilith_before_after_phone.mp4`: every move before then after, floor 1 zoom 8, with sound.
 - `review_scores.json`: the reviewer's scores, worst criterion and suggested fix per effect.
 - `showcase/`: the showcase re-recorded with her new look, camera on her, hero hidden.
 
 ## Seen in game / accepted minors
 
-- Skycurse in the full fight takes shows nothing, old look or new: with the hero ~3-4 m from her, all
-  12 circles fell inside her 3 m safe ring + radius and were dropped (debug: n=0 after 48 tries). That is
-  the move's own placement, not changed here. With the hero 5.5 m off all 12 circles spawn and fall.
-- Twigs and book bolts leave from the game's own bolt muzzle (her hand); the charge and flare are on the
-  staff head / book. Moving the bolt spawn would change gameplay, so left as is.
+- Skycurse (fixed after the coordinator's check): with the hero near her, a circle that fell inside her
+  3 m safe ring + its radius was dropped, and the first circle (on the hero) was retried again and
+  again, so the move laid 0 of 12 circles at a normal fight distance. Now such a circle is laid again
+  round the hero outside the ring (8 tries), else on the nearest spot outside the ring on the line from
+  her through the hero. Count (12), damage, timing and the ring are unchanged. Test: with the hero 3 m
+  and 4 m from her, 5 casts each, every cast lays all 12 circles and none inside the ring. Clips and the
+  showcase are now taken at the normal gap (no --gap).
+- Bolt origin: her thorns' look now starts at her staff head and her pages' at her book, and runs onto
+  the shot's own path in 0.14 s. The shot itself (spawn, speed, damage, aim, where it hits) is the
+  game's: the staff head is about 1.6 m from the game's bolt spawn and some 1.4 m above the flight
+  height, so moving the hit sphere there would make the thorns fly over the hero. Test: the look starts
+  within 0.15 m of the staff head / book and ends on the shot. The grimoire's (book move) pages already
+  leave from the hovering grimoire, where their flare is.
 - Reviewer notes left open (round limit reached): pages and book shots read as glowing cards more
   than burning pages; the hovering grimoire is small at zoom 8; charms burst has little residue;
   ashstep's departure puff peaks a little after she is gone.
 
 ## Showcase
 
-`showcase/lilith_showcase.mp4` (18.7 MB, 60 fps, with sound): floor 1, zoom 8, `--hide_hero=1 --clear=1
---gap=5.5`, camera on her, every move then her death, her new look. `showcase/lilith_showcase_sheet.jpg`:
+`showcase/lilith_showcase.mp4` (18.9 MB, 60 fps, with sound): floor 1, zoom 8, `--hide_hero=1 --clear=1`, camera on her, every move then her death, her new look. `showcase/lilith_showcase_sheet.jpg`:
 two frames per move. The earlier round2 showcase (lilith_ownrig2) shows her old look.
 
 ## Shared fixes (branch vfx-lilith)
