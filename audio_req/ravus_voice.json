@@ -1,0 +1,427 @@
+{
+ "_comment": "Request for ElevenLabs takes of Ravus the Vengeful Specter (ravus; Depths of Hell, tripo-rigs-ravus gate B): a hanged vigilante's ghost in a wide hat, a scarf and the noose still round his neck, a sabre in his hand; cold, hollow and hoarse, a voice the rope crushed, slow and accusing, never shouting like a soldier. Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. He has NO recorded efforts (no assets/audio/vox_ravus_*) and NO shouts (data/mobs.json ravus has no \"shouts\"): his clips' grunt/roar/breath/death and cast moments are silent (data/guardian_sounds.json guardians.ravus keeps them as silent entries; his foley uses the light kit and Isaac's booted steps). He has only voice_ravus_bark, voice_death_ravus_back(_3) and voice_death_wake_ravus_0..1. Voice: guardian_spirit, his own voice_fx (pitched down with a shifted formant, a tremolo and a long ghostly echo).",
+ "voice": "ravus",
+ "voice_id": "bB7c7VzyzNzrBD4UozMf",
+ "voice_id_from": "data/voice_cast.json voices.ravus = \"=guardian_spirit\" -> guardian_spirit",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/bB7c7VzyzNzrBD4UozMf?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.ravus",
+  "settings": {
+   "pitch": 0.82,
+   "formant": "shifted",
+   "chain": "highpass=f=180,tremolo=f=7:d=0.25,aecho=0.8:0.8:200|400|600:0.35|0.25|0.15"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'ravus'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.82:formant=shifted,highpass=f=180,tremolo=f=7:d=0.25,aecho=0.8:0.8:200|400|600:0.35|0.25|0.15,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.82:formant=shifted,highpass=f=180,tremolo=f=7:d=0.25,aecho=0.8:0.8:200|400|600:0.35|0.25|0.15,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_ravus_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.82:formant=shifted,highpass=f=180,tremolo=f=7:d=0.25,aecho=0.8:0.8:200|400|600:0.35|0.25|0.15",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json ravus.shouts.<key> (the key is the ability's id as Enemy._shout(a.id) looks it up: \"ravus_cuts\", \"phase_dash\", \"ravus_wanted\", \"ravus_nooses\", \"ravus_mist\", \"wail\", \"ravus_gallows\", \"ravus_count\"; \"enrage\" for MiniBoss's enrage shout) with one line per take (the same text repeated) so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap (the clip_events test checks every shout is recorded). The base drops the \"ravus_\" prefix: voice_ravus_shout_cuts_0, voice_ravus_shout_phase_dash_0, voice_ravus_shout_wail_0. Efforts: then set data/guardian_sounds.json guardians.ravus kits to [\"light\", \"voice\"] and drop its silent grunt/roar/breath entries (the wail's scream is a \"roar\" moment: ravus_wail at its hit; keep \"cast\" silent unless the wanted, mist and count get their own cast sounds). The count's \"ONE / TWO / THREE\" is drawn on screen by ravus.gd; the count shout is said once at its wind-up. Godot re-import after.",
+ "items": [
+  {
+   "key": "ravus_cuts",
+   "base": "voice_ravus_shout_cuts",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] Guilty. Guilty. Guilty.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_cuts_0.mp3",
+    "assets/audio/voice_ravus_shout_cuts_1.mp3",
+    "assets/audio/voice_ravus_shout_cuts_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_cuts (three sabre blows)"
+  },
+  {
+   "key": "phase_dash",
+   "base": "voice_ravus_shout_phase_dash",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] I go through the guilty.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_phase_dash_0.mp3",
+    "assets/audio/voice_ravus_shout_phase_dash_1.mp3",
+    "assets/audio/voice_ravus_shout_phase_dash_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "phase_dash (ravus_phase wind-up, then the ravus_dash loop)"
+  },
+  {
+   "key": "ravus_wanted",
+   "base": "voice_ravus_shout_wanted",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] Your face is on the wall now.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_wanted_0.mp3",
+    "assets/audio/voice_ravus_shout_wanted_1.mp3",
+    "assets/audio/voice_ravus_shout_wanted_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_wanted (the poster thrown)"
+  },
+  {
+   "key": "ravus_nooses",
+   "base": "voice_ravus_shout_nooses",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] The rope remembers you.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_nooses_0.mp3",
+    "assets/audio/voice_ravus_shout_nooses_1.mp3",
+    "assets/audio/voice_ravus_shout_nooses_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_nooses"
+  },
+  {
+   "key": "ravus_mist",
+   "base": "voice_ravus_shout_mist",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] Look behind you.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_mist_0.mp3",
+    "assets/audio/voice_ravus_shout_mist_1.mp3",
+    "assets/audio/voice_ravus_shout_mist_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_mist (gone in mist, back behind you)"
+  },
+  {
+   "key": "wail",
+   "base": "voice_ravus_shout_wail",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] Hear what they did to me!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_wail_0.mp3",
+    "assets/audio/voice_ravus_shout_wail_1.mp3",
+    "assets/audio/voice_ravus_shout_wail_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "wail (ravus_wail; the scream itself is the roar effort)"
+  },
+  {
+   "key": "ravus_gallows",
+   "base": "voice_ravus_shout_gallows",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] Build the gallows high!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_gallows_0.mp3",
+    "assets/audio/voice_ravus_shout_gallows_1.mp3",
+    "assets/audio/voice_ravus_shout_gallows_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_gallows (enraged)"
+  },
+  {
+   "key": "ravus_count",
+   "base": "voice_ravus_shout_count",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] The hangman counts. One...",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_count_0.mp3",
+    "assets/audio/voice_ravus_shout_count_1.mp3",
+    "assets/audio/voice_ravus_shout_count_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "ravus_count (enraged; three phase dashes follow)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_ravus_shout_enrage",
+   "kind": "shout",
+   "text": "[hoarse, hollow, a hanged man's crushed voice] They hanged an innocent man. I will hang a guilty one.",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_ravus_shout_enrage_0.mp3",
+    "assets/audio/voice_ravus_shout_enrage_1.mp3",
+    "assets/audio/voice_ravus_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (Enemy._shout('enrage'))"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_ravus_grunt",
+   "kind": "effort",
+   "text": "[a short hoarse grunt, a ghost lunging with a sabre] Hht!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at cuts 0.67 / 0.97 / 1.25 s, phase 0.83 s, nooses 0.92 s, gallows 1.10 s, count 0.67 s, hit 0.02 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_ravus_grunt",
+   "kind": "effort",
+   "text": "[a clipped rasping breath of effort, a quick cut] Hah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at cuts 0.67 / 0.97 / 1.25 s, phase 0.83 s, nooses 0.92 s, gallows 1.10 s, count 0.67 s, hit 0.02 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_ravus_grunt",
+   "kind": "effort",
+   "text": "[a strangled grunt through a crushed throat, a sweeping blow] Hrrgh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at cuts 0.67 / 0.97 / 1.25 s, phase 0.83 s, nooses 0.92 s, gallows 1.10 s, count 0.67 s, hit 0.02 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_ravus_grunt",
+   "kind": "effort",
+   "text": "[a sharp hiss of effort] Tss!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at cuts 0.67 / 0.97 / 1.25 s, phase 0.83 s, nooses 0.92 s, gallows 1.10 s, count 0.67 s, hit 0.02 s"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_ravus_hurt",
+   "kind": "effort",
+   "text": "[a hollow ghost struck, a short choked cry] Khh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "ravus_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_ravus_hurt",
+   "kind": "effort",
+   "text": "[a rasping pained hiss] Hhngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "ravus_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_ravus_hurt",
+   "kind": "effort",
+   "text": "[a winded, strangled gasp] Ghhk!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "ravus_hit (hit:grunt)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_ravus_roar",
+   "kind": "effort",
+   "text": "[a ghostly wail, long, hoarse and rising, the scream of a hanged man] AAAAAAAHHHHH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at roar 0.88 s, wail 0.92 s"
+  },
+  {
+   "key": "roar",
+   "base": "vox_ravus_roar",
+   "kind": "effort",
+   "text": "[a hollow keening scream of rage that cracks at the end] HHAAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at roar 0.88 s, wail 0.92 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_ravus_breath",
+   "kind": "effort",
+   "text": "[one slow rattling breath through a crushed throat] Hhhhkk.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.30 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_ravus_breath",
+   "kind": "effort",
+   "text": "[a long cold breath out, almost a whisper] Hhhhhh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.30 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_ravus_death",
+   "kind": "effort",
+   "text": "[a long hoarse cry fading into a choke, a ghost unmade] Aaaahhhkk...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "ravus_death cry (death:grunt) at death 0.15 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_ravus_death",
+   "kind": "effort",
+   "text": "[a last strangled gasp breaking off] Nnnghhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "ravus_death cry (death:grunt) at death 0.15 s"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_ravus_last_breath",
+   "kind": "effort",
+   "text": "[one last rattling breath out, fading to nothing] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_ravus_last_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "ravus_death (death:breath; none keyed yet)"
+  }
+ ],
+ "totals": {
+  "takes": 41,
+  "characters": 2754
+ },
+ "gaps": {
+  "_comment": "What ravus lacks, against data/guardian_sounds.json (kits light/heavy/voice) and the moments in data/guardian_events/ravus.json (tripo-rigs-ravus gate B). Foley gaps are listed for the sound designer; this file asks only for the voice.",
+  "voice": "everything: no vox_ravus_* efforts (grunt, hurt, roar, breath, death, last_breath) and no shouts in mobs.json (only voice_ravus_bark, voice_death_ravus_back*, voice_death_wake_ravus_*). Until then guardians.ravus keeps grunt/roar/breath/cast silent.",
+  "foley": [
+   "steps: Isaac's gd_step_boot stands in (booted steps on stone; fine, but a ghost could use a lighter, softer take: gd_step_ghost_boot, 4 takes).",
+   "sabre: gd_whoosh_sword (a longsword) stands in; wanted: gd_whoosh_sabre (3 takes, a light curved blade, thin and fast) and gd_sabre_ring (a light steel ring for the cuts' blows).",
+   "phase dash: ravus.gd plays void_cast when he goes thin; wanted: gd_ravus_phase (2 takes, a cold rushing whisper through the body).",
+   "wail: the scream is the voice's roar; the shockwave plays miniboss_roar; wanted: gd_ravus_wail_layer (a ghostly airy layer under the scream).",
+   "nooses / gallows: no rope sound in his clips; wanted: gd_rope_creak (3 takes) and gd_rope_snap (2 takes, a noose drawn tight) for the nooses' and gallows' hits.",
+   "coat: he has no cloth bones, so no cloth moments; a long coat swish (Isaac's gd_coat_swish) could be keyed on the cuts and gallows if wanted.",
+   "death: the sabre falls as drop/sabre on the light kit's drop; wanted: gd_drop_sabre_steel (2 takes, a light blade on stone)."
+  ]
+ }
+}
