@@ -17,6 +17,17 @@ steel so the blade separates from his coat; no emission; see ../../ravus_ownrig/
 Warnings: all his telegraphs opt into FloorClip (they stop at walls). Marks: his own fading scorch (ash rim round a
 slate middle, at most 42 % opaque, gone by 3.2 s), never the stock lasting black mark.
 
+## Fable re-check notes (fixed 2026-12-09, second pass; all AFTER takes, clips, phone cut and showcase re-recorded)
+
+| note | what was done | evidence |
+|---|---|---|
+| his face showed through the see-through hat brim as a pale lavender mask, the largest light area on him | ravus.gd `_ghost_look`: his ghost body draws with a depth pre-pass (TRANSPARENCY_ALPHA_DEPTH_PRE_PASS), at spawn, at the phase's thin look (0.22) and when the phase ends, so his hat brim and coat hide what is behind them. Head and face albedo not touched (not needed). No emission. | face / coat p90 luminance (Rec601), mist floor 1 zoom 8 at 1.33 s of the clip: before 111 / 73, after 38 / 59. Showcase opening frame: before 94 / 71, after 25 / 32. His hand (about 80-140) is now the lightest part of him. `ravus_face_mist_before_after.png`, `../../ravus_ownrig/showcase/ravus_face_prepass_before_after.png`; in-game stills facing, 45 deg and side at zoom 8, idle and walk: `ravus_prepass_stills_np_pp.jpg` (top no pre-pass, bottom pre-pass; the room differs between the two runs). Test: every body surface draws with the pre-pass. |
+| the wanted soul was weak | VFX_Ravus_Wisp: the soul, its wisp, heart and smoke stronger in value (Blend 190-214 grey-lavender at 245-255 alpha, slightly larger); still no glow, nothing Add | `ravus_wanted_soul_before_after.jpg` (floors 1 and 7, zoom 8) |
+| yellow-gold sparks at his death | the stock Guardian death burst (MiniBoss._die: 50 gold sparks and a gold light flash) now takes its colours from `death_glow()`; Ravus returns ghost-ash (sparks 0.34,0.32,0.38, light 0.55,0.53,0.60) in his own look, the stock gold with RAVUS_FX=0 or Classic; every other Guardian unchanged | gold pixels at his death in the showcase (hero hidden): before 179, after 0. Tests: ash in his look, stock gold in Classic. |
+| the standing skeleton by the lantern on floor 7 | room dressing, not a mob or an NPC: one of the level's "bones" props (DungeonBuilder._add_prop, a Skeleton_Minion CharacterModel owned by the Level node, three along that wall). It is not in the "enemies" group, so --clear=all leaves it. It should lie in a death pose but stands; a level-dressing matter, not his, left. | take debug log (temporary, removed): the three Level-owned models at the same spots at every cut |
+
+**How he reads now:** the pre-pass changes how he reads in every clip, not only from the front. He is one darker see-through figure (slate-navy, the floor faintly through him) instead of a lighter blue-violet figure with his inner layers (face, shirt, belt keys) glowing through the coat. Hence every AFTER take was re-recorded.
+
 ## Fable fix (independent final check returned FIX; code on tripo-rigs-ravus after 950be25)
 
 Every AFTER take, per-move clip, the phone cut and the showcase were re-recorded on 2026-12-09 after these fixes
@@ -122,15 +133,13 @@ snap and creak, poster, mist hiss, bell, coat, the dropped sabre). Test clip_eve
   second_circle_guardians, vfx: ALL TESTS PASSED, 0 SCRIPT ERROR. Showcase re-recorded (same setup).
 
 ## Accepted minor
-- His body reads as a lit, see-through blue-violet figure in some frames (most in wanted, mist, gallows): it is his
-  ghost material (mobs.json alpha over the floor), the same in the BEFORE takes; no effect touches his materials
-  (test). Left for the coordinator.
+- With the depth pre-pass he reads as one dark see-through figure (see the re-check notes). The BEFORE takes
+  (RAVUS_FX=0) were recorded earlier and kept, so they show his older, lighter blue-violet ghost body.
 - The phase and count furrows still read dark olive on floor 7's blue floor (the painted dust texture under grey).
 - The chest and hand smoke is hard to see at zoom 12 (it carries no light on purpose); the warnings carry the tell.
 - The gallows' hanged ropes stay solid until they are hauled up (they show the root, which is gameplay).
 - A small dim ash smoke curl on his sabre's tip during the cuts and gallows wind-ups (Charge at 0.8, no backing, no glow
   disc).
-- His face shows dimly (lavender-navy, never the brightest part) through his see-through hat brim, now from spawn.
 - Scattered 1-7 px near-white points in some frames are steel and floor glints, as in the BEFORE takes.
 - The ring at the hero's feet in the phase, count, mist and wanted is HIS guilty mark (Ravus marks the hero; it was the
   stock pure-white Effects.ring pulsing every 0.7 s, wrongly called the game's hero marker here before). Restyled

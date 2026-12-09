@@ -16,3 +16,8 @@ Fixes in this take (see round2/vfx/ravus/README.md, "Fable fix"):
 - Stars, the sabre-point charge, the trail, the poster and the olive cast as in the vfx README; lighter sabre steel.
 - The reddish-orange patch on the floor is the level's dirt patch under the room's lamps; the orange light by the wall
   in the phase is a wall lantern.
+
+Second pass (Fable re-check, 2026-12-09): re-recorded with his depth pre-pass (one see-through figure, no face mask
+through the hat brim; `ravus_face_prepass_before_after.png`, opening frame face p90 94 -> 25), the stronger wanted
+soul, and ash death sparks (gold px at his death 179 -> 0). The standing skeleton by the lantern is level dressing
+(a "bones" prop of the level, not a mob or NPC), left.
