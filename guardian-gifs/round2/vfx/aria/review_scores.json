@@ -1,15 +1,41 @@
-{"note": "Viewed all 24 full frames plus the three strips. Gust: a faint red cone telegraph at +0.40/+0.75 (hero gets a flat orange-red hit tint), then at +0.85 a fan of ~12 rose tube streaks bursts from her feet, lengthens and spreads past the hero through +1.05, thins at +1.15 and is gone by +1.30. It is on-colour and travels correctly, but each streak is a hard, evenly lit rose sausage with floor showing between them; there is no soft wind body, swirl or dust, so it reads as pink rods or tentacles more than air. Charm: almost nothing visible at +0.40/+0.80 (only a faint huge ring edge), then a broad wine disc with lighter swirl streaks and outer rings at +1.15/+1.30, rings contracting inward on her through +1.45/+1.60 and one last thin ring at +1.80, clean by +2.00; the hero is visibly drawn in. Best of the three. Minor issues: the +1.60 inner ring sits at her hip height rather than on the floor, and the body is a flat translucent wash with no light-rose core. Mirror: petal flecks at +0.30/+0.60, then at +0.85/+1.00 one rose-tinted copy plus the real Aria each standing on an opaque rose disc with a thick black outline, joined by a rose beam, with stray rose streaks at the left frame edge; discs fade by +1.15, the copy is still fully solid at +1.40 with petals drifting, and by +1.80 she is simply back alone near the hero. Only one copy (not several), no visible slip or dash among them, discs hold as static stickers, and the copy vanishes between frames with no dissolve.", "reviewer": "vfx-review subagent (independent)", "camera": "floor 1 zoom 8",
+{
+ "note": "Gust: +0.40 and +0.70 show only the red cone telegraph on the floor while Aria winds up; at +0.85 a tight fan of rose streaks bursts from her feet toward the hero over a wine-dust puff; at +0.95 the fan has spread wide and long, with the puff smearing into a soft blurred mass; at +1.05 the streaks have become thin curved arc wisps; at +1.15 only faint thin lines remain; by +1.30 it is fully gone (+1.60 is a reset frame). At +0.85 the straight, tapered streaks read slightly as thorns or needles; from +0.95 on they read as wind. Mirror: +0.30 Aria stands alone; at +0.60 rose petals begin to swirl over her body; at +0.85 and +1.00 three figures stand on rose floor rings that widen, with petal bursts on the copies and a rose streak marking her slip; at +1.20 the middle copy dissolves into petals as its ring shrinks; at +1.40 it is gone into a petal plume and ring, while the lower copy breaks into blue-violet shards; at +1.60 and +1.80, after the cut, upright petal columns drift and thin out where copies stood. The palette stays rose over wine and is not white or lit, except for the violet shard break.",
+ "reviewer": "vfx-review subagent (independent)",
+ "camera": "floor 1 zoom 8",
  "effects": {
-  "gust": {"score": 17, "criteria": {"read":2,"timing":2,"layering":1,"shape_change":2,"motion":2,"placement":2,"tail":2,"identity":2,"coherence":2},
-   "worst": "layering at +0.95s: the gust is a dozen separate, evenly lit rose tubes with bare floor between them; no soft wind body, no light-rose core vs wine edge, so it reads as rods not air",
-   "fix": "From +0.80 to +1.15 add a soft, wide translucent wine-to-rose cone sheet (scrolling noise, alpha erosion) under the streaks, and taper each streak to a thin light-rose leading head with a fading wine tail so they read as wind lines inside a gust body.",
-   "verdict": "revise"},
-  "charm": {"score": 19, "criteria": {"read":2,"timing":2,"layering":2,"shape_change":3,"motion":2,"placement":2,"tail":2,"identity":2,"coherence":2},
-   "worst": "timing at +0.40-0.80s: anticipation is nearly invisible (only a faint huge ring edge), so the pull arrives without warning at +1.15",
-   "fix": "From +0.40 to +1.10 show a dim wine floor ring under her that slowly brightens and a few rose motes spiralling inward, so the +1.15 disc is a payoff; also keep the +1.60 inner ring on the floor instead of at hip height.",
-   "verdict": "ship"},
-  "mirror": {"score": 15, "criteria": {"read":2,"timing":2,"layering":2,"shape_change":1,"motion":1,"placement":2,"tail":1,"identity":2,"coherence":2},
-   "worst": "tail at +1.40-1.80s: the rose copy is still fully solid at +1.40 and is simply gone at +1.80 with no shatter or dissolve; also only one copy and no visible slip between them",
-   "fix": "From +1.40 to +1.75 break each copy into rose petals that scatter outward and fade (alpha erosion on the copy mesh, petal burst at its feet), and spawn 2-3 copies with a short rose smear trail as she slips between them; drop the black outline on the +0.85 floor discs and let them ripple out.",
-   "verdict": "revise"}
- }}
+  "gust": {
+   "score": 22,
+   "criteria": {
+    "read": 2,
+    "timing": 3,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 3
+   },
+   "worst": "read at +0.85 s: the first lit frame is a cluster of straight, sharply tapered rose spikes from her feet, which reads briefly as thorns or needles before it opens into wind at +0.95.",
+   "fix": "From +0.80 to +0.90, bend each streak into a slight curve along the cone, with a soft, wider tail, and start it with less length (about 60%) so it reads as air curling outward rather than as rigid spikes.",
+   "verdict": "ship"
+  },
+  "mirror": {
+   "score": 20,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "coherence at +1.40 s: the lower copy breaks into blue-violet angular shards, a different colour and shape language from the rose petals everywhere else; the remains at +1.60 to +1.80 also hang as upright petal columns that do not settle.",
+   "fix": "Recolour the copy-break shards at +1.40 to the rose and wine petal palette (or swap them for the petal burst), and from +1.50 onward let the leftover petals fall and spread to the floor instead of hanging as a vertical column.",
+   "verdict": "ship"
+  }
+ }
+}

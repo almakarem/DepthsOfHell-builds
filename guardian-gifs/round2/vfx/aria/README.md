@@ -1,6 +1,6 @@
 # Aria Nightshade, the Beguiling: her own look, voice and sound (Guardian package)
 
-Code: tripo-rigs-aria @ 93ab2c4 (round 4 on 191bc6e) (on her clips B3, 6fcc610). Effects: scripts/combat/aria_fx.gd (class AriaFx), hooks in
+Code: tripo-rigs-aria @ 386d57b (round 6; round 5 790225a, round 4 93ab2c4 on 191bc6e) (on her clips B3, 6fcc610). Effects: scripts/combat/aria_fx.gd (class AriaFx), hooks in
 scripts/enemies/aria.gd, effect sources vfx/src/_aria.py + VFX_Aria_*.py (8), data/mobs.json "fx" on her 8 moves.
 ARIA_FX=0 (or the Classic look) draws her old look: every BEFORE take below is that.
 
@@ -24,9 +24,9 @@ No light anywhere: every effect is blended or dim, nothing lights her body, no L
 |---|---|---|---|
 | kiss (aria_kiss) | rose Charge on her right hand in the wind-up; 5 rose kiss wisps (VFX_Aria_Kiss) leave her right hand and slide onto their homing paths within 0.15 s; each kiss that lands leaves a real extruded rose heart hanging over the hero (up to 6, for heartbreak's memory) | right hand (lips) | kiss:cast gd_aria_kiss (soft kiss + shimmer), her kiss shout |
 | charm (charm) | Charge on both hands; rose torus rings drawn in to her chest; VFX_Aria_Whirl at her feet (soft rose ring, rose wind swirl, motes drawn in) | both hands | charm:cast / charm:hit gd_aria_charm (low sweet chime) |
-| mirror (mirror) | rose Veil off both wing hands; VFX_Aria_Bloom where she was, where she steps out and under each illusion; each illusion is her own body and clips washed rose, a rose torus ring at its feet; broken at one blow: rose smoke + bloom | both wings | cloth gd_wing_flap, mirror:hit gd_aria_mirror (glassy shimmer) |
+| mirror (mirror) | rose Veil off both wing hands; VFX_Aria_Bloom where she was, where she steps out and under each illusion; each illusion is her own body and clips washed rose, a rose torus ring at its feet; broken at one blow or when its time runs out: round 6, it dissolves over 0.42 s (its body eaten from the feet up with a light-rose/wine edge, rose smoke at hips, chest and head, two rose sparkle bursts) | both wings | cloth gd_wing_flap, mirror:hit gd_aria_mirror (glassy shimmer) |
 | tail lash (aria_tail) | Charge on the tail's spade; rose trail on the spade; a rose crescent along the lash; VFX_Aria_Hit (rose star, sparks) on the hero's chest | tail spade | tail:whoosh gd_whoosh_tail, tail:hit tail crack, grunt |
-| wing gust (aria_gust) | Veil off both wing hands; 7 wind streaks (VFX_Aria_Gust: light-rose core over a deep-wine streak) fanned across the cone from her feet toward the hero, held to about +1.3 s, rose dust blown before them; Hit on the hero | both wings | cloth gd_wing_flap, gust:hit gd_aria_gust (rush of air), grunt |
+| wing gust (aria_gust) | Veil off both wing hands; round 6: 7 thin wind blades (AriaFx.Streak, pointed at both ends, bright at the head fading to a soft tail, lifted a little off the floor) plus 3 thinner ones, over a soft see-through rose cone body (AriaFx.GustCone, cut at the walls) that sweeps out with them, all gone by about +1.3 s; rose dust and sparks (VFX_Aria_Gust) blown before them; Hit on the hero | both wings | cloth gd_wing_flap, gust:hit gd_aria_gust (rush of air), grunt |
 | claw rakes (aria_claws) | Charge on her right hand; rose trails on both claws; each rake leaves 3 rose claw-rake marks (own shader) and a Hit on the hero | right hand, then left hand | whoosh gd_whoosh_claw before EACH rake (the left rake's is new: set by time, 0.817 s), claws:hit gd_claw_rake x2, grunts |
 | masquerade (aria_masquerade) | a large rose Charge and wine-rose smoke on her masking (left) hand through the wind-up, two rose flashes on it, then smoke off both hands; blooms and illusions as mirror | left hand, then both hands | masquerade:cast gd_wing_flap, masquerade:hit gd_aria_mirror |
 | heartbreak (aria_heartbreak) | Charge on her right hand; every heart over the hero cracks into two halves that fall; the hearts burst into 6-14 rose shards flung out and falling; VFX_Aria_Impact (wine ring under a rose ring, both growing, star, sparks) at the circle, Hit at the hero's chest if any hearts broke; her own fading wine-rose scorch (~3 s) | right hand | heartbreak:hit gd_aria_heartbreak (heartbeat cut off by a crack) |
@@ -64,12 +64,24 @@ Illusions: they play her own clips, so they also fired her clip foley and voice 
   - walls: her heartbreak ring, its scorch and every bloom are kept on the floor: moved up to 1.2 m off a wall and made no larger than the floor there (AriaFx.fit_floor). The heartbreak warning was already cut at the walls (FloorClip); the disc past the wall at +1.10 s was the Impact's ring. The yellow and magenta rings at a Guardian's death are the hero's level-up and curse-up rings (player.gd): they are now no wider than the room round him (Effects.floor_room), for every Guardian and every kill.
   - kiss bolts (gameplay, shared code): the "pages" bolts flew at 2.4 m (first_guardian.gd added +1.2 and Projectile.create adds +1.2 again); first_guardian.gd no longer adds it, so the kiss, Lilith's and every other "pages" bolt fly at 1.2 m (his chest). Hit rates below;
   - heartbreak memory (gameplay): her hearts are timed in game seconds (her own clock, advanced in _physics_process), so a pause no longer eats them and slow motion stretches them; tested. The takes no longer need `--memory=120` (the round-5 takes ran without it and the hearts hang and crack).
-- Staging (takes only, no gameplay change): STAGE=1 runs two kiss casts from 8 m at a standing hero right before heartbreak, (round 4 also passed `--memory=120`: her hearts were kept by the wall clock, which a --write-movie take outruns; round 5's game-time memory makes that unnecessary). Now the hung hearts and their crack are on screen.
+- Round 6 (the coordinator's round-5 check):
+  - gust: round 5's streaks read as thick "pink sausages". Each is now a blade a third as thick (GUST_W 0.18, was 0.55), its half-width running to a point at both the head and the tail (no round cap), bright at the head and fading to a soft tail, lifted up to 0.22 m along its run. Under them a soft, see-through rose cone body (AriaFx.GustCone: wine-rose torn by noise, a lighter band at its front, blended, alpha about 0.3-0.8 at most), each of its rays cut at the first wall (FloorClip), sweeps out with the blades. Everything is gone 0.56 s after the beat (about +1.3 s); the streak ease is slower (1-(1-t)^1.6) and they fade from 70% of their life. VFX_Aria_Gust keeps short dust (life 20-26) and fewer sparks; the Wing Veil rides 0.35 s;
+  - mirror and masquerade copies: when struck or when their time runs out, a copy no longer just vanishes. It dissolves over 0.42 s (AriaFx.dissolve): its body is eaten from the feet up by noise with a light-rose/wine-rose edge (blended, never added), rose Veil smoke at its hips, chest and head and two rose sparkle bursts; its own sounds and flash stop. The Bloom's wine ring (a thick dark outline at zoom 8) is lifted to a wine-rose;
+  - seal-break (shared code, first_guardian.gd "sealbreak", only lazarus_chained uses it): its bolts flew at 2.2 m (an extra +1.0 m on top of Projectile's +1.2); they now fly at 1.2 m, chest height. Hit rates below.
+- Staging (takes only, no gameplay change): `--ill_life=S` (guardian_fight only) makes her copies last S s, so round 6's takes (0.4 s) show them break; the `--clear` cut between moves now breaks her copies (they dissolve) instead of deleting them. STAGE=1 runs two kiss casts from 8 m at a standing hero right before heartbreak, (round 4 also passed `--memory=120`: her hearts were kept by the wall clock, which a --write-movie take outruns; round 5's game-time memory makes that unnecessary). Now the hung hearts and their crack are on screen.
 
 ## Independent review (information only; the final judge is by eye at zoom 8)
 
+Round 6: a fresh vfx-review subagent with no authoring context scored gust and mirror from floor 1 zoom 8 frames of the
+round-6 code (review_scores.json; round 5's is review_scores_r5.json), out of 27, same rubric and camera.
+
+| effect | r5 | r6 | verdict | its note (r6) |
+|---|---|---|---|---|
+| gust | 17 | **22** | ship | read: at +0.85 s, its first lit frame, the straight tapered blades read briefly as thorns before they open into wind at +0.95 s; gone by +1.30 s |
+| mirror | 15 | **20** | ship | coherence: at +1.40 s one copy breaks into blue-violet angular shards (unlike the rose petals elsewhere); the leftover petals hang as upright columns at +1.6-1.8 s |
+
 Round 5: a fresh vfx-review subagent with no authoring context scored gust, charm and mirror from the final floor 1 zoom 8
-frames (review_scores.json; round 4's is review_scores_r4.json, round 3's review_scores_r3.json), out of 27, same rubric and camera.
+frames (review_scores_r5.json; round 4's is review_scores_r4.json, round 3's review_scores_r3.json), out of 27, same rubric and camera.
 
 | effect | r3 | r4 | r5 | verdict | its note (r5) |
 |---|---|---|---|---|---|
@@ -101,9 +113,22 @@ them: before = after, 94 blows over 900 circles; casts landing at least one blow
 toward 5, 0, 0; away 0, 0, 2 (5 / 8 / 11 m). Strafing at 5 m still dodges the kiss entirely (the homing turn rate).
 At 1.2 m a bolt can now meet waist-high room props (layer 1) that it used to fly over.
 
+Round 6, seal-break (lazarus_chained's lazarus_chained_sealbreak, the same kiss_hits scenario, 15 casts x 14 bolts = 210 per
+cell): before = bolts at 2.2 m, after = 1.2 m. **75/2520 (3%) -> 90/2520 (4%)**.
+
+| range | still | strafe | toward | away |
+|---|---|---|---|---|
+| 5 m | 15 -> 15 | 0 -> 0 | 30 -> 30 | 0 -> 0 |
+| 8 m | 0 -> 0 | 0 -> 0 | 15 -> 30 | 0 -> 0 |
+| 11 m | 0 -> 0 | 0 -> 0 | 15 -> 15 | 0 -> 0 |
+
+The ring is 14 shots along fixed world axes (not aimed at the hero), so the geometry, not the height, decides most misses
+(closest pass about 0.8-0.9 m at 8 m).
+
 ## Accepted minor
 
-- Gust and mirror at revise (above).
+- Gust and mirror now ship (22, 20); the reviewer's notes (gust's first lit frame reads briefly as thorns; one copy's
+  break shards read blue-violet; petal remains hang upright) are left as minor.
 - Illusion foley: kept, 14 dB under hers and with no voice; judged by design and test, not by a listening pass.
 - Her foley is derived stand-ins until her own is recorded (audio_req/aria_voice.json "gaps").
 
@@ -112,11 +137,12 @@ Her run (clips B3): the trailing wing finger that read as a pole is fixed; befor
 
 ## Files
 
-Recorded 2026-12-09 at seed 11; BEFORE = ARIA_FX=0 (her old look, bolts at 2.4 m), AFTER = her round-5 look, staged (STAGE=1: two kisses land before heartbreak; no `--memory`).
+Recorded 2026-12-10 at seed 11; BEFORE = ARIA_FX=0 (her old look, bolts at 2.4 m), AFTER = her round-6 look, staged (STAGE=1: two kisses land before heartbreak; `--ill_life=0.4`: her copies last 0.4 s so they are seen to dissolve; no `--memory`).
 
-- `aria_before_after_phone.mp4` (13.1 MB, with sound): each move before then after, floor 1 then floor 7, zoom 8.
-- `aria_showcase.mp4` (9.6 MB, with sound): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, the hearts hung then cracked, her death; `aria_showcase_contact.jpg` its contact sheet.
-- `clips/aria_<move>_<floor>_<zoom>.mp4`: per-move before|after side by side (the after take's sound), floor1_zoom8, floor7_zoom12, floor7_zoom8 (24 clips). Round 5 recut gust, charm, mirror, masquerade, heartbreak and kiss (bolt height); tail and claws are round 4's.
+- `aria_before_after_phone.mp4` (13.8 MB, with sound, round 6): each move before then after, floor 1 then floor 7, zoom 8.
+- `aria_showcase.mp4` (10.2 MB, with sound, round 6): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, the hearts hung then cracked, her death; `aria_showcase_contact.jpg` its contact sheet.
+- `clips/aria_<move>_<floor>_<zoom>.mp4`: per-move before|after side by side (the after take's sound), floor1_zoom8, floor7_zoom12, floor7_zoom8 (24 clips). Round 6 recut gust, mirror and masquerade (about 1.5-2.5 MB each); charm, heartbreak and kiss are round 5's, tail and claws round 4's.
 - `aria_heartbreak_hearts_hung_z5.jpg`: in game, zoom 5 mid close-up, heartbreak +0.3 s with the hearts hung over the hero (round 4).
 - `aria_<gust|charm|mirror|heartbreak>_sheet_r4_r5_f1z8.jpg`: at the game camera, round 4 (top) and round 5 (bottom); heartbreak's shows the ring kept off the wall.
-- `review_scores.json` (round 5), `review_scores_r4.json`, `review_scores_r3.json`: the independent reviews.
+- `aria_<gust|mirror>_sheet_r5_r6_f1z8.jpg`: at the game camera, round 5 (top) and round 6 (bottom); mirror's round-6 row is at +0.30-1.40 s, where the copies dissolve (its round-5 row runs to +2.40 s).
+- `review_scores.json` (round 6), `review_scores_r5.json`, `review_scores_r4.json`, `review_scores_r3.json`: the independent reviews.
