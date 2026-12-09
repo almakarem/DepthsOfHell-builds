@@ -1,8 +1,18 @@
-# Ravus showcase (rig b12, clips k7, effects 17145a1)
+# Ravus showcase (rig b12, clips k7, effects after the Fable fix; re-recorded 2026-12-09)
 
-`ravus_showcase.mp4`: floor 7, zoom 8, `--hide_hero=1 --clear=1`, opening on him alone (no HUD, no hero), every move
-in order (cuts, phase, wanted, nooses, mist, wail, gallows, count) with his own effects, voice and foley, then his
-death. `ravus_showcase_contact.jpg`: the opening frame and two frames of each move and the death.
-The white ring in some frames is the game's marker under the hidden hero, not his effect.
-Re-recorded after the death fix (code: Ravus death grave-smoke, no lasting pale mark at his feet; see
-round2/vfx/ravus/README.md). The reddish-orange patch on the floor is the level's dirt patch under the room's lamps.
+`ravus_showcase.mp4`: floor 7, zoom 8, `--hide_hero=1 --clear=all`, opening on him alone with his sabre in hand (no HUD,
+no hero, no other mob), every move in order (cuts, phase, wanted, nooses, mist, wail, gallows, count) with his own
+effects, voice and foley, then his death. `ravus_showcase_contact.jpg`: the opening frame and two frames of each move
+and the death.
+
+Fixes in this take (see round2/vfx/ravus/README.md, "Fable fix"):
+- He is the same see-through ghost from the first frame to his death (his alpha is now set when he spawns, not only
+  after his first phase).
+- Opening: the cut starts 0.1 s into his first move; the sabre is in his hand in every frame from the first (checked
+  frame by frame, 3.50-4.05 s of the take). (Fable saw about 0.1 s without it in the earlier take.)
+- No skeleton: `--clear=all` (scripts/main.gd) frees every other mob on the floor at each cut, not only his summons.
+- His guilty mark is not drawn while the hero is hidden, so no ring sits on the empty floor (the old white ring was
+  his mark, not the game's hero marker as this README said before).
+- Stars, the sabre-point charge, the trail, the poster and the olive cast as in the vfx README; lighter sabre steel.
+- The reddish-orange patch on the floor is the level's dirt patch under the room's lamps; the orange light by the wall
+  in the phase is a wall lantern.

@@ -9,11 +9,37 @@ crescent, his real three-strand hemp rope and nooses, his wanted poster, the rin
 All are real 3D and test the depth buffer; no Light3D; nothing on his body's materials (tested: his body is never
 self-lit). Fallback: with `RAVUS_FX=0`, without the Effekseer runtime, or in the Classic look his old effects are drawn
 (tested). Only `"fx"` keys were added to mobs.json; no gameplay value changed; his effects use their own random
-numbers (tested). Code at 17145a1 (tripo-rigs-ravus; rig b12 89c3200) on top of the approved sabre arm (bake k7, e1741b2).
+numbers (tested). Code at 17145a1 (tripo-rigs-ravus; rig b12 89c3200) on top of the approved sabre arm (bake k7, e1741b2);
+the Fable fixes below on top (2026-12-09). Every clip, the phone cut and the showcase were re-recorded 2026-12-09.
 
-Props: ravus_sabre "metallic": 0.5 in data/mob_models.json (51 % of its pixels were >0.8 metallic).
+Props: ravus_sabre in data/mob_models.json "metallic": 0.62, "roughness": 0.24, "albedo": 1.7 (lighter, more specular
+steel so the blade separates from his coat; no emission; see ../../ravus_ownrig/sabre_steel/).
 Warnings: all his telegraphs opt into FloorClip (they stop at walls). Marks: his own fading scorch (ash rim round a
 slate middle, at most 42 % opaque, gone by 3.2 s), never the stock lasting black mark.
+
+## Fable fix (independent final check returned FIX; code on tripo-rigs-ravus after 950be25)
+
+Every AFTER take, per-move clip, the phone cut and the showcase were re-recorded on 2026-12-09 after these fixes
+(rig b12, clips k7, seed 11). The BEFORE takes (RAVUS_FX=0) are the earlier ones (same rig and clips).
+White below = pixels with all three channels >= 238 in the play area (HUD cut), floor 1 zoom 8, worst frame per move;
+"prev" is the 950be25 AFTER take, "now" the new one. Scattered 1-7 px points are floor and steel glints (the BEFORE
+take shows the same in moves with no effect of his there, e.g. gallows 6 px).
+
+| # | finding | what was done | evidence |
+|---|---|---|---|
+| 1 | solid at spawn, see-through only after his first phase | ravus.gd `_build_body` -> `_ghost_look()`: his mobs.json alpha (0.55) from the moment he stands, the same tint his phase's end puts back (enemy.gd unchanged) | test vfx_ravus "see-through ghost (alpha 0.55) from the moment he stands"; showcase opening and every cut show the same see-through figure. Face check (in-game still, facing, walk): face p90 luminance 48 vs his hands 73 and coat 47: the face is not the brightest part, but it does read as a dim lavender-navy face under the now see-through hat brim (mean rgb 31,22,63). No emission added, body otherwise unchanged. |
+| 2 | his guilty mark a flat pure-white ring pulsing every 0.7 s | `RavusFx.guilty` + `Mark`: one soft ash ring (0.58,0.50,0.62, shaded ink at its sides, torn ash along its round) on a shallow tube about 7 cm high (never a flat line edge-on), breathing slowly, following the hero while marked, fading after; radius cut by FloorClip's wall rays; not drawn while the hero is unseen (the showcase's hidden hero: no ring on empty floor). The poster's ring at the feet is the same Mark. Stock ring kept for RAVUS_FX=0 / Classic. | white px in phase: prev 2598, now 7 (scattered glints); wanted prev 2657, now 1. Tests: drawn, a 3D tube, dim (luminance 0.53), hidden with the hero, fades, comes back when marked again. |
+| 3 | first-cut wedge: hip blob, flat straight-edged fan | the hip blob was the sabre-point Charge at 1.5x (its 1.2 m dark backing and glow disc while the sabre hung at his hip): Charge rebuilt small and dim (below, #5). The trail is now `RavusTrail`: Malakar's trail (tapered at both ends, cut on a jump, faded at the floor and edge-on) drawn blended, never added, in ash (0.50,0.46,0.54) over ink, torn into soft streaks along the stroke with feathered sides | cuts white px prev 223, now 1. Test: "his sabre's trail is his own feathered ribbon, blended". |
+| 4 | pure-white star flares (cuts, noose and gallows landings, graves) | every star is `star()`: a Blend ghost-ash star (150,146,156), never Add; the stock `spark_burst` (its second layer is pure WHITE at emissive 2.2) replaced by one dim ash streak layer; blooms, ring decals, souls and the grave column dimmed | nooses white px prev 379, now 3; gallows prev 89, now 3. Test: every star is Blend and no Add layer of his reaches 135 (colour x emissive). |
+| 5 | pale 0.4 m puff on the sabre's point, a black orb in the gallows | Charge: no dark backing, no grave-fire licks; a small ash smoke curl, a faint glow and dim specks, played at 0.8 (was 1.5). The black orb was the gallows souls' (Wisp) dark backing leaving the point: now a thin ink haze | gallows sheet: no puff, no orb (ravus_gallows clips). |
+| 6 | olive-green cast (furrows, trails, grave dust, hand smoke, ropes) | the greys were neutral (and the dust texture warm-yellow) on warm magenta floors, so they read olive (more so after video chroma subsampling). Every Blend layer of his now has its texture's own tint divided out and its green a fifth under red, blue a tenth over (`_deolive` in vfx/src/_ravus.py); trail ash de-olived; rope hemp grey-brown (0.62,0.50,0.41) with a warm emission instead of the cold ash one | `ravus_olive_before_after.jpg` (phase furrow, nooses rope, mist grave dust; left the 950be25 AFTER take, right now) |
+| 7 | wanted: a UI-icon poster, a barely visible soul | the poster is now the real model (ravus_wanted.glb, a torn sheet with depth), lit by the room, hung from its nail turned to the camera (never edge-on), swaying; the soul is drawn by value (Blend ash soul and heart, ash smoke trail, thin ink haze; no glow) over a slower flight (0.5 s) | wanted clips; test "his wanted poster is the real paper with depth, lit by the room" |
+| 8 | showcase opened with no sabre for 6 frames | see the showcase README | |
+| 9 | a skeleton mob in shot in the showcase | `--clear=all` (scripts/main.gd guardian_fight regroup): every other mob on the floor is freed at a cut, not only his summons | see the showcase README |
+| 10 | per-move clips predated the death fix | all AFTER takes re-recorded (f1z8, f7z12, f7z8), 24 clips, phone cut and showcase rebuilt | clips dated 2026-12-09, death in every take is the grave-smoke |
+| - | sabre front-right (coordinator decision) | option (c): lighter, more specular steel | ../../ravus_ownrig/sabre_steel/ |
+
+Not changed: gmoves_c1.py, the clips glb and the rig.
 
 ## The chest orb (removed)
 The round-2 wind-up on his chest (phase, count) and head (wail) was VFX_Ravus_Charge at 1.8x with a glow, a bone-white
@@ -35,7 +61,7 @@ before the round-3 polish below (information only; 27 = 9 criteria x 3; final ju
 | every wind-up | his sabre's point (cuts, gallows: dim ghost-ash charge); his left hand (wanted, mist, nooses), his chest (phase, count) and head (wail): grave-smoke (Shroud), no light | rides the part frame by frame (test: 0.000 m off while the point moved 2.17 m) | - |
 | cuts | his blade / round him | his sabre's feathered ink+ash trail through the three blows; a see-through crescent of torn grave-smoke with one thin ash-pale edge per blow, cut round him; the bite and his fading scorch on the floor, cold sparks on the hero | 18 ship |
 | phase | his chest / his feet | he sheds grave-smoke off his chest and goes thin; a grave opens where he leaves; grey furrows torn behind him every 0.9 m; mist settles and his scorch where he stops | 17 revise |
-| wanted | his left hand -> over the hero | a grey soul from his hand to over the hero, his poster (a parchment with a noose, swaying on its nail) over their head and a ring at their feet that follow them | 17 revise |
+| wanted | his left hand -> over the hero | an ash soul from his hand to over the hero, his poster (the real torn wanted sheet, lit by the room, turned to the camera, swaying on its nail) over their head and his soft ash guilty mark at their feet, both following them | 17 revise |
 | nooses | his left hand -> each circle | real three-strand hemp ropes thrown from his hand (read every frame), each noose dropped round its circle and drawn tight, held through the root, pulled back; a small grave and scorch where it lands | 18 revise |
 | mist | his feet -> behind the hero | he goes in grave-mist and a whirl of grey dust, a soul streaks to the spot, he comes out of a grave there; dim ash cracks, no lightning | 20 revise |
 | wail | his head -> the floor | three thin ash rings of his scream pushed from his head out and down over the floor, a dark scoured ring and grey dust round him | 20 ship |
@@ -102,9 +128,14 @@ snap and creak, poster, mist hiss, bell, coat, the dropped sabre). Test clip_eve
 - The phase and count furrows still read dark olive on floor 7's blue floor (the painted dust texture under grey).
 - The chest and hand smoke is hard to see at zoom 12 (it carries no light on purpose); the warnings carry the tell.
 - The gallows' hanged ropes stay solid until they are hauled up (they show the root, which is gameplay).
-- A small dim grey point on his sabre's tip during the cuts and gallows wind-ups.
-- The white ring at the hero's feet in the phase, count and wanted (and the showcase's hidden hero) is the game's own
-  hero marker, not his effect.
+- A small dim ash smoke curl on his sabre's tip during the cuts and gallows wind-ups (Charge at 0.8, no backing, no glow
+  disc).
+- His face shows dimly (lavender-navy, never the brightest part) through his see-through hat brim, now from spawn.
+- Scattered 1-7 px near-white points in some frames are steel and floor glints, as in the BEFORE takes.
+- The ring at the hero's feet in the phase, count, mist and wanted is HIS guilty mark (Ravus marks the hero; it was the
+  stock pure-white Effects.ring pulsing every 0.7 s, wrongly called the game's hero marker here before). Restyled
+  2026-12-09: a soft dim ash ring, not drawn while the hero is hidden (see the Fable fix). In count and death the large
+  white shape is the hero's own skill ring, not his.
 - The independent scores predate the polish and were not re-scored (3 rounds used).
 
 ## Files
