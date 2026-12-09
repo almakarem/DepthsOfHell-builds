@@ -1,0 +1,109 @@
+diff --git a/tools/character_fit/gmoves_c1.py b/tools/character_fit/gmoves_c1.py
+index 91bfd40..40de90e 100644
+--- a/tools/character_fit/gmoves_c1.py
++++ b/tools/character_fit/gmoves_c1.py
+@@ -8456,16 +8456,48 @@ def aria_own(P, B, prefix="aria"):
+         tail(sway=-9 * math.sin(ph + 0.7), lift=6)
+     loop(P, prefix + "_walk", 1.1, walk, n=16)
+ 
+-    # run: low and fast, the wings folded tight, the tail streaming, the
+-    # arms driving with the claws hooked
++    # run (clips B2, the coordinator: "reads as hovering"): low and fast, a
++    # real arm pump (elbows bent ~80, each hand swinging forward to her
++    # chest as the other leg strides, back past her hip), claws loose; the
++    # wings swept back and down behind her, half folded and trailing low like
++    # a cloak (tips behind her hips), bouncing a little with each stride;
++    # the tail streaming
++    def wings_run(ph):
++        """the run's wings: the arm swept back about the chest's up axis
++        (48, not further: past ~60 the two membranes cross over her spine),
++        lowered about its side axis behind her and rolled a little out; the
++        outer fan half closed and swept back on past the wing's wrist (that
++        is what narrows them, apart behind her back), its tip trailing
++        down; a bounce at twice the stride"""
++        f = F()
++        b_ = math.sin(2 * ph + ev("rw_bph", 0.0))
++        for s_ in "lr":
++            sx = 1.0 if s_ == "l" else -1.0
++            P.turn("wing." + s_, f.R @ V(0, 0, 1), ev("rw_sw", 48.0) * sx)
++            P.turn("wing." + s_, f.R @ V(1, 0, 0), ev("rw_dp", -47.0) + ev("rw_bn", 3.0) * b_)
++            P.twist("wing." + s_, ev("rw_ro", -14.0) * sx)
++            m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
++            P.turn("wing_hand." + s_, m_.col[2], ev("rw_fan", 45.0) * sx)
++            P.turn("wing_hand." + s_, f.R @ V(0, 0, 1), ev("rw_hs", 50.0) * sx)
++            hb_ = ev("rw_hb", -25.0) + ev("rw_hbn", 5.0) * b_
++            if hb_:
++                m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
++                P.turn("wing_hand." + s_, m_.col[0], hb_)
++
+     def run(t, ph):
+         s_ = math.sin(ph)
++        c_ = math.cos(ph + ev("ra_ph", 0.0))
+         walk_feet(P, B, t, stride=0.68 * B.U, lift=0.11 * B.U, width=0.7, yaw=6, duty=0.42, drop=0.09, bob=0.03, sway=0.02,
+                   lean=16, turn=-6 * s_, head=(-10, 3 * s_, 0))
+         f = F()
+-        claw(f, "r", (-0.22, -0.18 - 0.09 * s_, -0.1 + 0.04 * s_), (-0.7, 0.4, -0.6), curl=0.65)
+-        claw(f, "l", (0.22, -0.18 + 0.09 * s_, -0.1 - 0.04 * s_), (0.7, 0.4, -0.6), curl=0.65)
+-        wings(fold=1.0, sweep=-8, beat=2 + 2 * math.sin(2 * ph))
++        # the right hand forward as the left foot strides (c_ = 1), the left back
++        ax, ay, az = ev("ra_x", (0.19, 0.03)), ev("ra_y", (-0.235, 0.095)), ev("ra_z", (-0.06, 0.13, 0.02))
++        pr, pl = ev("ra_pole", (-0.5, 0.7, -0.5)), None
++        pl = (-pr[0], pr[1], pr[2])
++        for s_x, sd, c in ((-1.0, "r", c_), (1.0, "l", -c_)):
++            off = (s_x * (ax[0] - ax[1] * c), ay[0] - ay[1] * c, az[0] + az[1] * c + az[2] * c * c)
++            claw(f, sd, off, pr if sd == "r" else pl, curl=ev("ra_curl", 0.45))
++        wings_run(ph)
+         tail(sway=-6 * math.sin(ph + 0.8), lift=22, curl=4)
+     loop(P, prefix + "_run", 0.66, run, n=16)
+ 
+@@ -8517,15 +8549,18 @@ def aria_own(P, B, prefix="aria"):
+         f = F()
+         claw(f, "r", ev("k_l_r", (-0.07, -0.23, 0.23 + 0.01 * k)), (-0.8, 0.2, -0.6), curl=0.25)
+         claw(f, "l", (0.27, -0.06, -0.16), (0.8, 0.3, -0.5), curl=0.45)
+-        wings(fold=0.3, beat=6 + 4 * k, fan=-4)
++        # (clips B2) a real lift (wings() reads a + beat as down): the wings
++        # rise as she gathers the kiss
++        wings(fold=0.3, beat=ev("k_l_bt", -6.0) - 4 * k, fan=-4)
+         tail(sway=-5, lift=10, curl=4)
+ 
+     def k_blow(k=0.0):
+-        stand(P, B, drop=0.08, lean=10 + 2 * k, width=0.98, l=(0.02, -0.2), r=(0.0, 0.08), yaw=12, turn=10, head=(-4, -8, 4))
++        stand(P, B, drop=0.08, lean=ev("k_b_ln", 15) + 2 * k, width=0.98, l=(0.02, -0.2), r=(0.0, 0.08), yaw=12, turn=10, head=(-4, -8, 4))
+         f = F()
+         claw(f, "r", ev("k_b_r", (-0.2, -0.42, 0.12 - 0.02 * k)), (-0.7, 0.4, -0.5), curl=0.05, aim=(-0.1, -1.0, 0.25))
+-        claw(f, "l", (0.3, -0.12, -0.1), (0.8, 0.3, -0.5), curl=0.4)
+-        wings(fold=0.0, beat=16 - 6 * k, fan=-10)
++        claw(f, "l", ev("k_b_l", (0.29, -0.18, -0.08)), (0.8, 0.3, -0.5), curl=0.4)
++        # (clips B2) the wings flare up and open on the throw
++        wings(fold=0.0, beat=ev("k_b_bt", -22.0) + 6 * k, fan=-14)
+         tail(sway=6, lift=14, curl=6, whip=0.2)
+     oneshot(P, prefix + "_kiss", 1.8, [(0.0, rest), (0.16, k_lips), (0.34, lambda: k_lips(1.0)), (HIT, k_blow),
+                                        (0.6, lambda: k_blow(1.0)), (0.8, lambda: rest(k=-1.0)), (1.0, rest)])
+@@ -8533,21 +8568,23 @@ def aria_own(P, B, prefix="aria"):
+     # charm (the pull): her arms rise and open as she sways, beckoning; at
+     # 0.42 both claws draw in to her breast, the wings spread round her
+     def c_open(k=0.0):
+-        stand(P, B, drop=0.04, lean=-2, chest=-4, side=4 - 8 * k, width=0.95, l=(0.02, -0.1), r=(0.0, 0.05), yaw=12, turn=-6,
++        stand(P, B, drop=0.04, lean=ev("c_o_ln", -5), chest=-4, side=4 - 8 * k, width=0.95, l=(0.02, -0.1), r=(0.0, 0.05), yaw=12, turn=-6,
+               head=(-4, -4, -8 + 12 * k), shift=(-0.02 + 0.04 * k, 0.0))
+         f = F()
+         claw(f, "r", (-0.36, -0.22, 0.14 + 0.04 * k), (-0.6, 0.4, -0.7), curl=0.15, aim=(-0.3, -1.0, 0.4))
+         claw(f, "l", (0.36, -0.22, 0.12 + 0.04 * k), (0.6, 0.4, -0.7), curl=0.15, aim=(0.3, -1.0, 0.4))
+-        wings(fold=0.2, beat=10 + 4 * k, fan=-6)
++        # (clips B2) the wings rise and open as she beckons
++        wings(fold=0.2, beat=ev("c_o_bt", -20.0) - 4 * k, fan=-10)
+         tail(sway=6 - 12 * k, lift=14, curl=8)
+ 
+     def c_pull(k=0.0):
+-        stand(P, B, drop=0.08, lean=4, chest=4, width=0.98, l=(0.02, -0.06), r=(0.0, 0.1), yaw=12, turn=-8, head=(8, -4, -6),
++        stand(P, B, drop=0.08, lean=ev("c_p_ln", 6), chest=4, width=0.98, l=(0.02, -0.06), r=(0.0, 0.1), yaw=12, turn=-8, head=(8, -4, -6),
+               shift=(0.0, 0.04))
+         f = F()
+         claw(f, "r", ev("c_p_r", (-0.14, -0.2, 0.06)), (-0.8, 0.4, -0.4), curl=0.75)
+         claw(f, "l", ev("c_p_l", (0.14, -0.2, 0.06)), (0.8, 0.4, -0.4), curl=0.75)
+-        wings(fold=0.0, beat=6 - 4 * k, sweep=-10, fan=-12)
++        # (clips B2) wide and raised round her as she draws you in
++        wings(fold=0.0, beat=ev("c_p_bt", -16.0) + 4 * k, sweep=-14, fan=-12)
+         tail(sway=-8, lift=10, curl=8)
+     oneshot(P, prefix + "_charm", 2.6, [(0.0, rest), (0.14, c_open), (0.26, lambda: c_open(1.0)), (0.36, lambda: c_open(0.0)),
+                                         (HIT, c_pull), (0.64, lambda: c_pull(1.0)), (0.82, lambda: rest(k=-1.0)), (1.0, rest)])

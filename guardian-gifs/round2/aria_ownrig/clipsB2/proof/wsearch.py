@@ -1,0 +1,76 @@
+# wsearch.py -- grid of run wing poses on the run-lean body: wing-wing and wing-trunk penetration
+# (as limb_gate: >1.5 cm under the other surface, roots 20 cm left out, rest overlaps subtracted),
+# tip height over the hips, tip behind, tip x, top over the shoulders.
+import sys, os, json, math, itertools
+sys.path.insert(0, "C:/Users/TheAMSA/Documents/Projects/DoH_rigs_ar/tools/character_fit")
+from gmoves import *
+import numpy as np
+from mathutils.bvhtree import BVHTree
+P, B = load("aria")
+rig = P.rig
+me = max((o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig), key=lambda o: len(o.data.vertices))
+gi = {g.index: g.name for g in me.vertex_groups}
+dom = [gi[max(v.groups, key=lambda g: g.weight).group] if len(v.groups) else "" for v in me.data.vertices]
+def reg(b):
+    if b.startswith(("wing.", "wing_hand.")): return "w" + b[-1]
+    if b.split(".")[0] in ("hips", "spine", "chest", "lumbar", "scapula", "root"): return "trunk"
+    return ""
+R_ = np.array([reg(b) for b in dom])
+polys = [tuple(p.vertices) for p in me.data.polygons]
+TF = {t: [p for p in polys if all(R_[i] == t for i in p)] for t in ("wl", "wr", "trunk")}
+WI = {s: np.where(R_ == "w" + s)[0] for s in "lr"}
+
+
+def coords():
+    ev = me.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    X = np.empty(len(ev.data.vertices) * 3); ev.data.vertices.foreach_get("co", X)
+    M = np.array(me.matrix_world)
+    return X.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+
+
+P.rest(); bpy.context.view_layer.update()
+X0 = coords()
+TEST = {}
+for s in "lr":
+    h = np.array((rig.matrix_world @ rig.data.bones["wing." + s].head_local)[:])
+    idx = WI[s]; TEST[s] = idx[np.linalg.norm(X0[idx] - h, axis=1) > 0.2][::2]
+
+
+def pen(X, s, t):
+    tree = BVHTree.FromPolygons([tuple(v) for v in X.tolist()], TF[t], all_triangles=False)
+    n = 0; worst = 0
+    for i in TEST[s]:
+        p = Vector(X[i]); hit = tree.find_nearest(p, 0.06)
+        if hit[0] is None: continue
+        d = (p - hit[0]).dot(hit[1])
+        if d < -0.015: n += 1; worst = max(worst, -d)
+    return n, worst
+
+
+base = {(s, t): pen(X0, s, t)[0] for s, t in (("l", "wr"), ("l", "trunk"), ("r", "trunk"))}
+G = json.loads(sys.argv[sys.argv.index("--") + 1])
+res = []
+for sw, dp, fn, ro, hbd, hs in itertools.product(*G):
+    P.rest(); stand(P, B, drop=0.09, lean=16)
+    f = Frame(P, B)
+    for s_ in "lr":
+        sx = 1.0 if s_ == "l" else -1.0
+        P.turn("wing." + s_, f.R @ V(0, 0, 1), sw * sx)
+        P.turn("wing." + s_, f.R @ V(1, 0, 0), dp)
+        if ro: P.twist("wing." + s_, ro * sx)
+        m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
+        P.turn("wing_hand." + s_, m_.col[2], fn * sx)
+        if hs: P.turn("wing_hand." + s_, f.R @ V(0, 0, 1), hs * sx)
+        if hbd:
+            m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized(); P.turn("wing_hand." + s_, m_.col[0], hbd)
+    bpy.context.view_layer.update()
+    X = coords()
+    a = pen(X, "l", "wr"); b = pen(X, "l", "trunk"); c = pen(X, "r", "trunk")
+    hips = rig.matrix_world @ P.pb["hips"].head; sh = rig.matrix_world @ P.pb["upperarm.l"].head
+    w = X[WI["l"]]; root = np.array((rig.matrix_world @ P.pb["wing.l"].head)[:])
+    far = w[np.argmax(np.linalg.norm(w - root, axis=1))]
+    r = dict(sw=sw, dp=dp, fn=fn, ro=ro, hb=hbd, hs=hs, ww=a[0], wwd=round(a[1] * 100, 1), wt=b[0] + c[0], top=round(w[:, 2].max() - sh.z, 2),
+             tz=round(far[2] - hips.z, 2), tb=round(far[1] - hips.y, 2), tx=round(far[0] - hips.x, 2), wx=round(np.abs(X[np.r_[WI["l"], WI["r"]]][:, 0] - hips.x).max(), 2), zmin=round(w[:, 2].min() - hips.z, 2), yb=round(np.percentile(w[:, 1], 95) - hips.y, 2))
+    res.append(r)
+    print("WS", json.dumps(r), flush=True)
+print("BASE", base)
