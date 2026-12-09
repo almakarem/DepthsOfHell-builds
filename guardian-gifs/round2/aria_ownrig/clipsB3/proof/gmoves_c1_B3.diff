@@ -1,0 +1,64 @@
+diff --git a/tools/character_fit/gmoves_c1.py b/tools/character_fit/gmoves_c1.py
+index 40de90e..09f79d7 100644
+--- a/tools/character_fit/gmoves_c1.py
++++ b/tools/character_fit/gmoves_c1.py
+@@ -8460,26 +8460,45 @@ def aria_own(P, B, prefix="aria"):
+     # real arm pump (elbows bent ~80, each hand swinging forward to her
+     # chest as the other leg strides, back past her hip), claws loose; the
+     # wings swept back and down behind her, half folded and trailing low like
+-    # a cloak (tips behind her hips), bouncing a little with each stride;
++    # a cloak (tips behind her hips), bouncing a little with each stride
++    # (clips B3: streamed back as one piece, the fingers never kinked);
+     # the tail streaming
+     def wings_run(ph):
+-        """the run's wings: the arm swept back about the chest's up axis
+-        (48, not further: past ~60 the two membranes cross over her spine),
+-        lowered about its side axis behind her and rolled a little out; the
+-        outer fan half closed and swept back on past the wing's wrist (that
+-        is what narrows them, apart behind her back), its tip trailing
+-        down; a bounce at twice the stride"""
++        """the run's wings: the whole wing streamed back behind her, the
++        fingers trailing straight back past her hips, folded flat as a sail
++        (clips B3, the strut fix): the arm swept back about the chest's up
++        axis, pitched about its side axis so the fingers trail back (+),
++        rolled, then tilted in about the chest's forward axis so the wrist
++        sits low over the shoulder; the outer fan NOT turned against the arm
++        (rw_fan / rw_hs / rw_hb stay 0: the wing moves as one piece).
++        Why so little on the hand: her fingers' lower halves and claws ride
++        the wing's ARM bone (rig_a own_appendages: below the arm's 0.7 mark
++        the hand's share fades to 0), only their upper halves the hand. B2
++        turned the hand ~45+50+25 deg against the arm, so each finger kinked
++        at mid-length and its lower half, left with the arm, drew a long
++        straight dark line from behind her shoulder toward the floor (a
++        pole she carries). Turned as a whole the fingers stay in the
++        membrane. Searched (scratch ariastrut/wsearch2 + strut_gate) for no
++        crossing, a gap between the wings, the top low and the tips behind.
++        A bounce at twice the stride, on the arm only."""
+         f = F()
+         b_ = math.sin(2 * ph + ev("rw_bph", 0.0))
+         for s_ in "lr":
+             sx = 1.0 if s_ == "l" else -1.0
+-            P.turn("wing." + s_, f.R @ V(0, 0, 1), ev("rw_sw", 48.0) * sx)
+-            P.turn("wing." + s_, f.R @ V(1, 0, 0), ev("rw_dp", -47.0) + ev("rw_bn", 3.0) * b_)
+-            P.twist("wing." + s_, ev("rw_ro", -14.0) * sx)
+-            m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
+-            P.turn("wing_hand." + s_, m_.col[2], ev("rw_fan", 45.0) * sx)
+-            P.turn("wing_hand." + s_, f.R @ V(0, 0, 1), ev("rw_hs", 50.0) * sx)
+-            hb_ = ev("rw_hb", -25.0) + ev("rw_hbn", 5.0) * b_
++            P.turn("wing." + s_, f.R @ V(0, 0, 1), ev("rw_sw", 12.0) * sx)
++            P.turn("wing." + s_, f.R @ V(1, 0, 0), ev("rw_dp", 55.0) + ev("rw_bn", 3.0) * b_)
++            P.twist("wing." + s_, ev("rw_ro", -9.0) * sx)
++            tl_ = ev("rw_tl", 44.0)
++            if tl_:
++                P.turn("wing." + s_, f.R @ V(0, 1, 0), tl_ * sx)
++            fn_ = ev("rw_fan", 0.0)
++            if fn_:
++                m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
++                P.turn("wing_hand." + s_, m_.col[2], fn_ * sx)
++            hs_ = ev("rw_hs", 0.0)
++            if hs_:
++                P.turn("wing_hand." + s_, f.R @ V(0, 0, 1), hs_ * sx)
++            hb_ = ev("rw_hb", 0.0) + ev("rw_hbn", 0.0) * b_
+             if hb_:
+                 m_ = P.pb["wing_hand." + s_].matrix.to_3x3().normalized()
+                 P.turn("wing_hand." + s_, m_.col[0], hb_)

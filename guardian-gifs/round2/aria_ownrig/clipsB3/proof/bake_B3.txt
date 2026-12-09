@@ -1,0 +1,74 @@
+=== run_job b3 try 1 Wed Dec  9 15:15:38 2026: ['env', 'CAPWARN=1', 'AR_ONLY=', 'GM_OUT=C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/ariastrut/b3/c.glb', 'D:
+clip aria_idle 3.00 s loop
+clip aria_walk 1.10 s loop
+clip aria_run 0.67 s loop
+stance: aria_roar {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_roar 2.20 s 
+stance: aria_hit {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_hit 0.45 s 
+stance: aria_kiss {'shifted': 0, 'plants_l': 3, 'steps_l': 2, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_kiss 1.80 s 
+stance: aria_charm {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_charm 2.60 s 
+stance: aria_mirror {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_mirror 1.90 s 
+stance: aria_tail {'shifted': 0, 'plants_l': 2, 'steps_l': 2, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_tail 1.40 s 
+smooth: aria_gust 11 frames eased toward the plain blend at a cap
+stance: aria_gust {'shifted': 0, 'plants_l': 3, 'steps_l': 2, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_gust 1.90 s 
+stance: aria_claws {'shifted': 38, 'plants_l': 3, 'steps_l': 2, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_claws 1.40 s 
+stance: aria_masquerade {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_masquerade 2.40 s 
+stance: aria_heartbreak {'shifted': 0, 'plants_l': 3, 'steps_l': 2, 'steps_r': 0}, 0 frames kept unlocked at a cap
+clip aria_heartbreak 1.90 s 
+floorpass: aria_idle 180 frames: helpers driven on each; 0 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_idle 3.00 s loop
+floorpass: aria_walk 66 frames: helpers driven on each; 0 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_walk 1.10 s loop
+floorpass: aria_run 40 frames: helpers driven on each; 2 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_run 0.67 s loop
+floorpass: aria_roar 133 frames: helpers driven on each; 266 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_roar 2.20 s 
+floorpass: aria_hit 28 frames: helpers driven on each; 56 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_hit 0.45 s 
+floorpass: aria_kiss 109 frames: helpers driven on each; 191 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_kiss 1.80 s 
+floorpass: aria_charm 157 frames: helpers driven on each; 314 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_charm 2.60 s 
+floorpass: aria_mirror 115 frames: helpers driven on each; 230 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_mirror 1.90 s 
+floorpass: aria_tail 85 frames: helpers driven on each; 148 foot raises, 0 tail/wing turns off the floor, 1 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_tail 1.40 s 
+floorpass: aria_gust 115 frames: helpers driven on each; 204 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_gust 1.90 s 
+floorpass: aria_claws 85 frames: helpers driven on each; 151 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_claws 1.40 s 
+floorpass: aria_masquerade 145 frames: helpers driven on each; 290 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_masquerade 2.40 s 
+floorpass: aria_heartbreak 115 frames: helpers driven on each; 204 foot raises, 0 tail/wing turns off the floor, 0 body lifts (worst 0.0 cm), 0 frames still under
+clip aria_heartbreak 1.90 s 
+stance: aria_death {'shifted': 0, 'plants_l': 1, 'steps_l': 0, 'steps_r': 0}, 0 frames kept unlocked at a cap
+deathplant: cap eases at frames [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46] spread over their neighbours
+deathplant: frame 31 legs eased to 0.7 at a cap
+deathplant: frame 32 legs eased to 0.7 at a cap
+deathplant: frame 33 legs eased to 0.7 at a cap
+deathplant: frame 34 legs eased to 0.7 at a cap
+deathplant: frame 35 legs eased to 0.7 at a cap
+deathplant: frame 36 legs eased to 0.6 at a cap
+deathplant: frame 37 legs eased to 0.6 at a cap
+deathplant: frame 38 legs eased to 0.6 at a cap
+deathplant: frame 39 legs eased to 0.7 at a cap
+deathplant: frame 40 legs eased to 0.7 at a cap
+deathplant: frame 41 legs eased to 0.7 at a cap
+deathplant: frame 42 legs eased to 0.7 at a cap
+deathplant: frame 43 legs eased to 0.7 at a cap
+deathplant: frame 44 legs eased to 0.8 at a cap
+deathplant: frame 45 legs eased to 0.8 at a cap
+deathplant: frame 46 legs eased to 0.9 at a cap
+deathplant: feet planted from frame 31, knees down at frame 104, hips down at frame 114; worst ball miss before 17.3 cm; carried up to 1 cm
+floorpass: aria_death settle: 52 frames held up so she never rises once down
+floorpass: aria_death 145 frames: helpers driven on each; 200 foot raises, 18 tail/wing turns off the floor, 29 body lifts (worst 3.4 cm), 0 frames still under
+clip aria_death 2.40 s 
+CAPWARN lines: 1 (1 = the env line of the command itself)
