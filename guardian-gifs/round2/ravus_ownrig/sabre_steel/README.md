@@ -29,3 +29,11 @@ it is still darker than his hands (not the brightest thing on him).
 Note: the after stills are also his see-through ghost body from the moment he spawns (the spawn-alpha fix, see
 round2/vfx/ravus/README.md): before it he stood opaque until his first phase. That fix is part of why the coat behind
 the blade is a little lighter.
+
+## With the depth pre-pass (re-taken 2026-12-09, after the Fable re-check)
+The stills above predate his depth pre-pass (their "after" row still shows his face through the hat). Re-taken in game
+at zoom 8, floor 7, idle and walk, with the same temporary --model_yaw method (reverted, never committed):
+`front_right_{idle,walk}_prepass.png`, `facing_*_prepass.png`, `front_left_*_prepass.png`, and
+`three_views_prepass.jpg` (top: the earlier "after" stills, bottom: with the pre-pass; rooms differ between runs).
+The sabre still reads from the front-right: the pale steel blade stands out against his now darker coat. His face
+stays hidden under the hat brim in every view. Option (b) is still not needed.

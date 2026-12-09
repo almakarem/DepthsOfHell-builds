@@ -21,3 +21,7 @@ Second pass (Fable re-check, 2026-12-09): re-recorded with his depth pre-pass (o
 through the hat brim; `ravus_face_prepass_before_after.png`, opening frame face p90 94 -> 25), the stronger wanted
 soul, and ash death sparks (gold px at his death 179 -> 0). The standing skeleton by the lantern is level dressing
 (a "bones" prop of the level, not a mob or NPC), left.
+
+Third pass (Fable look on the pre-pass, 2026-12-09): the x-ray flash at his death is gone (his hit flash now shows in
+his own pre-pass material instead of the stock overlay drawn on every layer; `ravus_death_flash_before_after.jpg`).
+Re-recorded, same setup.
