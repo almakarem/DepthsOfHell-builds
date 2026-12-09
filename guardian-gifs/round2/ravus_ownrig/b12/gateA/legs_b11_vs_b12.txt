@@ -1,0 +1,56 @@
+hips         tilt fwd 20                          stretch 1.0 -> 1.0  bad   0 ->   0
+hips         tilt back 15                         stretch 1.0 -> 1.0  bad   0 ->   0
+hips         twist 25                             stretch 1.0 -> 1.0  bad   0 ->   0
+hips         twist -25                            stretch 1.0 -> 1.0  bad   0 ->   0
+hips         side 12                              stretch 1.0 -> 1.0  bad   0 ->   0
+upperleg.l   fwd 30                               stretch 2.7 -> 2.5  bad   7 ->   5
+upperleg.l   fwd 45                               stretch 3.7 -> 3.4  bad  19 ->  23  <<
+upperleg.l   back 25                              stretch 2.3 -> 2.8  bad   2 ->  10  <<
+upperleg.l   out 25                               stretch 2.0 -> 1.8  bad   0 ->   0
+upperleg.l   twist 25                             stretch 1.8 -> 1.8  bad   0 ->   0
+upperleg.l   twist -25                            stretch 1.7 -> 1.8  bad   0 ->   0
+lowerleg.l   knee 60                              stretch 1.9 -> 1.9  bad   0 ->   0
+lowerleg.l   knee 100                             stretch 3.9 -> 3.2  bad  21 ->  19
+foot.l       toes up 25                           stretch 1.6 -> 1.6  bad   0 ->   0
+foot.l       toes down 35                         stretch 1.5 -> 1.5  bad   0 ->   0
+foot.l       roll 15                              stretch 1.2 -> 1.2  bad   0 ->   0
+upperleg.r   fwd 30                               stretch 3.1 -> 3.1  bad  11 ->  11
+upperleg.r   fwd 45                               stretch 4.2 -> 4.2  bad  27 ->  32  <<
+upperleg.r   back 25                              stretch 2.2 -> 2.8  bad   1 ->   9  <<
+upperleg.r   out 25                               stretch 1.9 -> 2.2  bad   0 ->   0  <<
+upperleg.r   twist 25                             stretch 1.6 -> 2.0  bad   0 ->   0  <<
+upperleg.r   twist -25                            stretch 1.9 -> 1.8  bad   0 ->   0
+lowerleg.r   knee 60                              stretch 2.7 -> 2.7  bad   5 ->   5
+lowerleg.r   knee 100                             stretch 3.2 -> 3.2  bad  21 ->  21
+foot.r       toes up 25                           stretch 1.6 -> 1.6  bad   0 ->   0
+foot.r       toes down 35                         stretch 1.5 -> 1.5  bad   0 ->   0
+foot.r       roll 15                              stretch 1.2 -> 1.2  bad   0 ->   0
+capsarm.l    raise 140                            stretch 7.2 -> 7.2  bad 178 -> 178
+capsarm.l    out 140                              stretch 6.6 -> 6.6  bad 137 -> 137
+capsarm.l    back 30                              stretch 2.5 -> 2.5  bad   2 ->   2
+capsarm.l    across 30                            stretch 6.0 -> 6.0  bad  65 ->  65
+capsarm.l    elbow 130 (measured, upper arm fwd 2 stretch 10.1 -> 10.1  bad  96 ->  96
+capsarm.l    wrist flex 35                        stretch 1.7 -> 1.7  bad   0 ->   0
+capsarm.l    wrist ext 35                         stretch 1.3 -> 1.3  bad   0 ->   0
+capsleg.l    hip fwd 45                           stretch 3.7 -> 3.4  bad  19 ->  23  <<
+capsleg.l    hip back 25                          stretch 2.3 -> 2.8  bad   2 ->  10  <<
+capsleg.l    hip out 30                           stretch 2.4 -> 2.1  bad   2 ->   0
+capsleg.l    knee 90 (measured)                   stretch 3.8 -> 3.2  bad  21 ->  19
+capsarm.r    raise 140                            stretch 7.2 -> 7.2  bad 185 -> 185
+capsarm.r    out 140                              stretch 6.2 -> 6.2  bad 143 -> 143
+capsarm.r    back 30                              stretch 2.2 -> 2.2  bad   1 ->   1
+capsarm.r    across 30                            stretch 6.3 -> 6.3  bad  76 ->  76
+capsarm.r    elbow 130 (measured, upper arm fwd 2 stretch 7.2 -> 7.2  bad  46 ->  46
+capsarm.r    wrist flex 35                        stretch 1.7 -> 1.7  bad   0 ->   0
+capsarm.r    wrist ext 35                         stretch 1.3 -> 1.3  bad   0 ->   0
+capsleg.r    hip fwd 45                           stretch 4.2 -> 4.2  bad  27 ->  32  <<
+capsleg.r    hip back 25                          stretch 2.2 -> 2.8  bad   1 ->   9  <<
+capsleg.r    hip out 30                           stretch 2.1 -> 2.5  bad   0 ->   6  <<
+capsleg.r    knee 90 (measured)                   stretch 3.2 -> 3.2  bad  21 ->  21
+combined     both overhead                        stretch 6.6 -> 6.6  bad 280 -> 280
+combined     both up and in (never keyed: clip ru stretch 8.2 -> 8.2  bad 345 -> 345
+combined     both fwd 90                          stretch 5.7 -> 5.7  bad 148 -> 148
+combined     both out 90                          stretch 4.3 -> 4.3  bad  59 ->  59
+combined     elbows 140 hanging (never keyed: cli stretch 10.1 -> 10.1  bad 138 -> 138
+combined     squat (past his hip cap 45)          stretch 3.5 -> 3.9  bad  29 ->  42  <<
+combined     twist + reach                        stretch 6.0 -> 6.0  bad  85 ->  85

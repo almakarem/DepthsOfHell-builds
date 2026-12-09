@@ -1,0 +1,753 @@
+
+=== run_job t_b12 try 1 Wed Dec  9 03:26:57 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,own_clips_only,skinning,guardian_clips,clip_events,guardian_death_props,second_circle_guardians,second_circle_movesets,vfx_ravus']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Guardian clips (their own idle, walk, roar and death)
+  ok   lazarus idles, walks and roars with its own clips
+  ok   lazarus: idle and walk loop, roar and death don't
+  ok   lazarus's walk drives its skeleton (132 tracks)
+  ok   lazarus climbs back up with his own rise
+  ok   lilith idles, walks and roars with its own clips
+  ok   lilith: idle and walk loop, roar and death don't
+  ok   lilith's walk drives its skeleton (81 tracks)
+  ok   malakar idles, walks and roars with its own clips
+  ok   malakar: idle and walk loop, roar and death don't
+  ok   malakar's walk drives its skeleton (89 tracks)
+  ok   isaac idles, walks and roars with its own clips
+  ok   isaac: idle and walk loop, roar and death don't
+  ok   isaac's walk drives its skeleton (77 tracks)
+  ok   evelyn idles, walks and roars with its own clips
+  ok   evelyn: idle and walk loop, roar and death don't
+  ok   evelyn's walk drives its skeleton (73 tracks)
+  ok   lazarus_chained idles, walks and roars with its own clips
+  ok   lazarus_chained: idle and walk loop, roar and death don't
+  ok   lazarus_chained's walk drives its skeleton (140 tracks)
+  ok   lazarus_chained climbs back up with his own rise
+  ok   ravus idles, walks and roars with its own clips
+  ok   ravus: idle and walk loop, roar and death don't
+  ok   ravus's walk drives its skeleton (73 tracks)
+  ok   aria idles, walks and roars with its own clips
+  ok   aria: idle and walk loop, roar and death don't
+  ok   aria's walk drives its skeleton (19 tracks)
+  ok   lucia idles, walks and roars with its own clips
+  ok   lucia: idle and walk loop, roar and death don't
+  ok   lucia's walk drives its skeleton (19 tracks)
+  ok   evelyn_judged idles, walks and roars with its own clips
+  ok   evelyn_judged: idle and walk loop, roar and death don't
+  ok   evelyn_judged's walk drives its skeleton (79 tracks)
+  ok   cerberus idles, walks and roars with its own clips
+  ok   cerberus: idle and walk loop, roar and death don't
+  ok   cerberus's walk drives its skeleton (19 tracks)
+  ok   abbess idles, walks and roars with its own clips
+  ok   abbess: idle and walk loop, roar and death don't
+  ok   abbess's walk drives its skeleton (18 tracks)
+  ok   gorger idles, walks and roars with its own clips
+  ok   gorger: idle and walk loop, roar and death don't
+  ok   gorger's walk drives its skeleton (17 tracks)
+  ok   inquisitor idles, walks and roars with its own clips
+  ok   inquisitor: idle and walk loop, roar and death don't
+  ok   inquisitor's walk drives its skeleton (20 tracks)
+  ok   bell_ringer idles, walks and roars with its own clips
+  ok   bell_ringer: idle and walk loop, roar and death don't
+  ok   bell_ringer's walk drives its skeleton (17 tracks)
+skinning
+  ok   every skinned character mesh is bound to its skeleton []
+  ok   in a floor, the hero's and the monsters' skinned meshes follow their bones []
+Second Circle Guardians
+  ok   lazarus_chained has a Codex page
+  ok   lazarus_chained guards 2-1 (2735 HP)
+WARNING: 'res://effects/VFX_BG_Seal_Slam.efkefc': In external resource #6, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _efk (res://scripts/enemies/enemy.gd:1138)
+       [3] _special_strike (res://scripts/enemies/first_guardian.gd:805)
+       [4] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [5] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [6] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [7] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [8] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [9] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+WARNING: 'res://effects/VFX_Hit_Heavy.efkefc': In external resource #4, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _efk (res://scripts/enemies/enemy.gd:1138)
+       [3] _strike (res://scripts/enemies/enemy.gd:1045)
+       [4] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [5] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [6] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [7] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [8] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [9] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+  ok   lazarus_chained fights with several moves (lazarus_chained_cross, lazarus_chained_brand, lazarus_chained_sweep, lazarus_chained_strangle) and hurts
+  ok   lazarus_chained's own move works (lazarus_chained_strangle)
+  ok   lazarus_chained falls and a cursed altar rises
+  ok   it offers the cursed fight or the trial
+  ok   the cursed form rises with its moves (6017 HP)
+  ok   ravus has a Codex page
+  ok   ravus guards 2-2 (2920 HP)
+  ok   ravus fights with several moves (phase_dash, ravus_nooses, ravus_wanted, ravus_mist) and hurts
+  ok   ravus's own move works (phase_dash)
+  ok   ravus falls and a cursed altar rises
+  ok   it offers the cursed fight or the trial
+  ok   the trial starts (cinders)
+  ok   aria has a Codex page
+  ok   aria guards 2-3 (3198 HP)
+  ok   aria fights with several moves (aria_kiss, mirror, aria_gust) and hurts
+  ok   aria's own move works (mirror)
+  ok   an illusion breaks at one blow
+  ok   and pays nothing
+  ok   aria falls and a cursed altar rises
+  ok   it offers the cursed fight or the trial
+  ok   the cursed form rises with its moves (7036 HP)
+  ok   lucia has a Codex page
+  ok   lucia guards 2-4 (4045 HP)
+WARNING: 'res://effects/VFX_Ground_Smash.efkefc': In external resource #6, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _efk (res://scripts/enemies/enemy.gd:1138)
+       [3] _impact_fx (res://scripts/enemies/enemy.gd:1226)
+       [4] _update_active (res://scripts/enemies/enemy.gd:1406)
+       [5] _update_active (res://scripts/enemies/first_guardian.gd:901)
+       [6] _physics_process (res://scripts/enemies/enemy.gd:475)
+       [7] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [8] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+       [9] _physics_process (res://scripts/enemies/lucia.gd:59)
+  ok   lucia fights with several moves (star_lance, lucia_constellation, lucia_dive, halo) and hurts
+  ok   lucia's own move works (halo)
+  ok   Lucia's light fades: she kneels, open, taking more
+  ok   and rises weaker
+  ok   lucia falls and a cursed altar rises
+  ok   it offers the cursed fight or the trial
+  ok   the trial starts (cinders)
+  ok   evelyn_judged has a Codex page
+  ok   evelyn_judged guards 2-5 (5832 HP)
+WARNING: 'res://effects/VFX_EvJudged_Charge.efkefc': In external resource #1, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/evjudged_fx.gd:136)
+WARNING: 'res://effects/VFX_EvJudged_Blade_Impact.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] verdict (res://scripts/combat/evjudged_fx.gd:227)
+       [3] _special_strike (res://scripts/enemies/second_guardian.gd:109)
+       [4] _special_strike (res://scripts/enemies/first_guardian.gd:846)
+       [5] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [6] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [7] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [8] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [9] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [10] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+WARNING: 'res://effects/VFX_EvJudged_Verdict_Line.efkefc': In external resource #1, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] beam (res://scripts/vfx/vfx.gd:139)
+       [3] _line (res://scripts/combat/evjudged_fx.gd:279)
+       [4] verdict (res://scripts/combat/evjudged_fx.gd:233)
+       [5] _special_strike (res://scripts/enemies/second_guardian.gd:109)
+       [6] _special_strike (res://scripts/enemies/first_guardian.gd:846)
+       [7] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [8] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [9] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [10] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [11] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [12] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+WARNING: 'res://effects/VFX_EvJudged_Verdict_Impact.efkefc': In external resource #5, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/evjudged_fx.gd:236)
+       [3] <anonymous lambda> (res://scripts/combat/evjudged_fx.gd:88)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   evelyn_judged fights with several moves (verdict, evelyn_judged_lunge, evelyn_judged_sealslam) and hurts
+  ok   evelyn_judged's own move works (verdict)
+  ok   evelyn_judged falls and a cursed altar rises
+  ok   it offers the cursed fight or the trial
+  ok   the cursed form rises with its moves (12830 HP)
+Second Circle Guardian movesets
+  ok   2-1: lazarus_chained fights with a moveset of its own
+  ok   lazarus_chained has 6 moves of its own, and 2 more once enraged
+  ok   lazarus_chained's moves play its own keyed clips
+  ok   lazarus_chained fights with several moves (lazarus_chained_cross, lazarus_chained_sweep, lazarus_chained_tripwire, lazarus_chained_brand) and hurts
+  ok   lazarus_chained enraged learns lazarus_chained_sealbreak, lazarus_chained_cyclone
+  ok   lazarus_chained: every move plays through (all)
+  ok   Lazarus Chained strangles, brands, and breaks his seal ({ "shock": true, "root": true, "burrow": true })
+  ok   2-2: ravus fights with a moveset of its own
+  ok   ravus has 6 moves of its own, and 2 more once enraged
+  ok   ravus's moves play its own keyed clips
+  ok   ravus fights with several moves (ravus_nooses, phase_dash, ravus_wanted, ravus_mist) and hurts
+  ok   ravus enraged learns ravus_gallows, ravus_count
+WARNING: 'res://effects/VFX_Ravus_Charge.efkefc': In external resource #1, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _ride (res://scripts/combat/ravus_fx.gd:228)
+       [3] tell (res://scripts/combat/ravus_fx.gd:272)
+       [4] _make_telegraphs (res://scripts/enemies/ravus.gd:220)
+       [5] _begin_attack (res://scripts/enemies/enemy.gd:948)
+       [6] _begin_attack (res://scripts/enemies/first_guardian.gd:158)
+       [7] _guardian_movesets (res://tests/run_tests.gd:15663)
+       [8] _until (res://tests/run_tests.gd:109)
+  ok   ravus: every move plays through (all)
+  ok   Ravus pins a wanted poster on you
+  ok   2-3: aria fights with a moveset of its own
+  ok   aria has 6 moves of its own, and 2 more once enraged
+  ok   aria's moves play its own keyed clips
+  ok   aria fights with several moves (aria_kiss, aria_gust, mirror, charm) and hurts
+  ok   aria enraged learns aria_masquerade, aria_heartbreak
+  ok   aria: every move plays through (all)
+  ok   Aria's masquerade throws up four copies
+  ok   2-4: lucia fights with a moveset of its own
+  ok   lucia has 6 moves of its own, and 2 more once enraged
+  ok   lucia's moves play its own keyed clips
+  ok   lucia fights with several moves (lucia_constellation, starfall, star_lance, lucia_feathers) and hurts
+  ok   lucia enraged learns lucia_supernova, lucia_eclipse
+WARNING: 'res://effects/VFX_Fire_Explosion.efkefc': In external resource #6, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _efk (res://scripts/enemies/enemy.gd:1138)
+       [3] _impact_fx (res://scripts/enemies/enemy.gd:1205)
+       [4] <anonymous lambda> (res://scripts/enemies/enemy.gd:1091)
+WARNING: 'res://effects/VFX_BG_Judgement.efkefc': In external resource #5, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _efk (res://scripts/enemies/enemy.gd:1138)
+       [3] _nova_burst (res://scripts/enemies/first_guardian.gd:1591)
+       [4] _update_active (res://scripts/enemies/first_guardian.gd:979)
+       [5] _physics_process (res://scripts/enemies/enemy.gd:475)
+       [6] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [7] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+       [8] _physics_process (res://scripts/enemies/lucia.gd:59)
+  ok   lucia: every move plays through (all)
+  ok   Lucia gathers a supernova
+  ok   2-5: evelyn_judged fights with a moveset of its own
+  ok   evelyn_judged has 6 moves of its own, and 2 more once enraged
+  ok   evelyn_judged's moves play its own keyed clips
+WARNING: 'res://effects/VFX_EvJudged_Bound_Line.efkefc': In external resource #1, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] beam (res://scripts/vfx/vfx.gd:139)
+       [3] bound (res://scripts/combat/evjudged_fx.gd:259)
+       [4] _special_strike (res://scripts/enemies/first_guardian.gd:489)
+       [5] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [6] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [7] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [8] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [9] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [10] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   evelyn_judged fights with several moves (evelyn_judged_lunge, evelyn_judged_bound, verdict, evelyn_judged_scales) and hurts
+  ok   evelyn_judged enraged learns evelyn_judged_twohand, evelyn_judged_sentence
+WARNING: 'res://effects/VFX_EvJudged_Scales_Strike.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] scales (res://scripts/combat/evjudged_fx.gd:207)
+       [3] _judged_fx (res://scripts/enemies/first_guardian.gd:1524)
+       [4] _own_fx (res://scripts/enemies/first_guardian.gd:1447)
+       [5] _impact_fx (res://scripts/enemies/enemy.gd:1225)
+       [6] _special_strike (res://scripts/enemies/first_guardian.gd:773)
+       [7] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [8] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [9] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [10] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [11] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [12] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+WARNING: 'res://effects/VFX_EvJudged_Seal_Slam.efkefc': In external resource #3, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] seal (res://scripts/combat/evjudged_fx.gd:199)
+       [3] _judged_fx (res://scripts/enemies/first_guardian.gd:1522)
+       [4] _own_fx (res://scripts/enemies/first_guardian.gd:1447)
+       [5] _impact_fx (res://scripts/enemies/enemy.gd:1225)
+       [6] _special_strike (res://scripts/enemies/first_guardian.gd:782)
+       [7] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [8] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [9] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [10] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [11] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [12] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+WARNING: 'res://effects/VFX_EvJudged_Crown_Bash.efkefc': In external resource #1, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] bash (res://scripts/combat/evjudged_fx.gd:181)
+       [3] _judged_fx (res://scripts/enemies/first_guardian.gd:1516)
+       [4] _own_fx (res://scripts/enemies/first_guardian.gd:1447)
+       [5] _strike (res://scripts/enemies/enemy.gd:1047)
+       [6] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [7] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [8] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [9] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [10] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [11] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+WARNING: 'res://effects/VFX_EvJudged_Blade_Arc.efkefc': In external resource #0, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] blow (res://scripts/combat/evjudged_fx.gd:170)
+       [3] _judged_fx (res://scripts/enemies/first_guardian.gd:1519)
+       [4] _own_fx (res://scripts/enemies/first_guardian.gd:1447)
+       [5] _strike (res://scripts/enemies/enemy.gd:1047)
+       [6] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [7] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [8] _update_windup (res://scripts/enemies/enemy.gd:1029)
+       [9] _physics_process (res://scripts/enemies/enemy.gd:472)
+       [10] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [11] _physics_process (res://scripts/enemies/first_guardian.gd:1286)
+  ok   evelyn_judged: every move plays through (all)
+  ok   Evelyn Judged listens out for her sentence ({ "sentence": true })
+Guardians: Tripo bodies and their weapons
+  ok   the Tripo body wins, its nulls drop keys, the rest carries over (["glb", "rig", "scale", "clips", "held", "tripo"])
+  ok   the Classic Guardian look falls back to the old body (none here)
+  ok   its weapons go in the named hands at their grip
+  ok   every Blender Guardian weapon loads
+  ok   every Guardian's Tripo body and weapons exist ([])
+  ok   a body with no corrective shapes gets no corrective driver
+  ok   Isaac's body gets the corrective driver for its elbow shapes (4)
+  ok   at rest its elbow corrective is off, bent past 112 degrees it is full (0.00 -> 1.00 at 118)
+  ok   Malakar's body says how fast its walk covers ground
+  ok   walking a fifth faster than its stride plays the walk a fifth faster (malakar_walk x1.20)
+  ok   far above walking pace it runs if it has a run, and never plays faster than its cap (malakar_run x1.50)
+  ok   its march loops, so every chop of the hold is animated
+  ok   his belt tails each bump off a capsule down his hips (2 tails, 2 capsules)
+  ok   the tails' rest place lies outside the hips capsule
+Fitted bodies: no clip stretches, shifts or scales them
+  ok   lazarus: its joints are locked before any other layer
+  ok   lazarus: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+  ok   lilith: its joints are locked before any other layer
+  ok   lilith: every bone stays on its joint at its size through 23 clips (worst 0.000 , scale 0.000, 183 looks)
+  ok   malakar: its joints are locked before any other layer
+  ok   malakar: every bone stays on its joint at its size through 23 clips (worst 0.000 , scale 0.000, 183 looks)
+  ok   isaac: its joints are locked before any other layer
+  ok   isaac: every bone stays on its joint at its size through 21 clips (worst 0.000 , scale 0.000, 167 looks)
+  ok   evelyn: its joints are locked before any other layer
+  ok   evelyn: every bone stays on its joint at its size through 23 clips (worst 0.000 , scale 0.000, 183 looks)
+  ok   lazarus_chained: its joints are locked before any other layer
+  ok   lazarus_chained: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+  ok   ravus: its joints are locked before any other layer
+  ok   ravus: every bone stays on its joint at its size through 22 clips (worst 0.000 , scale 0.000, 175 looks)
+  ok   aria: its joints are locked before any other layer
+  ok   aria: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   lucia: its joints are locked before any other layer
+  ok   lucia: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   evelyn_judged: its joints are locked before any other layer
+  ok   evelyn_judged: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+  ok   cerberus: its joints are locked before any other layer
+  ok   cerberus: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   cerberus: a severed head still shrinks away
+  ok   abbess: its joints are locked before any other layer
+  ok   abbess: every bone stays on its joint at its size through 20 clips (worst 0.000 , scale 0.000, 159 looks)
+  ok   gorger: its joints are locked before any other layer
+  ok   gorger: every bone stays on its joint at its size through 20 clips (worst 0.000 , scale 0.000, 159 looks)
+  ok   inquisitor: its joints are locked before any other layer
+  ok   inquisitor: every bone stays on its joint at its size through 19 clips (worst 0.000 , scale 0.000, 151 looks)
+  ok   bell_ringer: its joints are locked before any other layer
+  ok   bell_ringer: every bone stays on its joint at its size through 21 clips (worst 0.000 , scale 0.000, 167 looks)
+  ok   @ajvar: its joints are locked before any other layer
+  ok   @ajvar: every bone stays on its joint at its size through 24 clips (worst 0.000 , scale 0.000, 191 looks)
+Carried things that are stowed until their own move
+  ok   a stowed thing is still one of the things it carries
+  ok   it starts out stowed
+  ok   stowed, it hangs from the belt bone (on hips)
+  ok   and the empty hand is not treated as holding
+  ok   a clip that uses it brings it to the hand (on handslot.l)
+  ok   seated in the grip
+  ok   and it goes back when the move is over
+  ok   his rosary's chain keeps out of 4 spheres round him (4)
+  ok   an 'away' thing starts in the hand (on handslot.r)
+  ok   it goes to where it is stowed while that clip plays (on chest)
+  ok   and back to the hand after (on handslot.r)
+Fitted bodies play only clips keyed on them
+  ok   lazarus: knows which clips are its own
+  ok   lazarus: no stock clip gets through ()
+  ok   lazarus: has its own idle (asked as Idle_Combat -> 'lazarus_idle')
+  ok   lazarus: has its own move (asked as Walking_D_Skeletons -> 'lazarus_walk')
+  ok   lazarus: has its own death (asked as Death_C_Skeletons -> 'lazarus_death')
+  ok   lazarus: every move has a clip of its own (missing: )
+  ok   lazarus: a hit leaves it in its own clip (lazarus_block)
+  ok   lilith: knows which clips are its own
+  ok   lilith: no stock clip gets through ()
+  ok   lilith: has its own idle (asked as Idle -> 'lilith_idle')
+  ok   lilith: has its own move (asked as Running_A -> 'lilith_walk')
+  ok   lilith: has its own death (asked as Death_A -> 'lilith_death')
+  ok   lilith: every move has a clip of its own (missing: )
+  ok   lilith: a hit leaves it in its own clip (lilith_block)
+    (lilith has no own: brace)
+  ok   malakar: knows which clips are its own
+  ok   malakar: no stock clip gets through ()
+  ok   malakar: has its own idle (asked as 2H_Melee_Idle -> 'malakar_idle')
+  ok   malakar: has its own move (asked as Walking_A -> 'malakar_walk')
+  ok   malakar: has its own death (asked as Death_B -> 'malakar_death')
+  ok   malakar: every move has a clip of its own (missing: )
+  ok   malakar: a hit leaves it in its own clip (malakar_block)
+  ok   isaac: knows which clips are its own
+  ok   isaac: no stock clip gets through ()
+  ok   isaac: has its own idle (asked as Idle_Combat -> 'isaac_idle')
+  ok   isaac: has its own move (asked as Walking_D_Skeletons -> 'isaac_walk')
+  ok   isaac: has its own death (asked as Death_C_Skeletons -> 'isaac_death')
+  ok   isaac: every move has a clip of its own (missing: )
+  ok   isaac: a hit leaves it in its own clip (isaac_block)
+    (isaac has no own: brace)
+  ok   evelyn: knows which clips are its own
+  ok   evelyn: no stock clip gets through ()
+  ok   evelyn: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_idle')
+  ok   evelyn: has its own move (asked as Running_A -> 'evelyn_walk')
+  ok   evelyn: has its own death (asked as Death_B -> 'evelyn_death')
+  ok   evelyn: every move has a clip of its own (missing: )
+  ok   evelyn: a hit leaves it in its own clip (evelyn_block)
+  ok   lazarus_chained: knows which clips are its own
+  ok   lazarus_chained: no stock clip gets through ()
+  ok   lazarus_chained: has its own idle (asked as Idle_Combat -> 'lazarus_chained_idle')
+  ok   lazarus_chained: has its own move (asked as Walking_D_Skeletons -> 'lazarus_chained_walk')
+  ok   lazarus_chained: has its own death (asked as Death_C_Skeletons -> 'lazarus_chained_death')
+  ok   lazarus_chained: every move has a clip of its own (missing: )
+  ok   lazarus_chained: a hit leaves it in its own clip (lazarus_chained_block)
+  ok   ravus: knows which clips are its own
+  ok   ravus: no stock clip gets through ()
+  ok   ravus: has its own idle (asked as Idle -> 'ravus_idle')
+  ok   ravus: has its own move (asked as Running_B -> 'ravus_walk')
+  ok   ravus: has its own death (asked as Death_A -> 'ravus_death')
+  ok   ravus: every move has a clip of its own (missing: )
+  ok   ravus: a hit leaves it in its own clip (ravus_hit)
+    (ravus has no own: block, brace)
+  ok   aria: knows which clips are its own
+  ok   aria: no stock clip gets through ()
+  ok   aria: has its own idle (asked as Idle -> 'aria_idle')
+  ok   aria: has its own move (asked as Running_A -> 'aria_walk')
+  ok   aria: has its own death (asked as Death_A -> 'aria_death')
+  ok   aria: every move has a clip of its own (missing: )
+  ok   aria: a hit leaves it in its own clip (aria_idle)
+    (aria has no own: hit, block, brace)
+  ok   lucia: knows which clips are its own
+  ok   lucia: no stock clip gets through ()
+  ok   lucia: has its own idle (asked as Idle -> 'lucia_idle')
+  ok   lucia: has its own move (asked as Walking_A -> 'lucia_walk')
+  ok   lucia: has its own death (asked as Death_A -> 'lucia_death')
+  ok   lucia: every move has a clip of its own (missing: )
+  ok   lucia: a hit leaves it in its own clip (lucia_idle)
+    (lucia has no own: hit, block, brace)
+  ok   evelyn_judged: knows which clips are its own
+  ok   evelyn_judged: no stock clip gets through ()
+  ok   evelyn_judged: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_judged_idle')
+  ok   evelyn_judged: has its own move (asked as Running_A -> 'evelyn_judged_walk')
+  ok   evelyn_judged: has its own death (asked as Death_B -> 'evelyn_judged_death')
+  ok   evelyn_judged: every move has a clip of its own (missing: )
+  ok   evelyn_judged: a hit leaves it in its own clip (evelyn_judged_block)
+  ok   cerberus: knows which clips are its own
+  ok   cerberus: no stock clip gets through ()
+  ok   cerberus: has its own idle (asked as Idle -> 'cerberus_idle')
+  ok   cerberus: has its own move (asked as Running_A -> 'cerberus_walk')
+  ok   cerberus: has its own death (asked as Death_A -> 'cerberus_death')
+  ok   cerberus: every move has a clip of its own (missing: )
+  ok   cerberus: a hit leaves it in its own clip (own/Hit)
+    (cerberus has no own: hit, block, brace)
+  ok   abbess: knows which clips are its own
+  ok   abbess: no stock clip gets through ()
+  ok   abbess: has its own idle (asked as Idle -> 'abbess_idle')
+  ok   abbess: has its own move (asked as Walking_B -> 'abbess_walk')
+  ok   abbess: has its own death (asked as Death_A -> 'abbess_death')
+  ok   abbess: every move has a clip of its own (missing: )
+  ok   abbess: a hit leaves it in its own clip (abbess_idle)
+    (abbess has no own: hit, block, brace)
+  ok   gorger: knows which clips are its own
+  ok   gorger: no stock clip gets through ()
+  ok   gorger: has its own idle (asked as Idle -> 'gorger_idle')
+  ok   gorger: has its own move (asked as Walking_C -> 'gorger_walk')
+  ok   gorger: has its own death (asked as Death_A -> 'gorger_death')
+  ok   gorger: every move has a clip of its own (missing: )
+  ok   gorger: a hit leaves it in its own clip (own/Hit)
+    (gorger has no own: hit, block, brace)
+  ok   inquisitor: knows which clips are its own
+  ok   inquisitor: no stock clip gets through ()
+  ok   inquisitor: has its own idle (asked as Idle -> 'inquisitor_idle')
+  ok   inquisitor: has its own move (asked as Walking_A -> 'inquisitor_walk')
+  ok   inquisitor: has its own death (asked as Death_A -> 'inquisitor_death')
+  ok   inquisitor: every move has a clip of its own (missing: )
+  ok   inquisitor: a hit leaves it in its own clip (inquisitor_idle)
+    (inquisitor has no own: hit, block, brace)
+  ok   bell_ringer: knows which clips are its own
+  ok   bell_ringer: no stock clip gets through ()
+  ok   bell_ringer: has its own idle (asked as Idle -> 'bell_ringer_idle')
+  ok   bell_ringer: has its own move (asked as Walking_C -> 'bell_ringer_walk')
+  ok   bell_ringer: has its own death (asked as Death_A -> 'bell_ringer_death')
+  ok   bell_ringer: every move has a clip of its own (missing: )
+  ok   bell_ringer: a hit leaves it in its own clip (bell_ringer_idle)
+    (bell_ringer has no own: hit, block, brace)
+  ok   lazarus: the first death drops him (state dead)
+  ok   lazarus: he falls in his own death (lazarus_death)
+  ok   lazarus: he gets back up (state spawning)
+  ok   lazarus: he rises in his own rise (lazarus_rise)
+  ok   lazarus: the second death is his own too (lazarus_death)
+  ok   lazarus_chained: the first death drops him (state dead)
+  ok   lazarus_chained: he falls in his own death (lazarus_chained_death)
+  ok   lazarus_chained: he gets back up (state spawning)
+  ok   lazarus_chained: he rises in his own rise (lazarus_chained_rise)
+  ok   lazarus_chained: the second death is his own too (lazarus_chained_death)
+Fitted Guardians: their own clips sound (ClipEvents)
+  ok   Malakar's clips have their moments written down (["evelyn", "evelyn_judged", "isaac", "lazarus", "lazarus_chained", "lilith", "malakar", "ravus"])
+  ok   evelyn: its body listens to its clips
+  ok   evelyn: 82 moments, each inside its clip with a sound that exists ([])
+  ok   evelyn: no kind of moment was left without a say ([])
+  ok   evelyn: every shout is recorded ([])
+  ok   evelyn_judged: its body listens to its clips
+  ok   evelyn_judged: 106 moments, each inside its clip with a sound that exists ([])
+  ok   evelyn_judged: no kind of moment was left without a say ([])
+  ok   evelyn_judged: every shout is recorded ([])
+  ok   isaac: its body listens to its clips
+  ok   isaac: 74 moments, each inside its clip with a sound that exists ([])
+  ok   isaac: no kind of moment was left without a say ([])
+  ok   isaac: every shout is recorded ([])
+  ok   lazarus: its body listens to its clips
+  ok   lazarus: 57 moments, each inside its clip with a sound that exists ([])
+  ok   lazarus: no kind of moment was left without a say ([])
+  ok   lazarus: every shout is recorded ([])
+  ok   lazarus_chained: its body listens to its clips
+  ok   lazarus_chained: 190 moments, each inside its clip with a sound that exists ([])
+  ok   lazarus_chained: no kind of moment was left without a say ([])
+  ok   lazarus_chained: every shout is recorded ([])
+  ok   lilith: its body listens to its clips
+  ok   lilith: 73 moments, each inside its clip with a sound that exists ([])
+  ok   lilith: no kind of moment was left without a say ([])
+  ok   lilith: every shout is recorded ([])
+  ok   malakar: its body listens to its clips
+  ok   malakar: 156 moments, each inside its clip with a sound that exists ([])
+  ok   malakar: no kind of moment was left without a say ([])
+  ok   malakar: every shout is recorded ([])
+  ok   ravus: its body listens to its clips
+  ok   ravus: 89 moments, each inside its clip with a sound that exists ([])
+  ok   ravus: no kind of moment was left without a say ([])
+  ok   ravus: every shout is recorded ([])
+  ok   the chop: both rushes of the axe by 0.95 s, no bite before it lands ([["malakar_chop", "chain"], ["malakar_chop", "step_l"], ["malakar_chop", "whoosh"], ["malakar_chop", "step_r"], ["malakar_chop", "breath"], ["malakar_chop", "whoosh"], ["malakar_chop", "chain"]])
+  ok   the axe bites the floor once as it lands, with one grunt
+  ok   a footfall at the end of the walk's loop sounds as it comes round ([["malakar_walk", "step_l"], ["malakar_walk", "cloth"]])
+  ok   and the other foot in its turn
+  ok   his grunt is a death cry in his death, pain when hit, effort in a swing
+  ok   two knees land as one sound, a hand on the floor is a slap
+  ok   the game knows his swings, roar and death sound themselves
+  ok   a hushed roar stays silent, the rest goes on
+  ok   a stock body keeps the stock sounds
+  ok   Lilith: each spell's clip sounds its own hit ("<spell>:hit" counts, also as "hit" in that clip), her book and a bare "hit" do not ([])
+WARNING: 'res://effects/VFX_Lilith_Flare.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] flare (res://scripts/combat/lilith_fx.gd:202)
+       [3] _strike (res://scripts/enemies/first_guardian.gd:222)
+       [4] <anonymous lambda> (res://tests/run_tests.gd:20330)
+       [5] _test_clip_events (res://tests/run_tests.gd:20334)
+       [6] _frames (res://tests/run_tests.gd:91)
+WARNING: 'res://effects/VFX_Lilith_Thorn.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] follow (res://scripts/vfx/vfx.gd:165)
+       [3] dress (res://scripts/combat/lilith_fx.gd:226)
+       [4] _dress_shot (res://scripts/enemies/first_guardian.gd:267)
+       [5] _shoot (res://scripts/enemies/enemy.gd:1281)
+       [6] _fire (res://scripts/enemies/enemy.gd:1264)
+       [7] _strike (res://scripts/enemies/enemy.gd:1071)
+       [8] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [9] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [10] <anonymous lambda> (res://tests/run_tests.gd:20330)
+       [11] _test_clip_events (res://tests/run_tests.gd:20334)
+       [12] _frames (res://tests/run_tests.gd:91)
+WARNING: 'res://effects/VFX_Lilith_Page.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] follow (res://scripts/vfx/vfx.gd:165)
+       [3] dress (res://scripts/combat/lilith_fx.gd:226)
+       [4] _special_strike (res://scripts/enemies/first_guardian.gd:583)
+       [5] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [6] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [7] <anonymous lambda> (res://tests/run_tests.gd:20330)
+       [8] _test_clip_events (res://tests/run_tests.gd:20334)
+       [9] _frames (res://tests/run_tests.gd:91)
+  ok   Lilith's twigs and pages: no stock cast sound at her on top of her own ({  })
+  ok   a body that does not sound its spells keeps the stock cast sounds (["magic_bolt", "cast_fire"])
+  ok   Isaac: his voice, steps, beads, coat, stow, staff drop and each attack spell's hit sound from his clips; a bare "hit" and the sermon do not ([])
+WARNING: 'res://effects/VFX_Isaac_Staff_Flare.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] flare (res://scripts/combat/isaac_fx.gd:150)
+       [3] _strike (res://scripts/enemies/first_guardian.gd:218)
+       [4] <anonymous lambda> (res://tests/run_tests.gd:20374)
+       [5] _test_clip_events (res://tests/run_tests.gd:20376)
+       [6] _frames (res://tests/run_tests.gd:91)
+WARNING: 'res://effects/VFX_Isaac_Sun_Shaft.efkefc': In external resource #2, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] beam (res://scripts/vfx/vfx.gd:139)
+       [3] _shaft (res://scripts/combat/isaac_fx.gd:173)
+       [4] shafts (res://scripts/combat/isaac_fx.gd:168)
+       [5] _rays_hit (res://scripts/enemies/first_guardian.gd:1378)
+       [6] _special_strike (res://scripts/enemies/first_guardian.gd:674)
+       [7] _strike (res://scripts/enemies/second_guardian.gd:36)
+       [8] _strike (res://scripts/enemies/first_guardian.gd:227)
+       [9] <anonymous lambda> (res://tests/run_tests.gd:20374)
+       [10] _test_clip_events (res://tests/run_tests.gd:20376)
+       [11] _frames (res://tests/run_tests.gd:91)
+  ok   Isaac's sunburst: no stock flare at him on top of his own sunburst:hit
+  ok   without his clips' sounds the stock sunburst flare is still there
+  ok   Lazarus (chained): his voice, bone steps, chains, fall, dropped axe and board, and brand and sealbreak at him sound from his clips; a bare "hit" and "cast" do not ([])
+  ok   Lazarus (chained): his 8 moves and his enrage each have 3 recorded shouts (missing: [])
+WARNING: 'res://effects/VFX_Isaac_Light_Impact.efkefc': In external resource #3, invalid UID: 'uid://8yal7c85t5qs' - using text path instead: 'res://effects/resources/T_Glow01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/isaac_fx.gd:178)
+  ok   Evelyn: her voice, plate steps, sword, cloak, shield bash and ring, oath and wings at her, fall, dropped sword and shield sound from her clips; a bare "hit" and "cast" do not ([])
+  ok   Evelyn: her 8 moves and her enrage each have 3 recorded shouts (missing: [])
+  ok   Evelyn (Judged): her voice, plate steps, sword, cloak, her own verdict, seal, scales, bound, crown, two-handed and sentence blows, fall, dropped sword and shield sound from her clips; a bare "hit" and "cast" do not ([])
+  ok   Evelyn (Judged): her 8 moves and her enrage each have 3 recorded shouts (missing: [])
+  ok   Ravus: his voice, ghost boots, sabre, coat, phase, wail, rope, poster, mist and bell, fall and dropped sabre sound from his clips; a bare "hit" and "cast" do not ([])
+  ok   Ravus: his 8 moves and his enrage each have 3 recorded shouts (missing: [])
+Guardians: what drops from their hands at death lies on the floor
+  ok   lilith: its hands' things are watched for a fall
+  ok   lilith: alive, what it holds stays where the clip puts it
+  ok   lilith: the lilith_staff lies beside the body for good (1.92 m off, lowest 0.050 -> 0.050)
+  ok   lilith: the lilith_staff lies down, not stood up (top 0.59 m over the floor, 0.44 in the clip's units)
+  ok   lilith: the lilith_staff shows above the floor (100% of it, lowest 0.050, floor 0.05)
+  ok   lilith: the lilith_book lies beside the body for good (1.37 m off, lowest 0.050 -> 0.050)
+  ok   lilith: the lilith_book lies down, not stood up (top 0.11 m over the floor, 0.08 in the clip's units)
+  ok   lilith: the lilith_book lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   lilith: the lilith_book shows above the floor (99% of it, lowest 0.050, floor 0.05)
+  ok   malakar: its hands' things are watched for a fall
+  ok   malakar: alive, what it holds stays where the clip puts it
+  ok   malakar: the malakar_axe lies beside the body for good (2.32 m off, lowest 0.050 -> 0.050)
+  ok   malakar: the malakar_axe lies down, not stood up (top 0.14 m over the floor, 0.11 in the clip's units)
+  ok   malakar: the malakar_axe lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   malakar: the dropped axe lies on the floor, not in it (99% above)
+  ok   lazarus: its hands' things are watched for a fall
+  ok   lazarus: alive, what it holds stays where the clip puts it
+  ok   lazarus: the lazarus_axe lies beside the body for good (2.04 m off, lowest 0.050 -> 0.050)
+  ok   lazarus: the lazarus_axe lies down, not stood up (top 0.15 m over the floor, 0.08 in the clip's units)
+  ok   lazarus: the lazarus_axe lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   lazarus: the lazarus_shield lies beside the body for good (3.44 m off, lowest 0.139 -> 0.139)
+  ok   lazarus: the lazarus_shield lies down, not stood up (top 0.60 m over the floor, 0.31 in the clip's units)
+    (lazarus: the lazarus_shield stays in the dead hand, 0.00 off its grip)
+  ok   lazarus: dead, his dropped things are settled
+  ok   lazarus: he has his rise clip (lazarus_rise)
+  ok   lazarus: the lazarus_axe does not pop as the rise starts (DroppedProps's share moves 0.000 m)
+  ok   lazarus: the lazarus_shield does not pop as the rise starts (DroppedProps's share moves 0.000 m)
+  ok   lazarus: his axe and shield show on every frame of the rise (0 frames missing)
+  ok   lazarus: nothing he holds is doubled (0 copies)
+  ok   lazarus: they are handed back to the clip smoothly (DroppedProps's share moves at most 0.023 m a frame, lazarus_axe at 7%; the clip's own fastest 0.30 m a frame)
+  ok   lazarus: by the end of the rise nothing is left on the floor for DroppedProps to settle
+  ok   lazarus: his rise ends and he goes back to his idle
+  ok   lazarus: standing (Idle_Combat), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: standing (lazarus_chop), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: standing (lazarus_whirl), his axe and shield are where the clip holds them (0.000 m off)
+  ok   lazarus: the lazarus_axe is in his hand
+  ok   lazarus: the lazarus_shield is in his hand
+  ok   lazarus: and still one of each
+  ok   evelyn: its hands' things are watched for a fall
+  ok   evelyn: alive, what it holds stays where the clip puts it
+  ok   evelyn: the evelyn_sword lies beside the body for good (1.18 m off, lowest 0.050 -> 0.050)
+  ok   evelyn: the evelyn_sword lies down, not stood up (top 0.09 m over the floor, 0.06 in the clip's units)
+  ok   evelyn: the evelyn_sword lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   evelyn: the evelyn_shield lies beside the body for good (1.27 m off, lowest 0.050 -> 0.050)
+  ok   evelyn: the evelyn_shield lies down, not stood up (top 0.20 m over the floor, 0.13 in the clip's units)
+  ok   evelyn: the evelyn_shield lies flat on its face (tilt 1 deg, lowest 0.050, floor 0.05)
+  ok   evelyn_judged: its hands' things are watched for a fall
+  ok   evelyn_judged: alive, what it holds stays where the clip puts it
+  ok   evelyn_judged: the evelyn_sword lies beside the body for good (1.42 m off, lowest 0.050 -> 0.050)
+  ok   evelyn_judged: the evelyn_sword lies down, not stood up (top 0.10 m over the floor, 0.06 in the clip's units)
+  ok   evelyn_judged: the evelyn_sword lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   evelyn_judged: the evelyn_judged_shield lies beside the body for good (1.58 m off, lowest 0.050 -> 0.050)
+  ok   evelyn_judged: the evelyn_judged_shield lies down, not stood up (top 0.42 m over the floor, 0.22 in the clip's units)
+  ok   evelyn_judged: the evelyn_judged_shield lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   ravus: its hands' things are watched for a fall
+  ok   ravus: alive, what it holds stays where the clip puts it
+  ok   ravus: the ravus_sabre lies beside the body for good (1.37 m off, lowest 0.050 -> 0.050)
+  ok   ravus: the ravus_sabre lies down, not stood up (top 0.07 m over the floor, 0.04 in the clip's units)
+  ok   ravus: the ravus_sabre lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   lazarus: his shield hangs from handslot.l
+  ok   a shield stood on its rim (face 0 deg off upright) is laid flat (stood: face normal up -0.00; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   a shield stood on its rim (face 25 deg off upright) is laid flat (stood: face normal up 0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   a shield stood on its rim (face -25 deg off upright) is laid flat (stood: face normal up -0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+vfx ravus
+  ok   Ravus: his 8 effects are built and listed in the manifest
+  ok   Ravus: every one of his 8 moves has his own look (mobs.json fx; missing [])
+  ok   Ravus: no other Guardian's move takes his look ([])
+  ok   Ravus: his sabre's point (1.58 m from his hand) and his left hand are found
+  ok   Ravus: his warnings stop at the walls (FloorClip; missing on [])
+  ok   Ravus: every wind-up gathers on the part that will strike ({ "ravus_cuts": 0.0, "ravus_gallows": 0.0, "ravus_wanted": 0.0, "ravus_mist": 0.0, "ravus_nooses": 0.0, "phase_dash": 0.0, "ravus_count": 0.0, "wail": 0.0 })
+  ok   Ravus: the wind-ups on his body (chest, head) are grave-smoke, never a lit orb (Charge on [])
+  ok   Ravus: the wind-up's light stays on his sabre's point frame by frame (off by 0.000 m while the point moved 2.18 m)
+  ok   Ravus: every move draws his own look ({ "cuts": true, "phase": true, "wake": true, "phase_end": true, "count": true, "wanted": true, "mist": true, "wail": true, "nooses": true, "gallows": true })
+  ok   Ravus: his cut's crescent, his poster and the rings of his wail are in the world
+  ok   Ravus: his noose's rope runs from his left hand frame by frame ([1, 1, 1, 1, 1, 1])
+  ok   Ravus: his nooses are real rope, three strands twisted round a tube (6696 vertices), lit by the room, not a flat card
+  ok   Ravus: his effects play (missing [])
+  ok   Ravus: his own fading scorch, unlit
+  ok   Ravus: his effects add no light, and his body is never self-lit ([])
+  ok   Ravus: with RAVUS_FX=0 his old look is drawn
+  ok   Ravus: in the Classic look his old effects are drawn instead
+  ok   Ravus: and his own look comes back with New
+  ok   Ravus: his effects never draw on the fight's random numbers
+  ok   all tests ran to the end
+ALL TESTS PASSED
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
