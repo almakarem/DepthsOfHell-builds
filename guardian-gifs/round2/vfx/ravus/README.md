@@ -74,6 +74,27 @@ Voice kit: vox_ravus_* (grunt, hurt, roar, breath, death, last breath) and 3 sho
 enrage (mobs.json). Foley: tools/derive_guardian_foley.py (ghost boots, sabre ring, phase whisper, wail layer, rope
 snap and creak, poster, mist hiss, bell, coat, the dropped sabre). Test clip_events passes. Every clip here has sound.
 
+## His death and the marks of blows (fix after the coordinator's zoom-8 check)
+- **Death mist:** the pale white-blue cloud lying at his feet through his death was the stock death splat of his
+  "blood" (Enemy._die -> Remains.blood, mobs.json "blood" #8090a8: unshaded, fully opaque, never fades). Now, in his
+  own look only (Ravus._die; stock with RAVUS_FX=0 or Classic), no lasting splat is left: dim grave-smoke (the Shroud,
+  no glow) tears off his hips, chest and shins as he falls, fed 0.6 s and gone by about 1.5 s; the stock pale-blue
+  chips a ghost throws at death are slate. Feet box at zoom 8, floor 7 (showcase take, 570,310-710,410): from +2 s
+  to the end peak 178 / p99 176 / mean 122 before, peak ~205 / p99 136 / mean 66 after (the peak after is a lit
+  stone edge, not a mark); at +1.25 s peak 254 / mean 160 before, 196 / 59 after. `ravus_death_before_after.jpg`
+  (top before, bottom after, 34.0-37.0 s).
+- **Marks of blows on him:** the same pale splat was left under him by blows (45 % of hits). In his own look the
+  mark is his dim slate (RavusFx.HIT_MARK #2b2f37, half opaque); the sparks of a blow keep his colour. In-game take,
+  floor 7 zoom 8, hero visible, 10 blows: splat area peak 202-208 / p99 165-175 before (RAVUS_FX=0), peak 166-182 /
+  p99 123-129 after (same box; 105-106 p99 before any blow). `ravus_hit_mark_before_after.jpg` (left before, right
+  after, after the 10th blow).
+- **The reddish-orange patch** on the floor near him in the showcase (opening, wanted, nooses, gallows, count) is the
+  level's floor: the ground shader's dirt patch (data/ground.json theme "patch") under the room's warm lamps. It is
+  there from the first second of the RAVUS_FX=0 before takes too. Not his; left.
+- Tests: vfx_ravus (new: his death is smoke off his body with no lasting pale mark, let go within 0.8 s; blows leave
+  his slate mark, the stock mark with RAVUS_FX=0, the sparks keep his colour), clip_events, guardian_death_props,
+  second_circle_guardians, vfx: ALL TESTS PASSED, 0 SCRIPT ERROR. Showcase re-recorded (same setup).
+
 ## Accepted minor
 - His body reads as a lit, see-through blue-violet figure in some frames (most in wanted, mist, gallows): it is his
   ghost material (mobs.json alpha over the floor), the same in the BEFORE takes; no effect touches his materials

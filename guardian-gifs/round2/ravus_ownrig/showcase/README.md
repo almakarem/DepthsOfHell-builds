@@ -4,3 +4,5 @@
 in order (cuts, phase, wanted, nooses, mist, wail, gallows, count) with his own effects, voice and foley, then his
 death. `ravus_showcase_contact.jpg`: the opening frame and two frames of each move and the death.
 The white ring in some frames is the game's marker under the hidden hero, not his effect.
+Re-recorded after the death fix (code: Ravus death grave-smoke, no lasting pale mark at his feet; see
+round2/vfx/ravus/README.md). The reddish-orange patch on the floor is the level's dirt patch under the room's lamps.
