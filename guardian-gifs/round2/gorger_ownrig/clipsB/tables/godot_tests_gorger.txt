@@ -1,0 +1,41 @@
+  ok   gorger idles, walks and roars with its own clips
+  ok   gorger: idle and walk loop, roar and death don't
+  ok   gorger's walk drives its skeleton (71 tracks)
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   3-3: gorger fights with a moveset of its own
+  ok   gorger has 8 moves of its own, and 2 more once enraged
+  ok   gorger's moves play its own keyed clips
+  ok   gorger fights with several moves (gorger_club, gorger_inhale, gorger_chop, gorger_forks) and hurts
+  ok   gorger enraged learns gorger_roll, summon_rats
+  ok   gorger: every move plays through (all)
+  ok   The Gorger feasts and breathes you in ({ "supernova": true, "vespers": true, "crusade": true })
+  ok   gorger has a Codex page and 3-3 for its home
+  ok   gorger is a step above aria (8378 HP vs 3198, 85.8 damage vs 51.0)
+  ok   gorger guards 3-3 (8378 HP)
+  ok   gorger fights with several moves (devour, gorger_chop, gorger_inhale) and hurts
+  ok   gorger's own move works (devour)
+  ok   gorger falls and a cursed altar rises
+  ok   gorger: its joints are locked before any other layer
+  ok   gorger: every bone stays on its joint at its size through 22 clips (worst 0.000 , scale 0.000, 175 looks)
+  ok   gorger: knows which clips are its own
+  ok   gorger: no stock clip gets through ()
+  ok   gorger: has its own idle (asked as Idle -> 'gorger_idle')
+  ok   gorger: has its own move (asked as Walking_C -> 'gorger_walk')
+  ok   gorger: has its own death (asked as Death_A -> 'gorger_death')
+  ok   gorger: every move has a clip of its own (missing: )
+  ok   gorger: a hit leaves it in its own clip (gorger_hit)
+    (gorger has no own: block)
+  ok   the Gorger holds his cleaver and his meat on bones, and his head, belly and pot are found (2657/760/459)
+  ok   the Gorger's cleaver clears his face, skull and crown by 8 cm or more (nearest 0.468, gorger_forks at 1.38)
+  ok   the Gorger's meat clears his face, skull and crown by 8 cm or more (nearest 0.190, gorger_feast at 2.50)
+  ok   the Gorger's meat clears his belly by 8 cm or more (nearest 0.359, gorger_walk at 0.99)
+  ok   the Gorger's meat clears the pot on his hip by 8 cm or more (nearest 0.315, gorger_chop at 1.38)
+  ok   the Gorger's meat arm bends its elbow 120 or less (most 85.6, gorger_roar at 1.80)
+  ok   Malakar's clips have their moments written down (["aria", "evelyn", "evelyn_judged", "gorger", "isaac", "lazarus", "lazarus_chained", "lilith", "malakar", "ravus"])
+  ok   gorger: its body listens to its clips
+  ok   gorger: 70 moments, each inside its clip with a sound that exists ([])
+  ok   gorger: no kind of moment was left without a say ([])
+  ok   gorger: every shout is recorded ([])
+  ok   a shield stood on its rim (face -25 deg off upright) is laid flat (stood: face normal up -0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   all tests ran to the end
+ALL TESTS PASSED
