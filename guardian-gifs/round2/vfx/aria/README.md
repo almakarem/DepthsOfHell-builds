@@ -1,6 +1,6 @@
 # Aria Nightshade, the Beguiling: her own look, voice and sound (Guardian package)
 
-Code: tripo-rigs-aria @ 386d57b (round 6; round 5 790225a, round 4 93ab2c4 on 191bc6e) (on her clips B3, 6fcc610). Effects: scripts/combat/aria_fx.gd (class AriaFx), hooks in
+Code: tripo-rigs-aria @ 8d3afbe (corpse rework and her wine gore; Fable fixes 9d9b1b7; round 6 386d57b; round 5 790225a, round 4 93ab2c4 on 191bc6e) (on her clips B3, 6fcc610). Effects: scripts/combat/aria_fx.gd (class AriaFx), hooks in
 scripts/enemies/aria.gd, effect sources vfx/src/_aria.py + VFX_Aria_*.py (8), data/mobs.json "fx" on her 8 moves.
 ARIA_FX=0 (or the Classic look) draws her old look: every BEFORE take below is that.
 
@@ -74,7 +74,7 @@ Illusions: they play her own clips, so they also fired her clip foley and voice 
 
 Times are the round-6 showcase's.
 
-1. **Her corpse went through the wall (blocker, 30.6-33.1 s).** She died against a wall; her body sank into it and a pale hand stuck out of its far face; red gore cubes fell into the dark outside. Fixed in game, for **every mob** (shared code, enemy.gd / hit_react.gd / effects.gd): at death, `Enemy.corpse_clearance()` works out where each bone lies at the end of the mob's own death clip (from the clip's tracks, once per mob and clip) and feels for walls with level rays (FloorClip.MASK); a body that would lie in or past a wall slides clear of it over its first 0.3 s (through move_and_slide, so never through another wall), the killing blow can no longer carry it back, and HitReact.fall's turn (it falls away from the blow) refits it for the new facing. Its death gore (Effects.debris) is thrown off the nearest walls (`Effects.wall_away`), never over them. The showcase is recut with her death mid-room, the hero hidden.
+1. **Her corpse went through the wall (blocker, 30.6-33.1 s).** She died against a wall; her body sank into it and a pale hand stuck out of its far face; red gore cubes fell into the dark outside. Fixed in game, for **every mob** (shared code; reworked the same day, see "Corpse rework" below: the first fix slid bodies 1.8-4.2 m along the wall in 0.3 s, Malakar's legs into a bookshelf, his pool left behind). The showcase is recut with her death mid-room, the hero hidden.
 2. **Tail crescent read as a scythe blade (9.70-10.30 s).** The still, hard-edged crescent ~2 m out is gone. The tail's sweep rides the spade: its own trail (AriaFx.TailTrail, a band 0.62 m down the tail, 0.25 s, fading from its tail to the spade, feathered) and, since her wings hide most of that, a soft see-through rose crescent at the spade's own reach whose head follows the spade's bearing (AriaFx.TailSweep) and is gone 0.22 s after the lash; rose sparks fly off the spade; the bite (a smaller Impact and scorch) lands where the spade's reach ends, not round her body.
 3. **Hit and Impact discs had a thick dark rim.** Their deep-wine backing and ring (RIM 58/9/34 at alpha 200-225) are lifted to wine-rose (132/40/88 and 112/30/72 at 115-120), smaller and fainter, as Whirl and Bloom were in round 6; their wine sparks likewise.
 4. **Kiss trails were beaded dark dots that lingered ~0.4 s.** VFX_Aria_Kiss drops its wine-smoke and spark trails (its wine haze lifted too); the game draws one smooth tapered ribbon behind each kiss (AriaFx.KissRibbon: rose middle, lighter wine sides, feathered, blended), 0.2 s long.
@@ -84,16 +84,48 @@ Times are the round-6 showcase's.
 
 Minor: the tail crack is 7 dB (whoosh) and 6 dB (hit) louder and the masquerade's cast 6 dB louder; heartbreak shards are her rose, not near-cream, and fly out, keep drifting and fall to the floor (they hung still at +1.1-1.5 s); the kiss/heartbreak takes stand the hero at 5 m (was 8 m: behind the bookshelf at floor 1); the showcase cuts out the stock pale washes (whole-frame brightness spikes that come and go, found by `wash.py`); her tail's pale rod at the hip in the heartbreak cast pose is left (a pose fault, not cheap here). The stock red telegraph cones are untouched (shared).
 
-Tests (tests/run_tests.gd vfx_aria): a mob killed by a wall at the facing that lays it deepest lies with every bone inside the room and its gore thrown off the wall; her death adds no light; the tail draws no still crescent, its trail lives TAIL_LIFE; the rakes go in RAKE_SECS; the kiss ribbon is blended and no older than 0.2 s, and her kiss effect has no smoke trail.
+Tests (tests/run_tests.gd vfx_aria): a mob killed by a wall at the facing that lays it deepest turns into the room, slides at most 0.8 m, lies with every bone in the room (or only its feet a little in the wall), its pool under it and its gore thrown off the wall, her gore and pool in her wine; a mob killed facing a crate in the open turns off it (a solid prop is a wall); another mob's gore stays the stock red; her death adds no light; the tail draws no still crescent, its trail lives TAIL_LIFE; the rakes go in RAKE_SECS; the kiss ribbon is blended and no older than 0.2 s, and her kiss effect has no smoke trail.
+
+### Corpse rework (2026-12-10, coordinator: the slide read as a glitch)
+
+The first fix slid a body up to 4.2 m along the wall in 0.3 s (6-14 m/s): Malakar ended with his legs by a bookshelf and his pool where he died. Now (enemy.gd `_plan_fall` / `turn_corpse` / `_spill`, hit_react.gd):
+
+1. **Turn before you slide.** At death (and again when the killing blow lands: HitReact.fall turns it away from the blow), the body's outline lying as its own death clip ends (every bone, from the clip's tracks; fingers thinned to one per 0.2 m) is felt with level rays from its feet, past each bone by 0.2 m and to either side of it (its flesh, 0.18 m x scale). If its own facing fits, nothing changes (the blow still carries it, as before). Otherwise it tries facings 15 degrees apart, nearest its own first, out to 180 degrees either way (toward or away from the blow): first the nearest with 0.5 m to spare (so it reads in the room, not hugging a wall), then the nearest that only just fits. The turn plays over the first 0.15-0.4 s of the fall (0.1 s plus 0.3 s per 180 degrees, easing out), as the fall's own turn always did.
+2. **Slide only what's left.** If no facing fits standing still, each facing gets the short push off the faces it touches (along the walls' normals, never along them), at most **0.8 m**; the one leaving least in a wall wins, then the shortest slide, then the smallest turn. The slide is eased (smoothstep) over **0.5 s** (peak about 2.4 m/s) through move_and_slide, and the killing blow no longer carries a body the plan turned or slid.
+3. **Solid props are walls.** The probe's mask is `Enemy.CORPSE_MASK` = layer 1: the dungeon's walls and every solid prop are StaticBodies on layer 1 (dungeon_builder's "solid" props: shelves, tables, pillars, cell bars; Breakable crates, barrels and kegs; Chests; SetPiece solids; the proud wall shelves and buttresses). Not lava (layer 8, a floor), the living (2) or heroes (4).
+4. **Pool and gore where it rests.** Both are laid a moment later (deferred to the end of the frame, after the blow's turn is planned), at its resting spot: the pool at its feet as always, moved off any wall its splash would run under (at most 0.6 m, so it lies under the body); the gore thrown off the walls round it (`Effects.wall_away`). Their colours are read as it dies (`death_chips()`, a Guardian's own look may give its own).
+5. **If nothing fits** (a big Guardian in a tight corner), its feet may reach up to 0.35 m into the wall rather than a long slide.
+
+`CORPSE_CLEAR=0` keeps the old fall (386d57b's: no turn, no slide, pool and gore at once where it died) for BEFORE stills.
+
+**Her gore (Aria only, her look).** Her death's gore cubes and blood pool were the stock red (the reviewer's death note). Now her deep wine: pool `AriaFx.GORE_POOL` 0.24/0.035/0.14 at 0.85 (her WINE, 61/9/36: as dark as the stock pool), cubes `AriaFx.GORE_CHIPS` 0.38/0.07/0.22 (a darker wine with a hint of her rose; lit, and each 0-35% darker again). Per Guardian, the Ravus way: Aria._die stands her colour in for "blood" for the stock call (as Ravus._die does his), and Aria.death_chips gives her cubes'; ARIA_FX=0 or the Classic look keeps the stock red; every other mob is unchanged (test). Ravus.death_chips now gives his slate ash directly (his gore used to be recoloured once spawned; it now spawns a moment later).
 
 **Other Guardians (shared code).** What changed for Isaac, Evelyn (and Judged), Lilith, Malakar, Lazarus (and Chained), Ravus and every other mob:
-- enemy.gd: a body whose death pose would lie in or past a wall slides clear of it over its first 0.3 s and is not carried back by the blow; its blood pool and death gore are placed where it comes to rest, and the gore is thrown off the nearest walls (within 3 m) instead of evenly. In the open (no wall within reach of its pose) nothing changes. Visible only for a death next to a wall.
-- hit_react.gd: the killing blow's turn refits the body for its new facing (the same rule; nothing else).
-- effects.gd: adds `Effects.wall_away` (used only by the above).
+- enemy.gd: by a wall or a solid prop a dying body turns to the nearest facing that lies in the room, slides at most 0.8 m over 0.5 s, its pool and gore where it comes to rest (above). In the open nothing changes (`final_stills/shared_<guardian>_natural_before_after.jpg`).
+- hit_react.gd: the killing blow's turn goes through `Enemy.turn_corpse` (0.1 s as before in the open).
+- ravus.gd: `death_chips` (his ash gore, unchanged look).
+- effects.gd: `Effects.wall_away` (used only by the above).
 - miniboss.gd: the death light flash is skipped only when a look gives no light colour; every other Guardian gives one, so no change for them.
 - malakar_marks.gd: Sweep's hold and fade became per-instance, defaulting to HOLD and FADE: Malakar's marks are unchanged.
-- main.gd: a staging scenario only (`--scenario=corpse_wall`), never run in play.
-`final_stills/shared_<guardian>_before_after.jpg`: each Guardian killed by a wall of floor 1's largest room at zoom 8, turned the way its death clip lies deepest into the wall; BEFORE is the old fall (the same build with `CORPSE_CLEAR=0`, which is 386d57b's corpse and gore), AFTER the fix. At that facing every one of them fell through the wall before; each now lies in the room (slid 1.8-4.2 m clear).
+- main.gd: a staging scenario only (`--scenario=corpse_wall`, `--case=worst|natural`, `--along=M`), never run in play.
+
+Per Guardian, at the worst facing (floor 1's largest room, by its front wall between two crates; from the CORPSESHOT log):
+
+("Left in the wall" is the probe's depth, which counts the 0.2 m it keeps past each bone and the flesh either side; at the game camera nothing of Lazarus or Lazarus (Chained) shows past the wall.)
+
+| Guardian | turned | slid | left in the wall |
+|---|---|---|---|
+| Isaac | -150 deg | 0.78 m | nothing |
+| Evelyn | -120 deg | 0.49 m | feet 0.19 m |
+| Evelyn (Judged) | -120 deg | 0.79 m | nothing |
+| Lilith | -105 deg | 0.00 m | nothing |
+| Malakar | 165 deg | 0.00 m | feet 0.14 m |
+| Lazarus | -150 deg | 0.80 m | feet 0.46 m, body 0.07 m |
+| Lazarus (Chained) | 180 deg | 0.80 m | feet 0.56 m, body 0.14 m |
+| Ravus | 165 deg | 0.00 m | nothing |
+| Aria | 150 deg | 0.00 m | nothing |
+
+`final_stills/shared_<guardian>_before_after.jpg` (9, Aria too): each Guardian killed by that wall at zoom 8, turned the way its death clip lies deepest into it; BEFORE the old fall (`CORPSE_CLEAR=0`), AFTER the rework. `shared_<guardian>_natural_before_after.jpg` (9): a usual death mid-room, identical before and after. `shared_malakar_bookshelf_spot_before_after.jpg`: the old stills' spot by the bookshelf (an earlier build of this rework, before the 0.5 m spare room): the planner keeps the bodies off the shelf's collider (Aria's checked bone by bone there: her nearest bone 1.3 m from it), but with the 2.5 m shelf between body and camera they read as half behind it, so the stills moved 7 m along the same wall, between two crates.
 
 Independent review (review_scores.json, a fresh vfx-review subagent each pass, floor 1 zoom 8, out of 27, 18 to ship): three passes, the code changed between them (pass 1 before the spade crescent and death sparkles; pass 2 before the smaller bite, longer scorch, falling shards and quicker rakes).
 
@@ -107,7 +139,7 @@ Independent review (review_scores.json, a fresh vfx-review subagent each pass, f
 
 Not reached: tail, kiss and death stay under 18. Their remaining notes are mostly stock or gameplay pieces (the shared gore cubes and blood pool, the hung hearts), which the Fable check did not ask to change.
 
-Tests: the 26 Guardian groups with `--retries 0` pass (799 checks, no SCRIPT ERROR or Parse Error).
+Tests: the 26 Guardian groups with `--retries 0` pass (799 checks, no SCRIPT ERROR or Parse Error); after the corpse rework, 801 checks, none failed, no SCRIPT ERROR or Parse Error.
 
 ## Independent review (information only; the final judge is by eye at zoom 8)
 
@@ -179,9 +211,9 @@ Her run (clips B3): the trailing wing finger that read as a pole is fixed; befor
 Recorded 2026-12-10 at seed 11 (Fable fixes); BEFORE = ARIA_FX=0 (her old look, bolts at 2.4 m), AFTER = her Fable-fix look, staged (STAGE=1: two kisses from 5 m land before heartbreak; `--ill_life=0.4`; her death mid-room after a regroup).
 
 - `aria_before_after_phone.mp4` (13.6 MB, with sound): each move before then after, floor 1 then floor 7, zoom 8.
-- `aria_showcase.mp4` (10.2 MB, with sound): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, her death mid-room; the stock pale washes cut out; `aria_showcase_contact.jpg` its contact sheet.
+- `aria_showcase.mp4` (10.0 MB, with sound; recut after the corpse rework for her wine gore and pool): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, her death mid-room; the stock pale washes cut out; `aria_showcase_contact.jpg` its contact sheet. The phone cut has no death in it and is unchanged.
 - `clips/aria_<move>_<floor>_<zoom>.mp4`: per-move before|after side by side (the after take's sound), floor1_zoom8, floor7_zoom12, floor7_zoom8 (24 clips, all recut).
-- `final_stills/`: `run_strut_before_after.jpg`, `bolt_height_before_after.jpg`, `gust_before_after.jpg` (at the game camera), and `shared_<guardian>_before_after.jpg` (8: the corpse fix on the other Guardians).
+- `final_stills/`: `run_strut_before_after.jpg`, `bolt_height_before_after.jpg`, `gust_before_after.jpg` (at the game camera), and the corpse rework's `shared_<guardian>_before_after.jpg` (9, worst wall facing), `shared_<guardian>_natural_before_after.jpg` (9, a usual death, unchanged) and `shared_malakar_bookshelf_spot_before_after.jpg`.
 - `aria_heartbreak_hearts_hung_z5.jpg`: in game, zoom 5 mid close-up, heartbreak +0.3 s with the hearts hung over the hero (round 4).
 - `aria_<gust|charm|mirror|heartbreak>_sheet_r4_r5_f1z8.jpg`, `aria_<gust|mirror>_sheet_r5_r6_f1z8.jpg`: earlier rounds' sheets at the game camera.
 - `review_scores.json` (Fable fixes, with the earlier passes), `review_scores_r6.json`, `review_scores_r5.json`, `review_scores_r4.json`, `review_scores_r3.json`: the independent reviews.
