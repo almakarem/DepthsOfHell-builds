@@ -1,0 +1,152 @@
+{
+ "roar": {
+  "frames": 132,
+  "held": 76,
+  "windup": 30,
+  "hit": 55
+ },
+ "hook": {
+  "frames": 90,
+  "held": 24,
+  "windup": 28,
+  "hit": 38
+ },
+ "bell": {
+  "frames": 108,
+  "held": 28,
+  "windup": 30,
+  "hit": 45
+ },
+ "bellall": {
+  "frames": 120,
+  "held": 76,
+  "windup": 42,
+  "hit": 50
+ },
+ "splash": {
+  "frames": 78,
+  "held": 30,
+  "windup": 34,
+  "hit": 55
+ },
+ "baptism": {
+  "frames": 114,
+  "held": 72,
+  "windup": 34,
+  "hit": 48
+ },
+ "sink": {
+  "frames": 96,
+  "held": 26,
+  "windup": 20,
+  "hit": 40
+ },
+ "rise": {
+  "frames": 96,
+  "held": 58,
+  "windup": 34,
+  "hit": 40
+ },
+ "vespers": {
+  "frames": 192,
+  "held": 154,
+  "windup": 70,
+  "hit": 81
+ },
+ "flood": {
+  "frames": 120,
+  "held": 30,
+  "windup": 30,
+  "hit": 50
+ },
+ "idle": {
+  "frames": 190,
+  "held": 0,
+  "windup": 0,
+  "hit": 80
+ },
+ "hit": {
+  "frames": 26,
+  "held": 4,
+  "windup": 4,
+  "hit": 11
+ },
+ "_pairs_top": [
+  [
+   0.875,
+   "sink:windup",
+   "rise:held"
+  ],
+  [
+   0.872,
+   "vespers:windup",
+   "idle:held"
+  ],
+  [
+   0.868,
+   "sink:held",
+   "rise:held"
+  ],
+  [
+   0.857,
+   "hook:windup",
+   "idle:held"
+  ],
+  [
+   0.857,
+   "hook:held",
+   "idle:held"
+  ],
+  [
+   0.853,
+   "vespers:held",
+   "idle:held"
+  ],
+  [
+   0.853,
+   "splash:windup",
+   "vespers:held"
+  ],
+  [
+   0.852,
+   "splash:windup",
+   "baptism:held"
+  ],
+  [
+   0.851,
+   "splash:held",
+   "vespers:held"
+  ],
+  [
+   0.851,
+   "baptism:windup",
+   "rise:windup"
+  ],
+  [
+   0.847,
+   "splash:held",
+   "baptism:held"
+  ],
+  [
+   0.845,
+   "roar:windup",
+   "idle:held"
+  ],
+  [
+   0.844,
+   "rise:held",
+   "idle:held"
+  ],
+  [
+   0.834,
+   "splash:windup",
+   "vespers:windup"
+  ],
+  [
+   0.832,
+   "splash:held",
+   "vespers:windup"
+  ]
+ ],
+ "_flagged": []
+}

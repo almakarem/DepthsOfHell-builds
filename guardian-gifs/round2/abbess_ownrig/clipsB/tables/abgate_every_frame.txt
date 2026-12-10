@@ -1,0 +1,50 @@
+
+=== run_job agf_k1r try 1 Thu Dec 10 23:08:21 2026: ['env', 'LG_STEP=1', 'DUMP=C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/abbess_b/k1r/co', 'DUMP_STEP=2', 'D:/SteamLibrary/steamapps/common/Blender/blender.exe', '-b', '--factory-startup', '-P', 'C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/abbess_b/abgate.py', '--', 'C:/Users/TheAMSA/Documents/Projects/DoH_rigs_abbess/assets/characters/guardians/abbess/abbess_tripo.glb', 'C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/abbess_b/k1r/c.glb', 'C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/abbess_b/k1r/abgate_full.json', '']
+23:08:22 | INFO: Data are loaded, start creating Blender stuff
+23:08:22 | INFO: Blender create Mesh node abbess
+23:08:22 | INFO: glTF import finished in 0.49s
+23:08:22 | INFO: Data are loaded, start creating Blender stuff
+23:08:23 | INFO: glTF import finished in 0.52s
+23:08:23 | INFO: Data are loaded, start creating Blender stuff
+23:08:23 | INFO: Blender create Mesh node abbess_crozier
+23:08:23 | INFO: glTF import finished in 0.02s
+23:08:23 | INFO: Data are loaded, start creating Blender stuff
+23:08:23 | INFO: Blender create Mesh node abbess_bell
+23:08:23 | INFO: glTF import finished in 0.02s
+REGIONS skull+veil+wimple 16266, body r 26438 l 26683
+PROP crozier dense points 23956
+PROP bell dense points 12790
+CLIP abbess_baptism 115 fr | head crozier 0.221@0 bell 0.429@54 under8 0 | body crozier 0.085@92 bell 0.090@94 | floor crozier 0.311 bell 0.817 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=1 elbow.l=44 forearm_rise.l=0 hip_forward.l=22 hip_forward.r=35 knee.l=44 knee.r=47 shin_back.l=24 shin_back.r=20 wrist.r=19 wrist.l=18 shoulder_raise.r=88 shoulder_raise.l=55 forearm_roll.r=30 forearm_roll.l=0
+CLIP abbess_bell 109 fr | head crozier 0.221@0 bell 0.398@25 under8 0 | body crozier 0.110@28 bell 0.075@8 | floor crozier 0.606 bell 0.808 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=44 forearm_rise.l=3 hip_forward.l=21 hip_forward.r=24 knee.l=39 knee.r=36 shin_back.l=21 shin_back.r=16 wrist.r=18 wrist.l=18 shoulder_raise.r=27 shoulder_raise.l=139 forearm_roll.r=0 forearm_roll.l=0
+CLIP abbess_bellall 121 fr | head crozier 0.221@0 bell 0.434@0 under8 0 | body crozier 0.075@86 bell 0.269@120 | floor crozier 0.004 bell 1.114 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=44 forearm_rise.l=0 hip_forward.l=20 hip_forward.r=28 knee.l=43 knee.r=41 shin_back.l=23 shin_back.r=18 wrist.r=18 wrist.l=23 shoulder_raise.r=44 shoulder_raise.l=132 forearm_roll.r=27 forearm_roll.l=0
+CLIP abbess_death 145 fr | head crozier 0.145@5 bell 0.431@8 under8 0 | body crozier 0.133@77 bell 0.015@30 | floor crozier 0.004 bell 0.004 | past-cap frames 0 []
+  CAPS elbow.r=53 forearm_rise.r=5 elbow.l=48 forearm_rise.l=5 hip_forward.l=28 hip_forward.r=34 hip_back.l=2 hip_back.r=4 knee.l=52 knee.r=53 shin_back.l=30 shin_back.r=22 wrist.r=18 wrist.l=19 shoulder_raise.r=26 shoulder_raise.l=30 forearm_roll.r=9 forearm_roll.l=9
+CLIP abbess_flood 121 fr | head crozier 0.218@58 bell 0.433@113 under8 0 | body crozier 0.019@54 bell 0.235@109 | floor crozier 0.004 bell 1.031 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=2 elbow.l=46 forearm_rise.l=0 hip_forward.l=22 hip_forward.r=30 knee.l=45 knee.r=44 shin_back.l=24 shin_back.r=19 wrist.r=18 wrist.l=18 shoulder_raise.r=93 shoulder_raise.l=140 forearm_roll.r=30 forearm_roll.l=1
+CLIP abbess_hit 28 fr | head crozier 0.222@0 bell 0.434@0 under8 0 | body crozier 0.172@8 bell 0.269@0 | floor crozier 0.750 bell 1.118 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=44 forearm_rise.l=0 hip_forward.l=27 hip_forward.r=30 knee.l=40 knee.r=34 shin_back.l=16 shin_back.r=10 wrist.r=18 wrist.l=18 shoulder_raise.r=39 shoulder_raise.l=70 forearm_roll.r=15 forearm_roll.l=0
+CLIP abbess_hook 91 fr | head crozier 0.114@21 bell 0.398@43 under8 0 | body crozier 0.019@26 bell 0.084@37 | floor crozier 0.259 bell 0.805 | past-cap frames 25 ['elbow.r']
+  CAPS elbow.r=71 forearm_rise.r=0 elbow.l=44 forearm_rise.l=1 hip_forward.l=23 hip_forward.r=35 knee.l=44 knee.r=39 shin_back.l=23 shin_back.r=17 wrist.r=18 wrist.l=18 shoulder_raise.r=42 shoulder_raise.l=83 forearm_roll.r=1 forearm_roll.l=0
+CLIP abbess_idle 192 fr | head crozier 0.199@120 bell 0.423@120 under8 0 | body crozier 0.199@120 bell 0.245@84 | floor crozier 0.736 bell 1.099 | past-cap frames 0 []
+  CAPS elbow.r=50 forearm_rise.r=2 elbow.l=47 forearm_rise.l=5 hip_forward.l=14 hip_forward.r=20 knee.l=26 knee.r=25 shin_back.l=17 shin_back.r=11 wrist.r=18 wrist.l=18 shoulder_raise.r=25 shoulder_raise.l=32 forearm_roll.r=0 forearm_roll.l=0
+CLIP abbess_rise 97 fr | head crozier 0.228@96 bell 0.174@25 under8 0 | body crozier 0.228@96 bell 0.114@25 | floor crozier -1.646 bell -1.115 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=83 forearm_rise.l=28 hip_forward.l=20 hip_forward.r=25 knee.l=36 knee.r=35 shin_back.l=22 shin_back.r=16 wrist.r=19 wrist.l=18 shoulder_raise.r=87 shoulder_raise.l=70 forearm_roll.r=41 forearm_roll.l=0
+CLIP abbess_roar 133 fr | head crozier 0.221@0 bell 0.434@0 under8 0 | body crozier 0.221@0 bell 0.263@132 | floor crozier 0.595 bell 1.112 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=2 elbow.l=44 forearm_rise.l=3 hip_forward.l=16 hip_forward.r=23 knee.l=34 knee.r=32 shin_back.l=19 shin_back.r=14 wrist.r=18 wrist.l=18 shoulder_raise.r=108 shoulder_raise.l=109 forearm_roll.r=22 forearm_roll.l=0
+CLIP abbess_run 48 fr | head crozier 0.284@47 bell 0.419@0 under8 0 | body crozier 0.199@21 bell 0.190@43 | floor crozier 0.597 bell 0.963 | past-cap frames 0 []
+  CAPS elbow.r=44 forearm_rise.r=0 elbow.l=48 forearm_rise.l=2 hip_forward.l=34 hip_forward.r=34 hip_back.l=4 hip_back.r=4 knee.l=56 knee.r=56 shin_back.l=39 shin_back.r=39 wrist.r=18 wrist.l=18 shoulder_raise.r=26 shoulder_raise.l=26 forearm_roll.r=0 forearm_roll.l=0
+CLIP abbess_sink 97 fr | head crozier 0.221@0 bell 0.434@0 under8 0 | body crozier 0.118@14 bell 0.273@0 | floor crozier -2.154 bell -1.487 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=44 forearm_rise.l=0 hip_forward.l=26 hip_forward.r=34 knee.l=50 knee.r=50 shin_back.l=30 shin_back.r=21 wrist.r=18 wrist.l=18 shoulder_raise.r=53 shoulder_raise.l=53 forearm_roll.r=55 forearm_roll.l=0
+CLIP abbess_splash 79 fr | head crozier 0.221@0 bell 0.434@0 under8 0 | body crozier 0.148@32 bell 0.262@35 | floor crozier 0.457 bell 0.902 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=44 forearm_rise.l=2 hip_forward.l=25 hip_forward.r=30 knee.l=48 knee.r=46 shin_back.l=26 shin_back.r=21 wrist.r=19 wrist.l=18 shoulder_raise.r=103 shoulder_raise.l=70 forearm_roll.r=11 forearm_roll.l=0
+CLIP abbess_vespers 193 fr | head crozier 0.191@173 bell 0.200@69 under8 0 | body crozier 0.069@140 bell 0.091@119 | floor crozier 0.004 bell 1.125 | past-cap frames 0 []
+  CAPS elbow.r=49 forearm_rise.r=0 elbow.l=78 forearm_rise.l=25 hip_forward.l=16 hip_forward.r=23 knee.l=33 knee.r=31 shin_back.l=18 shin_back.r=13 wrist.r=18 wrist.l=18 shoulder_raise.r=30 shoulder_raise.l=28 forearm_roll.r=25 forearm_roll.l=2
+CLIP abbess_walk 78 fr | head crozier 0.216@50 bell 0.419@0 under8 0 | body crozier 0.208@32 bell 0.229@74 | floor crozier 0.687 bell 1.058 | past-cap frames 0 []
+  CAPS elbow.r=51 forearm_rise.r=1 elbow.l=48 forearm_rise.l=1 hip_forward.l=34 hip_forward.r=34 hip_back.l=5 hip_back.r=5 knee.l=46 knee.r=46 shin_back.l=30 shin_back.r=30 wrist.r=18 wrist.l=18 shoulder_raise.r=24 shoulder_raise.l=30 forearm_roll.r=0 forearm_roll.l=0
+DONE C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/abbess_b/k1r/abgate_full.json
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
