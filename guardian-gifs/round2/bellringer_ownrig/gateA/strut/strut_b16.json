@@ -1,0 +1,221 @@
+{
+ "rope|yaw+0": {
+  "max_len": 0.294,
+  "over": [
+   [
+    "spring_chain_ra_1__swing_side_25__on_the_hang_",
+    0.294
+   ]
+  ],
+  "pose": "spring_chain_ra_1__swing_side_25__on_the_hang_"
+ },
+ "rags|yaw+0": {
+  "max_len": 0.036,
+  "over": [],
+  "pose": "rest"
+ },
+ "robe|yaw+0": {
+  "max_len": 0.18,
+  "over": [],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "rope|yaw+45": {
+  "max_len": 0.28,
+  "over": [
+   [
+    "spring_chain_ra_1__swing_fwd_30__on_the_hang_",
+    0.28
+   ],
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.263
+   ],
+   [
+    "zz_gait__run__left_thigh_30_knee_90__passing_",
+    0.261
+   ]
+  ],
+  "pose": "spring_chain_ra_1__swing_fwd_30__on_the_hang_"
+ },
+ "rags|yaw+45": {
+  "max_len": 0.039,
+  "over": [],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "robe|yaw+45": {
+  "max_len": 0.316,
+  "over": [
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.316
+   ]
+  ],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "rope|yaw-45": {
+  "max_len": 0.445,
+  "over": [
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.445
+   ],
+   [
+    "zz_gait__run__right_thigh_30_knee_90__passing_",
+    0.318
+   ]
+  ],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "rags|yaw-45": {
+  "max_len": 0.052,
+  "over": [],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "robe|yaw-45": {
+  "max_len": 0.15,
+  "over": [],
+  "pose": "upperleg.r__out_25"
+ },
+ "rope|yaw+70": {
+  "max_len": 0.298,
+  "over": [
+   [
+    "spring_chain_ra_1__swing_fwd_30__on_the_hang_",
+    0.28
+   ],
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.285
+   ],
+   [
+    "zz_gait__run__left_thigh_30_knee_90__passing_",
+    0.298
+   ]
+  ],
+  "pose": "zz_gait__run__left_thigh_30_knee_90__passing_"
+ },
+ "rags|yaw+70": {
+  "max_len": 0.039,
+  "over": [],
+  "pose": "zz_weapon__walk_contact_L__sword_ready"
+ },
+ "robe|yaw+70": {
+  "max_len": 0.351,
+  "over": [
+   [
+    "upperleg.l__fwd_30",
+    0.345
+   ],
+   [
+    "upperleg.l__fwd_45",
+    0.351
+   ],
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.345
+   ],
+   [
+    "zz_gait__walk_contact__left_leg_fwd_25",
+    0.311
+   ],
+   [
+    "zz_weapon__walk_contact_L__sword_ready",
+    0.311
+   ]
+  ],
+  "pose": "upperleg.l__fwd_45"
+ },
+ "rope|yaw-70": {
+  "max_len": 0.434,
+  "over": [
+   [
+    "spring_belt_1_1__sway_fwd_45__on_the_hang_",
+    0.251
+   ],
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.434
+   ],
+   [
+    "zz_gait__run__right_thigh_30_knee_90__passing_",
+    0.344
+   ]
+  ],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "rags|yaw-70": {
+  "max_len": 0.051,
+  "over": [],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "robe|yaw-70": {
+  "max_len": 0.172,
+  "over": [],
+  "pose": "zz_gait__run__left_thigh_30_knee_90__passing_"
+ },
+ "rope|yaw+90": {
+  "max_len": 0.273,
+  "over": [
+   [
+    "spring_belt_1_1__sway_fwd_45__on_the_hang_",
+    0.273
+   ]
+  ],
+  "pose": "spring_belt_1_1__sway_fwd_45__on_the_hang_"
+ },
+ "rags|yaw+90": {
+  "max_len": 0.06,
+  "over": [],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "robe|yaw+90": {
+  "max_len": 0.34,
+  "over": [
+   [
+    "upperleg.l__fwd_30",
+    0.301
+   ],
+   [
+    "upperleg.l__fwd_45",
+    0.301
+   ],
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.34
+   ],
+   [
+    "zz_gait__walk_contact__left_leg_fwd_25",
+    0.264
+   ],
+   [
+    "zz_weapon__walk_contact_L__sword_ready",
+    0.264
+   ]
+  ],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "rope|yaw-90": {
+  "max_len": 0.344,
+  "over": [
+   [
+    "spring_belt_1_1__sway_fwd_45__on_the_hang_",
+    0.296
+   ],
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.344
+   ]
+  ],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "rags|yaw-90": {
+  "max_len": 0.067,
+  "over": [],
+  "pose": "zz_gait__walk_contact__right_leg_fwd_25"
+ },
+ "robe|yaw-90": {
+  "max_len": 0.13,
+  "over": [],
+  "pose": "upperleg.l__twist__25"
+ }
+}
