@@ -1,0 +1,41 @@
+{
+ "note": "Gust: +0.40 and +0.70 show only the red cone telegraph on the floor while Aria winds up; at +0.85 a tight fan of rose streaks bursts from her feet toward the hero over a wine-dust puff; at +0.95 the fan has spread wide and long, with the puff smearing into a soft blurred mass; at +1.05 the streaks have become thin curved arc wisps; at +1.15 only faint thin lines remain; by +1.30 it is fully gone (+1.60 is a reset frame). At +0.85 the straight, tapered streaks read slightly as thorns or needles; from +0.95 on they read as wind. Mirror: +0.30 Aria stands alone; at +0.60 rose petals begin to swirl over her body; at +0.85 and +1.00 three figures stand on rose floor rings that widen, with petal bursts on the copies and a rose streak marking her slip; at +1.20 the middle copy dissolves into petals as its ring shrinks; at +1.40 it is gone into a petal plume and ring, while the lower copy breaks into blue-violet shards; at +1.60 and +1.80, after the cut, upright petal columns drift and thin out where copies stood. The palette stays rose over wine and is not white or lit, except for the violet shard break.",
+ "reviewer": "vfx-review subagent (independent)",
+ "camera": "floor 1 zoom 8",
+ "effects": {
+  "gust": {
+   "score": 22,
+   "criteria": {
+    "read": 2,
+    "timing": 3,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 3,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 3
+   },
+   "worst": "read at +0.85 s: the first lit frame is a cluster of straight, sharply tapered rose spikes from her feet, which reads briefly as thorns or needles before it opens into wind at +0.95.",
+   "fix": "From +0.80 to +0.90, bend each streak into a slight curve along the cone, with a soft, wider tail, and start it with less length (about 60%) so it reads as air curling outward rather than as rigid spikes.",
+   "verdict": "ship"
+  },
+  "mirror": {
+   "score": 20,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 3,
+    "motion": 2,
+    "placement": 2,
+    "tail": 2,
+    "identity": 3,
+    "coherence": 2
+   },
+   "worst": "coherence at +1.40 s: the lower copy breaks into blue-violet angular shards, a different colour and shape language from the rose petals everywhere else; the remains at +1.60 to +1.80 also hang as upright petal columns that do not settle.",
+   "fix": "Recolour the copy-break shards at +1.40 to the rose and wine petal palette (or swap them for the petal burst), and from +1.50 onward let the leftover petals fall and spread to the floor instead of hanging as a vertical column.",
+   "verdict": "ship"
+  }
+ }
+}

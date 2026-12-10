@@ -1,41 +1,109 @@
 {
- "note": "Gust: +0.40 and +0.70 show only the red cone telegraph on the floor while Aria winds up; at +0.85 a tight fan of rose streaks bursts from her feet toward the hero over a wine-dust puff; at +0.95 the fan has spread wide and long, with the puff smearing into a soft blurred mass; at +1.05 the streaks have become thin curved arc wisps; at +1.15 only faint thin lines remain; by +1.30 it is fully gone (+1.60 is a reset frame). At +0.85 the straight, tapered streaks read slightly as thorns or needles; from +0.95 on they read as wind. Mirror: +0.30 Aria stands alone; at +0.60 rose petals begin to swirl over her body; at +0.85 and +1.00 three figures stand on rose floor rings that widen, with petal bursts on the copies and a rose streak marking her slip; at +1.20 the middle copy dissolves into petals as its ring shrinks; at +1.40 it is gone into a petal plume and ring, while the lower copy breaks into blue-violet shards; at +1.60 and +1.80, after the cut, upright petal columns drift and thin out where copies stood. The palette stays rose over wine and is not white or lit, except for the violet shard break.",
+ "note": "Tail: a translucent red 110-degree telegraph cone (0.50-0.60) gives way to a short rose swipe and a soft rose disc on her right side (0.65-0.80), then a dark wine scorch that is still fading at 1.10. The cone promises a 3.8 m arc, but the visible sweep covers only a small patch beside her right hip, and almost no secondary sparks fly. Claws: three parallel rake marks cross the hero at 0.50 and again at 0.80-0.90, with a rose ring under him and the hero's hit tint, and they fade along the stroke by 1.00. This is the clearest read of the five, but the rake strokes look nearly white at 0.50 and 0.80, which breaks the never-white rule. Kiss: small pink blobs leave her hand at 0.80 and the hero is already hit-tinted at that frame, so the flight is barely seen. No tapered ribbon trail is visible on any bolt, missed bolts drift off the left edge (1.00-1.40), and the hung hearts read as a dark wine tuft or crest merged with the hero's helmet (1.10-1.60), not as distinct rose hearts. Heartbreak: the heart cluster over the hero (0.60) gives way to a strong rose ring with a wine edge at 0.90 and pink heart-shard petals scattering widely, some landing on Aria. The ring has thinned by 1.20 and is gone by 1.35. The crack-in-two is not readable at this scale, and the 2.00/3.00 frames have a different camera framing, so the 3 s wine scorch could not be confirmed. Death: no light flash (correct). Rose-black smoke clings to her body and wings (0.20-0.90), and pale near-white sparks rise off her (1.30-1.80) as she falls, but small solid red cubes sit at her feet at 0.20 and a saturated blood-red pool spreads from 0.50 on. Her body ends up draped across the hero's tile, inside the room. The VFX is fully gone by 2.40, and 2.40-3.60 is static.",
  "reviewer": "vfx-review subagent (independent)",
  "camera": "floor 1 zoom 8",
  "effects": {
-  "gust": {
-   "score": 22,
-   "criteria": {
-    "read": 2,
-    "timing": 3,
-    "layering": 2,
-    "shape_change": 3,
-    "motion": 2,
-    "placement": 3,
-    "tail": 2,
-    "identity": 2,
-    "coherence": 3
-   },
-   "worst": "read at +0.85 s: the first lit frame is a cluster of straight, sharply tapered rose spikes from her feet, which reads briefly as thorns or needles before it opens into wind at +0.95.",
-   "fix": "From +0.80 to +0.90, bend each streak into a slight curve along the cone, with a soft, wider tail, and start it with less length (about 60%) so it reads as air curling outward rather than as rigid spikes.",
-   "verdict": "ship"
-  },
-  "mirror": {
-   "score": 20,
+  "tail": {
+   "score": 17,
    "criteria": {
     "read": 2,
     "timing": 2,
     "layering": 2,
-    "shape_change": 3,
+    "shape_change": 2,
+    "motion": 1,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "0.65-0.75: the visible sweep is a short swipe beside her right hip, far smaller than the 110-degree, 3.8 m telegraph, with almost no secondary particles",
+   "fix": "Make the sweep ribbon span the full telegraph arc from 0.60 to 0.70, following the spade, and spawn 6-10 rose sparks along its leading edge that burst out and then slow by 0.85.",
+   "verdict": "revise"
+  },
+  "claws": {
+   "score": 18,
+   "criteria": {
+    "read": 3,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 1,
+    "placement": 2,
+    "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "0.50 and 0.80: rake strokes read nearly white and no sparks come off the hit (motion)",
+   "fix": "Tint the rake core to light rose (not white) and add a small burst of 4-6 rose flecks at each contact (0.50, 0.80) that fly out along the stroke and then slow.",
+   "verdict": "ship"
+  },
+  "kiss": {
+   "score": 15,
+   "criteria": {
+    "read": 2,
+    "timing": 1,
+    "layering": 1,
+    "shape_change": 1,
     "motion": 2,
     "placement": 2,
     "tail": 2,
+    "identity": 2,
+    "coherence": 2
+   },
+   "worst": "1.10-1.60: the hung hearts read as a dark wine tuft on the hero's helmet, and from 0.80 the bolts show no ribbon trail and hit almost instantly",
+   "fix": "Give each hung heart a light-rose core with a thin wine edge, space them in a small arc above the hero's head (not overlapping the helmet), and add a visible 0.6 m tapered rose ribbon behind each bolt from 0.70 to impact.",
+   "verdict": "revise"
+  },
+  "heartbreak": {
+   "score": 18,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 2,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 2,
+    "tail": 1,
     "identity": 3,
     "coherence": 2
    },
-   "worst": "coherence at +1.40 s: the lower copy breaks into blue-violet angular shards, a different colour and shape language from the rose petals everywhere else; the remains at +1.60 to +1.80 also hang as upright petal columns that do not settle.",
-   "fix": "Recolour the copy-break shards at +1.40 to the rose and wine petal palette (or swap them for the petal burst), and from +1.50 onward let the leftover petals fall and spread to the floor instead of hanging as a vertical column.",
+   "worst": "1.35-3.00: the ring is gone by 1.35 and no wine scorch is visible on the floor afterwards (2.00/3.00 framing shifted, so it could not be confirmed)",
+   "fix": "Keep a dark wine ground decal under the hero's spot from 0.90, at about 60 percent opacity through 1.50, fading out linearly by 3.90 so it reads in the last third.",
    "verdict": "ship"
+  },
+  "death": {
+   "score": 14,
+   "criteria": {
+    "read": 2,
+    "timing": 2,
+    "layering": 1,
+    "shape_change": 2,
+    "motion": 2,
+    "placement": 1,
+    "tail": 1,
+    "identity": 2,
+    "coherence": 1
+   },
+   "worst": "0.20-3.60: small solid red cubes at her feet (0.20) and a saturated blood-red pool (0.50 on) clash with the rose palette, while the sparks at 1.30-1.80 look near-white",
+   "fix": "Remove the red cube chunks, recolour the ground pool to a soft wine scorch that fades by 3.60, and tint the rising sparks dim rose instead of near-white.",
+   "verdict": "revise"
+  }
+ },
+ "round": "fable fixes (2026-12-10), third independent pass",
+ "earlier_passes": {
+  "pass1": {
+   "tail": 17,
+   "claws": 18,
+   "kiss": 18,
+   "heartbreak": 20,
+   "death": 14
+  },
+  "pass2": {
+   "tail": 14,
+   "claws": 16,
+   "kiss": 15,
+   "heartbreak": 16,
+   "death": 16
   }
  }
 }

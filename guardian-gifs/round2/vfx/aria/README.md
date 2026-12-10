@@ -70,6 +70,45 @@ Illusions: they play her own clips, so they also fired her clip foley and voice 
   - seal-break (shared code, first_guardian.gd "sealbreak", only lazarus_chained uses it): its bolts flew at 2.2 m (an extra +1.0 m on top of Projectile's +1.2); they now fly at 1.2 m, chest height. Hit rates below.
 - Staging (takes only, no gameplay change): `--ill_life=S` (guardian_fight only) makes her copies last S s, so round 6's takes (0.4 s) show them break; the `--clear` cut between moves now breaks her copies (they dissolve) instead of deleting them. STAGE=1 runs two kiss casts from 8 m at a standing hero right before heartbreak, (round 4 also passed `--memory=120`: her hearts were kept by the wall clock, which a --write-movie take outruns; round 5's game-time memory makes that unnecessary). Now the hung hearts and their crack are on screen.
 
+## Fable fixes (2026-12-10, the independent Fable check of round 6 returned FIX)
+
+Times are the round-6 showcase's.
+
+1. **Her corpse went through the wall (blocker, 30.6-33.1 s).** She died against a wall; her body sank into it and a pale hand stuck out of its far face; red gore cubes fell into the dark outside. Fixed in game, for **every mob** (shared code, enemy.gd / hit_react.gd / effects.gd): at death, `Enemy.corpse_clearance()` works out where each bone lies at the end of the mob's own death clip (from the clip's tracks, once per mob and clip) and feels for walls with level rays (FloorClip.MASK); a body that would lie in or past a wall slides clear of it over its first 0.3 s (through move_and_slide, so never through another wall), the killing blow can no longer carry it back, and HitReact.fall's turn (it falls away from the blow) refits it for the new facing. Its death gore (Effects.debris) is thrown off the nearest walls (`Effects.wall_away`), never over them. The showcase is recut with her death mid-room, the hero hidden.
+2. **Tail crescent read as a scythe blade (9.70-10.30 s).** The still, hard-edged crescent ~2 m out is gone. The tail's sweep rides the spade: its own trail (AriaFx.TailTrail, a band 0.62 m down the tail, 0.25 s, fading from its tail to the spade, feathered) and, since her wings hide most of that, a soft see-through rose crescent at the spade's own reach whose head follows the spade's bearing (AriaFx.TailSweep) and is gone 0.22 s after the lash; rose sparks fly off the spade; the bite (a smaller Impact and scorch) lands where the spade's reach ends, not round her body.
+3. **Hit and Impact discs had a thick dark rim.** Their deep-wine backing and ring (RIM 58/9/34 at alpha 200-225) are lifted to wine-rose (132/40/88 and 112/30/72 at 115-120), smaller and fainter, as Whirl and Bloom were in round 6; their wine sparks likewise.
+4. **Kiss trails were beaded dark dots that lingered ~0.4 s.** VFX_Aria_Kiss drops its wine-smoke and spark trails (its wine haze lifted too); the game draws one smooth tapered ribbon behind each kiss (AriaFx.KissRibbon: rose middle, lighter wine sides, feathered, blended), 0.2 s long.
+5. **Scorch did not read (alpha at most 0.34).** Now about 0.68 at its middle with a wider, darker wine-black core and a darker rim, held to 1.8 s and gone at 3 s.
+6. **Death flash was a light (pale lilac floor patch, 29.15-29.75 s).** Her death_glow gives only the sparks' colour; Miniboss._die skips the light flash when a look gives no light colour (shared code, no change for any other Guardian). Her rose smoke and sparks stay; three rose sparkle bursts rise off her as she falls (0.1, 0.6, 1.2 s) and her sparks are a touch lighter.
+7. **Claw rakes hung ~0.6 s and stacked (16.0-16.7 s).** Gone 0.22 s after drawn (a rose core, lighter only while fresh, not near-cream), fading along the stroke (MalakarMarks.Sweep has per-instance hold/fade now; Malakar's own keep HOLD/FADE).
+
+Minor: the tail crack is 7 dB (whoosh) and 6 dB (hit) louder and the masquerade's cast 6 dB louder; heartbreak shards are her rose, not near-cream, and fly out, keep drifting and fall to the floor (they hung still at +1.1-1.5 s); the kiss/heartbreak takes stand the hero at 5 m (was 8 m: behind the bookshelf at floor 1); the showcase cuts out the stock pale washes (whole-frame brightness spikes that come and go, found by `wash.py`); her tail's pale rod at the hip in the heartbreak cast pose is left (a pose fault, not cheap here). The stock red telegraph cones are untouched (shared).
+
+Tests (tests/run_tests.gd vfx_aria): a mob killed by a wall at the facing that lays it deepest lies with every bone inside the room and its gore thrown off the wall; her death adds no light; the tail draws no still crescent, its trail lives TAIL_LIFE; the rakes go in RAKE_SECS; the kiss ribbon is blended and no older than 0.2 s, and her kiss effect has no smoke trail.
+
+**Other Guardians (shared code).** What changed for Isaac, Evelyn (and Judged), Lilith, Malakar, Lazarus (and Chained), Ravus and every other mob:
+- enemy.gd: a body whose death pose would lie in or past a wall slides clear of it over its first 0.3 s and is not carried back by the blow; its blood pool and death gore are placed where it comes to rest, and the gore is thrown off the nearest walls (within 3 m) instead of evenly. In the open (no wall within reach of its pose) nothing changes. Visible only for a death next to a wall.
+- hit_react.gd: the killing blow's turn refits the body for its new facing (the same rule; nothing else).
+- effects.gd: adds `Effects.wall_away` (used only by the above).
+- miniboss.gd: the death light flash is skipped only when a look gives no light colour; every other Guardian gives one, so no change for them.
+- malakar_marks.gd: Sweep's hold and fade became per-instance, defaulting to HOLD and FADE: Malakar's marks are unchanged.
+- main.gd: a staging scenario only (`--scenario=corpse_wall`), never run in play.
+`final_stills/shared_<guardian>_before_after.jpg`: each Guardian killed by a wall of floor 1's largest room at zoom 8, turned the way its death clip lies deepest into the wall; BEFORE is the old fall (the same build with `CORPSE_CLEAR=0`, which is 386d57b's corpse and gore), AFTER the fix. At that facing every one of them fell through the wall before; each now lies in the room (slid 1.8-4.2 m clear).
+
+Independent review (review_scores.json, a fresh vfx-review subagent each pass, floor 1 zoom 8, out of 27, 18 to ship): three passes, the code changed between them (pass 1 before the spade crescent and death sparkles; pass 2 before the smaller bite, longer scorch, falling shards and quicker rakes).
+
+| effect | pass 1 | pass 2 | final | its worst note (final) |
+|---|---|---|---|---|
+| tail | 17 | 14 | **17** | the sweep covers a patch at her hip, smaller than the 110-degree warning |
+| claws | 18 | 16 | **18** | rake strokes near white at their first frame |
+| kiss | 18 | 15 | **15** | the hung hearts read as a tuft on the hero's head (gameplay hearts, unchanged); trails hard to see |
+| heartbreak | 20 | 16 | **18** | the scorch could not be confirmed after 1.35 s (the camera moved) |
+| death | 14 | 16 | **14** | the stock red gore cubes and blood pool clash with her rose |
+
+Not reached: tail, kiss and death stay under 18. Their remaining notes are mostly stock or gameplay pieces (the shared gore cubes and blood pool, the hung hearts), which the Fable check did not ask to change.
+
+Tests: the 26 Guardian groups with `--retries 0` pass (799 checks, no SCRIPT ERROR or Parse Error).
+
 ## Independent review (information only; the final judge is by eye at zoom 8)
 
 Round 6: a fresh vfx-review subagent with no authoring context scored gust and mirror from floor 1 zoom 8 frames of the
@@ -137,12 +176,12 @@ Her run (clips B3): the trailing wing finger that read as a pole is fixed; befor
 
 ## Files
 
-Recorded 2026-12-10 at seed 11; BEFORE = ARIA_FX=0 (her old look, bolts at 2.4 m), AFTER = her round-6 look, staged (STAGE=1: two kisses land before heartbreak; `--ill_life=0.4`: her copies last 0.4 s so they are seen to dissolve; no `--memory`).
+Recorded 2026-12-10 at seed 11 (Fable fixes); BEFORE = ARIA_FX=0 (her old look, bolts at 2.4 m), AFTER = her Fable-fix look, staged (STAGE=1: two kisses from 5 m land before heartbreak; `--ill_life=0.4`; her death mid-room after a regroup).
 
-- `aria_before_after_phone.mp4` (13.8 MB, with sound, round 6): each move before then after, floor 1 then floor 7, zoom 8.
-- `aria_showcase.mp4` (10.2 MB, with sound, round 6): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, the hearts hung then cracked, her death; `aria_showcase_contact.jpg` its contact sheet.
-- `clips/aria_<move>_<floor>_<zoom>.mp4`: per-move before|after side by side (the after take's sound), floor1_zoom8, floor7_zoom12, floor7_zoom8 (24 clips). Round 6 recut gust, mirror and masquerade (about 1.5-2.5 MB each); charm, heartbreak and kiss are round 5's, tail and claws round 4's.
+- `aria_before_after_phone.mp4` (13.6 MB, with sound): each move before then after, floor 1 then floor 7, zoom 8.
+- `aria_showcase.mp4` (10.2 MB, with sound): floor 7 zoom 8, hero hidden except for kiss and heartbreak, opening on her alone, every move, her death mid-room; the stock pale washes cut out; `aria_showcase_contact.jpg` its contact sheet.
+- `clips/aria_<move>_<floor>_<zoom>.mp4`: per-move before|after side by side (the after take's sound), floor1_zoom8, floor7_zoom12, floor7_zoom8 (24 clips, all recut).
+- `final_stills/`: `run_strut_before_after.jpg`, `bolt_height_before_after.jpg`, `gust_before_after.jpg` (at the game camera), and `shared_<guardian>_before_after.jpg` (8: the corpse fix on the other Guardians).
 - `aria_heartbreak_hearts_hung_z5.jpg`: in game, zoom 5 mid close-up, heartbreak +0.3 s with the hearts hung over the hero (round 4).
-- `aria_<gust|charm|mirror|heartbreak>_sheet_r4_r5_f1z8.jpg`: at the game camera, round 4 (top) and round 5 (bottom); heartbreak's shows the ring kept off the wall.
-- `aria_<gust|mirror>_sheet_r5_r6_f1z8.jpg`: at the game camera, round 5 (top) and round 6 (bottom); mirror's round-6 row is at +0.30-1.40 s, where the copies dissolve (its round-5 row runs to +2.40 s).
-- `review_scores.json` (round 6), `review_scores_r5.json`, `review_scores_r4.json`, `review_scores_r3.json`: the independent reviews.
+- `aria_<gust|charm|mirror|heartbreak>_sheet_r4_r5_f1z8.jpg`, `aria_<gust|mirror>_sheet_r5_r6_f1z8.jpg`: earlier rounds' sheets at the game camera.
+- `review_scores.json` (Fable fixes, with the earlier passes), `review_scores_r6.json`, `review_scores_r5.json`, `review_scores_r4.json`, `review_scores_r3.json`: the independent reviews.
