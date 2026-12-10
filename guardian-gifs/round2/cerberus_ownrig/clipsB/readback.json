@@ -1,0 +1,825 @@
+{
+ "cerberus_idle": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 97,
+   "fl": 1,
+   "hr": 178,
+   "fr": 1
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 11.0,
+   "l": 9.0,
+   "r": 8.0
+  },
+  "spring_moved": {
+   "collarchain_l": 2.75,
+   "collarchain_m": 3.07,
+   "hair_manef": 2.49,
+   "collarchain_r": 2.77,
+   "hair_maneb": 2.5,
+   "tail": 5.88
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 180
+ },
+ "cerberus_walk": {
+  "slide": {
+   "hl": 0.9,
+   "fl": 0.39,
+   "hr": 0.0,
+   "fr": 0.01
+  },
+  "slide_at": {
+   "hl": 57,
+   "hr": 15,
+   "fr": 64,
+   "fl": 55
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 6.99,
+   "l": 7.0,
+   "r": 7.0
+  },
+  "spring_moved": {
+   "collarchain_l": 5.25,
+   "collarchain_m": 6.86,
+   "hair_manef": 7.78,
+   "collarchain_r": 4.68,
+   "hair_maneb": 7.82,
+   "tail": 13.9
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 84
+ },
+ "cerberus_run": {
+  "slide": {
+   "hl": 0.02,
+   "fl": 4.03,
+   "hr": 0.01,
+   "fr": 0.32
+  },
+  "slide_at": {
+   "hl": 11,
+   "hr": 14,
+   "fl": 8,
+   "fr": 31
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 19.59,
+   "l": 19.55,
+   "r": 19.6
+  },
+  "spring_moved": {
+   "collarchain_l": 16.63,
+   "collarchain_m": 19.69,
+   "hair_manef": 18.42,
+   "collarchain_r": 11.71,
+   "hair_maneb": 17.6,
+   "tail": 14.38
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.03,
+   "hr": -0.0,
+   "fr": 0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 36
+ },
+ "cerberus_lap": {
+  "slide": {
+   "hl": 0.02,
+   "fl": 5.19,
+   "hr": 1.13,
+   "fr": 0.41
+  },
+  "slide_at": {
+   "hl": 10,
+   "hr": 14,
+   "fl": 7,
+   "fr": 22
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 33.58,
+   "l": 33.6,
+   "r": 33.59
+  },
+  "spring_moved": {
+   "collarchain_l": 21.07,
+   "collarchain_m": 25.3,
+   "hair_manef": 19.48,
+   "collarchain_r": 16.48,
+   "hair_maneb": 17.34,
+   "tail": 12.28
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.03,
+   "hr": -0.0,
+   "fr": 0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 30
+ },
+ "cerberus_rush": {
+  "slide": {
+   "hl": 0.06,
+   "fl": 3.64,
+   "hr": 0.16,
+   "fr": 0.98
+  },
+  "slide_at": {
+   "hl": 11,
+   "hr": 15,
+   "fl": 8,
+   "fr": 31
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 25.18,
+   "l": 25.14,
+   "r": 25.2
+  },
+  "spring_moved": {
+   "collarchain_l": 14.9,
+   "collarchain_m": 18.89,
+   "hair_manef": 19.53,
+   "collarchain_r": 12.29,
+   "hair_maneb": 17.58,
+   "tail": 14.34
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.04,
+   "hr": -0.0,
+   "fr": 0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 36
+ },
+ "cerberus_snap": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.01
+  },
+  "slide_at": {
+   "hl": 31,
+   "fl": 25,
+   "hr": 31,
+   "fr": 25
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 34.5,
+   "l": 15.91,
+   "r": 13.95
+  },
+  "spring_moved": {
+   "collarchain_l": 23.1,
+   "collarchain_m": 39.05,
+   "hair_manef": 16.29,
+   "collarchain_r": 22.37,
+   "hair_maneb": 8.74,
+   "tail": 16.19
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 67
+ },
+ "cerberus_breath": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 2.04,
+   "hr": 0.0,
+   "fr": 0.13
+  },
+  "slide_at": {
+   "hl": 39,
+   "fl": 37,
+   "hr": 38,
+   "fr": 14
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 10.0,
+   "l": 34.48,
+   "r": 6.0
+  },
+  "spring_moved": {
+   "collarchain_l": 20.71,
+   "collarchain_m": 13.53,
+   "hair_manef": 14.4,
+   "collarchain_r": 9.98,
+   "hair_maneb": 10.98,
+   "tail": 9.53
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 97
+ },
+ "cerberus_howl": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.17,
+   "hr": 0.0,
+   "fr": 0.16
+  },
+  "slide_at": {
+   "hl": 44,
+   "fl": 95,
+   "hr": 43,
+   "fr": 50
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 24.0,
+   "l": 20.0,
+   "r": 34.5
+  },
+  "spring_moved": {
+   "collarchain_l": 5.64,
+   "collarchain_m": 9.88,
+   "hair_manef": 16.87,
+   "collarchain_r": 7.77,
+   "hair_maneb": 9.82,
+   "tail": 28.75
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 121
+ },
+ "cerberus_roar": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 112,
+   "fl": 13,
+   "hr": 14,
+   "fr": 135
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 34.5,
+   "l": 34.5,
+   "r": 34.5
+  },
+  "spring_moved": {
+   "collarchain_l": 8.47,
+   "collarchain_m": 11.88,
+   "hair_manef": 10.99,
+   "collarchain_r": 7.93,
+   "hair_maneb": 7.33,
+   "tail": 13.55
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 145
+ },
+ "cerberus_maul": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.01,
+   "hr": 0.0,
+   "fr": 1.87
+  },
+  "slide_at": {
+   "hl": 30,
+   "fl": 32,
+   "hr": 30,
+   "fr": 32
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 29.99,
+   "l": 19.98,
+   "r": 15.99
+  },
+  "spring_moved": {
+   "collarchain_l": 30.62,
+   "collarchain_m": 20.5,
+   "hair_manef": 12.99,
+   "collarchain_r": 15.81,
+   "hair_maneb": 8.91,
+   "tail": 16.68
+  },
+  "paw_low": {
+   "hl": 0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 79
+ },
+ "cerberus_pounce": {
+  "slide": {
+   "hl": 1.96,
+   "fl": 6.0,
+   "hr": 1.96,
+   "fr": 6.0
+  },
+  "slide_at": {
+   "hl": 44,
+   "fl": 43,
+   "hr": 44,
+   "fr": 43
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 34.5,
+   "l": 34.44,
+   "r": 34.44
+  },
+  "spring_moved": {
+   "collarchain_l": 13.93,
+   "collarchain_m": 19.02,
+   "hair_manef": 17.27,
+   "collarchain_r": 12.38,
+   "hair_maneb": 12.55,
+   "tail": 24.93
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 109
+ },
+ "cerberus_leap": {
+  "slide": {
+   "hl": 1.96,
+   "fl": 6.0,
+   "hr": 1.96,
+   "fr": 6.0
+  },
+  "slide_at": {
+   "hl": 26,
+   "fl": 25,
+   "hr": 26,
+   "fr": 25
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 31.52,
+   "l": 25.58,
+   "r": 23.53
+  },
+  "spring_moved": {
+   "collarchain_l": 10.45,
+   "collarchain_m": 14.28,
+   "hair_manef": 4.84,
+   "collarchain_r": 8.74,
+   "hair_maneb": 7.01,
+   "tail": 25.38
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 34
+ },
+ "cerberus_air": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {},
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 34.5,
+   "l": 30.94,
+   "r": 30.98
+  },
+  "spring_moved": {
+   "collarchain_l": 2.27,
+   "collarchain_m": 1.21,
+   "hair_manef": 2.14,
+   "collarchain_r": 1.26,
+   "hair_maneb": 2.7,
+   "tail": 2.51
+  },
+  "paw_low": {
+   "hl": 0.2,
+   "fl": 0.49,
+   "hr": 0.2,
+   "fr": 0.5
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 24
+ },
+ "cerberus_land": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 7,
+   "fl": 7,
+   "hr": 7,
+   "fr": 7
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 34.5,
+   "l": 34.44,
+   "r": 34.45
+  },
+  "spring_moved": {
+   "collarchain_l": 14.13,
+   "collarchain_m": 21.13,
+   "hair_manef": 17.35,
+   "collarchain_r": 12.93,
+   "hair_maneb": 12.1,
+   "tail": 19.72
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 47
+ },
+ "cerberus_three": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 31,
+   "fl": 34,
+   "hr": 31,
+   "fr": 34
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 30.0,
+   "l": 30.0,
+   "r": 30.0
+  },
+  "spring_moved": {
+   "collarchain_l": 21.01,
+   "collarchain_m": 44.15,
+   "hair_manef": 19.81,
+   "collarchain_r": 19.16,
+   "hair_maneb": 11.96,
+   "tail": 15.02
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 85
+ },
+ "cerberus_hit": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 13,
+   "fl": 3,
+   "hr": 13,
+   "fr": 2
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 21.88,
+   "l": 23.73,
+   "r": 25.92
+  },
+  "spring_moved": {
+   "collarchain_l": 8.35,
+   "collarchain_m": 13.24,
+   "hair_manef": 18.98,
+   "collarchain_r": 6.56,
+   "hair_maneb": 13.0,
+   "tail": 10.98
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 37
+ },
+ "cerberus_brace": {
+  "slide": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "slide_at": {
+   "hl": 1,
+   "fl": 1,
+   "hr": 1,
+   "fr": 1
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 16.97,
+   "l": 16.96,
+   "r": 16.99
+  },
+  "spring_moved": {
+   "collarchain_l": 9.04,
+   "collarchain_m": 15.41,
+   "hair_manef": 2.76,
+   "collarchain_r": 7.71,
+   "hair_maneb": 2.65,
+   "tail": 1.17
+  },
+  "paw_low": {
+   "hl": -0.0,
+   "fl": -0.0,
+   "hr": -0.0,
+   "fr": -0.0
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 60
+ },
+ "cerberus_death": {
+  "slide": {
+   "hl": 2.74,
+   "fl": 2.31,
+   "hr": 4.2,
+   "fr": 2.15
+  },
+  "slide_at": {
+   "hl": 34,
+   "fl": 36,
+   "hr": 43,
+   "fr": 37
+  },
+  "pen": {
+   "m": 0.0,
+   "l": 0.0,
+   "r": 0.0
+  },
+  "pen_at": {},
+  "jaw": {
+   "m": 26.0,
+   "l": 20.0,
+   "r": 24.0
+  },
+  "spring_moved": {
+   "collarchain_l": 9.24,
+   "collarchain_m": 16.03,
+   "hair_manef": 18.05,
+   "collarchain_r": 6.84,
+   "hair_maneb": 15.87,
+   "tail": 21.11
+  },
+  "paw_low": {
+   "hl": -0.12,
+   "fl": -0.21,
+   "hr": -0.01,
+   "fr": -0.09
+  },
+  "paw_float": {
+   "hl": 0.0,
+   "fl": 0.0,
+   "hr": 0.0,
+   "fr": 0.0
+  },
+  "frames": 133
+ }
+}
