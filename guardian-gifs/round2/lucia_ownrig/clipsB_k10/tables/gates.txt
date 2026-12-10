@@ -1,0 +1,79 @@
+== lugate+dump
+REGIONS skull 5293 halo 432 (halo z 2.19..2.34, top 2.34)
+SWORD axis 2 guard 0.299 blade 313 of 10135 verts
+CLIP lucia_constellation 133 fr | skull 0.240@67 halo 0.170@68 low 0 | tip_z 0.855@18 elev -13..81 | elbow 78 wrist 30@39 roll_rule 0 | knee 49 hipF 35 | fold -15 curl 0 | lean 10
+CLIP lucia_death 145 fr | skull 0.472@0 halo 0.477@3 low 0 | tip_z 0.004@135 elev -0..81 | elbow 76 wrist 6@12 roll_rule 0 | knee 58 hipF 34 | fold -12 curl -0 | lean 26
+CLIP lucia_dive 121 fr | skull 0.211@24 halo 0.105@25 low 0 | tip_z 0.139@71 elev -67..81 | elbow 103 wrist 16@23 roll_rule 0 | knee 59 hipF 34 | fold -15 curl -0 | lean 27
+CLIP lucia_eclipse 157 fr | skull 0.472@0 halo 0.476@0 low 0 | tip_z 0.689@113 elev -24..81 | elbow 78 wrist 13@8 roll_rule 0 | knee 47 hipF 35 | fold -15 curl -0 | lean 14
+CLIP lucia_feathers 109 fr | skull 0.399@27 halo 0.390@77 low 0 | tip_z 0.308@44 elev -50..81 | elbow 107 wrist 17@25 roll_rule 0 | knee 47 hipF 35 | fold -15 curl -0 | lean 18
+CLIP lucia_hit 28 fr | skull 0.472@0 halo 0.477@0 low 0 | tip_z 1.124@0 elev 77..82 | elbow 71 wrist 9@8 roll_rule 0 | knee 45 hipF 34 | fold -15 curl 0 | lean 31
+CLIP lucia_idle 180 fr | skull 0.466@34 halo 0.467@134 low 0 | tip_z 1.121@112 elev 81..81 | elbow 71 wrist 6@121 roll_rule 0 | knee 25 hipF 23 | fold -12 curl -0 | lean 5
+CLIP lucia_kneel 61 fr | skull 0.472@0 halo 0.476@0 low 0 | tip_z 0.004@59 elev -73..81 | elbow 79 wrist 7@36 roll_rule 0 | knee 60 hipF 33 | fold -12 curl 0 | lean 46
+CLIP lucia_lance 97 fr | skull 0.472@0 halo 0.464@25 low 0 | tip_z 0.970@46 elev 8..87 | elbow 71 wrist 16@36 roll_rule 0 | knee 54 hipF 35 | fold -15 curl -0 | lean 14
+CLIP lucia_roar 133 fr | skull 0.350@26 halo 0.333@26 low 0 | tip_z 1.106@4 elev 63..88 | elbow 71 wrist 13@90 roll_rule 0 | knee 34 hipF 26 | fold -15 curl -0 | lean 19
+CLIP lucia_run 43 fr | skull 0.450@24 halo 0.467@31 low 0 | tip_z 1.044@1 elev 80..82 | elbow 75 wrist 6@20 roll_rule 0 | knee 58 hipF 34 | fold -12 curl -0 | lean 14
+CLIP lucia_shard 121 fr | skull 0.472@0 halo 0.476@0 low 0 | tip_z 0.645@21 elev -33..81 | elbow 105 wrist 8@20 roll_rule 0 | knee 48 hipF 35 | fold -15 curl -0 | lean 12
+CLIP lucia_standup 61 fr | skull 0.471@60 halo 0.478@60 low 0 | tip_z 0.006@0 elev -73..81 | elbow 76 wrist 7@18 roll_rule 0 | knee 48 hipF 34 | fold -12 curl -0 | lean 46
+CLIP lucia_starfall 133 fr | skull 0.209@22 halo 0.340@20 low 0 | tip_z 0.220@105 elev -62..85 | elbow 102 wrist 7@9 roll_rule 0 | knee 47 hipF 33 | fold -16 curl 0 | lean 40
+CLIP lucia_supernova 145 fr | skull 0.150@33 halo 0.134@26 low 0 | tip_z 1.125@141 elev 48..84 | elbow 87 wrist 22@67 roll_rule 0 | knee 51 hipF 34 | fold -15 curl -0 | lean 21
+CLIP lucia_walk 66 fr | skull 0.466@35 halo 0.472@59 low 0 | tip_z 1.097@65 elev 81..81 | elbow 71 wrist 5@39 roll_rule 0 | knee 49 hipF 34 | fold -12 curl 0 | lean 6
+== strut
+STRUT hair|yaw+0     max 0.125 m w 0.059 (eclipse_f054) poses over their bar: 0 []
+STRUT hair|yaw+45    max 0.123 m w 0.061 (eclipse_f058) poses over their bar: 0 []
+STRUT hair|yaw+70    max 0.123 m w 0.058 (eclipse_f060) poses over their bar: 0 []
+STRUT hair|yaw+90    max 0.107 m w 0.062 (eclipse_f048) poses over their bar: 0 []
+STRUT hair|yaw-45    max 0.108 m w 0.013 (kneel_f054) poses over their bar: 0 []
+STRUT hair|yaw-70    max 0.137 m w 0.065 (standup_f042) poses over their bar: 0 []
+STRUT hair|yaw-90    max 0.150 m w 0.052 (supernova_f036) poses over their bar: 0 []
+STRUT robe|yaw+0     max 0.205 m w 0.026 (eclipse_f072) poses over their bar: 0 []
+STRUT robe|yaw+45    max 0.256 m w 0.031 (death_f026) poses over their bar: 6 [['constellation_f100', 0.252, 0.026], ['constellation_f102', 0.253, 0.029], ['death_f024', 0.253, 0.029], ['death_f026', 0.256, 0.031]]
+STRUT robe|yaw+70    max 0.272 m w 0.026 (constellation_f094) poses over their bar: 33 [['constellation_f084', 0.258, 0.026], ['constellation_f086', 0.255, 0.028], ['constellation_f092', 0.263, 0.028], ['constellation_f094', 0.272, 0.026]]
+STRUT robe|yaw+90    max 0.238 m w 0.037 (walk_f042) poses over their bar: 0 []
+STRUT robe|yaw-45    max 0.217 m w 0.027 (eclipse_f068) poses over their bar: 0 []
+STRUT robe|yaw-70    max 0.212 m w 0.028 (eclipse_f066) poses over their bar: 0 []
+STRUT robe|yaw-90    max 0.205 m w 0.024 (eclipse_f064) poses over their bar: 0 []
+STRUT wing|yaw+0     max 0.253 m w 0.109 (roar_f064) poses over their bar: 0 []
+STRUT wing|yaw+45    max 0.341 m w 0.040 (feathers_f036) poses over their bar: 12 [['dive_f046', 0.268, 0.037], ['feathers_f022', 0.295, 0.037], ['feathers_f024', 0.304, 0.036], ['feathers_f026', 0.318, 0.035]]
+STRUT wing|yaw+70    max 0.296 m w 0.034 (starfall_f018) poses over their bar: 14 [['starfall_f014', 0.275, 0.034], ['starfall_f016', 0.285, 0.027], ['starfall_f018', 0.296, 0.034], ['starfall_f020', 0.288, 0.03]]
+STRUT wing|yaw+90    max 0.416 m w 0.049 (standup_f008) poses over their bar: 37 [['constellation_f122', 0.261, 0.038], ['constellation_f126', 0.33, 0.048], ['kneel_f050', 0.364, 0.061], ['kneel_f052', 0.38, 0.054]]
+STRUT wing|yaw-45    max 0.311 m w 0.043 (starfall_f048) poses over their bar: 8 [['dive_f026', 0.264, 0.038], ['dive_f028', 0.278, 0.036], ['dive_f030', 0.308, 0.033], ['dive_f032', 0.289, 0.03]]
+STRUT wing|yaw-70    max 0.405 m w 0.046 (feathers_f032) poses over their bar: 51 [['feathers_f014', 0.278, 0.03], ['feathers_f016', 0.317, 0.041], ['feathers_f018', 0.33, 0.037], ['feathers_f020', 0.335, 0.029]]
+STRUT wing|yaw-90    max 0.343 m w 0.050 (kneel_f016) poses over their bar: 28 [['idle_f058', 0.257, 0.035], ['idle_f060', 0.257, 0.034], ['idle_f062', 0.256, 0.033], ['idle_f064', 0.253, 0.033]]
+STRUT_FAILS 189
+== slide
+SLIDE lucia_constellation {"frames": 133, "slide_l": [0.0, [129, 132]], "slide_r": [0.0, [106, 132]], "tip_peak": [34, 0.258, 15.43], "hit_frame": 55}
+SLIDE lucia_death {"frames": 145, "slide_l": [0.0721, [31, 55]], "slide_r": [0.0617, [31, 53]]}
+SLIDE lucia_dive {"frames": 121, "slide_l": [0.0358, [0, 18]], "slide_r": [0.0527, [0, 30]], "tip_peak": [32, 0.267, 21.22], "hit_frame": 50}
+SLIDE lucia_eclipse {"frames": 157, "slide_l": [0.0119, [0, 156]], "slide_r": [0.0275, [0, 49]], "tip_peak": [46, 0.295, 20.45], "hit_frame": 66}
+SLIDE lucia_feathers {"frames": 109, "slide_l": [0.0, [88, 108]], "slide_r": [0.0, [67, 108]], "tip_peak": [38, 0.352, 17.24], "hit_frame": 45}
+SLIDE lucia_hit {"frames": 28, "slide_l": [0.0, [0, 27]], "slide_r": [0.0, [0, 27]]}
+SLIDE lucia_idle {"frames": 180, "slide_l": [0.0, [0, 179]], "slide_r": [0.0, [0, 179]]}
+SLIDE lucia_kneel {"frames": 61, "slide_l": [0.0, [52, 60]], "slide_r": [0.0, [0, 60]]}
+SLIDE lucia_lance {"frames": 97, "slide_l": [0.0034, [41, 79]], "slide_r": [0.0, [62, 78]], "tip_peak": [38, 0.396, 17.62], "hit_frame": 40}
+SLIDE lucia_roar {"frames": 133, "slide_l": [0.0, [0, 132]], "slide_r": [0.0, [0, 132]]}
+SLIDE lucia_run {"frames": 43, "slide_l": [0.0541, [0, 15]], "slide_r": [0.0919, [21, 36]]}
+SLIDE lucia_shard {"frames": 121, "slide_l": [0.0, [117, 120]], "slide_r": [0.0, [96, 120]], "tip_peak": [44, 0.367, 4.22], "hit_frame": 50}
+SLIDE lucia_standup {"frames": 61, "slide_l": [0.0, [0, 49]], "slide_r": [0.0, [0, 60]]}
+SLIDE lucia_starfall {"frames": 133, "slide_l": [0.0, [0, 132]], "slide_r": [0.0, [0, 132]], "tip_peak": [52, 0.394, 22.52], "hit_frame": 55}
+SLIDE lucia_supernova {"frames": 145, "slide_l": [0.0, [0, 144]], "slide_r": [0.0, [0, 144]], "tip_peak": [51, 0.354, 5.78], "hit_frame": 60}
+SLIDE lucia_walk {"frames": 66, "slide_l": [0.0205, [10, 32]], "slide_r": [0.0226, [32, 36]]}
+== limb
+REST overlaps {'arm_l>trunk': 68, 'arm_r>trunk': 33}
+LIMB lucia_constellation 133 frames: 84 failing (pair,frame) | wing_l>trunk 28 fr (f0..) worst 2.6cm f0 n3; arm_l>trunk 6 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 12 fr (f0..) worst 4.1cm f0 n21; wing_l>head 5 fr (f4..) worst 5.6cm f0 n1; wing_l>wing_r 20 fr (f16..) worst 3.8cm f16 n9; wing_r>trunk 13 fr (f48..) worst 2.1cm f24 n1
+LIMB lucia_death        145 frames: 163 failing (pair,frame) | wing_l>trunk 26 fr (f0..) worst 2.5cm f0 n4; arm_l>trunk 37 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 37 fr (f0..) worst 4.1cm f0 n21; wing_l>head 11 fr (f12..) worst 5.4cm f0 n1; wing_r>trunk 18 fr (f28..) worst 2.0cm f28 n6; wing_r>head 8 fr (f32..) worst 3.0cm f32 n28; hand_r>trunk 19 fr (f32..) worst 2.6cm f32 n6; hand_l>trunk 3 fr
+LIMB lucia_dive         121 frames: 149 failing (pair,frame) | wing_l>trunk 27 fr (f0..) worst 2.6cm f0 n3; arm_l>trunk 10 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 25 fr (f0..) worst 4.1cm f0 n21; wing_r>trunk 23 fr (f8..) worst 1.9cm f8 n11; wing_l>head 16 fr (f12..) worst 5.6cm f0 n1; wing_l>wing_r 7 fr (f12..) worst 4.8cm f12 n11; wing_r>head 13 fr (f16..) worst 4.8cm f16 n16; hand_r>trunk 14 
+LIMB lucia_eclipse      157 frames: 205 failing (pair,frame) | wing_l>trunk 31 fr (f0..) worst 2.6cm f0 n3; arm_l>trunk 8 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 31 fr (f0..) worst 4.1cm f0 n21; wing_l>head 16 fr (f4..) worst 5.6cm f0 n1; wing_r>head 1 fr (f12..) worst 3.8cm f4 n2; wing_r>trunk 22 fr (f20..) worst 1.8cm f20 n5; wing_l>wing_r 13 fr (f20..) worst 4.9cm f20 n10; hand_l>trunk 26 fr 
+LIMB lucia_feathers     109 frames: 119 failing (pair,frame) | wing_l>trunk 25 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 20 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 18 fr (f0..) worst 4.1cm f0 n21; wing_l>wing_r 12 fr (f8..) worst 2.2cm f8 n5; wing_r>trunk 16 fr (f12..) worst 2.0cm f12 n27; wing_l>head 9 fr (f40..) worst 5.6cm f0 n1; wing_r>arm_r 7 fr (f40..) worst 2.2cm f40 n4; wing_r>head 2 fr (
+LIMB lucia_hit           28 frames: 16 failing (pair,frame) | wing_l>trunk 2 fr (f0..) worst 3.3cm f0 n8; arm_l>trunk 1 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 3 fr (f0..) worst 4.1cm f0 n21; wing_l>head 5 fr (f4..) worst 5.3cm f0 n1; wing_l>wing_r 4 fr (f4..) worst 5.2cm f4 n7; wing_r>arm_r 1 fr (f8..) worst 2.0cm f8 n4
+LIMB lucia_idle         180 frames: 134 failing (pair,frame) | wing_l>trunk 29 fr (f0..) worst 3.6cm f0 n5; arm_l>trunk 45 fr (f0..) worst 5.1cm f0 n13; arm_r>trunk 45 fr (f0..) worst 4.1cm f0 n20; wing_l>head 13 fr (f8..) worst 5.3cm f0 n2; wing_r>head 2 fr (f32..) worst 3.9cm f0 n2
+LIMB lucia_kneel         61 frames: 93 failing (pair,frame) | wing_l>trunk 13 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 8 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 16 fr (f0..) worst 4.1cm f0 n21; wing_l>head 9 fr (f4..) worst 5.6cm f0 n1; hand_r>trunk 14 fr (f8..) worst 5.9cm f8 n73; hand_r>legs 3 fr (f12..) worst 5.9cm f12 n408; wing_r>trunk 11 fr (f20..) worst 2.5cm f20 n11; wing_r>head 1 fr (f2
+LIMB lucia_lance         97 frames: 55 failing (pair,frame) | wing_l>trunk 18 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 8 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 9 fr (f0..) worst 4.1cm f0 n21; wing_l>head 11 fr (f8..) worst 5.6cm f0 n1; wing_l>wing_r 4 fr (f16..) worst 3.1cm f16 n4; wing_r>trunk 5 fr (f24..) worst 1.9cm f24 n8
+LIMB lucia_roar         133 frames: 68 failing (pair,frame) | wing_l>trunk 23 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 7 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 10 fr (f0..) worst 4.1cm f0 n21; wing_r>head 1 fr (f16..) worst 3.8cm f4 n2; wing_l>wing_r 22 fr (f16..) worst 2.6cm f16 n4; wing_r>trunk 3 fr (f32..) worst 1.7cm f32 n4; wing_l>head 2 fr (f112..) worst 5.6cm f0 n1
+LIMB lucia_run           43 frames: 42 failing (pair,frame) | wing_l>trunk 10 fr (f0..) worst 1.7cm f0 n4; wing_l>head 11 fr (f0..) worst 3.6cm f0 n6; arm_l>trunk 7 fr (f0..) worst 5.1cm f0 n22; arm_r>trunk 11 fr (f0..) worst 5.9cm f0 n214; wing_r>head 3 fr (f12..) worst 4.0cm f12 n4
+LIMB lucia_shard        121 frames: 94 failing (pair,frame) | wing_l>trunk 29 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 5 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 30 fr (f0..) worst 4.1cm f0 n21; wing_l>head 6 fr (f8..) worst 5.6cm f0 n1; hand_r>trunk 14 fr (f12..) worst 2.0cm f12 n9; wing_l>wing_r 7 fr (f16..) worst 2.3cm f16 n4; wing_r>trunk 3 fr (f24..) worst 1.8cm f24 n5
+LIMB lucia_standup       61 frames: 92 failing (pair,frame) | wing_l>head 9 fr (f0..) worst 2.1cm f0 n3; hand_l>trunk 10 fr (f0..) worst 3.7cm f0 n34; hand_r>trunk 11 fr (f0..) worst 5.4cm f0 n18; hand_l>hand_r 9 fr (f0..) worst 4.8cm f0 n34; arm_r>trunk 16 fr (f0..) worst 5.9cm f0 n54; wing_r>trunk 8 fr (f4..) worst 2.5cm f0 n1; wing_l>trunk 8 fr (f16..) worst 3.6cm f0 n2; hand_l>head 6 fr (f16..
+LIMB lucia_starfall     133 frames: 184 failing (pair,frame) | wing_l>trunk 25 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 5 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 22 fr (f0..) worst 4.1cm f0 n21; wing_l>wing_r 10 fr (f8..) worst 4.2cm f8 n20; wing_r>trunk 19 fr (f12..) worst 2.0cm f12 n4; wing_l>head 19 fr (f56..) worst 5.6cm f0 n1; wing_r>head 13 fr (f56..) worst 2.5cm f56 n10; hand_l>trunk 19 f
+LIMB lucia_supernova    145 frames: 57 failing (pair,frame) | wing_l>trunk 11 fr (f0..) worst 3.4cm f0 n7; arm_l>trunk 5 fr (f0..) worst 5.0cm f0 n11; arm_r>trunk 10 fr (f0..) worst 4.1cm f0 n21; wing_l>head 4 fr (f4..) worst 5.6cm f0 n1; wing_r>trunk 6 fr (f8..) worst 2.4cm f8 n18; wing_r>head 2 fr (f8..) worst 3.6cm f4 n2; wing_l>wing_r 19 fr (f56..) worst 4.8cm f56 n10
+LIMB lucia_walk          66 frames: 60 failing (pair,frame) | wing_l>trunk 12 fr (f0..) worst 3.0cm f0 n7; wing_l>head 14 fr (f0..) worst 5.5cm f0 n5; arm_l>trunk 17 fr (f0..) worst 3.5cm f0 n42; arm_r>trunk 17 fr (f0..) worst 5.9cm f0 n84
+LIMB_TOTAL 1615
+BCHAIN_END
