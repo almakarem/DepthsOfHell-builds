@@ -1,0 +1,83 @@
+CHAIN prop /root/HeldChainTake/@Node3D@74/inquisitor_tripo/Rig_Medium/Skeleton3D/@BoneAttachment3D@77/inquisitor_shackle2/shackle_rig/Skeleton3D bones ["spring_shackle_s_1", "spring_shackle_s_2", "spring_shackle_s_3", "spring_shackle_s_4"] springs true on handslot.l
+CHAIN t 0.44 idle hand_y 1.263 tip_y 1.169 drop 0.094 horiz 0.156 angle_down 61.1 rest_angle_down 171.5
+CHAIN t 0.54 idle hand_y 1.247 tip_y 0.970 drop 0.277 horiz 0.205 angle_down 37.3 rest_angle_down 171.8
+CHAIN t 0.64 idle hand_y 1.234 tip_y 0.780 drop 0.454 horiz 0.132 angle_down 16.5 rest_angle_down 171.9
+CHAIN t 0.74 idle hand_y 1.231 tip_y 0.721 drop 0.510 horiz 0.039 angle_down 4.4 rest_angle_down 171.4
+CHAIN t 0.84 idle hand_y 1.238 tip_y 0.723 drop 0.514 horiz 0.008 angle_down 0.9 rest_angle_down 170.3
+CHAIN t 0.94 idle hand_y 1.252 tip_y 0.738 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 168.8
+CHAIN t 1.04 idle hand_y 1.271 tip_y 0.757 drop 0.514 horiz 0.001 angle_down 0.2 rest_angle_down 168.5
+CHAIN t 1.14 idle hand_y 1.290 tip_y 0.775 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 169.7
+CHAIN t 1.24 idle hand_y 1.298 tip_y 0.783 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 170.4
+CHAIN t 1.34 idle hand_y 1.292 tip_y 0.777 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 170.6
+SHOT 0 idle t 1.4 | CHAIN t 1.40 idle hand_y 1.283 tip_y 0.768 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 170.9
+CHAIN t 1.44 idle hand_y 1.277 tip_y 0.762 drop 0.514 horiz 0.002 angle_down 0.2 rest_angle_down 171.1
+CHAIN t 1.54 walk hand_y 1.272 tip_y 0.758 drop 0.514 horiz 0.013 angle_down 1.5 rest_angle_down 168.5
+CHAIN t 1.64 walk hand_y 1.281 tip_y 0.772 drop 0.509 horiz 0.054 angle_down 6.2 rest_angle_down 143.8
+CHAIN t 1.74 walk hand_y 1.310 tip_y 0.800 drop 0.510 horiz 0.056 angle_down 6.4 rest_angle_down 149.9
+CHAIN t 1.84 walk hand_y 1.263 tip_y 0.752 drop 0.511 horiz 0.052 angle_down 5.9 rest_angle_down 153.2
+CHAIN t 1.94 walk hand_y 1.173 tip_y 0.662 drop 0.511 horiz 0.046 angle_down 5.2 rest_angle_down 149.0
+CHAIN t 2.04 walk hand_y 1.100 tip_y 0.588 drop 0.511 horiz 0.041 angle_down 4.7 rest_angle_down 145.2
+CHAIN t 2.14 walk hand_y 1.035 tip_y 0.523 drop 0.512 horiz 0.036 angle_down 4.1 rest_angle_down 151.9
+CHAIN t 2.24 walk hand_y 1.128 tip_y 0.615 drop 0.513 horiz 0.028 angle_down 3.1 rest_angle_down 156.9
+CHAIN t 2.34 walk hand_y 1.327 tip_y 0.815 drop 0.513 horiz 0.026 angle_down 3.0 rest_angle_down 151.0
+CHAIN t 2.44 walk hand_y 1.388 tip_y 0.882 drop 0.506 horiz 0.025 angle_down 2.8 rest_angle_down 141.6
+SHOT 1 walk t 2.5 | CHAIN t 2.50 walk hand_y 1.401 tip_y 1.014 drop 0.387 horiz 0.249 angle_down 33.2 rest_angle_down 135.5
+CHAIN t 2.54 walk hand_y 1.403 tip_y 1.022 drop 0.381 horiz 0.298 angle_down 38.5 rest_angle_down 133.4
+CHAIN t 2.64 walk hand_y 1.369 tip_y 0.948 drop 0.422 horiz 0.282 angle_down 34.2 rest_angle_down 133.7
+CHAIN t 2.74 walk hand_y 1.276 tip_y 0.799 drop 0.477 horiz 0.161 angle_down 18.9 rest_angle_down 143.6
+CHAIN t 2.84 walk hand_y 1.316 tip_y 0.810 drop 0.506 horiz 0.061 angle_down 7.0 rest_angle_down 151.3
+CHAIN t 2.94 walk hand_y 1.231 tip_y 0.719 drop 0.512 horiz 0.020 angle_down 2.3 rest_angle_down 152.6
+SHOT 2 walk t 3.0 | CHAIN t 3.00 walk hand_y 1.173 tip_y 0.660 drop 0.512 horiz 0.026 angle_down 2.9 rest_angle_down 149.0
+CHAIN t 3.04 walk hand_y 1.146 tip_y 0.634 drop 0.512 horiz 0.030 angle_down 3.4 rest_angle_down 147.0
+CHAIN t 3.14 walk hand_y 1.077 tip_y 0.565 drop 0.512 horiz 0.034 angle_down 3.8 rest_angle_down 146.3
+CHAIN t 3.24 walk hand_y 1.032 tip_y 0.520 drop 0.513 horiz 0.031 angle_down 3.5 rest_angle_down 154.8
+CHAIN t 3.34 walk hand_y 1.213 tip_y 0.700 drop 0.513 horiz 0.025 angle_down 2.8 rest_angle_down 155.4
+CHAIN t 3.44 walk hand_y 1.354 tip_y 0.841 drop 0.513 horiz 0.028 angle_down 3.1 rest_angle_down 148.3
+SHOT 3 walk t 3.5 | CHAIN t 3.50 walk hand_y 1.388 tip_y 0.876 drop 0.512 horiz 0.031 angle_down 3.5 rest_angle_down 141.6
+CHAIN t 3.54 walk hand_y 1.397 tip_y 0.885 drop 0.511 horiz 0.032 angle_down 3.6 rest_angle_down 138.3
+CHAIN t 3.64 walk hand_y 1.403 tip_y 0.893 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 132.3
+CHAIN t 3.74 walk hand_y 1.330 tip_y 0.819 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 136.1
+CHAIN t 3.84 walk hand_y 1.288 tip_y 0.776 drop 0.512 horiz 0.031 angle_down 3.5 rest_angle_down 147.2
+CHAIN t 3.94 walk hand_y 1.295 tip_y 0.782 drop 0.513 horiz 0.031 angle_down 3.5 rest_angle_down 152.4
+SHOT 4 walk t 4.0 | CHAIN t 4.00 walk hand_y 1.231 tip_y 0.719 drop 0.512 horiz 0.034 angle_down 3.9 rest_angle_down 152.6
+CHAIN t 4.04 walk hand_y 1.201 tip_y 0.689 drop 0.512 horiz 0.036 angle_down 4.1 rest_angle_down 151.0
+CHAIN t 4.14 walk hand_y 1.122 tip_y 0.610 drop 0.512 horiz 0.037 angle_down 4.2 rest_angle_down 145.6
+CHAIN t 4.24 walk hand_y 1.053 tip_y 0.541 drop 0.512 horiz 0.035 angle_down 4.0 rest_angle_down 148.8
+CHAIN t 4.34 walk hand_y 1.062 tip_y 0.549 drop 0.513 horiz 0.029 angle_down 3.3 rest_angle_down 156.7
+CHAIN t 4.44 walk hand_y 1.285 tip_y 0.772 drop 0.513 horiz 0.025 angle_down 2.8 rest_angle_down 153.2
+SHOT 5 walk t 4.5 | CHAIN t 4.50 walk hand_y 1.354 tip_y 0.842 drop 0.513 horiz 0.028 angle_down 3.1 rest_angle_down 148.3
+CHAIN t 4.54 walk hand_y 1.374 tip_y 0.862 drop 0.512 horiz 0.030 angle_down 3.3 rest_angle_down 145.0
+CHAIN t 4.64 walk hand_y 1.401 tip_y 0.890 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 135.4
+CHAIN t 4.74 walk hand_y 1.395 tip_y 0.885 drop 0.511 horiz 0.032 angle_down 3.7 rest_angle_down 132.3
+CHAIN t 4.84 walk hand_y 1.292 tip_y 0.781 drop 0.511 horiz 0.033 angle_down 3.8 rest_angle_down 139.6
+CHAIN t 4.94 walk hand_y 1.311 tip_y 0.798 drop 0.513 horiz 0.030 angle_down 3.4 rest_angle_down 149.9
+SHOT 6 walk t 5.0 | CHAIN t 5.00 walk hand_y 1.294 tip_y 0.782 drop 0.513 horiz 0.031 angle_down 3.5 rest_angle_down 152.5
+CHAIN t 5.04 walk hand_y 1.262 tip_y 0.750 drop 0.513 horiz 0.033 angle_down 3.7 rest_angle_down 153.2
+CHAIN t 5.14 walk hand_y 1.172 tip_y 0.660 drop 0.512 horiz 0.037 angle_down 4.2 rest_angle_down 149.0
+CHAIN t 5.24 walk hand_y 1.099 tip_y 0.588 drop 0.512 horiz 0.037 angle_down 4.2 rest_angle_down 145.2
+CHAIN t 5.34 walk hand_y 1.035 tip_y 0.522 drop 0.512 horiz 0.034 angle_down 3.8 rest_angle_down 151.9
+CHAIN t 5.44 walk hand_y 1.129 tip_y 0.616 drop 0.513 horiz 0.026 angle_down 3.0 rest_angle_down 156.9
+SHOT 7 walk t 5.5 | CHAIN t 5.50 walk hand_y 1.285 tip_y 0.772 drop 0.513 horiz 0.025 angle_down 2.8 rest_angle_down 153.2
+CHAIN t 5.54 walk hand_y 1.328 tip_y 0.815 drop 0.513 horiz 0.026 angle_down 2.9 rest_angle_down 150.9
+CHAIN t 5.64 walk hand_y 1.388 tip_y 0.876 drop 0.512 horiz 0.031 angle_down 3.5 rest_angle_down 141.6
+CHAIN t 5.74 walk hand_y 1.403 tip_y 0.892 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 133.4
+CHAIN t 5.84 walk hand_y 1.369 tip_y 0.858 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 133.7
+CHAIN t 5.94 walk hand_y 1.276 tip_y 0.765 drop 0.512 horiz 0.033 angle_down 3.7 rest_angle_down 143.6
+SHOT 8 walk t 6.0 | CHAIN t 6.00 walk hand_y 1.311 tip_y 0.798 drop 0.513 horiz 0.030 angle_down 3.4 rest_angle_down 149.9
+CHAIN t 6.04 walk hand_y 1.316 tip_y 0.803 drop 0.513 horiz 0.030 angle_down 3.4 rest_angle_down 151.3
+CHAIN t 6.14 walk hand_y 1.231 tip_y 0.718 drop 0.512 horiz 0.034 angle_down 3.9 rest_angle_down 152.6
+CHAIN t 6.24 walk hand_y 1.146 tip_y 0.634 drop 0.512 horiz 0.037 angle_down 4.2 rest_angle_down 147.0
+CHAIN t 6.34 walk hand_y 1.077 tip_y 0.565 drop 0.512 horiz 0.036 angle_down 4.1 rest_angle_down 146.3
+CHAIN t 6.44 walk hand_y 1.032 tip_y 0.520 drop 0.513 horiz 0.032 angle_down 3.6 rest_angle_down 154.9
+CHAIN t 6.54 walk hand_y 1.214 tip_y 0.701 drop 0.513 horiz 0.025 angle_down 2.8 rest_angle_down 155.4
+CHAIN t 6.64 walk hand_y 1.354 tip_y 0.842 drop 0.513 horiz 0.028 angle_down 3.1 rest_angle_down 148.3
+CHAIN t 6.74 walk hand_y 1.397 tip_y 0.886 drop 0.511 horiz 0.032 angle_down 3.6 rest_angle_down 138.3
+CHAIN t 6.84 walk hand_y 1.403 tip_y 0.893 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 132.2
+CHAIN t 6.94 walk hand_y 1.329 tip_y 0.818 drop 0.511 horiz 0.033 angle_down 3.7 rest_angle_down 136.2
+SHOT 9 walk t 7.0 | CHAIN t 7.00 walk hand_y 1.276 tip_y 0.765 drop 0.512 horiz 0.033 angle_down 3.7 rest_angle_down 143.6
+CHAIN t 7.04 walk hand_y 1.288 tip_y 0.776 drop 0.512 horiz 0.031 angle_down 3.5 rest_angle_down 147.3
+CHAIN t 7.14 walk hand_y 1.294 tip_y 0.782 drop 0.513 horiz 0.031 angle_down 3.5 rest_angle_down 152.5
+CHAIN t 7.24 walk hand_y 1.201 tip_y 0.689 drop 0.512 horiz 0.036 angle_down 4.0 rest_angle_down 151.0
+CHAIN t 7.34 walk hand_y 1.122 tip_y 0.610 drop 0.512 horiz 0.037 angle_down 4.2 rest_angle_down 145.6
+CHAIN t 7.44 walk hand_y 1.053 tip_y 0.541 drop 0.512 horiz 0.035 angle_down 4.0 rest_angle_down 148.8
+CHAIN SUMMARY after 1 s: min drop below fist 0.379 m, max angle from down idle 0.2, walk 38.5
