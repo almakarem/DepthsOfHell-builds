@@ -1,0 +1,653 @@
+{
+ "_comment": "Request for ElevenLabs takes of the Bell Ringer (bell_ringer; Depths of Hell, tripo-rigs-bellringer package on gate B k3, 07fbb1e, bake k20): 3-5's Guardian of the Crypt of Louviers, a hunched, hooded giant in rags with rope-wrapped forearms who fights with the great bronze bell itself; he tolled for the convent's dead as the water rose and rang on after it closed over his head. A hoarse, cracked, wild voice, half mad, a big man's lungs; gleeful when he rings, never refined. Tags kept SHORT (\"[hoarse, wild]\"): eleven_v3 reads long stage directions aloud (the Lucia lesson). Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. He has NO recorded efforts (no assets/audio/vox_bell_ringer_*) and NO shouts (data/mobs.json minibosses.bell_ringer has no \"shouts\"): his clips' grunt/roar/breath moments are silent (data/guardian_events/bell_ringer.json keys them; data/guardian_sounds.json guardians.bell_ringer has kits [\"heavy\"] and empty grunt/roar/breath). He has only voice_bell_ringer_bark, voice_death_bell_ringer_back and voice_death_wake_bell_ringer. Voice: guardian_spirit, his own voice_fx (data/voice_fx.json voices.bell_ringer: pitched up a touch, a long belfry echo). Shouts: three DIFFERENT short lines per move, one item each (one take, its own file _0, _1, _2).",
+ "voice": "bell_ringer",
+ "voice_id": "bB7c7VzyzNzrBD4UozMf",
+ "voice_id_from": "data/voice_cast.json voices.bell_ringer = \"=guardian_spirit\" -> guardian_spirit",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/bB7c7VzyzNzrBD4UozMf?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.bell_ringer",
+  "settings": {
+   "pitch": 1.08,
+   "formant": "preserved",
+   "chain": "aecho=0.8:0.8:250|500|750:0.35|0.25|0.18"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'bell_ringer'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=1.08:formant=preserved,aecho=0.8:0.8:250|500|750:0.35|0.25|0.18,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=1.08:formant=preserved,aecho=0.8:0.8:250|500|750:0.35|0.25|0.18,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_bell_ringer_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=1.08:formant=preserved,aecho=0.8:0.8:250|500|750:0.35|0.25|0.18",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json minibosses.bell_ringer.shouts.<key> (the key is the ability's id as Enemy._shout(a.id) looks it up: \"bell_swing\", \"toll\", \"bell_slam\", \"bell_ringer_lash\", \"bell_ringer_climb\", \"bell_ringer_trap\", and enraged \"bell_ringer_knell\", \"bell_ringer_spin\", \"summon_bones\"; \"enrage\" for MiniBoss's enrage shout) with the three lines so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap. The base drops the \"bell_ringer_\" prefix: voice_bell_ringer_shout_lash_0, voice_bell_ringer_shout_toll_0, voice_bell_ringer_shout_bell_swing_0. Efforts: then add \"voice\" to data/guardian_sounds.json guardians.bell_ringer kits ([\"heavy\", \"voice\"]) and drop its empty grunt/roar/breath entries, so his clips' grunt, hit:grunt (hurt), roar, breath (idle), death:grunt and death:breath play his takes. Godot re-import after.",
+ "items": [
+  {
+   "key": "bell_swing",
+   "base": "voice_bell_ringer_shout_bell_swing",
+   "kind": "shout",
+   "text": "[hoarse, wild] Hear it ring!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_swing_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_swing (the bell swung round in a wide arc in front of him)"
+  },
+  {
+   "key": "bell_swing",
+   "base": "voice_bell_ringer_shout_bell_swing",
+   "kind": "shout",
+   "text": "[hoarse, wild] Down you go!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_swing_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_swing (the bell swung round in a wide arc in front of him)"
+  },
+  {
+   "key": "bell_swing",
+   "base": "voice_bell_ringer_shout_bell_swing",
+   "kind": "shout",
+   "text": "[hoarse, wild] The bell takes you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_swing_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_swing (the bell swung round in a wide arc in front of him)"
+  },
+  {
+   "key": "toll",
+   "base": "voice_bell_ringer_shout_toll",
+   "kind": "shout",
+   "text": "[hoarse, wild] Toll! Toll for the drowned!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_toll_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "toll (he strikes the bell: rings of sound go out round him)"
+  },
+  {
+   "key": "toll",
+   "base": "voice_bell_ringer_shout_toll",
+   "kind": "shout",
+   "text": "[hoarse, wild] Listen... it tolls!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_toll_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "toll (he strikes the bell: rings of sound go out round him)"
+  },
+  {
+   "key": "toll",
+   "base": "voice_bell_ringer_shout_toll",
+   "kind": "shout",
+   "text": "[hoarse, wild] Toll!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_toll_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "toll (he strikes the bell: rings of sound go out round him)"
+  },
+  {
+   "key": "bell_slam",
+   "base": "voice_bell_ringer_shout_bell_slam",
+   "kind": "shout",
+   "text": "[hoarse, wild] Under the bell!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_slam_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_slam (the bell brought down on the floor in front of him)"
+  },
+  {
+   "key": "bell_slam",
+   "base": "voice_bell_ringer_shout_bell_slam",
+   "kind": "shout",
+   "text": "[hoarse, wild] Crushed! Like them!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_slam_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_slam (the bell brought down on the floor in front of him)"
+  },
+  {
+   "key": "bell_slam",
+   "base": "voice_bell_ringer_shout_bell_slam",
+   "kind": "shout",
+   "text": "[hoarse, wild] Down!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_bell_slam_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_slam (the bell brought down on the floor in front of him)"
+  },
+  {
+   "key": "bell_ringer_lash",
+   "base": "voice_bell_ringer_shout_lash",
+   "kind": "shout",
+   "text": "[hoarse, wild] Hah! Too close!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_lash_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_lash (the bell whipped out at arm's length)"
+  },
+  {
+   "key": "bell_ringer_lash",
+   "base": "voice_bell_ringer_shout_lash",
+   "kind": "shout",
+   "text": "[hoarse, wild] Get back!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_lash_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_lash (the bell whipped out at arm's length)"
+  },
+  {
+   "key": "bell_ringer_lash",
+   "base": "voice_bell_ringer_shout_lash",
+   "kind": "shout",
+   "text": "[hoarse, wild] Feel the bronze!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_lash_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_lash (the bell whipped out at arm's length)"
+  },
+  {
+   "key": "bell_ringer_climb",
+   "base": "voice_bell_ringer_shout_climb",
+   "kind": "shout",
+   "text": "[hoarse, wild] Up the rope!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_climb_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_climb (he climbs his rope out of sight, then drops on you)"
+  },
+  {
+   "key": "bell_ringer_climb",
+   "base": "voice_bell_ringer_shout_climb",
+   "kind": "shout",
+   "text": "[hoarse, wild] Up, up to the tower!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_climb_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_climb (he climbs his rope out of sight, then drops on you)"
+  },
+  {
+   "key": "bell_ringer_climb",
+   "base": "voice_bell_ringer_shout_climb",
+   "kind": "shout",
+   "text": "[hoarse, wild] From the belfry!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_climb_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_climb (he climbs his rope out of sight, then drops on you)"
+  },
+  {
+   "key": "bell_ringer_trap",
+   "base": "voice_bell_ringer_shout_trap",
+   "kind": "shout",
+   "text": "[hoarse, wild] Stay! Stay and listen!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_trap_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_trap (the bell driven mouth-down onto the floor: chains hold you)"
+  },
+  {
+   "key": "bell_ringer_trap",
+   "base": "voice_bell_ringer_shout_trap",
+   "kind": "shout",
+   "text": "[hoarse, wild] Caught! Ha!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_trap_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_trap (the bell driven mouth-down onto the floor: chains hold you)"
+  },
+  {
+   "key": "bell_ringer_trap",
+   "base": "voice_bell_ringer_shout_trap",
+   "kind": "shout",
+   "text": "[hoarse, wild] You won't leave!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_trap_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_trap (the bell driven mouth-down onto the floor: chains hold you)"
+  },
+  {
+   "key": "bell_ringer_knell",
+   "base": "voice_bell_ringer_shout_knell",
+   "kind": "shout",
+   "text": "[hoarse, wild] The knell! Your knell!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_knell_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_knell (enraged: seven rings of sound, one after another)"
+  },
+  {
+   "key": "bell_ringer_knell",
+   "base": "voice_bell_ringer_shout_knell",
+   "kind": "shout",
+   "text": "[hoarse, wild] Ring them all down!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_knell_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_knell (enraged: seven rings of sound, one after another)"
+  },
+  {
+   "key": "bell_ringer_knell",
+   "base": "voice_bell_ringer_shout_knell",
+   "kind": "shout",
+   "text": "[hoarse, wild] Hear your knell!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_knell_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_knell (enraged: seven rings of sound, one after another)"
+  },
+  {
+   "key": "bell_ringer_spin",
+   "base": "voice_bell_ringer_shout_spin",
+   "kind": "shout",
+   "text": "[hoarse, wild] Round and round!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_spin_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_spin (enraged: he whirls with the bell at arm's length)"
+  },
+  {
+   "key": "bell_ringer_spin",
+   "base": "voice_bell_ringer_shout_spin",
+   "kind": "shout",
+   "text": "[hoarse, wild] Ring! Ring! Ring!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_spin_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_spin (enraged: he whirls with the bell at arm's length)"
+  },
+  {
+   "key": "bell_ringer_spin",
+   "base": "voice_bell_ringer_shout_spin",
+   "kind": "shout",
+   "text": "[hoarse, wild] Hahaha! Round!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_spin_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "bell_ringer_spin (enraged: he whirls with the bell at arm's length)"
+  },
+  {
+   "key": "summon_bones",
+   "base": "voice_bell_ringer_shout_summon_bones",
+   "kind": "shout",
+   "text": "[hoarse, wild] Come up, my brothers!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_summon_bones_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "summon_bones (the choir: the bell rung overhead, the Ossuary Swarm comes out of the walls)"
+  },
+  {
+   "key": "summon_bones",
+   "base": "voice_bell_ringer_shout_summon_bones",
+   "kind": "shout",
+   "text": "[hoarse, wild] Rise! The bell calls you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_summon_bones_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "summon_bones (the choir: the bell rung overhead, the Ossuary Swarm comes out of the walls)"
+  },
+  {
+   "key": "summon_bones",
+   "base": "voice_bell_ringer_shout_summon_bones",
+   "kind": "shout",
+   "text": "[hoarse, wild] Out of the walls!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_summon_bones_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "summon_bones (the choir: the bell rung overhead, the Ossuary Swarm comes out of the walls)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_bell_ringer_shout_enrage",
+   "kind": "shout",
+   "text": "[hoarse, wild] The water came in... and I rang on!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_enrage_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_bell_ringer_shout_enrage",
+   "kind": "shout",
+   "text": "[hoarse, wild] I never stopped! Never!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_enrage_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_bell_ringer_shout_enrage",
+   "kind": "shout",
+   "text": "[hoarse, wild] Ring! RING!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_bell_ringer_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_bell_ringer_grunt",
+   "kind": "effort",
+   "text": "[hoarse, heaving] Hrrnh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at swing 0.75 s, slam 0.75 s, lash 0.55 s, drop 0.75 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_bell_ringer_grunt",
+   "kind": "effort",
+   "text": "[hoarse, straining] Hraagh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at swing 0.75 s, slam 0.75 s, lash 0.55 s, drop 0.75 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_bell_ringer_grunt",
+   "kind": "effort",
+   "text": "[hoarse, wild] Hah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at swing 0.75 s, slam 0.75 s, lash 0.55 s, drop 0.75 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_bell_ringer_grunt",
+   "kind": "effort",
+   "text": "[hoarse, heavy] Hnngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at swing 0.75 s, slam 0.75 s, lash 0.55 s, drop 0.75 s"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_bell_ringer_hurt",
+   "kind": "effort",
+   "text": "[hoarse, pained] Aagh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "bell_ringer_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_bell_ringer_hurt",
+   "kind": "effort",
+   "text": "[hoarse, hurt] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "bell_ringer_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_bell_ringer_hurt",
+   "kind": "effort",
+   "text": "[hoarse, winded] Ughh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "bell_ringer_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_bell_ringer_roar",
+   "kind": "effort",
+   "text": "[hoarse, wild, roaring] RRAAAAAAGHH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at bell_ringer_roar 0.88 s"
+  },
+  {
+   "key": "roar",
+   "base": "vox_bell_ringer_roar",
+   "kind": "effort",
+   "text": "[hoarse, wild, howling] AAAAARRRGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at bell_ringer_roar 0.88 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_bell_ringer_breath",
+   "kind": "effort",
+   "text": "[hoarse, wheezing] Hhhhaaah...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.60 / 2.10 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_bell_ringer_breath",
+   "kind": "effort",
+   "text": "[hoarse, slow breath] Hhuuhh... hhuuhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.60 / 2.10 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_bell_ringer_death",
+   "kind": "effort",
+   "text": "[hoarse, dying] Aaarrghh... the bell...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "bell_ringer_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_bell_ringer_death",
+   "kind": "effort",
+   "text": "[hoarse, choking] Nnaaarrgh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "bell_ringer_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_bell_ringer_last_breath",
+   "kind": "effort",
+   "text": "[hoarse, fading] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_bell_ringer_last_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "bell_ringer_death (death:breath, end of the death)"
+  }
+ ],
+ "totals": {
+  "takes": 44,
+  "characters": 1353
+ },
+ "gaps": {
+  "_comment": "What bell_ringer lacks, against data/guardian_sounds.json and data/guardian_events/bell_ringer.json (k20). Foley is built from the existing library (package README); this file asks only for the voice.",
+  "voice": "everything: no vox_bell_ringer_* efforts and no shouts in mobs.json (only voice_bell_ringer_bark, voice_death_bell_ringer_back, voice_death_wake_bell_ringer).",
+  "foley": "see the package README (builds guardian-gifs round2/bellringer_ownrig/pkg/README.md, 'Sounds')."
+ }
+}
