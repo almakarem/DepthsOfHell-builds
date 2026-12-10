@@ -1,0 +1,21 @@
+18:21:36 | INFO: Data are loaded, start creating Blender stuff
+18:21:36 | INFO: Blender create Mesh node inquisitor
+18:21:36 | INFO: glTF import finished in 0.27s
+18:21:36 | INFO: Data are loaded, start creating Blender stuff
+18:21:37 | INFO: glTF import finished in 0.45s
+REST overlaps {'arm_r>trunk': 1}
+LIMB inquisitor_brand   109 frames: 138 failing (pair,frame) | arm_l>trunk 103 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 35 fr (f5..) worst 2.4cm f0 n2
+LIMB inquisitor_chains  133 frames: 142 failing (pair,frame) | arm_l>trunk 86 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 56 fr (f15..) worst 2.4cm f0 n2
+LIMB inquisitor_confess 157 frames: 140 failing (pair,frame) | arm_l>trunk 123 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 17 fr (f13..) worst 2.4cm f0 n2
+LIMB inquisitor_death   145 frames: 172 failing (pair,frame) | arm_l>trunk 113 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 50 fr (f22..) worst 2.4cm f0 n2; hand_r>trunk 6 fr (f41..) worst 2.5cm f41 n4; hand_r>legs 3 fr (f53..) worst 2.7cm f52 n1
+LIMB inquisitor_heat    133 frames: 154 failing (pair,frame) | arm_l>trunk 50 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 104 fr (f17..) worst 2.4cm f0 n2
+LIMB inquisitor_hit      31 frames: 8 failing (pair,frame) | arm_l>trunk 8 fr (f0..) worst 2.1cm f0 n3
+LIMB inquisitor_idle    192 frames: 158 failing (pair,frame) | arm_l>trunk 158 fr (f0..) worst 2.0cm f0 n3
+LIMB inquisitor_pyre    145 frames: 161 failing (pair,frame) | arm_l>trunk 99 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 62 fr (f7..) worst 2.4cm f0 n2
+LIMB inquisitor_roar    145 frames: 181 failing (pair,frame) | arm_l>trunk 129 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 52 fr (f6..) worst 2.4cm f0 n2
+LIMB inquisitor_run      48 frames: 74 failing (pair,frame) | arm_l>trunk 48 fr (f0..) worst 2.9cm f0 n5; arm_r>trunk 26 fr (f0..) worst 3.4cm f0 n3
+LIMB inquisitor_shackle 109 frames: 121 failing (pair,frame) | arm_l>trunk 106 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 15 fr (f38..) worst 2.4cm f0 n2
+LIMB inquisitor_splash  121 frames: 173 failing (pair,frame) | arm_l>trunk 118 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 55 fr (f2..) worst 2.4cm f0 n2
+LIMB inquisitor_verdict 157 frames: 189 failing (pair,frame) | arm_l>trunk 138 fr (f0..) worst 2.1cm f0 n3; arm_r>trunk 51 fr (f10..) worst 2.4cm f0 n2
+LIMB inquisitor_walk     84 frames: 55 failing (pair,frame) | arm_l>trunk 55 fr (f19..) worst 2.0cm f0 n2
+LIMB_TOTAL 1866

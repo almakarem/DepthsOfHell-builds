@@ -1,0 +1,544 @@
+{
+ "inquisitor_brand": {
+  "frames": 109,
+  "fails": {
+   "arm_l>trunk": [
+    103,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    35,
+    [
+     5,
+     8,
+     13,
+     23,
+     24,
+     25
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_chains": {
+  "frames": 133,
+  "fails": {
+   "arm_l>trunk": [
+    86,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    56,
+    [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_confess": {
+  "frames": 157,
+  "fails": {
+   "arm_l>trunk": [
+    123,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    17,
+    [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_death": {
+  "frames": 145,
+  "fails": {
+   "arm_l>trunk": [
+    113,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    50,
+    [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   ],
+   "hand_r>trunk": [
+    6,
+    [
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ]
+   ],
+   "hand_r>legs": [
+    3,
+    [
+     53,
+     54,
+     55
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ],
+   "hand_r>trunk": [
+    2.5,
+    41,
+    4
+   ],
+   "hand_r>legs": [
+    2.7,
+    52,
+    1
+   ]
+  }
+ },
+ "inquisitor_heat": {
+  "frames": 133,
+  "fails": {
+   "arm_l>trunk": [
+    50,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    104,
+    [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_hit": {
+  "frames": 31,
+  "fails": {
+   "arm_l>trunk": [
+    8,
+    [
+     0,
+     1,
+     2,
+     3,
+     26,
+     27
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_idle": {
+  "frames": 192,
+  "fails": {
+   "arm_l>trunk": [
+    158,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.0,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_pyre": {
+  "frames": 145,
+  "fails": {
+   "arm_l>trunk": [
+    99,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    62,
+    [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_roar": {
+  "frames": 145,
+  "fails": {
+   "arm_l>trunk": [
+    129,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    52,
+    [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_run": {
+  "frames": 48,
+  "fails": {
+   "arm_l>trunk": [
+    48,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    26,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.9,
+    0,
+    5
+   ],
+   "arm_r>trunk": [
+    3.4,
+    0,
+    3
+   ]
+  }
+ },
+ "inquisitor_shackle": {
+  "frames": 109,
+  "fails": {
+   "arm_l>trunk": [
+    106,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    15,
+    [
+     38,
+     39,
+     40,
+     41,
+     42,
+     43
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_splash": {
+  "frames": 121,
+  "fails": {
+   "arm_l>trunk": [
+    118,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    55,
+    [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_verdict": {
+  "frames": 157,
+  "fails": {
+   "arm_l>trunk": [
+    138,
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "arm_r>trunk": [
+    51,
+    [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.1,
+    0,
+    3
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ },
+ "inquisitor_walk": {
+  "frames": 84,
+  "fails": {
+   "arm_l>trunk": [
+    55,
+    [
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   ]
+  },
+  "worst": {
+   "arm_l>trunk": [
+    2.0,
+    0,
+    2
+   ],
+   "arm_r>trunk": [
+    2.4,
+    0,
+    2
+   ]
+  }
+ }
+}
