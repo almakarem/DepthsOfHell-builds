@@ -1,0 +1,106 @@
+{
+ "bib|yaw+0": {
+  "max_len": 0.0,
+  "over": []
+ },
+ "crown|yaw+0": {
+  "max_len": 0.138,
+  "over": [],
+  "pose": "head_up_25"
+ },
+ "robe|yaw+0": {
+  "max_len": 0.074,
+  "over": [],
+  "pose": "zz_gait_run_left_leg_fwd_45_knee_60"
+ },
+ "bib|yaw+45": {
+  "max_len": 0.016,
+  "over": [],
+  "pose": "upperarm.r_back_30"
+ },
+ "crown|yaw+45": {
+  "max_len": 0.132,
+  "over": [],
+  "pose": "chest_side_-15"
+ },
+ "robe|yaw+45": {
+  "max_len": 0.084,
+  "over": [],
+  "pose": "zz_gait_run_left_leg_fwd_45_knee_60"
+ },
+ "bib|yaw-45": {
+  "max_len": 0.015,
+  "over": [],
+  "pose": "zz_combined_twist_+_reach"
+ },
+ "crown|yaw-45": {
+  "max_len": 0.137,
+  "over": [],
+  "pose": "chest_side_15"
+ },
+ "robe|yaw-45": {
+  "max_len": 0.047,
+  "over": [],
+  "pose": "zz_gait_run_left_thigh_30_knee_90_passing_"
+ },
+ "bib|yaw+70": {
+  "max_len": 0.022,
+  "over": [],
+  "pose": "chest_side_-15"
+ },
+ "crown|yaw+70": {
+  "max_len": 0.13,
+  "over": [],
+  "pose": "chest_side_-15"
+ },
+ "robe|yaw+70": {
+  "max_len": 0.051,
+  "over": [],
+  "pose": "hips_twist_25"
+ },
+ "bib|yaw-70": {
+  "max_len": 0.018,
+  "over": [],
+  "pose": "spine_twist_25"
+ },
+ "crown|yaw-70": {
+  "max_len": 0.135,
+  "over": [],
+  "pose": "hips_side_12"
+ },
+ "robe|yaw-70": {
+  "max_len": 0.076,
+  "over": [],
+  "pose": "upperleg.l_back_25"
+ },
+ "bib|yaw+90": {
+  "max_len": 0.075,
+  "over": [],
+  "pose": "chest_twist_-25"
+ },
+ "crown|yaw+90": {
+  "max_len": 0.126,
+  "over": [],
+  "pose": "chest_bend_back_15"
+ },
+ "robe|yaw+90": {
+  "max_len": 0.111,
+  "over": [],
+  "pose": "upperarm.l_fwd_60"
+ },
+ "bib|yaw-90": {
+  "max_len": 0.073,
+  "over": [],
+  "pose": "spine_twist_25"
+ },
+ "crown|yaw-90": {
+  "max_len": 0.136,
+  "over": [],
+  "pose": "hips_side_12"
+ },
+ "robe|yaw-90": {
+  "max_len": 0.085,
+  "over": [],
+  "pose": "upperleg.l_twist_-25"
+ }
+}
