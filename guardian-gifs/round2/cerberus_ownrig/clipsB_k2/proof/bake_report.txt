@@ -1,0 +1,63 @@
+CLIP cerberus_idle      3.00s 180 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 0.0}  head low z 1.92  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 8 fleg_toes.l 0 fleg_fore.l 15 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r 0 fleg_fore.r 15 lowerleg.r 29
+CLIP cerberus_walk      1.40s  84 frames  plan err(game cm) {'hl': 1.1, 'hr': 0.1, 'fl': 1.1, 'fr': 0.1}  head low z 1.82  
+   lowest (game cm) toes.l -0 foot.l 3 fleg_paw.l 5 fleg_toes.l -0 fleg_fore.l 9 lowerleg.l 26 toes.r 0 foot.r 3 fleg_paw.r 4 fleg_toes.r -0 fleg_fore.r 11 lowerleg.r 28
+CLIP cerberus_run       0.60s  36 frames  plan err(game cm) {'hl': 1.6, 'hr': 0.1, 'fl': 4.7, 'fr': 8.9}  head low z 1.16  
+   lowest (game cm) front 27 toes.l 0 foot.l 3 fleg_paw.l 5 fleg_toes.l -3 fleg_fore.l 9 lowerleg.l 26 toes.r 0 foot.r 3 fleg_paw.r 6 fleg_toes.r -0 fleg_fore.r 14 lowerleg.r 28
+CLIP cerberus_lap       0.42s  25 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 3.6, 'fr': 1.5}  head low z 1.14  
+   lowest (game cm) front 29 toes.l 0 foot.l 4 fleg_paw.l 6 fleg_toes.l -1 fleg_fore.l 9 lowerleg.l 25 toes.r 0 foot.r 4 fleg_paw.r 6 fleg_toes.r -0 fleg_fore.r 14 lowerleg.r 28
+CLIP cerberus_rush      0.64s  38 frames  plan err(game cm) {'hl': 1.7, 'hr': 1.8, 'fl': 3.0, 'fr': 4.9}  head low z 1.02  
+   lowest (game cm) front 26 toes.l 0 foot.l 3 fleg_paw.l 5 fleg_toes.l -4 fleg_fore.l 9 lowerleg.l 26 toes.r -0 foot.r 3 fleg_paw.r 5 fleg_toes.r -1 fleg_fore.r 12 lowerleg.r 28
+PEAK snap     f24  bite   head m snout +15.9 (rule +0..+25) jaw 34.4 nose z 131.4 cm reach past chest  52.5 cm OK
+PEAK snap     f28  shut   head m snout  +6.4 (rule -10..+25) jaw  0.0 nose z 123.1 cm reach past chest  57.2 cm OK
+CLIP cerberus_snap      1.10s  67 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 0.0}  head low z 1.98  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 7 fleg_toes.l 0 fleg_fore.l 12 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r 0 fleg_fore.r 14 lowerleg.r 28
+PEAK breath   f40  breath head l snout  -3.7 (rule -15..+10) jaw 34.2 nose z  94.7 cm reach past chest  23.3 cm OK
+PEAK breath   f54  breath head l snout  -3.3 (rule -15..+10) jaw 34.5 nose z  94.0 cm reach past chest  36.9 cm OK
+PEAK breath   f67  breath head l snout  -3.2 (rule -15..+10) jaw 34.5 nose z 100.3 cm reach past chest  11.4 cm OK
+CLIP cerberus_breath    1.60s  97 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 5.0, 'fr': 0.0}  head low z 1.49  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 5 fleg_toes.l -1 fleg_fore.l 11 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r -1 fleg_fore.r 15 lowerleg.r 28
+PEAK howl     f70  howl   head r snout +54.6 (rule +0..+70) jaw 34.5 nose z 164.0 cm reach past chest -12.3 cm OK
+PEAK howl     f91  howl   head r snout +56.6 (rule +0..+70) jaw 34.1 nose z 164.8 cm reach past chest -12.1 cm OK
+CLIP cerberus_howl      2.00s 121 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.3, 'fr': 0.3}  head low z 1.45  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 7 fleg_toes.l 0 fleg_fore.l 14 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r -0 fleg_fore.r 14 lowerleg.r 29
+PEAK roar     f37  roar   head m snout +19.1 (rule +0..+25) jaw 34.5 nose z 153.0 cm reach past chest  28.2 cm OK
+PEAK roar     f91  roar   head m snout +22.5 (rule +0..+25) jaw 34.5 nose z 156.2 cm reach past chest  26.9 cm OK
+PEAK roar     f52  roar   head l snout +20.2 (rule +0..+25) jaw 34.5 nose z 138.9 cm reach past chest -13.7 cm OK
+PEAK roar     f91  roar   head l snout +19.3 (rule +0..+25) jaw 34.5 nose z 136.1 cm reach past chest -13.1 cm OK
+PEAK roar     f67  roar   head r snout +22.6 (rule +0..+25) jaw 34.5 nose z 141.1 cm reach past chest -21.6 cm OK
+PEAK roar     f91  roar   head r snout +24.7 (rule +0..+25) jaw 34.5 nose z 139.5 cm reach past chest -17.4 cm OK
+CLIP cerberus_roar      2.40s 145 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 5.8, 'fr': 5.5}  head low z 1.98  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 8 fleg_toes.l 0 fleg_fore.l 14 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r 0 fleg_fore.r 14 lowerleg.r 28
+CLIP cerberus_maul      1.30s  79 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 3.2}  head low z 1.69  
+   lowest (game cm) toes.l 0 foot.l 4 fleg_paw.l 7 fleg_toes.l -0 fleg_fore.l 12 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r -0 fleg_fore.r 14 lowerleg.r 29
+PEAK pounce   f53  pounce head m snout +12.3 (rule -10..+25) jaw 34.5 nose z 142.3 cm reach past chest  43.2 cm OK
+PEAK pounce   f57  pounce head l snout +15.9 (rule -10..+25) jaw 33.8 nose z 125.1 cm reach past chest  28.4 cm OK
+PEAK pounce   f57  pounce head r snout +20.1 (rule -10..+25) jaw 33.8 nose z 128.1 cm reach past chest  24.0 cm OK
+CLIP cerberus_pounce    1.80s 109 frames  plan err(game cm) {'hl': 4.2, 'hr': 3.9, 'fl': 0.7, 'fr': 0.7}  head low z 1.21  
+   lowest (game cm) toes.l -2 foot.l 2 fleg_paw.l 5 fleg_toes.l -3 fleg_fore.l 11 lowerleg.l 24 toes.r -2 foot.r 2 fleg_paw.r 2 fleg_toes.r -3 fleg_fore.r 12 lowerleg.r 27
+CLIP cerberus_leap      0.56s  35 frames  plan err(game cm) {'hl': 4.3, 'hr': 4.0, 'fl': 0.0, 'fr': 0.0}  head low z 1.64  
+   lowest (game cm) toes.l -2 foot.l 2 fleg_paw.l 5 fleg_toes.l -2 fleg_fore.l 11 lowerleg.l 24 toes.r -2 foot.r 1 fleg_paw.r 2 fleg_toes.r -2 fleg_fore.r 12 lowerleg.r 26
+CLIP cerberus_air       0.40s  24 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 0.0}  head low z 1.92  
+   lowest (game cm) fleg_paw.l 18 fleg_toes.l 0 fleg_fore.l 24 fleg_paw.r 18 fleg_toes.r 1 fleg_fore.r 27
+CLIP cerberus_land      0.77s  47 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.7, 'fr': 0.7}  head low z 1.21  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 6 fleg_toes.l -0 fleg_fore.l 12 lowerleg.l 25 toes.r 0 foot.r 5 fleg_paw.r 4 fleg_toes.r -0 fleg_fore.r 12 lowerleg.r 27
+PEAK three    f23  bite   head l snout +20.6 (rule +0..+25) jaw 34.4 nose z 124.7 cm reach past chest  23.9 cm OK
+PEAK three    f25  shut   head l snout +12.4 (rule -10..+25) jaw  1.5 nose z 117.4 cm reach past chest  27.0 cm OK
+PEAK three    f33  bite   head m snout +18.6 (rule +0..+25) jaw 34.4 nose z 139.6 cm reach past chest  49.5 cm OK
+PEAK three    f35  shut   head m snout +10.5 (rule -10..+25) jaw  1.7 nose z 133.0 cm reach past chest  52.0 cm OK
+PEAK three    f43  bite   head r snout +21.0 (rule +0..+25) jaw 34.4 nose z 122.8 cm reach past chest  24.7 cm OK
+PEAK three    f45  shut   head r snout +13.4 (rule -10..+25) jaw  1.9 nose z 116.6 cm reach past chest  25.7 cm OK
+CLIP cerberus_three     1.40s  85 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 0.2}  head low z 1.87  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 7 fleg_toes.l -0 fleg_fore.l 14 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 5 fleg_toes.r -0 fleg_fore.r 15 lowerleg.r 29
+CLIP cerberus_hit       0.60s  37 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.1, 'fr': 10.5}  head low z 1.60  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 8 fleg_toes.l -0 fleg_fore.l 14 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 4 fleg_toes.r 0 fleg_fore.r 13 lowerleg.r 28
+CLIP cerberus_brace     1.00s  60 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 0.0, 'fr': 0.0}  head low z 1.37  
+   lowest (game cm) toes.l 0 foot.l 5 fleg_paw.l 6 fleg_toes.l 0 fleg_fore.l 11 lowerleg.l 26 toes.r 0 foot.r 5 fleg_paw.r 4 fleg_toes.r 0 fleg_fore.r 11 lowerleg.r 29
+PEAK death    f144 dead   head m snout -61.5 (rule -90..+90) jaw 14.0 nose z  10.7 cm reach past chest  48.5 cm OK
+PEAK death    f144 dead   head l snout -66.2 (rule -90..+90) jaw 16.0 nose z  17.4 cm reach past chest  29.1 cm OK
+PEAK death    f144 dead   head r snout -29.5 (rule -90..+90) jaw 16.0 nose z  15.6 cm reach past chest  25.1 cm OK
+CLIP cerberus_death     2.40s 145 frames  plan err(game cm) {'hl': 0.0, 'hr': 0.0, 'fl': 8.1, 'fr': 11.9}  head low z 0.25  
+   lowest (game cm) hips 32 back 31 front 0 toes.l -0 foot.l 0 fleg_paw.l 6 fleg_toes.l -0 fleg_fore.l 0 lowerleg.l 18 toes.r -0 foot.r 4 fleg_paw.r 3 fleg_toes.r -0 fleg_fore.r 3 lowerleg.r 6 head.m 25 skull.m 8 jaw.m 7 skull.l 1
+   END low (game cm) hips 34 back 33 front 2 toes.l 0 foot.l 1 fleg_paw.l 17 fleg_toes.l 13 fleg_fore.l 1 lowerleg.l 19 toes.r 3 foot.r 11 fleg_paw.r 10 fleg_toes.r 13 fleg_fore.r 4 lowerleg.r 8 head.m 25 neck.m 44 skull.m 8 jaw.m
+BAKED C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/cerberus_b/k2/k2e/raw.glb ['cerberus_idle', 'cerberus_walk', 'cerberus_run', 'cerberus_lap', 'cerberus_rush', 'cerbe
