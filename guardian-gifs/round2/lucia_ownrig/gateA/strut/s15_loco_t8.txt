@@ -1,0 +1,34 @@
+done rest
+done zz_gait__run__left_thigh_30_knee_90__passing_
+done zz_gait__run__right_thigh_30_knee_90__passing_
+done zz_gait__walk_contact__left_leg_fwd_25
+done zz_gait__walk_contact__right_leg_fwd_25
+done zz_gait__walk_passing__left_knee_40
+done zz_gait__walk_passing__right_knee_40
+done zz_weapon__idle__sword_ready
+done zz_weapon__run_passing_L__sword_ready
+done zz_weapon__walk_contact_L__sword_ready
+done zz_weapon__walk_contact_R__sword_ready
+done zz_weapon__walk_passing_L__sword_ready
+STRUT hair|yaw+0     max 0.022 m (rest) poses over 0.25: 0 []
+STRUT hair|yaw+45    max 0.128 m (zz_gait__run__right_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT hair|yaw+70    max 0.127 m (zz_gait__run__right_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT hair|yaw+90    max 0.095 m (zz_gait__run__right_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT hair|yaw-45    max 0.124 m (zz_gait__run__left_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT hair|yaw-70    max 0.144 m (zz_gait__run__left_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT hair|yaw-90    max 0.087 m (zz_gait__walk_passing__left_knee_40) poses over 0.25: 0 []
+STRUT robe|yaw+0     max 0.119 m (zz_gait__run__right_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT robe|yaw+45    max 0.245 m (zz_gait__run__right_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT robe|yaw+70    max 0.225 m (zz_weapon__walk_contact_L__sword_ready) poses over 0.25: 0 []
+STRUT robe|yaw+90    max 0.227 m (zz_gait__walk_contact__left_leg_fwd_25) poses over 0.25: 0 []
+STRUT robe|yaw-45    max 0.163 m (zz_gait__walk_contact__left_leg_fwd_25) poses over 0.25: 0 []
+STRUT robe|yaw-70    max 0.186 m (zz_gait__walk_contact__left_leg_fwd_25) poses over 0.25: 0 []
+STRUT robe|yaw-90    max 0.161 m (zz_weapon__walk_contact_L__sword_ready) poses over 0.25: 0 []
+STRUT wing|yaw+0     max 0.269 m (zz_gait__walk_contact__right_leg_fwd_25) poses over 0.25: 4 [['zz_gait__walk_contact__right_leg_fwd_25', 0.269], ['zz_weapon__idle__sword_ready', 0.252], ['zz_weapon__walk_contact_R__sword_ready', 0.267], ['zz_weapon__walk_passing_L__sword_ready', 0.26]]
+STRUT wing|yaw+45    max 0.272 m (zz_gait__walk_contact__left_leg_fwd_25) poses over 0.25: 2 [['zz_gait__walk_contact__left_leg_fwd_25', 0.272], ['zz_weapon__walk_contact_L__sword_ready', 0.272]]
+STRUT wing|yaw+70    max 0.217 m (zz_gait__run__left_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT wing|yaw+90    max 0.182 m (zz_gait__run__left_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT wing|yaw-45    max 0.256 m (zz_gait__walk_contact__right_leg_fwd_25) poses over 0.25: 2 [['zz_gait__walk_contact__right_leg_fwd_25', 0.256], ['zz_weapon__walk_contact_R__sword_ready', 0.256]]
+STRUT wing|yaw-70    max 0.241 m (rest) poses over 0.25: 0 []
+STRUT wing|yaw-90    max 0.182 m (zz_gait__run__left_thigh_30_knee_90__passing_) poses over 0.25: 0 []
+STRUT_FAILS 8
