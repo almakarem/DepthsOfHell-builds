@@ -9,9 +9,9 @@
   "over": []
  },
  "tail|yaw+0": {
-  "max_len": 0.119,
+  "max_len": 0.126,
   "over": [],
-  "pose": "zz_combined__pounce"
+  "pose": "tail__up_45"
  },
  "head|yaw+0": {
   "max_len": 0.093,
@@ -19,9 +19,9 @@
   "pose": "neck.l__nod_up_20"
  },
  "collar|yaw+0": {
-  "max_len": 0.018,
+  "max_len": 0.02,
   "over": [],
-  "pose": "zz_combined__heads_apart"
+  "pose": "back__up_15"
  },
  "chain|yaw+45": {
   "max_len": 0.154,
@@ -38,9 +38,9 @@
   "pose": "zz_combined__run_gather"
  },
  "head|yaw+45": {
-  "max_len": 0.101,
+  "max_len": 0.112,
   "over": [],
-  "pose": "neck.m__nod_up_25"
+  "pose": "head.m__nod_up_30"
  },
  "collar|yaw+45": {
   "max_len": 0.011,
@@ -62,14 +62,14 @@
   "pose": "spring_tail__link_1_side_40"
  },
  "head|yaw-45": {
-  "max_len": 0.107,
+  "max_len": 0.11,
   "over": [],
-  "pose": "hips__roll_10"
+  "pose": "head.m__nod_up_30"
  },
  "collar|yaw-45": {
-  "max_len": 0.007,
+  "max_len": 0.011,
   "over": [],
-  "pose": "fleg.l__back_20"
+  "pose": "hips__yaw_L_15"
  },
  "chain|yaw+70": {
   "max_len": 0.158,
@@ -81,19 +81,19 @@
   "over": []
  },
  "tail|yaw+70": {
-  "max_len": 0.21,
+  "max_len": 0.206,
   "over": [],
   "pose": "zz_combined__pounce"
  },
  "head|yaw+70": {
-  "max_len": 0.105,
+  "max_len": 0.115,
   "over": [],
-  "pose": "zz_combined__howl"
+  "pose": "head.m__nod_up_30"
  },
  "collar|yaw+70": {
   "max_len": 0.015,
   "over": [],
-  "pose": "zz_combined__heads_apart"
+  "pose": "front__yaw_R_20"
  },
  "chain|yaw-70": {
   "max_len": 0.163,
@@ -105,19 +105,19 @@
   "over": []
  },
  "tail|yaw-70": {
-  "max_len": 0.186,
+  "max_len": 0.169,
   "over": [],
-  "pose": "spring_tail__link_3_fwd_40"
+  "pose": "spring_tail__link_3_fwd_10"
  },
  "head|yaw-70": {
-  "max_len": 0.109,
+  "max_len": 0.11,
   "over": [],
-  "pose": "zz_combined__howl"
+  "pose": "head.m__nod_up_30"
  },
  "collar|yaw-70": {
   "max_len": 0.015,
   "over": [],
-  "pose": "head.l__turn_out_20"
+  "pose": "front__yaw_L_20"
  },
  "chain|yaw+90": {
   "max_len": 0.151,
@@ -129,9 +129,9 @@
   "over": []
  },
  "tail|yaw+90": {
-  "max_len": 0.211,
+  "max_len": 0.214,
   "over": [],
-  "pose": "spring_tail__all_back_15"
+  "pose": "spring_tail__all_back_40"
  },
  "head|yaw+90": {
   "max_len": 0.108,
@@ -141,7 +141,7 @@
  "collar|yaw+90": {
   "max_len": 0.02,
   "over": [],
-  "pose": "back__up_15"
+  "pose": "jaw.r__open_35_p_nod_up_25"
  },
  "chain|yaw-90": {
   "max_len": 0.126,
@@ -153,9 +153,9 @@
   "over": []
  },
  "tail|yaw-90": {
-  "max_len": 0.167,
+  "max_len": 0.163,
   "over": [],
-  "pose": "spring_tail__link_3_fwd_40"
+  "pose": "tail__left_40"
  },
  "head|yaw-90": {
   "max_len": 0.108,
@@ -165,6 +165,6 @@
  "collar|yaw-90": {
   "max_len": 0.02,
   "over": [],
-  "pose": "back__yaw_L_15"
+  "pose": "head.l__tilt_out_10"
  }
 }

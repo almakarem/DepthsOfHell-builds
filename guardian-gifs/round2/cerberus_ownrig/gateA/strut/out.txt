@@ -15,22 +15,22 @@ done fleg.r__fwd_25
 done fleg.r__fwd_50
 done fleg.r__in_10
 done fleg.r__out_20
-done fleg_fore.l__back_35
-done fleg_fore.l__back_70
-done fleg_fore.l__fwd_10
-done fleg_fore.l__fwd_5
-done fleg_fore.r__back_35
-done fleg_fore.r__back_70
-done fleg_fore.r__fwd_10
-done fleg_fore.r__fwd_5
-done fleg_paw.l__back_10
-done fleg_paw.l__back_5
-done fleg_paw.l__fwd_40
-done fleg_paw.l__fwd_80
-done fleg_paw.r__back_10
-done fleg_paw.r__back_5
-done fleg_paw.r__fwd_40
-done fleg_paw.r__fwd_80
+done fleg_fore.l__back_10
+done fleg_fore.l__back_5
+done fleg_fore.l__fwd_45
+done fleg_fore.l__fwd_90
+done fleg_fore.r__back_10
+done fleg_fore.r__back_5
+done fleg_fore.r__fwd_45
+done fleg_fore.r__fwd_90
+done fleg_paw.l__back_45
+done fleg_paw.l__back_90
+done fleg_paw.l__fwd_10
+done fleg_paw.l__fwd_5
+done fleg_paw.r__back_45
+done fleg_paw.r__back_90
+done fleg_paw.r__fwd_10
+done fleg_paw.r__fwd_5
 done fleg_toes.l__back_15
 done fleg_toes.l__back_30
 done fleg_toes.l__fwd_15
@@ -193,16 +193,16 @@ done spring_hair_manef__link_1_side_40
 done spring_hair_manef__link_2_fwd_40
 done spring_hair_manef__link_2_side_40
 done spring_hair_manef__wave
-done spring_tail__all_back_15
-done spring_tail__curl_fwd_20_each
-done spring_tail__link_1_fwd_40
+done spring_tail__all_back_40
+done spring_tail__curl_fwd_10_each
+done spring_tail__link_1_fwd_10
 done spring_tail__link_1_side_40
-done spring_tail__link_2_fwd_40
+done spring_tail__link_2_fwd_10
 done spring_tail__link_2_side_40
-done spring_tail__link_3_fwd_40
+done spring_tail__link_3_fwd_10
 done spring_tail__link_3_side_40
 done spring_tail__wave
-done tail__down_30
+done tail__down_8
 done tail__left_40
 done tail__right_40
 done tail__up_45
@@ -236,6 +236,11 @@ done zz_combined__run_gather
 done zz_combined__run_stretch
 done zz_combined__walk_contact
 done zz_combined__walk_passing
+done zz_edge__bite
+done zz_edge__heads_apart
+done zz_edge__howl
+done zz_edge__run_stretch
+done zz_edge__walk_passing
 done zz_read__bite
 done zz_read__heads_apart
 done zz_read__howl
@@ -248,19 +253,19 @@ STRUT chain|yaw+90   max 0.151 m (spring_collarchain_l__link_3_fwd_40) poses ove
 STRUT chain|yaw-45   max 0.200 m (spring_collarchain_l__link_1_fwd_40) poses over 0.25: 0 []
 STRUT chain|yaw-70   max 0.163 m (spring_collarchain_m__link_1_fwd_40) poses over 0.25: 0 []
 STRUT chain|yaw-90   max 0.126 m (spring_collarchain_r__link_2_fwd_40) poses over 0.25: 0 []
-STRUT collar|yaw+0   max 0.018 m (zz_combined__heads_apart) poses over 0.25: 0 []
+STRUT collar|yaw+0   max 0.020 m (back__up_15) poses over 0.25: 0 []
 STRUT collar|yaw+45  max 0.011 m (scapula.r__fwd_15) poses over 0.25: 0 []
-STRUT collar|yaw+70  max 0.015 m (zz_combined__heads_apart) poses over 0.25: 0 []
-STRUT collar|yaw+90  max 0.020 m (back__up_15) poses over 0.25: 0 []
-STRUT collar|yaw-45  max 0.007 m (fleg.l__back_20) poses over 0.25: 0 []
-STRUT collar|yaw-70  max 0.015 m (head.l__turn_out_20) poses over 0.25: 0 []
-STRUT collar|yaw-90  max 0.020 m (back__yaw_L_15) poses over 0.25: 0 []
+STRUT collar|yaw+70  max 0.015 m (front__yaw_R_20) poses over 0.25: 0 []
+STRUT collar|yaw+90  max 0.020 m (jaw.r__open_35_p_nod_up_25) poses over 0.25: 0 []
+STRUT collar|yaw-45  max 0.011 m (hips__yaw_L_15) poses over 0.25: 0 []
+STRUT collar|yaw-70  max 0.015 m (front__yaw_L_20) poses over 0.25: 0 []
+STRUT collar|yaw-90  max 0.020 m (head.l__tilt_out_10) poses over 0.25: 0 []
 STRUT head|yaw+0     max 0.093 m (neck.l__nod_up_20) poses over 0.25: 0 []
-STRUT head|yaw+45    max 0.101 m (neck.m__nod_up_25) poses over 0.25: 0 []
-STRUT head|yaw+70    max 0.105 m (zz_combined__howl) poses over 0.25: 0 []
+STRUT head|yaw+45    max 0.112 m (head.m__nod_up_30) poses over 0.25: 0 []
+STRUT head|yaw+70    max 0.115 m (head.m__nod_up_30) poses over 0.25: 0 []
 STRUT head|yaw+90    max 0.108 m (zz_combined__howl) poses over 0.25: 0 []
-STRUT head|yaw-45    max 0.107 m (hips__roll_10) poses over 0.25: 0 []
-STRUT head|yaw-70    max 0.109 m (zz_combined__howl) poses over 0.25: 0 []
+STRUT head|yaw-45    max 0.110 m (head.m__nod_up_30) poses over 0.25: 0 []
+STRUT head|yaw-70    max 0.110 m (head.m__nod_up_30) poses over 0.25: 0 []
 STRUT head|yaw-90    max 0.108 m (zz_combined__howl) poses over 0.25: 0 []
 STRUT mane|yaw+0     max 0.000 m (None) poses over 0.25: 0 []
 STRUT mane|yaw+45    max 0.000 m (None) poses over 0.25: 0 []
@@ -269,11 +274,11 @@ STRUT mane|yaw+90    max 0.000 m (None) poses over 0.25: 0 []
 STRUT mane|yaw-45    max 0.000 m (None) poses over 0.25: 0 []
 STRUT mane|yaw-70    max 0.000 m (None) poses over 0.25: 0 []
 STRUT mane|yaw-90    max 0.000 m (None) poses over 0.25: 0 []
-STRUT tail|yaw+0     max 0.119 m (zz_combined__pounce) poses over 0.25: 0 []
+STRUT tail|yaw+0     max 0.126 m (tail__up_45) poses over 0.25: 0 []
 STRUT tail|yaw+45    max 0.172 m (zz_combined__run_gather) poses over 0.25: 0 []
-STRUT tail|yaw+70    max 0.210 m (zz_combined__pounce) poses over 0.25: 0 []
-STRUT tail|yaw+90    max 0.211 m (spring_tail__all_back_15) poses over 0.25: 0 []
+STRUT tail|yaw+70    max 0.206 m (zz_combined__pounce) poses over 0.25: 0 []
+STRUT tail|yaw+90    max 0.214 m (spring_tail__all_back_40) poses over 0.25: 0 []
 STRUT tail|yaw-45    max 0.168 m (spring_tail__link_1_side_40) poses over 0.25: 0 []
-STRUT tail|yaw-70    max 0.186 m (spring_tail__link_3_fwd_40) poses over 0.25: 0 []
-STRUT tail|yaw-90    max 0.167 m (spring_tail__link_3_fwd_40) poses over 0.25: 0 []
+STRUT tail|yaw-70    max 0.169 m (spring_tail__link_3_fwd_10) poses over 0.25: 0 []
+STRUT tail|yaw-90    max 0.163 m (tail__left_40) poses over 0.25: 0 []
 STRUT_FAILS 0
