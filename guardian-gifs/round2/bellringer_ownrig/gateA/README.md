@@ -46,7 +46,7 @@ Branch tripo-rigs-bellringer (DoH_rigs_bellringer, from 4ad174f). b15: 90b3317. 
 | forearm roll +-80 | x13 | x8.3 | x8.3 | under the rope wraps; clean on the sheets |
 | hand / wrist side 30 | x10.5 | x10.5 (l), x2.1 (r) | same | a few tiny edges at the left wrist join; clean at every view |
 | fingers (thumb curl) | x7.3 | x7.3 | x7.3 | |
-| rope chains / belt tassels | x1.0 / x1.5 (dead sheets) | x2.2 / x1.5 (live) | x1.0 / x1.5 | |
+| rope chains / belt tassels | x1.0 / x1.5 | x1.0 / x1.5 (dead sheets) | x2.2 / x1.5 (live) | |
 | legs (hip fwd 45, knee 100) | x4.4 | x4.4 | x4.4 | |
 | gait (walk / run) | x34 | x6.4 | x6.4 | |
 | combined (both up and in, never keyed) | x76 | x10.1 | x11.6 (twist + reach) | |
