@@ -1,0 +1,126 @@
+CHAIN t 0.40 idle [inquisitor_idle] hand_y 1.140 tip_y 0.664 drop 0.477 horiz 0.152 angle_down 17.5 rest_angle_down 49.5
+CHAIN t 0.44 idle [inquisitor_idle] hand_y 1.142 tip_y 0.651 drop 0.491 horiz 0.090 angle_down 10.3 rest_angle_down 49.0
+CHAIN t 0.49 idle [inquisitor_idle] hand_y 1.144 tip_y 0.648 drop 0.496 horiz 0.057 angle_down 6.4 rest_angle_down 48.5
+CHAIN t 0.54 idle [inquisitor_idle] hand_y 1.146 tip_y 0.647 drop 0.499 horiz 0.032 angle_down 3.6 rest_angle_down 48.3
+CHAIN t 0.59 idle [inquisitor_idle] hand_y 1.146 tip_y 0.646 drop 0.500 horiz 0.014 angle_down 1.6 rest_angle_down 48.1
+CHAIN t 0.64 idle [inquisitor_idle] hand_y 1.147 tip_y 0.647 drop 0.500 horiz 0.003 angle_down 0.3 rest_angle_down 47.9
+CHAIN t 0.69 idle [inquisitor_idle] hand_y 1.147 tip_y 0.646 drop 0.501 horiz 0.004 angle_down 0.5 rest_angle_down 47.9
+CHAIN t 0.74 idle [inquisitor_idle] hand_y 1.146 tip_y 0.645 drop 0.501 horiz 0.008 angle_down 0.9 rest_angle_down 48.1
+CHAIN t 0.79 idle [inquisitor_idle] hand_y 1.145 tip_y 0.644 drop 0.501 horiz 0.009 angle_down 1.0 rest_angle_down 48.3
+CHAIN t 0.84 idle [inquisitor_idle] hand_y 1.143 tip_y 0.642 drop 0.501 horiz 0.009 angle_down 1.1 rest_angle_down 48.7
+CHAIN t 0.89 idle [inquisitor_idle] hand_y 1.141 tip_y 0.640 drop 0.501 horiz 0.008 angle_down 0.9 rest_angle_down 49.4
+CHAIN t 0.94 idle [inquisitor_idle] hand_y 1.138 tip_y 0.637 drop 0.501 horiz 0.006 angle_down 0.7 rest_angle_down 50.1
+CHAIN t 0.99 idle [inquisitor_idle] hand_y 1.135 tip_y 0.634 drop 0.501 horiz 0.004 angle_down 0.5 rest_angle_down 50.9
+CHAIN t 1.04 idle [inquisitor_death] hand_y 1.139 tip_y 0.638 drop 0.501 horiz 0.006 angle_down 0.7 rest_angle_down 52.1
+CHAIN t 1.09 idle [inquisitor_death] hand_y 1.161 tip_y 0.660 drop 0.501 horiz 0.029 angle_down 3.2 rest_angle_down 53.6
+CHAIN t 1.14 idle [inquisitor_death] hand_y 1.169 tip_y 0.669 drop 0.501 horiz 0.029 angle_down 3.3 rest_angle_down 53.7
+CHAIN t 1.19 idle [inquisitor_death] hand_y 1.172 tip_y 0.671 drop 0.501 horiz 0.018 angle_down 2.0 rest_angle_down 53.2
+CHAIN t 1.24 idle [inquisitor_death] hand_y 1.174 tip_y 0.673 drop 0.501 horiz 0.010 angle_down 1.1 rest_angle_down 52.8
+CHAIN t 1.29 idle [inquisitor_death] hand_y 1.172 tip_y 0.671 drop 0.501 horiz 0.006 angle_down 0.7 rest_angle_down 49.6
+SHOT 0 idle t 1.31 | CHAIN t 1.31 idle [inquisitor_death] hand_y 1.169 tip_y 0.669 drop 0.500 horiz 0.010 angle_down 1.2 rest_angle_down 44.1
+CHAIN t 1.35 idle [inquisitor_death] hand_y 1.161 tip_y 0.664 drop 0.497 horiz 0.035 angle_down 4.0 rest_angle_down 25.4
+CHAIN t 1.40 idle [inquisitor_death] hand_y 1.152 tip_y 0.660 drop 0.492 horiz 0.074 angle_down 8.4 rest_angle_down 5.8
+CHAIN t 1.45 idle [inquisitor_death] hand_y 1.132 tip_y 0.645 drop 0.487 horiz 0.099 angle_down 11.3 rest_angle_down 0.1
+CHAIN t 1.50 idle [inquisitor_death] hand_y 0.824 tip_y 0.369 drop 0.455 horiz 0.131 angle_down 15.7 rest_angle_down 1.3
+CHAIN t 1.55 idle [inquisitor_death] hand_y 0.746 tip_y 0.291 drop 0.455 horiz 0.166 angle_down 19.8 rest_angle_down 3.7
+CHAIN t 1.60 idle [inquisitor_death] hand_y 0.743 tip_y 0.284 drop 0.459 horiz 0.155 angle_down 18.3 rest_angle_down 7.4
+SHOT 1 idle t 1.6 | CHAIN t 1.60 idle [inquisitor_death] hand_y 0.743 tip_y 0.284 drop 0.459 horiz 0.155 angle_down 18.3 rest_angle_down 7.4
+CHAIN t 1.65 idle [inquisitor_death] hand_y 0.734 tip_y 0.282 drop 0.452 horiz 0.186 angle_down 22.0 rest_angle_down 12.4
+CHAIN t 1.70 idle [inquisitor_death] hand_y 0.715 tip_y 0.278 drop 0.437 horiz 0.226 angle_down 26.9 rest_angle_down 18.6
+CHAIN t 1.75 idle [inquisitor_death] hand_y 0.683 tip_y 0.269 drop 0.414 horiz 0.269 angle_down 32.6 rest_angle_down 26.0
+CHAIN t 1.80 idle [inquisitor_death] hand_y 0.632 tip_y 0.252 drop 0.380 horiz 0.317 angle_down 39.3 rest_angle_down 34.8
+SHOT 2 idle t 1.8 | CHAIN t 1.80 idle [inquisitor_death] hand_y 0.632 tip_y 0.252 drop 0.380 horiz 0.317 angle_down 39.3 rest_angle_down 34.8
+CHAIN t 1.86 idle [inquisitor_death] hand_y 0.555 tip_y 0.223 drop 0.332 horiz 0.365 angle_down 47.2 rest_angle_down 44.9
+CHAIN t 1.91 idle [inquisitor_death] hand_y 0.453 tip_y 0.181 drop 0.273 horiz 0.407 angle_down 55.8 rest_angle_down 56.2
+CHAIN t 1.96 idle [inquisitor_death] hand_y 0.325 tip_y 0.125 drop 0.200 horiz 0.438 angle_down 65.2 rest_angle_down 68.6
+SHOT 3 idle t 1.96 | CHAIN t 1.96 idle [inquisitor_death] hand_y 0.325 tip_y 0.125 drop 0.200 horiz 0.438 angle_down 65.2 rest_angle_down 68.6
+CHAIN t 2.01 idle [inquisitor_death] hand_y 0.168 tip_y 0.097 drop 0.071 horiz 0.486 angle_down 81.6 rest_angle_down 82.4
+CHAIN t 2.06 idle [inquisitor_death] hand_y 0.079 tip_y 0.097 drop -0.018 horiz 0.504 angle_down 92.0 rest_angle_down 89.9
+CHAIN t 2.11 idle [inquisitor_death] hand_y 0.078 tip_y 0.111 drop -0.032 horiz 0.504 angle_down 93.7 rest_angle_down 89.9
+SHOT 4 idle t 2.11 | CHAIN t 2.11 idle [inquisitor_death] hand_y 0.078 tip_y 0.111 drop -0.032 horiz 0.504 angle_down 93.7 rest_angle_down 89.9
+CHAIN t 2.16 idle [inquisitor_death] hand_y 0.079 tip_y 0.167 drop -0.088 horiz 0.494 angle_down 100.1 rest_angle_down 89.9
+CHAIN t 2.21 idle [inquisitor_death] hand_y 0.078 tip_y 0.176 drop -0.098 horiz 0.489 angle_down 101.3 rest_angle_down 90.0
+CHAIN t 2.26 idle [inquisitor_death] hand_y 0.078 tip_y 0.151 drop -0.074 horiz 0.495 angle_down 98.5 rest_angle_down 90.0
+CHAIN t 2.31 idle [inquisitor_death] hand_y 0.077 tip_y 0.124 drop -0.046 horiz 0.501 angle_down 95.3 rest_angle_down 90.0
+SHOT 5 idle t 2.31 | CHAIN t 2.31 idle [inquisitor_death] hand_y 0.077 tip_y 0.124 drop -0.046 horiz 0.501 angle_down 95.3 rest_angle_down 90.0
+CHAIN t 2.36 idle [inquisitor_death] hand_y 0.077 tip_y 0.109 drop -0.032 horiz 0.503 angle_down 93.6 rest_angle_down 90.0
+CHAIN t 2.41 idle [inquisitor_death] hand_y 0.077 tip_y 0.101 drop -0.023 horiz 0.504 angle_down 92.7 rest_angle_down 90.0
+CHAIN t 2.46 idle [inquisitor_death] hand_y 0.077 tip_y 0.099 drop -0.022 horiz 0.504 angle_down 92.5 rest_angle_down 90.0
+CHAIN t 2.51 idle [inquisitor_death] hand_y 0.077 tip_y 0.098 drop -0.021 horiz 0.504 angle_down 92.3 rest_angle_down 90.0
+CHAIN t 2.56 idle [inquisitor_death] hand_y 0.077 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.3 rest_angle_down 90.0
+CHAIN t 2.61 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+SHOT 6 idle t 2.61 | CHAIN t 2.61 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.66 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.71 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.76 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.81 idle [inquisitor_death] hand_y 0.077 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.3 rest_angle_down 90.1
+CHAIN t 2.86 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.91 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 2.96 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.01 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+SHOT 7 idle t 3.01 | CHAIN t 3.01 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.06 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.11 idle [inquisitor_death] hand_y 0.077 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.3 rest_angle_down 90.1
+CHAIN t 3.16 idle [inquisitor_death] hand_y 0.077 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.21 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.26 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.31 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.36 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.41 idle [inquisitor_death] hand_y 0.078 tip_y 0.097 drop -0.020 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.46 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.51 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.56 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.61 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+SHOT 8 idle t 3.61 | CHAIN t 3.61 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.66 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.71 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.76 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.81 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.85 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.90 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 3.95 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.00 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.05 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.11 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.15 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.20 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.25 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.30 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.35 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.40 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.45 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.50 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+SHOT 9 idle t 4.5 | CHAIN t 4.50 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.55 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.60 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.65 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.70 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.75 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.80 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.85 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.90 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 4.95 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.00 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.05 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.10 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.15 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.20 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.25 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.30 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.35 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.40 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.45 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.50 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.55 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.60 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.65 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.70 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.75 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.80 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+SHOT 10 idle t 5.8 | CHAIN t 5.80 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.85 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.90 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 5.95 idle [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 6.00 walk [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 6.05 walk [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
+CHAIN t 6.10 walk [] hand_y 0.078 tip_y 0.097 drop -0.019 horiz 0.504 angle_down 92.2 rest_angle_down 90.0
