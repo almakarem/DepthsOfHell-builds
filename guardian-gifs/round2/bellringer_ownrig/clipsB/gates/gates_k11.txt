@@ -1,0 +1,121 @@
+== bell
+REGIONS skull 6076 hood 1723 (neck z 1.75) bell objects 1
+CLIP bell_ringer_choir 121 fr | skull 0.625@97 hood 0.641@96 low 0 | bell_z 0.263@103 | forearm off vertical max 46@89 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_climb 145 fr | skull 0.699@39 hood 0.670@39 low 0 | bell_z 0.180@43 | forearm off vertical max 32@17 (ok <= 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_death 145 fr | skull 0.768@0 hood 0.735@0 low 0 | bell_z 0.004@143 | forearm off vertical max 76@104 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_drop 109 fr | skull 0.267@36 hood 0.425@34 low 0 | bell_z 0.321@50 | forearm off vertical max 117@38 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_hit 28 fr | skull 0.768@0 hood 0.734@27 low 0 | bell_z 0.368@0 | forearm off vertical max 34@16 (ok <= 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_idle 181 fr | skull 0.755@123 hood 0.727@30 low 0 | bell_z 0.356@133 | forearm off vertical max 32@28 (ok <= 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_knell 133 fr | skull 0.624@99 hood 0.607@55 low 0 | bell_z 0.297@37 | forearm off vertical max 126@61 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_lash 79 fr | skull 0.279@39 hood 0.328@38 low 0 | bell_z 0.339@10 | forearm off vertical max 87@41 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_roar 133 fr | skull 0.659@29 hood 0.680@29 low 0 | bell_z 0.240@31 | forearm off vertical max 62@65 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_run 49 fr | skull 0.693@6 hood 0.676@6 low 0 | bell_z 0.292@25 | forearm off vertical max 34@7 (ok <= 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_slam 109 fr | skull 0.344@23 hood 0.408@41 low 0 | bell_z 0.332@99 | forearm off vertical max 126@33 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_spin 73 fr | skull 0.737@62 hood 0.682@15 low 0 | bell_z 0.995@52 | forearm off vertical max 74@10 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_swing 109 fr | skull 0.264@50 hood 0.300@51 low 0 | bell_z 0.257@96 | forearm off vertical max 93@50 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_toll 85 fr | skull 0.214@40 hood 0.392@37 low 0 | bell_z 0.277@75 | forearm off vertical max 118@44 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_trap 109 fr | skull 0.620@54 hood 0.611@44 low 0 | bell_z 0.351@108 | forearm off vertical max 103@71 (OVER 35) | elbow 0 over130 0 | roll_rule 0
+CLIP bell_ringer_walk 55 fr | skull 0.720@0 hood 0.704@5 low 0 | bell_z 0.320@27 | forearm off vertical max 32@6 (ok <= 35) | elbow 0 over130 0 | roll_rule 0
+BELL_GATE_B ok: 0 failing frames (clearance < 0.08 m, elbow > 130, roll rule)
+== prop
+C:\Users\TheAMSA\Documents\Projects\DoH_rigs_bellringer\tools\character_fit\prop_gate.py:118: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  _img = next((n_.image for m_ in me.data.materials if m_ and m_.use_nodes for n_ in m_.node_tree.nodes
+props {'bell_ringer_bell': ('bell_ringer_bell', 'flat', 'r')}
+regions {'head': 6803, 'torso': 4582, 'skirt_legs': 8242, 'hair_lock_l': 0, 'forearm_hand_l': 6433, 'arm_l': 5783, 'hand_l': 2990, 'arm_r': 4372, 'hand_r': 2882}
+FLOOR bell_ringer_choir      0 frames under the floor
+CLIP bell_ringer_choir      frames 121  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@120  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_climb      0 frames under the floor
+CLIP bell_ringer_climb      frames 145  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@144  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_death      0 frames under the floor
+CLIP bell_ringer_death      frames 145  bell_ringer_bell gap nearest finger pad=1.166@123  bell_ringer_bell gap thumb pad=1.345@123  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through ha
+FLOOR bell_ringer_drop       0 frames under the floor
+CLIP bell_ringer_drop       frames 109  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@108  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_hit        0 frames under the floor
+CLIP bell_ringer_hit        frames  28  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@27  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand_
+FLOOR bell_ringer_idle       0 frames under the floor
+CLIP bell_ringer_idle       frames 181  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@180  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_knell      0 frames under the floor
+CLIP bell_ringer_knell      frames 133  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@132  bell_ringer_bell in front outline=0.022@33  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through han
+FLOOR bell_ringer_lash       0 frames under the floor
+CLIP bell_ringer_lash       frames  79  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@78  bell_ringer_bell in front outline=1.000@32  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_roar       0 frames under the floor
+CLIP bell_ringer_roar       frames 133  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@132  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_run        0 frames under the floor
+CLIP bell_ringer_run        frames  49  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@48  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand_
+FLOOR bell_ringer_slam       0 frames under the floor
+CLIP bell_ringer_slam       frames 109  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@108  bell_ringer_bell in front outline=0.980@40  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through han
+FLOOR bell_ringer_spin       0 frames under the floor
+CLIP bell_ringer_spin       frames  73  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@72  bell_ringer_bell in front outline=1.000@19  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_swing      0 frames under the floor
+CLIP bell_ringer_swing      frames 109  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@108  bell_ringer_bell in front outline=1.000@44  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through han
+FLOOR bell_ringer_toll       0 frames under the floor
+CLIP bell_ringer_toll       frames  85  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@84  bell_ringer_bell in front outline=0.968@51  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_trap       0 frames under the floor
+CLIP bell_ringer_trap       frames 109  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@108  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand
+FLOOR bell_ringer_walk       0 frames under the floor
+CLIP bell_ringer_walk       frames  55  bell_ringer_bell gap nearest finger pad=0.017@0  bell_ringer_bell gap thumb pad=0.039@54  bell_ringer_bell in front outline=0.000@0  bell_ringer_bell through arm_l (faces crossing)=0.000@0  bell_ringer_bell through hand_
+FLOOR_TOTAL 0 frames with the body or a prop under the floor (tolerance 0.005 m)
+PROP_GATE done 16 clips
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+== slide
+SLIDE bell_ringer_choir {"frames": 121, "slide_l": [0.0, [0, 120]], "slide_r": [0.0, [0, 120]], "tip_peak": [30, 0.25, 1.5], "hit_frame": 50}
+SLIDE bell_ringer_climb {"frames": 145, "slide_l": [0.0094, [0, 37]], "slide_r": [0.0083, [0, 46]], "tip_peak": [55, 0.382, 3.22], "hit_frame": 60}
+SLIDE bell_ringer_death {"frames": 145, "slide_l": [0.0122, [54, 60]], "slide_r": [0.0068, [58, 66]]}
+SLIDE bell_ringer_drop {"frames": 109, "slide_l": [0.0043, [77, 108]], "slide_r": [0.0069, [77, 108]], "tip_peak": [43, 0.398, 42.37], "hit_frame": 45}
+SLIDE bell_ringer_hit {"frames": 28, "slide_l": [0.0, [0, 27]], "slide_r": [0.0, [0, 27]]}
+SLIDE bell_ringer_idle {"frames": 181, "slide_l": [0.0, [0, 180]], "slide_r": [0.0, [0, 180]]}
+SLIDE bell_ringer_knell {"frames": 133, "slide_l": [0.0, [129, 132]], "slide_r": [0.0, [117, 132]], "tip_peak": [47, 0.356, 12.76], "hit_frame": 55}
+SLIDE bell_ringer_lash {"frames": 79, "slide_l": [0.0, [17, 23]], "slide_r": [0.0, [56, 78]], "tip_peak": [30, 0.385, 19.52], "hit_frame": 33}
+SLIDE bell_ringer_roar {"frames": 133, "slide_l": [0.0, [128, 132]], "slide_r": [0.0, [108, 132]]}
+SLIDE bell_ringer_run {"frames": 49, "slide_l": [0.0225, [0, 16]], "slide_r": [0.0646, [23, 40]]}
+SLIDE bell_ringer_slam {"frames": 109, "slide_l": [0.0, [105, 108]], "slide_r": [0.0, [88, 108]], "tip_peak": [39, 0.361, 17.68], "hit_frame": 45}
+SLIDE bell_ringer_spin {"frames": 73, "slide_l": [0.1114, [53, 66]], "slide_r": [0.1103, [62, 72]], "tip_peak": [18, 0.25, 6.81], "hit_frame": 30}
+SLIDE bell_ringer_swing {"frames": 109, "slide_l": [0.0, null], "slide_r": [0.0, [90, 108]], "tip_peak": [39, 0.361, 18.84], "hit_frame": 45}
+SLIDE bell_ringer_toll {"frames": 85, "slide_l": [0.0, [81, 84]], "slide_r": [0.0, [66, 84]], "tip_peak": [30, 0.357, 21.67], "hit_frame": 35}
+SLIDE bell_ringer_trap {"frames": 109, "slide_l": [0.0, null], "slide_r": [0.0, [85, 108]], "tip_peak": [39, 0.361, 4.43], "hit_frame": 45}
+SLIDE bell_ringer_walk {"frames": 55, "slide_l": [0.0059, [0, 5]], "slide_r": [0.0169, [26, 32]]}
+== limb
+REST overlaps {}
+LIMB bell_ringer_choir  121 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_climb  145 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_death  145 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_drop   109 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_hit     28 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_idle   181 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_knell  133 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_lash    79 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_roar   133 frames: 21 failing (pair,frame) | arm_l>trunk 14 fr (f23..) worst 1.8cm f23 n3; hand_l>trunk 6 fr (f33..) worst 1.6cm f33 n3; hand_l>legs 1 fr (f36..) worst 1.9cm f34 n2
+LIMB bell_ringer_run     49 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_slam   109 frames: 5 failing (pair,frame) | hand_l>legs 5 fr (f48..) worst 3.8cm f46 n1
+LIMB bell_ringer_spin    73 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_swing  109 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_toll    85 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_trap   109 frames: 0 failing (pair,frame) | clean
+LIMB bell_ringer_walk    55 frames: 0 failing (pair,frame) | clean
+LIMB_TOTAL 26
+== dump
+16
+== strut
+STRUT rags|yaw+0     max 0.059 m (swing_f062) poses over 0.25: 0 []
+STRUT rags|yaw+45    max 0.072 m (climb_f056) poses over 0.25: 0 []
+STRUT rags|yaw+70    max 0.060 m (lash_f020) poses over 0.25: 0 []
+STRUT rags|yaw+90    max 0.074 m (drop_f062) poses over 0.25: 0 []
+STRUT rags|yaw-45    max 0.071 m (swing_f040) poses over 0.25: 0 []
+STRUT rags|yaw-70    max 0.077 m (swing_f068) poses over 0.25: 0 []
+STRUT rags|yaw-90    max 0.068 m (run_f000) poses over 0.25: 0 []
+STRUT robe|yaw+0     max 0.257 m (spin_f018) poses over 0.25: 1 [['spin_f018', 0.257]]
+STRUT robe|yaw+45    max 0.345 m (run_f002) poses over 0.25: 70 [['climb_f062', 0.251], ['climb_f064', 0.253], ['climb_f066', 0.256], ['climb_f068', 0.255]]
+STRUT robe|yaw+70    max 0.377 m (trap_f092) poses over 0.25: 176 [['climb_f060', 0.251], ['climb_f062', 0.259], ['climb_f064', 0.262], ['climb_f066', 0.265]]
+STRUT robe|yaw+90    max 0.396 m (swing_f084) poses over 0.25: 96 [['lash_f030', 0.315], ['lash_f032', 0.315], ['lash_f034', 0.31], ['lash_f036', 0.317]]
+STRUT robe|yaw-45    max 0.300 m (spin_f054) poses over 0.25: 3 [['spin_f018', 0.288], ['spin_f054', 0.3], ['spin_f056', 0.257]]
+STRUT robe|yaw-70    max 0.245 m (spin_f054) poses over 0.25: 0 []
+STRUT robe|yaw-90    max 0.243 m (spin_f036) poses over 0.25: 0 []
+STRUT rope|yaw+0     max 0.603 m (death_f118) poses over 0.25: 263 [['choir_f026', 0.254], ['choir_f028', 0.33], ['choir_f030', 0.394], ['choir_f032', 0.415]]
+STRUT rope|yaw+45    max 0.554 m (death_f098) poses over 0.25: 241 [['death_f088', 0.292], ['death_f090', 0.328], ['death_f092', 0.355], ['death_f094', 0.429]]
+STRUT rope|yaw+70    max 0.563 m (death_f098) poses over 0.25: 143 [['death_f084', 0.256], ['death_f086', 0.282], ['death_f088', 0.297], ['death_f090', 0.327]]
+STRUT rope|yaw+90    max 0.548 m (death_f098) poses over 0.25: 108 [['death_f086', 0.256], ['death_f088', 0.288], ['death_f090', 0.321], ['death_f092', 0.354]]
+STRUT rope|yaw-45    max 0.636 m (death_f098) poses over 0.25: 222 [['choir_f026', 0.339], ['choir_f028', 0.371], ['choir_f030', 0.377], ['choir_f032', 0.341]]
+STRUT rope|yaw-70    max 0.648 m (death_f096) poses over 0.25: 68 [['death_f086', 0.281], ['death_f088', 0.326], ['death_f090', 0.376], ['death_f092', 0.413]]
+STRUT rope|yaw-90    max 0.633 m (death_f096) poses over 0.25: 96 [['death_f084', 0.256], ['death_f086', 0.294], ['death_f088', 0.336], ['death_f090', 0.379]]
+STRUT_FAILS 1487
+GATES_END
