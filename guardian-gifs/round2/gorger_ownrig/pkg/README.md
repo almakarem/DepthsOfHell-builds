@@ -1,7 +1,8 @@
 # The Gorger: step 0, voice, foley, wiring, VFX and showcase package
 
 Worktree `DoH_rigs_gorger`, branch `tripo-rigs-gorger` (on top of the gate-B clips, 53ef109, bake k3g; step 0 bake k4a).
-All takes and the showcase use REAL game lighting (no dev `--light`), floor 12, seed 23, zoom 8.
+All takes and the showcase use REAL game lighting (no dev `--light`), floor 12, zoom 8. Since the follow-up (below) every
+video, strip and contact sheet here is shot on **seed 52** (the refectory); nothing from the seed 23 mire room is left.
 
 ## Files here
 
@@ -12,9 +13,10 @@ All takes and the showcase use REAL game lighting (no dev `--light`), floor 12, 
 | `gorger_showcase.mp4` | the showcase (hero hidden): every move and his fall |
 | `gorger_showcase_contact.jpg` | contact sheet of the showcase |
 | `strips/<move>.jpg` | the final in-game strips at z8 (6 frames per move, fixed offsets from the move start) |
-| `strips/r3_vs_final_{club,devour,retch}.jpg` | the round-3 take (scored) above the final take below |
-| `strips/r3_<move>.jpg` | the exact strips the round-3 scorers saw |
-| `scores/*.json` | the round-3 vfx-review reports (two fresh scorers, a and b) |
+| `followup/before_after_<move>.jpg` | follow-up: old look (top) above the new look (bottom), seed 52, same offsets |
+| `followup/rats_*.jpg`, `followup/devour_*.jpg` | follow-up evidence for the rats wind-up and the devour squares (see Follow-up) |
+| `scores/fu_*.json` | the follow-up vfx-review reports on club and belly (two fresh scorers, a and b) |
+| `scores/r3_*.json`, `scores/r3_strips_seed23/` | the round-3 reports and the exact (seed 23) strips those scorers saw; kept only as the record of that round |
 | `step0/forks_before_after.jpg`, `step0/rats_before_after.jpg` | step 0: k3g (keyed at 0.42) above k4a (burst at 0.7), every 5th frame |
 | `step0/README_corrections.md` | the correction notes added to the k2 and k3 READMEs |
 
@@ -185,7 +187,113 @@ hero's hp up and logs `paused` in its trace; it passed in the full run.
 
 ## Notes on the videos
 
-- The final take (n6) and the showcase (s6) are after every change, real lighting, seed 23, floor 12, zoom 8.
-- The showcase ends about 0.4 s after he hits the floor in his death (the take stops there); the contact sheet's
-  death tiles are from before the fall. The full fall is in strips/death.jpg.
-- The phone cut and the showcase are 2 dB quieter than they were cut (peaks -1.1 and -2.0 dB).
+- Since the follow-up: the final take (n8), the old-look take (b2) and the showcase (s8) are after every change, real
+  lighting, seed 52, floor 12, zoom 8.
+- The showcase runs 2.4 s past his landing in the death; the contact sheet's death tiles come from his real fall
+  (the shared `contact_sheet.death_pick`).
+- Every video was turned down to peak under -1 dBFS (each now -1.7 to -2.2 dB; devour -5.7).
+
+## Follow-up (2026-12-11, after the z8 check)
+
+Not changed (the z8 check passed them): step 0, voice, foley, retch, forks, chop.
+
+### Room
+Everything in this folder is now shot on floor 12, **seed 52** (the refectory Cerberus was re-shot in), real lighting,
+zoom 8: the showcase (s8), its contact sheet, the phone cut, every `gorger_<move>_z8.mp4` before/after (old look b2:
+GORGER_FX=0 and his clip events moved aside; new look n8) and every strip. Nothing from the seed 23 mire room is left
+apart from the round-3 scorer strips kept with their reports under `scores/r3_strips_seed23/`.
+
+### Club (VFX_Gorger_Slap, GorgerFx.slap): `strips/club.jpg`, `followup/before_after_club.jpg`, `gorger_club_z8.mp4`
+A heavy greasy thud where the blow lands, rebuilt from scratch:
+- A brown-amber grease fan (T_IsaacFan, 4.4 x 2.8 m) thrown off along the swing, with a fatter darker fan under it and
+  short grease streaks.
+- Fat gobbets in amber and dark grease (30, gravity, they land), 16 meat chunks and 10 bone chips.
+- A wide grease splat slapped on the floor: amber star (4.8 m) with a near-black rim (5.4 m), a dark soak and a fat layer,
+  plus 6 smaller splats beyond it (2.2 to 3.1 m out); a short dust kick (4 puffs). Lasts 2.4 s; no white anywhere.
+- All 3D, depth-tested, ground-attached; the splats are FloorClip'd floor decals.
+- Placement (`gorger_fx.gd`): played on the floor 2.2 m in front of him and 0.4 m to his left (where the hock lands), the
+  fan's direction along his swing (left + forward), shortened when a wall is closer than 3.4 m. Was: under the hock.
+- Distinct from the chop (green bile split line and crack) and the belly (a ring round him): brown-amber, one direction,
+  one big splat.
+
+### Belly slam (VFX_Gorger_Slam): `strips/belly.jpg`, `followup/before_after_belly.jpg`, `gorger_belly_z8.mp4`
+A floor shock: a crack and a greasy stain under him, a dark shock-ring decal, then a thick grime band and a dust front
+rolling out to the circle edge (4.2 m) with three waves of dust riding it (1.2-2.0, 2.4-3.2, 3.4-4.2 m), and a ripple of
+greasy floor splatter thrown down ring by ring behind it (27 splats in rings at 1.8, 2.9 and 3.9 m; one in eight
+bile-tinted). Scraps, chips and an olive-grey reek. Brown and grey, little green, no white rings (the old white ring and
+the bright bile crown are gone).
+
+### Scores (ONE round, a guide only, then frozen)
+Two fresh vfx-review scorers on the n7 take (`scores/fu_*.json`):
+
+| Effect | a | b | avg | before (r3) |
+|---|---|---|---|---|
+| Club (Slap) | 12 iterate | 13 iterate | 12.5 | 6 |
+| Belly (Slam) | 19 ship | 17 iterate | 18 | 17 |
+
+Their main points and what was done once, then frozen (the final takes n8/s8 are after this):
+- Club: the splat read small and low-contrast on the red tiles, nothing near the hero: the splat grew (3.4 -> 4.8 m), got a
+  near-black rim, the fan grew, bone chips added, and it plays further forward (1.7 -> 2.2 m).
+- Belly: the ring only reached about half the 4.2 m circle in the frames: the ring and dust reach full radius faster, and
+  the dust waves and splat rings sit further out.
+Not re-scored after that fix (one round only, as briefed).
+
+### Rats wind-up (clip only, bake k5a): `followup/rats_yaw0_p20_m20.jpg`, `followup/rats_clip_k4a_vs_k5a.jpg`, `followup/rats_k5a_key_yaw0_pm20.jpg`, `followup/before_after_rats.jpg`
+The hock is now waved BESIDE his head at shoulder height, out to his side (`gmoves_c1.py` s_call: upper arm 80 + 4w,
+out 90 - 4w, elbow 70 + 10w, roll -20; was 100 + 4w / 50 - 10w / 50 + 10w over his head). In game his face shows through
+the whole 0.7 s call at yaw 0, +20 and -20 (the -20 view sees him with the head thrown back and the hock at his shoulder,
+below the chin).
+Gates on the full rebake k5a (vs k4a):
+- Every other clip bone-identical: 14 clips maxdiff 0; only gorger_rats differs.
+- Prop clearance (8 cm): meat-head min 0.541 m (k4a 0.477), meat-belly 0.418, meat-pot 0.360, cleaver-head 0.558,
+  cleaver-belly 0.437. Arm: elbow 68 / raise 107 and 85 (k4a 54 / 107 / 105); both-arms-over-110 0; roll rule 0.
+- CAPWARN 0, GGWARN 0; LIMB clean (LIMB_TOTAL 0); STRUT_FAILS 0 (max 0.105, walk); slide 0.0 (rats).
+- Burst timing unchanged: hit-flat and hold frames f101 / f109-113 identical to k4a; pops: the top steps are the cleaver
+  burst at the 0.7 snap, as in k4a (hand.r 55 / 67 / 75 deg per frame); the hock arm's steps at the snap 22-30 deg
+  (k4a 20-38).
+- Step-0 proof re-run (test vfx_gorger, final run): rats windup ends 0.690 (f99), strike 0.698, 4 spawned, early false;
+  forks 0.687 (f91), strike 0.700, 14 spawned. `data/guardian_events/gorger.json` re-derived: unchanged.
+
+### Devour +1.10 s: the red squares: `followup/devour_before_1.12s.jpg`, `followup/devour_after_1.12s.jpg`
+They are **stock gore, not his**. `Enemy._die()` lays every dead mob's stock gore: `Effects.debris(world, pos,
+death_chips, 8, 0.22)`, eight 0.22 m solid boxes, plus a stock `Remains.blood` pool (soft-edged). The devoured meal
+dies through it, so its own gore cubes land where it stood; the old look (GORGER_FX=0) shows the same squares. GorgerFx
+draws no squares (his blood is soft round gobbets and streaks at his mouth). Not changed here: it is shared by every
+enemy.
+
+### Death in the showcase
+The showcase is shot with 3.8 s after the death starts: it now runs 2.4 s past his landing (floor event at 1.47 s), so
+the whole fall shows. The contact sheet's death tiles (+0.92 s mid-fall, +2.13 s flat on the floor) come from that take
+through the shared `handoff/tools/contact_sheet.py` `death_pick()` (guardian_lessons section 16), used from my own copy of
+showcase.py; the shared tool was not edited.
+
+### Follow-up section 13 review
+One fresh reviewer (told nothing about the code) went through the checklist on the new strips, follow-up pages and the
+contact sheet. Flags, each checked here:
+
+| Flag | Checked | Action |
+|---|---|---|
+| Rats, yaw -20, +0.30-0.70 s: the hock overlaps his head/face | Not true at full size: in the 1280 px frames the face is clear (head tipped back), the hock sits at his shoulder under the chin. Clip gate: meat-head 0.541 m minimum. | none |
+| Cleaver goes edge-on (a thin sliver) in belly, club, chop and rats +20 | True in passing frames; those clips are unchanged (z8 check passed them). | noted |
+| Club and belly key silhouettes both "arms spread" | They differ by the lean and the effect (one splat ahead vs a ring round him); clips unchanged. | noted |
+| Club splat dark and low-contrast on the red tiles; droplets small | True at z8: it reads as a dark brown star with a black rim. Frozen after the one scored round. | noted |
+| Belly splatter faint; the dust reads a little flat | True: the ring and dust carry it, the splats are a faint stain by +2.1 s. Frozen. | noted |
+| Death +0.60 s: flat red translucent shapes at the hero's feet; hero stands on the corpse | Stock hero hit look and fight positions; same in the old take. | none (outside this package) |
+| Retch pool very dark | Retch frozen (passed the z8 check). | noted |
+
+Passed: no holes or faceting; cloth follows; free arm never dead; death tiles show the fall and the body flat on the
+floor; no white in club or belly.
+
+### Follow-up tests and checks
+- Godot import after the last effect rebuild: 0 errors; md5 of `effects/VFX_Gorger_Slap.efkefc` and `..._Slam.efkefc`
+  equal the `vfx/effects` builds (adb705d3..., 78d77ada...).
+- Every take log (b2, n8, s8, r20, rm20): 0 SCRIPT ERROR / Parse Error.
+- Tests in one run, `--retries 0`, after the last change: the 12 groups (guardian_tripo, joint_lock, held_stow,
+  own_clips_only, skinning, mob_models, guardian_clips, clip_events, guardian_death_props, third_circle_guardians,
+  third_circle_movesets, third_circle_mobs) + vfx_gorger: **ALL TESTS PASSED, 568 ok, 0 FAIL, 0 SCRIPT ERROR**.
+- Audio: every mp4 peaks under -1 dBFS (-1.7 to -2.2 dB; devour -5.7).
+
+### Follow-up commit
+- DoH_rigs_gorger `tripo-rigs-gorger`: 9186380 "Gorger follow-up: greasy club thud, belly floor shock ring, rats hock
+  beside the head" (gmoves_c1.py, gorger_clips.glb, gorger_fx.gd, the two recipes and their builds, manifests, installed
+  effects, T_Impact01 build copies; no .import, no .godot).

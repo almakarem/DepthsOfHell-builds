@@ -1,0 +1,8 @@
+{"id": "belly_slam",
+ "scores": {"read": 2, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 1, "tail": 2, "identity": 2, "coherence": 2},
+ "total": 17,
+ "worst": "placement",
+ "fix": "Scale the shockwave ring and its dust layer so the ring's outer edge reaches the 4.2 m hit circle (the telegraph edge seen at +0.70s, past the floor grate) by about +1.12s and the dust puffs spawn along that edge through +1.25s; at present the ring tops out at roughly half that radius and never reaches a player who is hit.",
+ "verdict": "iterate",
+ "observed_frames": ["+0.70s", "+1.02s", "+1.12s", "+1.25s", "+1.50s", "+2.10s"],
+ "notes": "Red circle telegraph at +0.70s. Contact at +1.02s is only a small olive-rimmed ring at the boss's feet (the player's red hit-flash is the strongest cue there). +1.12s is the best frame: a dark, wet-looking ground ring with a bile-green edge, inner dust and a few chips, centred correctly under the boss and on the floor. +1.25s breaks up into olive-brown dust puffs drifting outward and slowing, which is a good change of shape. +1.50s leaves a thin haze; +2.10s is clean, so the tail fades on purpose. Palette fits the brief (dark, nothing glowing). Main problem: the visible wave covers about half the damage radius; the player standing at the grate gets hit while the effect ends well short of him, so the VFX misrepresents the area. Contact frame +1.02s is also small and could read harder."}

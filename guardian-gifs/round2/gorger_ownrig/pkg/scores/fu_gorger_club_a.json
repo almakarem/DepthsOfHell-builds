@@ -1,0 +1,8 @@
+{"id": "gorger_club",
+ "scores": {"read": 1, "timing": 1, "layering": 1, "shape_change": 2, "motion": 1, "placement": 1, "tail": 2, "identity": 1, "coherence": 2},
+ "total": 12,
+ "worst": "read",
+ "fix": "At contact (+0.85s to +0.95s) replace the small dark speck scatter with one large, opaque amber-brown grease splash burst (about 2-3x the current footprint, dark wet brown rim, a few chunky meat/bone chips flung fast outward along the swing direction), centred on the struck target's feet instead of the floor patch between boss and target, so the blow reads at zoom 8 without relying on the player's red hit flash.",
+ "verdict": "iterate",
+ "observed_frames": ["+0.55s", "+0.87s", "+0.97s", "+1.10s", "+1.35s", "+1.95s"],
+ "notes": "At the game camera the effect is nearly invisible: at +0.87s only a small dark/near-black speck scatter on the floor in front of the boss; the readable hit cue is the target's red damage tint, which is not the effect. +0.97s to +1.35s leave faint olive/amber star-shaped grease splats on the floor (good idea, decays sensibly, tail present to +1.95s) but they are low-contrast against the red/cream checker tiles. Impact sits on the floor between the boss and the target rather than on the target. No contact peak frame stands out; palette is correctly dark/wet with no white or glow."}
