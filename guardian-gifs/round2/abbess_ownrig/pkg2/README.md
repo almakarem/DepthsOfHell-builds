@@ -1,17 +1,74 @@
 # Drowned Abbess fix round (coordinator's z8 review): round2/abbess_ownrig/pkg2
 
-Branch `tripo-rigs-abbess` 7d0eea7 (Tune 2; fix round was 31aa5b1) (on the package b92a9af; her clips are not changed). All checks were made in the game at
+Branch `tripo-rigs-abbess` 60f1385 (Tune 3; Tune 2 was 7d0eea7, fix round 31aa5b1) (on the package b92a9af; her clips are not changed). All checks were made in the game at
 the game camera: zoom 8, floor 12, seed 52 (the refectory, a closed room), with real game lighting. The previous package
 is in `../pkg/`.
 
 ## Files here
 - `ba/abbess_<move>_z8.mp4`: before | after for each move. Before is take b1z8 (the stock look, `ABBESS_FX=0`); after is
-  the final take f11 (Tune 2; was f6 in Tune 1). Sound is the new take's.
+  the final take f12 (Tune 3; f11 in Tune 2, f6 in Tune 1). Sound is the new take's.
 - `abbess_phone.mp4`: the phone cut, every move before and then after, each with its own sound.
-- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s15, Tune 2; `--clear=1`) and
+- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s16, Tune 3; `--clear=1`) and
   the death in full, held on the body (she lands at death +1.83 s and the take ends at +3.82 s). The death tiles come from `handoff/tools/contact_sheet.py` `death_pick`.
-- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f11 after), plus
+- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f12 after), plus
   `sheets/death.jpg`.
+
+## Tune 3 (after the coordinator's full-size check)
+
+Game 60f1385 on tripo-rigs-abbess: effects only, her clips are not changed (bake k11). Every `ba/` clip, every sheet,
+the phone cut and the showcase are re-cut. The after side is the new take f12 (floor 12, seed 52, refectory, z8); the
+before side is still b1z8. The showcase is take s16 (hero hidden, `--clear=1`; death tiles from `death_pick`). This
+section is current where it differs from the ones below it.
+
+### 1. Hook: the crozier trail stays on the crozier (hook +0.8 to +1.1)
+- Before: `AbbessFx.CrookTrail` kept 0.26 s of the crook's path and, after its life ended, stopped sampling and let
+  the old samples hang for 0.26 s. On the fast whip at +0.95 to +1.1 its three strands were left behind in world space,
+  as long thin teal lines standing up off the top of the frame (f11 frames show it).
+- Now:
+  - it keeps only the last 0.17 s of the head's path (`KEEP`);
+  - any sample more than 0.6 m from the head as it is now is dropped, with every older one, and the kept path is cut
+    at 0.6 m long (`REACH`);
+  - after its life it keeps following the head and fades out in 0.1 s (`FADE`), so nothing is left in the air.
+- The WaterCrook and the pull streak are unchanged. The one lash still seen between the crook and the hero at
+  +0.9 to +1.1 is the WaterCrook, which starts at the crook every frame.
+- Checked on full-size frames of f12 at hook +0.80, +0.85, +0.90, +0.95, +1.00, +1.05 and +1.10. No strands stand in
+  the air; f11 had them on every frame from +1.0 on.
+
+### 2. Vespers: each bell stroke throws a pulse (vespers +0.4 to +4.5)
+- New `AbbessFx.VespersStrokes` watches her vespers clip. As it passes each of the clip's own 12 stroke keys
+  (0.42, 0.47, ... 0.97 of the clip, as keyed in gmoves' vespers), it throws a `BellMotes` pulse at the bell.
+- A pulse is 22 drowned-green motes and drips. The motes are round, thrown out about 0.15-0.3 m and slowed by the air.
+  The drips are teardrops falling off the bell. They are drowned green (0.27, 0.43, 0.28) over a dark core (0.07, 0.14, 0.09),
+  see-through, and gone in 0.75 s.
+- No white, no glow, no light on her. They are unshaded, depth-tested and alpha-blended, and the strokes alternate
+  sizes 1.0 and 0.85. The clip is not changed.
+
+### Tests (Tune 3)
+`vfx_abbess` (`--retries 0`) on 60f1385: **ALL TESTS PASSED, 31 checks**, 0 SCRIPT ERROR, 0 Parse Error. The run is
+the parse check too: it compiles abbess_fx.gd and run_tests.gd, and the log was grepped for `Parse Error`.
+- New checks:
+  - She is moved 0.12 m every 3 frames through the trail's life and its fade. Each kept sample stays within
+    REACH + 0.1 m (0.7 m) of the crook as it is now, and none is older than 0.2 s (measured: farthest 0.66 m, oldest 0.14 s).
+  - The trail is gone soon after the throw.
+  - Her vespers clip played from 0.415: each bell stroke throws a pulse (5 strokes, 10 pulses), and the pulse starts at
+    the bell (0.02 m).
+- Godot import is clean (0 SCRIPT ERROR); the md5 check is 14/14 ok.
+
+### Peaks (Tune 3)
+True peak, measured after encoding (`lim.py`, 4x oversampled), every file under -1.5 dBTP:
+
+| file | dBTP |
+|---|---|
+| ba/abbess_baptism_z8.mp4 | -2.3 |
+| ba/abbess_bell_z8.mp4 | -2.6 |
+| ba/abbess_bellall_z8.mp4 | -1.6 |
+| ba/abbess_flood_z8.mp4 | -1.6 |
+| ba/abbess_hook_z8.mp4 | -1.9 |
+| ba/abbess_sink_rise_z8.mp4 | -2.5 |
+| ba/abbess_splash_z8.mp4 | -1.7 |
+| ba/abbess_vespers_z8.mp4 | -1.8 |
+| abbess_phone.mp4 | -2.1 |
+| abbess_showcase.mp4 | -1.8 |
 
 ## Tune 2 (after the coordinator's second z8 check)
 
