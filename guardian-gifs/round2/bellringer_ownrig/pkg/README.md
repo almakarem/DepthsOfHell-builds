@@ -10,7 +10,7 @@ game camera (zoom 8, floor 7, seed 11), real game lighting (no dev light).
 - `bellringer_showcase.mp4` + `bellringer_showcase_sheet.jpg`: the after fight with the hero hidden (real lighting).
 - `sheets/after_<move>.jpg`, `sheets/before_<move>.jpg`: the frame strips the reviewers saw (final build).
 
-Code: `tripo-rigs-bellringer` 279b660; fix round a5c3de3 (API guard) + 9a59db4 (VFX).
+Code: `tripo-rigs-bellringer` 279b660; fix round a5c3de3 (API guard) + 9a59db4 (VFX) + b170a8b (follow-up).
 
 ## Voice (TTS by the coordinator; nothing called from here)
 
@@ -248,3 +248,40 @@ Every verdict was "iterate" (the rubric fails anything with a criterion at 1).
 
 **New effects:** VFX_BellRinger_Shards, _Spin, _Rise, _Toll_Pass, _Knell_Ring, _Knell_Ring_Far, _Knell_Crack.
 **Changed:** _Peal, _Wave, _Chime, and `vfx/src/_bellringer.py` (air ring, arc and brass_band helpers).
+
+## Follow-up (coordinator z8 check 2, 2026-12-11)
+
+The coordinator passed swing shards, toll, knell, choir rises, the restored spin telegraph and the API guard. The death
+embers are stock and stay as they are. This round:
+
+1. **Slam +1.25, climb +2.70, trap +1.20/+1.50: no more cream or white full rings.**
+   - The slam's two boom rings (`VFX_BellRinger_Slam`, also the climb's landing, at x1.25) now use the new
+     `_bellringer.floor_ring`: a blended brass band with torn edges (T_NoiseTile01), a warm bronze glow under it, and a
+     faint brass hairline. Sizes (4.2 m and 3.0 m) and timing are unchanged.
+   - The trap used the toll ring, so it gets its own `VFX_BellRinger_Trap_Ring` (`BellRingerFx.trap_spot`, `TRAP_RING`).
+     This is the toll ring with a blended brass band (0.9 m), no Add glow, and a faint brass hairline instead of the pale
+     leading edge. The toll keeps its passed ring.
+   - Frames: f6z8 `sheets/after_bell_slam.jpg`, `after_bell_ringer_climb.jpg`, `after_bell_ringer_trap.jpg`, and the
+     showcase sheet at slam +1.25, climb +2.70, trap +1.20/+1.50.
+2. **Spin +1.30.** Every comet layer is 1.3x in alpha and width (head 0.85 to 1.1 m), with the outer radius pushed out so
+   the band stays centred on the bell. It is still re-anchored to the bell every frame. f6z8 spin +0.9/+1.3/+2.4 and the
+   showcase sheet at spin +1.30/+2.00.
+3. Swing is left as it is.
+
+Re-cut from take f6z8 / show5: `ba/` slam, climb, trap and spin, `bellringer_showcase.mp4` + sheet, `bellringer_phone.mp4`,
+and `sheets/after_` for those four moves. Mix peaks after the -1.5 dB trim and limiter: showcase **-1.81 dBFS**, phone
+**-1.94 dBFS**.
+
+**Self-review** of the f5 sheets (one independent reviewer, sheets plus checklist only). Each flag was checked against
+the frames:
+
+| flag | verdict | what was done |
+|---|---|---|
+| trap +1.10: ring fills the circle orange, like fire | real | narrower blended band, no Add glow, dimmer start, narrower dark band (f6). Over the red warning disc and the hero's red hit flash it still reads warm orange for about 2 frames at +1.10. By +1.20 it is a brass ring. Left as a known minor |
+| spin +1.30: streak in front of his lower body | not a fault | it is the bell's path at bell height passing in front of him. It is depth-tested and adds no light on him |
+| spin dust skirt faint; loose sparkles | minor / intended | the sparkles are the shed glints of the comet |
+| trap chains flat, cube rocks, climb floating rock, olive debris on slam/climb | not changed | these are the passed trap (3D chains), climb landing and slam debris, all kept unchanged as briefed |
+
+**Pipeline:** Godot import 0 errors, md5 13/13 ok (f5 and f6), takes f5z8, f6z8 and show5 with 0 SCRIPT ERROR.
+**Tests** (the 12 groups plus vfx_bellringer, `--retries 0`): ALL TESTS PASSED, 573 checks ok, 0 failed, 0 SCRIPT ERROR.
+The new check is that the trap draws `VFX_BellRinger_Trap_Ring`, not the toll ring.
