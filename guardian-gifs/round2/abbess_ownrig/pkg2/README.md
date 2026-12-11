@@ -6,12 +6,52 @@ is in `../pkg/`.
 
 ## Files here
 - `ba/abbess_<move>_z8.mp4`: before | after for each move. Before is take b1z8 (the stock look, `ABBESS_FX=0`); after is
-  the final take f5. Sound is the new take's.
+  the final take f6 (Tune 1; was f5). Sound is the new take's.
 - `abbess_phone.mp4`: the phone cut, every move before and then after, each with its own sound.
-- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s9, `--clear=1`) and
+- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s10, `--clear=1`) and
   the death in full, held on the body (the floor event is at death +1.80 s and the take ends at +3.82 s). The death tiles come from `handoff/tools/contact_sheet.py` `death_pick`.
-- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f5 after), plus
+- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f6 after), plus
   `sheets/death.jpg`.
+
+## Tune 1 (after the coordinator's z8 check of 31aa5b1)
+
+Game c8f4663. The `ba/` clips, sheets, phone cut and showcase are all re-cut from the new takes: f6 for the after side
+(before is still b1z8) and s10 for the showcase. The sections below this one describe the fix round; where they differ,
+this section is current.
+
+1. **Rise (blocked): fixed.**
+   - She now comes up in an eruption that reads by shape (`AbbessFx.Eruption`, a real 3D mesh, depth-tested, unshaded,
+     no light).
+   - Three open shells of murky teal-black water burst up round her: 0.5, 0.8 and 1.1 m across, rising to 1.5, 1.2 and
+     0.8 m, with ragged crowns and teal sheen streaks. They rise in 0.16 s, hold, then fall back.
+   - 56 drops are thrown up off the crown and fall back under gravity, each a streak stretched along its flight.
+   - A dark wet patch is left on the floor (`WaterDisc`, 3.5 s), and the habit drips are kept.
+   - Her model now comes up from 1.4 m below the floor over 0.28 s, so she rises out of the water instead of appearing.
+     The floor hides the part still below it.
+   - **The faint red ring was hers:** her rise warning in `abbess.gd _update_burrow` used the stock red. It is now dark
+     water blue (`FLOOD_WARN`), as in the flood fix.
+2. **Sink: fixed.**
+   - `AbbessFx.Whirlpool` is a dark water disc (about 1.7 m radius, kept on the floor) with teal spiral arms turning
+     inward over black and a black throat at the middle.
+   - A raised teal lip, 0.16 m at the crest, ripples round it. The whirlpool opens in 0.25 s and closes in over its
+     last 0.45 s.
+   - She now visibly goes down through it: her model sinks 2.4 m over 0.6 s and the floor hides her below it. Her clip
+     is unchanged; only the model's height is tweened.
+   - The Effekseer spiral, motes and bubbles stay on top.
+3. **Hook ribbon: fixed.**
+   - The CrookTrail is now 3 thin strands along the head and the upper shaft. Each strand tapers to about 15% of its
+     width at the tail and fades along its length.
+   - The strands always face the camera, and the sampled arc is smoothed (Catmull-Rom, 4 steps per frame), so they
+     follow the crozier's swing in a soft curve. Nothing reads as a flat bent strip now.
+4. **Vespers (optional): done.** The wide cloud is cut: the haze is half the count, smaller and lower alpha. The motes
+   are gathered round her and the bell (80 motes in place of 56, a little larger), and the hand motes are a little
+   larger.
+5. **voice_death_wake_abbess: no request.** In `data/voice_script.json`, `death_wake_abbess` has `"voice": "king"`.
+   It is the narrator's after-death line about her ("The Abbess rang and every sister came running..."), like every
+   other `death_wake_*` line, not a line in her old voice. Re-recording it in Lily would put her voice in the King's
+   mouth, so it is left as it is.
+
+Tests (Tune 1): her 14 groups plus `vfx_abbess` (`--retries 0`) on c8f4663: **ALL TESTS PASSED**, 653 checks, 0 SCRIPT ERROR. The 2 new checks: she rises in a crown of dark water and leaves a wet patch; she sinks through a whirlpool at her feet.
 
 ## The 8 items: before and after
 
@@ -129,21 +169,19 @@ True peak, measured after encoding (copied `lim.py`, 4x oversampled), every clip
 | clip | dBTP |
 |---|---|
 | ba/abbess_baptism_z8.mp4 | -1.80 |
-| ba/abbess_bell_z8.mp4 | -1.70 |
-| ba/abbess_bellall_z8.mp4 | -1.70 |
+| ba/abbess_bell_z8.mp4 | -1.80 |
+| ba/abbess_bellall_z8.mp4 | -1.60 |
 | ba/abbess_flood_z8.mp4 | -1.70 |
-| ba/abbess_hook_z8.mp4 | -1.80 |
-| ba/abbess_sink_rise_z8.mp4 | -1.80 |
-| ba/abbess_splash_z8.mp4 | -1.80 |
-| ba/abbess_vespers_z8.mp4 | -1.80 |
+| ba/abbess_hook_z8.mp4 | -1.90 |
+| ba/abbess_sink_rise_z8.mp4 | -1.90 |
+| ba/abbess_splash_z8.mp4 | -1.90 |
+| ba/abbess_vespers_z8.mp4 | -12.90 |
 | abbess_phone.mp4 | -1.60 |
-| abbess_showcase.mp4 | -2.00 |
+| abbess_showcase.mp4 | -1.70 |
 
 ## Known weak spots
-- The vespers haze is the weakest read of the 8: at z8 it is a diffuse teal-green haze round her, and the motes off the
-  bell and hand are small.
-- Sink and rise read lighter at z8 than the other moves. The whirlpool is a faint teal/black spiral and the rise burst is
-  brief: correct in colour, modest in size.
+- Vespers is still the softest read: drowned-green motes round her and the bell, no strong shape.
+- The rise drops are small square-ish streaks up close (they read as spray at z8).
 - The flood's danger discs are dark blue over a dark red floor, so they read less strongly than the stock red did. The
   telegraph-colour setting still overrides them.
 - Her death is the stock death effect (gold sparks and red gib cubes), unchanged in this round.
