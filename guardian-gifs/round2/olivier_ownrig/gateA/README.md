@@ -6,7 +6,7 @@ Olivier is not in the game's data (no "olivier" in data/*.json or scripts/): no 
 Art used: concept-art/olivier/O turnaround.jpg (joints, rig), O weapons.jpg (the Balance, the ledger closed/open/edge-on, the quill), O concept.jpg (hold: Balance right hand, ledger left). O props.jpg (arena props) and the O-M1/O-M2 minions are for later (no O-M1/O-M2 turnarounds yet). Body: Tripo P2 "Majestic angel in ornate robe and wings" (front_..._ff581d2d.glb).
 
 ## Rig (rig_a.py FEAT/JOINTS "olivier")
-- Tripo P2, 48177 verts, scale 2.262, 25724 verts after the joint subdivide. 83 joints: hips/spine/chest/head, clavicle-shoulder chain with deltoid + pit helpers, upperarm_tw, elbow_h, forearm_tw, wrist, hand, handslot, 3x5 finger bones per side, legs with thigh_tw + knee_h, 2 hair springs, sleeve drape bones, FOUR wings.
+- Tripo P2, 48177 verts, scale 2.262, 25724 verts after the joint subdivide. 81 joints: hips/spine/chest/head, clavicle-shoulder chain with deltoid + pit helpers, upperarm_tw, elbow_h, forearm_tw, wrist, hand, handslot, 3x5 finger bones per side, legs with thigh_tw + knee_h, 2 hair springs, sleeve drape bones, FOUR wings.
 - Caps: shoulder raise 140, back 30, elbow 130, roll 80, wrist 35, hip fwd 35, back 25, out 30, knee 60 (ankle-length robe), arm in 30, head turn 30.
 - Wings: upper pair wing.l/.r + wing_hand.l/.r (the game's flap bones) from the shoulder blades; NEW lower pair wing_low.l/.r + wing_low_hand.l/.r from the lower back (own_appendages "wing2", split at z 1.30). Loose feathers and the coin chains on the wings take the nearest wing vertex's weights. mob_models flap null (four wings: the clips will beat them).
 - Hands: CC0 hands under the old cuff (cc0_cuff; cc0_bare had no forearm skin under the bell sleeve to sample).
