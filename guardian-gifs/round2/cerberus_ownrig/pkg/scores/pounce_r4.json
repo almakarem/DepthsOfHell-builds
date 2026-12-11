@@ -1,0 +1,7 @@
+{"id": "cerberus_pounce",
+ "scores": {"read": 2, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 3, "tail": 2, "identity": 2, "coherence": 2},
+ "worst": "tail",
+ "fix": "Between +2.0s and +2.4s the ring flames vanish completely and only a smooth orange floor glow remains. Make the scorch decal look like a scorch: a cracked, dark char ring with glowing ember cracks at the old flame positions. Leave a few low red flame stubs and slow-rising embers or thin black smoke that last until about +2.6s, so the fire burns down instead of cutting out.",
+ "verdict": "ship",
+ "notes": "+0.90s: no effect yet (leap). +1.50s contact: bright horizontal flash streak, branching orange floor cracks and a red-orange glow pool under the landing (the red hero silhouette is the game hit flash). +1.60s: a ring of about 12 fire bursts about 3 m out, each with a yellow-white hot core, plus scattered embers, cracks and dark smoke patches near the centre (the pale hero silhouette is the game flash). +1.80s: the bursts grow into orange flame clumps that cool toward red. +2.00s: the clumps erode into red with burnt, ragged edges (good erosion). +2.40s: the flames are gone and only a soft orange glow pool is left, with no visible char, ember sparks or smoke. Nothing sits on Cerberus's body. Black smoke is faint overall, and the ring reads as separate puffs rather than one continuous wall of fire.",
+ "observed_frames": ["+0.90s", "+1.50s", "+1.60s", "+1.80s", "+2.00s", "+2.40s"]}

@@ -1,0 +1,18 @@
+{"id": "Cerberus_Lap_BurningChains",
+ "scores": {"read": 2, "timing": 2, "layering": 2, "shape_change": 2, "motion": 1, "placement": 3, "tail": 2, "identity": 3, "coherence": 2},
+ "worst": "motion",
+ "fix": "Give the chains a secondary particle layer from +1.0s to +7.2s: ember sparks spawned randomly along every link segment (not only at the flame tufts) that burst up fast then slow and drift, plus thin black smoke wisps rising off the flames. Right now the only moving secondaries are a few embers at the mouth at +1.0s; the chains themselves give off nothing between the evenly spaced flame sprites.",
+ "verdict": "iterate",
+ "observed_frames": ["+0.85s", "+1.00s", "+1.60s", "+4.00s", "+7.20s", "+8.20s"],
+ "notes": {
+  "read": "At +0.85s (snap flash at the mouth) the three chains are already fully laid but unlit and look like plain gold chain. From +1.00s they read instantly as burning chain hazard lines.",
+  "timing": "Mouth flash at +0.85s, ignition at +1.00s, steady hold to +4.00s, cooling at +7.20s, gone by +8.20s. No visible slam: the chains are already full length at +0.85s, so there is no travel or impact moment.",
+  "layering": "Flame tufts go from yellow core to orange to red tips, but the chain metal is one flat gold with no white-hot spot, no red cooling gradient along the links, and no dark residue or scorch underneath.",
+  "shape_change": "Flames flicker and later turn darker red (+7.20s), but the chains are static straight lines and the flame tufts are the same sprite at even spacing, so it looks a bit stamped.",
+  "motion": "Flames rise as fire should, but there are almost no embers or smoke coming off the chains. The sparks at +7.20s belong to the rush, not the chains.",
+  "placement": "Chains lie on the floor, follow it, get hidden correctly, and start near him. Good.",
+  "tail": "At +7.20s the flames turn dark red and some go out (cooling reads), but the chain metal stays bright gold until it vanishes before +8.20s. No cool-down to dark iron, no smoke-off.",
+  "identity": "Real 3D burning chains as floor hazard lines are distinctive.",
+  "coherence": "The flames match hellfire, but the shiny gold metal reads as gold jewellery rather than red-hot iron. It sits a little apart from the white-gold/orange/blood-red/black palette."
+ }
+}

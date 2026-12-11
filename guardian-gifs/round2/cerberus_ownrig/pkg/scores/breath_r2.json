@@ -1,0 +1,7 @@
+{"id": "Cerberus_HellBreath",
+ "scores": {"read": 3, "timing": 2, "layering": 2, "shape_change": 2, "motion": 2, "placement": 3, "tail": 3, "identity": 3, "coherence": 3},
+ "worst": "motion",
+ "fix": "From +1.05s to +1.60s add an ember-spark and black-smoke emitter along the length of the stream: sparks shoot off the flame fast, then slow and drift upward, and dark smoke curls rise off the far half and the floor patches. Right now the stream is a clean, smooth beam with almost no secondary particles, so it looks like a laser more than a fire jet.",
+ "verdict": "ship",
+ "notes": "The stream starts cleanly at the casting head's mouth (+1.05s) and reaches about 7 m forward. It has a white-gold core, an orange body and ragged red flame edges (+1.30s/+1.60s). It breaks up into fire bursts on the floor at +2.00s and leaves scorched, burning patches at +2.60s. Cerberus does not glow. Small issues: the stream is already full length at its first lit tile, so no travel is visible; there is very little black smoke anywhere; the +2.00s bursts are soft, blobby puffs. The pale-blue silhouette over the hero is the game's slow/hit flash and was not scored.",
+ "observed_frames": ["+0.90s", "+1.05s", "+1.30s", "+1.60s", "+2.00s", "+2.60s"]}
