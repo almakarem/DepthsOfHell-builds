@@ -1,0 +1,497 @@
+{
+ "_comment": "Request for ElevenLabs takes of The Gorger, Guardian of the Refectory (gorger; Depths of Hell, tripo-rigs-gorger package on gate B k3g 53ef109 + step 0 re-key): 3-3's Guardian, the glutton grown monstrous at the convent's high table, with a butcher's cleaver in his right fist and a ham hock in his left; he devours mobs whole and grows, retches bile, slams his belly, flings forks and calls the larder rats. A deep, wet, gravelly glutton's voice, greedy and booming, short of breath. SHORT tags only. Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. He has NO recorded efforts (no assets/audio/vox_gorger_*) and NO shouts (data/mobs.json minibosses.gorger has no \"shouts\"): his clips' grunt/roar/breath/cry moments are voiced by placeholders from the library until these land. He has only voice_gorger_bark, voice_death_gorger_back and voice_death_wake_gorger. Voice: guardian_male, his own voice_fx (data/voice_fx.json voices.gorger: pitched down to 0.8 with the formant shifted, a slow flanger, low-passed, a short slap echo). 'retch' is a new effort kind for him only (tools/voice/efforts.json guardians.gorger.retch with its own seconds and level_db).",
+ "voice": "gorger",
+ "voice_id": "YJPHo73PtQWfy4O1MX0q",
+ "voice_id_from": "data/voice_cast.json voices.gorger = \"=guardian_male\" -> guardian_male",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/YJPHo73PtQWfy4O1MX0q?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.gorger",
+  "settings": {
+   "pitch": 0.8,
+   "formant": "shifted",
+   "chain": "flanger=delay=2:depth=3:speed=5.5:width=60,lowpass=f=4500,aecho=0.6:0.35:50:0.2"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'gorger'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.8:formant=shifted,flanger=delay=2:depth=3:speed=5.5:width=60,lowpass=f=4500,aecho=0.6:0.35:50:0.2,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.8:formant=shifted,flanger=delay=2:depth=3:speed=5.5:width=60,lowpass=f=4500,aecho=0.6:0.35:50:0.2,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_gorger_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.8:formant=shifted,flanger=delay=2:depth=3:speed=5.5:width=60,lowpass=f=4500,aecho=0.6:0.35:50:0.2",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json minibosses.gorger.shouts.<key> (the key is the ability's id as Enemy._shout(a.id) looks it up: \"gorger_chop\", \"gorger_club\", \"belly_slam\", \"gorger_inhale\", \"devour\", \"retch\", \"gorger_forks\", \"gorger_feast\", and enraged \"gorger_roll\", \"summon_rats\"; \"enrage\" for MiniBoss's enrage shout) with one line per take (the same text repeated) so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap. The base drops the \"gorger_\" prefix: voice_gorger_shout_chop_0, voice_gorger_shout_belly_slam_0, voice_gorger_shout_summon_rats_0. Efforts: the package worker picks the best take per effort by listening, converts to .wav, applies voice_fx and wires them in data/guardian_sounds.json guardians.gorger (kit \"voice\"), replacing the placeholders. Godot re-import after.",
+ "totals": {
+  "takes": 50,
+  "characters": 1697
+ },
+ "gaps": {
+  "_comment": "What gorger lacks, against data/guardian_sounds.json and data/guardian_events/gorger.json. Foley is built from the library by the package worker (builds guardian-gifs round2/gorger_ownrig/pkg/README.md); this file asks only for the voice.",
+  "voice": "everything: no vox_gorger_* efforts (grunt, hurt, roar, breath, retch, death, last_breath) and no shouts in mobs.json (only voice_gorger_bark, voice_death_gorger_back, voice_death_wake_gorger)."
+ },
+ "items": [
+  {
+   "key": "gorger_chop",
+   "base": "voice_gorger_shout_chop",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Into the pot!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_chop_0.mp3",
+    "assets/audio/voice_gorger_shout_chop_1.mp3",
+    "assets/audio/voice_gorger_shout_chop_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_chop (the cleaver brought down overhead in a line: strike 0.92 s)"
+  },
+  {
+   "key": "gorger_club",
+   "base": "voice_gorger_shout_club",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Tenderize!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_club_0.mp3",
+    "assets/audio/voice_gorger_shout_club_1.mp3",
+    "assets/audio/voice_gorger_shout_club_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_club (a backhand swing of the ham hock in a wide cone: 0.84 s)"
+  },
+  {
+   "key": "belly_slam",
+   "base": "voice_gorger_shout_belly_slam",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Make room!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_belly_slam_0.mp3",
+    "assets/audio/voice_gorger_shout_belly_slam_1.mp3",
+    "assets/audio/voice_gorger_shout_belly_slam_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "belly_slam (his belly brought down round him, a shockwave: 1.0 s)"
+  },
+  {
+   "key": "gorger_inhale",
+   "base": "voice_gorger_shout_inhale",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Come to the table!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_inhale_0.mp3",
+    "assets/audio/voice_gorger_shout_inhale_1.mp3",
+    "assets/audio/voice_gorger_shout_inhale_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_inhale (he sucks everything in toward his mouth, held 1.8 s)"
+  },
+  {
+   "key": "devour",
+   "base": "voice_gorger_shout_devour",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Mine! All mine!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_devour_0.mp3",
+    "assets/audio/voice_gorger_shout_devour_1.mp3",
+    "assets/audio/voice_gorger_shout_devour_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "devour (he seizes the nearest mob and swallows it whole: 1.0 s)"
+  },
+  {
+   "key": "retch",
+   "base": "voice_gorger_shout_retch",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] It wants out!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_retch_0.mp3",
+    "assets/audio/voice_gorger_shout_retch_1.mp3",
+    "assets/audio/voice_gorger_shout_retch_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "retch (a cone of bile from his mouth, sludge on the floor: 0.9 s)"
+  },
+  {
+   "key": "gorger_forks",
+   "base": "voice_gorger_shout_forks",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Cutlery!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_forks_0.mp3",
+    "assets/audio/voice_gorger_shout_forks_1.mp3",
+    "assets/audio/voice_gorger_shout_forks_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_forks (he shudders and whips round, 14 forks fly out: the burst at 0.9 s)"
+  },
+  {
+   "key": "gorger_feast",
+   "base": "voice_gorger_shout_feast",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Feast!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_feast_0.mp3",
+    "assets/audio/voice_gorger_shout_feast_1.mp3",
+    "assets/audio/voice_gorger_shout_feast_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_feast (he gorges on the ham hock, held 4 s, healing; mobs.json 'say': FEAST)"
+  },
+  {
+   "key": "gorger_roll",
+   "base": "voice_gorger_shout_roll",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Out of my way!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_roll_0.mp3",
+    "assets/audio/voice_gorger_shout_roll_1.mp3",
+    "assets/audio/voice_gorger_shout_roll_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "gorger_roll (enraged: three charging rushes)"
+  },
+  {
+   "key": "summon_rats",
+   "base": "voice_gorger_shout_summon_rats",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] Supper, my pets!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_summon_rats_0.mp3",
+    "assets/audio/voice_gorger_shout_summon_rats_1.mp3",
+    "assets/audio/voice_gorger_shout_summon_rats_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "summon_rats (enraged: he calls the larder and stoops with the bait, 4 larder rats come: 1.0 s)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_gorger_shout_enrage",
+   "kind": "shout",
+   "text": "[gluttonous, gravelly] More! Bring me more!",
+   "takes": 3,
+   "files": [
+    "assets/audio/voice_gorger_shout_enrage_0.mp3",
+    "assets/audio/voice_gorger_shout_enrage_1.mp3",
+    "assets/audio/voice_gorger_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "MiniBoss enrage (at half health)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gorger_grunt",
+   "kind": "effort",
+   "text": "[gravelly grunt] Hrrgh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "grunt at chop f55, club f50, belly f60, rats f101, feast's bites; hit:grunt is hurt"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gorger_grunt",
+   "kind": "effort",
+   "text": "[heavy grunt, swinging] Hunh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "grunt at chop f55, club f50, belly f60, rats f101, feast's bites; hit:grunt is hurt"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gorger_grunt",
+   "kind": "effort",
+   "text": "[gluttonous, strained] Nnngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "grunt at chop f55, club f50, belly f60, rats f101, feast's bites; hit:grunt is hurt"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gorger_grunt",
+   "kind": "effort",
+   "text": "[gravelly, effort] Hrah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "grunt at chop f55, club f50, belly f60, rats f101, feast's bites; hit:grunt is hurt"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_gorger_hurt",
+   "kind": "effort",
+   "text": "[gravelly, pained] Oof!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "gorger_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_gorger_hurt",
+   "kind": "effort",
+   "text": "[winded, wheezing] Hurgh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "gorger_hit (hit:grunt)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_gorger_hurt",
+   "kind": "effort",
+   "text": "[pained grunt] Agh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.9
+   ],
+   "level_db": -17,
+   "used_by": "gorger_hit (hit:grunt)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_gorger_roar",
+   "kind": "effort",
+   "text": "[gluttonous, roaring] RRAAAAAAGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at gorger_roar 0.38 (and the enrage)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_gorger_roar",
+   "kind": "effort",
+   "text": "[gravelly bellow] HWAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at gorger_roar 0.38 (and the enrage)"
+  },
+  {
+   "key": "breath",
+   "base": "vox_gorger_breath",
+   "kind": "effort",
+   "text": "[chewing, wet] Mmnf, mnf.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.2 / 0.7 and between bites in the feast"
+  },
+  {
+   "key": "breath",
+   "base": "vox_gorger_breath",
+   "kind": "effort",
+   "text": "[gulps, then wheezes] Glk. Hhhaah.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.2 / 0.7 and between bites in the feast"
+  },
+  {
+   "key": "breath",
+   "base": "vox_gorger_breath",
+   "kind": "effort",
+   "text": "[heavy wheezing breath] Hhhhuuh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_breath_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.2 / 0.7 and between bites in the feast"
+  },
+  {
+   "key": "retch",
+   "base": "vox_gorger_retch",
+   "kind": "effort",
+   "text": "[retching, gurgling] Hurrrk-BLAAGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_retch_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.6,
+    2.0
+   ],
+   "level_db": -15,
+   "used_by": "the retch clip's heave and spew (roar moment at retch 0.36, 0.2 long)"
+  },
+  {
+   "key": "retch",
+   "base": "vox_gorger_retch",
+   "kind": "effort",
+   "text": "[heaving, retches] Hrrk... GLAARGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_retch_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.6,
+    2.0
+   ],
+   "level_db": -15,
+   "used_by": "the retch clip's heave and spew (roar moment at retch 0.36, 0.2 long)"
+  },
+  {
+   "key": "death",
+   "base": "vox_gorger_death",
+   "kind": "effort",
+   "text": "[gravelly, dying groan] Uuuurrrghhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "gorger_death cry (death:grunt) at death 0.06"
+  },
+  {
+   "key": "death",
+   "base": "vox_gorger_death",
+   "kind": "effort",
+   "text": "[choking, gurgling] Glrrk... aaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "gorger_death cry (death:grunt) at death 0.06"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_gorger_last_breath",
+   "kind": "effort",
+   "text": "[last wet breath, fading] Hhhuuuhhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gorger_last_breath.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "gorger_death (death:breath)"
+  }
+ ]
+}
