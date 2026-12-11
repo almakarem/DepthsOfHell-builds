@@ -37,8 +37,8 @@
  },
  "sink": {
   "frames": 96,
-  "held": 30,
-  "windup": 32,
+  "held": 22,
+  "windup": 26,
   "hit": 40
  },
  "rise": {
@@ -98,7 +98,7 @@
    "hit:held"
   ],
   [
-   0.844,
+   0.843,
    "bell:windup",
    "vespers:held"
   ],
@@ -109,18 +109,8 @@
   ],
   [
    0.837,
-   "hook:held",
-   "splash:held"
-  ],
-  [
-   0.837,
    "bell:held",
    "baptism:held"
-  ],
-  [
-   0.836,
-   "hook:held",
-   "splash:windup"
   ],
   [
    0.832,
@@ -133,18 +123,28 @@
    "baptism:windup"
   ],
   [
+   0.828,
+   "hook:held",
+   "splash:windup"
+  ],
+  [
+   0.828,
+   "hook:held",
+   "splash:held"
+  ],
+  [
    0.824,
    "bell:held",
    "baptism:windup"
   ],
   [
-   0.818,
+   0.817,
    "vespers:held",
    "idle:held"
   ],
   [
-   0.814,
-   "hook:held",
+   0.811,
+   "splash:held",
    "vespers:windup"
   ]
  ],

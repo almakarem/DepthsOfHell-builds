@@ -45,3 +45,35 @@ Accepted minor: pale torn sleeve edges in close-ups; small white specks in the f
 
 ## Godot tests
 See the report: 14 groups, --retries 0.
+
+## k2 finish (bake k3d)
+Scope: the four open flags above, plus the coordinator's death rework. Nothing else was changed. The other clips' abgate and prop lines are identical to k2p's.
+
+| item | what changed (gmoves_c1.py abbess_own) | in-game result (Godot, zoom 8, yaw 0/+20/-20) | reviewer (fresh, section 13) |
+|---|---|---|---|
+| 1 rise | `r_set`: the arm reaches out to her front-right at shoulder height. The fist rides high on the shaft under the crook, and the ferrule is planted far out (`floor_fix`: the shaft is turned at the fist and slid to the floor). She leans 20 deg and tilts 20 deg toward it. The bell arm is kept at shoulder_raise 140 or less. In 3D the ferrule is about 1.0 m ahead and 0.6 m to her right. | The crook is clear of the face at all three yaws, the bell is high, and the arm is straight out to the staff. | FLAG, still open: at the game camera the staff still reads as upright at her side, a cousin of bellall. The lean only shows from the side. |
+| 2 vespers | `vp_t` (-0.27,-0.55), plus the shaft leaned out 0.3 at its top (`vp_lo`). The ferrule swings in under her middle. | The crook is beside the face at 0 and -20. Head clearance went from 0.091 to 0.275 m. | Minor FLAG, still open: at +20 the crook touches the left edge of the veil. |
+| 3 sink | Knees at their cap (55 of 60) from the windup, a wider stance, and she goes under from 0.3 (UNDER sink 0.3; down 0.12/0.40/0.46 m at 0.37/0.42/0.44). Hips are 1.08 m at the windup and 0.69 m at the hit. | At 0.42 her shins are already under the floor. The crozier is horizontal overhead. | PASS in game. Its Blender-sheet flag was not real: those views are centred on the body and have no floor. |
+| 4 hook | Arm vectors hk_u/hk_l, reach direction hk_dx 0.05 / hk_dz 0.1, hand turn 20 (turn 30 crossed the forearm at f52). In 3D at the hit the crook is 2.2 m ahead, 0.2 m right of her midline, at 1.5-1.7 m (chest height). | Seen from the 38 deg camera, a reach toward the viewer projects downward on screen. | FLAG, still open: it reads as pointing at the floor. Making it read as forward at this camera needs a different reach, for example angled across the screen or raised above chest height. |
+| 5 death (coordinator) | New keys: recoil, then the props dropped (the crozier lies flat, the bell farther out at x 0.74), the knees buckle to their cap with the trunk slumped and head hung, then she crumples forward and toward her right side, then lies. death_plant gives the legs to the keyed buckle from 0.5 (AB_DKNEE 0.22 / AB_DKLAND 0.5). `AB_DEATH=k2` restores the old death. | `ingame/ingame_death_k3.jpg` (0.06 / 0.2 / 0.38 / 0.55 / 0.66 / 1.0) and `proof/death_k3d_sequence.jpg`. | Reads as a collapse, with props first and no pops. Open: the recoil is slight, and from the side it is a hip fold with the knees hidden by the habit. Its "hand under the floor f96-103" flag is not real: the floor pass leaves her body lowest point at 0.003 m. |
+
+**A true kneel is not possible on this rig:** the habit's hem is weighted to the thighs. At an upright kneel it went 36 cm through the floor, and the floor pass then lifted her 35 cm into the air. The knee cap is 60 and shin_back is 40. So she sags on buckled knees and falls, instead of kneeling.
+
+**Numbers (k3d, every frame):**
+- Head: 0 frames under 8 cm. Worst crozier distances: sink 0.091 m, flood 0.213, hook 0.256, vespers 0.275, rise 0.434.
+- Caps: past-cap 0 in all 15 clips.
+- Props: THROUGH none in all 15 clips. Floor: 0 frames under.
+- Strut: STRUT_FAILS 0.
+- Slide: death 3.1 / 1.6 cm (k2p was 4-6), sink and rise 0, the other one-shots 0.
+- Limb: 885 (k2p 1015). These are the rest sleeve contacts.
+- Pops: death hands up to 0.15 m in the fall (the crozier let-go handslot is 0.30 m).
+- Keys: 0 pairs above IoU 0.9.
+
+**Tests:** the 14 groups, `--retries 0`, all passed with 0 SCRIPT ERROR (`tables/tests_k3d.txt`).
+
+**Pages:**
+- `silhouettes/` and `extremes/` (sink, rise, vespers, hook): replaced with k3d.
+- `sheets/`: sink, rise, vespers, hook and death replaced with k3d.
+- `ingame/`: the `*_k3` files are new.
+- `tables/`: k3d.
+- The older `ingame_hit_family.jpg`, `ingame_hold_family.jpg` and `ingame_death_075.jpg` are k2p and superseded.

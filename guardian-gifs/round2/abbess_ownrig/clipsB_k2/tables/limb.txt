@@ -1,18 +1,17 @@
-== limb
 REST overlaps {'arm_l>trunk': 2}
 LIMB abbess_baptism     115 frames: 60 failing (pair,frame) | arm_l>trunk 54 fr (f1..) worst 2.7cm f0 n2; arm_r>trunk 6 fr (f55..) worst 4.7cm f2 n1
 LIMB abbess_bell        109 frames: 25 failing (pair,frame) | arm_l>trunk 19 fr (f2..) worst 2.7cm f0 n2; arm_r>trunk 6 fr (f7..) worst 5.5cm f7 n4
 LIMB abbess_bellall     121 frames: 22 failing (pair,frame) | arm_l>trunk 11 fr (f1..) worst 2.7cm f0 n2; arm_r>trunk 11 fr (f15..) worst 3.9cm f4 n1
-LIMB abbess_death       145 frames: 442 failing (pair,frame) | arm_l>trunk 131 fr (f6..) worst 2.7cm f0 n1; arm_r>trunk 100 fr (f25..) worst 3.1cm f19 n1; hand_l>trunk 72 fr (f29..) worst 5.6cm f29 n16; hand_r>trunk 115 fr (f29..) worst 4.6cm f29 n27; hand_r>legs 24 fr (f35..) worst 2.0cm f35 n11
+LIMB abbess_death       145 frames: 305 failing (pair,frame) | arm_l>trunk 93 fr (f0..) worst 3.5cm f0 n3; arm_r>trunk 78 fr (f12..) worst 5.7cm f12 n5; hand_r>trunk 70 fr (f26..) worst 5.6cm f26 n54; hand_l>trunk 38 fr (f27..) worst 4.9cm f27 n70; hand_r>legs 26 fr (f33..) worst 1.7cm f33 n3
 LIMB abbess_flood       121 frames: 12 failing (pair,frame) | arm_l>trunk 9 fr (f1..) worst 2.7cm f0 n2; arm_r>trunk 3 fr (f4..) worst 4.0cm f1 n2
 LIMB abbess_hit          28 frames: 13 failing (pair,frame) | arm_l>trunk 11 fr (f0..) worst 3.5cm f0 n3; arm_r>trunk 2 fr (f24..) worst 2.1cm f2 n1
-LIMB abbess_hook         91 frames: 15 failing (pair,frame) | arm_l>trunk 8 fr (f0..) worst 4.3cm f0 n3; arm_r>trunk 7 fr (f3..) worst 1.7cm f1 n1
+LIMB abbess_hook         91 frames: 16 failing (pair,frame) | arm_l>trunk 8 fr (f0..) worst 4.3cm f0 n3; arm_r>trunk 8 fr (f3..) worst 1.7cm f1 n1
 LIMB abbess_idle        192 frames: 138 failing (pair,frame) | arm_l>trunk 112 fr (f0..) worst 3.7cm f0 n3; arm_r>trunk 26 fr (f1..) worst 3.7cm f1 n8
-LIMB abbess_rise         97 frames: 9 failing (pair,frame) | arm_r>trunk 2 fr (f35..) worst 3.4cm f3 n1; arm_l>trunk 7 fr (f79..) worst 3.2cm f75 n1
+LIMB abbess_rise         97 frames: 13 failing (pair,frame) | arm_l>trunk 13 fr (f75..) worst 5.3cm f75 n3
 LIMB abbess_roar        133 frames: 25 failing (pair,frame) | arm_l>trunk 15 fr (f4..) worst 2.7cm f0 n2; arm_r>trunk 10 fr (f7..) worst 2.6cm f6 n1
 LIMB abbess_run          48 frames: 25 failing (pair,frame) | arm_l>trunk 21 fr (f1..) worst 3.7cm f0 n1; arm_r>trunk 4 fr (f18..) worst 4.8cm f0 n1
-LIMB abbess_sink         97 frames: 3 failing (pair,frame) | arm_l>trunk 3 fr (f2..) worst 2.7cm f0 n2
+LIMB abbess_sink         97 frames: 4 failing (pair,frame) | arm_l>trunk 4 fr (f2..) worst 2.7cm f0 n2
 LIMB abbess_splash       79 frames: 11 failing (pair,frame) | arm_l>trunk 8 fr (f3..) worst 2.7cm f0 n2; arm_r>trunk 3 fr (f28..) worst 5.4cm f18 n1
-LIMB abbess_vespers     193 frames: 169 failing (pair,frame) | arm_l>trunk 148 fr (f1..) worst 2.7cm f0 n2; arm_r>trunk 21 fr (f4..) worst 5.4cm f4 n4
+LIMB abbess_vespers     193 frames: 170 failing (pair,frame) | arm_l>trunk 148 fr (f1..) worst 2.7cm f0 n2; arm_r>trunk 22 fr (f4..) worst 5.4cm f4 n4
 LIMB abbess_walk         78 frames: 46 failing (pair,frame) | arm_l>trunk 33 fr (f1..) worst 4.8cm f1 n3; arm_r>trunk 13 fr (f2..) worst 5.2cm f2 n5
-LIMB_TOTAL 1015
+LIMB_TOTAL 885
