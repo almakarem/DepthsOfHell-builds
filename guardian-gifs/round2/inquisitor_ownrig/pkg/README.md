@@ -15,6 +15,35 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 
 Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191.
 
+## Follow-up 4 (coordinator: the stream read as a solid dark-blue rod; dim the warnings)
+The coordinator passed the crown and its drops. Take n14 (floor 12 seed 52 refectory, z8); showcase sc12.
+1. **Stream** (`inquisitor_fx.gd`): the long overlapping tube read as a solid opaque rod, like a shepherd's crook over
+   the hero. It is now a broken, see-through throw:
+   - 4-5 irregular clumps of water strung along the arc. Each has a teardrop head and a short tapered tail
+     (0.35-0.6 m long), with a 0.12-0.3 m gap between each tail and the next head.
+   - Each clump is at most 10 cm across (head radius 5 cm, the followers 65-95% of that) and a little flatter one way
+     than the other.
+   - Alpha is 0.6 at the head, fading to 0.05 at the tail. The material is a lighter mid-tone (0.22/0.29/0.31,
+     specular 0.35, a soft rim), so the lit side takes a soft highlight and never goes white.
+   - 44 fine drops (1.2-2.4 cm) shed off the clumps in flight. They fly off along the throw, fall and shrink over
+     0.2-0.35 s.
+   - In n13 the clumps were 1.5-2.6x stretched and read as specks at z8. n14 stretches them 2.4-3.8x, with a denser
+     spray.
+2. **Discs:** the warning call (`inquisitor.gd`, `Telegraph.create`) takes the attack's colour from mobs.json, and the
+   shared telegraph shader multiplies its alpha by `color.a`. So only `inquisitor_splash` was changed, from
+   `#56748a` to `#56748a73` (alpha 0.45). No shared code was touched.
+   - The stock telegraph still brightens for 0.2 s as the blow lands; that is shared behaviour.
+   - The pale tone over the light tiles is mostly the #56748a murk blended over pale stone.
+- Refreshed: `ba/inquisitor_splash_z8.mp4` (b1 | n14) and `sheets/inquisitor_splash.jpg` (b1 | n14). The phone cut's
+  splash is now from n14. The showcase was re-shot as sc12 with sc10's flags (the splash tiles changed); death frames from death_pick: mid-fall +1.50, lands +1.90, on the ground +2.50; the take ends at +3.42.
+- Tests: `vfx_inquisitor` (`--retries 0`): 14 ok, 0 failed, 0 SCRIPT ERROR.
+  - The streaks-not-beads check is kept.
+  - New, "not one solid mesh": at least 3 separate clumps, each at most 10 cm across, with a gap between each tail
+    and the next head.
+  - New: the spray is drawn, and the splash warning's alpha is at most 0.6.
+- Parse: 0 errors. Takes n13, n14, sc12: 0 SCRIPT ERROR.
+- Peaks in dBTP: `ba/inquisitor_splash_z8.mp4` -1.7, `inquisitor_phone.mp4` -1.6, `inquisitor_showcase.mp4` -1.7.
+
 ## Follow-up 3 (coordinator's three splash tunes; one pass, no scoring)
 All in `scripts/combat/inquisitor_fx.gd` (take n12, floor 12 seed 52 refectory, z8; showcase sc11).
 1. **Disc rims.** The 0.22 m pale rim (0.42/0.53/0.6 at 0.78 alpha) was the brightest thing on screen, a UI reticle.
