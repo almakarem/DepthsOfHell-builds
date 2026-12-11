@@ -13,7 +13,41 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 - `sheets/<move>.jpg`: before | after frame strips (z8) of the final take, the ones the self-review saw.
 - `voice_vs_gorger_spectrum.png`: his voice against the Gorger's (same cast voice).
 
-Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191.
+Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191; follow-up 5 9d41c03 (bake k3x).
+
+## Follow-up 5 (final check FIX: brand blocking, shackle should-fix)
+Bake k3x; take n15 (floor 12 seed 52 refectory, z8); showcase sc13 (sc12's flags: focus_weight 0.75, zoom 10, hero hidden,
+clear 1, after 3.4). Game commit 9d41c03. `fu5/cmp_vs_k3u.txt`: brand 1.083 m, shackle 0.767 m, every other clip 0.00000.
+1. **Brand** (60 fps clip frames, hit f45): wind-up f11-32, the iron raised to shoulder/head height (fist 1.89 m, haft
+   up ~50 deg, the hat clear); lean-in step into the press f36-43; press hit f45, held f54-65,
+   recover f84-108. The press lays the haft ACROSS in front of him with the head out at his front-left at hip height
+   (head ~1.3 m forward, 0.99 m lowest, never pointing down his leg); the free arm is out to his side, chain hanging.
+   Why across: in a first n15 take (bake k3w, discarded) a forward or out-right press ran along the game camera's line and read as the iron hanging
+   to the floor by his leg; across the body it reads in every yaw (sheet below).
+2. **Shackle**: sideways wind-up f11-32 with the torso turned 38 deg, chain laid out taut behind him; throw f38-45, the
+   arm extended at the hero at the release (hit f45), held taut to f78; hard reel-back f82-93 (lean back 14, weight
+   shifted back), recover to f108. Effect unchanged; `inquisitor_fx.gd` CHAIN_HOLD 0.55 -> 0.28, CHAIN_BACK 0.3 -> 0.22,
+   so the reel starts with the clip's pull (in game the clip runs x1.4 after its hit). Events: chain 0.683, hit 0.75,
+   chain (pull) 1.417 s. In n15 the chain leaves his fist at the hit and reels as he pulls (`sheets/inquisitor_shackle.jpg`).
+3. **Gates (k3x vs k3u)**: CAPWARN 0. prop_gate 0 crossings; brand->head 0.537 m, shackle->head 0.452 m (HAT_BANDS
+   8 cm met); floor 0 frames under; iron lowest brand 0.988 m, shackle 0.969 m (held up, never tips). Slide 0. Pops brand
+   l 0.031 r 0.059 m (k3u 0.024/0.062), shackle 0.059/0.057 (same). Limb worst unchanged (the rest-pose arm>trunk
+   2.1/2.4 cm at f0, present in every clip; frame counts brand 95 vs 131, shackle 140 vs 107). Strut 13 (death belt) +
+   0, same as k3u.
+4. **Silhouette sheet**: `fu5/silhouettes_hit_k3x.jpg` (all 8 attacks + idle at the hit frame, game camera z8, yaw 0,
+   +20, -20, +45 front-left, -45 front-right; silhouette and textured), IoU in `fu5/sil_iou.txt`. Brand vs idle
+   0.35-0.42; closest pairs brand~confess 0.69-0.72, shackle~heat 0.67-0.70, chains~splash 0.70-0.71 (heat vs idle
+   0.79 at -45 and splash vs idle 0.73-0.74 are untouched clips).
+5. **Light burst** (gold sparks + brightening at ba pyre ~3.3 s, splash ~2.95 s, showcase ~30.5 s): stock, not his.
+   It is `MiniBoss._die` (scripts/enemies/miniboss.gd: `Effects.burst` gold death sparks + `Effects.light_flash`),
+   fired by the take's forced kill; identical in b1 (`fu5/burst_b1.jpg` vs `burst_n5.jpg`). Trimmed out of the ba tails;
+   the showcase keeps the death in full.
+6. **ba tails**: every ba clip now ends 0.05 s before the next cut (was +0.3/+0.4 s into the regroup re-frame), all 8
+   remade from b1 vs n15 (same for the phone cut).
+7. **Chains disc**: `mobs.json` iron_chains color `#d8b070` -> `#9a402066` (ember red-brown, alpha 0.4), data only.
+8. Peaks (true peak): ba -1.8 to -2.7, phone -2.2, showcase -2.1 dBTP (all under -1.5).
+9. Godot import 0 errors; vfx_inquisitor ok 42; the 16 groups + vfx_inquisitor ok 625 fail 0, retries 0,
+   0 SCRIPT ERROR (tests, n15, sc13).
 
 ## Follow-up 4 (coordinator: the stream read as a solid dark-blue rod; dim the warnings)
 The coordinator passed the crown and its drops. Take n14 (floor 12 seed 52 refectory, z8); showcase sc12.
