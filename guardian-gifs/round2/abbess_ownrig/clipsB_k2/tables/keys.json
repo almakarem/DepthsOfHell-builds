@@ -7,7 +7,7 @@
  },
  "hook": {
   "frames": 90,
-  "held": 46,
+  "held": 24,
   "windup": 24,
   "hit": 38
  },
@@ -43,7 +43,7 @@
  },
  "rise": {
   "frames": 96,
-  "held": 58,
+  "held": 50,
   "windup": 34,
   "hit": 40
  },
@@ -99,6 +99,11 @@
   ],
   [
    0.843,
+   "roar:held",
+   "rise:windup"
+  ],
+  [
+   0.843,
    "bell:windup",
    "vespers:held"
   ],
@@ -113,24 +118,19 @@
    "baptism:held"
   ],
   [
-   0.832,
+   0.833,
    "roar:windup",
    "hook:windup"
+  ],
+  [
+   0.833,
+   "roar:windup",
+   "hook:held"
   ],
   [
    0.83,
    "roar:windup",
    "baptism:windup"
-  ],
-  [
-   0.828,
-   "hook:held",
-   "splash:windup"
-  ],
-  [
-   0.828,
-   "hook:held",
-   "splash:held"
   ],
   [
    0.824,

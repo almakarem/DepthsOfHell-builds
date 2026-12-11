@@ -1,11 +1,11 @@
 KEY roar {'frames': 132, 'held': 88, 'windup': 30, 'hit': 55}
-KEY hook {'frames': 90, 'held': 46, 'windup': 24, 'hit': 38}
+KEY hook {'frames': 90, 'held': 24, 'windup': 24, 'hit': 38}
 KEY bell {'frames': 108, 'held': 92, 'windup': 30, 'hit': 45}
 KEY bellall {'frames': 120, 'held': 32, 'windup': 36, 'hit': 50}
 KEY splash {'frames': 78, 'held': 30, 'windup': 32, 'hit': 55}
 KEY baptism {'frames': 114, 'held': 30, 'windup': 34, 'hit': 48}
 KEY sink {'frames': 96, 'held': 22, 'windup': 26, 'hit': 40}
-KEY rise {'frames': 96, 'held': 58, 'windup': 34, 'hit': 40}
+KEY rise {'frames': 96, 'held': 50, 'windup': 34, 'hit': 40}
 KEY vespers {'frames': 192, 'held': 54, 'windup': 60, 'hit': 81}
 KEY flood {'frames': 120, 'held': 38, 'windup': 40, 'hit': 50}
 KEY idle {'frames': 190, 'held': 0, 'windup': 0, 'hit': 80}
@@ -16,11 +16,11 @@ MOST ALIKE (IoU, min over yaw 0/45):
   0.866 roar:windup ~ bell:held
   0.847 bell:windup ~ vespers:windup
   0.845 roar:windup ~ hit:held
+  0.843 roar:held ~ rise:windup
   0.843 bell:windup ~ vespers:held
   0.842 roar:windup ~ baptism:held
   0.837 bell:held ~ baptism:held
-  0.832 roar:windup ~ hook:windup
+  0.833 roar:windup ~ hook:windup
+  0.833 roar:windup ~ hook:held
   0.830 roar:windup ~ baptism:windup
-  0.828 hook:held ~ splash:windup
-  0.828 hook:held ~ splash:held
 FLAGGED > 0.9 0

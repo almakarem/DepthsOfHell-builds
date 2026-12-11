@@ -77,3 +77,24 @@ Scope: the four open flags above, plus the coordinator's death rework. Nothing e
 - `ingame/`: the `*_k3` files are new.
 - `tables/`: k3d.
 - The older `ingame_hit_family.jpg`, `ingame_hold_family.jpg` and `ingame_death_075.jpg` are k2p and superseded.
+
+## k2 finish, round 2 (bake k7): rise and hook redesigned for the 38 deg camera
+The other 13 clips are bone-identical to k3d: their every-frame abgate lines match exactly. That includes death.
+
+| item | change (gmoves_c1.py abbess_own) | in game (Godot, zoom 8, yaw 0 / +20 / -20) | fresh reviewer |
+|---|---|---|---|
+| rise | `r_set` (rs_new=2): the crozier is raised as the gesture, diagonal overhead in her right fist, with the crook high above her head toward her left. The bell is low and out at her side, and she leans back looking up. The late keys come down through the old lean-on-it plant, so the shaft never crosses her forearm. They are respaced (0.69/0.77/0.85/0.93), which takes the hand pop from 0.25 to 0.16 m. | `ingame/ingame_hit_family_k6_rise.jpg` and `ingame_hold_family_k6_rise.jpg` (rise row; rise in k7 is identical to k6). | PASS: clearly different from bellall. The closest silhouette is flood, but it is separable: the bell is low in rise and high in flood. |
+| hook | `hk_reach` (hk_new=1): a lateral sweep. The arm is raised out to her right, the forearm up, and the shaft laid out sideways at head height with the crook at the far end curling down and in. In k7, four in-between keys spread the sweep from the draw (0.32 to 0.395). `spin_hand()` was added and is unused (0). | `ingame/ingame_hook_k7.jpg` (top row the 0.42 hit, bottom row the 0.51 hold). | On k6: yaw 0 and -20 read as a hook at shoulder-to-head height. **Open:** at +20 her right side turns toward the camera, so the sweep projects downward and the crook ends around chest height, which reads as a downward slash. Two tries to reach further back or up (hk2_d y 0.5 or z 0.75) flipped the crook in over her head and were dropped. The f31-32 snap the reviewer flagged on k6 is spread over four in-betweens in k7. |
+| death (head turn) | A face-in-profile turn was tried (`dh_z` head turn of 45 or 70 plus a chin lift, in `lie_down_pose`). | n/a | **Not done.** Face down, the veil and wimple wrap the head, so a turned head still shows only veil from above. Showing the face would need a new fall (onto her side or back). Death is left exactly as k3d (`dh_z` defaults to 0). |
+
+**Tests on k7:** the 14 groups passed with `--retries 0` and 0 SCRIPT ERROR (`tables/tests_k7.txt`). Godot import had 0 errors.
+
+**Gates (k7, every frame, all 15 clips):**
+- Head: 0 frames under 8 cm. Hook crozier is at least 0.193 m from the head, rise at least 0.436 m.
+- Caps: past-cap 0. A bake-time CAPWARN (forearm_roll.r 84) is eased by the pipeline's cap smoothing, and the baked frames stay under the cap.
+- Props: THROUGH none in all 15 clips. Floor: 0.
+- Strut: STRUT_FAILS 0.
+- Slide: hook and rise 0.
+- Limb: 879.
+- Pops: hook handslot 0.21 m (k3d 0.25), rise handslot 0.16 m.
+- Keys: 0 pairs above IoU 0.9 (the top pair is roar~idle at 0.886).
