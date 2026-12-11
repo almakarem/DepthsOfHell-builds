@@ -285,3 +285,42 @@ the frames:
 **Pipeline:** Godot import 0 errors, md5 13/13 ok (f5 and f6), takes f5z8, f6z8 and show5 with 0 SCRIPT ERROR.
 **Tests** (the 12 groups plus vfx_bellringer, `--retries 0`): ALL TESTS PASSED, 573 checks ok, 0 failed, 0 SCRIPT ERROR.
 The new check is that the trap draws `VFX_BellRinger_Trap_Ring`, not the toll ring.
+
+## Final fix (coordinator final check, 2026-12-11)
+
+Re-cut: `ba/` toll, knell and climb (after = take x2z8); every `ba/` clip re-limited; `bellringer_showcase.mp4` + sheet
+(take show6); `bellringer_phone.mp4` (old_z8 vs x2z8); `sheets/after_toll.jpg`, `after_bell_ringer_knell.jpg`,
+`after_bell_ringer_climb.jpg`. Nothing else changed (moves, body, death clip).
+
+1. **Toll first ring.** `VFX_BellRinger_Toll_Ring`'s leading edge was a pale Add ring (250,230,180) that read as a
+   crisp near-white outline for about 0.15 s. It is now the brass hairline of Toll_Pass / the air rings: (226,172,86),
+   alpha-blended, no emissive. Its size (R+0.7, 0.08 thick) and timing (10 frames from HIT) are unchanged. The knell's
+   cream edge (`_Knell_Ring`, `_Knell_Ring_Far`) gets the same blended brass edge. Frames: `sheets/after_toll.jpg`
+   (+1.07/+1.12/+1.25; in ba/toll at about 1.27-1.40 s the edge is a brass ring) and `after_bell_ringer_knell.jpg`
+   (+1.4/+1.5 big pass: brass, no cream). The soft brass force band inside the first ring is unchanged (it passed).
+2. **Climb framing.** The staging scenario has a new flag, `--focus_up_<move>=M` (scripts/main.gd). The camera looks M m
+   higher while that move is in windup or he is up the rope, eases in at 3 m/s, and comes back at 6 m/s for the drop.
+   Both takes use `--focus_up_bell_ringer_climb=3.0`. He stays on screen through the climb, the rope phase and the drop
+   (`after_bell_ringer_climb.jpg` +0.5 to +3.0; showcase sheet climb +1.80/+2.70/+3.00). The game camera is not changed.
+3. **Death.**
+   - The showcase take now has a `regroup` with `--clear=1` after the choir. The skeletons, their stock cream rings and
+     the lava pits are gone before he dies.
+   - The take runs `--after=3.6`. He lands at +1.92, so the cut holds about 1.7 s on the body.
+   - Showcase sheet: death +1.55 (mid-fall) and +2.52 (on the ground). The choir's own shot is a little shorter (the cut
+     comes 1.6 s after the summon).
+4. **Contact-sheet tool (shared).**
+   - Every worker had its own showcase.py, each with fixed death frames at +0.60/+2.20. The fixed tool is now shared at
+     `handoff/tools/contact_sheet.py`; this package's showcase.py uses it.
+   - How it picks: landing comes from the death clip's body `floor` event (data/guardian_events), matched to the take
+     through the logged clip position. Without events, it is the last big bone motion. Mid-fall is the largest motion in
+     the 0.9 s before landing; on the ground is landing + 0.6 s.
+   - It agrees with the motion check on the Bell Ringer, Gorger and Cerberus takes. See guardian_lessons section 16.
+5. **Audio.** Every `ba/` clip is now limited (4x oversampled limiter, checked after AAC) to -1.5 dBTP or lower:
+   swing -1.7, toll -1.8, slam -1.7, lash -1.9, trap -1.7, climb -1.9, knell -1.9, spin -1.6, choir -1.6 dBTP.
+   Showcase -1.7, phone -1.7 dBTP.
+
+**Self-review** (strips x2z8 toll/knell/climb, showcase sheet show6): no white or cream edge on the toll's first ring
+or the knell's passes; he is in frame for the whole climb; no skeleton, cream ring or pit near the fall.
+**Pipeline:** effects rebuilt (3), Godot import 0 errors, md5 13/13 ok; takes x2z8 and show6 with 0 SCRIPT ERROR.
+**Tests** (the 12 groups plus vfx_bellringer, `--retries 0`, t_all6): ALL TESTS PASSED, 573 ok, 0 failed, 0 SCRIPT ERROR.
+Code: `tripo-rigs-bellringer` cc591d9 (final fix).
