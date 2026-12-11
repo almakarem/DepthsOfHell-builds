@@ -15,6 +15,39 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 
 Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191.
 
+## Follow-up 3 (coordinator's three splash tunes; one pass, no scoring)
+All in `scripts/combat/inquisitor_fx.gd` (take n12, floor 12 seed 52 refectory, z8; showcase sc11).
+1. **Disc rims.** The 0.22 m pale rim (0.42/0.53/0.6 at 0.78 alpha) was the brightest thing on screen, a UI reticle.
+   The rim is now the disc's own murk, #54707f (0.33/0.44/0.5), 0.12 m wide, alpha 0.4 against the fill's 0.3
+   (#56748a), with a soft inner edge. The disc reads as a wet patch, not a ring.
+2. **Crown.** The smooth open cylinder (a translucent bowl with dark holes at +1.6 s) is replaced by a flared sheet
+   whose lip is 14 jagged spikes (tip heights +-20%). Its walls thin out toward the top: vertex alpha is 0.7 at the foot,
+   0.55, then 0.32 at the valleys and 0.1 at the tips. The column is a spout thinning to nothing. There is a drop on
+   every spike tip; as the crown falls, the drops are thrown out and down to the floor (0.34-0.44 s). The whole crown
+   is gone 0.77 s after the hit. The water is drawn after the floor warnings (render_priority 1). In n11 the warning
+   disc sorted over the crown and washed it out.
+3. **Thrown gouts.** The six round gouts read as a string of beads. They are now one teardrop-headed streak followed
+   by eight tubes of the stream's body (no heads), stretched along the flight and 0.022 s apart. Each tail runs back
+   over the next one, and the alpha fades toward the tail, so they read as one stream from the iron to the circle.
+   The tails draw out as they leave the iron and gather in as they land.
+- Everything stays murky teal-grey (sheet albedo 0.16/0.22/0.23, never white): lit, depth-tested meshes, no lights.
+- Tunes on the way: n10 had the crown walls at 0.42 alpha (invisible over the disc) and the gouts as 7 teardrops
+  0.03 s apart (still beaded). n11 raised the crown alpha and turned the trailing gouts into tubes. n12 is final.
+- Refreshed: `ba/inquisitor_splash_z8.mp4` (b1 | n12), `sheets/inquisitor_splash.jpg` (b1 | n12; +0.85 stream,
+  +1.05-1.3 hit and crown, +1.6 drops and wet patch). In the phone cut, the splash part comes from n12 (it plays
+  last); the other moves are still b1 | n5. The showcase was re-shot as sc11 with the same flags as sc10
+  (`--zoom=10 --focus_weight=0.75`, hero hidden, `--clear=1`, `--after=3.4`). Death frames from
+  `contact_sheet.death_pick`: mid-fall +1.48, lands +1.88, on the ground +2.48; the take ends at +3.42.
+
+Checks:
+- `inquisitor_fx.gd` parse: 0 Parse Error.
+- `vfx_inquisitor` (`--retries 0`): 14 ok, 0 failed, 0 SCRIPT ERROR. New checks: the disc rim is <= 0.15 m, its alpha
+  within 0.15 of the fill's, and its colour the fill's murk; the crown has a drop per spike and its wall's alpha falls
+  toward the top; the thrown water is elongated streaks.
+- Takes n12 and sc11: 0 SCRIPT ERROR.
+- Peaks in dBTP (lim.py): `ba/inquisitor_splash_z8.mp4` -1.6, `inquisitor_phone.mp4` -2.3,
+  `inquisitor_showcase.mp4` -2.6.
+
 ## Follow-up 2 (coordinator: splash still unread at z8; showcase framing)
 1. **Splash, by shape** (`inquisitor_fx.gd`, game 580d191; take n9):
    - **(a) The throw.** The holy water leaves the iron's head in an arc to each splash circle and lands when the circle
