@@ -6,13 +6,65 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 ## Files here
 - `step0/`: the confess fix (stills and gate numbers, below).
 - `ba/inquisitor_<move>_z8.mp4`: before | after per move. Before = take b1 (`INQUISITOR_FX=0`, his clip events moved aside:
-  the stock look and sounds); after = take n4 (this package, final bake k3u). Sound is the new take's.
+  the stock look and sounds); after = take n4 (this package, final bake k3u), and n5 / n7 for shackle, pyre / splash
+  after the follow-up (below). Sound is the new take's.
 - `inquisitor_phone.mp4`: phone cut, every move before then after, each with its own sound.
 - `inquisitor_showcase.mp4` + `inquisitor_showcase_contact.jpg`: the after fight, hero hidden, death in full.
 - `sheets/<move>.jpg`: before | after frame strips (z8) of the final take, the ones the self-review saw.
 - `voice_vs_gorger_spectrum.png`: his voice against the Gorger's (same cast voice).
 
-Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests.
+Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3.
+
+## Follow-up round (coordinator's z8 check; no scoring, one fix each)
+The coordinator's check passed step 0, brand, chains, heat, confess, verdict, the pyre fire wall, death, voice and tests,
+and asked for four fixes:
+
+1. **Showcase framing.** He sat at the top of the frame and his blows landed at the bottom edge. New flag in the
+   `guardian_fight` scenario (`scripts/main.gd`, additive): `--focus_weight=W` puts the view W of the way from the hero to
+   the Guardian (default 1 = on him, unchanged). The showcase is now take sc7 with `--focus_weight=0.6` (same room,
+   seed 52 refectory, same build), so he and the spot each blow lands on are both in frame. The pyre's first wave is
+   still its 10-11.8 m ring, so it fills the lower edge.
+2. **Shackle.** The chain is thicker (link 0.11 -> 0.2 m: about 34 links over 10 m). Its links alternate dull red and darker
+   red so each one reads, and it flies from his left fist to the hero it caught, not on to the wall. A heavy iron cuff
+   (a thick flat ring of hot iron and a hinge block) appears round the hero's ankles when the chain arrives, snaps shut
+   (scale 1.9 -> 1 in 0.1 s), holds, and is dragged back with the chain. The effect `VFX_Inquisitor_Shackle` is now the
+   clamp, at the cuff: a short burst of iron sparks and embers, a dull ember tick, a hot ring flaring out, and a small
+   scorch and dented crack in the stone (it no longer strings sparks along the line). Test: the cuff and the clamp effect
+   are at the same spot and both are gone after the reel-back.
+3. **Splash.** Nothing is near white now. The body is murky grey-blue (112/140/158, was 150/196/228), with a darker wet
+   splatter soaked into the stone under it (`T_AmsaSplash`, 50/66/80) and the ripple and rim in the same murk. The steam
+   is wisps (22, 0.7-1.1 m, grey 142/152/158), not a pale haze over the circle, and the drops are grey-blue. His splash
+   warning circles were the pale ovals (`#8fb8d8`); they are now `#56748a` (only `inquisitor_splash` in mobs.json). The
+   first try (82/108/126 body, 30/42/52 wet mark: takes n5/n6) all but vanished on the dark red floor. The final values
+   sit between the two (take n7).
+4. **Pyre warnings in the void.** These were the hellring's wave 2-3 warnings, which the shared code lays without
+   FloorClip. His own `_special_strike_own` now runs the same waves (same timing, damage and rings), with every warning
+   FloorClipped (`inquisitor.gd`; `first_guardian.gd` untouched). New test: the pyre's later waves warn with a FloorClip.
+   The shared fix (for isaac_ring, abbess_bellall and this pyre) is appended to `handoff/followups.md`. Pyre pieces: a
+   piece now needs all five rays across it (was three) to reach the full flame depth, so fewer pieces land through gaps
+   onto floor past a block.
+
+Checks:
+- Import: 0 errors.
+- Effect md5: 9/9 match.
+- Parse: `inquisitor_fx.gd`, `inquisitor.gd`, `main.gd` all 0.
+- `vfx_inquisitor`: passed.
+- Takes: n5, n7, sc7, 0 SCRIPT ERROR.
+- Before/after (b1 | new): `ba/inquisitor_shackle_z8.mp4` and `ba/inquisitor_pyre_z8.mp4` from n5,
+  `ba/inquisitor_splash_z8.mp4` from n7. The sheets for shackle, splash and pyre are redone the same way. The other
+  sheets and clips stay on n4, whose effects are unchanged.
+- Phone cut: b1 vs n5 for every move, except splash, which comes from n7 (it plays last).
+- The showcase (sc7) ends with a loot drop's violet glow beside the body; that is the game's drop, not an effect of his.
+- Peaks (same limiter), in dBTP:
+  - `ba/inquisitor_shackle_z8.mp4` -1.8
+  - `ba/inquisitor_splash_z8.mp4` -2.8
+  - `ba/inquisitor_pyre_z8.mp4` -1.9
+  - `inquisitor_phone.mp4` -2.3
+  - `inquisitor_showcase.mp4` -1.6
+- Tests (job r8_tests, final build, the 16 groups + vfx_inquisitor, `--retries 0`): ALL TESTS PASSED, 624 ok, 0 failed, 0 SCRIPT ERROR (round 6 run on n5's build: 624 ok too).
+- Self-check of the strips: the shackle reads as a thick linked chain fist-to-hero with the red-hot cuff round his ankles
+  and sparks. The pyre shows no arcs in the void. The splash is murky now but quiet: drops, a grey-blue film and wisps;
+  the dark wet splatter barely shows on this dark red floor (both darker tries faded out). Listed below.
 
 ## Step 0: the confess thrust
 Confess was the one move whose thrust did not read as a thrust. Two bakes, both installed in turn, the last is final:
@@ -184,14 +236,14 @@ Passes per the reviewer: shackle 3D chain fist-to-target, chains, heat, confess,
 on him; no white blobs in the after row; all eight moves differ and none looks stock; the death plays in full and holds ~2 s.
 
 ## Known weak spots
-- **Pyre warnings in the void**: the hellring's wave 2-3 warning rings come from the shared `first_guardian.gd` code
-  (`Telegraph.create`, no FloorClip) and draw as dark red arcs past the walls in this room (the stock look does the same).
-  Fix needs a FloorClip on those two `Telegraph.create` calls in a shared file; not done here.
+- **Pyre warnings in the void**: fixed for him (follow-up); the shared hellring code still lays them unclipped for the
+  other Guardians (followups.md).
 - **Pyre pieces** (14 / 14 in round 2): a few 2 m pieces still land on floor seen beyond a wall block (n4 +2.30). The
   first wave is the ability's own 10-11.8 m hellring (gameplay size; the stock look is as big).
-- **Shackle** (11.5 in round 2, before its unscored recolour): now dull red 3D links; still no reel-back animation of the
-  chain shortening from the far end, and few scrape sparks (round-2 scorers).
-- **Splash** (16.5): the pool reads from about +1.15 s; before that only drops and rings.
+- **Shackle** (11.5 in round 2, then reworked unscored in the follow-up): thick linked chain, cuff and clamp burst; the
+  chain and cuff are reeled back by shrinking toward his fist, not link by link.
+- **Splash** (16.5 before the follow-up): murky now, but quieter than the pale version: the dark wet splatter and the
+  grey-blue body barely show on the dark red refectory floor; the drops, ripples and wisps carry it.
 - **Brand** (18.0): no sear running from the iron's head itself (it runs from his feet along the warning cone).
 - **Confess at yaw 0** still draws down-left on screen (forward = toward the camera), and at -90 a little raised.
 
@@ -224,5 +276,7 @@ Only additive or Inquisitor-keyed entries, plus his own files:
   inquisitor_clips.glb`, `assets/audio/` (gd_inquisitor_*, vox_inquisitor_*, voice_inquisitor_shout_*, his bark and death_back
   re-run through his voice_fx), `tools/voice/raw/` (his takes), `vfx/src/VFX_Inquisitor_*.py` + `_inquisitor.py`,
   `vfx/recipes`, `vfx/exports`, `vfx/effects`, `effects/VFX_Inquisitor_*.efkefc` (+ .import, new).
+- Follow-up: `scripts/main.gd` (guardian_fight: the additive `--focus_weight` flag, default unchanged) and
+  `data/mobs.json` (inquisitor_splash warning colour).
 - Not touched: hero_springs.gd, dropped_props.gd, first_guardian.gd, floor_clip.gd. Rewritten shared .import and texture
   files were restored, not committed.
