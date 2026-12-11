@@ -1,0 +1,651 @@
+{
+ "_comment": "Request for ElevenLabs takes of The Drowned Abbess, Guardian of the Dormitory (abbess; Depths of Hell, tripo-rigs-abbess package on gate B k7 6644946): 3-2's Guardian, the undead mother of the drowned convent, a tall nun in a sodden habit and veil with a silver crozier in her right fist and a handbell in her left; she rings her sisters awake, sprinkles holy water, baptises by drowning, sinks into the floor and rises under you, and keeps vespers. Cold, devout, quiet and terrible: she does not bellow, she admonishes like a mother superior, and her anger is cold. Tags kept SHORT (\"[cold, devout]\"): eleven_v3 reads long stage directions aloud (the Lucia lesson). Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. She has NO recorded efforts (no assets/audio/vox_abbess_*) and NO shouts (data/mobs.json minibosses.abbess has no \"shouts\"): her clips' grunt/roar/breath moments are silent (data/guardian_sounds.json guardians.abbess has empty grunt/roar/breath). She has only voice_abbess_bark, voice_death_abbess_back and voice_death_wake_abbess. Voice (RECAST, abbess_voice2; supersedes audio_req/abbess_voice/, which used Sister Madeleine's voice jCSvOm4wXJTLeE1dvy1j: Sister Madeleine is a mob in the same circle, so sharing it clashed; coordinator decision 2026-12-11): Kara's designed voice (data/voice_cast.json voices.kara = VjH39eN91brDzeRa0vhL). data/voice_cast.json has only four designed female voices: guardian_female (Lucia, Aria, Lilith, Evelyn), madeleine (the Chapel of Louviers mob), nyx and kara (hub keepers, not in circles 1-3). Kara's is the lower, drier and older of the two hub voices (median F0 ~180 Hz against Nyx's ~230 Hz) and far from her own role (a desert trader), where Nyx (the weeping banshee at the Font of Lethe) is too close to a drowned nun. Same lines, efforts and voice_fx as abbess_voice; her voice_fx (pitch 0.88 formant shifted, 4.5 Hz vibrato, low-pass 4.2 kHz, cloister echo) keeps her apart from Kara in the hub. voices.abbess becomes \"=kara\" on import. Shouts: three DIFFERENT short lines per move, one item each (one take, its own file _0, _1, _2). 'chant' is a new effort kind for her only (tools/voice/efforts.json guardians.abbess.chant with its own seconds and level_db).",
+ "voice": "abbess",
+ "voice_id": "VjH39eN91brDzeRa0vhL",
+ "voice_id_from": "data/voice_cast.json voices.kara = \"VjH39eN91brDzeRa0vhL\" (voices.abbess set to \"=kara\" with this package; it was \"=guardian_female\", then \"=madeleine\" in abbess_voice)",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/VjH39eN91brDzeRa0vhL?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.abbess (new with this package)",
+  "settings": {
+   "pitch": 0.88,
+   "formant": "shifted",
+   "chain": "highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'abbess'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.88:formant=shifted,highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.88:formant=shifted,highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_abbess_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.88:formant=shifted,highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json minibosses.abbess.shouts.<key> (the key is the ability's id as Enemy._shout(a.id) looks it up: \"abbess_hook\", \"convent_bell\", \"abbess_splash\", \"abbess_baptism\", \"abbess_sink\", \"abbess_vespers\", and enraged \"abbess_flood\", \"abbess_bellall\"; \"enrage\" for MiniBoss's enrage shout) with the three lines so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap. The base drops the \"abbess_\" prefix: voice_abbess_shout_hook_0, voice_abbess_shout_convent_bell_0, voice_abbess_shout_bellall_0. Efforts: the package worker picks the best candidate per effort by measurement and spectrogram, applies voice_fx, and wires them in data/guardian_sounds.json guardians.abbess (kits [\"light\", \"voice\"], the empty grunt/roar/breath dropped; chant at the vespers). Godot re-import after.",
+ "totals": {
+  "takes": 43,
+  "characters": 1370
+ },
+ "gaps": {
+  "_comment": "What abbess lacks, against data/guardian_sounds.json and data/guardian_events/abbess.json (k7). Foley is built from the existing library (package README); this file asks only for the voice.",
+  "voice": "everything: no vox_abbess_* efforts and no shouts in mobs.json (only voice_abbess_bark, voice_death_abbess_back, voice_death_wake_abbess).",
+  "foley": "see the package README (builds guardian-gifs round2/abbess_ownrig/pkg/README.md, 'Foley')."
+ },
+ "items": [
+  {
+   "key": "abbess_hook",
+   "base": "voice_abbess_shout_hook",
+   "kind": "shout",
+   "text": "[cold, devout] Come back to Mother.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_hook_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_hook (the crook swept sideways at head height, a hooked line that drags: hit 0.63 s)"
+  },
+  {
+   "key": "abbess_hook",
+   "base": "voice_abbess_shout_hook",
+   "kind": "shout",
+   "text": "[cold, devout] You strayed, child.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_hook_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_hook (the crook swept sideways at head height, a hooked line that drags: hit 0.63 s)"
+  },
+  {
+   "key": "abbess_hook",
+   "base": "voice_abbess_shout_hook",
+   "kind": "shout",
+   "text": "[cold, devout] Back into the fold.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_hook_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_hook (the crook swept sideways at head height, a hooked line that drags: hit 0.63 s)"
+  },
+  {
+   "key": "convent_bell",
+   "base": "voice_abbess_shout_convent_bell",
+   "kind": "shout",
+   "text": "[cold, devout] Sisters, wake!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_convent_bell_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "convent_bell (clip abbess_bell: she rings the handbell high, a toll round her, her sisters rise: hits 0.75 / 1.33 s)"
+  },
+  {
+   "key": "convent_bell",
+   "base": "voice_abbess_shout_convent_bell",
+   "kind": "shout",
+   "text": "[cold, devout] Rise for matins!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_convent_bell_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "convent_bell (clip abbess_bell: she rings the handbell high, a toll round her, her sisters rise: hits 0.75 / 1.33 s)"
+  },
+  {
+   "key": "convent_bell",
+   "base": "voice_abbess_shout_convent_bell",
+   "kind": "shout",
+   "text": "[cold, devout] The bell calls you home.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_convent_bell_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "convent_bell (clip abbess_bell: she rings the handbell high, a toll round her, her sisters rise: hits 0.75 / 1.33 s)"
+  },
+  {
+   "key": "abbess_splash",
+   "base": "voice_abbess_shout_splash",
+   "kind": "shout",
+   "text": "[cold, devout] Be washed.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_splash_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_splash (the crozier flung wide, holy water circles that linger: hit 0.92 s)"
+  },
+  {
+   "key": "abbess_splash",
+   "base": "voice_abbess_shout_splash",
+   "kind": "shout",
+   "text": "[cold, devout] Holy water, child.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_splash_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_splash (the crozier flung wide, holy water circles that linger: hit 0.92 s)"
+  },
+  {
+   "key": "abbess_splash",
+   "base": "voice_abbess_shout_splash",
+   "kind": "shout",
+   "text": "[cold, devout] Drink, and be clean.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_splash_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_splash (the crozier flung wide, holy water circles that linger: hit 0.92 s)"
+  },
+  {
+   "key": "abbess_baptism",
+   "base": "voice_abbess_shout_baptism",
+   "kind": "shout",
+   "text": "[cold, stern] Kneel!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_baptism_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_baptism (the crozier's butt driven down at her feet, you are held: hit 0.80 s)"
+  },
+  {
+   "key": "abbess_baptism",
+   "base": "voice_abbess_shout_baptism",
+   "kind": "shout",
+   "text": "[cold, stern] I baptise you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_baptism_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_baptism (the crozier's butt driven down at her feet, you are held: hit 0.80 s)"
+  },
+  {
+   "key": "abbess_baptism",
+   "base": "voice_abbess_shout_baptism",
+   "kind": "shout",
+   "text": "[cold, stern] Under you go!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_baptism_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_baptism (the crozier's butt driven down at her feet, you are held: hit 0.80 s)"
+  },
+  {
+   "key": "abbess_sink",
+   "base": "voice_abbess_shout_sink",
+   "kind": "shout",
+   "text": "[cold, whispering] The deep remembers.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_sink_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_sink (she sinks into the floor and comes up under you as abbess_rise: hit 0.67 s)"
+  },
+  {
+   "key": "abbess_sink",
+   "base": "voice_abbess_shout_sink",
+   "kind": "shout",
+   "text": "[cold, whispering] I go down to the water.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_sink_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_sink (she sinks into the floor and comes up under you as abbess_rise: hit 0.67 s)"
+  },
+  {
+   "key": "abbess_sink",
+   "base": "voice_abbess_shout_sink",
+   "kind": "shout",
+   "text": "[cold, whispering] Beneath you, child.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_sink_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_sink (she sinks into the floor and comes up under you as abbess_rise: hit 0.67 s)"
+  },
+  {
+   "key": "abbess_vespers",
+   "base": "voice_abbess_shout_vespers",
+   "kind": "shout",
+   "text": "[whispered, devout] Hush. It is vespers.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_vespers_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_vespers (she kneels at prayer, held 4 s, healing; mobs.json 'say': Vespers)"
+  },
+  {
+   "key": "abbess_vespers",
+   "base": "voice_abbess_shout_vespers",
+   "kind": "shout",
+   "text": "[whispered, devout] Pray with me.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_vespers_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_vespers (she kneels at prayer, held 4 s, healing; mobs.json 'say': Vespers)"
+  },
+  {
+   "key": "abbess_vespers",
+   "base": "voice_abbess_shout_vespers",
+   "kind": "shout",
+   "text": "[whispered, devout] Evening prayer. Kneel.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_vespers_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_vespers (she kneels at prayer, held 4 s, healing; mobs.json 'say': Vespers)"
+  },
+  {
+   "key": "abbess_flood",
+   "base": "voice_abbess_shout_flood",
+   "kind": "shout",
+   "text": "[cold, wrathful] Let the waters rise!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_flood_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_flood (enraged: the crozier raised to the sky, 18 circles of falling water: hits 0.83 / 1.37 s)"
+  },
+  {
+   "key": "abbess_flood",
+   "base": "voice_abbess_shout_flood",
+   "kind": "shout",
+   "text": "[cold, wrathful] The flood is mercy!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_flood_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_flood (enraged: the crozier raised to the sky, 18 circles of falling water: hits 0.83 / 1.37 s)"
+  },
+  {
+   "key": "abbess_flood",
+   "base": "voice_abbess_shout_flood",
+   "kind": "shout",
+   "text": "[cold, wrathful] Drown, and be forgiven!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_flood_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_flood (enraged: the crozier raised to the sky, 18 circles of falling water: hits 0.83 / 1.37 s)"
+  },
+  {
+   "key": "abbess_bellall",
+   "base": "voice_abbess_shout_bellall",
+   "kind": "shout",
+   "text": "[cold, wrathful] Every bell, ring!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_bellall_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_bellall (enraged: the bell rung four times, rings of force out from her: 0.83-1.32 s)"
+  },
+  {
+   "key": "abbess_bellall",
+   "base": "voice_abbess_shout_bellall",
+   "kind": "shout",
+   "text": "[cold, wrathful] Hear the convent toll!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_bellall_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_bellall (enraged: the bell rung four times, rings of force out from her: 0.83-1.32 s)"
+  },
+  {
+   "key": "abbess_bellall",
+   "base": "voice_abbess_shout_bellall",
+   "kind": "shout",
+   "text": "[cold, wrathful] All the bells of the deep!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_bellall_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "abbess_bellall (enraged: the bell rung four times, rings of force out from her: 0.83-1.32 s)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_abbess_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, wrathful] You will not leave my convent!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_enrage_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "MiniBoss enrage (at half health)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_abbess_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, wrathful] Enough. Kneel!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_enrage_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "MiniBoss enrage (at half health)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_abbess_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, wrathful] Mother is angry.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_abbess_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "MiniBoss enrage (at half health)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_abbess_grunt",
+   "kind": "effort",
+   "text": "[cold, effort] Hnh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at baptism 0.80 s, hook 0.63 s, flood 0.83 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_abbess_grunt",
+   "kind": "effort",
+   "text": "[cold, straining] Hhah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at baptism 0.80 s, hook 0.63 s, flood 0.83 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_abbess_grunt",
+   "kind": "effort",
+   "text": "[old, effort] Hff!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at baptism 0.80 s, hook 0.63 s, flood 0.83 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_abbess_grunt",
+   "kind": "effort",
+   "text": "[cold, heavy] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at baptism 0.80 s, hook 0.63 s, flood 0.83 s"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_abbess_hurt",
+   "kind": "effort",
+   "text": "[cold, pained] Ah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "abbess_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_abbess_hurt",
+   "kind": "effort",
+   "text": "[old, hurt] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "abbess_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_abbess_hurt",
+   "kind": "effort",
+   "text": "[cold, winded] Uhh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "abbess_hit (hit:grunt at 0.02 s)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_abbess_roar",
+   "kind": "effort",
+   "text": "[wrathful, shrieking] AAAAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at abbess_roar 0.83 s (and the enrage)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_abbess_roar",
+   "kind": "effort",
+   "text": "[old, furious] HEEEAAAAAGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at abbess_roar 0.83 s (and the enrage)"
+  },
+  {
+   "key": "breath",
+   "base": "vox_abbess_breath",
+   "kind": "effort",
+   "text": "[cold, slow breath] Hhhhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.63 / 2.23 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_abbess_breath",
+   "kind": "effort",
+   "text": "[old, wet breath] Hmmhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.63 / 2.23 s"
+  },
+  {
+   "key": "chant",
+   "base": "vox_abbess_chant",
+   "kind": "effort",
+   "text": "[whispered, chanting] Kyrie... eleison...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_chant_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.8,
+    2.6
+   ],
+   "level_db": -22,
+   "used_by": "new kind for her only: her murmured prayer at the vespers cast (0.58 s) and over the 4 s hold"
+  },
+  {
+   "key": "chant",
+   "base": "vox_abbess_chant",
+   "kind": "effort",
+   "text": "[murmured prayer] Ave... Ave Maria...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_chant_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.8,
+    2.6
+   ],
+   "level_db": -22,
+   "used_by": "new kind for her only: her murmured prayer at the vespers cast (0.58 s) and over the 4 s hold"
+  },
+  {
+   "key": "death",
+   "base": "vox_abbess_death",
+   "kind": "effort",
+   "text": "[dying, devout] Aaah... forgive me...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "abbess_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_abbess_death",
+   "kind": "effort",
+   "text": "[old, choking] Nnngh... aaahh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "abbess_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_abbess_last_breath",
+   "kind": "effort",
+   "text": "[last breath, fading] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_abbess_last_breath.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "abbess_death (death:breath, after the body lands at 1.8 s)"
+  }
+ ]
+}
