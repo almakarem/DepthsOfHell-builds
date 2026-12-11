@@ -212,3 +212,7 @@ Times below are in the showcase (before = 972bb43; the after showcase keeps the 
   5d7da541...). Tests (--retries 0): vfx_cerberus, vfx_malakar, clip_events, third_circle_guardians:
   ALL TESTS PASSED, 150 ok, 0 SCRIPT ERROR.
 - Game commit b94d68a (tripo-rigs-cerberus).
+
+## Room re-shoot (2026-12-11)
+
+- Showcase, contact sheet and phone cut re-shot on floor 12, seed 52 (a closed refectory, b94d68a, nothing else changed): seed 23's mire room has hard per-cell stepped light/dark floor patches (the same in normal play at the game camera) and the rush ran to the map's edge wall with the void past it, which read as broken; the z8 clips stay on seed 23.
