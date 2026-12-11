@@ -1,0 +1,85 @@
+{
+  "reviewer": "section 13 (independent, fresh)",
+  "moves": {
+    "star_lance": {
+      "body_glow": "pass: body never lit; sword-tip glint only (+0.75s).",
+      "casting_part": "pass: glint at sword point +0.75s, beam runs from her sword point to the hero +0.90s. Minor: the wide flared end of the beam stays at her end and floats free of the sword by +1.10s (sword has moved up), so the 'tip' reads at the wrong end.",
+      "depth_clipping": "pass: beam over the floor, impact ring on the floor at +1.25s, nothing on walls.",
+      "readable_z8": "pass: clear straight line from her to the hero along the telegraph.",
+      "distinct": "pass: only straight beam attack."
+    },
+    "starfall": {
+      "body_glow": "fail (borderline): +0.90s two star flashes at her hip height either side of her, the right one sits on the edge of her robe/hand; robe not otherwise lit.",
+      "casting_part": "pass: sword-point glow at +0.40s; stars come down from the sky as vertical columns +0.90s to +1.80s. Note: the +0.90s stars land right beside her, not on the marked circles around the hero.",
+      "depth_clipping": "pass: columns end on the floor, yellow impact ring on the floor at +1.80s.",
+      "readable_z8": "pass: columns plus floor rings, easy to read.",
+      "distinct": "partial: impact (white column + yellow floor ring, +1.30s/+1.80s) looks the same as the dive's star impact (+1.50s)."
+    },
+    "halo": {
+      "body_glow": "pass: shards pass in front of her head/wings (+1.25s) but her body is not lit.",
+      "casting_part": "pass: halo glints +0.70s/+1.10s, shards burst from the halo +1.25s and fan out +1.40s.",
+      "depth_clipping": "minor: at +1.25s/+1.40s the upper-right shards draw over the wall bricks (she stands against the wall); landing marks at +1.80s lie flat on the floor.",
+      "readable_z8": "pass: purple/gold shards, then white shatter rings where they land.",
+      "distinct": "partial: shatter rings at +1.80s (white floor ellipses with white bits) look like the feather landing rings (feathers +1.10s)."
+    },
+    "lucia_dive": {
+      "body_glow": "fail: +1.30s the falling star's white column runs straight down her robe/torso; +1.50s the yellow column sits on her halo/chest and a horizontal flare crosses her hips.",
+      "casting_part": "pass: sword-point glint at +0.30s/+0.80s; star falls from above onto the hero's spot +1.30s to +1.50s.",
+      "depth_clipping": "pass: impact ring on the floor +1.50s, shock ring on the floor +1.70s.",
+      "readable_z8": "pass: leap plus impact on the hero's spot is clear.",
+      "distinct": "partial: star impact at +1.50s is almost identical to the starfall impact (+1.30s/+1.80s); the floor shock ring at +1.70s helps."
+    },
+    "lucia_feathers": {
+      "body_glow": "fail (borderline): +0.30s and +0.60s bright gold sparkles sit on her waist/hand and the feathers are drawn over her robe.",
+      "casting_part": "fail: +0.30s/+0.60s the feathers appear at hip/robe height in front of her body, not from the wing tips; by +0.90s they are flying from that area.",
+      "depth_clipping": "pass: landing circles flat on the floor +1.10s, burn marks on the floor +1.60s.",
+      "readable_z8": "pass: white feather darts, then white burning circles.",
+      "distinct": "partial: landing circles (+1.10s) look like the halo shatter rings (+1.80s)."
+    },
+    "lucia_constellation": {
+      "body_glow": "pass: the top line passes in front of her robe hem at +1.20s/+1.30s; body not lit.",
+      "casting_part": "pass: sword-point glow +0.80s/+1.20s, star points then joined by lines.",
+      "depth_clipping": "pass: star points and lines lie on the floor.",
+      "readable_z8": "pass: clear rectangle of light lines.",
+      "distinct": "pass: only line/grid attack (corner flares are small vertical flashes, slight echo of starfall)."
+    },
+    "lucia_supernova": {
+      "body_glow": "pass: bright flare sits above her head at the halo (+2.85s); robe not lit.",
+      "casting_part": "pass: halo glows +0.40s/+1.20s/+2.00s, burst from her at +2.85s.",
+      "depth_clipping": "pass: ring stays on the room floor at +2.85s/+3.00s, does not reach walls or the pillar at top-left.",
+      "readable_z8": "pass: large white ring, very clear.",
+      "distinct": "pass (minor: the falling light motes at +2.85s to +3.40s look like small starfall columns)."
+    },
+    "lucia_eclipse": {
+      "body_glow": "fail: +1.00s her whole body/wings are washed pale white and semi-transparent, reading as lit or glowing.",
+      "casting_part": "fail (minor): no visible halo wind-up at +0.40s (she is mid sword swing). The dark does fall from above onto the floor +1.40s to +2.30s.",
+      "depth_clipping": "fail: +2.30s the top-right dark impact (purple rim + dark cloud and sparks) spreads up onto the wall bricks; sparkles also sit on the wall at +1.40s/+1.80s.",
+      "readable_z8": "partial: the safe spots show only as thin white floor rings at +1.00s, and no light columns are visible; dark impacts on the purple floor are low contrast.",
+      "distinct": "pass: dark, unlike any other move."
+    },
+    "death": {
+      "body_glow": "note (context only): +0.20s her body is much whiter/brighter than in the later frames, as if lit.",
+      "casting_part": "n/a",
+      "depth_clipping": "pass",
+      "readable_z8": "pass",
+      "distinct": "n/a"
+    }
+  },
+  "must_fix": [
+    "lucia_dive +1.30s/+1.50s: the falling star's light column sits on her robe/torso and chest/halo, and a flare crosses her hips.",
+    "lucia_eclipse +1.00s: her body and wings are washed pale white/translucent (looks lit).",
+    "lucia_eclipse +2.30s: the dark impact at top right spills up onto the wall bricks.",
+    "lucia_eclipse +1.00s: safe spots have no visible light columns, only thin white floor rings, so it is hard to see where is safe.",
+    "lucia_feathers +0.30s/+0.60s: the feathers spawn at her hip/robe in front of her body, not at the wing tips, with gold sparkles on her waist."
+  ],
+  "minor": [
+    "starfall +0.90s: star flashes at her hip height beside her, the right one touching her robe; these stars land beside her, not on the marked circles.",
+    "lucia_eclipse +0.40s: no halo wind-up visible.",
+    "star_lance +1.00s/+1.10s: the beam's wide flared end is at her end and floats free of the sword once the sword lifts.",
+    "halo +1.25s/+1.40s: upper-right shards draw over the wall face.",
+    "starfall impact (+1.30s/+1.80s) and lucia_dive impact (+1.50s) look almost the same.",
+    "feather landing circles (+1.10s) and halo shatter rings (+1.80s) look similar.",
+    "supernova falling motes (+2.85s to +3.40s) look like small starfall columns.",
+    "death +0.20s (context): body brighter/whiter than in the later frames."
+  ]
+}

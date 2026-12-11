@@ -69,6 +69,137 @@ New sounds wanted (not made):
    - The rerun covers only the groups that test clips. k12 changed only the kneel and standup clips.
 3. SCRIPT ERROR / Parse Error lines: 0 in both runs.
 
-## Not done yet
+## Her VFX
 
-Her VFX (the fallen-star palette: starfall, shard, lance, constellation, supernova, eclipse), the independent vfx-review scores, before/after clips, the showcase, and the section 13 self-review of the VFX. The plan is in handoff\lucia_pkg_20261210.md. Nothing in this part touches shared code, so no shared before/afters are needed for it.
+Done in part 2 below (her effects, the score history, before/after, showcase, the section 13 review, tests). The foley table there replaces this part's.
+
+
+
+# Part 2: her look (VFX), her six new sounds, before/after, showcase
+
+Code: tripo-rigs-lucia 81ab74c (on e63111f). Effects: `scripts/combat/lucia_fx.gd` (class LuciaFx), hooked only from overrides in `scripts/enemies/lucia.gd`; effect sources `vfx/src/_lucia.py`, `_lucia_recolour.py` and 13 `VFX_Lucia_*.py`, one new texture `T_LuciaShards` (a greyscale copy of T_AmsaIceShards). **No shared code changed**, so no shared before/afters are needed. `LUCIA_FX=0` (or the Classic look) draws her old look: every BEFORE take below is that.
+
+## Her colour: fallen star
+
+Cold starlight: silver-white at its brightest (240/244/255), pale gold in its body (255/236/173), cooling to a little violet (166/133/204) over a deep-violet dark body (56/40/74). Her effects were made from Isaac's (value-mapped by `_lucia_recolour.py`: bright -> silver-white, mid -> pale gold, dark -> violet), then redrawn by hand where a star is not a stone. Apart from every other Guardian: Isaac's warm gold has no violet and no silver; Evelyn's violet is a saturated purple with no gold; Lazarus's soul-blue is far bluer. Test: no fire orange or red in any of her effects.
+
+No light anywhere: no Light3D, no `Effects.light_flash`, nothing lights her body (tested: her meshes have no emission, no Light3D is added).
+
+## Per move
+
+| move | effect (her look) | casting part | sound |
+|---|---|---|---|
+| lance (star_lance) | starlight gathers on her sword's point (VFX_Lucia_Charge); the point flares (Flare) and a thrust of light runs out from it in 0.2 s (VFX_Lucia_Lance: violet rim, pale-gold body, thin silver-white core) through the hero and 2 m past him (at least 4 m, never past the warning or the first wall); it holds 0.08 s, then narrows to nothing over 0.32 s while its back end runs out along it (LuciaFx.let_go), small sparks of light left along its line | sword point | lance:hit gd_isaac_hit_ray x1.12 |
+| starfall | light on the sword's point; a star (VFX_Lucia_Star: a bright star with a long pale tail standing up behind it) drops straight down from high above onto each circle as it resolves and lands in a Star_Impact (a violet mark and cooling motes left a moment) | sword point (wind-up), stars from the sky | gd_lucia_starfall per circle, its chime on the landing |
+| shard (halo) | her halo gathers and flares; 12 pieces of it (VFX_Lucia_Shard: one pale-gold crystal tumbling over a violet shadow, with a violet wake and glints) are flung out on an arc to the ring, each shattering in a small burst (Shard_Burst x1.4) and leaving two fragments glinting on the floor | halo | shard:hit gd_lucia_halo_shatter |
+| dive | light on the sword's point as she leaps; she lands in a big star's impact (Star_Impact x1.8-2.3: a dark-backed flash, pale cracks, a violet burn and cooling motes left 1.7 s) and her own violet scorch, gone by 3.5 s. No ring (round 2: it read as the supernova's); no falling star (round 11: its tail stood over her body as she came down, the section 13 review's must-fix) | sword point | dive:cloth gd_lucia_wing_beat, dive:hit gd_evelyn_hit_oath |
+| feathers | light on both wing tips; feathers (VFX_Lucia_Feather: one dark-rimmed pale-gold vane with a white quill, rocking as it flies, shedding down) flung from her wing tips onto each circle, burning there as cold star-fire (VFX_Lucia_Starfire); the stock fire pool and light flash are skipped | wing tips | feathers:cloth gd_lucia_wing_beat, feathers:hit gd_evelyn_hit_wings x1.08 |
+| constellation | light on the sword's point; each point of the figure shows a faint star through the wind-up; at the strike shafts of light (Lance) join the stars and each point flares (Star_Impact); the lines let go one after another, narrowing, and each star flares once more as its line goes | sword point, star points | constellation:cast gd_aria_charm x1.1, :hit gd_isaac_hit_sunburst x1.15 |
+| supernova (enraged) | light gathers on her halo through the pull (x1.4, in place of the stock motes round her chest); the burst is a ring of star-fire (VFX_Lucia_Nova_Ring, violet smoke wall) no wider than the room round her (Effects.floor_room, tested), a small flare over her halo, a star at her feet and 10 small stars flung out of it to the ring | halo | gd_lucia_supernova (1 s swell into the blast) |
+| eclipse (enraged) | each safe spot is a 3 m column of starlight (VFX_Lucia_Pillar; 6 m stood over her body) in a pale-gold ring (LuciaFx.safe_ring); a fragment of the darkened sky (VFX_Lucia_Umbra_Fall: a violet-black disc in a thin silver corona with a long dark tail) drops straight down onto every other circle and lands in VFX_Lucia_Umbra (a short violet billow, pale-violet cracks, a violet ring of light), with her fading violet scorch | halo (wind-up), the falls from the sky | gd_lucia_eclipse_hum |
+
+Every warning of hers is FloorClip'd (stops at the walls). Every effect is real 3D in the world and depth-tested (the Effekseer layers test the depth buffer). Telegraphs are the stock warning shapes, unchanged.
+
+**Stock-eclipse bug fixed in her own copy.** Her eclipse (`Lucia._eclipse_tele`) is her own copy of the stock skyfall's circles. The stock loop tried the hero's own spot again and again while no circle had been laid, so with the hero standing near a safe spot an eclipse could lay no circles at all. In her copy only the first try is on the hero, the rest scatter. The stock skyfall (shared) is unchanged.
+
+## Independent scores (vfx-review, floor 1 zoom 8; ship bar 18/27)
+
+Each round is a fresh, independent scorer (the vfx-review skill) that saw only the strips of that round's floor-1 zoom-8 take. Scores from one scorer to the next swing about +-4 on near-identical effects, so (by the coordinator's rule, 2026-12-11) an effect that scored 18 or more in two rounds or averages 18 over its last three was **frozen** (eclipse, supernova, constellation, feathers), and the last rounds scored only the rest, with **two** fresh scorers averaged.
+
+| effect | r1 | r2 | r3 | r4 | r6 | r7 | r9 | r10 (A / B, avg) | r11 (A / B, avg) | status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lance | 14 | 14 | 15 | 16 | 17 | 16 | 19 | 19 / 17, **18** | 16 / 17, 16.5 | **known**: 18.0 avg in r10, 16.5 in r11 (unchanged between them); last three rounds avg 17.8 |
+| starfall | 18 | 14 | 22 | 16 | 13 | 19 | 20 | 21 / 17, **19** | 15 / 17, 16 | **known**: 19 avg in r10, 16 in r11 (unchanged between them); last three avg 18.3 |
+| shard (halo) | 11 | 17 | 15 | 13 | 18 | 14 | 15 | 15 / 17, 16 | 18 / 17, 17.5 | **known, under 18**: 17.5 (best so far) |
+| dive | 19 | 13 | 12 | 16 | 13 | 15 | 14 | 12 / 16, 14 | 13 / 11, 12 | **known, under 18**: 12-14; see the open note below |
+| feathers | 17 | 18 | 19 | 14 | 17 | 20 | 18 | frozen | frozen | frozen, ship (last three avg 18.3) |
+| constellation | 17 | 17 | 21 | 20 | 20 | 16 | 23 | frozen | frozen | frozen, ship (last three avg 19.7) |
+| supernova (enraged) | 20 | 21 | 20 | 19 | 18 | 20 | 19 | frozen | frozen | frozen, ship (18 or more in every round) |
+| eclipse (enraged) | 11 | 21 | 24 | 18 | 21 | 19 | 21 | frozen | frozen | frozen, ship (last three avg 20.3) |
+
+r5 and r8 were checked by eye only (not scored). What changed each round: r2 dark-first bodies, a real dark fall for the eclipse; r3 a lance that ends past the hero, feathers of her own (VFX_Lucia_Feather); r4 a star falling with her dive, no ring on her landing (it read as the supernova's); r5 one tumbling crystal per shard and one rocking vane per feather (a sprite spawned every 2 frames drew bars and starbursts), calmer cracks, a violet eclipse ring; r6 a greyscale crystal sheet (T_LuciaShards) so the pale gold is not turned green; r7 a long pale tail on every falling star and a dark one on the eclipse's falls, falls straight down, violet supernova smoke; r8 no ring on her flares (one ring was on every move), fewer shard fragments, smaller eclipse smoke, a pale-gold safe ring, no star riding her sword in the dive (it lit her body); r9 a bigger dive star; r10 a wider lance, a violet rim and white-hot core on each shard, a star-burn left 1.7 s where a star lands; r11 shards on a higher, slower arc, bigger, shattering in a bigger burst; the thrown feathers and debris in the dive (they read as spikes and cubes) dropped. After r11, from the section 13 review: the dive's falling star dropped (its tail stood over her body) and the eclipse's columns cut to 3 m; the final takes are on that.
+
+Scorer verdicts (JSON, with each scorer's frame notes and fixes) are in `scores/` (review4 ... review14).
+
+**Open for the coordinator (still under 18 after the two allowed rounds):**
+- **dive** (r11 avg 12). Both r11 scorers: the dive's falling star was not seen coming from the sky at zoom 8 and showed as a white column over her body as she landed (a rule flag, also the section 13 must-fix), and the landing (Star_Impact) is the same flare as starfall's. Fixed for the rule: the star was dropped, so the final dive is her sword glint, the big impact and her scorch, with nothing over her body; that final dive was **not re-scored** (the two rounds were used) and its look stays plain. The next fix would be a dive-only crater of its own (not starfall's flare) and a short, wide meteor landing 0.2 s before her, off her body.
+- **shard** (r11 avg 17.5): its landing ring (Shard_Burst's thin floor ring) reads like a telegraph and a few land against the wall; the next fix would drop that ring and keep the floor shatter only.
+- **lance** and **starfall** were unchanged between r10 (18, 19) and r11 (16.5, 16): scorer spread. Lance's flags: a thin beam with little coming off it, a flat flare card at the point. Starfall's: same flare on each landing, little left behind.
+
+## Before / after
+
+Every BEFORE is the same fight with `LUCIA_FX=0` (her old, stock look); every AFTER is the final effects. Same seed, same moves, the sound is the after take's.
+
+- Per move, side by side: `vfx/clips/lucia_<move>_floor1_zoom8.mp4`, `..._floor7_zoom8.mp4`, `..._floor7_zoom12.mp4` (8 moves x 3 cameras).
+- Phone cut, each move before then after on all three cameras: `vfx/lucia_before_after_phone.mp4` (20.5 MB).
+- Showcase (floor 7 zoom 8, hero hidden, the stock pale washes cut): `vfx/lucia_showcase.mp4` (18.3 MB) and its contact sheet `vfx/lucia_showcase_contact.jpg`.
+- Final floor-1 zoom-8 strips of every move: `vfx/sheets_floor1_zoom8/`.
+
+## Sounds
+
+Recipes in `tools/derive_guardian_foley.py` (the same layering tool as every Guardian's foley: each layer is a library
+take, a varispeed, an ffmpeg filter, a gain and a start time; the mix is cut, faded and levelled). Two new layer options,
+used only by these: a pitch **bend** (varispeed running through a few points over the layer) and **rev,** (the layer
+reversed, its end placed at its time). Files: `assets/audio/gd_lucia_*.wav`.
+
+| sound (files) | what it is | library files used | wired to |
+|---|---|---|---|
+| gd_lucia_wing_beat (_1.._4), 0.6 s | feathered wing beat: a cloak whoosh and a soft air swish, a papery feather rustle on top; no leathery membrane snap (Aria's gd_wing_flap had hit_flesh and a low dash) | gd_cloak_swish_1/2 (x0.85-0.97, 250-5000 Hz), gd_cloth_1/2/3 (x0.9, hp 400), impact_wind_1/2/3 (x1.25, 900-7000 Hz, soft attack), page_turn (x0.8-0.95, hp 1500, -14 dB) | dive:cloth, feathers:cloth, eclipse:cloth (was gd_wing_flap x1.18) |
+| gd_lucia_sword_grind (_1, _2), 0.7 s | her sword's point grinding into the stone as she kneels, short | break_metal_1/2 (x0.62, hp 1200, the scrape), swing_sword_1/2 (x0.5, hp 2000, the drag), hit_stone_1/2 (x0.85, the stone impact), break_stone_1/2 (x1.4, hp 1500, grit), gd_body_knees_light_1/2 (-5 dB: her knee lands with it) | kneel:step_l (was gd_body_knees_light) |
+| gd_lucia_starfall (_1, _2), 1.2 s | a whistle bent up then down (bend 1.0 -> 1.5 -> 0.65) and a bell-like chime as the star lands at 0.55 s | travel_wind_1/2 (1200-5000 Hz, bent), magic_bolt (hp 1200, bent 1.1 -> 1.6 -> 0.8), vault_toll (x2.4-2.6, hp 800: the bell), gem_level_up (x1.3, hp 1000: the glassy chime), impact_holy_1/2 (x1.2) | played by the game 0.55 s before each star lands, one per circle (LuciaFx.star_sounds; quieter for each later star). starfall:hit is now silent (was gd_isaac_hit_brimstone) |
+| gd_lucia_halo_shatter (_1, _2), 1.3 s | glass breaking with a chime ringing on | ice_shatter (x1.15-1.23, hp 700), weapon_shatter (x1.3, hp 1500), break_metal_1/2 (x1.8, hp 3000), vault_toll (x2.0-2.2, hp 600: the tail), gem_level_up (x1.5, long fade) | shard:hit (her halo; was gd_aria_mirror x0.88) |
+| gd_lucia_supernova (_1, _2), 2.0 s | a reversed crash and a reversed holy cast swelling for 1 s into the holy blast | impact_shock_1/2 (x0.9, reversed, hp 400), cast_holy_1/2 (x0.8, reversed), then gd_isaac_hit_sunburst_1/2 (x0.85), impact_holy_1/2 (x0.7: the stock nova's own blast) and boss_stomp (lp 300) at 1.0 s | played by the game 1.0 s before her supernova bursts (lucia.gd). supernova:hit is now silent (its clip moment is the start of the pull, not the burst) |
+| gd_lucia_eclipse_hum (_1, _2), 2.6 s | a cold, low drone under the darkened sky | aura_soulfire (x0.5, lp 500), void_cast (x0.45-0.48, lp 400), cast_void_1/2 (x0.5, lp 600), swing_charge_loop (x0.5, lp 700) | played by the game as the eclipse is cast (lucia.gd) |
+
+## Foley table (corrected: replaces part 1's)
+
+| moment | sound |
+|---|---|
+| steps | gd_step_light_boot (light armoured boots) |
+| whoosh | gd_whoosh_sword |
+| cloth (her feathered wings and robe) | gd_cloak_swish -14 |
+| dive / feathers / eclipse wing beats | **gd_lucia_wing_beat** -6 (new: feathered, no leathery snap; was gd_wing_flap x1.18) |
+| lance:hit | gd_isaac_hit_ray x1.12 |
+| starfall:cast | holy_cast x1.1 |
+| starfall:hit | silent: **gd_lucia_starfall** is played by the game for each star, its chime on the landing (was gd_isaac_hit_brimstone x1.2) |
+| shard:hit (halo) | **gd_lucia_halo_shatter** -5 (was gd_aria_mirror x0.88) |
+| constellation:cast / :hit | gd_aria_charm x1.1 / gd_isaac_hit_sunburst x1.15 |
+| supernova:cast | cast_holy x0.9 |
+| supernova:hit | silent: **gd_lucia_supernova** is played by the game 1.0 s before the burst (was gd_isaac_hit_ring x0.85 at the start of the pull) |
+| eclipse | **gd_lucia_eclipse_hum** played by the game at the cast; eclipse:hit impact_void x0.9; each circle impact_void x0.85 |
+| feathers:hit | gd_evelyn_hit_wings x1.08 |
+| dive:hit | gd_evelyn_hit_oath |
+| kneel:step_l | **gd_lucia_sword_grind** -4 (new: the point grinding into the stone, her knee with it; was gd_body_knees_light) |
+| death | drop/sword gd_drop_sword_steel, the light kit's fall |
+
+## Accepted exception (from part 1)
+
+Kneel: arm_across.l 10-11 cm CAPWARN (cap 0). Both hands sit on a centred pommel in front of her chest, the natural pose; moving the sword left or further out left 7-12 cm in every try. Accepted by the reviewer (2026-12-10 15:21Z).
+
+## Self-review (section 13, VFX)
+
+One fresh reviewer (a subagent that saw only the final floor-1 zoom-8 strips, not the code or my notes) checked each move for: no glow on her body, effects starting at the casting part, depth and floor clipping, readability at zoom 8, and each attack distinct. Its verdict: `section13_review.json`. Lance, constellation and supernova passed everything. What it flagged, checked against the frames, and what was done:
+
+| flag | checked | done |
+|---|---|---|
+| dive 1.30-1.50: the falling star's light column sits on her body | real: the star fell onto the spot she was diving to, so its tail stood over her as she came down | the dive's star was dropped; she lands in a big Star_Impact with her own scorch (re-taken: nothing over her body) |
+| eclipse 1.00: her body washed pale | real: a safe spot's 6 m column of light stood in front of her from this camera | the columns are 3 m (re-taken: her body clear) |
+| eclipse 2.30: a dark impact spreads up onto the wall | its smoke is real 3D in front of the wall (depth-tested); the circle itself is FloorClip'd | kept (no breach) |
+| eclipse: safe spots hard to tell | the safe ring is now pale gold with a light column in it; the danger circles have dark falls and violet craters | kept |
+| feathers 0.30-0.60: start at hip height, not the wing tips | they start at her wing_tip.l/.r bones: in her cast pose the wing tips hang at hip height beside her robe | kept (they are the wing tips) |
+| starfall 0.90: stars land beside her | stars land on the game's own starfall circles, which can fall near her | kept |
+| lance: wide end of the beam at her end; shards drawn over the wall; look-alikes (starfall and dive landings, feather and shard landing rings, supernova's flung stars and starfall) | minor | listed as known for the coordinator |
+
+Death (context): her body is whiter at 0.20 s: that is the stock death flash, not hers.
+
+## Tests
+
+Full set on the final code, `--retries 0`, groups guardian, vfx, cast_fx, vfx_lucia, joint_lock, held_stow, own_clips_only, skinning, mob_models, clip_events, spring_jumps, *_circle, miniboss: **ALL TESTS PASSED, 0 SCRIPT ERROR, 0 Parse Error**. Every round's vfx_lucia run (t_vl6 ... t_vl17) also passed, and no take's log has a SCRIPT ERROR.
+
+vfx_lucia checks: all 13 of her effects load and play; every move draws her own look; her dive lands in a star's impact, never the supernova's ring; no fire orange or red in her effects; nothing lights her (no Light3D, no emission on her meshes); the supernova's ring stays inside the room.
+
+## Files
+
+Code (tripo-rigs-lucia 81ab74c): `scripts/combat/lucia_fx.gd` (+ .uid), `scripts/enemies/lucia.gd`, `tests/run_tests.gd`, `data/guardian_sounds.json`, `tools/derive_guardian_foley.py`, `vfx/src/_lucia.py`, `vfx/src/_lucia_recolour.py`, 13 x `vfx/src/VFX_Lucia_*.py` with their `vfx/recipes/*.json`, `vfx/effects/*.efkefc`, `vfx/exports/*.efk`, `effects/*.efkefc` (+ .import), `T_LuciaShards.png` (processed, vfx/effects, vfx/exports, effects/resources + .import), `vfx/texture_prompts.json`, both `vfx_manifest.json`, 14 x `assets/audio/gd_lucia_*.wav` (+ .import). Only .import files of the new assets were committed; no shared code changed.
+
+Here: `vfx/` (clips, phone cut, showcase, sheets, `scores/` with every scorer's JSON, `section13_review.json`).
