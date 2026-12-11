@@ -1,17 +1,77 @@
 # Drowned Abbess fix round (coordinator's z8 review): round2/abbess_ownrig/pkg2
 
-Branch `tripo-rigs-abbess` 60f1385 (Tune 3; Tune 2 was 7d0eea7, fix round 31aa5b1) (on the package b92a9af; her clips are not changed). All checks were made in the game at
+Branch `tripo-rigs-abbess` 3b672bd (Tune 4; Tune 3 was 60f1385, Tune 2 7d0eea7, fix round 31aa5b1) (on the package b92a9af; her clips are not changed). All checks were made in the game at
 the game camera: zoom 8, floor 12, seed 52 (the refectory, a closed room), with real game lighting. The previous package
 is in `../pkg/`.
 
 ## Files here
 - `ba/abbess_<move>_z8.mp4`: before | after for each move. Before is take b1z8 (the stock look, `ABBESS_FX=0`); after is
-  the final take f12 (Tune 3; f11 in Tune 2, f6 in Tune 1). Sound is the new take's.
+  the final take f13 (Tune 4; f12 in Tune 3, f11 in Tune 2, f6 in Tune 1). Sound is the new take's.
 - `abbess_phone.mp4`: the phone cut, every move before and then after, each with its own sound.
-- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s16, Tune 3; `--clear=1`) and
+- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s17, Tune 4; `--clear=1`) and
   the death in full, held on the body (she lands at death +1.83 s and the take ends at +3.82 s). The death tiles come from `handoff/tools/contact_sheet.py` `death_pick`.
-- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f12 after), plus
+- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f13 after), plus
   `sheets/death.jpg`.
+
+## Tune 4 (after the coordinator's Tune 3 check)
+
+Game 3b672bd on tripo-rigs-abbess: effects only, her clips are not changed (bake k11). The after side is the new take f13
+(floor 12, seed 52, refectory, z8); the before side is still b1z8. The showcase is take s17 (hero hidden, `--clear=1`).
+Every `ba/` clip, the sheets, the phone cut and the showcase plus its sheet are re-cut from f13 and s17, because the hook
+and vespers tiles change. This section is current where it differs from the ones below it.
+
+### 1. Hook: the water crook never stands alone (hook +0.95 to +1.2)
+- **Cause:** `WaterCrook` read the crozier head in `_process`, before her bones were posed for the frame. On the fast
+  pull-back its root was drawn a frame behind the crook. It then took 0.5 s to haul back (eased, the far end lingering
+  at the hero), so a thin line stood over the hero after she pulled the crozier back.
+- **Fix:**
+  - Its root is re-read from the crozier head every frame. It is also rebuilt just before the frame is drawn
+    (`RenderingServer.frame_pre_draw`), when her bones have their final pose.
+  - When the pull-back starts (0.22 s after the throw), the far end runs back along the line into the crook in
+    0.15 s (`BACK`), and the curl shrinks with it. It fades over the last half of that and is gone 0.37 s after the throw.
+- The trail and the pull streak are unchanged.
+- **New checks:**
+  - She moves 0.1 m a frame; on every frame the root is within 0.05 m of the crook (measured 0.021 m).
+  - It is gone after 0.37 s, and its tip is 0.18 m from the crook at the end of the haul.
+
+### 2. Vespers: one pulse per stroke, measured
+- **Why Tune 3's test said 5 strokes and 10 pulses:**
+  - **5 strokes** was the test, not the effect: it played only 0.7 s of the clip (keys 0.42 to 0.62).
+  - **10 pulses** was double firing: the test's earlier `vespers()` call left a second stroke driver alive, and both
+    fired on every key. In the game only one prayer runs at a time, but nothing guarded it.
+- **Fix:**
+  - `vespers()` now frees any earlier `VespersStrokes` on her, so there is one driver per prayer.
+  - The driver fires one pulse for each stroke key passed in a frame, instead of at most one a frame.
+  - `AbbessFx.motes_thrown` counts the pulses.
+- **The test** plays her vespers clip the way the game does (`play_once`, sought to 0.415) through to the end. It asserts
+  exactly 12 strokes and 12 pulses for the 12 stroke keys, one driver, and each pulse starting at the bell (farthest 0.03 m).
+- **In the take:** from f13's FIGHTLOG, the clip runs past all 12 stroke keys (to 0.981 of the clip), at vespers +0.45, 0.80, 1.15, 1.52,
+1.87, 2.22, 2.59, 2.94, 3.29, 3.65, 4.00 and 4.35 s. That is one pulse about every 0.35 s.
+
+### Tests (Tune 4)
+`vfx_abbess` (`--retries 0`) on 3b672bd, run twice: **ALL TESTS PASSED, 33 checks** both times. The logs have
+0 `Parse Error` and 0 `SCRIPT ERROR` (grepped), and no freed-lambda errors.
+- The Tune 3 trail check was flaky: one run measured 0.72 m against its 0.70 m limit.
+  - **Cause:** it moved her and then waited 3 frames before measuring.
+  - **Fix:** it now measures first, against where she stood when the trail last drew, then moves her. Its limit is now
+    REACH + 0.05 m (measured 0.62 m and 0.64 m).
+- Godot import is clean (0 SCRIPT ERROR); the md5 check is 14/14 ok.
+
+### Peaks (Tune 4)
+True peak, measured after encoding (`lim.py`, 4x oversampled), every file under -1.5 dBTP:
+
+| file | dBTP |
+|---|---|
+| ba/abbess_baptism_z8.mp4 | -1.8 |
+| ba/abbess_bell_z8.mp4 | -1.6 |
+| ba/abbess_bellall_z8.mp4 | -1.9 |
+| ba/abbess_flood_z8.mp4 | -6.3 |
+| ba/abbess_hook_z8.mp4 | -1.8 |
+| ba/abbess_sink_rise_z8.mp4 | -1.7 |
+| ba/abbess_splash_z8.mp4 | -2.4 |
+| ba/abbess_vespers_z8.mp4 | -1.9 |
+| abbess_phone.mp4 | -2.1 |
+| abbess_showcase.mp4 | -1.6 |
 
 ## Tune 3 (after the coordinator's full-size check)
 
