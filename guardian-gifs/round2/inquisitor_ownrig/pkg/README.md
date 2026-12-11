@@ -13,7 +13,33 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 - `sheets/<move>.jpg`: before | after frame strips (z8) of the final take, the ones the self-review saw.
 - `voice_vs_gorger_spectrum.png`: his voice against the Gorger's (same cast voice).
 
-Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3.
+Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191.
+
+## Follow-up 2 (coordinator: splash still unread at z8; showcase framing)
+1. **Splash, by shape** (`inquisitor_fx.gd`, game 580d191; take n9):
+   - **(a) The throw.** The holy water leaves the iron's head in an arc to each splash circle and lands when the circle
+     does (0.42 s flight). It is a gout of murky teal-grey water (albedo 0.15/0.23/0.24, a mid-tone rim, never white)
+     and five smaller gouts trailing after it. The water is lit 3D meshes, depth-tested.
+   - **(b) The hit.** A raised open crown of water (0.9 m across the top, 0.85 m tall) and a 0.95 m column in its
+     middle. Both are thrown up in 0.13-0.16 s, held 0.18 s, then fall back and spread over 0.4 s. Same water
+     material; it reads by its silhouette on the red floor. The Effekseer splash (drops, wet splatter, ripples, wisps)
+     still plays under it.
+   - **(c) The warnings.** Each splash circle gets a filled disc of #56748a at 0.3 alpha with a 0.22 m rim (0.42/0.53/0.6,
+     0.78 alpha). It is drawn on the warning's own FloorClipped mesh, so it stops at the walls as the warning does.
+   - The first try (n8) read as light-blue balloons under the lamps. One tuning followed: darker water, a softer rim,
+     a taller crown held longer. Strip: `sheets/inquisitor_splash.jpg`; clip: `ba/inquisitor_splash_z8.mp4` (b1 | n9).
+     The phone cut's splash part is from n9.
+2. **Showcase framing** (take sc10): `--focus_weight` is the share of the way from the hero to him (1 = on him).
+   - A lower weight moves the view toward the hero, so 0.35 (take sc9) pushed him off the top edge.
+   - The fix is to bias toward him and widen the view: `--focus_weight=0.75 --zoom=10`.
+   - Everything else is the same build.
+
+Checks:
+- `inquisitor_fx.gd` parse: 0 errors.
+- `vfx_inquisitor` (`--retries 0`): 13 ok, 0 failed. New checks: the water disc on every splash warning, the crown
+  drawn and then gone.
+- Takes n8, n9, sc9, sc10: 0 SCRIPT ERROR.
+- Peaks in dBTP: `ba/inquisitor_splash_z8.mp4` -1.6, `inquisitor_phone.mp4` -1.8, `inquisitor_showcase.mp4` -1.6.
 
 ## Follow-up round (coordinator's z8 check; no scoring, one fix each)
 The coordinator's check passed step 0, brand, chains, heat, confess, verdict, the pyre fire wall, death, voice and tests,
