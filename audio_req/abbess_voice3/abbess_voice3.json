@@ -1,0 +1,74 @@
+{
+ "_comment": "Request 3 for The Drowned Abbess (abbess; Depths of Hell, tripo-rigs-abbess fix round): re-take her TWO OLDER LINES in her new voice. abbess_bark and death_abbess_back were recorded long ago in guardian_female's voice (Lucia, Aria, Lilith, Evelyn), so they no longer match her shouts and efforts, which are in the premade 'Lily' voice (audio_req/abbess_voice2/abbess_voice2_lily.json, takes 2f42f6a). Full text from data/voice_script.json, unchanged. Tags kept SHORT (eleven_v3 reads long stage directions aloud). Three takes per line so the package worker can pick the cleanest by measurement; files _t0.._t2 under audio_req/abbess_voice3_out/. Prepared only: nothing was sent and no audio was generated on this PC. voice_fx (data/voice_fx.json voices.abbess) is applied on import by tools/voice/process_voices.py; the picked take replaces assets/audio/<base>.mp3 and tools/voice/raw/<id>.mp3. voice_death_wake_abbess is not in this request.",
+ "voice": "abbess",
+ "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+ "voice_id_from": "data/voice_cast.json voices.abbess = \"pFZP5JQG7iQjIQuC4Bku\" (premade Lily, used by no other character)",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/pFZP5JQG7iQjIQuC4Bku?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.abbess",
+  "settings": {
+   "pitch": 0.88,
+   "formant": "shifted",
+   "chain": "highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'abbess'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.88:formant=shifted,highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.88:formant=shifted,highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  }
+ },
+ "after_import": "Pick one take per line (speech length, no read-aloud tag, no clipping), copy it to tools/voice/raw/<id>.mp3, run process(<id>, 'abbess') (voice_fx + loudnorm) into assets/audio/<base>.mp3, trim to speech; data/voice_script.json and voice_lines.json already map the text to these files. Godot re-import after.",
+ "totals": {
+  "takes": 6,
+  "characters": 438
+ },
+ "items": [
+  {
+   "key": "abbess_bark",
+   "base": "voice_abbess_bark",
+   "kind": "line",
+   "text": "[cold, devout] Kneel, child. The water is only cold at first.",
+   "full_text": "Kneel, child. The water is only cold at first.",
+   "takes": 3,
+   "files": [
+    "audio_req/abbess_voice3_out/voice_abbess_bark_t0.mp3",
+    "audio_req/abbess_voice3_out/voice_abbess_bark_t1.mp3",
+    "audio_req/abbess_voice3_out/voice_abbess_bark_t2.mp3"
+   ],
+   "replaces": "assets/audio/voice_abbess_bark.mp3 (recorded earlier in guardian_female's voice; raw tools/voice/raw/abbess_bark.mp3)",
+   "used_by": "her bark (data/mobs.json minibosses.abbess bark; data/voice_lines.json maps the text to voice_abbess_bark): said when she first sees the hero"
+  },
+  {
+   "key": "death_abbess_back",
+   "base": "voice_death_abbess_back",
+   "kind": "line",
+   "text": "[cold, admonishing] You left your cell without leave, child. The bell calls you back.",
+   "full_text": "You left your cell without leave, child. The bell calls you back.",
+   "takes": 3,
+   "files": [
+    "audio_req/abbess_voice3_out/voice_death_abbess_back_t0.mp3",
+    "audio_req/abbess_voice3_out/voice_death_abbess_back_t1.mp3",
+    "audio_req/abbess_voice3_out/voice_death_abbess_back_t2.mp3"
+   ],
+   "replaces": "assets/audio/voice_death_abbess_back.mp3 (recorded earlier in guardian_female's voice; raw tools/voice/raw/death_abbess_back.mp3)",
+   "used_by": "the after-death line when she killed the hero (source after_death; data/voice_lines.json -> voice_death_abbess_back)"
+  }
+ ]
+}
