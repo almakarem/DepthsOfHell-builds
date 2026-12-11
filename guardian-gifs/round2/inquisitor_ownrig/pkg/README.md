@@ -13,7 +13,33 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 - `sheets/<move>.jpg`: before | after frame strips (z8) of the final take, the ones the self-review saw.
 - `voice_vs_gorger_spectrum.png`: his voice against the Gorger's (same cast voice).
 
-Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191; follow-up 5 9d41c03 (bake k3x).
+Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191; follow-up 5 9d41c03 (bake k3x); follow-up 6 7301dd1 (bake k4a).
+
+## Follow-up 6 (verdict only: a deliberate two-handed strike into the floor)
+Bake k4a; take n16 (floor 12 seed 52 refectory, z8); showcase sc14 (sc13's flags). Game commit 7301dd1.
+`fu6/cmp_vs_k3x.txt`: verdict 1.011 m, every other clip (brand and shackle included) 0.00000 against k3x.
+1. **Verdict** (2.6 s, 60 fps clip frames, hit f66 = the hit event 1.10 s): wind-up f8-58, the gavel raised high in both
+   hands (shackle fist on the haft below the iron's), the torso rising and leaning back; a held top key at f58 smooths
+   the swing so the haft never runs through his left fist; the drive f58-66, both fists on the haft, knees bent
+   (hips dropped, bowed 30 deg), the iron's head struck into the floor IN FRONT of him (0.76 m ahead, slightly to his
+   left; its lowest 0.086 m at f69, the head block resting on the stone) with the chain flung out taut forward-left;
+   a short hold f66-81; at f87 the shackle hand comes off the haft up before his chest, then the k3x recovery: the iron
+   up before his knee (f94) and to his chest (f105), the shackle arm out at the condemned, back to ready by f156.
+   `fu6/verdict_sequence_k4a.jpg` (side + front, f20-f130), `fu6/verdict_ingame_n16.jpg` (in game).
+2. **Effect timing**: unchanged. The hit event stays at 1.10 s (the new impact; a `floor` event now lands there too);
+   the cross goes over the sinner and the gavel's knock plays at the iron's head (`InquisitorFx.verdict` uses
+   `iron_head`), so it now lands in front of him where the head strikes. Events re-derived (verdict only).
+3. **Gates (k4a vs k3x)**: CAPWARN 0. prop_gate 0 crossings in every clip; verdict brand->head 0.421 m, shackle->head
+   0.433 m (HAT_BANDS 8 cm met); floor 0 frames under; the iron's head nears the floor only at the impact (f66-81).
+   Slide 0. Pops verdict l 0.025 / r 0.014 m (k3x 0.024 / 0.014). Limb worst unchanged (rest-pose 2.1/2.4 cm at f0;
+   verdict 212 frame pairs vs 223). Strut 13 (death belt) + 0, same as k3x. Every other clip's rows identical.
+4. **Silhouettes**: `fu6/silhouettes_hit_k4a.jpg` (all 8 + idle at the hit, 5 views), IoU in `fu6/sil_iou.txt`.
+   Verdict vs brand 0.39-0.51, vs confess 0.42-0.49 (k3x's limb-hang read close to idle); its closest are splash
+   0.60-0.68 and chains 0.63-0.67.
+5. Refreshed: `ba/inquisitor_verdict_z8.mp4` (b1 vs n16, tail trimmed), the phone cut, the showcase + contact (death
+   frames by death_pick 1.5 / 2.5 s), `sheets/inquisitor_verdict.jpg`. True peaks: verdict -2.2, phone -1.9,
+   showcase -2.2 dBTP.
+6. Godot import 0 errors; vfx_inquisitor ok 14; the 16 groups + vfx_inquisitor ok 625 fail 0, retries 0; 0 SCRIPT ERROR (tests, n16, sc14).
 
 ## Follow-up 5 (final check FIX: brand blocking, shackle should-fix)
 Bake k3x; take n15 (floor 12 seed 52 refectory, z8); showcase sc13 (sc12's flags: focus_weight 0.75, zoom 10, hero hidden,
