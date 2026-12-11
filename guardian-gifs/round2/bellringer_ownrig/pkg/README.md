@@ -10,7 +10,7 @@ game camera (zoom 8, floor 7, seed 11), real game lighting (no dev light).
 - `bellringer_showcase.mp4` + `bellringer_showcase_sheet.jpg`: the after fight with the hero hidden (real lighting).
 - `sheets/after_<move>.jpg`, `sheets/before_<move>.jpg`: the frame strips the reviewers saw (final build).
 
-Code: `tripo-rigs-bellringer` 279b660.
+Code: `tripo-rigs-bellringer` 279b660; fix round a5c3de3 (API guard) + 9a59db4 (VFX).
 
 ## Voice (TTS by the coordinator; nothing called from here)
 
@@ -152,3 +152,99 @@ ALL TESTS PASSED (567 ok, 0 failed), 0 SCRIPT ERROR. Every take log (old_z8, a1.
   with all candidates on disk recorded 0 characters.
 - Voice picks were checked by length, segments and level, not by ear.
 - The showcase cut drops four short whole-frame pale washes of the stock room lighting (5.8, 18.1, 28.2, 38.5 s, ~0.5 s each).
+
+## Fix round (coordinator z8 check, 2026-12-11)
+
+Re-cut in this round: `ba/` for swing, lash, spin, knell, toll and choir (after = take f4z8), `bellringer_phone.mp4`,
+`bellringer_showcase.mp4` + `bellringer_showcase_sheet.jpg` (take show3), and `sheets/after_<move>.jpg` for those six
+moves. Everything else in this folder (slam, trap, climb clips and sheets, the death sheets, voice and foley) is unchanged.
+Before/after for every check: take old_z8 (07fbb1e, `BELLRINGER_FX=0`) vs a5z8 (the failed package) vs f4z8 (this round).
+
+0. **API guard.** `tools/voice/gen_efforts.py` now refuses every network request unless `--allow-api` is passed (default off).
+   Without the flag it replaces `gen_voices.request`, `urllib.request.urlopen`, `socket.create_connection` and
+   `socket.socket.connect`/`connect_ex` with a hard stop, and a missing candidate stops the run ("refused (pass --allow-api
+   to record). Nothing was sent."). Checked: the dry run works; a run into an empty folder stops with rc=1; urlopen, request
+   and create_connection were all refused.
+1. **White ring outlines.** The air rings (Peal, Wave, Chime) are now 2 concentric copies (was 4-5). Each is an alpha-blended
+   brass band (214,156,66) with torn noise edges, a dim bronze glow under it, and a brass hairline (250,200,112) at low alpha.
+   Nothing is white: Add over the pale floor read white, so the bands are Blend. The Peal/Chime dark backing is gone; over the
+   red warnings it made the bell read as a black ball with a pink rim.
+2. **Black hoops.** No dark body on any air ring. The floor rings (toll, knell) keep their dark umber body.
+3. **The moves now differ.**
+   - **Swing** (`VFX_BellRinger_Shards`): one thick soft brass fan (125-235 deg, 1.35 m wide) on the line of the blow, 16
+     brass wedge shards thrown along it, a strike glint and bloom at the bell, and grey-brown dust kicked off the floor.
+     No circles.
+   - **Lash**: the long narrowing chain of rings is kept and only recoloured (brass, no dark body), with the peal at the bell.
+   - **Spin** (`VFX_BellRinger_Spin`): a brass comet at bell height. The head sits on the bell and the tail trails back
+     along the turn. It is re-anchored to the bell every frame (`frame_pre_draw`: his flat position, yaw toward the bell,
+     radius and height scaled to the bell). A grey-brown dust skirt is left on the floor.
+   - **Knell** (`VFX_BellRinger_Knell_Ring`, `_Knell_Ring_Far`, `_Knell_Crack`): the peal is anchored at the bell and is
+     smaller (0.85). The floor passes are a dark umber shock band 3.0 m wide (the toll band is 1.2 m; the brass band inside
+     is 2.1 m, about 1.75x) with the brass band over it, so it stays visible through the red discs on passes 2 and 3.
+     Grey-brown dust lifts off each pass, and cracks plus dust sit at his feet. The far rings (band centre past 5 m) use a
+     variant authored at 8 m, so the band keeps its width. Stretching the near ring out there gave an 11 m band that washed
+     the whole frame (scorer round 1).
+   - **Toll** (`VFX_BellRinger_Toll_Pass`): passes 2 and 3 add a brighter brass band over the passed toll ring, so they read
+     over the red warning discs. The first ring is unchanged (it passed).
+   - **Choir** (`VFX_BellRinger_Rise`): at each skeleton (`BellRinger._summon` override, one per new summon) there is a small
+     brass floor ring, a hairline, a glint, a brass chime flare rising 1.4 m, chime glints, and grey-brown dust thrown up and
+     settling.
+4. **Spin telegraph.** The package broke it. old_z8 shows the pale crescent at spin +0.8 to +2.4; a5z8 never shows it.
+   The stock crescent is drawn only when `_own_fx("spin")` is false. It is restored as `BellRingerFx.spin_tell`: a mesh copy
+   of the stock slash_arc (300 deg, the stock colour, alpha x0.3), on the floor at GROUND_LIFT+0.03, with each spoke
+   clipped against walls by a raycast (FloorClip HEIGHT/MASK/MARGIN). It fades over 0.3 s. Frames: f4z8 spin +0.9 to +2.4
+   (`sheets/after_bell_ringer_spin.jpg`, showcase sheet spin +1.30/+2.00).
+5. **Death embers.** They are **stock, not ours, and are left as they are.** The same orange-red embers appear under the
+   skeletons at death +0.3 to +1.9 in old_z8 (`BELLRINGER_FX=0`, 07fbb1e data), so they come from the stock skeleton
+   summon/emerge. Showcase sheet death +0.60/+2.20.
+6. **Mix peak.** The game take itself peaks at -0.3 dBFS after AAC: the game's own master limiter (scripts/autoload/sfx.gd,
+   ceiling -0.5 dB, shared code, not changed here) and `--full_volume` both feed into that. The previous showcase was also
+   -0.3 dBFS. The delivered cuts are trimmed: `bellringer_showcase.mp4` has -1.5 dB gain and peaks at **-1.56 dBFS**.
+   `bellringer_phone.mp4` (its before halves come from the older take, which runs hotter) has -1.5 dB plus a -2.5 dB
+   limiter and peaks at **-2.02 dBFS**. The `ba/` clips keep the take's sound as it is (peak about -0.3 dBFS).
+
+**Pipeline.** Every effect rebuild was followed by a Godot import (0 errors) and an md5 check of every
+`effects/VFX_BellRinger_*.efkefc` against `.godot/imported` (12/12 ok, last at f4). Takes f1z8, f2z8, f3z8 and f4z8 all had
+0 SCRIPT ERROR. Nothing glows on his body, and every floor effect is placed at the floor (GROUND_LIFT).
+
+**Scores** (vfx-review, /27, 2 fresh scorers each round, swing/spin/knell/choir only, 2 rounds as allowed):
+
+| move | round 1 (f2z8) A / B / avg | round 2 (f3z8) A / B / avg |
+|---|---|---|
+| swing | 12 / 13 / 12.5 | 15 / 13 / 14.0 |
+| spin | 13 / 16 / 14.5 | 14 / 13 / 13.5 |
+| knell | 17 / 18 / 17.5 | 18 / 19 / 18.5 |
+| choir | 15 / 15 / 15.0 | 16 / 15 / 15.5 |
+
+Every verdict was "iterate" (the rubric fails anything with a criterion at 1).
+
+- Round 1 led to: neutral grey-brown dust (the old DUST read olive on this floor), one thick swing fan, the spin as a comet
+  instead of a full hoop, the far knell ring, and the rising choir flare.
+- Round 2 still flags:
+  - Swing reads small, with a faint tail.
+  - Spin is thin and faint at z8.
+  - Knell tail is empty after +2.2.
+  - Choir bursts are flat.
+  - No move has a hot core or dark rim.
+- After round 2 (unscored, from the self-review below) the spin comet is 1.7x wider with a denser dust skirt, and the shards
+  are a duller brass.
+
+**Self-review (section 13)** on the f3z8 sheets: one independent reviewer, given the sheets and the checklist only.
+
+| flag | verdict | what was done |
+|---|---|---|
+| peal at the bell (toll/knell/lash +1.10) is a black ball with a pink halo | real | dark backing removed from Peal and Chime. f4z8 toll +1.10: the bell reads, brass ring round it |
+| lash +0.70: stray thin white ellipse | real (Wave hairline 255,224,156) | hairline recoloured brass (240,184,96,120) |
+| spin streak and dust skirt faint at z8 | real | comet widths 0.5/0.38/0.26 changed to 0.85/0.62/0.42, alphas up, dust skirt 16 x 0.6-0.95. f4z8 spin +0.9/+1.3: a wide brass comet on the bell |
+| swing shards read like flame tongues | partly | shards recoloured duller brass (198,146,72) |
+| toll +1.50: fiery yellow ring, white edge at +1.10 | not changed | that is the toll's first ring, which passed and is to be kept unchanged |
+| lash rings over his waist | not a fault | the chain starts at the bell, and he holds the bell at his waist for the lash |
+| spin arc dips to knee level at +1.30 | not a fault | the comet is a flat ring at bell height; seen from the iso camera, the near side draws lower |
+| choir +1.05: chime dot at his hood | not a fault | the rise for the skeleton standing behind him |
+| choir +2.40: embers in the red discs | stock | same as item 5 (old_z8 has them) |
+| knell +2.20: outer pass across the gate | not a fault | that floor is open there; FloorClip-style wall clipping applies to telegraphs only, and the pass is on the floor |
+
+**Tests** (`--retries 0`): the 12 groups plus vfx_bellringer (guardian_tripo, joint_lock, held_stow, own_clips_only, skinning, mob_models, guardian_clips, clip_events, guardian_death_props, third_circle_guardians, third_circle_movesets, third_circle_mobs, vfx_bellringer): ALL TESTS PASSED, 572 checks ok, 0 failed, 0 SCRIPT ERROR (run t_all3 on the final build). vfx_bellringer now also checks: the swing's shards start at the bell, the spin streak sits on the bell (within 0.25 m) and keeps its floor warning, toll passes 2+ get the brass band, every knell ring passes as the heavier band and no far ring is stretched past 2x.
+
+**New effects:** VFX_BellRinger_Shards, _Spin, _Rise, _Toll_Pass, _Knell_Ring, _Knell_Ring_Far, _Knell_Crack.
+**Changed:** _Peal, _Wave, _Chime, and `vfx/src/_bellringer.py` (air ring, arc and brass_band helpers).
