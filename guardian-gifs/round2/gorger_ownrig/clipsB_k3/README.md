@@ -16,6 +16,8 @@ From `scripts/enemies/enemy.gd`:
 
 **Finding: forks (nova) and rats (summon) strike at 0.7 of the clip in game, not 0.42.** That is forks f92 and rats f101. k2's README says both land at 0.42; the code says otherwise. Forks timing was not to be touched, so this is reported, not changed. The rats bait-stoop (f60 on) is therefore shown during the last 0.4 s of the windup.
 
+> **Resolved (package step 0, 2026-12-11):** forks and rats are re-keyed so their burst lands AT 0.7 (f92, f101) in bake k4a; see `../pkg/step0/`. The 0.42 frames for these two in this README (hit flat, silhouettes, in-game Q stills) are their k3 0.42 frames, not their game strike.
+
 The full table is in `gametime.md`. In short:
 
 | attack | clip | windup rate | strike at | after the strike, in game | k2 still stretch | that stretch in game |

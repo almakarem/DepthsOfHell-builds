@@ -7,6 +7,8 @@ This answers the k1 review (`handoff/queue_gorger_k2.md`).
 
 Every attack's blow now lands at 0.42 of its clip, which is where the game strikes (`enemy.gd` HIT_FRAC). k1 had the forks burst and the rats summon at 0.7, so in game they fired before his body moved. Both now land at 0.42 (f55 and f60).
 
+> **Correction (package step 0, 2026-12-11):** this was wrong for forks and rats. `enemy.gd` `_begin_attack` plays the nova and summon shapes at `L * 0.7 / windup`, so the game bursts the forks at f92 and summons the rats at f101 (0.7), not at 0.42. Step 0 of the package (bake k4a, `../pkg/step0/`) re-keys both so the burst lands at 0.7.
+
 ## The brief, item by item
 
 | # | item | what changed | evidence |
