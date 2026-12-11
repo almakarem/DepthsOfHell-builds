@@ -102,5 +102,15 @@ Both weapons were modelled in Blender from concept-art "G weapons.jpeg" (tools/w
 - At raise 140 the pauldron folds over itself (up_front close-up).
 - The cape is hard-edged at the centre hem on one-sided spring swings.
 
-## Tests
-See the "Godot" section below (added after the import and test run).
+## Godot (ingame/)
+- Import: 0 SCRIPT ERROR / Parse Error. The tests guardian_tripo, joint_lock, held_stow, skinning, mob_models and guardian_death_props all pass: ALL TESTS PASSED (193 ok, 0 FAIL, 0 SCRIPT ERROR / Parse Error in the log). These tests don't cover Gideon, because he is not in mobs.json.
+- ingame/gideon_godot_pitshots_b8.jpg: the Godot render (tools/pit_shots, --mob=gideon) of the gate's poses, dressed as MobModels dresses him:
+  - the sword-ready idle at the game camera and close up from both sides;
+  - walk contact L;
+  - right arm up 140 / out 110 from the side;
+  - fwd 90.
+- What it shows:
+  - the sword is in the fist and up; the shield is on the left forearm;
+  - the steel reads pale grey (metal keys applied);
+  - the fills and caps hold: under the raised arm, Godot's double-sided PBR shows the breastplate's side and no see-through hole.
+- No in-game guardian_look still: he has no mobs.json entry, so the game cannot spawn him.
