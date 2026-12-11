@@ -1,17 +1,140 @@
 # Drowned Abbess fix round (coordinator's z8 review): round2/abbess_ownrig/pkg2
 
-Branch `tripo-rigs-abbess` 31aa5b1 (on the package b92a9af; her clips are not changed). All checks were made in the game at
+Branch `tripo-rigs-abbess` 7d0eea7 (Tune 2; fix round was 31aa5b1) (on the package b92a9af; her clips are not changed). All checks were made in the game at
 the game camera: zoom 8, floor 12, seed 52 (the refectory, a closed room), with real game lighting. The previous package
 is in `../pkg/`.
 
 ## Files here
 - `ba/abbess_<move>_z8.mp4`: before | after for each move. Before is take b1z8 (the stock look, `ABBESS_FX=0`); after is
-  the final take f6 (Tune 1; was f5). Sound is the new take's.
+  the final take f11 (Tune 2; was f6 in Tune 1). Sound is the new take's.
 - `abbess_phone.mp4`: the phone cut, every move before and then after, each with its own sound.
-- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s10, `--clear=1`) and
-  the death in full, held on the body (the floor event is at death +1.80 s and the take ends at +3.82 s). The death tiles come from `handoff/tools/contact_sheet.py` `death_pick`.
-- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f6 after), plus
+- `abbess_showcase.mp4` and `abbess_showcase_sheet.jpg`: the after fight with the hero hidden (take s15, Tune 2; `--clear=1`) and
+  the death in full, held on the body (she lands at death +1.83 s and the take ends at +3.82 s). The death tiles come from `handoff/tools/contact_sheet.py` `death_pick`.
+- `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f11 after), plus
   `sheets/death.jpg`.
+
+## Tune 2 (after the coordinator's second z8 check)
+
+Game 7d0eea7 on tripo-rigs-abbess. Every `ba/` clip, every sheet, the phone cut and the showcase are re-cut. The after side
+is the new take f11 (floor 12, seed 52, refectory, z8); the before side is still b1z8. The showcase is take s15 (hero
+hidden, `--clear=1`). This section is current where it differs from the ones below it. Times are seconds after each
+move starts in f11, as on the sheets.
+
+### Blocks
+1. **Rise drops: fixed** (sink_rise +2.9 to +3.35).
+   - The eruption drops are now teardrop streaks. They are drawn as camera-facing strips stretched along their
+     velocity, with a round head and a thin tail.
+   - Colour is murky teal-grey, translucent (alpha 0.5-0.78 per drop), and a third of them are darker.
+   - No square cards. Nothing bright cyan: the shell sheen is (0.2, 0.38, 0.42).
+   - The Effekseer `Rise` recipe's burst and spray sheets are recoloured to murky teal too.
+2. **Flood discs: fixed** (flood +0.2 to +2.5).
+   - Her safe discs (`AbbessFx` `WaterDisc`, her code only) are now dark water patches: a noisy murky-teal fill, a
+     ragged soft edge, a soft rim and no concentric rings.
+   - The pale cream fill and the red bullseye are gone.
+   - The falling columns (`VFX_Abbess_Flood_Fall`) are murky teal (58,96,106) over a dark core (28,50,58).
+   - After the review, the crash ripple, glint and glow were also darkened. They had read as a pale target ring.
+3. **Bell vs bellall: fixed.**
+   - convent_bell is LOCAL: a peal at the handbell (plus a softer second peal 0.22 s later), and a dark water pool
+     (`well()`, 2.6 s) under each sister as she rises. No floor ring (the test now checks that the bell draws no
+     `ClipBand`).
+   - bellall keeps its big wall-cut ring wave (bellall +1.0 to +1.8).
+
+### Should fix
+4. **Vespers: re-keyed** (vespers +0.4 to +4.8).
+   - She plants the crozier, raises the bell out at her left side at shoulder height, and rings it in 12 strokes
+     (0.42-0.97 of the clip). Each stroke swings the arm and tips the bell, and her body sways with the strokes
+     (lean, chest, head and turn).
+   - The first full bake had the bell tipping back into her own forearm, which the prop gate caught (536 faces at f90).
+     The wrist range is now -25..+25 deg.
+   - After the review said it still read as a held pose, the stroke reach (x2.5) and the sway (x2) were raised. The
+     crozier then crossed its forearm at f165, so the sway was set to x2.0.
+5. **Splash: crown added.** `AbbessFx.crown()` is a lathed 3D water crown of 14 teeth with thrown tip drops, lit water
+   (no emission glow), FloorClip'd and centred on the target (splash +1.1 to +1.5). It rises in 0.13 s, holds, then
+   falls. This is the same idea as the Inquisitor's crown; his files are untouched.
+6. **Hook: crozier kept and water crook added.**
+   - The draw is re-keyed. The crozier is drawn up and out at her right side, a little before her, instead of behind
+     her back, where her body and the wall hid it. It is visible on every frame (hook +0.15 to +0.9).
+   - `AbbessFx.WaterCrook` is a murky water lash with a hooked curl. It shoots from the crozier head to the caught hero
+     (or to the first wall along her aim) and retracts.
+   - The pull streak and the trail are murky teal ((0.05,0.11,0.13) to (0.2,0.37,0.41)), and the `Hook` recipe's
+     lash, pull and foam are recoloured to match.
+7. **Sink: whirlpool follows her.**
+   - Every frame, the whirlpool and the Effekseer sink handle follow her hips bone.
+   - Its radius grows so that the crook and the ferrule both lie inside it, up to 2x the base radius. After the review,
+     the cap went from 1.6x to 2.0x.
+   - A near wall still bounds it, so in a tight corner the crook can reach past the rim.
+8. **Baptism: font and knock.**
+   - A tall crown with a 1.9 m water column (the font) rises at the hero (baptism +1.0 to +1.5).
+   - Her knock: after the review, `baptism()` also calls `knock()`, so water jumps off the stone under the crozier's
+     butt at her end (a 0.63 m crown plus the Knock effect). Before, the knock crown played only on the bell move, and
+     at 0.42 it did not read.
+
+Rules held: every effect starts at its casting part, is real 3D, depth-tested and FloorClip'd. Nothing is pure white or
+bright cyan, and she never glows (no light, and the crown water is lit with almost no emission). The stock red telegraphs
+stay.
+
+### Vespers and hook gates (final bake k11)
+- Bake: CAPWARN 0.
+- cmpclips against the Tune 1 bake k7: every clip 0.00000 m except abbess_hook (1.328 m) and abbess_vespers (1.447 m).
+  Every other clip is bone-identical.
+- Prop gate including 8 cm clearance:
+  - All 15 clips: under8 0, past-cap frames 0, THROUGH none.
+  - hook: head-crozier 0.192 m.
+  - vespers: head-crozier 0.354 m and head-bell 0.435 m.
+  - FLOOR_TOTAL 0.
+- Strut fails 0. Slide 0.0 on hook and vespers.
+- Limb: LIMB_TOTAL 730 (k7 879).
+  - hook 13 (k7 15). arm_l>trunk went from 8 to 12 frames, all at the rest pose at the start (worst 4.3 cm at f0).
+  - vespers 23 (k7 170).
+- Pops: hook handslot.r 0.147 m (k7 0.208), vespers handslot.l 0.026 m (k7 0.006; the bell strokes).
+- Keys: FLAGGED > 0.9 0.
+- Weapon up: the crozier is held up at her side through the hook draw and planted upright through vespers.
+- Events re-derived (`guardian_events.py`). Vespers is unchanged. Hook loses only its f1 whoosh, now that the draw no
+  longer swings behind her.
+
+### Self-review (section 13): one fresh reviewer, given only the sheets, the gate pages and the checklist
+The reviewer saw take f9 (k10 clips); the fixes are in k11 and the final take f11. I checked each flag in the frames myself:
+
+| flag | verified | fix |
+|---|---|---|
+| Vespers reads as a held pose | real: the strokes were too small at z8 | reach x2.5, sway x2.0 (k11), re-gated |
+| Sink: crook head past the whirlpool rim | real, near a wall | cap 1.6x to 2.0x; a near wall still bounds it (FloorClip) |
+| Baptism: no knock at her end | real: baptism never called the knock | `baptism()` now calls `knock(g, 0.9)`; knock crown 0.7, height 0.85 |
+| Flood: pale ring or target under the hero at the crash | real: the Flood_Fall ripple, glint and violet glow | ripple (44,82,92) at alpha 200, glint and glow darkened |
+| Bell: no sister pool seen; sisters near-white | pool is there (dark patch where she rises, bell +1.5 to +1.9); the sisters are the mob's own model | none (out of her scope) |
+| Bellall ring lavender | it is her stock force ring (violet underlay), unchanged by the brief | kept |
+| Hook crook close to the veil at yaw 90 | gate: head-crozier min 0.192 m, under8 0 | none |
+| Death: under 1.4 s on the body | not real: the sheet only picks 2 tiles; the take holds about 2.0 s after landing (land +1.85, end +3.82) | none |
+| Key silhouettes vespers vs bellall alike | partly: both hold the bell out; vespers now rings and sways, bellall is a single raise | none |
+| Hero tinted red or blue on hits | the hero's hit flash, not hers | none |
+
+### Tests (Tune 2)
+Her 14 groups plus `vfx_abbess` (`--retries 0`) on 7d0eea7: **ALL TESTS PASSED, 658 checks**, 0 SCRIPT ERROR.
+- New and changed vfx_abbess checks:
+  - the convent bell draws no floor ring;
+  - a sister's water pool appears where she rises;
+  - water crowns appear at the splash and the font spots;
+  - a water crook appears on the hook;
+  - the whirlpool is centred on her body.
+- Godot import clean; md5 check 14/14 ok.
+
+### Peaks (Tune 2)
+True peak, measured after encoding (`lim.py`, 4x oversampled, ceiling -1.6), every file under -1.5 dBTP:
+
+| file | dBTP |
+|---|---|
+| ba/abbess_baptism_z8.mp4 | -2.8 |
+| ba/abbess_bell_z8.mp4 | -2.5 |
+| ba/abbess_bellall_z8.mp4 | -1.8 |
+| ba/abbess_flood_z8.mp4 | -1.9 |
+| ba/abbess_hook_z8.mp4 | -1.9 |
+| ba/abbess_sink_rise_z8.mp4 | -1.7 |
+| ba/abbess_splash_z8.mp4 | -1.8 |
+| ba/abbess_vespers_z8.mp4 | -13.1 |
+| abbess_phone.mp4 | -1.9 |
+| abbess_showcase.mp4 | -1.8 |
+
+Showcase death: the tiles come from `contact_sheet.death_pick` (mid-fall +1.73 s, on the ground +2.43 s). She lands at +1.83 s and the take ends at +3.82 s, so the cut holds about 2.0 s on the body.
 
 ## Tune 1 (after the coordinator's z8 check of 31aa5b1)
 
