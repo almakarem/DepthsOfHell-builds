@@ -169,3 +169,16 @@ CERBERUS_FX=0 gives the old look; no other Guardian's move takes his look.
 
 - DoH_rigs_cerberus `tripo-rigs-cerberus`: e2cf9da "Cerberus package: beast sounds, clip events, hellfire VFX"
   (on 3560cf6; .import files only for the new wavs and effects; no shared .import or texture rewrite committed).
+
+## Coordinator z8 fix (2026-12-11)
+
+- **Howl**: the filled red disc flooded the floor. The fill is now a faint heat shimmer (alpha 55, about 22% of before,
+  noise-torn), the dark band and the second filled wave are gone, the white-hot ring's edge is torn by a noise cutoff
+  (with an orange glow edge), and a dust ring and embers ride out with the shockwave. Rebuilt, Godot import re-run,
+  md5 checked. Evidence: strips/howl_final.jpg; cerberus_howl_z8.mp4, the phone cut and the showcase re-rendered.
+- **Lap**: his chains now race out from him over 0.3 s, each 2 m of fire catching as the chain reaches it
+  (strips/lap_race.jpg). Done through a per-chain `race` on MalakarMarks.FloorChain that defaults to its RACE (0.14 s);
+  only CerberusFx sets 0.3 (CHAIN_RACE). Malakar is unchanged: a test checks a plain floor_chain keeps 0.14 s, and
+  vfx_malakar passes.
+- Game commit 92395f0. Tests (--retries 0): vfx_cerberus, clip_events, third_circle_guardians, vfx_malakar: ALL TESTS PASSED, 149 ok,
+  0 SCRIPT ERROR.
