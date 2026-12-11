@@ -182,3 +182,33 @@ CERBERUS_FX=0 gives the old look; no other Guardian's move takes his look.
   vfx_malakar passes.
 - Game commit 92395f0. Tests (--retries 0): vfx_cerberus, clip_events, third_circle_guardians, vfx_malakar: ALL TESTS PASSED, 149 ok,
   0 SCRIPT ERROR.
+
+## Fable fix (2026-12-11)
+
+Times below are in the showcase (before = 972bb43; the after showcase keeps the same move times up to the rush).
+
+- **Rush wake** (28.7-31.0): the big opaque black smoke puff is now a thin, low trail of black smoke behind his paws
+  (3 small Blend puffs, about a third of the size and half the opacity, rising very little); the claw embers spray
+  narrower. The wake is no longer played when a wall is behind or beside his paws (CerberusFx `_walled`: rays from
+  the body to the paws and back/sideways from the paws), so neither the streak nor the smoke is drawn over the void.
+  Each warning line of the rush is also cut at the walls (FloorClip, Cerberus only). Evidence: strips/fable_rush.jpg.
+- **Howl ring** (12.85-13.10): the thick white hoop is now a thin gold-orange ring (Ring renderer, about half the
+  width) with a thin pale core and a dark-red glow edge, torn by noise from the first frame. Evidence:
+  strips/fable_howl.jpg.
+- **Pale paw** (15.91-16.03, 17.45, 21.5): nothing on Cerberus lights it. Checked with instrumented takes: no Light3D
+  is made during his moves and his model never flashes. The pale pink-white shape is **the hero's stock damage flash**
+  (red when the hounds or the maul hit him, cold white from the rain's chill), seen through the dark at his fore paw.
+  The maul has no heat point, so there was nothing to move to the floor. No light or emission was added to his body.
+  The pale wedge at 15.91-16.03 and 28.27 is the **stock Swill Hound bite telegraph** (cone 2.2 m, 80 degrees, from
+  swill_hound `_begin_attack`), not his own (CerberusFx). It is left as it is. His own maul cone is red and
+  FloorClipped. Evidence: strips/fable_maul_paw.jpg.
+- **Minor, lap**: a chain laid past him now sweeps outward both ways from the point nearest him; flames let go 0.4 s
+  before their links (CHAIN_OUT). This changes Cerberus only: Malakar's default floor_chain is unchanged and
+  vfx_malakar passes. Evidence: strips/fable_lap_outward.jpg.
+- **Minor, mix**: the showcase is 2 dB quieter (peak -3.4 dB, was -0.2) and the phone cut too (-1.1 dB, was 0.0).
+- Re-rendered: cerberus_showcase.mp4 (+ contact), cerberus_phone.mp4, cerberus_rush_z8 / howl_z8 / maul_z8 / lap_z8.mp4
+  (real lighting, seed 23, floor 12).
+- Rebuilt VFX_Cerberus_Howl and VFX_Cerberus_Wake; Godot import re-run; md5 root = vfx (Howl 2e9e93a4..., Wake
+  5d7da541...). Tests (--retries 0): vfx_cerberus, vfx_malakar, clip_events, third_circle_guardians:
+  ALL TESTS PASSED, 150 ok, 0 SCRIPT ERROR.
+- Game commit b94d68a (tripo-rigs-cerberus).
