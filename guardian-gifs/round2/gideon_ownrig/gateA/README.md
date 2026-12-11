@@ -1,7 +1,7 @@
 # gideon (Gideon, fight 1 form): gate A, rig b8
 
 This package is on branch tripo-rigs-gideon in the DoH_rigs_gd worktree, cut from 3652da6f (the Lucia merge). It is not merged.
-- Commits: 83333319 (WIP 1: his own rig, cape springs, the two weapons, gate tooling) and 6ed6192e (b8 installed, weapon fixes, mob_models).
+- Commits: 83333319 (WIP 1: his own rig, cape springs, the two weapons, gate tooling), 6ed6192e (b8 installed, weapon fixes, mob_models) and 7e394130 (.import files and extracted textures of his new body and weapons only).
 - No clips yet.
 - **Gideon is not in the game data.** He has no entry in data/mobs.json, no moves, no weapon slots and no codex entry. The only entry is the mob_models "gideon" model entry: a top-level "tripo" with no top-level "glb", the same as the other unwired Guardians.
 - The body is tripo-models/front_Armored_knight_with_a_sun_emblem_Tripo_P2_Game_Ready_a84df4a9.glb. It is NOT _82d08ece, which is the Hand of Heaven form (G2), kept for later.
