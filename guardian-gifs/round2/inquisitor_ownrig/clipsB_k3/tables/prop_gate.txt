@@ -1,11 +1,3 @@
-05:44:29 | INFO: glTF import finished in 0.35s
-05:44:29 | INFO: Data are loaded, start creating Blender stuff
-05:44:29 | INFO: Blender create Mesh node inquisitor_brand
-05:44:29 | INFO: glTF import finished in 0.01s
-05:44:29 | INFO: Data are loaded, start creating Blender stuff
-05:44:29 | INFO: Blender create Mesh node inquisitor_shackle
-05:44:29 | INFO: glTF import finished in 0.02s
-  _img = next((n_.image for m_ in me.data.materials if m_ and m_.use_nodes for n_ in m_.node_tree.nodes
 props {'inquisitor_brand': ('inquisitor_brand', 'long', 'r'), 'inquisitor_shackle': ('inquisitor_shackle', 'long', 'l')}
 regions {'head': 7657, 'torso': 8956, 'skirt_legs': 10209, 'hair_lock_l': 0, 'forearm_hand_l': 4395, 'arm_l': 2128, 'hand_l': 2846, 'arm_r': 1959, 'hand_r': 2846}
 FLOOR inquisitor_brand       0 frames under the floor
@@ -13,19 +5,19 @@ CLIP inquisitor_brand       frames 109  floor: body lowest z=0.002@104  floor: i
 FLOOR inquisitor_chains      0 frames under the floor
 CLIP inquisitor_chains      frames 133  floor: body lowest z=0.002@131  floor: inquisitor_brand lowest z=0.999@115  floor: inquisitor_shackle lowest z=0.409@130  inquisitor_brand grip offset (axis to fist hollow)=0.030@132  inquisitor_brand in front outline=0.
 FLOOR inquisitor_confess     0 frames under the floor
-CLIP inquisitor_confess     frames 157  floor: body lowest z=0.001@121  floor: inquisitor_brand lowest z=0.122@48  floor: inquisitor_shackle lowest z=0.428@2  inquisitor_brand grip offset (axis to fist hollow)=0.030@156  inquisitor_brand in front outline=0.106
+CLIP inquisitor_confess     frames 157  floor: body lowest z=0.001@121  floor: inquisitor_brand lowest z=0.123@49  floor: inquisitor_shackle lowest z=0.428@2  inquisitor_brand grip offset (axis to fist hollow)=0.030@156  inquisitor_brand in front outline=0.112
 FLOOR inquisitor_death       0 frames under the floor
 CLIP inquisitor_death       frames 145  floor: body lowest z=0.003@124  floor: inquisitor_brand lowest z=0.004@144  floor: inquisitor_shackle lowest z=0.011@97  inquisitor_brand grip offset (axis to fist hollow)=1.304@123  inquisitor_brand in front outline=0.1
 FLOOR inquisitor_heat        0 frames under the floor
-CLIP inquisitor_heat        frames 133  floor: body lowest z=0.002@128  floor: inquisitor_brand lowest z=1.026@132  floor: inquisitor_shackle lowest z=0.408@131  inquisitor_brand grip offset (axis to fist hollow)=0.030@132  inquisitor_brand in front outline=0.
+CLIP inquisitor_heat        frames 133  floor: body lowest z=0.002@128  floor: inquisitor_brand lowest z=1.026@132  floor: inquisitor_shackle lowest z=0.413@132  inquisitor_brand grip offset (axis to fist hollow)=0.030@132  inquisitor_brand in front outline=0.
 FLOOR inquisitor_hit         0 frames under the floor
 CLIP inquisitor_hit         frames  31  floor: body lowest z=0.002@25  floor: inquisitor_brand lowest z=1.028@0  floor: inquisitor_shackle lowest z=0.428@0  inquisitor_brand grip offset (axis to fist hollow)=0.030@30  inquisitor_brand in front outline=0.000@0 
 FLOOR inquisitor_idle        0 frames under the floor
 CLIP inquisitor_idle        frames 192  floor: body lowest z=0.004@191  floor: inquisitor_brand lowest z=1.024@162  floor: inquisitor_shackle lowest z=0.413@80  inquisitor_brand grip offset (axis to fist hollow)=0.030@191  inquisitor_brand in front outline=0.0
 FLOOR inquisitor_pyre        0 frames under the floor
-CLIP inquisitor_pyre        frames 145  floor: body lowest z=0.002@142  floor: inquisitor_brand lowest z=0.740@22  floor: inquisitor_shackle lowest z=0.383@35  inquisitor_brand grip offset (axis to fist hollow)=0.030@144  inquisitor_brand in front outline=0.32
+CLIP inquisitor_pyre        frames 145  floor: body lowest z=0.002@140  floor: inquisitor_brand lowest z=0.737@22  floor: inquisitor_shackle lowest z=0.398@16  inquisitor_brand grip offset (axis to fist hollow)=0.030@144  inquisitor_brand in front outline=0.88
 FLOOR inquisitor_roar        0 frames under the floor
-CLIP inquisitor_roar        frames 145  floor: body lowest z=0.002@141  floor: inquisitor_brand lowest z=0.229@62  floor: inquisitor_shackle lowest z=0.308@76  inquisitor_brand grip offset (axis to fist hollow)=0.030@144  inquisitor_brand in front outline=0.00
+CLIP inquisitor_roar        frames 145  floor: body lowest z=0.002@141  floor: inquisitor_brand lowest z=0.371@72  floor: inquisitor_shackle lowest z=0.308@76  inquisitor_brand grip offset (axis to fist hollow)=0.030@144  inquisitor_brand in front outline=0.00
 FLOOR inquisitor_run         0 frames under the floor
 CLIP inquisitor_run         frames  48  floor: body lowest z=0.001@46  floor: inquisitor_brand lowest z=0.958@1  floor: inquisitor_shackle lowest z=0.327@27  inquisitor_brand grip offset (axis to fist hollow)=0.030@47  inquisitor_brand in front outline=0.000@0
 FLOOR inquisitor_shackle     0 frames under the floor
@@ -33,8 +25,11 @@ CLIP inquisitor_shackle     frames 109  floor: body lowest z=0.000@31  floor: in
 FLOOR inquisitor_splash      0 frames under the floor
 CLIP inquisitor_splash      frames 121  floor: body lowest z=0.002@119  floor: inquisitor_brand lowest z=0.869@50  floor: inquisitor_shackle lowest z=0.427@3  inquisitor_brand grip offset (axis to fist hollow)=0.030@120  inquisitor_brand in front outline=0.316
 FLOOR inquisitor_verdict     0 frames under the floor
-CLIP inquisitor_verdict     frames 157  floor: body lowest z=0.002@155  floor: inquisitor_brand lowest z=0.080@66  floor: inquisitor_shackle lowest z=0.428@2  inquisitor_brand grip offset (axis to fist hollow)=0.030@156  inquisitor_brand in front outline=0.118
+CLIP inquisitor_verdict     frames 157  floor: body lowest z=0.002@155  floor: inquisitor_brand lowest z=0.082@66  floor: inquisitor_shackle lowest z=0.429@2  inquisitor_brand grip offset (axis to fist hollow)=0.030@156  inquisitor_brand in front outline=0.106
 FLOOR inquisitor_walk        0 frames under the floor
 CLIP inquisitor_walk        frames  84  floor: body lowest z=0.002@59  floor: inquisitor_brand lowest z=1.006@41  floor: inquisitor_shackle lowest z=0.396@58  inquisitor_brand grip offset (axis to fist hollow)=0.030@83  inquisitor_brand in front outline=0.000@
 FLOOR_TOTAL 0 frames with the body or a prop under the floor (tolerance 0.005 m)
 PROP_GATE done 14 clips
+CROSS/near [('inquisitor_chains', 'inquisitor_shackle->own_forearm', 0.0179, 107), ('inquisitor_roar', 'inquisitor_shackle->skirt_legs', 0.0116, 33), ('inquisitor_verdict', 'inquisitor_brand->torso', 0.0178, 81), ('inquisitor_verdict', 'inquisitor_brand->skirt_legs', 0.0091, 81), ('inquisitor_verdict', 'inquisitor_brand->hand_l', 0.0013, 58)]
+HEAD nearest [('inquisitor_pyre shackle', (0.1036, 44)), ('inquisitor_splash brand', (0.1808, 34)), ('inquisitor_pyre brand', (0.2601, 109)), ('inquisitor_chains shackle', (0.3234, 47)), ('inquisitor_verdict brand', (0.3325, 70)), ('inquisitor_heat brand', (0.3546, 39))]
+floor frames 0
