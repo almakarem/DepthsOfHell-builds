@@ -149,13 +149,37 @@ Tests (`--retries 0`): after every effect build the Godot import was re-run (0 e
 
 Code: `vfx/src/VFX_Lucia_Dive_Impact.py`, `vfx/src/VFX_Lucia_Feather_Burst.py` (+ recipes, efkefc, efk, effects/ copies and their .import), `shaders/lucia_telegraph.gdshader`, `scripts/combat/lucia_fx.gd`, `scripts/enemies/lucia.gd`, `tests/run_tests.gd`, both `vfx_manifest.json`. No shared code changed.
 
+## Final fix (2026-12-11, after the manager's final check)
+
+Five items. Strips in `vfx/fix_round/` (top row: the previous final take (z_f1z8, the shipped bake), bottom row: the final take; same fight, same seed). Times are offsets from the move's start in the take logs.
+
+| item | the flag | what changed | evidence |
+|---|---|---|---|
+| 1 feather dart impacts | 2-3 crisp concentric white-pink rings | VFX_Lucia_Starfire: the crisp white 'Flash run' shock ring is gone and the star band is now ONE soft violet ring (about 50% alpha (135/255) at its centre line, feathered to 0 on both edges, a 0.32 m band). VFX_Lucia_Feather_Burst: its own splash ring is gone (the circle's one ring is the star-fire's). Fragments, glints and star-fire kept | `final_fix_1_feathers.jpg` |
+| 2 lance end, supernova feet | crisp white floor ring; thin white ring round her feet lingering; pale cup segments in the fading beam | VFX_Lucia_Star_Impact (lance end, supernova feet, starfall, constellation): its floor ring is now soft violet (172,146,226) at 50% alpha, a wide soft band (thickness .42 was .18), glow .7 (was 1.3), life 9 frames (was 14), so it is gone by about +0.15 s. The fading lance's white cup shapes were VFX_Lucia_Flare's ray crowns used as specks along the beam; now small pale-gold motes (Effects.burst) instead. The supernova's thick white flash is unchanged | `final_fix_2_lance_supernova.jpg` |
+| 3 eclipse windup | the sword hangs point-down for about 0.6 s | lucia_eclipse windup only (frames 0-44): the sword arm's ready pose is now upper arm 35, out 75, elbow 10, roll 45, wrist -10 (was 40, 75, 20, 0, -35), so the blade is held above horizontal, point up and out, for the whole windup (blade elevation +32 to +50 degrees on frames 8-44; was +48 falling to -15). Everything after the windup is bone-identical | `final_fix_3_eclipse.jpg`, `final_fix_3_eclipse_blender.jpg` (left: previous, right: final, Blender) |
+| 4 audio | phone cut true peak +0.7 dBTP | phone cut and showcase re-encoded through a true-peak limiter (4x oversampled alimiter, ceiling 0.82, level unchanged) | see Peaks below |
+| 5 far wing, dive | far wing reads as a stiff pale plank behind her head at 3/4; dark violet upright slabs in the dive | idle, walk and run: both wings splayed -25 degrees down-out and -25 degrees forward (one `splay` term in the wing pose), so at a 3/4 yaw the far wing shows its feathered face beside her head instead of its edge behind the halo. VFX_Lucia_Dive_Impact: feathers narrowed and tapered (0.13 x 0.5 to 0.05 x 0.36, was 0.34 x 0.6) and the dark-violet 'Feather edges' layer dropped | `final_fix_5_wing_dive.jpg`, `final_fix_5_wing_blender_yaws.jpg` (previous vs final idle, walk, run at yaw -60..+60, Blender), `final_fix_5_wing_ingame_stills.jpg` (in game, three Lucias at 3/4 yaws: idle, walk, run, eclipse windup) |
+
+Gates on the final bake (vs the previous bake): clearance, eclipse blade to skull 0.472 m and to halo 0.476 m (>= 0.08), every clip's clearance unchanged; CAPWARN 3 (the same three as before, constellation/supernova shoulder_back.l 33 > 30); prop gate floor 0 frames, the only changed line is the eclipse two-hand grip (arm_l clearance 0.005 to 0.008 m); strut STRUT_FAILS 37 (previous 38; all robe/constellation, none new), wing 0 fails at every yaw (worst 0.127 m at yaw +45); limb LIMB_TOTAL 5990 (previous 6206: eclipse 808 to 789, idle 544 to 527, run 160 to 130, walk 230 to 191); slide unchanged on eclipse, idle, walk, run; pops identical to the previous bake except constellation 39 to 40 frames over 0.03 m (eclipse worst 0.202 to 0.200; idle and walk 0). Guardian events regenerated (`data/guardian_events/lucia.json`).
+
+In game (`final_fix_5_wing_ingame_stills.jpg`, floor 7, three Lucias turned to different 3/4 yaws): the far wing now shows as a feathered wing beside her head in idle, walk and run, not a pale edge behind the halo; at the eclipse windup the blade is out at shoulder height.
+
+Peaks (ffmpeg ebur128, true peak): phone cut **-1.9 dBTP** (was +0.7), -15.8 LUFS integrated; showcase **-2.3 dBTP** (was -0.3), -15.6 LUFS. The limiter (alimiter at 4x oversampling, ceiling 0.70) runs on the final mix in `phone.py`/`showcase.py`; the phone cut's audio is now AAC 128k (96k overshot the ceiling by about 2 dB).
+
+Re-rendered from the final takes ff_f1z8, ff_f7z12, ff_f7z8, ffshow (every take log 0 SCRIPT ERROR): all 24 `vfx/clips/lucia_<move>_<camera>.mp4`, the phone cut `vfx/lucia_before_after_phone.mp4` (21.1 MB), the showcase `vfx/lucia_showcase.mp4` (16.3 MB) and `vfx/lucia_showcase_contact.jpg`. BEFORE takes are the same LUCIA_FX=0 takes as before. (`vfx/sheets_floor1_zoom8/` are from the previous round.)
+
+Tests: after the effect rebuild the Godot import was re-run (0 errors) and all 15 `effects/VFX_Lucia_*.efkefc` plus `lucia_clips.glb` matched their `.godot/imported` source md5. Groups guardian, vfx, cast_fx, vfx_lucia, joint_lock, held_stow, own_clips_only, skinning, mob_models, clip_events, spring_jumps, *_circle, miniboss, `--retries 0` (t_ff2): **ALL TESTS PASSED** (868 ok), 0 SCRIPT ERROR, 0 Parse Error. (An earlier run, t_ff, failed 3 checks while another worker's Godot shared the machine: the inferno's vents, and Lucia starting her lance one frame after rising; both passed unchanged in t_ff2, and no code was changed in between for them.)
+
+Code (tripo-rigs-lucia 90480bc): `vfx/src/VFX_Lucia_{Starfire,Feather_Burst,Star_Impact,Dive_Impact}.py` with their recipes, efkefc, efk and effects/ copies, both `vfx_manifest.json`, `scripts/combat/lucia_fx.gd`, `tools/character_fit/gmoves_c1.py`, `assets/characters/guardians/lucia/lucia_clips.glb`, `data/guardian_events/lucia.json`. No new assets, so no .import files; no shared code changed.
+
 ## Before / after
 
 Every BEFORE is the same fight with `LUCIA_FX=0` (her old, stock look); every AFTER is the final effects. Same seed, same moves, the sound is the after take's.
 
 - Per move, side by side: `vfx/clips/lucia_<move>_floor1_zoom8.mp4`, `..._floor7_zoom8.mp4`, `..._floor7_zoom12.mp4` (8 moves x 3 cameras).
-- Phone cut, each move before then after on all three cameras: `vfx/lucia_before_after_phone.mp4` (20.5 MB).
-- Showcase (floor 7 zoom 8, hero hidden, the stock pale washes cut): `vfx/lucia_showcase.mp4` (18.3 MB) and its contact sheet `vfx/lucia_showcase_contact.jpg`.
+- Phone cut, each move before then after on all three cameras: `vfx/lucia_before_after_phone.mp4` (21.1 MB).
+- Showcase (floor 7 zoom 8, hero hidden, the stock pale washes cut): `vfx/lucia_showcase.mp4` (16.3 MB) and its contact sheet `vfx/lucia_showcase_contact.jpg`.
 - Final floor-1 zoom-8 strips of every move: `vfx/sheets_floor1_zoom8/`.
 
 ## Sounds
