@@ -1,0 +1,617 @@
+{
+ "_comment": "Request for ElevenLabs takes of The Inquisitor, Guardian of the Confessionals (inquisitor; Depths of Hell, tripo-rigs-inquisitor package on gate B k3r 4b592ca + step 0): 3-4's Guardian, the convent's examiner, a gaunt old priest under a wide hat with a red-hot branding iron in his right fist and a shackle on a chain in his left. Cold, precise, zealous; he does not shout like a brute, he pronounces. Tags kept SHORT (\"[cold, zealous]\"): eleven_v3 reads long stage directions aloud (the Lucia lesson). Prepared only: nothing was sent and no audio was generated. Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, to be applied on import. He has NO recorded efforts (no assets/audio/vox_inquisitor_*) and NO shouts (data/mobs.json minibosses.inquisitor has no \"shouts\"): his clips' grunt/roar/breath/cry moments are silent (data/guardian_sounds.json guardians.inquisitor has empty grunt/roar/breath/cry). He has only voice_inquisitor_bark, voice_death_inquisitor_back and voice_death_wake_inquisitor. Voice: guardian_male, his own voice_fx (data/voice_fx.json voices.inquisitor: pitch 0.95, formant preserved, a high-pass and a short stone-room echo). Shouts: three DIFFERENT short lines per move, one item each (one take, its own file _0, _1, _2).",
+ "voice": "inquisitor",
+ "voice_id": "YJPHo73PtQWfy4O1MX0q",
+ "voice_id_from": "data/voice_cast.json voices.inquisitor = \"=guardian_male\" -> guardian_male",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/YJPHo73PtQWfy4O1MX0q?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.inquisitor",
+  "settings": {
+   "pitch": 0.95,
+   "formant": "preserved",
+   "chain": "highpass=f=120,aecho=0.6:0.35:30|60:0.2|0.12"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'inquisitor'); gen_voices.py calls it for a Guardian)",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.95:formant=preserved,highpass=f=120,aecho=0.6:0.35:30|60:0.2|0.12,loudnorm=I=-19:TP=-2:LRA=11",
+   "ffmpeg": "ffmpeg -y -loglevel error -i tools/voice/raw/<id>.mp3 -af \"rubberband=pitch=0.95:formant=preserved,highpass=f=120,aecho=0.6:0.35:30|60:0.2|0.12,loudnorm=I=-19:TP=-2:LRA=11\" -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k assets/audio/voice_<id>.mp3"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (after picking the best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_inquisitor_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.95:formant=preserved,highpass=f=120,aecho=0.6:0.35:30|60:0.2|0.12",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  }
+ },
+ "after_import": "Shouts: add data/mobs.json minibosses.inquisitor.shouts.<key> (the key is the ability's id as Enemy._shout(a.id) looks it up: \"brand\", \"inquisitor_shackle\", \"iron_chains\", \"inquisitor_heat\", \"inquisitor_confess\", \"inquisitor_splash\", \"inquisitor_verdict\", \"inquisitor_pyre\"; \"enrage\" for MiniBoss's enrage shout) with the three lines so tools/voice/voice_script.py lists ids _0.._2 and marks them recorded; Sfx.say_any() counts voice_<base>_0, _1 ... up to the first missing one, so the numbers must have no gap. The base drops the \"inquisitor_\" prefix: voice_inquisitor_shout_shackle_0, voice_inquisitor_shout_brand_0, voice_inquisitor_shout_iron_chains_0. Efforts: then add \"voice\" to data/guardian_sounds.json guardians.inquisitor kits ([\"light\", \"voice\"]) and drop its empty grunt/roar/breath/cry entries, so his clips' grunt, hit:grunt (hurt), roar, breath (idle), death:grunt and death:breath play his takes. Godot re-import after.",
+ "items": [
+  {
+   "key": "brand",
+   "base": "voice_inquisitor_shout_brand",
+   "kind": "shout",
+   "text": "[cold, zealous] Bear the mark!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_brand_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "brand (the red-hot iron driven forward in a heavy thrust; caught, you are branded: hit 0.75 s)"
+  },
+  {
+   "key": "brand",
+   "base": "voice_inquisitor_shout_brand",
+   "kind": "shout",
+   "text": "[cold, zealous] The iron knows you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_brand_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "brand (the red-hot iron driven forward in a heavy thrust; caught, you are branded: hit 0.75 s)"
+  },
+  {
+   "key": "brand",
+   "base": "voice_inquisitor_shout_brand",
+   "kind": "shout",
+   "text": "[cold, zealous] Burn, and be known!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_brand_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "brand (the red-hot iron driven forward in a heavy thrust; caught, you are branded: hit 0.75 s)"
+  },
+  {
+   "key": "inquisitor_shackle",
+   "base": "voice_inquisitor_shout_shackle",
+   "kind": "shout",
+   "text": "[cold, zealous] Kneel!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_shackle_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_shackle (the shackle flung out on its chain and drawn taut: hit 0.75 s)"
+  },
+  {
+   "key": "inquisitor_shackle",
+   "base": "voice_inquisitor_shout_shackle",
+   "kind": "shout",
+   "text": "[cold, zealous] You are bound!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_shackle_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_shackle (the shackle flung out on its chain and drawn taut: hit 0.75 s)"
+  },
+  {
+   "key": "inquisitor_shackle",
+   "base": "voice_inquisitor_shout_shackle",
+   "kind": "shout",
+   "text": "[cold, zealous] No one leaves my court!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_shackle_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_shackle (the shackle flung out on its chain and drawn taut: hit 0.75 s)"
+  },
+  {
+   "key": "iron_chains",
+   "base": "voice_inquisitor_shout_iron_chains",
+   "kind": "shout",
+   "text": "[cold, zealous] Chains for the guilty!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_iron_chains_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "iron_chains (the chains rise out of the floor round you: cast 0.35 s, hit 0.92 s)"
+  },
+  {
+   "key": "iron_chains",
+   "base": "voice_inquisitor_shout_iron_chains",
+   "kind": "shout",
+   "text": "[cold, zealous] Be still, sinner.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_iron_chains_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "iron_chains (the chains rise out of the floor round you: cast 0.35 s, hit 0.92 s)"
+  },
+  {
+   "key": "iron_chains",
+   "base": "voice_inquisitor_shout_iron_chains",
+   "kind": "shout",
+   "text": "[cold, zealous] Bound, as you deserve!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_iron_chains_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "iron_chains (the chains rise out of the floor round you: cast 0.35 s, hit 0.92 s)"
+  },
+  {
+   "key": "inquisitor_heat",
+   "base": "voice_inquisitor_shout_heat",
+   "kind": "shout",
+   "text": "[cold, zealous] Feel how it glows.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_heat_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_heat (the iron raised before his face and stoked, three pulses of heat: 0.92 / 1.22 / 1.50 s)"
+  },
+  {
+   "key": "inquisitor_heat",
+   "base": "voice_inquisitor_shout_heat",
+   "kind": "shout",
+   "text": "[cold, zealous] The fire is patient.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_heat_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_heat (the iron raised before his face and stoked, three pulses of heat: 0.92 / 1.22 / 1.50 s)"
+  },
+  {
+   "key": "inquisitor_heat",
+   "base": "voice_inquisitor_shout_heat",
+   "kind": "shout",
+   "text": "[cold, zealous] Hotter. Always hotter.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_heat_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_heat (the iron raised before his face and stoked, three pulses of heat: 0.92 / 1.22 / 1.50 s)"
+  },
+  {
+   "key": "inquisitor_confess",
+   "base": "voice_inquisitor_shout_confess",
+   "kind": "shout",
+   "text": "[cold, zealous] Confess!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_confess_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_confess (he steps in and thrusts the iron at a kneeling sinner: cast 0.42 s, hit 1.10 s)"
+  },
+  {
+   "key": "inquisitor_confess",
+   "base": "voice_inquisitor_shout_confess",
+   "kind": "shout",
+   "text": "[cold, zealous] Speak your sins!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_confess_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_confess (he steps in and thrusts the iron at a kneeling sinner: cast 0.42 s, hit 1.10 s)"
+  },
+  {
+   "key": "inquisitor_confess",
+   "base": "voice_inquisitor_shout_confess",
+   "kind": "shout",
+   "text": "[cold, zealous] Say it. Say it!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_confess_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_confess (he steps in and thrusts the iron at a kneeling sinner: cast 0.42 s, hit 1.10 s)"
+  },
+  {
+   "key": "inquisitor_splash",
+   "base": "voice_inquisitor_shout_splash",
+   "kind": "shout",
+   "text": "[cold, zealous] Be cleansed!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_splash_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_splash (holy water flung off the iron, out wide and back: 0.83 / 1.17 s)"
+  },
+  {
+   "key": "inquisitor_splash",
+   "base": "voice_inquisitor_shout_splash",
+   "kind": "shout",
+   "text": "[cold, zealous] Holy water, for the damned!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_splash_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_splash (holy water flung off the iron, out wide and back: 0.83 / 1.17 s)"
+  },
+  {
+   "key": "inquisitor_splash",
+   "base": "voice_inquisitor_shout_splash",
+   "kind": "shout",
+   "text": "[cold, zealous] Wash... and burn!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_splash_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_splash (holy water flung off the iron, out wide and back: 0.83 / 1.17 s)"
+  },
+  {
+   "key": "inquisitor_verdict",
+   "base": "voice_inquisitor_shout_verdict",
+   "kind": "shout",
+   "text": "[cold, zealous] Guilty!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_verdict_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_verdict, enraged (the iron raised two-handed like a gavel, slammed down at his foot: 1.10 s)"
+  },
+  {
+   "key": "inquisitor_verdict",
+   "base": "voice_inquisitor_shout_verdict",
+   "kind": "shout",
+   "text": "[cold, zealous] The verdict is given!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_verdict_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_verdict, enraged (the iron raised two-handed like a gavel, slammed down at his foot: 1.10 s)"
+  },
+  {
+   "key": "inquisitor_verdict",
+   "base": "voice_inquisitor_shout_verdict",
+   "kind": "shout",
+   "text": "[cold, zealous] Guilty. All of you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_verdict_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_verdict, enraged (the iron raised two-handed like a gavel, slammed down at his foot: 1.10 s)"
+  },
+  {
+   "key": "inquisitor_pyre",
+   "base": "voice_inquisitor_shout_pyre",
+   "kind": "shout",
+   "text": "[cold, zealous] To the pyre!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_pyre_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_pyre, enraged (the iron raised overhead, the shackle whirled, the floor takes fire: cast 0.38 s, hit 1.00 s)"
+  },
+  {
+   "key": "inquisitor_pyre",
+   "base": "voice_inquisitor_shout_pyre",
+   "kind": "shout",
+   "text": "[cold, zealous] Let the fire judge you!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_pyre_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_pyre, enraged (the iron raised overhead, the shackle whirled, the floor takes fire: cast 0.38 s, hit 1.00 s)"
+  },
+  {
+   "key": "inquisitor_pyre",
+   "base": "voice_inquisitor_shout_pyre",
+   "kind": "shout",
+   "text": "[cold, zealous] Burn, heretic!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_pyre_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "inquisitor_pyre, enraged (the iron raised overhead, the shackle whirled, the floor takes fire: cast 0.38 s, hit 1.00 s)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_inquisitor_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, zealous] Enough mercy.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_enrage_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_inquisitor_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, zealous] The court has heard enough!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_enrage_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "enrage",
+   "base": "voice_inquisitor_shout_enrage",
+   "kind": "shout",
+   "text": "[cold, zealous] Then you choose the fire.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_inquisitor_shout_enrage_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "his enrage (MiniBoss._shout('enrage'), after the roar)"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_inquisitor_grunt",
+   "kind": "effort",
+   "text": "[cold, effort] Hnh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at brand 0.75 s, shackle 0.75 s, verdict 1.10 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_inquisitor_grunt",
+   "kind": "effort",
+   "text": "[cold, straining] Hhah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at brand 0.75 s, shackle 0.75 s, verdict 1.10 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_inquisitor_grunt",
+   "kind": "effort",
+   "text": "[cold, zealous] Hrrh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at brand 0.75 s, shackle 0.75 s, verdict 1.10 s"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_inquisitor_grunt",
+   "kind": "effort",
+   "text": "[cold, heavy] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_grunt_4.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "grunt at brand 0.75 s, shackle 0.75 s, verdict 1.10 s"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_inquisitor_hurt",
+   "kind": "effort",
+   "text": "[cold, pained] Agh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "inquisitor_hit (hit:grunt at 0.03 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_inquisitor_hurt",
+   "kind": "effort",
+   "text": "[old, hurt] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "inquisitor_hit (hit:grunt at 0.03 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_inquisitor_hurt",
+   "kind": "effort",
+   "text": "[cold, winded] Uhh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_hurt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.8
+   ],
+   "level_db": -17,
+   "used_by": "inquisitor_hit (hit:grunt at 0.03 s)"
+  },
+  {
+   "key": "roar",
+   "base": "vox_inquisitor_roar",
+   "kind": "effort",
+   "text": "[zealous, furious] HERETIC!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at inquisitor_roar 0.97 s"
+  },
+  {
+   "key": "roar",
+   "base": "vox_inquisitor_roar",
+   "kind": "effort",
+   "text": "[old, roaring] RRAAAAAGH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_roar_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.9,
+    2.6
+   ],
+   "level_db": -14,
+   "used_by": "roar at inquisitor_roar 0.97 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_inquisitor_breath",
+   "kind": "effort",
+   "text": "[cold, slow breath] Hhhhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.63 / 2.23 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_inquisitor_breath",
+   "kind": "effort",
+   "text": "[old, breathing] Hmmhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -26,
+   "used_by": "breath at idle 0.63 / 2.23 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_inquisitor_death",
+   "kind": "effort",
+   "text": "[dying, zealous] Aaagh... forgive... no...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "inquisitor_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "death",
+   "base": "vox_inquisitor_death",
+   "kind": "effort",
+   "text": "[old, choking] Nnngh... aaahh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_death_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -16,
+   "used_by": "inquisitor_death cry (death:grunt) at 0.15 s"
+  },
+  {
+   "key": "last_breath",
+   "base": "vox_inquisitor_last_breath",
+   "kind": "effort",
+   "text": "[last breath, fading] Hhhaaahhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_inquisitor_last_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.7,
+    2.2
+   ],
+   "level_db": -22,
+   "used_by": "inquisitor_death (death:breath, end of the death)"
+  }
+ ],
+ "totals": {
+  "takes": 41,
+  "characters": 1254
+ },
+ "gaps": {
+  "_comment": "What inquisitor lacks, against data/guardian_sounds.json and data/guardian_events/inquisitor.json (k3r + step 0). Foley is built from the existing library (package README); this file asks only for the voice.",
+  "voice": "everything: no vox_inquisitor_* efforts and no shouts in mobs.json (only voice_inquisitor_bark, voice_death_inquisitor_back, voice_death_wake_inquisitor).",
+  "foley": "see the package README (builds guardian-gifs round2/inquisitor_ownrig/pkg/README.md, 'Sounds')."
+ }
+}
