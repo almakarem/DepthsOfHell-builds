@@ -1,0 +1,232 @@
+{
+ "wing|yaw+0": {
+  "max_len": 0.109,
+  "over": [],
+  "pose": "zz_combined__both_fwd_90"
+ },
+ "hair|yaw+0": {
+  "max_len": 0.0,
+  "over": []
+ },
+ "robe|yaw+0": {
+  "max_len": 0.051,
+  "over": [],
+  "pose": "zz_gait__run__left_thigh_30_knee_90__passing_"
+ },
+ "wing|yaw+45": {
+  "max_len": 0.139,
+  "over": [],
+  "pose": "zz_gait__run__left_thigh_30_knee_90__passing_"
+ },
+ "hair|yaw+45": {
+  "max_len": 0.0,
+  "over": []
+ },
+ "robe|yaw+45": {
+  "max_len": 0.115,
+  "over": [],
+  "pose": "zz_gait__walk_passing__right_knee_40"
+ },
+ "wing|yaw-45": {
+  "max_len": 0.212,
+  "over": [],
+  "pose": "zz_combined__twist___reach"
+ },
+ "hair|yaw-45": {
+  "max_len": 0.005,
+  "over": [],
+  "pose": "zz_combined__twist___reach"
+ },
+ "robe|yaw-45": {
+  "max_len": 0.074,
+  "over": [],
+  "pose": "zz_gait__walk_passing__left_knee_40"
+ },
+ "wing|yaw+70": {
+  "max_len": 0.257,
+  "over": [
+   [
+    "zz_gait__run__left_thigh_30_knee_90__passing_",
+    0.254
+   ],
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.257
+   ],
+   [
+    "zz_gait__run__right_thigh_30_knee_90__passing_",
+    0.257
+   ]
+  ],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "hair|yaw+70": {
+  "max_len": 0.005,
+  "over": [],
+  "pose": "zz_weapon__idle__sword_ready"
+ },
+ "robe|yaw+70": {
+  "max_len": 0.145,
+  "over": [],
+  "pose": "zz_gait__run__right_thigh_30_knee_90__passing_"
+ },
+ "wing|yaw-70": {
+  "max_len": 0.257,
+  "over": [
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.257
+   ],
+   [
+    "zz_gait__run__left_thigh_30_knee_90__passing_",
+    0.257
+   ],
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.257
+   ],
+   [
+    "zz_gait__run__right_thigh_30_knee_90__passing_",
+    0.257
+   ],
+   [
+    "zz_weapon__run_passing_L__sword_ready",
+    0.257
+   ]
+  ],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ },
+ "hair|yaw-70": {
+  "max_len": 0.0,
+  "over": []
+ },
+ "robe|yaw-70": {
+  "max_len": 0.156,
+  "over": [],
+  "pose": "zz_gait__run__left_thigh_30_knee_90__passing_"
+ },
+ "wing|yaw+90": {
+  "max_len": 0.305,
+  "over": [
+   [
+    "zz_combined__both_fwd_90",
+    0.252
+   ],
+   [
+    "zz_combined__both_out_90",
+    0.255
+   ],
+   [
+    "zz_combined__both_overhead",
+    0.255
+   ],
+   [
+    "zz_combined__both_up_and_in__never_keyed__clip_rule_3_",
+    0.254
+   ],
+   [
+    "zz_combined__elbows_140_hanging__never_keyed__clip_rules_1_2_",
+    0.254
+   ],
+   [
+    "zz_combined__squat__past_his_hip_cap_35_",
+    0.305
+   ],
+   [
+    "zz_gait__run__left_leg_fwd_45_knee_60",
+    0.275
+   ],
+   [
+    "zz_gait__run__left_thigh_30_knee_90__passing_",
+    0.265
+   ],
+   [
+    "zz_gait__walk_contact__left_leg_fwd_25",
+    0.279
+   ],
+   [
+    "zz_weapon__idle__sword_ready",
+    0.252
+   ],
+   [
+    "zz_weapon__run_passing_L__sword_ready",
+    0.263
+   ],
+   [
+    "zz_weapon__walk_contact_L__sword_ready",
+    0.279
+   ]
+  ],
+  "pose": "zz_combined__squat__past_his_hip_cap_35_"
+ },
+ "hair|yaw+90": {
+  "max_len": 0.005,
+  "over": [],
+  "pose": "zz_combined__elbows_140_hanging__never_keyed__clip_rules_1_2_"
+ },
+ "robe|yaw+90": {
+  "max_len": 0.119,
+  "over": [],
+  "pose": "zz_gait__run__right_leg_fwd_45_knee_60"
+ },
+ "wing|yaw-90": {
+  "max_len": 0.303,
+  "over": [
+   [
+    "zz_combined__both_fwd_90",
+    0.266
+   ],
+   [
+    "zz_combined__both_out_90",
+    0.266
+   ],
+   [
+    "zz_combined__both_overhead",
+    0.266
+   ],
+   [
+    "zz_combined__both_up_and_in__never_keyed__clip_rule_3_",
+    0.266
+   ],
+   [
+    "zz_combined__elbows_140_hanging__never_keyed__clip_rules_1_2_",
+    0.266
+   ],
+   [
+    "zz_combined__squat__past_his_hip_cap_35_",
+    0.303
+   ],
+   [
+    "zz_gait__run__right_leg_fwd_45_knee_60",
+    0.265
+   ],
+   [
+    "zz_gait__run__right_thigh_30_knee_90__passing_",
+    0.274
+   ],
+   [
+    "zz_gait__walk_contact__right_leg_fwd_25",
+    0.279
+   ],
+   [
+    "zz_weapon__idle__sword_ready",
+    0.266
+   ],
+   [
+    "zz_weapon__walk_contact_R__sword_ready",
+    0.279
+   ]
+  ],
+  "pose": "zz_combined__squat__past_his_hip_cap_35_"
+ },
+ "hair|yaw-90": {
+  "max_len": 0.005,
+  "over": [],
+  "pose": "zz_combined__both_fwd_90"
+ },
+ "robe|yaw-90": {
+  "max_len": 0.135,
+  "over": [],
+  "pose": "zz_gait__run__left_leg_fwd_45_knee_60"
+ }
+}
