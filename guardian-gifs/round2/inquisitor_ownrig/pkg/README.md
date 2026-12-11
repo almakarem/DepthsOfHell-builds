@@ -13,7 +13,41 @@ Branch `tripo-rigs-inquisitor` (on the gate-B rig 4b592ca). Everything below was
 - `sheets/<move>.jpg`: before | after frame strips (z8) of the final take, the ones the self-review saw.
 - `voice_vs_gorger_spectrum.png`: his voice against the Gorger's (same cast voice).
 
-Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191; follow-up 5 9d41c03 (bake k3x); follow-up 6 7301dd1 (bake k4a).
+Code: `tripo-rigs-inquisitor` 6f3684b (on 4b592ca): bake k3u, voice, foley, InquisitorFx + 9 effects, tests; follow-up 643c6e3; follow-up 2 580d191; follow-up 5 9d41c03 (bake k3x); follow-up 6 7301dd1 (bake k4a); follow-up 7 3a0395f (effects and trims; ba/phone/showcase from n19, heat ba n18, sc17).
+
+## Follow-up 7 (polish: effects and trims only, no clip changes)
+Bake k4a unchanged; take n19 (floor 12 seed 52 refectory, z8); showcase sc17 (sc14's flags: hero hidden, zoom 10,
+focus_weight 0.75, clear 1, after 3.4). Game commit 3a0395f.
+1. **Brand, the iron to its mark** (`InquisitorFx.iron_glow`, `_brand_streak`): from the wind-up (the cone warning's
+   time) to the hit the iron's head glows red-hot: a soft halo (0.42 m) and a hot face (0.17 m), ember orange-amber,
+   never white, drawn as a child of the iron's own mesh at its head (pulled 0.24 m toward the camera, in front of the
+   head's block: in n18 the block hid the glow's heart). Additive, unshaded, depth-tested; no light, nothing on his
+   body. It cools over 0.3 s at the hit. At the hit a short fire streak (grows 0.07 s, holds 0.08, burns out 0.2)
+   runs from the iron's head to the branded hero's body, with a dozen embers riding it and scattering at the mark
+   (on a miss: along the thrust to the floor, at most 3 m). `fu7/brand_iron_glow_n19.jpg` (ba 0.4-0.95 s),
+   `fu7/brand_streak_n19.jpg` (ba 1.0-1.2 s).
+2. **Brand hairlines**: the thin near-white streaks rising off the hero over his hat (ba 1.03-1.15 s) were the sparks'
+   hot tier (spark_burst's white streak tips, warmed only to #ffe2aa). That tier is dropped from VFX_Inquisitor_Brand;
+   the rest of the sparks are ember orange, fly 0.6-1.6 m (was 1.6-4.4) and fall harder. Depth-tested as before.
+   The heat's drips take ember tips too.
+3. **Heat embers past the walls**: the Effekseer ember swirl is gone from VFX_Inquisitor_Heat (no per-particle clip
+   there); `InquisitorFx.heat_embers` lays 36 embers off the iron's head, each killed when a wall stands between it
+   and the iron, or when, as the camera sees it, it draws neither over a wall nor over floor on his side of the walls
+   (the dark beyond the wall cap). Soot rises less. `fu7/heat_embers_n19.jpg`, `fu7/heat_embers_n18.jpg`.
+4. **ba tails**: every window now ends 0.2 s before the next move's log line (was 0.05), and ba.py reads each side
+   only to its OWN end before holding its last frame (it read both for the longer side's length, so the shorter side
+   ran into its regroup: confess's 3 frames). Proof: `fu7/reframe_margins_n19.txt` finds the re-frame (frame jump)
+   after every window in n19 and b1: all 8 moves end 0.133 s before it (>= 0.1). The LAST frame of every ba file
+   and of the phone cut (and of each of its 16 parts): `fu7/last_frame_every_ba.jpg`, `fu7/last_frame_phone.jpg`,
+   `fu7/last_frame_every_phone_part.jpg`, `fu7/last_frame_check.txt`: each is still the move's own framing.
+   The heat ba clip comes from n18 (same heat code; n19's heat had no voice line, peak -9 dB); every other from n19.
+5. Refreshed: all 8 `ba/` clips (b1 | n19), the phone cut (b1 / n19), the showcase + contact sheet (sc17; death frames
+   by death_pick mid 1.5 / ground 2.5 s, land 1.9 s, take end 3.42 s). True peaks (`fu7/peaks.txt`): ba brand -1.7,
+   shackle -2.0, chains -2.0, heat -1.9, confess -1.6, splash -1.7, verdict -1.8, pyre -3.2; phone -1.7; showcase -1.7 dBTP.
+6. Godot import 0 errors; md5 effects/ = vfx/effects = imported source for all 9; parse check inquisitor_fx.gd and
+   inquisitor.gd 0 Parse Error; vfx_inquisitor ok 15 fail 0 (new: iron glow on the iron at its head, streak from the
+   head to the mark, embers, glow cooled at the hit, no spark streaks, own heat embers, ember over the void killed),
+   --retries 0; 0 SCRIPT ERROR (tests, n19, sc17).
 
 ## Follow-up 6 (verdict only: a deliberate two-handed strike into the floor)
 Bake k4a; take n16 (floor 12 seed 52 refectory, z8); showcase sc14 (sc13's flags). Game commit 7301dd1.
