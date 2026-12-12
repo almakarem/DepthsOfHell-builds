@@ -35,7 +35,10 @@ Game 36ccd7b on tripo-rigs-abbess. Her splash and vespers clips are re-keyed (ba
   (`tune5_retakes/recut/showcase_corpse_s22_vs_r1s_38.4-39.6s.jpg`, top s22, bottom r1s).
   - The showcase sheet is re-made from r1s.
 - The phone cut and the other ba clips are unchanged.
-- Peaks: ba splash -1.7, ba vespers -1.9, showcase -1.7 dBTP.
+- **ba splash re-framed:** re-filmed as takes r3b and r3a with the same staging plus `--focus_up=1.3`, which moves the
+  camera centre about 1 m up-screen. The whole water fan, from the crook to the hero, is now inside the frame at the
+  strike (`tune5_retakes/recut/ba_splash_strike_1.1-1.3s.jpg`). Its peak is -5.3 dBTP.
+- Peaks: ba vespers -1.9, showcase -1.7 dBTP.
 
 ### 1. Flood target disc (flood about +0.5 to +2.2)
 - **Cause:** her flood warnings were stock `Telegraph` circles. In its subtle mode the shader draws a feathered fill and
