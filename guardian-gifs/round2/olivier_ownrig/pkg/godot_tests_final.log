@@ -1,5 +1,5 @@
 
-=== run_job tf_f17 try 1 Sat Dec 12 18:24:48 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,pan_springs,skinning,mob_models,guardian_death_props,own_clips_only,clip_events,spring_jumps,vfx_olivier']
+=== run_job tf_f19 try 1 Sun Dec 13 01:01:10 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,pan_springs,skinning,mob_models,guardian_death_props,own_clips_only,clip_events,spring_jumps,vfx_olivier']
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 skinning
@@ -147,7 +147,7 @@ Olivier's Balance: its pans swing on their chains
   ok   a turn of his body swings them (0.074 m against 0.016 m standing)
   ok   the sweep plays the pans' own keys (held_olivier_sweep)
   ok   the sweep flings the pans (0.85 m of swing)
-  ok   the hook whips a pan out and hauls it back (0.70 m)
+  ok   the hook whips a pan out and hauls it back (0.69 m)
 Fitted bodies play only clips keyed on them
   ok   lazarus: knows which clips are its own
   ok   lazarus: no stock clip gets through ()
@@ -436,8 +436,19 @@ Guardians: what drops from their hands at death lies on the floor
   ok   ravus: the ravus_sabre lies beside the body for good (1.37 m off, lowest 0.050 -> 0.050)
   ok   ravus: the ravus_sabre lies down, not stood up (top 0.07 m over the floor, 0.04 in the clip's units)
   ok   ravus: the ravus_sabre lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
+  ok   olivier: its hands' things are watched for a fall
+  ok   olivier: alive, what it holds stays where the clip puts it
+  ok   olivier: the olivier_balance lies beside the body for good (2.50 m off, lowest -0.172 -> -0.172)
+  ok   olivier: the olivier_balance lies down, not stood up (top 0.37 m over the floor, 0.21 in the clip's units)
+    (olivier: Balance as drawn: length 3.95, lowest 0.050, top 0.195, raw-frame top 0.418; spread (3.228059, 58.30344, 96.32555) flat true thin (-0.000641, 0.999985, -0.005525))
+  ok   olivier: the Balance lies flat on the floor as drawn (pole tilt 0.0 deg, top 0.14 m over the floor, lowest 0.050)
+    (olivier: Balance top 0.145 over the floor, crossbar tilt 0.1 deg, pans 0.012..0.081 over it)
+  ok   olivier: the Balance lies flat, crossbar level, pans down on the floor beside it (top 0.14 m, crossbar tilt 0 deg, pans' lowest 0.012, highest 0.081 over the floor)
+  ok   olivier: the olivier_ledger lies beside the body for good (1.55 m off, lowest 0.050 -> 0.050)
+  ok   olivier: the olivier_ledger lies down, not stood up (top 0.24 m over the floor, 0.14 in the clip's units)
+  ok   olivier: the olivier_ledger lies flat on its face (tilt 0 deg, lowest 0.050, floor 0.05)
   ok   lazarus: his shield hangs from handslot.l
-  ok   a shield stood on its rim (face 0 deg off upright) is laid flat (stood: face normal up -0.00; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
+  ok   a shield stood on its rim (face 0 deg off upright) is laid flat (stood: face normal up 0.00; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
   ok   a shield stood on its rim (face 25 deg off upright) is laid flat (stood: face normal up 0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
   ok   a shield stood on its rim (face -25 deg off upright) is laid flat (stood: face normal up -0.42; laid: tilt 0.1 deg, lowest 0.050, top 0.39 m, floor 0.05)
 Spring chains: a position jump (teleport, regroup, knockback) is not swing
@@ -454,7 +465,7 @@ vfx olivier
   ok   Olivier: every move has his own look (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_interest", "olivier_ledger", "olivier_tithe", "olivier_judgement"])
   ok   Olivier: his warnings are dark brass patches (alpha <= 0.45, not bright)
   ok   Olivier: he spawns as Olivier and every move (and his phase) plays his own clip
-  ok   Olivier: both pans are found on his Balance ([0.72196888923645, 0.69732236862183] m from his hand)
+  ok   Olivier: both pans are found on his Balance ([0.7219717502594, 0.69732040166855] m from his hand)
   ok   Olivier: his ledger hand is found
   ok   Olivier: his ink and his coin fan face his aim at 0/90/180/270 ([])
   ok   Olivier: the coins start at the pan that casts
@@ -464,13 +475,24 @@ vfx olivier
   ok   Olivier: his floor patches stop at the walls (0 vertices past a wall)
   ok   Olivier: the Judgement's brass weight is seen at the hit (full size, 0.70 m tall, in the air) and lands on its circle (seen true, landed true)
   ok   Olivier: the Tithe's ink lash reaches the hero (tip 0.00 m from his chest)
-  ok   Olivier: the Tithe pulls the hero's coins and a crystal back toward his pan (10/11 closer)
+ERROR: The object does not have any 'meta' values with the key 'tw'.
+   at: get_meta (core/object/object.cpp:1053)
+   GDScript backtrace (most recent call first):
+       [0] _test_vfx_olivier (res://tests/run_tests.gd:22682)
+  olivier tithe loot: 10/10 judged closer, time_scale 1.00
+  ok   Olivier: the Tithe pulls the hero's coins and a crystal back toward his pan (10/10 judged coins closer along their own flight, of 11)
   ok   Olivier: the cream is laid by his own per-texel mask on robe and wings only (base material the same: true; skin and trim texels not creamed: 8/8, failing []; robe/wing texels creamed 6/6; skin untouched by the trim gold: true; trim texels kept gold 3/4; no whole-body tint: true)
   ok   Olivier: his face skin and hair are warmed by the mask's B (skin 4/4, hair 3/3) to a warm pale skin and silver-cream (red > green > blue, blue held down, never lavender; the cream muted, not near white: [])
-  ok   Olivier: his brass is tarnished brass, not lemon (body (0.62, 0.4, 0.12, 1.0), shaded side (0.17, 0.075, 0.02, 1.0))
+  ok   Olivier: his brass is tarnished brass, not lemon (body (0.62, 0.38, 0.11, 1.0), shaded side (0.19, 0.068, 0.018, 1.0))
   ok   Olivier: his ink blots are wet translucent soft-edged ink (4 blots, 0 hard) gone within 0.35 s (0 left)
   ok   Olivier: the Hook's contact is on the hero only (9 sparks on him, 0 floor-star pieces)
-  ok   Olivier: the slam's flash core is gold, not near white (opaque gold, no additive blades summing to white: 0 hot of 9)
+  ok   Olivier: the slam's flash core is gold, not near white (opaque gold, no additive blades summing to white: 0 hot of 10)
+  ok   Olivier: the Ledger flick's ink starts at his quill's nib and goes out to his right (0.75 m out), never across his head or face (21 points, bad [])
+  ok   Olivier: his ink lashes are translucent wet ink (alpha 0.42, lit glossy), not an opaque black ribbon
+  ok   Olivier: an impact is brass-lipped ink cracks (6, all soft: true, brass lips 6) and dust (16), no flat starburst (0 spike pieces)
+  ok   Olivier: every Judgement weight lands >= 1.2 m from him (24 circles with the hero at his side; too near: []) and its shaded side is warm copper-brown, not olive (mid (0.44, 0.2, 0.055, 1.0), dark (0.19, 0.068, 0.018, 1.0))
+  ok   Olivier: the Sweep's trail is a thin brass streak (0.44 m tall incl. its rise), a darker edge, fading (fade 0.05 at 0.36 s)
+  ok   Olivier: his coins are tarnished brass like the weights (shaded, worn radial face, soft glint), no flat unshaded discs
   olivier olivier_coins: state chase, fired { "gather": 1, "coins": 1, "lands": 1 }
   olivier olivier_slam: state chase, fired { "gather": 1, "slam": 1, "lands": 1 }
   olivier olivier_sweep: state chase, fired { "lands": 2, "sweep": 2 }

@@ -131,6 +131,98 @@ Final take f17 + showcase s14 (floor 12, seed 52, refectory, z8). Clips, phone c
 - Independent review (fresh subagent, whole-clip strips every 0.05 s, hit sheets, showcase contact, tint strip; checklist incl. elbows): r1 FAIL (2 HIGH: weights read as olive/yellow bells, black impact crack starbursts ~1 s) -> fixed; r2 PASS (no HIGH). MED left: coins still flat lemon discs, ledger-flick/tithe strand an opaque black ribbon (brief, no floor ink), slam star hard-edged, weights a touch mustard at z8. review_fix2/.
 - Peaks: all <= -1.6 dBTP (peaks.txt).
 
+## Fix round 3 (coordinator, 2026-12-13) - NOT READY (clip-level review HIGHs open)
+Final take f19 (game 07c57e05) + showcase s16 (floor 12, seed 52, refectory, z8). Clips, phone cut, showcase + contact sheet and sheets were re-cut. Hit sheets are in `crops/fix3/hs19_*.jpg (round-1 review take: hs18_*.jpg)`; per-hit 2x2 grids are `crops/fix3/*_grid.jpg`.
+
+### Clip fixes k34-k37 (installed before this round; game d0e4d6b8)
+Crops are in `gateB/part7/` (k34 at its root, then `k35/`, `k36/`, `k37/`).
+- **k34/k34b: the Balance is always held.**
+  - Ledger and tithe stow it in the left fist (handslot.l, the right hold mirrored).
+  - The right fists are closed. Ledger Lines writes in the air before his right breast, and the wing stays down.
+- **k35: the Balance lies flat at death.**
+  - DroppedProps `_rigid_verts` plus PropClipSync `_lie_down`. Top 0.145 m, tilt 0.1 deg, pans 0.012-0.081 m.
+  - `guardian_death_props` checks top <= 0.2, tilt < 20 and the pans on the floor.
+- **k36: the slam is beside him with his face clear.**
+  - The fists turn about the grip point. Screen-clear at yaw 0/-45, and at yaw 45 from 0.43 s.
+  - 3D clearance: head 25.9 cm, wings 32 cm.
+- **k37: the ledger book is clear of the Balance.**
+  - The open book is mounted on his outer side.
+  - The slam was re-timed: handslot.r pop 0.156 -> 0.118.
+- **k37 gates (W/k37.gates.txt, copied to `gateB/part7/k38_tithe/gates_k37_full.txt`):**
+  - olgate past-cap 0 in every clip; FLOOR_TOTAL 0.
+  - strut4: planks 0 (hair 0, robe 0); wing-tip fails 1584 (the accepted rest-pose wing tips, as k30-k36).
+  - limb 2922 (k33 2924); silhouettes: no pair over 0.9 IoU.
+  - Pops: tithe hand.l 0.133, slam handslot.r 0.118, ledger 0.103.
+
+### Tithe leftover (this round)
+- **Closed-ledger swap 0.78 -> 0.86** (mob_models). SNAP_FRAC and the "book" event moved with it to 0.86 / 1.55 s.
+- **Result:** the Balance through the closed ledger went from **994 faces @ f89 to 0** (prop_gate, tithe).
+  - The clips and the Balance are byte-identical to k37 (only mob_models changed), so the other gates stand.
+  - Diff and numbers: `gateB/part7/k38_tithe/prop_gate_tithe.txt`.
+- **Pan damping in tithe was tried and rejected.** x2.0 gave forearm 292, open ledger 757; x3.5 gave forearm 548, open ledger 806.
+- **Still in prop_gate, sub-visible:**
+  - Balance through arm_l: 56 @ f72.
+  - Balance through its own forearm: 416 @ f101.
+  - ledger_open through the stowed Balance's pans: 683 @ f52.
+  - Crops at clip_shots size 5 (closer than z8) at 0.87 / 1.20 / 1.68 s, yaw 0 and 45: `gateB/part7/k38_tithe/tithe_s5.jpg` (size 8: `tithe_s8.jpg`). No crossing reads, so they are left as accepted minor.
+
+### VFX (scripts/combat/olivier_fx.gd, olivier_brass.gdshader, new olivier_trail.gdshader, olivier.gd)
+- **(a) Ledger flick ink.**
+  - Starts at the quill's nib and is routed through a point 0.55 m out to his right at hand height (his right is the side his quill hand is on), then on toward the foe.
+  - It is never higher than his hand and never crosses his head (test: 0.75 m out, all points >= 0.4 m from the head bone).
+- **(b) Impacts.**
+  - The flat lemon starburst of floor blades is gone.
+  - In its place: ink cracks with a dark-brass lip on both sides, feathered to nothing at the edge (vertex alpha), gone in 0.45 s.
+  - Plus a 3D dusty brass-stone puff rising and fading (0.2 s), gold sparks, and 16 dust motes in brass-toward-stone.
+- **(c) Judgement.**
+  - Every circle (where it hurts and where its weight lands) is pushed out to at least 2.0 m from him (`Olivier._clear_of_me`, turned off walls). This also applies to Compound Interest.
+  - Brass shader: a three-stop ramp dark -> copper-brown mid (0.44/0.20/0.055, hue 23) -> gold, so the shade never passes through a low-value yellow.
+- **(d) Sweep.** A thin streak (radius 0.012-0.05 m, was 0.025-0.13).
+  - New olivier_trail.gdshader: a brass middle with a dark umber edge toward the silhouette, the tail see-through, faded to 0 over 0.3 s.
+- **(e) Coins.** The weights' brass shader with a worn radial face: darker to the rim, a tarnished ring and a broad soft glint (shine 0.35, hi 0.78/0.52/0.28). A flat coin no longer fills with one highlight.
+- **(f) Ink lashes (flick and tithe).** Translucent wet ink (alpha 0.42, a lit glossy blue-black), not an opaque unshaded black ribbon.
+- **(g) Slam contact.** No hard-edged star; the soft puff, sparks and cracks described in (b).
+- **(h) Tithe coin-pull test.**
+  - Each seized coin is judged along its OWN flight (from where it was torn off to the pan it flies to) once it has flown 0.3 s on its own tween clock. A coin already freed has finished.
+  - The check runs 0.58 s after the Tithe. The old check sampled at 0.38 s against one pan point while he moved (6/11 in one full run). Now: 10/10 judged closer.
+- **New vfx_olivier checks:**
+  - (a) flick from the nib, out to his right, clear of his head;
+  - lashes translucent;
+  - (b) impact: brass-lipped soft cracks plus dust, no flat spike pieces;
+  - (c) 24 judgement circles with the hero at his side, all >= 1.2 m, and the shade warm;
+  - (d) sweep: trail shader, thin, darker edge, faded;
+  - (e) coins: brass shader, radial, soft glint.
+- All pieces are real 3D, depth-tested, wall-cut (FloorClip / reach rays). No Light3D, no emission, nothing on him, no white rings, no cyan.
+
+### Independent review (fresh subagent; review_fix3/: brief, review_r1.md, frame pulls x/; whole-clip strips every 0.05 s for every move plus the showcase death, hs18 hit sheets, showcase contact, tint strip; review_fix3/)
+- **r1 (take f18): FAIL, 4 HIGH and 10 MED.**
+- **Fixed this round (the VFX MEDs):**
+  - ink lashes read opaque black (alpha 0.62 -> 0.42, blue-black wet);
+  - sweep flat yellow (darker gold, wider dark edge);
+  - slam small lemon flash and weak dust (dusty brass-stone puff, 16 motes);
+  - coins bright yellow with lemon glints (darker coin brass, soft glint);
+  - weights falling close to his robe (landings >= 2.0 m).
+- **Passes:**
+  - Death: the Balance and ledger lie flat.
+  - Tint warm.
+  - Weights land away with warm shaded sides.
+  - No lemon starburst; no white, cyan or olive.
+  - Elbows: no pop or inversion.
+- **No r2 yet**: the open HIGHs are clip-level; a re-review is due after a clip round.
+- **OPEN: clip-level HIGHs, not VFX, which need a clip round and a coordinator decision.** Each was checked against the frames (review_fix3/x/):
+  1. **Judgement 0.5-2.4 s:** the Balance is in his right hand (mob_models handslot.r), but his raised right arm is hidden behind the spread wings, so at z8 the Balance reads as standing by itself. Hook 1.1-1.4 s is the same (MED).
+  2. **Ledger flick, whole clip:**
+     - The Balance is stowed in the left fist at the waist (k34b).
+     - The open book is mounted 0.45 m outboard of that fist (k37, to clear the pole), so it reads as floating by an open-looking left hand.
+     - The pole reads as standing in front of him.
+  3. **Compound Interest 1.0-1.6 s (seen from behind):** the crossbar and chains drape across his head and shoulder on screen.
+  4. **Third-arm read:** an upper wing seen edge-on rises over his head like a raised arm. Ledger (whole clip), tithe 0.4 / 1.2-1.6 s, coin spray 0.95-1.7 s, sweep 0.85-1.0 s.
+  - **MEDs left with them:** open hands on the pole at the hook blow (0.92-1.0 s) and sweep (0.85 / 1.55 s); the quill hand open and the quill not reading at z8 in the flick.
+
+### Tests and peaks
+- Tests: his 11 groups (guardian_tripo, joint_lock, held_stow, pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps, vfx_olivier), run_job --retries 0, on the final code: ALL TESTS PASSED, 471 ok, 0 fail, 0 Parse/SCRIPT errors, 0 lambda prints; clean import (0 errors). godot_tests_final.log.
+- Peaks: all <= -1.7 dBTP (phone -1.9, showcase -1.8, clips -1.7..-2.5; peaks.txt). Strut on final: clips are k37 byte-identical -> k37 strut4 (planks 0).
+
 ## Shared DroppedProps check (k36, 2026-12-12)
 k35 changed shared code: `scripts/world/dropped_props.gd` (a skinned prop's shape and floor contact come from its non-`spring_` vertices only) and `scripts/world/mob_models.gd` (PropClipSync `_lie_down` for the dead Balance's pans). This checks that no other Guardian's dropped props moved.
 
