@@ -1,0 +1,137 @@
+pair IoU of the flat silhouettes (props included), per view ['yaw 0', 'yaw 45', 'yaw -45', 'yaw 90', 'yaw -90']; min = the view that tells them apart best
+0.849 (max 0.883) idle f0 ~ walk f20 | 0.87 0.85 0.88 0.86 0.86
+0.678 (max 0.816) hit react f8 ~ stagger f30 | 0.82 0.71 0.75 0.68 0.68
+0.624 (max 0.719) turn f25 ~ stagger f30 | 0.69 0.67 0.72 0.62 0.68
+0.623 (max 0.677) idle f0 ~ stagger f30 | 0.67 0.65 0.68 0.66 0.62
+0.621 (max 0.692) walk f20 ~ stagger f30 | 0.66 0.62 0.69 0.69 0.63
+0.615 (max 0.695) walk f20 ~ hit react f8 | 0.69 0.62 0.66 0.63 0.62
+0.613 (max 0.714) idle f0 ~ hit react f8 | 0.71 0.64 0.67 0.61 0.63
+0.601 (max 0.706) walk f20 ~ turn f25 | 0.71 0.70 0.67 0.60 0.63
+0.600 (max 0.664) hit react f8 ~ phase f64 | 0.66 0.60 0.61 0.60 0.63
+0.599 (max 0.716) glide f30 ~ phase f64 | 0.68 0.60 0.72 0.68 0.65
+0.595 (max 0.723) idle f0 ~ turn f25 | 0.72 0.72 0.68 0.59 0.65
+0.592 (max 0.626) idle f0 ~ ledger flick f56 | 0.63 0.62 0.62 0.62 0.59
+0.589 (max 0.680) stagger f30 ~ phase f64 | 0.68 0.59 0.63 0.61 0.62
+0.584 (max 0.627) idle f0 ~ coins f49 | 0.63 0.59 0.61 0.58 0.60
+0.579 (max 0.678) glide f30 ~ stagger f30 | 0.68 0.60 0.63 0.58 0.65
+0.576 (max 0.658) interest f72 ~ judgement f81 | 0.62 0.58 0.66 0.58 0.60
+0.572 (max 0.708) hit react f8 ~ coins f49 | 0.71 0.61 0.61 0.60 0.57
+0.570 (max 0.748) turn f25 ~ hit react f8 | 0.72 0.64 0.75 0.57 0.63
+0.570 (max 0.626) hook f43 ~ phase f64 | 0.63 0.58 0.58 0.62 0.57
+0.567 (max 0.641) idle f0 ~ glide f30 | 0.61 0.57 0.62 0.64 0.64
+0.566 (max 0.592) stagger f30 ~ interest f72 | 0.59 0.57 0.59 0.59 0.57
+0.564 (max 0.611) walk f20 ~ coins f49 | 0.61 0.56 0.60 0.58 0.57
+0.561 (max 0.666) turn f25 ~ sweep beat2 f79 | 0.67 0.56 0.65 0.61 0.58
+0.561 (max 0.699) glide f30 ~ coins f49 | 0.70 0.56 0.64 0.56 0.61
+0.560 (max 0.651) idle f0 ~ phase f64 | 0.57 0.56 0.58 0.64 0.65
+0.559 (max 0.698) hook f43 ~ tithe point f45 | 0.70 0.59 0.65 0.65 0.56
+0.558 (max 0.661) walk f20 ~ glide f30 | 0.61 0.56 0.63 0.63 0.66
+0.557 (max 0.655) coins f49 ~ phase f64 | 0.64 0.56 0.66 0.60 0.60
+0.556 (max 0.594) glide f30 ~ turn f25 | 0.59 0.56 0.58 0.56 0.57
+0.549 (max 0.599) turn f25 ~ phase f64 | 0.60 0.55 0.59 0.56 0.57
+0.546 (max 0.608) walk f20 ~ ledger flick f56 | 0.60 0.58 0.60 0.61 0.55
+0.543 (max 0.666) glide f30 ~ judgement f81 | 0.64 0.54 0.61 0.57 0.67
+0.543 (max 0.738) stagger f30 ~ sweep beat2 f79 | 0.68 0.54 0.74 0.55 0.55
+0.542 (max 0.587) turn f25 ~ interest f72 | 0.56 0.54 0.59 0.54 0.57
+0.542 (max 0.630) glide f30 ~ hit react f8 | 0.63 0.54 0.57 0.55 0.61
+0.540 (max 0.593) slam f55 ~ phase f64 | 0.58 0.54 0.54 0.59 0.56
+0.539 (max 0.631) hook f43 ~ coins f49 | 0.58 0.57 0.57 0.63 0.54
+0.539 (max 0.635) sweep beat1 f43 ~ hook f43 | 0.63 0.56 0.62 0.60 0.54
+0.538 (max 0.614) hit react f8 ~ interest f72 | 0.61 0.54 0.59 0.54 0.55
+0.536 (max 0.611) ledger flick f56 ~ phase f64 | 0.61 0.56 0.61 0.59 0.54
+0.532 (max 0.592) idle f0 ~ sweep beat1 f43 | 0.59 0.57 0.58 0.56 0.53
+0.530 (max 0.727) stagger f30 ~ coins f49 | 0.73 0.61 0.64 0.57 0.53
+0.528 (max 0.635) walk f20 ~ phase f64 | 0.54 0.53 0.56 0.63 0.62
+0.527 (max 0.747) coins f49 ~ ledger flick f56 | 0.75 0.60 0.61 0.56 0.53
+0.525 (max 0.623) hit react f8 ~ sweep beat1 f43 | 0.62 0.59 0.54 0.53 0.53
+0.525 (max 0.653) turn f25 ~ ledger flick f56 | 0.65 0.65 0.61 0.60 0.52
+0.522 (max 0.665) idle f0 ~ judgement f81 | 0.59 0.53 0.67 0.52 0.59
+0.522 (max 0.625) glide f30 ~ ledger flick f56 | 0.62 0.55 0.59 0.56 0.52
+0.521 (max 0.568) slam f55 ~ coins f49 | 0.57 0.54 0.52 0.55 0.56
+0.521 (max 0.585) sweep beat1 f43 ~ ledger flick f56 | 0.58 0.53 0.56 0.53 0.52
+0.520 (max 0.635) sweep beat1 f43 ~ phase f64 | 0.63 0.64 0.52 0.59 0.60
+0.520 (max 0.610) idle f0 ~ tithe point f45 | 0.56 0.52 0.56 0.61 0.55
+0.517 (max 0.636) idle f0 ~ interest f72 | 0.60 0.52 0.64 0.54 0.64
+0.516 (max 0.584) glide f30 ~ sweep beat1 f43 | 0.58 0.55 0.52 0.58 0.55
+0.516 (max 0.616) interest f72 ~ ledger flick f56 | 0.62 0.52 0.57 0.53 0.60
+0.515 (max 0.620) ledger flick f56 ~ tithe point f45 | 0.61 0.54 0.60 0.62 0.51
+0.515 (max 0.690) hit react f8 ~ ledger flick f56 | 0.69 0.61 0.60 0.56 0.51
+0.514 (max 0.675) hit react f8 ~ sweep beat2 f79 | 0.67 0.51 0.67 0.52 0.56
+0.513 (max 0.637) hit react f8 ~ tithe point f45 | 0.64 0.53 0.51 0.52 0.56
+0.512 (max 0.596) idle f0 ~ hook f43 | 0.53 0.51 0.59 0.60 0.55
+0.508 (max 0.607) hit react f8 ~ slam f55 | 0.57 0.51 0.52 0.55 0.61
+0.508 (max 0.586) glide f30 ~ slam f55 | 0.51 0.51 0.51 0.55 0.59
+0.508 (max 0.563) walk f20 ~ sweep beat1 f43 | 0.56 0.54 0.55 0.56 0.51
+0.507 (max 0.537) turn f25 ~ sweep beat1 f43 | 0.54 0.52 0.54 0.52 0.51
+0.507 (max 0.655) walk f20 ~ judgement f81 | 0.57 0.51 0.66 0.51 0.58
+0.506 (max 0.675) sweep beat1 f43 ~ tithe point f45 | 0.66 0.51 0.67 0.63 0.62
+0.506 (max 0.644) hit react f8 ~ hook f43 | 0.64 0.52 0.57 0.56 0.51
+0.504 (max 0.637) judgement f81 ~ phase f64 | 0.63 0.50 0.57 0.55 0.64
+0.503 (max 0.692) stagger f30 ~ ledger flick f56 | 0.69 0.65 0.61 0.59 0.50
+0.503 (max 0.561) turn f25 ~ tithe point f45 | 0.56 0.50 0.51 0.55 0.52
+0.503 (max 0.637) turn f25 ~ coins f49 | 0.64 0.56 0.60 0.51 0.50
+0.498 (max 0.611) stagger f30 ~ sweep beat1 f43 | 0.61 0.58 0.53 0.52 0.50
+0.497 (max 0.610) sweep beat1 f43 ~ coins f49 | 0.61 0.55 0.52 0.50 0.56
+0.497 (max 0.594) stagger f30 ~ tithe point f45 | 0.59 0.50 0.50 0.52 0.52
+0.496 (max 0.676) stagger f30 ~ judgement f81 | 0.67 0.59 0.68 0.50 0.61
+0.495 (max 0.593) walk f20 ~ hook f43 | 0.52 0.50 0.57 0.59 0.52
+0.494 (max 0.674) hook f43 ~ ledger flick f56 | 0.62 0.52 0.67 0.58 0.49
+0.493 (max 0.521) sweep beat1 f43 ~ sweep beat2 f79 | 0.49 0.50 0.51 0.52 0.52
+0.492 (max 0.621) walk f20 ~ interest f72 | 0.58 0.49 0.62 0.54 0.60
+0.491 (max 0.654) sweep beat2 f79 ~ coins f49 | 0.65 0.49 0.65 0.55 0.57
+0.490 (max 0.604) tithe point f45 ~ phase f64 | 0.60 0.54 0.49 0.58 0.57
+0.490 (max 0.587) stagger f30 ~ slam f55 | 0.57 0.49 0.54 0.59 0.56
+0.489 (max 0.584) glide f30 ~ hook f43 | 0.54 0.49 0.55 0.58 0.49
+0.487 (max 0.611) sweep beat2 f79 ~ phase f64 | 0.61 0.49 0.61 0.52 0.54
+0.487 (max 0.596) walk f20 ~ tithe point f45 | 0.55 0.49 0.53 0.60 0.52
+0.486 (max 0.644) sweep beat2 f79 ~ ledger flick f56 | 0.64 0.52 0.55 0.51 0.49
+0.483 (max 0.553) slam f55 ~ hook f43 | 0.55 0.49 0.52 0.50 0.48
+0.483 (max 0.612) idle f0 ~ sweep beat2 f79 | 0.61 0.49 0.60 0.48 0.56
+0.482 (max 0.602) walk f20 ~ sweep beat2 f79 | 0.60 0.48 0.60 0.48 0.55
+0.480 (max 0.546) sweep beat1 f43 ~ slam f55 | 0.55 0.53 0.51 0.48 0.48
+0.478 (max 0.549) slam f55 ~ ledger flick f56 | 0.54 0.48 0.50 0.55 0.53
+0.475 (max 0.582) coins f49 ~ interest f72 | 0.58 0.47 0.52 0.48 0.51
+0.474 (max 0.558) coins f49 ~ tithe point f45 | 0.56 0.47 0.47 0.52 0.50
+0.467 (max 0.606) judgement f81 ~ ledger flick f56 | 0.61 0.55 0.60 0.47 0.50
+0.462 (max 0.586) coins f49 ~ judgement f81 | 0.59 0.52 0.58 0.46 0.54
+0.460 (max 0.556) turn f25 ~ hook f43 | 0.55 0.52 0.56 0.53 0.46
+0.458 (max 0.550) sweep beat2 f79 ~ interest f72 | 0.55 0.46 0.54 0.47 0.52
+0.458 (max 0.574) hook f43 ~ judgement f81 | 0.57 0.46 0.57 0.47 0.47
+0.457 (max 0.589) slam f55 ~ judgement f81 | 0.47 0.46 0.46 0.47 0.59
+0.456 (max 0.575) sweep beat1 f43 ~ interest f72 | 0.56 0.46 0.57 0.47 0.52
+0.456 (max 0.682) hit react f8 ~ judgement f81 | 0.68 0.58 0.65 0.46 0.57
+0.449 (max 0.592) idle f0 ~ slam f55 | 0.49 0.45 0.48 0.57 0.59
+0.448 (max 0.637) turn f25 ~ judgement f81 | 0.57 0.52 0.64 0.45 0.53
+0.447 (max 0.616) judgement f81 ~ tithe point f45 | 0.62 0.47 0.56 0.45 0.46
+0.447 (max 0.610) sweep beat1 f43 ~ judgement f81 | 0.61 0.55 0.58 0.45 0.49
+0.442 (max 0.580) stagger f30 ~ hook f43 | 0.58 0.49 0.56 0.55 0.44
+0.442 (max 0.589) glide f30 ~ tithe point f45 | 0.54 0.44 0.47 0.59 0.50
+0.441 (max 0.521) sweep beat2 f79 ~ hook f43 | 0.52 0.44 0.52 0.52 0.51
+0.439 (max 0.597) glide f30 ~ sweep beat2 f79 | 0.60 0.44 0.57 0.48 0.56
+0.433 (max 0.554) sweep beat2 f79 ~ slam f55 | 0.53 0.43 0.53 0.48 0.55
+0.431 (max 0.522) slam f55 ~ tithe point f45 | 0.50 0.49 0.43 0.52 0.48
+0.429 (max 0.566) glide f30 ~ interest f72 | 0.53 0.43 0.50 0.50 0.57
+0.423 (max 0.593) sweep beat2 f79 ~ judgement f81 | 0.53 0.44 0.59 0.42 0.52
+0.422 (max 0.574) walk f20 ~ slam f55 | 0.48 0.42 0.49 0.57 0.57
+0.418 (max 0.508) sweep beat2 f79 ~ tithe point f45 | 0.51 0.42 0.45 0.49 0.45
+0.416 (max 0.564) turn f25 ~ slam f55 | 0.51 0.42 0.52 0.53 0.56
+0.406 (max 0.562) interest f72 ~ tithe point f45 | 0.56 0.41 0.55 0.49 0.54
+0.405 (max 0.547) interest f72 ~ phase f64 | 0.49 0.40 0.47 0.49 0.55
+0.378 (max 0.529) hook f43 ~ interest f72 | 0.49 0.38 0.53 0.49 0.46
+0.373 (max 0.518) slam f55 ~ interest f72 | 0.41 0.37 0.40 0.44 0.52
+0.302 (max 0.431) slam f55 ~ death f150 | 0.36 0.43 0.35 0.30 0.33
+0.294 (max 0.405) stagger f30 ~ death f150 | 0.29 0.36 0.41 0.30 0.33
+0.290 (max 0.391) hit react f8 ~ death f150 | 0.30 0.39 0.36 0.29 0.31
+0.274 (max 0.354) idle f0 ~ death f150 | 0.29 0.35 0.33 0.27 0.32
+0.274 (max 0.347) walk f20 ~ death f150 | 0.29 0.33 0.35 0.27 0.33
+0.273 (max 0.396) phase f64 ~ death f150 | 0.35 0.40 0.36 0.27 0.31
+0.271 (max 0.355) turn f25 ~ death f150 | 0.32 0.35 0.36 0.27 0.30
+0.261 (max 0.348) glide f30 ~ death f150 | 0.29 0.35 0.35 0.26 0.33
+0.251 (max 0.362) coins f49 ~ death f150 | 0.32 0.36 0.36 0.25 0.27
+0.246 (max 0.394) sweep beat1 f43 ~ death f150 | 0.33 0.39 0.33 0.25 0.31
+0.245 (max 0.368) judgement f81 ~ death f150 | 0.25 0.37 0.31 0.25 0.27
+0.244 (max 0.371) ledger flick f56 ~ death f150 | 0.28 0.37 0.34 0.26 0.24
+0.244 (max 0.423) sweep beat2 f79 ~ death f150 | 0.31 0.33 0.42 0.24 0.29
+0.241 (max 0.365) hook f43 ~ death f150 | 0.32 0.36 0.33 0.24 0.30
+0.238 (max 0.316) interest f72 ~ death f150 | 0.24 0.32 0.28 0.29 0.29
+0.232 (max 0.384) tithe point f45 ~ death f150 | 0.30 0.38 0.29 0.23 0.30

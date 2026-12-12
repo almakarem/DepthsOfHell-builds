@@ -1,3 +1,32 @@
+# Olivier gate B part 6: final bake k33 (supersedes k31 below)
+
+Game: branch tripo-rigs-olivier, commit c405ccc9 (clips, Balance, generated `olivier_own` in gmoves_c1.py, pan_swing.py). Gates: gates_k33.txt; pans: pan_swing_k33.txt.
+
+## Slam: the left fist ON the pole (part6/)
+- **Why k32 looked like a regression.** k32's arm and pole are identical to k31 (bone-by-bone compare: only the fingers differ). The left palm was already 12-21 cm off the pole over f40-100 in k31. k31's open fingers reached toward the pole; k32 closed them into a fist, which pulled the tips back. Its head figure of 4.6 cm came from the pan simulation: pan a swung over the skull. The pose was not the cause.
+- **Root cause.** The clip keys no hand translation, but fist_on and aim_prop leave one, up to 15 cm. two_l measured "on the pole" on a hand that never plays there. This is the same issue part 5 fixed for the right hand.
+- **Fix (two_l):**
+  - both hands are placed as they play, with the translation zeroed and the arm re-solved;
+  - where his range or reach ends, the grip slides along the pole, searching from last frame's grip point with a cost on jumps;
+  - through the strike, the pole is turned up to 25 degrees in the right fist toward his reach;
+  - the fist closes only where the hand is on the pole;
+  - despike windows inside the hold set the fist back on the pole.
+- **Played result.** The left slot sits 0-1.3 cm from the pole axis over f14-96. Before, it was 12-21 cm off over f40-100.
+- Crops: part6/slam_left_hand_k31_vs_k33.jpg (left k31 f30-75, right k33 f24-90; z8, game pitch, left-hand close-up) and part6/slam_left_hand_k33_z8_closeup.jpg.
+
+| no-regression check | k31 | k32 | k33 |
+|---|---|---|---|
+| robe (prop_gate skirt_legs): slam / sweep / stagger / phase | 0/0/0/0 | 0/0/0/0 | **0/0/0/0** |
+| head clearance slam (olgate, rule 8 cm), under8 all clips | 22.5 cm, 0 | 4.6 cm, 5 fr | **17.6 cm, 0** |
+| floor (FLOOR_TOTAL) | 0 | 0 | **0** |
+| pops max (all clips; rule < 0.15) | 0.145 sweep | 0.145 sweep | **0.145 sweep**; slam hand.l 0.087, slot.r 0.129 |
+| strut4 planks | 0 | 0 | **0** (wingtip criterion fails as before) |
+| silhouette IoU > 0.85 | 0 | 0 | **0**; ledger flick vs idle **0.592** (max view 0.626; k31 0.701) |
+| slam past-cap frames | 2 (arm_across.l) | 2 | **0** |
+| Balance through hand_l (slam faces) | 468 @ f20 | 788 @ f21 | 629 @ f16: the fingers wrap the pole for 85 frames now (was ~30) |
+
+Godot (k33 installed, --retries 0): the 10 gate-B groups (guardian_tripo, joint_lock, held_stow, pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps) plus vfx_olivier gave **ALL TESTS PASSED**, 0 SCRIPT/Parse errors, and a clean import (godot_tests_k33.log). The 9 "Lambda capture freed" engine prints at the end came from OlivierFx._life. That lambda is now bound to the node (game 7957d78d).
+
 # Olivier (Guardian, Balance + ledger), gate B: final bake k31
 
 Game: branch tripo-rigs-olivier, commit 6ef0f97c. It holds:

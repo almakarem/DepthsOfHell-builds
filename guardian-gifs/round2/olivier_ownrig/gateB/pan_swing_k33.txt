@@ -1,0 +1,33 @@
+PANS coins      frames 103  a: swing max  55.2 rms 15.3  b: swing max  49.0 rms 12.7  len_err 0.0000 floor 1.167
+PUSHES coins [('mesh', 110)]
+PANS death      frames 181  a: swing max  75.0 rms 15.5  b: swing max  75.0 rms 15.6  len_err 0.0000 floor 0.038
+PUSHES death [('pole', 1972), ('mesh', 24)]
+PANS glide      frames  67  a: swing max  18.0 rms  5.2  b: swing max  19.9 rms  5.2  len_err 0.0000 floor 1.233
+PUSHES glide [('mesh', 43)]
+PANS hit        frames  31  a: swing max  75.0 rms 20.2  b: swing max  24.8 rms  7.1  len_err 0.0000 floor 1.353
+PUSHES hit [('mesh', 121), ('pole', 62)]
+PANS hook       frames 109  a: swing max  75.0 rms 22.3  b: swing max  75.0 rms 25.8  len_err 0.0000 floor 1.086
+PUSHES hook [('mesh', 850), ('pole', 421)]
+PANS idle       frames 216  a: swing max   3.6 rms  0.8  b: swing max  22.0 rms  3.1  len_err 0.0000 floor 1.359
+PUSHES idle [('mesh', 341)]
+PANS interest   frames 145  a: swing max  75.0 rms 21.0  b: swing max  75.0 rms 22.3  len_err 0.0000 floor 1.303
+PUSHES interest [('mesh', 1265), ('pole', 218)]
+PANS judgement  frames 193  a: swing max  45.0 rms  7.3  b: swing max  45.0 rms 11.5  len_err 0.0000 floor 1.354
+PUSHES judgement [('mesh', 975), ('pole', 218)]
+PANS ledger     frames 157  a: swing max  37.3 rms 11.2  b: swing max   0.0 rms  0.0  len_err 0.0000 floor 1.337
+PUSHES ledger [('mesh', 2306)]
+PANS phase      frames 145  a: swing max  27.4 rms  6.7  b: swing max  11.1 rms  3.2  len_err 0.0000 floor 1.226
+PUSHES phase [('mesh', 102)]
+PANS slam       frames 121  a: swing max  75.0 rms 20.1  b: swing max  75.0 rms 20.8  len_err 0.0000 floor 0.206
+PUSHES slam [('pole', 273), ('mesh', 202)]
+PANS stagger    frames  97  a: swing max  35.0 rms  7.8  b: swing max  35.0 rms  9.4  len_err 0.0000 floor 1.088
+PUSHES stagger [('mesh', 409), ('pole', 219)]
+PANS sweep      frames 121  a: swing max  75.0 rms 20.8  b: swing max  75.0 rms 23.5  len_err 0.0000 floor 0.820
+PUSHES sweep [('mesh', 242), ('pole', 22)]
+PANS tithe      frames 109  a: swing max  43.9 rms  8.2  b: swing max  13.0 rms  3.7  len_err 0.0000 floor 1.342
+PUSHES tithe [('mesh', 2557)]
+PANS turn       frames  55  a: swing max  19.5 rms  6.3  b: swing max  32.7 rms  9.6  len_err 0.0000 floor 1.354
+PUSHES turn [('mesh', 68), ('pole', 38)]
+PANS walk       frames  90  a: swing max   6.0 rms  1.8  b: swing max  16.9 rms  4.6  len_err 0.0000 floor 1.358
+PUSHES walk [('mesh', 153)]
+PANS written C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/olivier_b/k33/balance.glb ['held_olivier_coins', 'held_olivier_death', 'held_olivier_glide', 'held_olivier_hit', 'held_olivier_hook', 'held_olivier_idle', 'held_olivier_interest', 'held_olivier_judgement', 'held_olivier_ledger', 'held_olivier_phase', 'held_olivier_slam', 'held_olivier_stagger', 'held_olivier_sweep', 'held_olivier_tithe', 'held_olivier_turn', 'held_olivier_walk']
