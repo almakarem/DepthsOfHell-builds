@@ -30,7 +30,10 @@ The game commit is 6cf194f on tripo-rigs-abbess. Only her spawn path changed; th
 - **ba bell:** re-filmed as takes u2b (before: 6644946 clips and data, `ABBESS_FX=0`) and u2a (after), with the same
   linger. Its sheet is `sheets/convent_bell.jpg`; the before row shows the old pale flash at +1.2 s
   (`tune5_retakes/summon_fix/ba_bell_before_after_1.2-2.0s.jpg`).
-- The phone cut and the other ba clips are unchanged. The phone cut's bell still shows the old flash.
+- **Phone cut:** re-cut with only its bell section swapped to u2b (before) and u2a (after); every other move is still
+  b1z8 vs f18. The after bell has no flash (`tune5_retakes/summon_fix/phone_bell_after_10.15-11.75s.jpg`). New contact
+  sheet `abbess_phone_sheet.jpg` (two frames per part). Peak -2.0 dBTP.
+- The other ba clips are unchanged.
 - Peaks: ba bell -1.6, showcase -1.7 dBTP. Tests: her 14 groups plus vfx_abbess ALL PASSED (670 checks, --retries 0), 0 Parse/SCRIPT ERROR; import clean, md5 14/14.
 
 ## Tune 5 (after the coordinator's final re-check)
