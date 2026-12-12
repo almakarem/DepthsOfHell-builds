@@ -1,52 +1,80 @@
-# Olivier gate B, bake k19: NOT READY (round-2 review flags fixed, prop_gate and strut still open)
+# Olivier (Guardian, Balance + ledger), gate B: final bake k31
 
-Branch tripo-rigs-olivier (DoH_rigs_ol), commit 6f07f5d. Not merged.
-Commits this round: 6128c64 (WIP k12, swinging pans), 0f9d182 (k16), a5b039d (k17), 6f07f5d (k19, final).
+Game: branch tripo-rigs-olivier, commit 6ef0f97c. It holds:
+- `assets/characters/guardians/olivier/olivier_clips.glb`, the 16 clips at 60 fps;
+- `assets/models/guardian_weapons/olivier_balance.glb`, the Balance with its swinging pans (`held_<clip>` actions from pan_swing.py);
+- the generated `olivier_own` maker in tools/character_fit/gmoves_c1.py;
+- pan_swing.py and prop_gate.py.
 
-## Clips (60 fps)
-idle 3.6 s loop, walk 1.5 loop, glide 1.1, turn 0.9, hit 0.5, stagger 1.6, sweep 2.0 (beats at 0.36 and 0.66), slam 2.0 (0.46), hook 1.8 (0.4), coins 1.7 (0.48), interest 2.4 (0.5), judgement 3.2 (0.42, held until 0.86), ledger 2.6 (flicks at 0.36, 0.56 and 0.76), tithe 1.8 (point 0.42, snap 0.7), phase 2.4 (0.44), death 3.0.
+The clips are not wired into gameplay.
 
-## Round-2 review flags
-- **Death (fixed).** Root cause: the skinned Balance glb carries the importer's 1 m bone-shape Icosphere, and held_pts() counted it as part of the prop. That put the fallen Balance's floor target 1.17 m up, and it also skewed the held-prop tip clearance. Now only the skinned mesh counts. The Balance now falls at 0.03-0.17 and lies at (-1.45, 0.15), head back and out behind his right side, clear of where he folds. It bounces twice (the clatter), and the pans settle flat at 0.11-0.17. The ledger drops at 0.20-0.38.
-- **Slam, both hands (fixed by the numbers, still slightly open in close-ups).** The open hand was his left, which drifted 10-60 cm off the pole between keys. A new per-frame pass, two_l, sets the left fist on the pole at the point nearest his left shoulder. In the windup and recovery it turns the pole toward his reach when needed, and it backs off toward the keyed arm before going past a cap. The windup pole is also nearer his centre (sl_rx -0.16). Measured (W/gprobe.py): the left fingertips are 2-4 cm from the pole axis over f18-42 and f54-102, the same as the right fist, and both curl symmetrically to the full grip. At the edges of the window (f6, f48, f108) the hand is still 9-28 cm off. In the up_game close-up the left fingers still read a little open.
-- **Stowed Balance (fixed).** The stow is now hips pos [-0.82, 0.5, 0.0], rot [8, 90, 0]: it leans in at his right hip with its foot on the floor (the reviewer confirmed this on k16).
-- **Interest chains (fixed).** The arm is held further out (ci_u, ci_tl 0.4) and arm_clear was added. Balance-to-head clearance went from 0.7 cm to 17.7 cm. The pans hang, with a stronger sway.
-- **Judgement (fixed).** The pans sway (two periods), with the swing capped at 45 deg. The ledger stays in its cradle the whole clip, so the end pop and the pale-side flip are gone. Raising it out of the cradle put it into his face (k17 head 0.000).
-- **Stagger (fixed).** The pan swing is capped at 35 deg in this clip, so no pan rides up near the top of the pole (checked at f6-18).
-- **Phase (fixed).** The Balance is aimed upright with foot_set during the stamp. The ledger stays cradled, which also removes the pale-side flip.
-- **Lookalikes (improved).** Tithe point: turn -24, lean 12, wider wings. Hook thrust: lunge 19. Silhouette IoU went from 0.61 to 0.57 for ledger vs tithe, 0.58 to 0.54 for sweep vs hook, and 0.565 to 0.543 for hook vs coins.
+## What changed in part 5 (k30 -> k31)
+- **Root cause of the Balance in his robe.** aim_prop turned hand.r about the grip, which left a translation of up to 9 cm on hand.r. The clips never key that translation; they key only rotations there. So legs_clear measured a pose that was not the one played and read the pole as clear. It now drops that translation before it measures and after each turn (hand_true). Its robe volume also reads each 5 cm band from the vertices within 2 bands, because the robe's big faces span several bands.
+- **Slam.** The left fist is further forward (sd_ly -0.85), which takes the pole off his left thigh.
+- **Hook.** The way home gets a solved in-between at 0.93: the Balance leans out and is spun 45 degrees, where before the wrist was slerped. The pans are also damped harder once he is hauled home (pan_swing PS_HK_T 0.7, PS_HK_D 4).
 
-## Gates on k19 (gates_k19.txt; every frame)
-- **olgate.** Head clearance is 8 cm or more for every prop in every clip (under8 0 everywhere). The smallest is hook at 8.3 cm. Past-cap frames:
-  - ledger arm_in.r: 18 frames at 31-32 deg against a cap of 30 (the writing arm);
-  - slam arm_across.l: 2 frames;
-  - every other clip: 0.
-- **Knee and hip.** Knee max 58 (cap 60). Hip forward max 35 (cap 35).
-- **Floor.** FLOOR_TOTAL 0 (prop_gate).
-- **Silhouettes.** No pair is above 0.85. The top attack pair is idle vs ledger flick at 0.695. Idle vs walk is 0.837 (the locomotion pair). The keys tool's own most-alike pair is 0.845.
-- **Godot.** Import is clean. All 10 groups (guardian_tripo, joint_lock, held_stow, pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps) PASSED with --retries 0: 423 ok, 0 Parse Error, 0 SCRIPT ERROR (godot_tests_k19.log). The Godot keyframe stills are from k17 (godot_keyframes_k17.jpg). k19 differs from k17 only in the judgement and phase ledger and the ledger turn.
-- **OPEN: prop_gate THROUGH is not 0.**
-  - Balance through his own forearm (the bell sleeve round the fist): 50-780 faces in coins, hit, hook (782), interest, judgement, phase, slam, stagger, sweep and death. This is the older open item 1.
-  - Balance through skirt_legs: slam 617 @56, sweep 552 @81, phase 252, stagger 145.
-  - Slam Balance through hand_l and arm_l: the second fist round the pole, 671 and 316 faces.
-  - Death ledger through skirt_legs: 1586 @36, while it is still falling from the cradle.
-  - Ledger open book through the writing arm: 693 faces. Through his own forearm: 684 faces. Quill through its own sleeve: 190-310 faces.
-  - Hair lock and forearm: 4-5 faces.
-  - Glide, turn and walk are clean.
-- **OPEN: strut (wing tool from Lucia).** 5597 poses over 0.25 m, max 0.59 m. The tool was not tuned for four wings, and this was not looked into.
-- **OPEN: limb.** arm_l against the trunk is about 5 cm in every cradle frame. That is the cradle arm against his chest, by design. wing against head is about 2 cm.
-- **OPEN: pops.** The hand or handslot jumps 0.3 m per frame on the strike frames of slam, stagger and phase, and death shows 0.14-0.17 m at f124. Not reviewed.
-- **Slide.** Glide's right foot slides 18 cm (it is a dash), and death has small slides.
+## Gates (every frame; before = k30, after = k31). Full logs: gates_k31.txt, gates_k30_before.txt
+| gate | k30 | k31 |
+|---|---|---|
+| Balance through robe/legs (prop_gate skirt_legs faces): sweep | 248 @ f85 (k28 435 @ f83) | **0** |
+| stagger | 0 (k28 88 @ f47) | **0** |
+| slam | 57 @ f59, 3 frames (k28 66 @ f58) | **0** |
+| hook: Balance in own sleeve (own_forearm faces) | 972 @ f98 (k28 1202 @ f97) | 628 @ f101, not visible at z8 (residuals_3) |
+| head clearance (olgate, rule 8 cm) | under8 0 | under8 0; sweep min 43 cm (k30 9.6), hook 14.6 cm |
+| floor (FLOOR_TOTAL) | 0 | 0 |
+| past-cap (olgate) | slam arm_across.l 2 frames | slam arm_across.l 2 frames (f18-20, 1-5 deg; documented, not nudged) |
+| pops: max hand per frame (rule < 0.15 m) | slam 0.124 | slam 0.107, hook 0.103, death 0.103; hips max 0.065 (death f130) |
+| death ledger vs legs | 0 | 0 |
+| phase skirt | 0 | 0 |
+| strut4 planks/rods | 0 | 0 (all 1572 fails are wing-primary tip runs, see below) |
+| silhouettes: top pair IoU (flag > 0.85) | 0.849 | 0.849 (idle f0 ~ walk f20); keys: most alike 0.847, none > 0.9 |
+| limb (pair,frame) | 2878 | 2873. This is the rest pose's own overlaps (arm_l>trunk 5 cm, wing>head 2 cm), present in every clip from f0 |
+| foot slide | walk 3.8 cm (loop stride), attacks <= 0.2 cm, slam r 7.1 cm (planted step) | unchanged |
+| pan_swing (pan_swing_k31.txt) | | chain length error 0.0000 in every clip; pans never under the floor |
+| Godot 4.7.2 import + 10 groups* | 423 ok | **423 ok, ALL TESTS PASSED, 0 SCRIPT ERROR / Parse Error** (godot_tests_k31.log) |
 
-## Known limits
-- Tithe and phase cannot swap the open ledger for the closed one mid-clip; that needs a timed swap when it is wired.
-- In the game, DroppedProps does the death drop (the handslot positions are stripped by own_clips). The Blender data now lands the Balance too.
-- The pans are on chain springs (pan_swing.py keys per clip plus hero_springs "pan"). pan_swing must be re-run after every bake.
+\*guardian_tripo, joint_lock, held_stow, pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps. Run with glock and --retries 0.
 
-Evidence:
-- cs/ (every 6 frames, z12 / z8 / up_game)
-- silhouettes.jpg and siliou.txt
-- check_judgement_death_stagger_k17.jpg
-- godot_keyframes_k17.jpg
-- gates_k19.txt
-- godot_tests_k19.log
+### Strut
+strut4 shows 0 real planks or rods in every wing set, hair and robe. All 1572 fails are feather-tip runs on the wing primaries:
+- lower wings: 1540, max 0.337 (judgement f54, sweep f36);
+- upper wings: 32.
+
+The lower-wing primaries run 0.317 even in idle. Gate A accepted those long primaries, so this is the rig's own feather length, not a pose fault.
+
+## Residuals (accepted; each has a game-camera zoom-8 crop in residuals/)
+The independent reviewer judged every row "NO: not visible at zoom 8".
+
+| clip / frame | what prop_gate measures (faces crossing) | crop |
+|---|---|---|
+| ledger f13 / f0 / f124 | open book through the writing arm 705; book over own left cuff 684; quill in own cuff 190 | residuals_1 |
+| tithe f61 (also f0 like ledger) | quill in own cuff 310 | residuals_1 |
+| slam f20 / f28 / f8 | two-handed grip: pole in left hand 468, left cuff 226, own cuff 329 | residuals_1 |
+| slam f67 | belt ledger under the lower wing feathers 82 | residuals_1 |
+| coins f88, hit f12, interest f69, judgement f174, phase f62, death f6, stagger f37, sweep f15 | Balance in its own sleeve cuff 102-349 | residuals_2/3 |
+| judgement f105, hook f42, sweep f82 | Balance behind wing feathers 277 / 128 / 145 | residuals_2/3 |
+| stagger f84 | pole by the left fist and ledger 77 | residuals_3 |
+| hook f101 | the way home: pan chains by the sleeve 628, pan by the chest 84 | residuals_3 |
+| every clip f0 | left forearm vs the front hair lock, 4-5 faces | residuals_3 |
+
+## Independent review (subagent; given only the sheets, crops and checklist)
+- **HIGH: none left.** It first flagged a slam ledger pop from arm to hip, then withdrew it: the book is on the belt from f0 to f120 (it rides the belt for the whole slam clip).
+- **MEDIUM, kept and documented:**
+  - Slam f24-66: both hands are on the pole but the fingers read open, a weak two-handed grip. This is the accepted slam grip contact.
+  - Hook f48-54: the pole butt shows beside his head at the thrust. olgate head clearance is 14.6 cm (rule 8 cm), so it passes behind the head.
+  - Hook f72-96: a pan sits against the shoulder and sleeve on the way home. It is clear by f101 and not visible at zoom 8.
+  - Slam f72-108: the pole end runs toward the robe front in recovery. prop_gate measures 0 skirt crossings in slam.
+- **LOW:** the belt ledger has no visible strap; the chains swing in front of the chest in stagger; the wings flatten in the slam.
+- **Verdict:** sweep and stagger pass; hook is close; slam has no pop; residuals signed off.
+
+## Limits (for wiring)
+- **Tithe and phase:** the ledger's snap-shut (tithe) and its slam (phase) cannot swap open/closed mid-clip. Both need a timed ledger swap when wired.
+- **Slam:** the ledger moves arm -> belt at clip start and back at clip end, as a clip-wide held swap. Expect a jump inside the blend from idle; watch it once in game.
+- **GuardianClips path:** slides of the Balance through the fist (sweep choke, hook, slam) are keyed on handslot.r. In the GuardianClips path they show as the pole sliding through the closed fist.
+
+## Pages
+- cs/: every 6th frame of all 16 clips at game zoom 12, zoom 8 and a close-up.
+- silhouettes.jpg / siliou.txt: the silhouette IoU page.
+- residuals/: the crops above.
+- gates_k31.txt: olgate, prop_gate, strut4, slide, limb, pops and keys.
+- pan_swing_k31.txt: the pan swing table.
