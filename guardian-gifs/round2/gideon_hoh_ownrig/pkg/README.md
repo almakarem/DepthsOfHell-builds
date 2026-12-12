@@ -1,5 +1,7 @@
 # Gideon, the Hand of Heaven (fight 2): package
 
+> FIX ROUND 1 (game 3fcb6dbc): see "Fix round 1" at the end. Clips, phone, showcase, sheets and crops in this folder are re-cut from the fix-round takes.
+
 Game: branch `tripo-rigs-gideon-hoh`, 8bcd0758 (WIP before it: 0d585ca7, 0093e9db). Clips untouched: gate B bake k12 (d3c78848;
 the installed gideon_hoh_clips.glb md5 146cd951... equals gideon_hb/k12/c.glb). Not merged, and his real fight wiring is NOT here (see "Test spawn").
 
@@ -12,7 +14,7 @@ the installed gideon_hoh_clips.glb md5 146cd951... equals gideon_hb/k12/c.glb). 
 - `armour/gideon_hoh_armour_before_after_z8.jpg`: the same room and moment at z8, the Tripo plate (GIDEON_ARMOUR=0) vs his plate override.
 - `audio_req/gideon_hoh_voice.json`: copy of the voice request.
 
-## Voice (request only; nothing generated or called on this PC)
+## Voice (request; the takes were imported in fix round 1, see below)
 - Request: builds `claude/project-thread-mccams` 9d2168da, `audio_req/gideon_hoh_voice/gideon_hoh_voice.json`: 55 takes (2050 chars), eleven_v3:
   bark, aggro alternates, 3 shouts for each of his 12 moves (keys = ability ids, what Enemy._shout looks up), hurt, stagger, death lines, efforts.
   Exalted and wrathful delivery tags.
@@ -129,7 +131,108 @@ Film: `--scenario=guardian_fight --mob=gideon_hoh`, floor 12, seed 52, refectory
   - gideon_hoh_showcase.mp4 -1.70 dBTP (true peak)
 
 ## Notes / open
-- Voice: placeholders until the takes are generated and imported.
+- Voice: imported in fix round 1 (see below).
 - The halo has its own hum (foley) and its own drop sound but no light of its own, by the rule.
 - The javelin and throw bolts run the full path to the wall at hit time: long, but broad and broken, not lasers.
 - Death: the stock death effect plays (not his); the halo drops with its own sound.
+
+## Fix round 1 (coordinator, 2026-12-12): real 3D lightning, a read per move, armour, voice
+
+Game `tripo-rigs-gideon-hoh` @3fcb6dbc. Everything below was looked at full size at the game camera (z8, floor 12, seed 52, refectory).
+
+### What is new in this folder
+- `crops/fix1/gideon_hoh_moves_side_by_side.jpg`: ONE page, every move's peak frame at the game camera, side by side.
+- `crops/fix1/heaven.jpg`, `groundstorm.jpg`, `javelin.jpg`: full-size frame strips of the three moves the brief named.
+- `crops/fix1/gideon_hoh_armour_before_now_z8.jpg`: the same moment of the take, shipped package (before) and now, at z8.
+- `crops/fix1/strips/`: every move's whole after-only clip as frame strips every 0.05 s (what the reviewer watched).
+- `clips/`, `gideon_hoh_phone.mp4`, `gideon_hoh_showcase.mp4` + contact sheet, `sheets/`, `crops/`: re-cut from the new final takes.
+
+### 1. Lightning: real 3D bolts, not a floor sticker
+`scripts/combat/gideon_hoh_fx.gd` rewritten:
+- Every strike is 2-4 short-lived branching ribbons: camera-facing segments along a jagged 3D path (offsets random-walk on BOTH axes
+  across the path, so every bolt has depth), 0-2 short side forks each, rebuilt with fresh jags every 0.04-0.07 s, 0.25-0.45 s life.
+  The 12-ray floor starbursts (`floor_storm`) and the painted floor light (`disc`) and glow cards are gone.
+- Colour: a gold core (0.95, 0.60, 0.16), amber body (0.84, 0.42, 0.08), darker amber edges (0.54, 0.23, 0.04): hue 23-33 deg,
+  saturation >= 0.8, no channel over 0.95, so never lemon, never white. Depth-tested, unshaded, no light, nothing on him.
+- Floor marks are small and dark: a scorch (EvelynFx.scorch_mark, dark brown, radius <= 0.6 m) where bolts strike, and for groundstorm a
+  dark crack decal whose amber seam cools to stone. Cracks and floor arcs are cut at the walls (rays on the walls' layer, as FloorClip);
+  sky bolts start under the wall tops (2.9 m). The stock landing-wide scorch is replaced by these.
+
+### 2. A read per move (peak frames: `crops/fix1/gideon_hoh_moves_side_by_side.jpg`)
+| move | silhouette |
+|---|---|
+| combo | two-pronged claw: two short bolts from the hammer head down onto the stone just ahead, small scorch |
+| throw / catch | a crack off the hammer down the first 3 m of the line as it leaves, the hammer flying in one trailing ribbon, back the same way |
+| shieldthrow | twin streaks: a ribbon off each rim of the skimming shield |
+| swordcombo | along the blade: lightning crawls hilt to point and leaps on from the point down the cut |
+| heaven | VERTICAL: lightning on the raised blade in the last 0.6 s, then three bolts strike DOWN from the dark 6 m up (each grows top-to-floor in 0.12 s from the hit frame), a column off the top of the screen onto the spot the blade is driven into; a small dark scorch a beat later |
+| lunge | level lance: two near-straight bolts off the spear point along his aim |
+| javelin | thrown AT the hero (chest height, 0.4 m past him; it used to sail 12 m over his head to the far wall): a short crack off the point as it leaves, the flying spear's own wake ribbon behind it, a little burst rising where it drives in |
+| rain | a call up from the hammer, then thin bolts falling from the dark on each circle, away from him |
+| thunderstep | dome of arches: a bolt from the hammer to his feet, then four arcs leaping out and landing round him |
+| groundstorm | hammer plant: dark radial cracks creep out from it through the wind-up, then run to ~1.8 m while three arcs RISE from the hammer point |
+| rapture | columns up from his raised hand into the dark (wind-up glow only in the last 0.45 s), then an umbrella: 3-4 bolts fanning down from one point high over him to a ring a few steps out, a small scorch at each foot |
+| prayer | tent: bolts from his clasped hands down to the stone a step round him |
+
+### 3. Armour
+Fight 1's ROUND-2 approach (tripo-rigs-gideon 54435d8e/254f1177; the round-1 numbers that read near-black are gone): his body material is
+kept exactly and a second pass of his own shader `assets/characters/guardians/gideon_hoh/gideon_hoh_plate.gdshader` (fight 1's shader, the SAME
+values: tint 0.86/0.95/0.86, keep_sat 0.35, contrast 1.15, metallic 0.12, rough 0.32, spec 0.7, no emission) lays silver steel over the
+plate only, blended by HIS OWN mask `gideon_hoh_plate_mask.png` (his texture and UVs differ): built from his faces (fight 1's tooling, ported:
+cape and spring cape out; his great helm by colour only so its hood and crown stay out) and texels (low saturation, mid/high value, not warm:
+gold trim, sun emblem, crown, leather and cloth out). His face is behind the visor. The test checks 10 non-plate texels (cape, hood, crown,
+gold trim, leather) are 0 in the mask and 6 plate texels are steeled, and that the base material is unchanged.
+Before / now at z8: `crops/fix1/gideon_hoh_armour_before_now_z8.jpg`.
+
+### 4. Voice (George, builds claude/project-thread-mccams fd3be32, 81 takes)
+Picked by measurement exactly as fight 1 (scratch `vox_hoh.py`: sounding length in the line's or effort's window, no clipping, fewest extra
+bursts, least trailing silence, then loudest). Shouts (42, one take each) and the bark and death line trimmed to speech, voice_fx gideon_hoh
+(pitch 0.93 shifted, hp 80, lp 9000, echo 110/220), loudnorm -18 LUFS / -2 dBTP; efforts by gen_efforts' steps to WAV.
+Picks (full reasons in the import notes): bark t0, death line t2; grunt_1/2/3 c0, hurt_1 c2, hurt_2 c1, stagger_1 c0, stagger_2 c1,
+breath_1/2 c2, roar_1 c1, death_1 c2. All in game peak <= -2.4 dBFS (lines) / 0.81 (efforts); no take clipped.
+Wiring: data/voice_fx.json gideon_hoh, data/voice_cast.json gideon_hoh = George (JBFqnCBsd6RMkjVDRZzb, the same man as fight 1),
+data/voice_lines.json bark, tools/voice/efforts.json gideon_hoh, guardian_sounds gideon_hoh kits heavy + voice (stagger:grunt -> his
+stagger, death:breath -> his breath; placeholders dropped), test def shouts live (14 keys), GideonHoh._die says voice_death_gideon_hoh.
+
+### 5. NOTE (not fixed): which other Guardians dismiss props by bone scale
+Scanned every glb on every origin/tripo-rigs-* branch (15 branches, 469 glbs) for animation scale tracks that take a bone under 0.1:
+- Only Gideon HoH dismisses props by hand-slot scale (handslot.r: catch, empty, heaven, javelin, lunge, prayer, shieldthrow, swordcombo,
+  throw; handslot.l: empty, groundstorm, heaven, prayer, shieldthrow). His GideonHoh.slot_scale() handles it.
+- Isaac, Lazarus and Lazarus (chained) Spawn_Air / Spawn_Ground scale the WHOLE rig from 0 (root, IK controls, handslots and chains
+  included). If their spawn is ever played with props attached, the BoneAttachment3D props would show at full size while the body grows:
+  they would need the same slot_scale fix (or the props hidden during the spawn).
+- No other Guardian (Abbess, Aria, Bell-Ringer, Cerberus, Evelyn, Evelyn Judged, Gideon fight 1, Gorger, Inquisitor, Lucia, Olivier, Ravus)
+  keys a prop bone to 0.
+
+### 6. Tests
+vfx_gideon_hoh now checks: amber-to-gold palette (hue 18-45, saturation >= 0.6, max channel <= 0.97, min channel < 0.35, edge darker than
+the core; crack and scorch colours dark); real 3D bolts (mesh spread >= 4 cm on all 3 axes, 2-4 main ribbons per strike, 9 strike kinds);
+heaven's bolts start >= 1.8 m up and end within 0.3 m of the sword's landing; groundstorm lays one crack decal (>= 4 cracks, <= 2.45 m) and
+its arcs rise >= 1.2 m from the hammer point; scorch marks <= 0.6 m; cracks and arcs stop at the walls; the plate mask leaves non-plate
+texels unchanged and the base material untouched; fight 1's steel values; the voice is in (every shout, line and effort file present).
+
+### Self-review and independent review
+A fresh reviewer agent got ONLY the images (side-by-side page, heaven/groundstorm/javelin strips, the armour strip, the showcase contact
+sheet, full-size crops and every move's WHOLE after-only clip as frame strips every 0.05 s) and a checklist (3D bolts not a sticker, each move
+distinct, amber/gold no white or lemon, no glow on him, effects start at the weapon or hand on the hit frame, no ring outlines, small dark
+floor marks, quick fades, reads at z8, armour silver not lavender or gunmetal, face/cloth untouched). Three passes:
+- Pass 1 (take f2): HIGH javelin (a standing stripe, not on the spear). MED: heaven/rain/rapture alike, wind-up flicker on the raised
+  sword for 1.7 s and on his arm in rapture, the throw crack running off-screen. All fixed: rapture is an umbrella from one apex, the
+  holds only show in the last 0.6 / 0.45 s, the throw crack is the first 3 m, groundstorm's rise lower.
+- Pass 2 (take f3): HIGH javelin (the trail ran right while the spear "flew to the hero") and heaven (bolts read as rising from the floor).
+  Root causes found by a debug take: the javelin flew 12 m along the aim from a hand 3 m up, sailing over the hero to the far wall, and the
+  long horizontal ribbon was the hand's dismiss flash of the thrown spear (the same flash made the throw's "column by his head"). Fixed:
+  the javelin is thrown at the hero, its trail is the flyer's own wake, and a thrown prop skips the dismiss flash; heaven's bolts come from
+  6 m and grow downward.
+- Pass 3 (final take f7 / showcase s6): NO HIGH flags. PASS: 3D bolts, heaven down from above, groundstorm cracks + rising arcs,
+  javelin wake arriving at the hero, colour, no rings, small dark floor marks, quick fades, reads at z8, armour clean silver with gold
+  trim, nothing broken. Open MEDs (not fixed this round): heaven and groundstorm are both tall columns at their peaks (groundstorm's cracks
+  tell them apart); rapture's umbrella bolts drape over his armour; the throw's crack is in three pieces and its main zigzag starts in
+  the air rather than at his hand. LOW: rain's dim amber circles, the thin javelin wake, a slight cool cast in the steel highlights.
+
+### Checks
+- Clean import (0 SCRIPT/Parse errors); his 11 groups (guardian_tripo, joint_lock, held_stow, own_clips_only, skinning, mob_models,
+  first_circle_guardians, guardian_clips, clip_events, guardian_death_props, vfx_gideon_hoh) --retries 0: ALL TESTS PASSED (tf9, after the last change).
+- Final takes: after-only f7 (3464 frames, 0 errors), showcase s6 (hero hidden, 3464 frames, 0 errors); clips not re-baked.
+- True peaks (dBTP): clips combo -2.2, groundstorm -2.2, heaven -2.0, javelin -2.0, lunge -2.3, prayer -2.0, rain -1.9, rapture -2.4, shieldthrow -2.1, swordcombo -2.1, throw -2.1, thunderstep -2.1; phone -2.4; showcase -2.5. All under -1.5.
+- Strut on the final: clips unchanged since bake k12 (gideon_hoh_clips.glb md5 146cd951..., game d3c78848), so the k12 strut stands: 21 clips x 3 yaws, wing/hair/cape, 0 over, longest cape 0.21 m (no stiff slab).
