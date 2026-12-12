@@ -25,3 +25,10 @@ Visual checks on full-size frames, against the brief's items:
 - **Splash fling direction** (`f17_splash_fling_11.2-11.65s.jpg`, 11.55 and 11.65 s): the fan goes screen up-left, still not toward the hero.
 - That is the same failure for the third time. Three yaw formulas gave left, up and up-left, which no single mirror
   or axis-swap model fits. The aim is being worked out from guesses about the effect's axes, without a controlled render.
+
+## Option (c): the GDScript water fan (before any new take)
+`abbess_waterfan_4sides.jpg`: the new `AbbessFx.WaterFan` (it replaces the Effekseer Spray for the splash's fling) is
+placed at the crozier head and aimed with `look_at` at a foe 4 m away on each of four sides of her (0/90/180/270 deg).
+It is rendered at the game camera (orthographic, pitch -38, yaw 45) 0.22 s after the throw. The yellow dot is the crook,
+the red capsule is the foe. All four fans go from the crook to the foe, and the measured throw direction is off by
+0.00 deg on each side. The vfx_abbess test asserts the same within 3 deg.
