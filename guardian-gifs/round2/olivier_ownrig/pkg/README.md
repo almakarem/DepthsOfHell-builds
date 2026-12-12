@@ -89,3 +89,30 @@ Not his: the red translucent cones/circles are the game's standard danger telegr
   primary feather tips of his wings at side views, which his rest pose already exceeds (accepted in gate B).
 - Peaks (true peak, lim.py ceiling -1.6): every file <= -1.6 dBTP (phone -1.6, showcase -2.4, clips -1.6 to -2.6), `peaks.txt`.
 - Numbers in the test def are Gideon's (for scale); his real tuning comes with his fight wiring.
+
+## Fix round 1 (coordinator, 2026-12-12 afternoon)
+Game tripo-rigs-olivier 6bb8caf4. Final take f14 + showcase s11 (floor 12, seed 52, refectory, zoom 8); clips, phone cut, showcase + contact sheet and sheets in this folder are re-cut from them (k33 clips unchanged, nothing re-baked).
+
+**1. Tint: per-texel mask, no whole-body multiply** (the Gideon way). `mob_models` "tint" #d4c482 removed. `Olivier.robe()` keeps his body material exactly (a copy) and adds his own second pass `assets/characters/guardians/olivier/olivier_robe.gdshader` blended by `olivier_robe_mask.png`:
+- R = cream: robe and feathers (built from his faces' bone regions + albedo; hands are their own material; face, circlet, leather, the dirty hem out), plus the hair on the top and back of his head (it read lavender-blue; split from the face by face position). The texel's own value picks warm cream (light) or warm umber (folds, feather shadow); blue held down so floor 12's violet lands it on cream.
+- G = his gold trim pushed to brass-gold (without the multiply the violet light turned it lavender-grey).
+- Face skin: untouched (both channels 0). Shaded, no emission.
+- `tint/concept_f3_new_strip.jpg`: concept | f3 (#d4c482) | new, same frame, facing the camera and front-left.
+- Known (review MED): face, front hair strands and the hem dirt still read blue-lavender under floor 12's violet light (kept as the stock texture with the face skin).
+
+**2. Floor effects: solid gold, no discs.** Cause of the olive: every landing was a flat translucent disc of DARK/BRASS (dark yellow at alpha 0.35-0.6). Rendered over the red floor it came out dark orange-brown at value ~0.35 (measured: hue 15-33, v 0.33-0.43), which reads khaki/olive next to the red; the warning's own 0.2 s lit fade (#4a3a1a) sat under it too, and the stock landing's grey-khaki dust cloud (Effects.dust 0.4/0.33/0.3) over every circle. Now (`scripts/combat/olivier_fx.gd`, `scripts/combat/olivier_brass.gdshader`):
+- no flat translucent piece at all (ink lies opaque and shrinks away); his warnings go the moment his blow lands (`Olivier._strike` / `_own_fx`), warning colour #4a2c14; his circle landings skip the stock khaki dust (`Olivier._impact_fx`);
+- metal (coins, weights, rubble) is fake-lit in its own shader: dark umber -> orange-gold -> warm highlight, not lit by the violet room; every colour at an orange-gold hue (<= 42 deg);
+- `impact()`: a warm-gold additive flash on contact only (~0.12 s, no light), ink cracks and a dent, stone chips, coins and gold dust kicked up;
+- weighing slam: the pan lands -> impact; compound interest: coins poured from his pan + a small brass weight lands on each circle -> impact; judgement: a solid brass weight (0.7 m) thrown from his pan, full size and in the air at the hit, lands 0.06 s later -> impact, stands 0.45 s, shrinks away.
+- Rendered hue measured on the final take at every impact (`rhue.txt`): impact pixels gold, murky/olive share low (see the table).
+
+**3. Tithe**: an ink lash from his quill nib snakes out and reaches the hero within 2 frames of the hit (chest height), ink splashes off him (drops + splat), 10 coins and a red crystal fly back off him to his pan.
+
+**4. Low**: ledger flick = a thicker short ink lash from the quill at chest height + drips (the floor band that built into a decal is gone); sweep = a solid fake-lit brass blade along the swing at pan height (thin tail, thick leading edge), wider arc (+30 deg), shrinks away in 0.3 s; his open ledger's pages a warm parchment (PAGES_TINT). Also: Hook now has its own contact (flash, coins, dust off the pan, and a flash + coins on the hero).
+
+Crops: `crops/fix1/hs14_*.jpg` (every hit at -0.15/0/+0.12/+0.35 s, full size), `crops/fix1/impacts/` (each impact and weight at its own landing frame), `crops/fix1/rhue.txt` (rendered hue per impact: 16/16 gold, murky <= 0.08).
+
+Tests (final code): 11 groups incl. vfx_olivier and held_stow, --retries 0: ALL TESTS PASSED, 451 ok, 0 SCRIPT/Parse errors, 0 lambda prints; import clean (`godot_tests_final.log`). New vfx_olivier checks: no flat translucent discs, every effect colour in the gold hue range, judgement weight visible at the hit and landed, tithe lash tip within 0.5 m of the hero's chest (measured 0.00 m), loot (coins + crystal) moves toward his pan, the mask leaves skin and trim texels uncreamed.
+Peaks: `peaks.txt` (all <= -1.6 dBTP).
+Independent review (`review_fix1/`): r1 FAIL (3 HIGH: interest murky patches, interest no landing piece, flick floor band) -> fixed; r2 FAIL (1 HIGH: sweep band invisible edge-on) -> fixed; r3 on this final: PASS, no HIGH. Open MEDs: metal reads flat lemon-gold rather than polished brass; hook still pops a small star off the pan on the floor besides the one on the hero; ledger-flick ink blots and the tithe splat lie opaque black on the floor ~0.5-0.6 s; face/hair lavender (above).
