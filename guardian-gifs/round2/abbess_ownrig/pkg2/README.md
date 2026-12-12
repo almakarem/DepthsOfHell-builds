@@ -22,6 +22,21 @@ Game 36ccd7b on tripo-rigs-abbess. Her splash and vespers clips are re-keyed (ba
 - Why takes f14 to f17 were redone is in `tune5_retakes/retakes.md`.
 - This section is current where it differs from the ones below it.
 
+### Re-cuts after the final check (no effect or code change)
+- **ba splash and ba vespers** are re-filmed in a 2-move take each side: r2b before (6644946 clips and data,
+  `ABBESS_FX=0`) and r2a after. Both are staged with `--face=-90 --gap=1.0`. Vespers is filmed first, then splash.
+  - Before, at each cut her chase run took her about 4 m into the back wall. The crozier's top half went into it during
+    the splash draw (0.45-0.85 s). Now she stands in open floor, side-on, and the crozier stays in the air
+    (`tune5_retakes/recut/ba_splash_0.45-1.2s.jpg`).
+  - Vespers now starts in a fresh scene, so the earlier move's dark disc no longer sits by the hero at 0-0.9 s
+    (`tune5_retakes/recut/ba_vespers_0.1-0.9s.jpg`).
+- **Showcase:** re-filmed as take r1s with `--back=-2` (her spot 2 m toward the camera); floor 12, seed 52 and the
+  refectory are kept. She now dies in open floor; before, her legs ended in the pillar base
+  (`tune5_retakes/recut/showcase_corpse_s22_vs_r1s_38.4-39.6s.jpg`, top s22, bottom r1s).
+  - The showcase sheet is re-made from r1s.
+- The phone cut and the other ba clips are unchanged.
+- Peaks: ba splash -1.7, ba vespers -1.9, showcase -1.7 dBTP.
+
 ### 1. Flood target disc (flood about +0.5 to +2.2)
 - **Cause:** her flood warnings were stock `Telegraph` circles. In its subtle mode the shader draws a feathered fill and
   a rim, and several of them overlap on the hero. Even recoloured dark blue, that read as a UI reticle.
