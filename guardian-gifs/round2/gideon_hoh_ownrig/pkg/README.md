@@ -1,5 +1,6 @@
 # Gideon, the Hand of Heaven (fight 2): package
 
+> PACKAGE RE-CUT on the k13 elbow fix (2026-12-13, WIP): see "Fix round 2 + k13 elbow fix" at the end. Clips, phone, showcase, sheets and crops are cut from take f14 / showcase s10.
 > FIX ROUND 1 (game 3fcb6dbc): see "Fix round 1" at the end. Clips, phone, showcase, sheets and crops in this folder are re-cut from the fix-round takes.
 
 Game: branch `tripo-rigs-gideon-hoh`, 8bcd0758 (WIP before it: 0d585ca7, 0093e9db). Clips untouched: gate B bake k12 (d3c78848;
@@ -236,3 +237,96 @@ floor marks, quick fades, reads at z8, armour silver not lavender or gunmetal, f
 - Final takes: after-only f7 (3464 frames, 0 errors), showcase s6 (hero hidden, 3464 frames, 0 errors); clips not re-baked.
 - True peaks (dBTP): clips combo -2.2, groundstorm -2.2, heaven -2.0, javelin -2.0, lunge -2.3, prayer -2.0, rain -1.9, rapture -2.4, shieldthrow -2.1, swordcombo -2.1, throw -2.1, thunderstep -2.1; phone -2.4; showcase -2.5. All under -1.5.
 - Strut on the final: clips unchanged since bake k12 (gideon_hoh_clips.glb md5 146cd951..., game d3c78848), so the k12 strut stands: 21 clips x 3 yaws, wing/hair/cape, 0 over, longest cape 0.21 m (no stiff slab).
+
+## Fix round 2 + k13 elbow fix (2026-12-12): package re-cut on the final clips
+
+> Game `tripo-rigs-gideon-hoh` @9cf0e590 (WIP; clips k13e unchanged since 95a5a472, installed gideon_hoh_clips.glb md5 2a8c1b84...). Every clip, the phone cut, the
+> showcase, sheets and crops in this folder are re-cut from the new final takes **f14** (after-only) and **s10** (showcase, hero hidden),
+> z8, floor 12, seed 52, the refectory. Fix round 2's VFX (heaven lands in front of him, groundstorm low, throw one strand, rapture off the
+> armour) and the k13 elbow fix are both in these takes.
+
+### Fix round 2 VFX (scripts/combat/gideon_hoh_fx.gd)
+- heaven: the bolts land 1.6-3.0 m in FRONT of him toward the hero (`heaven_land()`), from the sky offset along the camera's right; they no longer
+  stand on the sword at his own feet and run through him.
+- groundstorm: no rising column; two low strands haul into the cracks and four "hop" waves arc low (<= 0.36 m) along the longest cracks.
+- throw: ONE strand from the hand, no side branches. rapture: columns lean out from the raised hand only; ring bolts start 0.9-1.2 m out round
+  him, off the armour. LOW: javelin wake thicker (0.3), rain scorch gone by 1.1 s.
+
+### k13 elbow fix (AMSA, lessons 18): what changed per clip
+k12 had elbows bending backwards (elbow cap into the chest) in lunge / javelin / throw / combo / swordcombo (right) and combo / shieldthrow
+(left), and forearm-roll breaks in 6 clips. k13 re-keys ONLY the arm chain (upperarm / lowerarm / forearm_tw / wrist / hand + the arm
+helpers); the rig's skin changed only in the lowerarm / forearm_tw / wrist band (graded forearm twist). Tools and reports:
+`tools/character_fit/gideon_hoh_elbow_k13/` in the game (build.sh, rekey/rekey.sh, rekey/rekey2.sh, rekey/k13e/k13e.sh).
+
+| clip | change |
+|---|---|
+| all clips | true hinge about the rig's rest bend, elbow on the swivel circle, hand world kept at the keys, hand roll about the forearm spread (<= 12 deg/key at flex > 105), forearm twist re-fit |
+| throw (r) | cocked pose hand-keyed: elbow out at shoulder height, forearm up, hammer up and back (was folded over the helmet). Upper-arm twist 170 -> 88 deg; forearm/elbow to helmet/crown 0.34 m (k13c 0.04); release direction 1.6 deg / tip 2.3 cm from k12 |
+| javelin (r) | drawn-back hold hand-keyed overhand, spear forward (k13 had the upper arm 86 deg behind the shoulder cap); twist 52; spear to head 0.31 m |
+| swordcombo (r) | weapon hand re-keyed: twist 96 -> 82; hits 1.4 deg / 2.5 cm from k12 |
+| lunge (r), combo (r) | were bent backwards: re-hinged; hand roll spread (lunge 14 deg); combo r upper arm/hand + helpers |
+| shieldthrow (l) | re-hinged; hand.l turned -16 deg about the shield's long axis 0.36-0.667 s + swivel -4 (hand exact): shield through his own left forearm 261 faces @f28 -> 0; release keys untouched |
+| combo (l), heaven (l) | small swivel -6 deg (1.75-1.97 s) / 0.4 deg swing (0.58-0.70 s) to clear the left-arm caps |
+| prayer | cape hem lifted off the floor (spring_cape_*_2 only): floor frames 27 -> 0 |
+| groundstorm, rain, rapture, heaven | hinge/roll re-key only (no shape change at the game camera) |
+
+### k13 gate numbers (final clips k13e)
+- elbow_gate PASS (0/21 clips failing); rule check 0 bad frames (hinge <= 45 deg at flex 60, forearm roll <= 60 deg at flex > 110, flips <= 15 deg/frame); 0 inverted elbows.
+- Upper-arm twist max 88 deg (throw r), 0 frames over 90 (shieldthrow l 79, combo l 71).
+- Godot test elbow_gideon_hoh: worst hinge 43.8, roll 27.7, flip 10.4 deg (PASS).
+- prop_gate 0 crossings (shield vs own forearm min 0.029 m); props vs head: hammer 0.30 m (throw), spear 0.31 (javelin), sword 0.17 (swordcombo), hammer 0.19 (combo), shield 0.36.
+- Capscan 17 frames over caps (k12 21): heaven 2 (= k12), groundstorm 15 (= k12), the rest 0.
+- Strut 0 fails (21 clips x 7 yaws; cape max 0.21 m, prayer f171 yaw +90; wing/hair 0); pops max 0.138 m (death l, pre-existing) < 0.15; floor 0.
+
+### Before / after crops (`crops/fix2/`)
+- `elbow_before_after_<clip>.jpg` (combo, groundstorm, javelin, lunge, rain, rapture, shieldthrow, swordcombo, throw): k12 over k13, game pitch, yaw 0 / 45 / -45 + elbow close-up.
+- `rekey_throw_final.jpg` (k12 / k13c / final), `rekey_javelin_final.jpg`, `rekey_prayer_final.jpg`, `rekey_combo_final.jpg`, `rekey_combo_k13e.jpg`, `rekey_heaven_k13e.jpg`, `shieldthrow_final.jpg` (k13d over k13e, left-forearm close-ups), `shieldthrow_f25_k13d.jpg`, `rekey_swordcombo_k12/k13b/k13c.jpg`.
+- `gideon_hoh_moves_side_by_side_k13.jpg` (earlier k13 take) and `gideon_hoh_moves_side_by_side_final.jpg` (final take f14).
+- `strips/<move>_strip.jpg`: every move's whole clip from the final take, a frame every 0.05 s (what the reviewer watched).
+
+### VFX fixes from the package review (game, this re-cut)
+`scripts/combat/gideon_hoh_fx.gd`, `scripts/enemies/gideon_hoh.gd`. The rule behind all of these is the same: no lightning lies over his
+own body ON SCREEN at the game camera (each check projects the bolt with the live camera, `_screen_gap`, against his body column).
+- javelin (HIGH): the overhand throw comes down the line toward the camera, so the wake and the leave-crack projected straight down over his
+  chest, thigh and greave. The crack and the wake now show only from JAV_CLEAR 1.3 m out (flat) and only where they clear his body on screen
+  (the wake's tail is shortened to fit). The re-shown spear's summon flash (pointing down at the hero from the follow-through hand) is
+  skipped for 1.5 s after a throw, like the dismiss flash.
+- prayer (HIGH): the tent's bolts left his clasped hands at random, some down over his kneeling thighs or out from under the cape. Now 3
+  bolts, in the directions clearest of him on screen (none toward the camera), each arching out at hand height first.
+- throw (HIGH x2): the crack from the cocked hand at his shoulder lay across his chest; it now starts where the line leaves his body on
+  screen. The returning hammer's wake only shows clear of him, and there is no "home" flash at the catch (it sat on his belt).
+- rain (HIGH): the call clamped to the wall tops pointed DOWN over his helmet and chest when the hammer was high: it now always rises.
+  Strikes on circles under or behind him move out (<= 2.1 m; spots behind him move sideways on screen) until clear of him on screen (+0.35 m margin) and his feet (`off_him`).
+- thunderstep (MED): the stamp lands under the hammer head, out from him (it used a fixed world offset), and the four arches start 0.6 m out
+  in the directions clearest of him on screen.
+- Test vfx_gideon_hoh: new check "rain strikes land clear of him and the call rises from the hammer".
+- Weapon-borne bolts start where they clear his body on screen (`clear_pt`): the blade crawl (swordcombo), heaven's hold (the sky
+  arc now always rises from the raised tip; clamped to the wall tops it used to run DOWN over his helmet), prayer, the combo blow, and the
+  summon/dismiss flash along a prop (a prop wholly over him gets a small burst at its far end). Test tolerance: the blow starts on its
+  line from the hammer head within 1.2 m (was 0.35).
+
+### Independent review (fresh reviewer agent each pass, whole-clip strips every 0.05 s + hit sheets + side-by-side + showcase contact)
+- Pass 1 (take f11): 2 HIGH (javelin wake on his armour, prayer bolts on his legs) -> fixed.
+- Pass 2 (f12): 5 HIGH: throw crack across the chest and catch flash on the belt, rain bolt over the chest -> fixed; heaven and rapture
+  "arm over the head" = the designed raised-weapon holds (sword / hammer straight up beside the helmet, gate B k12 poses, not changed by k13).
+  Later passes were told those three holds are the design and to flag only a real pass through / fold over the head.
+- Pass 3 (f13): 6 HIGH: combo blow between his legs, heaven hold arc down over the helmet, summon/dismiss streaks over thigh and lap
+  (heaven, prayer, groundstorm), sword crawl in front of the face -> fixed by `clear_pt` / the gather clamp; rain arm "through the head"
+  (rain hold, design pose; open, see below).
+- Pass 4 (f14, this cut): 2 HIGH: (a) rain 32.85-33.10 s, a rain strike landing BEHIND him stood over his head and shoulders (off_him moved
+  it further back, still over him on screen); (b) prayer 50.00-50.10 s, the sword's dismiss flash diagonally over his thigh. Both fixed in
+  game 9cf0e590 (spots behind him move sideways; summon margin 0.3 m), NOT yet re-cut (final take f15 / showcase s11 chained, see handoff).
+  MED open (animation, not VFX; for the coordinator): heaven two-handed grip hides the visor ~2 s; groundstorm long hunched hold with the
+  hammer head at the floor and the raise crossing the face; javelin wind-up upper arm over the crown (k13d hand-key, 0.31 m clear in 3D);
+  rapture long T-pose hold; combo/swordcombo carry with the hammer head on the belly plate; lunge thrust foreshortened at this camera;
+  the halo slot drifts off the head when he leans (haloslot keyed at the head's rest). LOW: cape heap in combo recovery, thunderstep arcs
+  behind the shins, short tip-down transitions (javelin, swordcombo), small rapture arcs on the shoulder.
+- Passed every pass: amber 3D bolts, no white rings, no cyan, no glow on him; elbows/wrists/forearm roll natural, no inverted elbow or
+  candy-wrapper twist at the game camera; feet planted; cape never through floor or legs; hits land where aimed; death reads.
+
+### Checks (this cut)
+- Final takes f14 (after-only, 3464 frames, 0 errors) and s10 (showcase, hero hidden, 3500 frames, 0 errors; death mid-fall +1.77 / ground +2.58 from contact_sheet.death_pick).
+- True peaks (dBTP, `crops/fix2/peaks.txt`): clips -1.9 .. -5.2, phone -2.4, showcase -1.9. All <= -1.5.
+- vfx_gideon_hoh ALL PASSED on 9cf0e590's predecessor (v13w); clean import 0 SCRIPT/Parse errors (2 known stale uid://bxbxed3ge14y7 lines);
+  12 groups --retries 0 on the f14 code: see handoff (t13q) -- the f15 chain reruns all 12 on the final code.
+- Strut (clips k13e, unchanged): 0 fails, 21 clips x 7 yaws, cape max 0.21 m.
