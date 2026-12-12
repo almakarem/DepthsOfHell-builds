@@ -1,0 +1,34 @@
+{
+ "pick": {
+  "voice_gideon_bark": "t1",
+  "voice_death_gideon_prayer": "t1",
+  "voice_death_gideon_prayer_2": "t1",
+  "breath_1": "c1",
+  "breath_2": "c1",
+  "death_1": "c2",
+  "grunt_1": "c0",
+  "grunt_2": "c0",
+  "grunt_3": "c2",
+  "hurt_1": "c0",
+  "hurt_2": "c1",
+  "roar_1": "c2",
+  "stagger_1": "c2",
+  "stagger_2": "c2"
+ },
+ "why": {
+  "voice_gideon_bark": "t1: 3.12 s sounding (fit 1.4-3.8 s for 6 words), trail 0.00 s, rms -17.9 dB, peak -1.1 dBFS, clip 0 | others: t0 3.22s tr0.04 -18.2dB c0; t2 3.14s tr0.00 -20.5dB c0",
+  "voice_death_gideon_prayer": "t1: 4.46 s sounding (fit 2.6-6.9 s for 11 words), trail 0.78 s, rms -20.5 dB, peak -2.9 dBFS, clip 0 | others: t0 4.42s tr0.00 -21.2dB c0; t2 4.44s tr0.00 -20.9dB c0",
+  "voice_death_gideon_prayer_2": "t1: 3.50 s sounding (fit 2.2-5.7 s for 9 words), trail 0.00 s, rms -21.2 dB, peak -4.7 dBFS, clip 0 | others: t0 3.48s tr0.08 -22.3dB c0; t2 3.68s tr0.00 -21.4dB c0",
+  "breath_1": "c1: 0.72 s sounding (window 0.40-1.60), 1 burst(s), rms -19.6 dB, clip 0 | others: c0 1.02s b1 -20.5dB c0; c2 1.04s b1 -19.7dB c0",
+  "breath_2": "c1: 0.94 s sounding (window 0.40-1.60), 1 burst(s), rms -19.0 dB, clip 0 | others: c0 1.26s b2 -21.5dB c0; c2 1.04s b1 -21.5dB c0",
+  "death_1": "c2: 0.84 s sounding (window 0.50-2.00), 1 burst(s), rms -19.2 dB, clip 0 | others: c0 3.78s b2 -21.9dB c0; c1 3.84s b2 -21.5dB c0",
+  "grunt_1": "c0: 0.58 s sounding (window 0.15-0.70), 1 burst(s), rms -19.7 dB, clip 0 | others: c1 3.04s b2 -19.4dB c0; c2 3.28s b2 -19.8dB c0",
+  "grunt_2": "c0: 0.46 s sounding (window 0.15-0.70), 1 burst(s), rms -14.2 dB, clip 0 | others: c1 0.44s b1 -15.9dB c0; c2 0.42s b1 -16.0dB c0",
+  "grunt_3": "c2: 0.60 s sounding (window 0.15-0.70), 1 burst(s), rms -12.4 dB, clip 0 | others: c0 1.18s b1 -21.5dB c0; c1 0.90s b1 -14.0dB c0",
+  "hurt_1": "c0: 0.56 s sounding (window 0.15-0.70), 1 burst(s), rms -16.0 dB, clip 0 | others: c1 0.48s b1 -17.1dB c0; c2 0.50s b1 -16.2dB c0",
+  "hurt_2": "c1: 0.66 s sounding (window 0.15-0.70), 1 burst(s), rms -16.4 dB, clip 0 | others: c0 0.62s b1 -16.5dB c0; c2 0.52s b1 -20.2dB c0",
+  "roar_1": "c2: 0.92 s sounding (window 0.60-2.20), 1 burst(s), rms -14.3 dB, clip 0 | others: c0 0.76s b1 -15.4dB c0; c1 1.14s b1 -16.1dB c0",
+  "stagger_1": "c2: 0.82 s sounding (window 0.20-1.00), 1 burst(s), rms -17.7 dB, clip 0 | others: c0 0.84s b2 -18.1dB c0; c1 0.54s b1 -17.8dB c0",
+  "stagger_2": "c2: 0.92 s sounding (window 0.20-1.00), 1 burst(s), rms -19.8 dB, clip 0 | others: c0 1.26s b2 -19.9dB c0; c1 1.22s b1 -21.1dB c0"
+ }
+}

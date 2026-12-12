@@ -95,5 +95,53 @@ Film: `--scenario=guardian_fight --mob=gideon`, floor 12, seed 52, refectory roo
 - Charge: in the scenario the hero stands close when the charge starts, so the dash is short in the clip. The shield ward is
   deliberately subtle.
 - The VFX linter's "no white-hot" warnings are on purpose (warm gold rule). Its similarity warnings are between his own recipes.
-- Voice: placeholders only until the coordinator's TTS is imported (see Voice).
-- Oath blade arcs are short and faint at game zoom (good, not perfect).
+- Voice: imported in Fix round 1 (below).
+- Oath blade arcs: replaced in Fix round 1 by per-blow blade trails.
+
+## Fix round 1 (coordinator's full-size check, 2026-12-12)
+Game: `tripo-rigs-gideon` 2c383303 (WIP 271d80e2, b68ba33b). Clips untouched (k17, md5 8d225738 = gideon_b/k17/c.glb).
+Everything above (clips/, gideon_phone.mp4, gideon_showcase.mp4 + contact, sheets/) is RE-CUT from take a8 + showcase s5
+(floor 12, seed 52, the refectory, zoom 8), with his voice in. Full-size checks in `crops/fix1/`.
+
+| fix | what changed | check (crops/fix1/) |
+|---|---|---|
+| 0 voice | George takes (builds `claude/project-thread-mccams` ae9926e) imported: 30 shouts, bark, 2 kneel prayers, 11 efforts. Picked by measurement (table below). Shouts and lines trimmed to speech, his voice_fx (new `voice_fx.json gideon`: pitch 0.94 formant-shifted, hp 80 / lp 9000, stone-hall echo 90/180 ms), loudnorm I -19 / TP -2 (process_voices' settings); efforts by gen_efforts' steps (RMS to the request's level, tanh over 0.89). `voice_cast.json gideon` = George `JBFqnCBsd6RMkjVDRZzb`; `voice_lines.json` bark; `guardian_sounds.json gideon` kits heavy + **voice** (placeholders dropped; stagger:grunt -> vox_gideon_stagger; his kneel's last breath = his breath, no last_breath take); test def: `shouts_pending` -> live `shouts`; `tools/voice/efforts.json gideon`; Gideon._die says one of the two prayers 0.9 s into the kneel. `voice_script.json` untouched: it is generated from mobs.json, where he is not yet. | `audio_req/gideon_voice_picks.json`, `gideon_voice_qa.json` |
+| 1 dawnarc | The Effekseer card and the flat floor patch are gone. New GideonTrail (scripts/combat/gideon_trail.gd): samples his real sword every frame from the wind-up; the blow lights the blade's path from 0.42 s before the hit, filled in as a turn about the grip (slerp), so it is a curved gold-edged arc from low at his side up over his head to the sword, 0.45 m past the point; fades by 0.55 s. Plus a short floor sweep (GideonGround cone, 3.2 m, 0.6 s, the running band only). | `gideon_dawnarc_rise_strip.jpg` (+0.84..+1.08 s), `gideon_dawnarc_rise_full.jpg` |
+| 2 lance | The thin beam is gone. GideonFx.spear: a GDScript spear of light, 3 m long, 0.5 m thick at its base, tapering, a 0.58 m spearhead and point; tail at the sword point, flies straight down his aim (0.32 s, eases out of the point), blinks out, then the impact burst at the end; core amber-gold (1.0, 0.64, 0.2), rim (0.78, 0.36, 0.07). | `gideon_lance_hits.jpg` (+1.06/+1.10/+1.16 s) |
+| 3 oath | Each of the 3 blows draws its own gold-edged blade trail along the path the blade took (same GideonTrail, 0.22 s before the hit). | `gideon_oath_hits.jpg` (blows 1, 2), `gideon_oath_hit3_full.jpg` (blow 3) |
+| 4 consecrate | Holy ground is a soft dark-amber wash, rim (0.78, 0.45, 0.14), soft over the last 25 % of the radius; no bright band at the edge. Sigil kept; its point flash/bloom/ring are amber (225/135/45). | `gideon_consecrate_hits.jpg` |
+| 5 judgement | The touch-down flare at each column base is amber (225/135/45, smaller), the column core (255/190/100); the GDScript shaft core (1.0, 0.76, 0.4). | `gideon_judgement_hits.jpg` |
+| 6 armour | Cause: his body texture's plate is near-white (albedo ~0.65 on the plate, metallic 0, roughness 0.8), a matte off-white that takes the rooms' cool moon/ambient as lavender. Not emission, not a reflection. Fix in his own surface override only (Gideon.armour(), no shared shader): albedo x (0.80, 0.78, 0.72), metallic 0.2, roughness 0.45, specular 0.5, emission off. A first try at metallic 0.45 read black (no reflection probe, lesson 10), so the metal share stays small. GIDEON_ARMOUR=0 gives the old look. | `gideon_armour_before_after_z8.jpg` (same room, z8) |
+
+Global: the whole palette lost its near-white (HOT 255/232/178 -> 255/206/120; every Effekseer flash and spark recoloured;
+all 11 effects rebuilt and installed). Every new piece is real 3D, depth-tested, no Light3D, nothing on him; floor light stays FloorClip'd /
+wall-clipped. The blade arcs can rise past 3 m because his blade does (they fade out by 4.8 m); the columns stay 3 m.
+
+**Voice picks** (rule as earlier Guardians: no clipping, sounding length in the window, fewest extra bursts / least trailing silence, then loudest):
+| line | pick |
+|---|---|
+| bark | t1: 3.12 s sounding (fit 1.4-3.8 s), trail 0.00 s, rms -17.9 dB, peak -1.1 dBFS |
+| kneel prayer | t1: 4.46 s (fit 2.6-6.9 s), rms -20.5 dB, no clip |
+| kneel prayer 2 | t1: 3.50 s (fit 2.2-5.7 s), rms -21.2 dB, no clip |
+| grunt 1 / 2 / 3 | c0 0.58 s / c0 0.46 s / c2 0.60 s (window 0.15-0.70; c1/c2 of grunt 1 ran 3 s, 2 bursts) |
+| hurt 1 / 2 | c0 0.56 s / c1 0.66 s |
+| stagger 1 / 2 | c2 0.82 s / c2 0.92 s |
+| breath 1 / 2 | c1 0.72 s / c1 0.94 s |
+| roar | c2 0.92 s, rms -14.3 dB |
+| death | c2 0.84 s (c0/c1 ran 3.8 s, 2 bursts) |
+Shouts are one take each: all 30 imported (0.73-3.68 s in game, peaks -2.4 to -6.7 dBFS).
+
+**Tests** (one run, --retries 0, after a clean import with 0 errors): guardian_tripo, joint_lock, held_stow, own_clips_only, skinning,
+mob_models, first_circle_guardians, guardian_clips, clip_events (every shout now recorded), guardian_death_props, vfx_gideon:
+ALL TESTS PASSED, 0 SCRIPT ERROR / Parse Error. vfx_gideon adds: the spear starts at the sword point (0.00 m), is 0.57 m thick at
+its widest with a spearhead, 3.0 m long, flies along the aim; no near-white anywhere (52 colours from the 3 GDScript shaders, the
+GideonFx constants and all 12 recipe files: max channel >= 0.85 needs saturation >= 0.45, no colour with every channel >= 0.7);
+hallowed ground edge dark amber; the oath draws 3 trails, one per blow, each along a real swing; Dawn Arc's light rises from
+0.5 m to 5.1 m along the blade; a real lance throws the spear; his plate override (metallic 0.2, no emission).
+**Takes**: a8 2054 frames, s5 2058 frames, 0 errors. Voice heard in the showcase (cross-correlation of its audio with the imported files, > 0.7): oath_2 at 3.6 s, dawnarc_0 7.6 s, lance_2 15.3 s, judgement_0 26.2 s (shouts fire on shout_chance 0.7 / a 14 s gap, so not every move speaks). **Strut** on the final clips: STRUT_FAILS 0.
+**Peaks** (true peak, limited at -1.6): phone -1.8, showcase -2.2, charge -2.3, consecrate -2.0, dawnarc -1.8, judgement -2.0,
+lance -1.7, lastrites -1.7, oath -1.7 dBTP: all under -1.5.
+Checked myself at full size: crops at each hit time, the dawnarc rise frame by frame, the lance flight, the oath's 3 trails, the
+consecrate edge, the judgement base, the armour before/after. Dawn Arc failed twice (a5: a flat sheet over the walls; a6: cut
+at 3 m and too thin), so the cause was fixed (the arc is now built as a turn about the grip, with its fade above his blade's
+height) rather than retaken blind.
