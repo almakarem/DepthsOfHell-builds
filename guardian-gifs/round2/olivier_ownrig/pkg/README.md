@@ -130,3 +130,36 @@ Final take f17 + showcase s14 (floor 12, seed 52, refectory, z8). Clips, phone c
 - Tests: his 11 groups incl. vfx_olivier and held_stow, --retries 0: ALL PASSED, 456 ok, 0 Parse/SCRIPT errors, 0 lambda prints, clean import. New vfx_olivier checks: head mask B warm (skin and hair texels, skin/hair/cream colours red > green > blue, blue held down), brass hue 28-42 with deep shaded side, wet ink translucent and gone within 0.35 s, no Hook floor star (sparks on the hero), slam flash core gold and not additive.
 - Independent review (fresh subagent, whole-clip strips every 0.05 s, hit sheets, showcase contact, tint strip; checklist incl. elbows): r1 FAIL (2 HIGH: weights read as olive/yellow bells, black impact crack starbursts ~1 s) -> fixed; r2 PASS (no HIGH). MED left: coins still flat lemon discs, ledger-flick/tithe strand an opaque black ribbon (brief, no floor ink), slam star hard-edged, weights a touch mustard at z8. review_fix2/.
 - Peaks: all <= -1.6 dBTP (peaks.txt).
+
+## Shared DroppedProps check (k36, 2026-12-12)
+k35 changed shared code: `scripts/world/dropped_props.gd` (a skinned prop's shape and floor contact come from its non-`spring_` vertices only) and `scripts/world/mob_models.gd` (PropClipSync `_lie_down` for the dead Balance's pans). This checks that no other Guardian's dropped props moved.
+
+- **Method.** New dev tool `tools/drop_probe.gd` (game 12866bd9). Each Guardian dies as the `guardian_death_props` test plays it: the death clip to its end, frozen, then 30 frames with DroppedProps running. The tool prints every held prop's resting transform and shoots it at the game camera (yaw 0). It ran twice in the same worktree with the same clips: once with both scripts at 55448e66 (before k35), once with the current ones.
+- **Result.** All 21 props of the 14 Guardians (Malakar, Lilith, Lazarus, Lazarus chained, Isaac, Evelyn, Evelyn judged, Ravus, Aria (holds nothing), Lucia, Abbess, Gorger, Inquisitor, Bell Ringer) are **identical** to 4 decimals in position, tilt, lowest and top.
+  - The before/after pairs are in `gateB/part7/k36/dropped_props_pairs.jpg`. The raw lines are `dropped_props_before_55448e66.txt` and `dropped_props_after_k36.txt`.
+  - The images differ by 0 to 349 pixels (over 24/255) in Aria, Ravus, Inquisitor, Abbess, Lucia and the Bell Ringer. These are their running spring/cloth/VFX frames, not the props: the numbers are identical.
+- **Why it cannot differ.** `_rigid_verts` returns the full vertex array for an unskinned mesh, and for a skinned mesh whose bones are all `spring_` (Isaac's rosary) or none `spring_`. A scan of every held glb in mob_models shows that only `olivier_balance.glb` mixes spring and rigid bones. `drawn_points(..., only="")` keeps its old path. PropClipSync only attaches to props with `held_*` animations, and `_lie_down` needs the `balance` and `spring_pan_*` bones, so it runs on Olivier's Balance only.
+
+| Guardian | prop | position (x, y, z) m | up-axis tilt deg | lowest m | top m | before vs after |
+|---|---|---|---|---|---|---|
+| malakar | malakar_axe | -1.9822, 0.1248, 1.2086 | 90.10 | 0.0500 | 0.1939 | identical |
+| lilith | lilith_staff | -1.5809, 0.3341, 1.0858 | 90.00 | 0.0500 | 0.6387 | identical |
+| lilith | lilith_book | 1.0230, 0.1043, 0.9135 | 89.20 | 0.0517 | 0.1586 | identical |
+| lazarus | lazarus_axe | -1.3933, 0.1259, 1.4943 | 90.10 | 0.0500 | 0.1996 | identical |
+| lazarus | lazarus_shield | 1.4593, 0.3189, 3.1131 | 90.86 | 0.1394 | 0.6464 | identical |
+| lazarus_chained | lazarus_axe | -1.4678, 0.1303, 1.6162 | 90.10 | 0.0500 | 0.2081 | identical |
+| lazarus_chained | lazarus_shield | 1.5328, 0.4010, 3.3302 | 90.87 | 0.2081 | 0.7470 | identical |
+| isaac | isaac_staff | -2.0757, 0.1239, 1.4492 | 90.00 | 0.0516 | 0.1977 | identical |
+| evelyn | evelyn_sword | -1.0968, 0.0928, 0.4352 | 90.10 | 0.0500 | 0.1364 | identical |
+| evelyn | evelyn_shield | 1.1907, 0.1116, 0.4369 | 88.71 | 0.0500 | 0.2460 | identical |
+| evelyn_judged | evelyn_sword | -1.3237, 0.1017, 0.5252 | 90.10 | 0.0500 | 0.1543 | identical |
+| evelyn_judged | evelyn_judged_shield | 1.4611, 0.0777, 0.5920 | 88.12 | 0.0500 | 0.4666 | identical |
+| ravus | ravus_sabre | -1.2941, 0.0849, 0.4422 | 89.96 | 0.0517 | 0.1176 | identical |
+| lucia | lucia_sword | -1.2762, 0.0988, 0.4287 | 90.06 | 0.0500 | 0.1483 | identical |
+| abbess | abbess_crozier | -1.0695, 0.5428, 2.2669 | 170.92 | -1.3361 | 2.0353 | identical |
+| abbess | abbess_bell | 1.1034, 0.4796, 2.1841 | 131.32 | 0.4612 | 0.9319 | identical |
+| gorger | gorger_cleaver | -1.0927, 0.0955, 0.1019 | 90.00 | 0.0500 | 0.1410 | identical |
+| gorger | gorger_meat | 1.1130, 0.2616, -0.2711 | 90.00 | 0.0503 | 0.4831 | identical |
+| inquisitor | inquisitor_brand | -0.6735, -0.6601, 1.1834 | 98.76 | -1.0959 | -0.5218 | identical |
+| inquisitor | inquisitor_shackle | 0.6735, -0.6601, 1.1834 | 98.76 | -0.6807 | -0.4193 | identical |
+| bell_ringer | bell_ringer_bell | 1.3622, 0.5527, 1.2809 | 75.67 | 0.0500 | 0.7179 | identical |
