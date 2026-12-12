@@ -1,0 +1,640 @@
+{
+ "_comment": "Request for ElevenLabs takes of Gideon, the Sun Knight (gideon; Depths of Hell, tripo-rigs-gideon package on gate B k17 dcbf168): the secret Guardian's first form, a holy paladin in white-gold plate with a broadsword in his right hand and a sun-shield on his left arm. He is a true believer guarding the way: calm, upright and grave, a knight who prays for the souls he cuts down; he does not snarl or taunt. Lines are short, spoken like vows and benedictions; his anger is righteous and ringing, never shrill. Tags kept SHORT: eleven_v3 reads long stage directions aloud (the Lucia lesson). Prepared only: nothing was sent and no audio was generated on this PC (the coordinator generates the takes in the cloud). Settings are exactly what tools/voice/gen_voices.py and gen_efforts.py send; voice_fx is what they apply after, on import. He has NO voice yet: no voice_gideon_*, no vox_gideon_*, no shouts (he is not in data/mobs.json; the package's test spawn data/test_mobs/gideon.json lists the shout keys). Every line is silence-safe in game: Sfx.say_any counts voice_<base>_0.. up to the first missing file (none = silent) and the voice kit's vox_gideon_* plays nothing while missing. Voice: a NEW cast, not used by any NPC, boss, mob or narrator in data/voice_cast.json or any audio_req (checked on every branch 2026-12-12: the 16 ids there plus the Abbess's Lily pFZP5JQG7iQjIQuC4Bku).",
+ "voice": "gideon",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "voice_name": "George (ElevenLabs premade)",
+ "voice_id_from": "proposed: premade George (warm, deep, mature British male; reads as a grave, kindly knight). Alternate if the coordinator prefers a harder edge: {\"voice_id\": \"onwK4e9ZLuTAKqWW03F9\", \"name\": \"Daniel (ElevenLabs premade)\"}. voices.gideon in data/voice_cast.json is set to the chosen id on import (not set yet).",
+ "voice_note": "Unused everywhere: not in data/voice_cast.json on any branch (ajvar, king, narrator, merchant, nyx, kara, solomon, morgrim, behemoth, verrier, luvart, madeleine, warden, guardian_male/female/spirit) and not in any audio_req/*.json (abbess Lily, Kara, Madeleine; guardian_male/female/spirit). Daniel (alternate) is unused as well.",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "voice_settings_note": "Neither tool sends voice_settings: the voice's own saved settings (API defaults) apply.",
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.gideon (new on import)",
+  "settings": {
+   "pitch": 0.94,
+   "formant": "shifted",
+   "chain": "highpass=f=80,lowpass=f=9000,aecho=0.8:0.8:90|180:0.22|0.12"
+  },
+  "shout": {
+   "script": "tools/voice/process_voices.py (process(line_id, 'gideon'))",
+   "raw": "tools/voice/raw/<id>.mp3 (the untouched take, kept)",
+   "ffmpeg_af": "rubberband=pitch=0.94:formant=shifted,highpass=f=80,lowpass=f=9000,aecho=0.8:0.8:90|180:0.22|0.12,loudnorm=I=-19:TP=-2:LRA=11"
+  },
+  "effort": {
+   "script": "tools/voice/gen_efforts.py (best of --candidates=3 by length inside seconds, then loudest)",
+   "raw": "tools/voice/raw/vox_gideon_<kind>_<n>.mp3",
+   "ffmpeg_af": "rubberband=pitch=0.94:formant=shifted,highpass=f=80,lowpass=f=9000,aecho=0.8:0.8:90|180:0.22|0.12",
+   "then": "trim silence at both ends (20 ms windows over -42 dBFS, one window of margin), cut to seconds[1] + 0.5 s, 4 ms fade in, fade out over min(60 ms, length/4), RMS to level_db, peaks over 0.89 rounded with tanh(x/0.89)*0.89, 44.1 kHz mono 16-bit WAV"
+  },
+  "why": "a slight drop in pitch (0.94) for a big man in a helm, a short stone-hall echo (90/180 ms), no vibrato or distortion: he is alive and whole, not a spirit."
+ },
+ "after_import": "Shouts: the keys are the ability ids Enemy._shout(a.id) looks up (gideon_oath, gideon_dawnarc, gideon_consecrate, gideon_lance, gideon_judgement, gideon_charge, gideon_lastrites, gideon_parry; aggro; phase): put the three lines under mobs.json minibosses.gideon.shouts.<key> when he is wired (the test spawn data/test_mobs/gideon.json already lists them), so voice_script.py marks them recorded; files voice_gideon_shout_<key minus gideon_>_0.._2 with no gaps. Lines: voice_gideon_bark.mp3, voice_death_gideon_prayer.mp3 (+ _2). Efforts: pick the best candidate per effort by measurement, apply voice_fx, wire data/guardian_sounds.json guardians.gideon (kits heavy + voice already set; stagger:grunt -> vox_gideon_stagger to add). data/voice_cast.json voices.gideon = the chosen id. Godot re-import after.",
+ "gaps": {
+  "_comment": "What gideon lacks against data/guardian_sounds.json and data/guardian_events/gideon.json.",
+  "voice": "everything (no voice_gideon_* and no vox_gideon_*).",
+  "foley": "none left: built from the library (gd_gideon_*; builds guardian-gifs round2/gideon_ownrig/pkg/README.md, 'Foley')."
+ },
+ "items": [
+  {
+   "key": "bark",
+   "base": "voice_gideon_bark",
+   "kind": "line",
+   "text": "[solemn, commanding] Halt, wanderer. This ground is consecrated.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_bark.mp3"
+   ],
+   "existing": [],
+   "used_by": "aggro: Enemy bark when he first sees the hero (voice_<id>_bark)"
+  },
+  {
+   "key": "aggro",
+   "base": "voice_gideon_shout_aggro",
+   "kind": "shout",
+   "text": "[solemn, commanding] Lay down your arms.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_aggro_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "aggro, alternates of the bark (shouts.aggro)"
+  },
+  {
+   "key": "aggro",
+   "base": "voice_gideon_shout_aggro",
+   "kind": "shout",
+   "text": "[solemn, commanding] The light sees you. Stand and be judged.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_aggro_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "aggro, alternates of the bark (shouts.aggro)"
+  },
+  {
+   "key": "aggro",
+   "base": "voice_gideon_shout_aggro",
+   "kind": "shout",
+   "text": "[solemn, commanding] None pass while I keep the watch.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_aggro_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "aggro, alternates of the bark (shouts.aggro)"
+  },
+  {
+   "key": "gideon_oath",
+   "base": "voice_gideon_shout_oath",
+   "kind": "shout",
+   "text": "[fierce] By my oath!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_oath_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Oath Combo, three blows: hits 0.78 / 1.35 / 2.08 s"
+  },
+  {
+   "key": "gideon_oath",
+   "base": "voice_gideon_shout_oath",
+   "kind": "shout",
+   "text": "[fierce] For the dawn!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_oath_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Oath Combo, three blows: hits 0.78 / 1.35 / 2.08 s"
+  },
+  {
+   "key": "gideon_oath",
+   "base": "voice_gideon_shout_oath",
+   "kind": "shout",
+   "text": "[fierce] Hold fast!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_oath_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Oath Combo, three blows: hits 0.78 / 1.35 / 2.08 s"
+  },
+  {
+   "key": "gideon_dawnarc",
+   "base": "voice_gideon_shout_dawnarc",
+   "kind": "shout",
+   "text": "[ringing] Rise, O dawn!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_dawnarc_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Dawn Arc, the rising sword arc of light: hit 0.97 s"
+  },
+  {
+   "key": "gideon_dawnarc",
+   "base": "voice_gideon_shout_dawnarc",
+   "kind": "shout",
+   "text": "[ringing] Let the light break!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_dawnarc_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Dawn Arc, the rising sword arc of light: hit 0.97 s"
+  },
+  {
+   "key": "gideon_dawnarc",
+   "base": "voice_gideon_shout_dawnarc",
+   "kind": "shout",
+   "text": "[ringing] Morning comes!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_dawnarc_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Dawn Arc, the rising sword arc of light: hit 0.97 s"
+  },
+  {
+   "key": "gideon_consecrate",
+   "base": "voice_gideon_shout_consecrate",
+   "kind": "shout",
+   "text": "[solemn] This ground is holy.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_consecrate_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Consecrate, the sword point driven down, holy ground spreads: hit 1.10 s"
+  },
+  {
+   "key": "gideon_consecrate",
+   "base": "voice_gideon_shout_consecrate",
+   "kind": "shout",
+   "text": "[solemn] Hallowed be this stone.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_consecrate_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Consecrate, the sword point driven down, holy ground spreads: hit 1.10 s"
+  },
+  {
+   "key": "gideon_consecrate",
+   "base": "voice_gideon_shout_consecrate",
+   "kind": "shout",
+   "text": "[solemn] Kneel on sacred ground.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_consecrate_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Consecrate, the sword point driven down, holy ground spreads: hit 1.10 s"
+  },
+  {
+   "key": "gideon_lance",
+   "base": "voice_gideon_shout_lance",
+   "kind": "shout",
+   "text": "[fierce] Lance of light!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lance_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Lance of Light, the sword thrust sends a lance of light down the line: hit 1.10 s"
+  },
+  {
+   "key": "gideon_lance",
+   "base": "voice_gideon_shout_lance",
+   "kind": "shout",
+   "text": "[fierce] Be pierced by truth!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lance_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Lance of Light, the sword thrust sends a lance of light down the line: hit 1.10 s"
+  },
+  {
+   "key": "gideon_lance",
+   "base": "voice_gideon_shout_lance",
+   "kind": "shout",
+   "text": "[fierce] The sun's own spear!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lance_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Lance of Light, the sword thrust sends a lance of light down the line: hit 1.10 s"
+  },
+  {
+   "key": "gideon_judgement",
+   "base": "voice_gideon_shout_judgement",
+   "kind": "shout",
+   "text": "[thundering] Heaven, pass judgement!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_judgement_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Final Judgement, shield planted 0.97 s, columns of light fall 1.77 s"
+  },
+  {
+   "key": "gideon_judgement",
+   "base": "voice_gideon_shout_judgement",
+   "kind": "shout",
+   "text": "[thundering] Your sentence falls!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_judgement_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Final Judgement, shield planted 0.97 s, columns of light fall 1.77 s"
+  },
+  {
+   "key": "gideon_judgement",
+   "base": "voice_gideon_shout_judgement",
+   "kind": "shout",
+   "text": "[thundering] Be weighed, and found wanting!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_judgement_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Final Judgement, shield planted 0.97 s, columns of light fall 1.77 s"
+  },
+  {
+   "key": "gideon_charge",
+   "base": "voice_gideon_shout_charge",
+   "kind": "shout",
+   "text": "[fierce] Stand aside!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_charge_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Shield Charge, the run behind the sun-shield and its bash: hit 0.28 s of charge_hit"
+  },
+  {
+   "key": "gideon_charge",
+   "base": "voice_gideon_shout_charge",
+   "kind": "shout",
+   "text": "[fierce] Nothing breaks this shield!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_charge_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Shield Charge, the run behind the sun-shield and its bash: hit 0.28 s of charge_hit"
+  },
+  {
+   "key": "gideon_charge",
+   "base": "voice_gideon_shout_charge",
+   "kind": "shout",
+   "text": "[fierce] Make way!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_charge_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Shield Charge, the run behind the sun-shield and its bash: hit 0.28 s of charge_hit"
+  },
+  {
+   "key": "gideon_lastrites",
+   "base": "voice_gideon_shout_lastrites",
+   "kind": "shout",
+   "text": "[quiet, grave] I give you your last rites.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lastrites_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Last Rites, shield bash then sword thrust: hits 0.77 / 1.53 s"
+  },
+  {
+   "key": "gideon_lastrites",
+   "base": "voice_gideon_shout_lastrites",
+   "kind": "shout",
+   "text": "[quiet, grave] Go in peace.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lastrites_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Last Rites, shield bash then sword thrust: hits 0.77 / 1.53 s"
+  },
+  {
+   "key": "gideon_lastrites",
+   "base": "voice_gideon_shout_lastrites",
+   "kind": "shout",
+   "text": "[quiet, grave] May the light receive you.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_lastrites_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "Last Rites, shield bash then sword thrust: hits 0.77 / 1.53 s"
+  },
+  {
+   "key": "gideon_parry",
+   "base": "voice_gideon_shout_parry",
+   "kind": "shout",
+   "text": "[calm] I am the wall.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_parry_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "parry stance (block) and riposte"
+  },
+  {
+   "key": "gideon_parry",
+   "base": "voice_gideon_shout_parry",
+   "kind": "shout",
+   "text": "[calm] Your blade finds only steel.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_parry_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "parry stance (block) and riposte"
+  },
+  {
+   "key": "gideon_parry",
+   "base": "voice_gideon_shout_parry",
+   "kind": "shout",
+   "text": "[calm] Try me.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_parry_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "parry stance (block) and riposte"
+  },
+  {
+   "key": "phase",
+   "base": "voice_gideon_shout_phase",
+   "kind": "shout",
+   "text": "[rising, exalted] Father, lend me your hand!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_phase_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the change to his fight-2 form, Hand of Heaven (not wired yet: plays when the phase is built)"
+  },
+  {
+   "key": "phase",
+   "base": "voice_gideon_shout_phase",
+   "kind": "shout",
+   "text": "[rising, exalted] Heaven, I am your hand. Let it fall!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_phase_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the change to his fight-2 form, Hand of Heaven (not wired yet: plays when the phase is built)"
+  },
+  {
+   "key": "phase",
+   "base": "voice_gideon_shout_phase",
+   "kind": "shout",
+   "text": "[rising, exalted] The sun rises in me!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_gideon_shout_phase_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "the change to his fight-2 form, Hand of Heaven (not wired yet: plays when the phase is built)"
+  },
+  {
+   "key": "prayer",
+   "base": "voice_death_gideon_prayer",
+   "kind": "line",
+   "text": "[kneeling, quiet, a last prayer] Lord... I have kept the watch. Receive me into your light.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_death_gideon_prayer.mp3"
+   ],
+   "existing": [],
+   "used_by": "the kneel at his defeat (gideon_kneel, the fight-1 end): starts 1.3 s in, when his knees reach the stone"
+  },
+  {
+   "key": "prayer_alt",
+   "base": "voice_death_gideon_prayer_2",
+   "kind": "line",
+   "text": "[kneeling, quiet, breaking] Forgive me... the dawn was not mine to hold.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_death_gideon_prayer_2.mp3"
+   ],
+   "existing": [],
+   "used_by": "alternate kneel prayer"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gideon_grunt",
+   "kind": "effort",
+   "text": "[a short grunt of effort, a big man swinging a broadsword] Hah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_grunt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.7
+   ],
+   "level_db": -16,
+   "used_by": "grunt at oath 0.78/1.35/2.08 s, riposte 0.30, charge_hit 0.28, lance 1.10, lastrites 0.77/1.53, parry 0.23"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gideon_grunt",
+   "kind": "effort",
+   "text": "[a clipped grunt behind a shield, driving forward] Hyah!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_grunt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.7
+   ],
+   "level_db": -16,
+   "used_by": "grunt at oath 0.78/1.35/2.08 s, riposte 0.30, charge_hit 0.28, lance 1.10, lastrites 0.77/1.53, parry 0.23"
+  },
+  {
+   "key": "grunt",
+   "base": "vox_gideon_grunt",
+   "kind": "effort",
+   "text": "[strained grunt through the teeth, thrusting] Nngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_grunt_3.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.7
+   ],
+   "level_db": -16,
+   "used_by": "grunt at oath 0.78/1.35/2.08 s, riposte 0.30, charge_hit 0.28, lance 1.10, lastrites 0.77/1.53, parry 0.23"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_gideon_hurt",
+   "kind": "effort",
+   "text": "[a knight in plate struck hard, a short pained grunt] Ugh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_hurt_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.7
+   ],
+   "level_db": -17,
+   "used_by": "hit:grunt (gideon_hit 0.03 s)"
+  },
+  {
+   "key": "hurt",
+   "base": "vox_gideon_hurt",
+   "kind": "effort",
+   "text": "[a sharp pained breath through the teeth] Ngh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_hurt_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.15,
+    0.7
+   ],
+   "level_db": -17,
+   "used_by": "hit:grunt (gideon_hit 0.03 s)"
+  },
+  {
+   "key": "stagger",
+   "base": "vox_gideon_stagger",
+   "kind": "effort",
+   "text": "[knocked off balance, a heavy winded gasp] Hhuh!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_stagger_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.2,
+    1.0
+   ],
+   "level_db": -17,
+   "used_by": "stagger:grunt (gideon_stagger 0.10 s)"
+  },
+  {
+   "key": "stagger",
+   "base": "vox_gideon_stagger",
+   "kind": "effort",
+   "text": "[staggering, a strained groan] Nnngh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_stagger_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.2,
+    1.0
+   ],
+   "level_db": -17,
+   "used_by": "stagger:grunt (gideon_stagger 0.10 s)"
+  },
+  {
+   "key": "breath",
+   "base": "vox_gideon_breath",
+   "kind": "effort",
+   "text": "[one slow, steady breath out under a helm] Hhhh.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_breath_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -24,
+   "used_by": "breath at idle 0.32 s, block 0.20 s, kneel 2.40 s"
+  },
+  {
+   "key": "breath",
+   "base": "vox_gideon_breath",
+   "kind": "effort",
+   "text": "[a calm breath in, then out] Hhhnn.",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_breath_2.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.4,
+    1.6
+   ],
+   "level_db": -24,
+   "used_by": "breath at idle 0.32 s, block 0.20 s, kneel 2.40 s"
+  },
+  {
+   "key": "roar",
+   "base": "vox_gideon_roar",
+   "kind": "effort",
+   "text": "[a ringing battle cry, a holy knight's fury] HAAAAAH!",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_roar_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.6,
+    2.2
+   ],
+   "level_db": -14,
+   "used_by": "phase change to Hand of Heaven (roar)"
+  },
+  {
+   "key": "death",
+   "base": "vox_gideon_death",
+   "kind": "effort",
+   "text": "[a long low groan, the strength going out of him as he kneels] Uuhhh...",
+   "takes": 1,
+   "files": [
+    "assets/audio/vox_gideon_death_1.wav"
+   ],
+   "existing": [],
+   "seconds": [
+    0.5,
+    2.0
+   ],
+   "level_db": -16,
+   "used_by": "death:grunt (kneel 0.0 s)"
+  }
+ ],
+ "totals": {
+  "takes": 44,
+  "characters": 1766
+ }
+}
