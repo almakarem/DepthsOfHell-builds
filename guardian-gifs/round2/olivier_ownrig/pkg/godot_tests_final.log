@@ -1,5 +1,5 @@
 
-=== run_job tf_f14 try 1 Sat Dec 12 16:14:46 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,pan_springs,skinning,mob_models,guardian_death_props,own_clips_only,clip_events,spring_jumps,vfx_olivier']
+=== run_job tf_f17 try 1 Sat Dec 12 18:24:48 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=guardian_tripo,joint_lock,held_stow,pan_springs,skinning,mob_models,guardian_death_props,own_clips_only,clip_events,spring_jumps,vfx_olivier']
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 skinning
@@ -454,7 +454,7 @@ vfx olivier
   ok   Olivier: every move has his own look (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_interest", "olivier_ledger", "olivier_tithe", "olivier_judgement"])
   ok   Olivier: his warnings are dark brass patches (alpha <= 0.45, not bright)
   ok   Olivier: he spawns as Olivier and every move (and his phase) plays his own clip
-  ok   Olivier: both pans are found on his Balance ([0.72196727991104, 0.69732284545898] m from his hand)
+  ok   Olivier: both pans are found on his Balance ([0.72196888923645, 0.69732236862183] m from his hand)
   ok   Olivier: his ledger hand is found
   ok   Olivier: his ink and his coin fan face his aim at 0/90/180/270 ([])
   ok   Olivier: the coins start at the pan that casts
@@ -464,8 +464,13 @@ vfx olivier
   ok   Olivier: his floor patches stop at the walls (0 vertices past a wall)
   ok   Olivier: the Judgement's brass weight is seen at the hit (full size, 0.70 m tall, in the air) and lands on its circle (seen true, landed true)
   ok   Olivier: the Tithe's ink lash reaches the hero (tip 0.00 m from his chest)
-  ok   Olivier: the Tithe pulls the hero's coins and a crystal back toward his pan (11/11 closer)
+  ok   Olivier: the Tithe pulls the hero's coins and a crystal back toward his pan (10/11 closer)
   ok   Olivier: the cream is laid by his own per-texel mask on robe and wings only (base material the same: true; skin and trim texels not creamed: 8/8, failing []; robe/wing texels creamed 6/6; skin untouched by the trim gold: true; trim texels kept gold 3/4; no whole-body tint: true)
+  ok   Olivier: his face skin and hair are warmed by the mask's B (skin 4/4, hair 3/3) to a warm pale skin and silver-cream (red > green > blue, blue held down, never lavender; the cream muted, not near white: [])
+  ok   Olivier: his brass is tarnished brass, not lemon (body (0.62, 0.4, 0.12, 1.0), shaded side (0.17, 0.075, 0.02, 1.0))
+  ok   Olivier: his ink blots are wet translucent soft-edged ink (4 blots, 0 hard) gone within 0.35 s (0 left)
+  ok   Olivier: the Hook's contact is on the hero only (9 sparks on him, 0 floor-star pieces)
+  ok   Olivier: the slam's flash core is gold, not near white (opaque gold, no additive blades summing to white: 0 hot of 9)
   olivier olivier_coins: state chase, fired { "gather": 1, "coins": 1, "lands": 1 }
   olivier olivier_slam: state chase, fired { "gather": 1, "slam": 1, "lands": 1 }
   olivier olivier_sweep: state chase, fired { "lands": 2, "sweep": 2 }
@@ -480,7 +485,7 @@ vfx olivier
   olivier swap: open false shut true anim olivier_tithe
   ok   Olivier: his open and closed ledgers are each kept by a HeldStow (["res://assets/models/guardian_weapons/olivier_balance.glb olivier_balance2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2", "res://assets/models/guardian_weapons/olivier_ledger_open.glb olivier_ledger_open2", "res://assets/models/guardian_weapons/olivier_quill.glb olivier_quill2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2"])
   ok   Olivier: the Tithe's open ledger swaps for the closed one as he snaps it shut (mob_models swap, HeldStow)
-  ok   Olivier: his phase stamps once with his own look ({ "phase": 1, "gather": 1 })
+  ok   Olivier: his phase stamps once with his own look ({ "phase": 1 })
   ok   Olivier: his effects add no light, and he never glows ([])
   ok   all tests ran to the end
 ALL TESTS PASSED
