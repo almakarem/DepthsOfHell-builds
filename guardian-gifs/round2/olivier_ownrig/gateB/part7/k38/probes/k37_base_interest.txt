@@ -1,0 +1,11 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE interest floor 0.036@0 head/pans 0.177@24 torso/pans 0.225@144 torso/pole 0.370@28 wings/pans 0.123@112 wings/pole 0.417@88
+  SCREEN yaw 0: frames 6 max 1924 front 1924@28 | yaw 45: frames 18 max 1741 front 1741@24 | yaw -45: frames 0 max 0 front 0@-1
+  END top 2.331 low 0.037 @144
+  WING yaw -45 l: frames above head 6 max 0.078@28 [20, 40]
+  WING yaw -45 r: frames above head 37 max 0.372@32 [0, 144]
+  WING yaw 0 l: frames above head 37 max 0.294@32 [0, 144]
+  WING yaw 0 r: frames above head 37 max 0.300@32 [0, 144]
+  WING yaw 45 l: frames above head 37 max 0.373@32 [0, 144]
+  WING yaw 45 r: frames above head 7 max 0.085@28 [16, 40]
+  FISTMAX r 0.081@144 l 1.218@112

@@ -1,0 +1,11 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE tithe floor 0.004@80 head/pans 0.228@80 torso/pans 0.238@108 torso/pole 0.276@0 wings/pans 0.337@56 wings/pole 0.684@92
+  SCREEN yaw 0: frames 9 max 2799 front 2799@48 | yaw 45: frames 6 max 1400 front 1400@80 | yaw -45: frames 15 max 1466 front 1466@44
+  END top 2.327 low 0.035 @108
+  WING yaw -45 l: frames above head 5 max 0.057@92 [80, 96]
+  WING yaw -45 r: frames above head 28 max 0.458@52 [0, 108]
+  WING yaw 0 l: frames above head 23 max 0.276@92 [0, 108]
+  WING yaw 0 r: frames above head 28 max 0.325@88 [0, 108]
+  WING yaw 45 l: frames above head 28 max 0.370@92 [0, 108]
+  WING yaw 45 r: frames above head 9 max 0.107@92 [68, 100]
+  FISTMAX r 1.280@32 l 0.745@88

@@ -1,0 +1,17 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE coins floor 0.024@102 head/pans 0.348@2 torso/pans 0.226@0 torso/pole 0.185@38 wings/pans 0.562@102 wings/pole 0.148@34
+  SCREEN yaw 0: frames 6 max 1155 front 1155@76 | yaw 45: frames 27 max 3087 front 3087@80 | yaw -45: frames 0 max 0 front 0@-1
+  END top 2.317 low 0.024 @102
+  WING yaw -45 l: frames above head 5 max 0.033@32 [26, 34]
+  WING yaw -45 r: frames above head 48 max 0.230@0 [0, 102]
+  WING yaw 0 l: frames above head 23 max 0.341@32 [0, 44]
+  WING yaw 0 r: frames above head 7 max 0.127@0 [0, 12]
+  WING yaw 45 l: frames above head 29 max 0.465@32 [0, 102]
+  WING yaw 45 r: frames above head 0 max -0.082@0 
+  WINGR 57-102 yaw -45 l: frames above head 0 max -0.125@60
+  WINGR 57-102 yaw -45 r: frames above head 19 max 0.151@102
+  WINGR 57-102 yaw 0 l: frames above head 0 max -0.056@102
+  WINGR 57-102 yaw 0 r: frames above head 0 max -0.024@102
+  WINGR 57-102 yaw 45 l: frames above head 2 max 0.123@102
+  WINGR 57-102 yaw 45 r: frames above head 0 max -0.124@68
+  FISTMAX r 0.081@102 l 0.794@14

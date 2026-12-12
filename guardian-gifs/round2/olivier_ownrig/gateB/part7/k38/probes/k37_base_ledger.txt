@@ -1,0 +1,11 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE ledger floor 0.035@136 head/pans 0.281@140 torso/pans 0.242@60 torso/pole 0.202@124 wings/pans 0.587@140 wings/pole 0.526@124
+  SCREEN yaw 0: frames 0 max 0 front 0@-1 | yaw 45: frames 0 max 0 front 0@-1 | yaw -45: frames 5 max 376 front 376@136
+  END top 2.259 low 0.057 @156
+  WING yaw -45 l: frames above head 27 max 0.024@120 [48, 152]
+  WING yaw -45 r: frames above head 40 max 0.450@120 [0, 156]
+  WING yaw 0 l: frames above head 40 max 0.269@88 [0, 156]
+  WING yaw 0 r: frames above head 40 max 0.269@88 [0, 156]
+  WING yaw 45 l: frames above head 40 max 0.441@120 [0, 156]
+  WING yaw 45 r: frames above head 24 max 0.016@104 [20, 148]
+  FISTMAX r 1.233@60 l 0.084@156

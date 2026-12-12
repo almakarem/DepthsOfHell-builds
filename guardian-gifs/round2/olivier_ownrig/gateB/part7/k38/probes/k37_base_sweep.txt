@@ -1,0 +1,11 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE sweep floor 0.034@120 head/pans 0.334@4 torso/pans 0.032@56 torso/pole 0.120@28 wings/pans 0.392@56 wings/pole 0.007@84
+  SCREEN yaw 0: frames 4 max 283 front 283@72 | yaw 45: frames 9 max 1969 front 1969@40 | yaw -45: frames 0 max 0 front 0@-1
+  END top 2.327 low 0.034 @120
+  WING yaw -45 l: frames above head 5 max 0.056@84 [80, 96]
+  WING yaw -45 r: frames above head 31 max 0.422@44 [0, 120]
+  WING yaw 0 l: frames above head 25 max 0.348@84 [0, 120]
+  WING yaw 0 r: frames above head 22 max 0.346@48 [0, 120]
+  WING yaw 45 l: frames above head 31 max 0.444@80 [0, 120]
+  WING yaw 45 r: frames above head 4 max 0.060@48 [44, 56]
+  FISTMAX r 0.081@120 l 0.885@36

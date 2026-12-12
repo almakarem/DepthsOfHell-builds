@@ -1,0 +1,17 @@
+UPPERWING groups ['wing.l', 'wing.r', 'wing_hand.l', 'wing_hand.r', 'wing_low.l', 'wing_low.r', 'wing_low_hand.l', 'wing_low_hand.r']
+CPROBE hook floor 0.036@0 head/pans 0.130@72 head/pole 0.303@50 torso/pans 0.042@72 torso/pole 0.085@50 wings/pans 0.211@72 wings/pole 0.002@58
+  SCREEN yaw 0: frames 1 max 1286 front 1286@62 | yaw 45: frames 35 max 8227 front 8227@64 | yaw -45: frames 0 max 0 front 0@-1
+  END top 2.347 low 0.053 @108
+  WING yaw -45 l: frames above head 0 max -0.056@30 
+  WING yaw -45 r: frames above head 55 max 0.428@52 [0, 108]
+  WING yaw 0 l: frames above head 35 max 0.129@8 [0, 108]
+  WING yaw 0 r: frames above head 32 max 0.227@52 [0, 108]
+  WING yaw 45 l: frames above head 55 max 0.229@0 [0, 108]
+  WING yaw 45 r: frames above head 0 max -0.078@52 
+  WINGR 66-84 yaw -45 l: frames above head 0 max -0.159@68
+  WINGR 66-84 yaw -45 r: frames above head 10 max 0.111@66
+  WINGR 66-84 yaw 0 l: frames above head 4 max 0.032@66
+  WINGR 66-84 yaw 0 r: frames above head 0 max -0.072@66
+  WINGR 66-84 yaw 45 l: frames above head 10 max 0.094@66
+  WINGR 66-84 yaw 45 r: frames above head 0 max -0.328@66
+  FISTMAX r 0.081@108 l 1.034@30
