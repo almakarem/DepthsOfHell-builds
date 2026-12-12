@@ -1,0 +1,25 @@
+07:38:59 | INFO: glTF import finished in 0.51s
+REST overlaps {'arm_l>trunk': 37, 'arm_r>trunk': 48}
+STAND overlaps {'arm_l>trunk': 130, 'arm_r>trunk': 78}
+LIMB gideon_hoh_catch    83 frames: 123 failing (pair,frame) | arm_l>trunk 83 fr (f0..) worst 5.2cm f0 n31; arm_r>trunk 40 fr (f0..) worst 4.6cm f0 n9
+LIMB gideon_hoh_combo   143 frames: 248 failing (pair,frame) | arm_l>trunk 143 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 102 fr (f2..) worst 3.8cm f1 n2; hand_r>legs 3 fr (f110..) worst 2.0cm f109 n2
+LIMB gideon_hoh_death   156 frames: 292 failing (pair,frame) | arm_l>trunk 151 fr (f0..) worst 4.0cm f0 n7; arm_r>trunk 140 fr (f16..) worst 3.7cm f0 n1; hand_l>legs 1 fr (f29..) worst 2.0cm f29 n3
+LIMB gideon_hoh_empty   131 frames: 262 failing (pair,frame) | arm_l>trunk 131 fr (f0..) worst 5.7cm f0 n67; arm_r>trunk 131 fr (f0..) worst 5.7cm f0 n92
+LIMB gideon_hoh_groundstorm 191 frames: 341 failing (pair,frame) | arm_l>trunk 191 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 117 fr (f34..) worst 1.6cm f2 n2; hand_l>hand_r 33 fr (f39..) worst 2.8cm f39 n42
+LIMB gideon_hoh_heaven  216 frames: 347 failing (pair,frame) | arm_l>trunk 216 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 104 fr (f0..) worst 3.7cm f0 n4; hand_l>hand_r 27 fr (f153..) worst 1.6cm f57 n1
+LIMB gideon_hoh_hit      31 frames: 47 failing (pair,frame) | arm_l>trunk 31 fr (f0..) worst 4.0cm f0 n7; arm_r>trunk 16 fr (f3..) worst 3.7cm f0 n1
+LIMB gideon_hoh_idle    216 frames: 278 failing (pair,frame) | arm_l>trunk 197 fr (f2..) worst 3.4cm f1 n2; arm_r>trunk 81 fr (f60..) worst 1.5cm f48 n1
+LIMB gideon_hoh_javelin 109 frames: 164 failing (pair,frame) | arm_l>trunk 82 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 82 fr (f0..) worst 5.6cm f0 n177
+LIMB gideon_hoh_lunge    96 frames: 191 failing (pair,frame) | arm_l>trunk 95 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 96 fr (f0..) worst 5.6cm f0 n177
+LIMB gideon_hoh_parry    71 frames: 142 failing (pair,frame) | arm_l>trunk 71 fr (f0..) worst 5.7cm f0 n34; arm_r>trunk 71 fr (f0..) worst 4.9cm f0 n32
+LIMB gideon_hoh_prayer  263 frames: 524 failing (pair,frame) | arm_l>trunk 263 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 261 fr (f2..) worst 3.7cm f1 n2
+LIMB gideon_hoh_rain    181 frames: 97 failing (pair,frame) | arm_l>trunk 63 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 34 fr (f2..) worst 3.7cm f1 n1
+LIMB gideon_hoh_rapture 241 frames: 46 failing (pair,frame) | arm_l>trunk 46 fr (f0..) worst 3.9cm f0 n5
+LIMB gideon_hoh_run      49 frames: 57 failing (pair,frame) | arm_l>trunk 49 fr (f0..) worst 5.7cm f0 n31; arm_r>trunk 8 fr (f11..) worst 1.6cm f3 n1
+LIMB gideon_hoh_shieldthrow 109 frames: 205 failing (pair,frame) | arm_l>trunk 109 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 96 fr (f13..) worst 4.1cm f13 n4
+LIMB gideon_hoh_stagger  96 frames: 150 failing (pair,frame) | arm_l>trunk 81 fr (f0..) worst 4.0cm f0 n7; arm_r>trunk 69 fr (f3..) worst 3.7cm f0 n1
+LIMB gideon_hoh_swordcombo 156 frames: 260 failing (pair,frame) | arm_l>trunk 156 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 104 fr (f0..) worst 3.7cm f0 n4
+LIMB gideon_hoh_throw   121 frames: 209 failing (pair,frame) | arm_l>trunk 121 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 81 fr (f1..) worst 3.8cm f1 n4; hand_r>legs 7 fr (f80..) worst 1.6cm f70 n1
+LIMB gideon_hoh_thunderstep  83 frames: 146 failing (pair,frame) | arm_l>trunk 80 fr (f0..) worst 3.9cm f0 n5; arm_r>trunk 66 fr (f7..) worst 1.9cm f2 n2
+LIMB gideon_hoh_walk     79 frames: 158 failing (pair,frame) | arm_l>trunk 79 fr (f0..) worst 5.9cm f0 n19; arm_r>trunk 79 fr (f0..) worst 4.4cm f0 n8
+LIMB_TOTAL 4287

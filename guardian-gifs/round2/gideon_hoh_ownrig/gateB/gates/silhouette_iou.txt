@@ -1,0 +1,11 @@
+yaw0 vs idle: combo1 0.45 combo2 0.44 throw 0.45 catch 0.61 parry 0.72 shieldthrow 0.46 sword1 0.46 sword2 0.53 sword3 0.37 heaven 0.52 lunge 0.34 javelin 0.38 rain 0.33 thunder 0.52 storm1 0.50 storm2 0.57 prayer 0.45 rapture 0.44
+yaw0 closest pairs: combo2/sword1 0.72 combo1/sword1 0.70 sword1/javelin 0.65 catch/sword2 0.65 catch/parry 0.65
+yaw45 vs idle: combo1 0.50 combo2 0.43 throw 0.45 catch 0.59 parry 0.59 shieldthrow 0.41 sword1 0.32 sword2 0.55 sword3 0.40 heaven 0.49 lunge 0.43 javelin 0.36 rain 0.31 thunder 0.59 storm1 0.50 storm2 0.63 prayer 0.21 rapture 0.42
+yaw45 closest pairs: catch/sword2 0.73 catch/storm2 0.66 sword2/storm2 0.64 throw/shieldthrow 0.62 sword1/javelin 0.61
+yaw-45 vs idle: combo1 0.50 combo2 0.53 throw 0.43 catch 0.64 parry 0.60 shieldthrow 0.50 sword1 0.51 sword2 0.69 sword3 0.46 heaven 0.48 lunge 0.45 javelin 0.46 rain 0.49 thunder 0.58 storm1 0.41 storm2 0.38 prayer 0.36 rapture 0.48
+yaw-45 closest pairs: catch/sword2 0.73 sword1/javelin 0.70 combo2/heaven 0.69 catch/parry 0.68 combo2/throw 0.67
+yaw90 vs idle: combo1 0.28 combo2 0.38 throw 0.51 catch 0.45 parry 0.46 shieldthrow 0.48 sword1 0.30 sword2 0.48 sword3 0.52 heaven 0.49 lunge 0.40 javelin 0.29 rain 0.52 thunder 0.54 storm1 0.42 storm2 0.44 prayer 0.44 rapture 0.41
+yaw90 closest pairs: storm2/rapture 0.72 sword3/heaven 0.68 sword1/javelin 0.67 thunder/storm2 0.64 catch/shieldthrow 0.62
+yaw-90 vs idle: combo1 0.30 combo2 0.37 throw 0.59 catch 0.54 parry 0.58 shieldthrow 0.54 sword1 0.32 sword2 0.61 sword3 0.52 heaven 0.53 lunge 0.37 javelin 0.31 rain 0.54 thunder 0.63 storm1 0.48 storm2 0.64 prayer 0.44 rapture 0.42
+yaw-90 closest pairs: sword1/javelin 0.73 catch/sword2 0.71 parry/shieldthrow 0.67 sword3/heaven 0.67 combo1/sword1 0.66
+mean IoU over the 5 views, highest pairs: catch/sword2 0.68 sword1/javelin 0.67 catch/parry 0.60 idle/parry 0.59 parry/sword2 0.58 shieldthrow/sword2 0.57 idle/sword2 0.57 parry/thunder 0.57
