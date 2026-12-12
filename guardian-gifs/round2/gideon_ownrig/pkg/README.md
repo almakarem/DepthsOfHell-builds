@@ -281,3 +281,13 @@ MED flags, verified and left open for the coordinator (each is a clip pose, not 
 LOW: Dawn Arc wind-up 0.00-0.85 reads weakly (he is turned away); the kneel end pose with the sword planted (intended).
 
 Peaks (true peak, ffmpeg ebur128): phone -1.7, showcase -2.3, clips -1.6..-1.9 dBTP (all <= -1.5). Tests: his groups + vfx_gideon (with the elbow rule) --retries 0: ALL PASSED, 0 script/parse errors, clean import.
+
+## k19f7 Last Rites / Oath recovery fix (WIP, 2026-12-13) -- NOT READY
+Game `tripo-rigs-gideon` 1d60a7e0 (WIP): clips **k19f7** (md5 a9d40a92) = k19f6 + sword-hand-only blade lifts (crl.sh / lift3.py, flat turned to the camera),
+hit frames bit-identical. Package above RE-CUT from take **a19** + showcase **s15** (floor 12, seed 52, the refectory, z8). Peaks -1.7..-2.1 dBTP.
+- Last Rites after the thrust: screen tip-up (facing / front-left / front-right) min over 1.80-2.45 s: k18 -0.83/-0.67/-0.77, k19f6 -0.70/-0.36/-0.74,
+  **k19f7 +0.60/+0.51/+0.75**; tip up in all three views 0.11 s after the thrust (k19f6 0.73 s, k18 0.86 s). Fresh reviewer: PASS (blade back up by the shoulder).
+- Oath tip up in all three views after cut 1: 0.15 s (k19f6 0.24, k18 0.27); after cut 3: 0.15 s (k19f6/k18 0.42) in the clip data.
+  OPEN (reviewer HIGH): in the take, after cut 3 the raised blade sits over his torso at the take's camera angle and reads as a stub/down for ~0.4 s.
+- In-engine pages (k19f6 top, k19f7 bottom): `crops/fix4/gideon_lastrites_k19f6_vs_k19f7_lastrites_{1.9,2.1,2.3}_ingame.jpg`,
+  `crops/fix4/gideon_oath_recovery_k19f6_vs_k19f7_oath_{1.0,2.3}_ingame.jpg`.
