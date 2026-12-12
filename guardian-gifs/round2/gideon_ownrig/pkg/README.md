@@ -1,13 +1,13 @@
 # Gideon (the Sun Knight, fight 1): package
 
-Game: branch `tripo-rigs-gideon`, 2579dcfb (WIP before it: ed810ec8). Clips untouched: gate B bake k17 (dcbf1685; the installed
-gideon_clips.glb md5 matches gideon_b/k17/c.glb). Not merged, and his real fight wiring is NOT here (see "Test spawn").
+Game: branch `tripo-rigs-gideon`, **dfe99ed3** (k19 elbow fix + package re-cut; see the last section). Clips: k19f6 (gideon_clips.glb), rig19. Earlier rounds below.
+Not merged, and his real fight wiring is NOT here (see "Test spawn"). Rounds 1-3 below ran on the k17 clips.
 
 ## What is in this folder
 - `clips/gideon_<move>_z8.mp4`: AFTER-only (he has no "before"), one per attack, game camera zoom 8, floor 12 seed 52, the refectory room, with sound.
 - `gideon_phone.mp4`: every attack in one phone cut.
 - `gideon_showcase.mp4` + `gideon_showcase_contact.jpg`: hero hidden, camera on him, all attacks then the kneel (his fight-1 end).
-- `sheets/<move>.jpg`: six frames per attack from the move start, plus death (take a4).
+- `sheets/<move>.jpg`: six frames per attack from the move start, plus death (take a17).
 - `crops/gideon_<move>_hit.jpg`, `crops/gideon_judgement_columns_landing.jpg`: crops at the hit times (what was checked before the take was accepted).
 - `audio_req/gideon_voice.json`: copy of the voice request (pushed to `claude/project-thread-mccams`).
 
@@ -187,3 +187,97 @@ Global: no ring/outline layer in any of his recipes or GDScript (test), warm gol
 Tests (vfx_gideon, new): no ring layers/meshes; charge burst within 1 frame of the hit at the shield (0.06 m); charge never passes the hero; dawn ribbon gone <= swing end + 0.2 s; dawn wave toward the hero (dot 1.00); lance spear <= 18 frames; thrust light ends at the hero's chest; bash burst at the shield; consecrate has no ring; cape springs vs clip.
 Independent reviewer (fresh subagent, full after-only clips as 0.05 s frame strips + hit crops): first pass on take a12 flagged 3 HIGH (dawn ribbon hollow strands, lance reading as starting at the hero, oath third-blow light over his head): all fixed in a13 and confirmed fixed on re-check. Re-check's one new HIGH (Judgement clip 4.80-5.10 s, magenta orb and glow on his boots) is the take's scripted death of Gideon (FIGHTLOG death at clip 4.65 s): the stock loot drop's magenta glow, not one of his effects; it is in the after-only clip's 3.4 s tail. Known MEDs left: consecrate wash held 2.6 s (by design, holy ground), oath first-blow arc ~0.2 s after the sword, cape drape (clip).
 Peaks all <= -1.6 dBTP. Strut (k17 clips unchanged) 0 fails (crops/fix3/strut_final.json). Tests: his groups + vfx_gideon ALL PASSED --retries 0, 0 script/parse errors, clean import.
+
+## Final step (cape k18) + k19 elbow fix: package re-cut (2026-12-12)
+Game: `tripo-rigs-gideon` dfe99ed3 (k19 install 49dbc2bb before it). Clips = **k19f6** (md5 2b362dc7, = k19f3 + the Consecrate
+recovery re-key below), rig = rig19 (md5 3066fadf). Everything above (clips/, gideon_phone.mp4, gideon_showcase.mp4 + contact,
+sheets/) is RE-CUT from take **a17** + showcase **s13** (floor 12, seed 52, the refectory, zoom 8).
+
+### Cape (k18, final step)
+- k18 = k17 with only the cape bones re-keyed (cloak.l/r + spring_cape_*) in Last Rites, Consecrate and Judgement
+  (tools/character_fit/gideon_cape_k18/rekey.py; every other track identical, 15 other clips md5-identical). Mesh gates: 0 cape
+  verts in the legs, clearance >= 2.6 cm, cape pop <= 0.074 m/frame (k17 0.143), hem never under the floor.
+- In those moves, and now in **Oath** too (AMSA's Oath screenshot: the spring slab behind him between the blows, where the clip's
+  own drape hangs clean), the cape springs ease to 0 over 0.2 s so the keyed drape plays (Gideon.CAPE_KEYED); tested per move.
+- Before/after at the game camera, same move times: `crops/fix4/gideon_cape_kneel_before_after_z8.jpg` (take a13 = round 3, k17, vs a17; Oath 0.6/1.6, Last Rites 0.9/1.1, Consecrate 1.2, Judgement 3.1/4.0).
+
+### Judgement column foot
+- The GDScript shaft already had a foot fade; the Effekseer VFX_Gideon_Column (5 cylinder layers) kept a hard bottom edge
+  that read as a ring on the floor. All five now use `T_GideonColumnV` (the top fade of T_GradientV01 times a smooth fade over the
+  lowest 16 %; a numpy gradient, recorded in vfx/texture_prompts.json). Rebuilt + installed.
+
+### k19 elbow fix (what changed)
+- Rig19: forearm_tw.r re-weighted as a graded twist band (wsum 36 -> 314), per-vertex sums kept, no other joint changed.
+- Clips: the right (sword) arm re-keyed in 17 clips so the elbow bends on its hinge (the k18 forearm bent up to 180 deg off it:
+  the "inverted elbow") and the forearm roll is carried by the twist band; arm-chain bones + helpers only (diff19: 0 non-arm
+  tracks changed, cape tracks identical). Hit frames pinned to the k18 blade.
+- Package step (this round, coordinator's must-fix): **Consecrate 1.9-2.4 s recovery**: the k19 blade pointed down/flat (elevation
+  -12..0 deg at 2.13-2.33, tip at the floor in the front-left and elbow views) -> re-keyed (tools/character_fit/gideon_elbow_k19/crk.sh:
+  lift2.py raises the blade to >= 65 deg over 2.15-2.38 s, interp 2.083-2.200 eases the 2.13 swing, hpush (whole arm) clears the
+  head at 2.133 and the hand 2.5 deg at 2.117, capfix). A first cut at 42 deg (k19f5) still read as "pointing down" at the game
+  camera (a blade aimed toward the camera at 42 deg projects flat/down from 38 deg above), so the bar is the SCREEN: su.py
+  measures the blade's on-screen up share at the game camera for his turns 0/+45/-45: k19f3 2.20-2.40 = +0.06..+0.27 (flat/down),
+  k19f6 = +0.40..+0.98 (tip up) in all three. Only consecrate frames 2.03-2.45 moved; its hit frame unchanged.
+- Dawn Arc 0.75-0.85: the blade is partly behind the raised fist from the facing/front-right views for ~6 frames (0.1 s) of the
+  rising wind-up; accepted as "a few frames" (coordinator's rule), not changed; Dawn ribbon test 5.8 deg (limit 12).
+
+Gates (k19f6; Python unless noted):
+
+| gate | k18 | k19f6 |
+|---|---|---|
+| elbow rule (elb3: flex>110 roll<=60, flex>60 on the hinge, no flip >15/frame), bad frames | 1810 | **0** |
+| elbow_gate.py (rig19 skin, no known list) | FAIL | **PASS** |
+| humeral twist > 90 deg, frames | - | 0 |
+| rig caps over (capfix measure; Blender capscan on the k19 pipeline) | 0 | 0 |
+| hclear fist -> head min | - | 19.8 cm |
+| hclear sword -> head min (>= 8) | - | 10.9 cm (Consecrate 2.15) |
+| blade hidden behind head/chest at the game camera (<= 30 %) | - | 25 % max |
+| strut | 0 fails | 0 fails (k19f6) |
+| Godot: elbow rule test, 18 clips x 2 arms every frame | - | ok |
+
+Blade vs k18 (bladecmp, tip 1.1 m up the blade):
+
+| clip | hit frames dir / tip | off-hit max dir dev |
+|---|---|---|
+| Oath (3 hits) | 5.1 deg / 9.7 cm | 120 deg @1.28 (wind-up window 0.48-0.68: 87) |
+| Dawn Arc | 1.2 / 1.9 | 138 deg @0.80 |
+| Consecrate | 1.0 / 1.7 | 112 deg @0.47 (+ the 2.1-2.4 re-key: blade raised, by design) |
+| Last Rites (2 hits) | 0.2 / 0.4 | 101 deg @2.32 |
+| Riposte | 4.2 / 6.5 | 48 deg |
+| kneel / lance / stagger | - | 29 / 27 / 18 deg |
+
+Off-hit blade tilts were accepted by the coordinator up to ~87 deg in the Oath wind-ups. Higher: **Dawn Arc 148 deg at 0.80**
+(k18's own 1-frame snap frame there), **Consecrate 112 deg at 0.47**, **Last Rites 101 deg at 2.32**, **Oath 120 deg at 1.28**
+(the planner's head clearance / readability turns; hit frames stay on k18).
+
+Blade tip below the hilt outside the impact (tipscan.py, every frame): Consecrate's remaining tip-down frames are the drive into
+the floor and the planted hold (0.50-2.03, same as k18; the hilt is at chest height and the blade stands in the ground) and its
+low wind-up 0.18-0.42 (k18 -21, k19 -20). Kneel (1.1-4.0) = sword planted, the fight-1 end, same as k18.
+
+In-engine pages (game camera pitch -38 ortho, floor 12, seed 52; k18 top, k19 bottom: facing / front-left / front-right / elbow):
+`crops/fix4/gideon_elbow_k18_vs_k19_<clip>_<t>_ingame.jpg` (11 clip/times from the install; consecrate 2.13 re-shot on k19f6),
+`crops/fix4/gideon_consecrate_recovery_k19f6_2.2_2.3_ingame.jpg` (the re-keyed hold).
+
+### Independent full-clip review
+Fresh subagent (had not seen the work), given the whole-clip strips every 0.05 s of all 7 moves (take a17), the hit sheets,
+the showcase contact (s13), the Consecrate in-engine pages and the checklist (weapons up; tip never below the hilt outside the impact;
+VFX 3D/no rings/no cyan; no glow; elbows/wrists natural, forearm roll; nothing through the head/body; cape; feet; Oath three cuts; z8).
+**Result: no HIGH flag on Gideon.** PASS: elbows/wrists at the game camera (k19 elbow hinges correctly; "clearly better than k18"),
+nothing through body/head, cape (no flat flap, no floor/leg pass seen), feet, Oath three distinct cuts (overhead diagonal / horizontal
+sweep / rising vertical), reads at z8, no cyan, no rings.
+MED flags, verified and left open for the coordinator (each is a clip pose, not the package; listed so nothing is hidden):
+- Last Rites 1.80-2.45 (MED-HIGH): after the thrust the sword hangs low by his leg. tipscan: k19 tip -6..-14 deg below the hilt
+  1.65-2.20 where k18 held +9..+28 (a k19 off-hit change, 62 frames). Cheap fix if wanted: the same crk.sh/lift2 lift on
+  lastrites 1.65-2.25 (then gates, install, re-take).
+- Oath 1.95-2.25 / 1.05-1.30: follow-through held low after cuts 3 and 1 (k18 the same: -23 / -36 deg); Oath 0.00-0.25: the take's
+  cross-fade from the walk into Oath (the clip's own keys start with the blade up).
+- Consecrate 0.65-1.00 (reverse-grip wind-up into the plunge) and 1.85-2.05 (pulling the blade out of the floor): the impact itself; same as k18.
+- Consecrate close-ups only: the forearm crowds the face at 2.13-2.3 (hclear sword >= 10.9 cm, fist >= 28.9 cm; not visible at z8).
+- Lance 1.45-1.65: sword arm low after the throw (clip pose, k18 the same).
+- Charge shield burst (1.00-1.20) and Last Rites shield crescent (0.90-1.05) read flat at this angle: they are the round-3 solid
+  lathe light shapes (GideonShieldBurst, 3D, depth-tested), unchanged since round 3 (accepted there).
+- Judgement ~2.40-2.70: a column's light lands beside him and lights his head/shoulders gold (a light on him, not an emissive glow).
+- Hero hit flash (red silhouette / gold in the columns): the stock hero hit flash, not Gideon's.
+LOW: Dawn Arc wind-up 0.00-0.85 reads weakly (he is turned away); the kneel end pose with the sword planted (intended).
+
+Peaks (true peak, ffmpeg ebur128): phone -1.7, showcase -2.3, clips -1.6..-1.9 dBTP (all <= -1.5). Tests: his groups + vfx_gideon (with the elbow rule) --retries 0: ALL PASSED, 0 script/parse errors, clean import.
