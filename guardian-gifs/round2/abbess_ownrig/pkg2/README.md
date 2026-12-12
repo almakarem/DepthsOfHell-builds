@@ -13,6 +13,123 @@ is in `../pkg/`.
 - `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f13 after), plus
   `sheets/death.jpg`.
 
+## Tune 5 (after the coordinator's final re-check)
+
+Game 36ccd7b on tripo-rigs-abbess. Her splash and vespers clips are re-keyed (bake k13); everything else is effects.
+- The after side is the new take f18 (floor 12, seed 52, refectory, z8); the before side is still b1z8.
+- The showcase is take s22 (hero hidden, `--clear=1`, death tiles from `death_pick`).
+- Every `ba/` clip, the sheets, the phone cut and the showcase plus its sheet are re-cut from f18 and s22.
+- Why takes f14 to f17 were redone is in `tune5_retakes/retakes.md`.
+- This section is current where it differs from the ones below it.
+
+### 1. Flood target disc (flood about +0.5 to +2.2)
+- **Cause:** her flood warnings were stock `Telegraph` circles. In its subtle mode the shader draws a feathered fill and
+  a rim, and several of them overlap on the hero. Even recoloured dark blue, that read as a UI reticle.
+- **Fix:** in her code only, `AbbessFx.flood_warn` re-skins each of her flood telegraphs (`FloodWarnDrive`). Each one
+  is now a dark patch of gathering water with a ragged spreading edge, no rings and no rim. It reads the telegraph's own
+  age and length.
+- The stock Telegraph is untouched. With the patterned (accessibility) setting on, her warnings keep the stock pattern.
+- Test: every flood warning carries the re-skin unless patterns are on (18 of 18).
+
+### 2. Flood columns (flood +1.6 to +2.6)
+- **Cause:** `VFX_Abbess_Flood_Fall` dropped thin dark sprites from 6 m up. They ran over the wall tops and into the
+  void at the top-left (Tune 4's take f13 at about 31.6 s).
+- **Fix:**
+  - The recipe's 6 m `Falling water` and `Falling core` are removed. It keeps 10 drops from 2.2 m.
+  - The water is now `AbbessFx.FloodColumn`: a 2.4 m column of two sheets facing the camera. It is murky teal with a
+    lighter teal mid-tone edge (0.24, 0.40, 0.42), not white, and fades out at its top.
+  - At its foot are soft round foam puffs. After f14, the banded edges and square foam cards were softened.
+  - The 2.4 m column stays under the wall tops at z8.
+- Test: one column per circle, the tallest 2.40 m (2.5 m allowed).
+
+### 3. Vespers (vespers +0.4 to +4.5)
+Each of the 12 bell strokes (`AbbessFx.vespers_stroke`) now draws three things:
+- The bell's motes, as before.
+- `MoteRing`: 44 drowned-green motes on a ring 1.0-1.25 m across. They rise from hip to head height around her body,
+  and 10 more rise at the bell. After f14 the ring was made larger, with more motes and more alpha.
+- A faint dark-water ripple on the floor (`ClipBand`, dark mode). It is near-black water at alpha 0.5 or less, with no
+  pale rim and no bullseye, and it lives 0.34 s, shorter than the 0.356 s between strokes.
+
+The clip now has two slow bows between strokes (`vb_bow`): lean 3, chest 6, head 16 deg. The wrist stays within ±25 deg.
+A stronger bow (x1.6) put the crozier through the skirt, so it is x1.0.
+
+Test: 12 strokes give 12 pulses, 12 rings and 12 ripples; the ripple is dark and shorter than a stroke gap.
+
+### 4. Splash windup and fling (splash +0.3 to +1.3)
+- **Windup cause:** the old dip hung the forearm down, so the shaft lay forward at hip height and the crook dipped
+  toward the floor.
+- **Windup fix:** a new draw (`sp_draw`) carries the crozier up and out at her right side. The crook stays at or above
+  shoulder height for the whole windup (2.4-3.1 m in the bake) and never points at the floor.
+- **Fling fix:** the throw (`sp_throw`) goes forward and up toward her front.
+- **The water.** It leaves the crook as a new GDScript `AbbessFx.WaterFan`, which replaces the Effekseer Spray on the
+  splash.
+  - Three takes (f15 to f17) could not aim the Effekseer Spray's fan at the hero by setting its rotation.
+  - The WaterFan is placed at the crozier head and aimed with `look_at` at the hero's circle.
+  - It is a torn sheet of murky teal water, lighter teal (not white) along its leading edge, with 26 droplets flying
+    out and falling. It is unshaded and depth-tested, and gone in 0.5 s.
+  - The Spray effect is still used for the flood's call (thrown up).
+- **Aim checked:**
+  - `tune5_retakes/abbess_waterfan_4sides.jpg`: the fan at the game camera for a foe on four sides of her. It is off by
+    0.00 deg on each side.
+  - In f18 at 11.55 and 11.65 s the fan runs from the crook down onto the hero's circle
+    (`tune5_retakes/f18_splash_fan_11.45-11.75s.jpg`).
+- Test: from the crozier head (gap 0.000 m), the fan is thrown at a foe at 0/90/180/270 deg within 3 deg.
+
+### 5. Hook pull streak (optional)
+`PullStreak` is now a wake, not a bar:
+- soft Gaussian edges and feathered ends;
+- noise-torn gaps;
+- 24 segments with a wavering width and a slight sideways drift.
+
+### Clip gates (bake k13; only splash and vespers changed)
+- Bake: CAPWARN 0.
+- cmpclips against k11: splash 1.308 m, vespers 0.171 m, every other clip 0.00000 m.
+- Prop gate (all 15 clips): THROUGH none, FLOOR_TOTAL 0.
+
+| gate | splash | vespers |
+|---|---|---|
+| abgate under8 / past-cap | 0 / 0 | 0 / 0 |
+| head-crozier | 0.437 m @ f57 | 0.291 m @ f104 |
+| slide | 0.0 | 0.0 |
+| limb, failing (pair, frame) | 20 (worst 2.7 cm; k11 11) | 33 (worst 3.9 cm; k11 23) |
+| pops | handslot.r 0.143 m @ f48, start of the fling (k11 0.126) | 0.029 m or less |
+
+- Limb failures are shallow sleeve-to-trunk contacts.
+- Strut fails 0. Keys: FLAGGED > 0.9 0.
+- Weapon: the crook never tips toward the floor in either clip.
+- Events re-derived (`guardian_events.py`):
+  - Splash: cast 0.267, swish 0.583, whoosh 0.633, hit 0.917, step_r 0.933. The game strikes at 0.7 of the clip
+    (0.91 s), on the hit.
+  - Vespers: unchanged.
+
+### Tests (Tune 5)
+Her 14 groups plus `vfx_abbess` (`--retries 0`) on 36ccd7b: **ALL TESTS PASSED, 668 checks**. The logs have
+0 `Parse Error` and 0 `SCRIPT ERROR` (grepped). Godot import is clean (0 SCRIPT ERROR) and the md5 check is 14/14 ok.
+The run logs freed-lambda errors from evelyn_judged's effects, not hers; they were there before this round.
+
+### Peaks (Tune 5)
+True peak, measured after encoding (`lim.py`, 4x oversampled), every file under -1.5 dBTP:
+
+| file | dBTP |
+|---|---|
+| ba/abbess_baptism_z8.mp4 | -2.4 |
+| ba/abbess_bell_z8.mp4 | -1.8 |
+| ba/abbess_bellall_z8.mp4 | -1.7 |
+| ba/abbess_flood_z8.mp4 | -1.9 |
+| ba/abbess_hook_z8.mp4 | -1.9 |
+| ba/abbess_sink_rise_z8.mp4 | -2.7 |
+| ba/abbess_splash_z8.mp4 | -1.8 |
+| ba/abbess_vespers_z8.mp4 | -12.9 |
+| abbess_phone.mp4 | -1.7 |
+| abbess_showcase.mp4 | -1.6 |
+
+### Evidence (full-size frames, `tune5_retakes/`)
+- `abbess_waterfan_4sides.jpg`: the fan's aim from four sides.
+- `f18_splash_fan_11.45-11.75s.jpg`: the fan going at the hero in the take.
+- `f18_s22_flood.jpg`: the flood warnings as dark water and the columns (f18 30.4 / 31.0 / 31.6 s, s22 30.3 s).
+- `f18_vespers_hook.jpg`: the vespers ring (23.95 / 24.3 s) and the hook wake (4.6-4.9 s).
+- The retake crops from f14 to f17.
+
 ## Tune 4 (after the coordinator's Tune 3 check)
 
 Game 3b672bd on tripo-rigs-abbess: effects only, her clips are not changed (bake k11). The after side is the new take f13

@@ -32,3 +32,7 @@ placed at the crozier head and aimed with `look_at` at a foe 4 m away on each of
 It is rendered at the game camera (orthographic, pitch -38, yaw 45) 0.22 s after the throw. The yellow dot is the crook,
 the red capsule is the foe. All four fans go from the crook to the foe, and the measured throw direction is off by
 0.00 deg on each side. The vfx_abbess test asserts the same within 3 deg.
+
+## f18 + s22 (the one take after the water fan)
+`f18_splash_fan_11.45-11.75s.jpg`: at 11.55 and 11.65 s the fan runs from the crook down onto the hero's circle. Passed;
+no further take. The other items were checked on the same take: `f18_s22_flood.jpg`, `f18_vespers_hook.jpg`.
