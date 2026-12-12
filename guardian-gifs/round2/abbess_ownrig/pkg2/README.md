@@ -13,6 +13,26 @@ is in `../pkg/`.
 - `sheets/<move>.jpg`: strips at fixed offsets from each move's start (top row b1z8 before, bottom row f13 after), plus
   `sheets/death.jpg`.
 
+## Summon fix (convent bell sisters)
+
+The game commit is 6cf194f on tripo-rigs-abbess. Only her spawn path changed; the Penitent Sister mob is untouched.
+- **Model:** the bell already called `penitent_sister`, not Luvart's `penitent_sister_summon`. That mob already wears the
+  Third Circle model: `assets/models/third_circle/penitent_sister.glb` on Rig_Medium, scale 1.0, with its own clips.
+  No other Penitent Sister model exists on any branch. A new test checks the model, the rig and the scale.
+- **Pale flash removed:** the bell rang the sisters it had just raised, and the stock `hear_bell` lit their bodies
+  pale yellow-white for 0.2 s. With her own look, the sisters rising now get the bell's charge without the flash. They
+  come up dark out of her water pool, with no light, glow or self-lit surface.
+- **No pop:** the rise clip was blended in from the standing idle. Its first frame is about 1 m under the floor, so the
+  sister showed full height for a frame before she sank and rose. She now rises from the clip's first frame.
+- **Showcase:** re-filmed as take u1s (r1s staging plus `--linger_convent_bell=1.6`). Both sisters rise and stay in
+  shot for about 2 s before the cut (`tune5_retakes/summon_fix/showcase_rise_u1s_7.95-8.55s.png`).
+  - The showcase sheet is re-made from u1s.
+- **ba bell:** re-filmed as takes u2b (before: 6644946 clips and data, `ABBESS_FX=0`) and u2a (after), with the same
+  linger. Its sheet is `sheets/convent_bell.jpg`; the before row shows the old pale flash at +1.2 s
+  (`tune5_retakes/summon_fix/ba_bell_before_after_1.2-2.0s.jpg`).
+- The phone cut and the other ba clips are unchanged. The phone cut's bell still shows the old flash.
+- Peaks: ba bell -1.6, showcase -1.7 dBTP. Tests: her 14 groups plus vfx_abbess ALL PASSED (670 checks, --retries 0), 0 Parse/SCRIPT ERROR; import clean, md5 14/14.
+
 ## Tune 5 (after the coordinator's final re-check)
 
 Game 36ccd7b on tripo-rigs-abbess. Her splash and vespers clips are re-keyed (bake k13); everything else is effects.
