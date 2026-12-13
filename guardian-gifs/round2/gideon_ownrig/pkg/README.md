@@ -308,3 +308,39 @@ and every other clip and range are bit-identical to k19f7. The package above was
   This range is unchanged since k18 (k18 is worse: -0.41). Fix next: the same crl8 treatment on 0.05-0.45.
   MEDs: shield hand on the crown during cuts 2-3 (1.25-1.85); hilt crosses the face on the raise into cut 3 (1.55-1.60); Last Rites windup blade edge-on behind the head (0.25-0.85);
   plus the earlier MEDs (Oath low between cuts 1-2; showcase dawnarc +1.25 and lance +1.35 with the blade hidden).
+
+## k19 FINAL: k19f9 Oath opening lift (2026-12-13) -- READY
+Game `tripo-rigs-gideon` (see the commit "Gideon k19f9 ...") : clips **k19f9** (md5 37daa74d) = k19f8 + the Oath sword arm on 0.02-0.47 s only (poseh4.py toward the Oath 0.47 raised pose,
+ramp in 0.02-0.14, held to 0.40, ramp out by 0.47; capfix; tsplice onto k19f8). The clip's first frame (the blend in from walk) and cut 1's hit at 0.78 are bit-identical;
+every other clip and range is bit-identical to k19f8 (tdiff: only the 9 right-arm bones, 0.017-0.467 s). The package above was RE-CUT from take **a23** and showcase **s19**
+(floor 12, seed 52, the refectory, z8). Peaks -1.6..-2.8 dBTP.
+
+Final numbers (screen tip-up at the game camera, min, facing / front-left / front-right; > 0 = tip up on screen):
+- **Oath opening 0.05-0.45 s: k19f8 +0.26/-0.13/+0.67 -> k19f9 +0.75/+0.54/+0.85.** Blade flat to the camera 0.10-0.45 s (1 = flat faces it, 0 = edge-on): k19f8 0.10/0.08/0.49 -> **k19f9 0.79/0.45/0.53**
+  (it passes edge-on for 1-2 frames at 0.05-0.08 s while it turns up).
+- Oath cut 3 recovery 2.20-2.55 s: **+0.92/+0.66/+0.97** (k19f7 -0.38/+0.01/-0.46).
+- Last Rites after the thrust 1.80-2.45 s: **+0.62/+0.56/+0.75** (k18 -0.83/-0.67/-0.77).
+- Consecrate recovery 2.10-2.40 s: **+0.46/+0.45/+0.50**.
+
+Gates (k19f9): elbow rule 0, elbow_gate PASS, twist hum>90 0, caps identical to k19f8 (no new excess), sword / fist to head 10.9 / 19.8 cm (>= 8), blade hidden max 25 % (<= 30),
+diff19 0 (sword arm only), Dawn ribbon 4.4 deg (< 12), strut 0, tipscan unchanged, pops max 0.131 m (consecrate, unchanged; Oath 0.078), prop_gate unchanged.
+Shield hand on the crown (Oath 1.25-1.85): prop_gate shield -> head min 37.4 cm with 0 face crossings; left gauntlet -> head min 47.3 cm (1.2-1.9 s). Near/over it in the
+camera's view only, nothing goes into the head: left as is.
+Tests `--only=gideon` (his groups + vfx_gideon with the elbow rule) --retries 0: ALL TESTS PASSED, 0 script errors, clean import.
+
+In-engine pages (k19f8 top, k19f9 bottom; facing / front-left / front-right / elbow close-up):
+`crops/fix4/gideon_oath_opening_k19f8_vs_k19f9_oath_{0.25,0.15,0.4}_ingame.jpg`. At 0.25 s the blade now stands up beside his right shoulder in every view (it hung at his hip, edge-on, before).
+
+Fresh reviewer 4 (had not seen the work; scoped to NEW/REGRESSED vs k18 + the coordinator checklist; strips of all 7 moves at 0.05 s, k18 strips, showcase contact, the page): **PASS, no HIGH.**
+Oath opening: "the blade is clearly upright from about 0.10 s through 0.50 s and reads at z8"; Oath reads as three cuts; elbows natural; no cyan / white rings; feet planted; cape OK.
+
+MEDs (known, accepted):
+- Oath low between cuts 1 and 2.
+- Shield hand near the crown during Oath cuts 2-3 (visual overlap only, see above).
+- The hilt crosses the face on the raise into Oath cut 3 (1.55-1.60).
+- Last Rites wind-up blade edge-on behind the head (0.25-0.85).
+- Showcase blade hidden at dawnarc +1.25 and lance +1.35.
+- Off-hit blade tilts above ~87 deg (planner head clearance / readability, by design).
+- Reviewer 4 extra MEDs, all on clips this round did not touch (bit-identical to k19f8; the take's camera side differs from the k18 strips, so the reviewer could not
+  confirm them as regressions): Judgement walk-out 4.20-4.75 blade hidden by the body; Lance start / recovery blade hidden and the wind-up held at waist height;
+  Last Rites 0.00-0.10 and 1.45-1.80 blade low; Dawn Arc wind-up blade tip-down and hidden behind the head at 0.95-1.05. LOW: Oath 0.00-0.05 blade low (the blend in from walk).
