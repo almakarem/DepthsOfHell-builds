@@ -1,0 +1,10 @@
+k47 (fix round 5, coordinator FIX 5 HIGH + forearm restore) - WIP, NOT READY. Game WIP 26403faf (DoH_rigs_ol).
+HIGH 4 judgement: elbow bend 0.5-2.4 s 20-27 deg (k45d 13-17), fist sway 18/12/9 cm (k45d 3/6/7), side lean, clavicle lift.
+  REGRESSION: olgate head-balance 0.070 m @94 (73 frames under 8 cm) and shoulder_raise.r 144 > 140 on 69 frames (the clav lift). Next: jw_clav 0, smaller jw_bend x (-0.12).
+HIGH 5 hook: thrust ht_dir forward/lower + hk_mid in-between swings the Balance out at his right; olgate head-balance min 0.294 m. Screen overlap at z8 not yet checked in a take.
+HIGH 3 tithe: book origin 1.76 -> 1.65 m at the hit, 19 -> 37 cm forward (chest frame); quill pinch; lash starts 10 cm past the nib.
+  Still OPEN: at yaw 90 the open book's top still reaches head height (crops/ba_k47h.jpg); lower the fist more (tb_da/tb_de).
+HIGH 2 flick: seat45 cap 4.5 -> 6.5 cm (the ledger left fist needed 5.6 and was capped). Not verified visually (crops/flk_ba.jpg: hand hidden behind the pan at yaw 45).
+HIGH 1 slam book: NOT FIXED (reverted to k45d). HeldStow swap windows added (unused); see handoff.
+Forearm restore: rig v6 (tools/restore47.py): 1340 tris of the raw forearm island kept <= 1 cm past the wrist, fragments past it dropped; section t=0.6 within 4.5 cm: 29 cm2 / 170-180 deg (v5 16 cm2 / 100-120). Audit recheck OPEN.
+Probe 1.53 deg / 1.05 cm (unchanged, death f132). Wrist gate PASS 0. Bake diff: only hook, judgement, tithe raw clips changed (adiff_raw.txt); ledger post-pass only.
