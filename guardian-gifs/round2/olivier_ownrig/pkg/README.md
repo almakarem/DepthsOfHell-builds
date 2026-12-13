@@ -1,4 +1,5 @@
 # Olivier (the ledger-keeper Guardian): package
+**Status (2026-12-13 ~05:40): NOT READY.** Current cut: take f21 + showcase s18 on the k39b clips (game 6882862d). Review r2 FAIL with 3 clip-level HIGHs (upper wing reads as a raised arm in sweep and Compound Interest; Compound Interest wind-up Balance across the head). See "Fix round 3".
 
 Game: branch `tripo-rigs-olivier`, **d0125eb7** (package commits: a4919caf foley/events/test spawn, ab3b6e8d, 98c2e7c8 voice,
 7957d78d, 1d26d20d tint + landing pieces from the pan, 37cf9843 slam patch at the pan, 3ba61c62/8b8d018e/d0125eb7 ink + teardown fix). Clips untouched: gate B bake k33 (c405ccc9). Not merged, and his real fight wiring
@@ -131,8 +132,8 @@ Final take f17 + showcase s14 (floor 12, seed 52, refectory, z8). Clips, phone c
 - Independent review (fresh subagent, whole-clip strips every 0.05 s, hit sheets, showcase contact, tint strip; checklist incl. elbows): r1 FAIL (2 HIGH: weights read as olive/yellow bells, black impact crack starbursts ~1 s) -> fixed; r2 PASS (no HIGH). MED left: coins still flat lemon discs, ledger-flick/tithe strand an opaque black ribbon (brief, no floor ink), slam star hard-edged, weights a touch mustard at z8. review_fix2/.
 - Peaks: all <= -1.6 dBTP (peaks.txt).
 
-## Fix round 3 (coordinator, 2026-12-13) - NOT READY (clip-level review HIGHs open)
-Final take f19 (game 07c57e05) + showcase s16 (floor 12, seed 52, refectory, z8). Clips, phone cut, showcase + contact sheet and sheets were re-cut. Hit sheets are in `crops/fix3/hs19_*.jpg (round-1 review take: hs18_*.jpg)`; per-hit 2x2 grids are `crops/fix3/*_grid.jpg`.
+## Fix round 3 (coordinator, 2026-12-13) - NOT READY (r2 review FAIL: wing-as-arm and Compound Interest wind-up still open)
+Current take **f21** (k39b clips, game 6882862d) + showcase **s18** (floor 12, seed 52, refectory, z8). Clips, phone cut, showcase + contact sheet and sheets were re-cut from f21/s18 (round-1 cut was f19/s16). Hit sheets for f21: `crops/fix3b/hs21_*.jpg`. Round-1 hit sheets: `crops/fix3/hs19_*.jpg` (review take: hs18_*.jpg); per-hit 2x2 grids are `crops/fix3/*_grid.jpg`.
 
 ### Clip fixes k34-k37 (installed before this round; game d0e4d6b8)
 Crops are in `gateB/part7/` (k34 at its root, then `k35/`, `k36/`, `k37/`).
@@ -219,9 +220,50 @@ Crops are in `gateB/part7/` (k34 at its root, then `k35/`, `k36/`, `k37/`).
   4. **Third-arm read:** an upper wing seen edge-on rises over his head like a raised arm. Ledger (whole clip), tithe 0.4 / 1.2-1.6 s, coin spray 0.95-1.7 s, sweep 0.85-1.0 s.
   - **MEDs left with them:** open hands on the pole at the hook blow (0.92-1.0 s) and sweep (0.85 / 1.55 s); the quill hand open and the quill not reading at z8 in the flick.
 
-### Tests and peaks
+### Tests and peaks (round-1 cut f19)
 - Tests: his 11 groups (guardian_tripo, joint_lock, held_stow, pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps, vfx_olivier), run_job --retries 0, on the final code: ALL TESTS PASSED, 471 ok, 0 fail, 0 Parse/SCRIPT errors, 0 lambda prints; clean import (0 errors). godot_tests_final.log.
 - Peaks: all <= -1.7 dBTP (phone -1.9, showcase -1.8, clips -1.7..-2.5; peaks.txt). Strut on final: clips are k37 byte-identical -> k37 strut4 (planks 0).
+
+
+### Clip round k38, finished as k39b (2026-12-13; game 6882862d, WIP): the r1 clip HIGHs
+Clips re-baked from the generator (olivier_b/gen); only coins, hook, judgement, ledger and tithe changed (track diff vs k38j: the other 11 clips byte-identical). Crops k37 vs final at the game camera (yaw 0/45/-45): gateB/part7/k38/k39_pairs/.
+- **Judgement (0.5-2.4 s), Balance arm hidden at yaw 45:** the holding arm raised higher (jw_u/jw_l z +0.2), the right upper wing spread up and back (jw_ro 52 -> 75, jw_rf -22 -> -35), and the Balance no longer spun in the fist (jw_spin 60 -> 0). Fist outline against the floor (point-render measure "fistedge", hand cells next to empty floor): yaw 45 0.56/0.62 -> 0.71/0.88 (f60/f120), yaw 0 0.59/0.67 -> 0.73/0.68. Balance over his head on screen at yaw 45: 71 frames -> 4 (only the last rest frame); head-to-Balance 3D 0.170 -> 0.465 m. Crops: the raised sleeve and fist on the pole read at yaw 0, 45 and -45.
+- **Hook (1.1-1.4 s):** the haul holds the Balance further out and back (hh_u (0.8,0.15,-0.55) -> (0.7,0.4,-0.55)), the haul key at 0.65 instead of 0.62 (the hand's pop 0.178 -> 0.136). Crops: at yaw 45 the arm now reaches out to the pole with the fist on it (k37: the pole stood alone). Head-to-Balance 0.137 -> 0.36 m.
+- **Ledger flick, quill:** the quill was drawn, but mounted pointing back along his forearm, hidden by the sleeve (probe: 85% along the forearm toward the elbow). New mount (mob_models rot [-49.98,140.35,75.77], scale 1.15 -> 2.0): it stands up and out of the fist (up 0.6-0.8, out 0.55-0.75), tip about 1 m from his head; it reads as a feather in the fist at z5-z8 in the crops. The flick ink still starts at the nib (test: passes, 0.75 m out to his right). Quill fist fully closed (lq_fk 0.85 -> 1.0).
+- **Ledger, left arm:** the left fist further out on the planted pole (lh_t (0.56,-0.38,0.06) -> (0.66,-0.45,0.12)): the arm reaches out and down to the pole at yaw 0 and reads straight at yaw 45.
+- **Coins (0.95-1.7 s), right upper wing over his head at yaw -45:** the coins wing floor 75 -> 92 (both upper wings spread past level in 0.5-0.95 of the clip): right wing at yaw -45 now 0.4-10 cm BELOW the head silhouette in 0.95-1.65 s (k38j: 1-6 cm above); only the clip's last rest frame is above, as in idle. Balance over head on screen: yaw 0 1155 -> 164 points, yaw 45 3087 -> 2305.
+- **Limb gate:** the k38 level-wing floors had raised it (ledger 32 -> 138, tithe 90 -> 185); ledger floor 75 -> 85 and tithe 75 -> 80 bring it back (ledger 31, tithe 163); tithe's Balance-over-head on screen also drops (yaw 0 3211 -> 2355, yaw 45 1831 -> 622) and its wings are no higher over his head.
+- **Tests fixed (k38's own new checks were wrong, not the clips):** the flick's tucked-ledger distance is measured in his own units (the test world scales him; 0.62 m in world units); the Hook contact check now poses him at the Hook's own hit (it used whatever pose the moves before left him in).
+- **Not done:** Compound Interest's yaw-45 overlap during the wind-up (~0.2 s) left as k38 (minor, 0.2 s).
+- **k39b gates (all green):** track diff vs k38j: only coins, hook, judgement, ledger and tithe changed. prop_gate: no new item types. strut4 planks 0 (robe/hair 0; wing tips 1556, as accepted at gate B). Limb 2921 (<= 2924). Floor 0. Pops max 0.145 (sweep), hook 0.136. elbow_gate PASS. Gate files: gateB/part7/k38/k39_gates/.
+
+### Take f21 / showcase s18 (k39b), tests and peaks
+- Tests on the final code (his 11 groups, run_job --retries 0): **ALL TESTS PASSED, 472 ok**, 0 fail, 0 Parse/SCRIPT errors, 0 lambda prints; import 0 errors (`godot_tests_final.log`).
+- Peaks (`peaks.txt`, all <= -1.5 dBTP): phone -4.0, showcase -1.6, clips -1.6 (compound interest) .. -2.2 dBTP.
+- Takes f21 and s18: 2192 frames each, rc 0, no script errors.
+
+### Independent review r2 (fresh subagent, take f21; `review_fix3/r2/`: brief.md, review_r2.md, x/ frame pulls)
+- Material: whole-clip strips every 0.05 s (strips4), hs21 hit sheets, showcase contact sheet, the k37-vs-k39 crop pairs. Scope: new or regressed vs k37, plus the four r1 HIGHs.
+- **VERDICT: FAIL (3 HIGH).**
+- **r1 HIGHs:**
+  1. Judgement 0.5-2.4 s, Balance unheld (and hook 1.1-1.4 s): **FIXED.** The raised arm and the fist on the pole read through the cast; in the hook the arm reaches out to the pole near the crossbar.
+  2. Ledger flick (Balance at the waist, floating book, no quill): **FIXED** for the flick. The Balance stands at his side under his left hand; the book is put away; a white quill reads in his right fist and the ink starts at its tip and goes outward.
+  3. Compound Interest crossbar across his head: **moved, still open.** Clear from about 1.15 s, but in the wind-up (0.4-1.1 s, seen from behind at the game camera) the pan, crossbar and chains lie across his head and neck: about 0.7 s, well over the accepted MED of about 0.2 s.
+  4. Third-arm wing read: **still open.** Fixed in the ledger flick and mostly gone in coin spray, but present in sweep and compound interest.
+- **HIGH (open):**
+  - A. Compound Interest 0.4-1.1 s: the Balance across his head on screen (item 3).
+  - B. Sweep 0.0-0.7 s and 1.2-1.7 s: an upper wing seen edge-on rises straight up over his head with a knob tip and reads as a raised arm (`x/sw.jpg`). The r1 window 0.85-1.0 s is clean. Wind-up and recovery are the blends from and to rest, and the k39 probe already noted the rest/idle pose holds an upper wing above the head on screen, so the likely fix is the rest-pose upper-wing fold (idle plus every clip's blend in and out), not one clip.
+  - C. Compound Interest 0.0-0.5 s (new to the review): the same edge-on wing rises over his head like a raised arm with a fist; a weaker version stays to about 1.7 s (`x/ci_z8.jpg`).
+- **MED:**
+  - Tithe 0.3-1.05 s: the open ledger hangs in mid-air at shoulder height behind the Balance, with no hand on it.
+  - Ledger flick recovery 2.55-2.75 s: the closed book reappears floating at his hip before he takes it to his chest (about 2.8 s).
+  - Ledger flick 0.5-2.5 s: left hand open on the pole top.
+  - Ink lashes (flick blows 1.13/1.65/2.18 s, tithe about 1.0-1.1 s): still a dark, mostly opaque ribbon with black droplets (thinner and browner than r1).
+  - Hook 0.92-1.0 s: hand open on the Balance at the blow (carried over).
+  - Known and accepted: the Compound Interest yaw-45 wind-up overlap (~0.2 s); the ledger left arm slightly foreshortened at yaw 0.
+- **LOW:** the red-and-yellow vase-like object in tithe 1.05-1.6 s; in the judgement test clip the raised Balance touches the top edge of the frame.
+- **Improved since r1:** sweep arc a thin brass streak with a dark edge; slam a dark ink crack, no lemon starburst; coin and weight highlights brass-orange; weights land away with warm shaded sides; death unchanged (Balance and book flat).
+- **Why not fixed here:** B and C come from the rest-pose upper wing (all clips' blends, a gate-B accepted rest pose) and A is a wind-up re-key; that is more than the one targeted clip round this finish allowed, and it needs a coordinator call. Package NOT READY.
 
 ## Shared DroppedProps check (k36, 2026-12-12)
 k35 changed shared code: `scripts/world/dropped_props.gd` (a skinned prop's shape and floor contact come from its non-`spring_` vertices only) and `scripts/world/mob_models.gd` (PropClipSync `_lie_down` for the dead Balance's pans). This checks that no other Guardian's dropped props moved.
