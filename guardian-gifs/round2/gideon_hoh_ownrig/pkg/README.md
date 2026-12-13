@@ -1,6 +1,6 @@
 # Gideon, the Hand of Heaven (fight 2): package
 
-> PACKAGE RE-CUT 2 (2026-12-13, WIP, NOT READY): clips, phone, showcase, sheets and crops are cut from take **f16** / showcase **s12** (game e01e5170). Review pass 5 found open VFX HIGHs: see "Finish pass (f16)" at the end.
+> FINAL ROUND (2026-12-13, WIP, NOT READY): clips, phone, showcase, sheets and crops are cut from take **f18** / showcase **s14** (game a12b216f, clips v5). Review 7 found one HIGH left (the heaven hold hides the visor at side camera angles). See "Final round (f18 / s14)" at the end.
 > FIX ROUND 1 (game 3fcb6dbc): see "Fix round 1" at the end. Clips, phone, showcase, sheets and crops in this folder are re-cut from the fix-round takes.
 
 Game: branch `tripo-rigs-gideon-hoh`, 8bcd0758 (WIP before it: 0d585ca7, 0093e9db). Clips untouched: gate B bake k12 (d3c78848;
@@ -360,3 +360,85 @@ own body ON SCREEN at the game camera (each check projects the bolt with the liv
   - MED: shieldthrow has no hammer and both arms hang empty; groundstorm cracks touch his front foot, and the hit comes after the hammer
     lifts; rapture's player hit lands about 0.1 s before the bolts, and a bolt crosses his right gauntlet; the halo is flat-looking in
     javelin ~28.8 s; the prayer hit has no visible contact with the player; the swordcombo blade hangs down at the hit.
+
+## Final round (f18 / s14, game a12b216f, WIP -- NOT READY)
+### Coordinator rulings applied
+- VFX faults are only: a bolt that seems to start from or strike his own body; VFX over his face for more than 0.3 s; depth errors.
+  Bolts passing in front of him in 3D are fine.
+- Overhead holds are allowed. The face or visor hidden for more than 0.5 s, or anything through his head, crown or halo, is HIGH.
+- Accepted MEDs: groundstorm cracks at the front foot; prayer contact; the swordcombo blade at the hit; the halo in javelin; flat ribbons.
+### VFX re-judge of pass 5 (on f16 / s12)
+- throw 8.20, thunderstep 36.43-36.78 and prayer 52.45-52.60 were judged OK: each bolt comes from the hand or the feet, in front of him.
+- The swordcombo off-tip bolt ended on his own foot. It now lands at least BODY_R + 0.4 m out, slides sideways on screen until it
+  clears him, and starts where its line first clears his body on screen.
+- The showcase combo blow start now rides the hammer head.
+- The rapture ring falls on the hit.
+### Animation fixes (clips v5; tools/character_fit/gideon_hoh_elbow_k13/rekey/k13e/fin.sh, from the e01e5170 clips)
+- **heaven**
+  - The left hand slipped about 2 cm on the hilt in the 2.4-2.6 s ramp-down, so the sword went through hand_l (645 faces at f149).
+    The cause: the two hands were matched at the wrist joint, and there were 24 fps keys.
+    Now the arm keys are 60 fps over 2.3-2.7 s (densify.py) and both hands are matched at the hand joint (armik HM=1).
+    Result: 0 crossings, and hand_l min 0.013 m, the same as base.
+  - The sky hold is raised 0.32 m (the shoulder raise is capped at 137), moved 0.20 m to his left and 0.14 m back. The sword is carried
+    0.10 m forward on the way down.
+  - Face more than half hidden, longest run (s), at game pitch:
+
+    | | yaw 0 | +20 | -20 | +40 | -40 | -50 | -60 |
+    |---|---|---|---|---|---|---|---|
+    | base | 1.85 | 1.68 | 1.75 | 0.47 | 1.70 | - | - |
+    | v2 | 0.18 | 1.82 | 0.12 | - | - | - | - |
+    | now | 0.12 | 0.08 | 0.02 | 0.15 | 0.05 | 0.22 | 1.68 |
+
+  - Sword to head 0.096 m (at least 0.08); sword to halo 0.454 m.
+- **groundstorm**
+  - The left hand lets go of the shaft (0.26 m to his left, f117-f177), then from 2.15 s drops 0.16 m and stays a fist at his chest.
+    In v4 it rose to the faceplate during the raise (review 6).
+  - The hand/hammer crossing at f39 (159 faces, wind-up) is in BASE too: every joint over f0-f110 is identical, and base's worst
+    crossing of 848 faces at f127 hid it. It is not new.
+- **rain**: the raised hammer hand is 0.12 m forward and 0.04 m out.
+- **shieldthrow**: both arms come up to a fists-up guard after the release.
+### Gates (clips v5 = installed)
+- Upper-arm twist max 88 (0 frames over 90). rule.py 0 bad. elbow_gate PASS (0/21).
+- Blender capscan total 15 (k12 17): groundstorm 15 = k12, heaven 0.
+- Strut 0 fails; floor 0; pops max 0.138 (death, pre-existing, under 0.15); halo body at least 0.081 m, props at least 0.236 m.
+- tdiff: arm chain and helpers only (heaven arm tracks re-keyed 87 -> 107).
+- prop_gate: no new crossings.
+- Limb gate (base -> v5), per clip:
+
+  | clip | base | v5 |
+  |---|---|---|
+  | groundstorm | 351 | 337 |
+  | heaven | 405 | 442 |
+  | rain | 106 | 107 |
+  | shieldthrow | 205 | 205 |
+  | total | 1067 | 1091 |
+
+  - **Heaven is NOT within base.** arm_r>trunk rises from 166 to 202 frames, and its depth in the hold from 5.1 to 5.9 cm.
+  - The cause is the raised right shoulder, which the face clearance needs. A raise cap of 130 or 124 hides the face again for
+    1.0-1.9 s. Right-arm swivels of plus or minus 25 deg do not change it.
+- Godot: clean import (0 SCRIPT/Parse errors; 2 known stale uid lines). All 12 groups, --retries 0: ALL TESTS PASSED (v3, v4 and v5).
+  Elbow worst hinge 43.8, roll 27.7, flip 10.4.
+### Takes, renders, peaks
+- f18: 3464 frames, 0 errors. s14: 3500 frames, 0 errors. Floor 12, seed 52, the refectory, z8.
+- Strips: `crops/fix2/f18strips/`; side by side: `crops/fix2/gideon_hoh_moves_side_by_side_f18.jpg`.
+- Before/after: `crops/fix2/final2_*`. Heaven (f60/100/147/149/151 at yaw 0/+20/-20/+40, plus left-hand close-ups) shows the visor
+  clear below the gauntlets at yaw 0 and +-20, and the left hand on the hilt with no crossing at f149. The groundstorm v5 left hand
+  sits at his chest.
+- True peaks (dBTP, `crops/fix2/peaks.txt`): clips -1.9 to -2.9, phone -1.9, showcase -1.9. All are at or below -1.5.
+### Review (fresh agents)
+- **Review 6 (f18 on v4): FAIL, 2 HIGH, both fixed in v5.**
+  - The swordcombo bolt ended on his foot at 15.82 s.
+  - The groundstorm left hand was at the faceplate at 41.32-41.55 s.
+  - Its verdicts: heaven face, rain, groundstorm face, groundstorm hand and shieldthrow arms FIXED.
+- **Review 7 (f18 on v5): FAIL, 1 HIGH, open.**
+  - In this take he faces about 60 deg away from the camera (his right side to it). From there his right forearm crosses the visor
+    for about 1.6 s (19.70-21.35 s). See `crops/fix2/heaven_hold_f18_review7.png`.
+  - meas.py agrees: covered at yaw -60 and beyond, clear from -50 to +40.
+  - Its MEDs are:
+    - The swordcombo leap appears to start at his sabaton for 3-4 frames at 15.93 s.
+    - The shield trail sits over his hip at 12.52-12.67 s.
+    - The shieldthrow recovery arm swings across his chest at 12.70-12.90 s.
+  - Its verdicts: rain, groundstorm face, groundstorm hand and the showcase combo PASS.
+- **NOT READY.** An overhead two-hand grip cannot keep the visor clear from side angles past about 50 deg. For the coordinator:
+  accept it at side angles, or change the heaven hold design (for example a one-hand raise, or the left hand off the hilt).
+
