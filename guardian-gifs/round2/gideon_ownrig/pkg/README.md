@@ -291,3 +291,20 @@ hit frames bit-identical. Package above RE-CUT from take **a19** + showcase **s1
   OPEN (reviewer HIGH): in the take, after cut 3 the raised blade sits over his torso at the take's camera angle and reads as a stub/down for ~0.4 s.
 - In-engine pages (k19f6 top, k19f7 bottom): `crops/fix4/gideon_lastrites_k19f6_vs_k19f7_lastrites_{1.9,2.1,2.3}_ingame.jpg`,
   `crops/fix4/gideon_oath_recovery_k19f6_vs_k19f7_oath_{1.0,2.3}_ingame.jpg`.
+
+## k19f8 Oath cut-3 recovery fix (WIP, 2026-12-13) -- NOT READY (one new HIGH at the Oath opening, see below)
+Game `tripo-rigs-gideon` b66de67c (WIP): clips **k19f8** (md5 4f0c117f) = k19f7 + the Oath sword arm on 2.09-2.60 s only (crl8.sh: poseh4.py + lift3.py + capfix, spliced onto k19f7).
+After cut 3 the whole right arm goes to the Oath 1.05 raised guard (upper arm matched in hips space, turned 30 deg out to his right and 20 deg raised, upper-arm twist kept
+within +-85 deg), and the blade is held up leaning back over his right shoulder until the clip ends, so it stands beside him instead of over his torso. Cut 3's hit frame (2.08)
+and every other clip and range are bit-identical to k19f7. The package above was RE-CUT from take **a22** and showcase **s18** (floor 12, seed 52, the refectory, z8). Peaks -1.6..-2.7 dBTP.
+- Oath 2.20-2.55 s, screen tip-up min (facing / front-left / front-right): k19f7 -0.38/+0.01/-0.46 -> **k19f8 +0.86/+0.62/+0.97** (at 2.30 s: +0.83/+0.64/+0.96 -> +0.98/+0.79/+0.97).
+- Blade clear of his body silhouette (vis.py), mean over 2.20-2.55 s at camera yaw -60/-45/0/+45: k19f7 0.17/0.22/0.40/0.66 m -> **k19f8 0.55/0.75/0.95/0.95 m**.
+  Frames with the blade over his body: k19f7 17/9/5/0 of 22 -> **k19f8 1/0/0/0**. The tip is up in all views 0.07 s after cut 3.
+- Gates (k19f8): elbow rule 0, elbow_gate PASS, twist hum>90 0, caps identical to k19f7, sword/fist to head 10.9/19.8 cm, blade hidden max 25 %, diff19 0 (sword arm only),
+  Dawn ribbon 4.4 deg, strut 0, tipscan unchanged. Tests `--only=gideon` --retries 0: ALL TESTS PASSED, clean import.
+- In-engine page (k19f7 top, k19f8 bottom): `crops/fix4/gideon_oath_recovery_k19f7_vs_k19f8_oath_2.3_ingame.jpg`.
+- Fresh reviewer 3 (strips at 0.05 s, showcase contact sheet): **Oath after cut 3 PASS** ("held at a firm up-left angle ... reads as ready through to the end of the clip").
+  NEW HIGH: Oath opening, anim ~0.10-0.35 s (video 0.05-0.55): the blade hangs down or reads edge-on at his hip before rising for cut 1. Screen tip-up in front-left is -0.13..+0.09 there, and the flat is edge-on.
+  This range is unchanged since k18 (k18 is worse: -0.41). Fix next: the same crl8 treatment on 0.05-0.45.
+  MEDs: shield hand on the crown during cuts 2-3 (1.25-1.85); hilt crosses the face on the raise into cut 3 (1.55-1.60); Last Rites windup blade edge-on behind the head (0.25-0.85);
+  plus the earlier MEDs (Oath low between cuts 1-2; showcase dawnarc +1.25 and lance +1.35 with the blade hidden).
