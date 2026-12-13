@@ -1,0 +1,76 @@
+## Fix round 5 (k47-k50, 2026-12-13) - READY
+
+Coordinator's final review: 5 HIGHs (slam book pop, ledger flick grip, tithe book at the face, judgement arm locked, hook
+pan over the face) plus the forearm restore. Then r5 (2 HIGH), r6 (1 HIGH) and the coordinator's Compound Interest
+book. Final: game `tripo-rigs-olivier` **c7683dfd** (k50; k49 WIP 24752279 before it), take f23 / showcase s20 on the
+k50i clips, rig v8. Evidence: `../gateB/part7/k47/` .. `k50/` (NOTES, crops, gates, tools, reviews).
+
+### What changed
+- k47: Judgement elbow bend + sway (jw_bend, side lean, ~0.7 Hz sway); Hook thrust forward/lower with an in-between
+  that swings the Balance out at his right; Tithe open book lower (bal_t) and the quill pinched; ledger-flick seat cap
+  4.5 -> 6.5 cm; rig v6 forearm restore (welded forearm island kept up to the wrist plane).
+- k48: Slam / Compound Interest book tucked at his left side (tuck48: the hand slot keyed hand -> chest-socketed tuck and
+  back, no HeldStow swap, no hip mount); Tithe open ledger remounted (book48) and the closed ledger clear of the head
+  (0.109 m); Judgement shoulder hike removed (jw_clav 0), head clearance 0.087 m; rig v7b (forearm in the skin material).
+- k49: Ledger flick fist seated on the pole (seat49 IDEAL_OVR); Hook haul low and out at his right (min screen pan-head
+  0.298 -> 0.396 m); rig v8 (restored forearm ends inside the cuff, no flaps; nodes/skins/IBMs identical); slam pans damped.
+- k50 (r6 HIGH, Tithe ledger swap): the open book went at 0.62 of the clip and the closed one came at 0.86, his left hand
+  empty for ~0.3 s and the closed book popping in full size (the same timing since fix round 3; k45d / round 4 had it too).
+  Now both swap at 0.6759 (mob_models, Olivier.SNAP_FRAC, the "book" sound event at 1.217 s), and HeldStow has a "fold":
+  the closed book starts exactly where the open book is in his hand, at the open page's size (scale 0.55: the right half
+  shut onto the left), and eases into its own mount over 0.25 s of clip time (clip time, so seeks and slowed playback
+  agree). A clip-side version (the hand slot keyed for the fold, k50/tools/snap50.py) was tried first and dropped: the game
+  imports the clips at 30 fps, so the keyed fold and the swap could not land on the same frame (a one-frame jump to his
+  chest, crops/tithe_trial_slotkeyed_30fps_glitch_y-45.jpg).
+- k50 (coordinator, Compound Interest book belt -> hand in ~3 frames): the left fist leaves the pole at 0.86-0.90 and
+  reaches down to the book tucked at his left hip (gen `ci_take` at 0.94); tuck50 carries the book rigidly in that hand
+  from there and seats it in its cradle by the clip end (hand-book centre at the take 12 cm, was 48 cm).
+- Before | after: before = crops/before_tithe_r6_1.1-1.6.png, before_sc_tithe_pop_r6.png, before_ci_book_r6.png (r6, k49
+  take); after = crops/tithe_after_1.05-1.60.jpg, sc_after_24.75-25.35.jpg, ci_after_1.95-2.45.jpg (this take) and the
+  frame-by-frame game shots at yaw 0/45/-45: tithe_k50i_shots_1.17-1.35_y0_45_-45.jpg, interest_k50i_shots_2.05-2.40.jpg
+  (open book in the hand to 1.20, the shut book in the same hand at 1.217, at his chest by 1.35; no empty frame).
+
+### Gates (k50i clips, all clips every frame; gates/k50i.gates.txt)
+| gate | k50i | k49h |
+|---|---|---|
+| olgate past-cap / head under 8 cm | 0 / 0 | 0 / 2 (slam) |
+| floor (body + props) | 0 | 0 |
+| limb pairs | 4131 | 4134 |
+| pops (max) | 0.138 (death handslot.r; interest handslot.l 0.129) | 0.138 |
+| keys IoU > 0.9 | 0 | 0 |
+| elbow | PASS | PASS |
+| wrist | PASS 0 | PASS 0 |
+| strut4 (parts4_v8) | 1531 | 1528 (k45d 1519 like-for-like index) |
+| probe (game vs numpy) | 1.53 deg / 1.05 cm (death f132, fastest fall frame) | same |
+| head clearance ledger (min) | tithe 0.089, interest 0.098 m | - |
+
+prop_gate new types: Tithe "balance through ledger 3047@73", "ledger through hand_r 2196@74", "balance through arm_l
+121@83" are the CLOSED book at its plain hand mount from f73 - prop_gate does not model the game-side fold, during which
+the book is still where the open book was (the game shots and r7 show no clash). Interest "ledger through skirt_legs
+2859@138" (was 1906@132) is the book carried up against the robe; head 63@7 (was 273@137) and own_forearm better.
+
+### Tests and take
+- 11 groups + vfx_olivier: 475 ok, ALL PASSED (gall k50i, and again in fin5 f23). New check: the Tithe's two ledgers
+  swap on the same fraction, at the snap, the closed one folding out of the open one.
+- Take f23 / showcase s20 (floor 12, seed 52, the refectory, z8): rc 0, 2192 frames each; rig v8, clips and the hand png
+  not reverted by restore_shared (git clean on them). Peaks (peaks.txt): <= -1.7 dBTP (showcase -2.3, phone -2.0).
+
+### Reviews
+- r5 (k48): FAIL 2 HIGH (flick pole-hand gap, hook wind-up pan over the head) -> fixed in k49.
+- r6 (k49): items 1-8 PASS; 1 HIGH (the Tithe ledger swap) -> fixed in k50.
+- r7 (k50 take, fresh subagent; `../gateB/part7/k50/r7/review.md`): PASS, no HIGH. A Tithe swap PASS, B Interest return
+  PASS, r6 items 1-8 PASS on the new take.
+
+### Open (MED / LOW, listed honestly, not fixed)
+- MED (r7): Tithe, the shut book is hard to make out for ~5 frames after the snap (1.217-1.300) behind the swinging pans
+  on the dark red tiles; it reads as a soft "book appears" beat, not a pop.
+- MED (r6): Coin Spray, the closed book stands at shoulder height with the hand almost hidden behind it (reads unsupported).
+- MED (r6): Judgement upper pan hangs near his ear at 2.0-2.2 s (about 10 px clear) and briefly covers the raised grip.
+- MED (r6): Slam recovery, a pan hangs in front of his chest 1.72-1.85 s.
+- MED (r6): Tithe crossbar and chains across his waist during the quill phase (0.3-1.13 s).
+- LOW (r6): Ledger flick fingertips abut the pole rather than visibly wrapping it (0-3 px, zoomed only).
+- LOW (r6): Hook fist on the crown for ~4 frames (1.15-1.21 s), arm hidden behind the head.
+- LOW (r7): Compound Interest lift is quick (~0.12 s) and the hand is behind the book for half of it; Hook pan in front
+  of the waist 0.4-0.6 s.
+- LOW: a small pale lining patch inside the idle cuff at close range.
+- strut4 1531 vs 1519 for k45d like-for-like (wing_low tips; not visible at z8).

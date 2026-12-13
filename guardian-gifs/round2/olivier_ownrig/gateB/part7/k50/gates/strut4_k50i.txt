@@ -1,0 +1,33 @@
+STRUT4 hair|yaw+0       tips max 0.000 (None) over 0.27: 0 | other max 0.000 (None) over 0.25: 0 []
+STRUT4 hair|yaw+45      tips max 0.000 (None) over 0.27: 0 | other max 0.007 (phase_f072) over 0.25: 0 []
+STRUT4 hair|yaw+70      tips max 0.000 (None) over 0.27: 0 | other max 0.014 (death_f116) over 0.25: 0 []
+STRUT4 hair|yaw+90      tips max 0.000 (None) over 0.27: 0 | other max 0.021 (death_f012) over 0.25: 0 []
+STRUT4 hair|yaw-45      tips max 0.000 (None) over 0.27: 0 | other max 0.010 (coins_f076) over 0.25: 0 []
+STRUT4 hair|yaw-70      tips max 0.000 (None) over 0.27: 0 | other max 0.016 (death_f040) over 0.25: 0 []
+STRUT4 hair|yaw-90      tips max 0.000 (None) over 0.27: 0 | other max 0.021 (death_f006) over 0.25: 0 []
+STRUT4 robe|yaw+0       tips max 0.000 (None) over 0.27: 0 | other max 0.038 (hit_f010) over 0.25: 0 []
+STRUT4 robe|yaw+45      tips max 0.000 (None) over 0.27: 0 | other max 0.142 (sweep_f048) over 0.25: 0 []
+STRUT4 robe|yaw+70      tips max 0.000 (None) over 0.27: 0 | other max 0.150 (coins_f026) over 0.25: 0 []
+STRUT4 robe|yaw+90      tips max 0.000 (None) over 0.27: 0 | other max 0.129 (coins_f026) over 0.25: 0 []
+STRUT4 robe|yaw-45      tips max 0.000 (None) over 0.27: 0 | other max 0.179 (sweep_f026) over 0.25: 0 []
+STRUT4 robe|yaw-70      tips max 0.000 (None) over 0.27: 0 | other max 0.148 (stagger_f030) over 0.25: 0 []
+STRUT4 robe|yaw-90      tips max 0.000 (None) over 0.27: 0 | other max 0.118 (walk_f080) over 0.25: 0 []
+STRUT4 wing_low|yaw+0   tips max 0.317 (death_f116) over 0.27: 25 | other max 0.085 (death_f120) over 0.25: 0 []
+STRUT4 wing_low|yaw+45  tips max 0.323 (glide_f026) over 0.27: 52 | other max 0.080 (death_f116) over 0.25: 0 []
+STRUT4 wing_low|yaw+70  tips max 0.336 (coins_f092) over 0.27: 137 | other max 0.085 (slam_f058) over 0.25: 0 []
+STRUT4 wing_low|yaw+90  tips max 0.337 (sweep_f028) over 0.27: 566 | other max 0.084 (slam_f054) over 0.25: 0 []
+STRUT4 wing_low|yaw-45  tips max 0.326 (phase_f062) over 0.27: 45 | other max 0.084 (death_f110) over 0.25: 0 []
+STRUT4 wing_low|yaw-70  tips max 0.328 (phase_f132) over 0.27: 138 | other max 0.081 (death_f100) over 0.25: 0 []
+STRUT4 wing_low|yaw-90  tips max 0.340 (sweep_f062) over 0.27: 564 | other max 0.080 (slam_f050) over 0.25: 0 []
+STRUT4 wing_up|yaw+0    tips max 0.281 (death_f102) over 0.27: 1 | other max 0.085 (death_f098) over 0.25: 0 []
+STRUT4 wing_up|yaw+45   tips max 0.277 (death_f094) over 0.27: 1 | other max 0.069 (death_f040) over 0.25: 0 []
+STRUT4 wing_up|yaw+70   tips max 0.232 (phase_f042) over 0.27: 0 | other max 0.056 (idle_f130) over 0.25: 0 []
+STRUT4 wing_up|yaw+90   tips max 0.229 (death_f010) over 0.27: 0 | other max 0.053 (death_f144) over 0.25: 0 []
+STRUT4 wing_up|yaw-45   tips max 0.282 (death_f092) over 0.27: 2 | other max 0.071 (death_f036) over 0.25: 0 []
+STRUT4 wing_up|yaw-70   tips max 0.245 (death_f074) over 0.27: 0 | other max 0.057 (judgement_f004) over 0.25: 0 []
+STRUT4 wing_up|yaw-90   tips max 0.250 (death_f132) over 0.27: 0 | other max 0.054 (death_f092) over 0.25: 0 []
+STRUT4_SET hair tip_fails 0 plank_fails 0
+STRUT4_SET robe tip_fails 0 plank_fails 0
+STRUT4_SET wing_low tip_fails 1527 plank_fails 0
+STRUT4_SET wing_up tip_fails 4 plank_fails 0
+STRUT4_FAILS 1531
