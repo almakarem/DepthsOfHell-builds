@@ -43,3 +43,24 @@ The fix adds 2 primitives and edits the hand primitive: 56,809 -> 59,941 verts, 
 - Plates are textured from a brushed-steel strip in the gauntlet texture (his armour's 0.56 grey). 6,382 verts / 12,364 tris (both hands).
 Check: `gauntlet3d_open_fist_grip_cull{ON,OFF}.jpg` (open hand, sword fist, shield grip from 6 sides) and the in-game oath 0.58.
 KNOWN, not finished (budget): the plate edges follow the CC0 triangles (stair-stepped at 3x crops), there are small dark gaps between some lames on the open hand, and it is plainer than the raw Tripo gauntlet.
+
+## Gauntlet v3 (2026-12-13, game 8150e4e9, model md5 e5a2bd9a)
+Rebuilt from scratch: no plate is cut out of the hand surface any more.
+- Each plate is a clean lofted shell: rings x angles fitted outside the CC0 finger/hand, 1.6 mm thick, a rolled bead on every border, smooth normals.
+- Per finger (and thumb): 3 segment lames wrapping ~236 deg of the back and sides, rigid on their own bone; the last closes over the tip.
+- Over every finger joint (knuckle, PIP, DIP) an articulation lame weighted 50/50 to the two bones, riding over the segment lames, so a bent joint stays covered.
+- Domed metacarpal plate (glove k-NN skin, wrist blend), raised knuckle ridge with 4 domed studs, 2-band flared cuff with 8 rivets under the vambrace lip.
+- The CC0 hand is a dark leather under-glove (repainted), its back pulled 2-3.5 mm in under the steel. Palm = dark leather.
+- Steel colour = the median of his atlas under the vambrace; world-scale UVs, no strip texture.
+- Also: the sleeve's flat shoulder caps are coned into the torso (the cap seen inside the open pauldron).
+- Nodes, skins, IBMs, animations, the body and the restored-shell primitives are byte-identical to fix3/v2 (verify3.py).
+Stills:
+- `gauntlet_v3_raw_v2_v3.jpg`: RAW Tripo | v2 | v3, open hand, 4 views.
+- `gauntlet_v3_open_fist_sword_shield_cull{ON,OFF}.jpg`: open, fist, and the gideon_idle frame with the REAL sword and shield on the slots, 6 views.
+- `gauntlet_v3_arm_stress_cullON.jpg`: arm bend 90/130, twist +-30, raise 140.
+- `gauntlet_v3_ingame_oath058_idle05_facing_FL_FR_elbow.jpg`: in game, z8 facing/FL/FR + the elbow close-up.
+Known: a full 80-deg fist shows dark leather between lames on the finger sides (palm side open by design); the sword-grip
+fingers sink ~4 mm deeper into the hilt than the bare glove did (glove already 6 mm in from the clip pose); the shield-hand
+penetration (13 mm, hand.l) is the clip pose, unchanged by v3.
+Tests (gideon): 1 FAIL, Dawn Arc ribbon 17.5 deg; with rig19 + k19f10 clips ALL PASS (3.8 deg). The bones are byte-identical,
+so it is the k20c5 Dawn Arc clip (raw blade path 140.8 deg turn), k20 motion work.
