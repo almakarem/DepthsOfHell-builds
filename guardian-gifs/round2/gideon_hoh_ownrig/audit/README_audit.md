@@ -55,3 +55,27 @@ Note: the forearm_twist bands and later weight edits (k13 re-weight) change weig
    - coverage at 100% on the body side;
    - no new open edges vs raw in the forearm;
    - then gate B with the arm raised (shoulder_raise 140) to check the inside no longer shows.
+
+## Follow-up: what `replace_hands` (FEAT hands: cc0) removed
+
+Method: the raw faces that have no current face within 6 mm, grouped by raw island (verts welded at 0.01 mm). Each face is placed above or below the wrist plane: the plane through the wrist bone head, normal along elbow->wrist. Data: `hands_followup.json`.
+
+- **HoH is NOT like fight 1.** The arms are not one island with the gauntlet. The old hand is about 20 small islands per side, and `replace_hands` removed only pieces past the wrist.
+- **Removed near each hand:** 21 islands on R, 22 on L.
+  - Hand-side total, contact-cut faces excluded: **R 1,240 cm2, L 1,251 cm2.**
+  - The largest piece is the gauntlet shell/palm island: R 345 verts, 983 cm2 island, 665 cm2 removed (483 of 676 tris); L 378 verts, 1,011 cm2, 686 cm2 removed.
+  - The next pieces:
+    - the knuckle/back plate: 94 verts, 128-129 cm2;
+    - the thumb plates: 56 verts, 81 cm2; 76-78 verts, 62 cm2; 37 verts, 42 cm2;
+    - finger plates and rivets: 28-35 verts, 7-38 cm2 each.
+  - Bones they sat on: handslot, thumb_1, the finger *_1 bones, and the wrist end of forearm_tw.
+  - 9 small pieces per side were removed whole; the rest were removed in part, with their wrist-side faces kept as the cuff.
+- **Above the wrist:** `replace_hands` removed **0 cm2** on either arm. Every removed hand piece lies at least 1.3 cm past the wrist plane. The kept cuff pieces (5-6 per side, up to 16 cm up the forearm) are still there.
+- **The only faces removed above the wrist are the contact-cut faces** (finding 3), not the hand step:
+  - R 271 cm2: 206 cm2 from the big body/arm island at x 0.45, z 1.31, plus 65 cm2 at the inner elbow, x 0.37, z 1.41.
+  - L 293 cm2: 203 cm2, plus 90 cm2 at the inner elbow, plus 1 cm2.
+- **Sleeve and forearm limb: intact.** No mail sleeve, forearm limb or inner vambrace was taken by the hand step.
+- **Can the gauntlets be restored with their raw UVs? Yes.**
+  - The kept faces still use the raw UVs: 576 of 580 sampled current corners match a raw corner's UV.
+  - The game texture (`gideon_hoh_tripo_gideon_hoh_Color.jpg`, 2048 px) still holds the raw gauntlet texels. The mean difference from the raw 4096 texture, scaled down to 2048, is 1.6 of 255 over the 44,585 gauntlet texels (1.1 on the kept faces), and 0% of texels differ by more than 20. So the hand bake did not paint over that atlas area.
+  - The removed raw islands can be copied back from the raw glb: same transform as the alignment, same UVs, `gideon_hoh` material. They would then need hand and finger weights. The CC0 hand would also have to go, or be hidden inside, because the two overlap.
