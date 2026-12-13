@@ -32,3 +32,14 @@ The fix adds 2 primitives and edits the hand primitive: 56,809 -> 59,941 verts, 
   inside the plates, no see-through limb.
 - In engine (floor 12, seed 52; idle 0.5 and oath 0.58 at the game camera facing / FL / FR, + the close-up): a full arm in
   plate, mail at the elbow, a steel gauntlet.
+
+## Gauntlet v2 (3D plates, after the coordinator's review): model md5 88da5695
+`gauntlet3d.py` (replaces gauntlet.py, built on the restored+sleeve mesh):
+- Real plates: offset shells (an outer and an inner skin plus side walls) of the CC0 hand's back surface.
+- 3 lames per finger and 3 on the thumb, each RIGID on its own finger bone. A distal lame starts 40 % of the proximal bone back, under the proximal lame (offsets 3.6/2.9/2.2 mm), so they overlap.
+- A domed metacarpal plate on the hand bone, with 4 knuckle studs (geometry).
+- A flared 4-ring cuff over the vambrace end, with 7 rivets.
+- The leather palm is thickened by 2 mm.
+- Plates are textured from a brushed-steel strip in the gauntlet texture (his armour's 0.56 grey). 6,382 verts / 12,364 tris (both hands).
+Check: `gauntlet3d_open_fist_grip_cull{ON,OFF}.jpg` (open hand, sword fist, shield grip from 6 sides) and the in-game oath 0.58.
+KNOWN, not finished (budget): the plate edges follow the CC0 triangles (stair-stepped at 3x crops), there are small dark gaps between some lames on the open hand, and it is plainer than the raw Tripo gauntlet.
