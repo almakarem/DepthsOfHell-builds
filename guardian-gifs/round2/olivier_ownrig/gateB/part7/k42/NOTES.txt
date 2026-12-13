@@ -1,0 +1,10 @@
+k42 (WIP, NOT READY), 2026-12-13 ~10:30
+- Re-grip trials (interest/slam right hand, wrist gate after wrist_fix; k41d: interest r 93 / slam r 61 roll frames, total twist 132/135):
+  regrip about the pole +-40/-90, elbow pole down/out/back, forearm roll range 75: total twist stays 126-147 in every trial
+  (regrip_trials.txt). Best: elbow down (th_rp -0.3,0.3,-1) slam 61->32, interest 93->88. The hold needs a REVERSED right grip
+  (the pole through the fist the other way) to bring the twist under ~105; not done (re-grip transitions + let_go/floor-pass logic). Generator reverted.
+- Fixed: ledger end Balance 26 cm under the floor f152-156 (quill's foot_set on the right slot; OVR ledger=lm_t) and death props 2-3 cm under
+  the floor f64-79 (wrist_fix KEEP death). prop_gate ledger+death on k42e: FLOOR 0.
+- guardian_lessons 20: rests of every bone in the clips glb = the rig's (max 0.04 deg) -> no rest change. In-game probe (tools/probe):
+  probe_k42e.txt. Hands vs forearm up to 11.5 deg and wings up to 25 deg differ from the numpy prediction, positions <= 0.4 cm,
+  also in the UNCHANGED idle (hand.l 9 deg, wing 18 deg): a systematic game-side difference, NOT explained yet -> FAIL until explained.
