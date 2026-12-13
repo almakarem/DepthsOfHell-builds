@@ -1,6 +1,6 @@
 # Gideon, the Hand of Heaven (fight 2): package
 
-> PACKAGE RE-CUT on the k13 elbow fix (2026-12-13, WIP): see "Fix round 2 + k13 elbow fix" at the end. Clips, phone, showcase, sheets and crops are cut from take f14 / showcase s10.
+> PACKAGE RE-CUT 2 (2026-12-13, WIP, NOT READY): clips, phone, showcase, sheets and crops are cut from take **f16** / showcase **s12** (game e01e5170). Review pass 5 found open VFX HIGHs: see "Finish pass (f16)" at the end.
 > FIX ROUND 1 (game 3fcb6dbc): see "Fix round 1" at the end. Clips, phone, showcase, sheets and crops in this folder are re-cut from the fix-round takes.
 
 Game: branch `tripo-rigs-gideon-hoh`, 8bcd0758 (WIP before it: 0d585ca7, 0093e9db). Clips untouched: gate B bake k12 (d3c78848;
@@ -241,7 +241,7 @@ floor marks, quick fades, reads at z8, armour silver not lavender or gunmetal, f
 ## Fix round 2 + k13 elbow fix (2026-12-12): package re-cut on the final clips
 
 > Game `tripo-rigs-gideon-hoh` @9cf0e590 (WIP; clips k13e unchanged since 95a5a472, installed gideon_hoh_clips.glb md5 2a8c1b84...). Every clip, the phone cut, the
-> showcase, sheets and crops in this folder are re-cut from the new final takes **f14** (after-only) and **s10** (showcase, hero hidden),
+> showcase, sheets and crops in this folder are re-cut from the new final takes **f16** (after-only) and **s12** (showcase, hero hidden),
 > z8, floor 12, seed 52, the refectory. Fix round 2's VFX (heaven lands in front of him, groundstorm low, throw one strand, rapture off the
 > armour) and the k13 elbow fix are both in these takes.
 
@@ -330,3 +330,33 @@ own body ON SCREEN at the game camera (each check projects the bolt with the liv
 - vfx_gideon_hoh ALL PASSED on 9cf0e590's predecessor (v13w); clean import 0 SCRIPT/Parse errors (2 known stale uid://bxbxed3ge14y7 lines);
   12 groups --retries 0 on the f14 code: see handoff (t13q) -- the f15 chain reruns all 12 on the final code.
 - Strut (clips k13e, unchanged): 0 fails, 21 clips x 7 yaws, cape max 0.21 m.
+
+## Finish pass (f16 / s12, game e01e5170, WIP -- NOT READY)
+- Coordinator rulings: (1) the combo blow bolt starts at the hammer head, or at the first point of its line clear of his body on
+  screen, within 1.2 m of the head (vfx_gideon_hoh test, passes). (a) Halo: the slot was already rigid to the head bone; it sat 0.30 m
+  behind the helm and read as floating in leans. Moved to pos [0, 0.3, -0.2] (halo gate min 0.081 m to his body) and the death clip's
+  halo-drop keys were compensated so it still lands flat (floor 0.004 m). See `crops/fix2/halo_lean_f16.jpg`. (b) The combo carry
+  hammer only touches the belly plate (0 faces crossing, 0.054 m), so it was left. (c) The groundstorm raise covers the face 0.000 in the
+  game view (prop_gate) and passes in about 0.15 s, so it was left.
+- Self-check at full size: the rain strikes at about 32.7-33.25 s land on the hero and beside him, none over his head or shoulders
+  (`crops/fix2/rain_strike_f16.jpg`). The prayer dismiss at 50.00-50.10 s is beside his hip, and the shield's far-end burst no longer
+  lands on his chest (`crops/fix2/prayer_dismiss_f16.jpg`). The rapture ring no longer drops bolts at his feet when he is by a wall.
+- Whole-clip strips every 0.05 s: `crops/fix2/f16strips/`. Side by side: `crops/fix2/gideon_hoh_moves_side_by_side_f16.jpg`.
+- True peaks (dBTP, `crops/fix2/peaks.txt`): clips -1.9 to -3.1, phone -2.0, showcase -2.1. All are at or below -1.5.
+- Tests: t13q (12 groups, 9cf0e590) ALL PASSED. t13r (12 groups, f16 code): 1 FAIL, a rapture ring bolt landing 0.43 m from his
+  axis by a wall. That is fixed in e01e5170, and vfx_gideon_hoh (v13z) is ALL PASSED after the fix. Worst elbow hinge 43.8, roll 27.7,
+  flip 10.4. The f16 take predates the rapture fix, which only changes rapture next to a wall.
+- Review pass 5 (fresh agent, f16 + s12): 8 HIGH, 7 MED.
+  - VFX HIGH, open:
+    - throw ~8.20 s: the bolt is drawn over his right leg.
+    - swordcombo ~15.86 s: a bolt is drawn over his thigh and shin.
+    - thunderstep 36.43-36.78 s: the cracks and arcs run over his shield, cape and legs.
+    - prayer 52.45-52.60 s: the tent bolts are drawn over his clasped hands and thigh.
+    - combo, showcase +0.80 s: the blow bolt runs down over his legs.
+  - Overhead holds and arms across the face (animation, for the coordinator):
+    - heaven 19.3-21.4 s: both hands at the visor, so the face is hidden about 2 s, and the blade crosses the halo.
+    - rain 32.2-33.4 s: the hand and haft are in front of the visor for more than 1 s, and the hammer passes through the halo.
+    - groundstorm 41.30-41.70 s: the post-slam raise crosses the visor (the prop_gate game view said 0.000).
+  - MED: shieldthrow has no hammer and both arms hang empty; groundstorm cracks touch his front foot, and the hit comes after the hammer
+    lifts; rapture's player hit lands about 0.1 s before the bolts, and a bolt crosses his right gauntlet; the halo is flat-looking in
+    javelin ~28.8 s; the prayer hit has no visible contact with the player; the swordcombo blade hangs down at the hit.
