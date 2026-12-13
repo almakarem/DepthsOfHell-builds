@@ -1,6 +1,7 @@
 # Gideon, the Hand of Heaven (fight 2): package
 
-> FINAL ROUND (2026-12-13, WIP, NOT READY): clips, phone, showcase, sheets and crops are cut from take **f18** / showcase **s14** (game a12b216f, clips v5). Review 7 found one HIGH left (the heaven hold hides the visor at side camera angles). See "Final round (f18 / s14)" at the end.
+> FINAL ROUND 3 (2026-12-13, WIP, NOT READY): clips, phone, showcase and sheets are cut from take **f19** / showcase **s15** (game 50abc17d, the one-hand Sword of Heaven). Ruling (b) passes its gates, but the coordinator's new arm check (wrist gate, forearm volume, great shield) fails across the clip library. See "Final round 3" at the end.
+> (superseded) FINAL ROUND (2026-12-13, WIP, NOT READY): clips, phone, showcase, sheets and crops are cut from take **f18** / showcase **s14** (game a12b216f, clips v5). Review 7 found one HIGH left (the heaven hold hides the visor at side camera angles). See "Final round (f18 / s14)" at the end.
 > FIX ROUND 1 (game 3fcb6dbc): see "Fix round 1" at the end. Clips, phone, showcase, sheets and crops in this folder are re-cut from the fix-round takes.
 
 Game: branch `tripo-rigs-gideon-hoh`, 8bcd0758 (WIP before it: 0d585ca7, 0093e9db). Clips untouched: gate B bake k12 (d3c78848;
@@ -442,3 +443,44 @@ own body ON SCREEN at the game camera (each check projects the bolt with the liv
 - **NOT READY.** An overhead two-hand grip cannot keep the visor clear from side angles past about 50 deg. For the coordinator:
   accept it at side angles, or change the heaven hold design (for example a one-hand raise, or the left hand off the hilt).
 
+
+## Final round 3 (f19 / s15, WIP -- NOT READY: the new arm check fails library-wide)
+
+**Coordinator ruling (b), the one-hand Sword of Heaven: done and gated.** (`tools/character_fit/gideon_hoh_elbow_k13/rekey/k13e/oh1.sh` on the v5 clips; the clips file is u2.)
+- The left hand lets go of the hilt between 0.50 and 0.75 s. It holds a closed fist in front of his chest: the wrist sits 0.12 m in, 0.24 m below and 0.33 m forward of the left shoulder, and the fingers copy groundstorm's chest fist. It takes the hilt again for the cut between 2.30 and 2.55 s.
+- The sword goes up in the right hand alone, out to his right and forward (wrist 0.12 m out, 0.45 m above and 0.26 m forward of the right shoulder), and the blade stays upright.
+- On the way back, a bump forward and outward (2.30-2.56 s) keeps the sword and the hands clear of the helm.
+- Both ramps are densified to 60 fps. The hit (2.65 s) and the VFX timing are unchanged.
+- Face (meas.py, pitch 38): the longest run with the visor more than half hidden, in seconds:
+
+  | yaw | -60 | -50 | -40 | -20 | 0 | +20 | +40 |
+  |---|---|---|---|---|---|---|---|
+  | v5 | 1.68 | 0.22 | 0.05 | 0.02 | 0.12 | 0.08 | 0.15 |
+  | final 3 | 0.13 | 0.07 | 0.05 | 0.05 | 0.05 | 0.02 | 0.02 |
+
+  At pitch 30-46 the run is 0.07-0.17 s at yaw -60. At yaw -65 to -70, with the camera almost at his right side, it is still hidden for about 1.8 s. That angle is outside the ruled range.
+- Sword and hands to the head: at least 0.129 m. Halo: meas 0.439 m; halo_gate body 0.083 m, sword 0.300 m.
+- Upper-arm twist: heaven r 88 (none over 90). The right-arm target grid showed that forward ≥ 0.26 is needed for twist ≤ 90.
+- Elbow rule: RULE_BAD 0 (heaven l flex 121, roll 2). elbow_gate PASS (0/21). The worst hand turn is 14.3°/frame.
+- prop_gate on heaven: 0 faces crossing of any kind. The sword does not go through hand_l in the release or the re-grip.
+- Floor 0; strut 0.
+- Capscan total 17 (k12 21, v5 15): heaven has 2 frames (wrist.r +3° at f147, in the return ramp). That equals k12 (2), but v5 had 0.
+- Limb heaven: 442 (= v5), depth ≤ 4.5 cm. That is over the ruling's "about 420". A first try with the fist 0.24 m forward touched the chest plate for 103 frames (545); 0.33 m forward is clear of it. What remains is the arm-to-trunk armpit overlap from frame 0, plus 24 frames of hand_l on hand_r at the re-grip, the same as v5.
+- tdiff vs v5: only heaven changed (the arm chain + helpers of both arms, and the left fingers). Nodes and skins are identical.
+- **swordcombo bolt (cheap MED):** the leap now starts a third of the way from the first clear point (margin 0.35 m) to the landing. In f19 at 15.93 s it leaves the blade out toward the hero, not at his sabaton.
+- Godot: import 0 errors. The 12 groups --retries 0 ALL PASSED on the f7/u1 clips and this fx; and again on the installed u2 clips (import 0 errors, 12 groups ALL PASSED). Elbow worst hinge 43.8, roll 27.7, flip 10.4.
+- Renders: `crops/fix2/final3_heaven_yaws_p01.jpg` / `_p02.jpg` (f30-153 at yaw -60/-40/0/+20/+40/+60 and zoom 8). `crops/fix2/final3_ingame.jpg`: f19 at 19.40 s (the two-hand start), 20.40 s (the one-hand hold: visor clear, left fist at the chest) and 15.93 s (the swordcombo leap off the blade).
+
+**NEW coordinator check (AMSA's fight-1 arm rejection, guardian_lessons §19): FAILS. It needs a re-key of every weapon arm, which does not fit in one round.**
+- WRIST GATE (`k13e/wg.py`, every frame, both arms, hand vs the visible forearm = the wrist bone, which skins the far 3/4 of this rig's forearm): **WG_TOTAL 1231 frames** fail at least one limit, the same in v5 and in final 3 apart from heaven r. Per clip and arm, frames failing / total (worst value):
+  combo r 136/143 (rad/uln 88, flex 100); heaven r 172/216 (rad 77, flex 58, roll 61; v5: rad 71, flex 45, roll 41); heaven l 115/216 (rad 47, unchanged from v5); swordcombo r 103/156 (rad 82);
+  groundstorm r 141/191; groundstorm l 35; lunge r 71/96 (flex 99); javelin r 65/108; rapture l 100, r 160 (roll 31-34); rain r 38; throw r 36, l 15; shieldthrow l 13; combo l 10; thunderstep r 9; javelin l 8; catch r 4.
+  Against the lowerarm instead, the count is 2181.
+  **Cause:** the weapons were held with the hand broken 45-90° in radial/ulnar deviation and flex since the gate-B bake. Fixing it re-grips the weapon on the forearm line in every attack, which changes the weapon's path, the hits, the VFX anchors and the two-hand grips. That is the "planned technique pose set + grip IK" re-animation in §19.
+- FOREARM VOLUME (`k13e/fv.py`, the roll step at the seam between the lowerarm and wrist skin bands): 924 frames over 45°. The right arm peaks at 62-73° (combo, groundstorm, heaven, swordcombo, javelin), where the seam keeps about 0.80-0.86 of its width. At the game camera the gauntlets still read full (8-panel page), but the numbers say the wrap is there.
+  **Fix:** the rig needs a graded forearm_tw.r band (see forearm_20261212.md: forearm_tw.r has almost no skin), or corrective keys. Re-weighting changes the rig, so it must not be done inside a package round.
+- WEAPON VISIBILITY: in `crops/fix2/final3_amsa_8panel.jpg` (AMSA's layout: zoom 8 front-left/front-right + close, for the heaven hold, swordcombo f30/f60 and javelin), the sword and spear read full length from both sides. None is a stub by the face.
+- GREAT SHIELD: 1.095 m tall at glb scale (1.16 m model × 0.9423 slot), 1.15 m in game (× 1.05). His shoulder-to-knee is about 1.12 m (1.18 m in game), so it already spans shoulder to knee, like AMSA's reference. It is short of the "1.3-1.4 m" figure, which would be 1.17-1.25 × his shoulder-to-knee. Not rescaled: that needs a ruling, and the full prop_gate / death-drop / burst re-check plus a re-take.
+- Review: not run. The take cannot be READY while the wrist gate fails across the library.
+- Peaks (cut2, dBTP): clips -1.9 to -2.4 (loudest swordcombo -1.90), phone -2.70, showcase -2.10. All ≤ -1.5.
+- Note: f19 / s15 were taken with the u1 clips. u2 moves only the left fist 9 cm forward, off the chest plate; the hold, the sword and the face are identical.
