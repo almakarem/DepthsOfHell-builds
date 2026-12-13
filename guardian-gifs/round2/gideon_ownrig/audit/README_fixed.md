@@ -77,3 +77,21 @@ so it is the k20c5 Dawn Arc clip (raw blade path 140.8 deg turn), k20 motion wor
 - OPEN: the in-game close-up does NOT yet match AMSA's framing (idle arm hangs, elbow at the HUD edge), and it shows mail plus flat plate pieces on the
   upper arm under the pauldron in game; needs a review before this is called fixed. At e0 a 2-3 cm mail band (the crease) still shows at the inner elbow.
   The couter apex has a pinched highlight; the wing reads as a plain disc; raw shards at the elbow back still show at 130 deg. Gauntlet polish not done.
+
+## Elbow round 2 + gauntlet polish (fix8, game WIP 17a86031, model md5 063063ca)
+- Round-1 culprit (in game, elbow2_culprit_fix6_vs_fix7.jpg, same frame/camera): the round-1 filler ring sat INSIDE the raw Tripo mail patch in the
+  rerebrace gap, so the ragged mail poked through it, and its UVs ping-ponged inside one 0.023-UV clean atlas patch, so it read as a flat grey slab.
+  Not the restored shells or the sleeve.
+- Built (elbow2.py on gauntlet_v4 output; verify5 PASS: nodes/skins/IBMs/clips byte-identical; prims 0/2 keep positions/UVs, only whole raw islands
+  dropped: 1445 of 49554 tris in prim 0, 77 of 983 in prim 2 (the ragged gap mail + the raw couter/wing islands under the new couter); weights changed
+  only on right-forearm verts): two shingled rerebrace lames from the elbow up under the strap (rolled beads), a round domed couter (no pole pinch) with a
+  medial ridge and flared rolled rim, a heart-shaped wing with 5 radiating flutes and a rolled edge, the inner-elbow gusset; own material gideon_elbow
+  with a generated steel texture (his atlas plate colour through the game's steel-pass transform, mottle, scratches, grime).
+- Gauntlet v4: 8 mm domed knuckle studs, 2 dorsal cuff rivets, fingertip dome caps, texture wear (grime, more scratches, worn flecks).
+- Checks: volume (skin21, all clips) r mid 99.0 / wrist 99.8, l 96.1 / 99.7, elbow crease 84.3 %; elbow grid e0/90/130 + twist +-30 x facing/FL/FR,
+  culling on/off (elbow2_grid_cull_on/off.jpg): no holes; clip sweep 6 clips x 3 frames x FL/FR: no new poke-through; whole-body gate A (gate_a.py) ran.
+- In game (elbow2_ingame_idle_fix6_fix7_fix8.jpg): the upper arm under the pauldron now reads as plate down to the elbow; a sliver of mail stays at
+  the torso side.
+- OPEN: in Blender (no steel pass) the new plates look greener than the raw atlas (the steel-pass tint baked in); the wing reads a bit clover-like;
+  the middle finger-lame tubes are still open seen end-on in a fist (only the tips are capped); a 2-3 cm mail band at the joint at e0; raw shards remain
+  outside the couter cone; the stagger close-up crops the elbow at the frame edge (HUD can't be hidden in guardian_look without a code change).
