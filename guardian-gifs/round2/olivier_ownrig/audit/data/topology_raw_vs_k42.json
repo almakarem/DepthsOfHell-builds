@@ -1,0 +1,3604 @@
+{
+ "raw": {
+  "verts_welded": 18944,
+  "tris": 34359,
+  "degenerate_tris": 0,
+  "boundary_edges": 3507,
+  "boundary_len_m": 64.06,
+  "nonmanifold_edge_uses": 580,
+  "winding_flip_edges": 12,
+  "islands": 229,
+  "islands_closed": 30,
+  "islands_closed_inside_out": 0,
+  "islands_small_lt50tris": 144,
+  "area_m2": 14.4968,
+  "regions": {
+   "L_foot": {
+    "verts": 241,
+    "tris": 464,
+    "area_m2": 0.1589,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_forearm": {
+    "verts": 797,
+    "tris": 1471,
+    "area_m2": 0.5071,
+    "boundary_edges": 47,
+    "boundary_len_m": 0.46,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 5
+   },
+   "L_hand": {
+    "verts": 64,
+    "tris": 65,
+    "area_m2": 0.0042,
+    "boundary_edges": 19,
+    "boundary_len_m": 0.148,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 4
+   },
+   "L_shin": {
+    "verts": 57,
+    "tris": 82,
+    "area_m2": 0.1684,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_thigh": {
+    "verts": 1175,
+    "tris": 2175,
+    "area_m2": 2.2146,
+    "boundary_edges": 118,
+    "boundary_len_m": 2.711,
+    "nonmanifold": 55,
+    "winding_flips": 1,
+    "islands_touching": 16
+   },
+   "L_upperarm": {
+    "verts": 191,
+    "tris": 309,
+    "area_m2": 0.2615,
+    "boundary_edges": 16,
+    "boundary_len_m": 0.744,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_wing": {
+    "verts": 1764,
+    "tris": 2990,
+    "area_m2": 1.2908,
+    "boundary_edges": 498,
+    "boundary_len_m": 9.609,
+    "nonmanifold": 48,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "L_winglow": {
+    "verts": 1831,
+    "tris": 3096,
+    "area_m2": 1.0194,
+    "boundary_edges": 531,
+    "boundary_len_m": 7.468,
+    "nonmanifold": 57,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "R_foot": {
+    "verts": 243,
+    "tris": 468,
+    "area_m2": 0.159,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_forearm": {
+    "verts": 797,
+    "tris": 1469,
+    "area_m2": 0.5071,
+    "boundary_edges": 47,
+    "boundary_len_m": 0.46,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 5
+   },
+   "R_hand": {
+    "verts": 68,
+    "tris": 70,
+    "area_m2": 0.0043,
+    "boundary_edges": 20,
+    "boundary_len_m": 0.149,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 4
+   },
+   "R_shin": {
+    "verts": 57,
+    "tris": 82,
+    "area_m2": 0.1684,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_thigh": {
+    "verts": 653,
+    "tris": 1163,
+    "area_m2": 2.1434,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.844,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 5
+   },
+   "R_upperarm": {
+    "verts": 195,
+    "tris": 318,
+    "area_m2": 0.272,
+    "boundary_edges": 16,
+    "boundary_len_m": 0.747,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_wing": {
+    "verts": 1766,
+    "tris": 2991,
+    "area_m2": 1.2909,
+    "boundary_edges": 501,
+    "boundary_len_m": 9.446,
+    "nonmanifold": 48,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "R_winglow": {
+    "verts": 1826,
+    "tris": 3088,
+    "area_m2": 1.0179,
+    "boundary_edges": 530,
+    "boundary_len_m": 7.625,
+    "nonmanifold": 54,
+    "winding_flips": 0,
+    "islands_touching": 29
+   },
+   "head_neck": {
+    "verts": 2873,
+    "tris": 5188,
+    "area_m2": 0.7534,
+    "boundary_edges": 444,
+    "boundary_len_m": 5.874,
+    "nonmanifold": 40,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "torso": {
+    "verts": 4857,
+    "tris": 8870,
+    "area_m2": 2.5555,
+    "boundary_edges": 711,
+    "boundary_len_m": 17.775,
+    "nonmanifold": 278,
+    "winding_flips": 11,
+    "islands_touching": 58
+   }
+  },
+  "islands_top": [
+   [
+    3864,
+    1.1386,
+    84,
+    0.09896,
+    [
+     0.0,
+     -0.083,
+     2.085
+    ]
+   ],
+   [
+    3055,
+    5.3183,
+    121,
+    0.04974,
+    [
+     -0.005,
+     -0.001,
+     1.099
+    ]
+   ],
+   [
+    2229,
+    0.9795,
+    170,
+    0.02121,
+    [
+     -0.369,
+     0.332,
+     1.03
+    ]
+   ],
+   [
+    2204,
+    0.9796,
+    155,
+    0.02115,
+    [
+     0.371,
+     0.332,
+     1.03
+    ]
+   ],
+   [
+    2105,
+    1.2244,
+    115,
+    0.03208,
+    [
+     0.397,
+     0.352,
+     1.82
+    ]
+   ],
+   [
+    1672,
+    0.9484,
+    88,
+    0.03786,
+    [
+     -0.431,
+     0.355,
+     1.862
+    ]
+   ],
+   [
+    1594,
+    1.5649,
+    18,
+    0.0375,
+    [
+     -0.001,
+     -0.01,
+     0.363
+    ]
+   ],
+   [
+    1131,
+    0.1763,
+    9,
+    0.00037,
+    [
+     -0.61,
+     -0.103,
+     1.179
+    ]
+   ],
+   [
+    1131,
+    0.1763,
+    9,
+    0.00037,
+    [
+     0.61,
+     -0.103,
+     1.179
+    ]
+   ],
+   [
+    596,
+    0.0881,
+    4,
+    0.00043,
+    [
+     0.009,
+     0.14,
+     1.998
+    ]
+   ],
+   [
+    574,
+    0.1384,
+    130,
+    0.00918,
+    [
+     0.007,
+     -0.139,
+     1.346
+    ]
+   ],
+   [
+    506,
+    0.0835,
+    0,
+    0.00146,
+    [
+     -0.165,
+     -0.242,
+     1.258
+    ]
+   ],
+   [
+    432,
+    0.2765,
+    30,
+    -0.00545,
+    [
+     -0.266,
+     0.342,
+     1.653
+    ]
+   ],
+   [
+    430,
+    0.0303,
+    0,
+    0.00037,
+    [
+     -0.24,
+     -0.13,
+     1.074
+    ]
+   ],
+   [
+    430,
+    0.0306,
+    0,
+    0.00037,
+    [
+     -0.232,
+     -0.214,
+     1.055
+    ]
+   ],
+   [
+    412,
+    0.0293,
+    0,
+    0.00035,
+    [
+     -0.072,
+     -0.259,
+     1.232
+    ]
+   ],
+   [
+    253,
+    0.0019,
+    9,
+    1e-05,
+    [
+     -0.229,
+     -0.216,
+     1.127
+    ]
+   ],
+   [
+    248,
+    0.0204,
+    26,
+    -0.00017,
+    [
+     -0.156,
+     -0.191,
+     1.29
+    ]
+   ],
+   [
+    242,
+    0.0039,
+    48,
+    5e-05,
+    [
+     -0.163,
+     -0.233,
+     1.27
+    ]
+   ],
+   [
+    234,
+    0.0769,
+    0,
+    0.00142,
+    [
+     -0.241,
+     -0.092,
+     1.318
+    ]
+   ],
+   [
+    224,
+    0.0105,
+    50,
+    0.00039,
+    [
+     -0.001,
+     -0.232,
+     1.426
+    ]
+   ],
+   [
+    204,
+    0.0218,
+    41,
+    1e-05,
+    [
+     0.18,
+     -0.185,
+     1.305
+    ]
+   ],
+   [
+    200,
+    0.1416,
+    28,
+    0.00957,
+    [
+     0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    200,
+    0.1416,
+    28,
+    0.00957,
+    [
+     -0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    192,
+    0.0088,
+    24,
+    0.00093,
+    [
+     0.26,
+     -0.198,
+     0.971
+    ]
+   ],
+   [
+    192,
+    0.009,
+    24,
+    0.00093,
+    [
+     0.217,
+     -0.293,
+     0.915
+    ]
+   ],
+   [
+    187,
+    0.0085,
+    9,
+    1e-05,
+    [
+     0.148,
+     -0.234,
+     1.136
+    ]
+   ],
+   [
+    185,
+    0.0013,
+    11,
+    1e-05,
+    [
+     0.202,
+     -0.266,
+     1.074
+    ]
+   ],
+   [
+    180,
+    0.0806,
+    0,
+    0.00146,
+    [
+     0.229,
+     -0.195,
+     1.195
+    ]
+   ],
+   [
+    161,
+    0.0079,
+    7,
+    5e-05,
+    [
+     0.12,
+     -0.254,
+     1.064
+    ]
+   ],
+   [
+    151,
+    0.001,
+    12,
+    0.0,
+    [
+     0.208,
+     -0.283,
+     1.0
+    ]
+   ],
+   [
+    132,
+    0.008,
+    12,
+    -0.00093,
+    [
+     0.265,
+     -0.202,
+     0.938
+    ]
+   ],
+   [
+    132,
+    0.0082,
+    12,
+    -0.00091,
+    [
+     0.219,
+     -0.294,
+     0.881
+    ]
+   ],
+   [
+    130,
+    0.0009,
+    0,
+    0.0,
+    [
+     0.243,
+     -0.19,
+     1.094
+    ]
+   ],
+   [
+    128,
+    0.0077,
+    0,
+    2e-05,
+    [
+     0.132,
+     -0.235,
+     1.194
+    ]
+   ],
+   [
+    128,
+    0.0017,
+    8,
+    3e-05,
+    [
+     -0.232,
+     -0.13,
+     1.166
+    ]
+   ],
+   [
+    126,
+    0.0086,
+    4,
+    7e-05,
+    [
+     0.23,
+     -0.097,
+     1.309
+    ]
+   ],
+   [
+    122,
+    0.0017,
+    0,
+    0.0,
+    [
+     0.183,
+     -0.209,
+     1.267
+    ]
+   ],
+   [
+    114,
+    0.0008,
+    0,
+    0.0,
+    [
+     0.252,
+     -0.194,
+     1.026
+    ]
+   ],
+   [
+    114,
+    0.0008,
+    0,
+    0.0,
+    [
+     0.206,
+     -0.278,
+     1.022
+    ]
+   ]
+  ]
+ },
+ "cur_pos": {
+  "verts_welded": 31964,
+  "tris": 60052,
+  "degenerate_tris": 56,
+  "boundary_edges": 3867,
+  "boundary_len_m": 64.139,
+  "nonmanifold_edge_uses": 607,
+  "winding_flip_edges": 12,
+  "islands": 223,
+  "islands_closed": 31,
+  "islands_closed_inside_out": 0,
+  "islands_small_lt50tris": 129,
+  "area_m2": 14.4828,
+  "regions": {
+   "L_foot": {
+    "verts": 237,
+    "tris": 449,
+    "area_m2": 0.1532,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.304,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_forearm": {
+    "verts": 1232,
+    "tris": 2351,
+    "area_m2": 0.5004,
+    "boundary_edges": 3,
+    "boundary_len_m": 0.062,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_hand": {
+    "verts": 3344,
+    "tris": 6646,
+    "area_m2": 0.0627,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_shin": {
+    "verts": 84,
+    "tris": 122,
+    "area_m2": 0.168,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_thigh": {
+    "verts": 1317,
+    "tris": 2440,
+    "area_m2": 2.208,
+    "boundary_edges": 124,
+    "boundary_len_m": 2.985,
+    "nonmanifold": 58,
+    "winding_flips": 1,
+    "islands_touching": 16
+   },
+   "L_upperarm": {
+    "verts": 697,
+    "tris": 1248,
+    "area_m2": 0.2656,
+    "boundary_edges": 34,
+    "boundary_len_m": 0.798,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_wing": {
+    "verts": 2485,
+    "tris": 4317,
+    "area_m2": 1.2716,
+    "boundary_edges": 617,
+    "boundary_len_m": 9.609,
+    "nonmanifold": 60,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "L_winglow": {
+    "verts": 1963,
+    "tris": 3360,
+    "area_m2": 1.0193,
+    "boundary_edges": 531,
+    "boundary_len_m": 7.467,
+    "nonmanifold": 57,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "R_foot": {
+    "verts": 239,
+    "tris": 453,
+    "area_m2": 0.1533,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.304,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_forearm": {
+    "verts": 1235,
+    "tris": 2353,
+    "area_m2": 0.4997,
+    "boundary_edges": 3,
+    "boundary_len_m": 0.062,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_hand": {
+    "verts": 3344,
+    "tris": 6646,
+    "area_m2": 0.0627,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_shin": {
+    "verts": 84,
+    "tris": 122,
+    "area_m2": 0.168,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_thigh": {
+    "verts": 790,
+    "tris": 1423,
+    "area_m2": 2.1424,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.844,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 5
+   },
+   "R_upperarm": {
+    "verts": 709,
+    "tris": 1269,
+    "area_m2": 0.2728,
+    "boundary_edges": 33,
+    "boundary_len_m": 0.766,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_wing": {
+    "verts": 2485,
+    "tris": 4310,
+    "area_m2": 1.2686,
+    "boundary_edges": 624,
+    "boundary_len_m": 9.446,
+    "nonmanifold": 60,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "R_winglow": {
+    "verts": 1958,
+    "tris": 3352,
+    "area_m2": 1.0178,
+    "boundary_edges": 530,
+    "boundary_len_m": 7.624,
+    "nonmanifold": 54,
+    "winding_flips": 0,
+    "islands_touching": 29
+   },
+   "head_neck": {
+    "verts": 3690,
+    "tris": 6774,
+    "area_m2": 0.7255,
+    "boundary_edges": 460,
+    "boundary_len_m": 5.799,
+    "nonmanifold": 40,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "torso": {
+    "verts": 6748,
+    "tris": 12417,
+    "area_m2": 2.5233,
+    "boundary_edges": 881,
+    "boundary_len_m": 18.07,
+    "nonmanifold": 278,
+    "winding_flips": 11,
+    "islands_touching": 56
+   }
+  },
+  "islands_top": [
+   [
+    6596,
+    0.0587,
+    0,
+    0.00053,
+    [
+     -0.606,
+     -0.106,
+     1.209
+    ]
+   ],
+   [
+    6596,
+    0.0587,
+    0,
+    0.00053,
+    [
+     0.606,
+     -0.106,
+     1.209
+    ]
+   ],
+   [
+    6264,
+    5.3158,
+    179,
+    0.04997,
+    [
+     -0.002,
+     0.015,
+     1.35
+    ]
+   ],
+   [
+    5632,
+    1.1118,
+    102,
+    0.09894,
+    [
+     0.0,
+     -0.088,
+     2.012
+    ]
+   ],
+   [
+    2896,
+    1.2057,
+    148,
+    0.03195,
+    [
+     0.322,
+     0.314,
+     1.796
+    ]
+   ],
+   [
+    2493,
+    0.9794,
+    170,
+    0.0212,
+    [
+     -0.346,
+     0.311,
+     1.069
+    ]
+   ],
+   [
+    2468,
+    0.9795,
+    155,
+    0.02115,
+    [
+     0.347,
+     0.311,
+     1.069
+    ]
+   ],
+   [
+    2132,
+    1.5534,
+    44,
+    0.03708,
+    [
+     -0.001,
+     -0.003,
+     0.451
+    ]
+   ],
+   [
+    2102,
+    0.9349,
+    114,
+    0.03771,
+    [
+     -0.367,
+     0.324,
+     1.853
+    ]
+   ],
+   [
+    2052,
+    0.1763,
+    18,
+    0.00037,
+    [
+     0.595,
+     -0.088,
+     1.223
+    ]
+   ],
+   [
+    2052,
+    0.1762,
+    18,
+    0.00037,
+    [
+     -0.595,
+     -0.088,
+     1.223
+    ]
+   ],
+   [
+    964,
+    0.0792,
+    4,
+    0.00041,
+    [
+     0.013,
+     0.154,
+     1.923
+    ]
+   ],
+   [
+    915,
+    0.1304,
+    163,
+    0.00912,
+    [
+     0.026,
+     -0.077,
+     1.361
+    ]
+   ],
+   [
+    800,
+    0.1416,
+    56,
+    0.00957,
+    [
+     -0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    800,
+    0.1416,
+    56,
+    0.00957,
+    [
+     0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    783,
+    0.2678,
+    41,
+    -0.00549,
+    [
+     -0.204,
+     0.29,
+     1.647
+    ]
+   ],
+   [
+    506,
+    0.0834,
+    0,
+    0.00146,
+    [
+     -0.165,
+     -0.242,
+     1.258
+    ]
+   ],
+   [
+    430,
+    0.0301,
+    0,
+    0.00037,
+    [
+     -0.232,
+     -0.213,
+     1.055
+    ]
+   ],
+   [
+    430,
+    0.0303,
+    0,
+    0.00037,
+    [
+     -0.24,
+     -0.13,
+     1.074
+    ]
+   ],
+   [
+    412,
+    0.0293,
+    0,
+    0.00035,
+    [
+     -0.072,
+     -0.259,
+     1.232
+    ]
+   ],
+   [
+    352,
+    0.0769,
+    0,
+    0.00142,
+    [
+     -0.233,
+     -0.074,
+     1.34
+    ]
+   ],
+   [
+    253,
+    0.0014,
+    9,
+    0.0,
+    [
+     -0.229,
+     -0.216,
+     1.126
+    ]
+   ],
+   [
+    248,
+    0.0189,
+    26,
+    -0.00018,
+    [
+     -0.156,
+     -0.19,
+     1.29
+    ]
+   ],
+   [
+    242,
+    0.0039,
+    48,
+    5e-05,
+    [
+     -0.163,
+     -0.233,
+     1.27
+    ]
+   ],
+   [
+    232,
+    0.0054,
+    32,
+    -0.00025,
+    [
+     -0.193,
+     -0.047,
+     1.392
+    ]
+   ],
+   [
+    224,
+    0.0105,
+    50,
+    0.00039,
+    [
+     -0.001,
+     -0.232,
+     1.426
+    ]
+   ],
+   [
+    204,
+    0.0192,
+    41,
+    0.0,
+    [
+     0.18,
+     -0.185,
+     1.307
+    ]
+   ],
+   [
+    192,
+    0.009,
+    24,
+    0.00093,
+    [
+     0.217,
+     -0.293,
+     0.915
+    ]
+   ],
+   [
+    192,
+    0.0088,
+    24,
+    0.00093,
+    [
+     0.26,
+     -0.198,
+     0.971
+    ]
+   ],
+   [
+    187,
+    0.0085,
+    9,
+    1e-05,
+    [
+     0.148,
+     -0.234,
+     1.136
+    ]
+   ],
+   [
+    185,
+    0.001,
+    11,
+    1e-05,
+    [
+     0.202,
+     -0.266,
+     1.073
+    ]
+   ],
+   [
+    180,
+    0.0806,
+    0,
+    0.00146,
+    [
+     0.229,
+     -0.195,
+     1.195
+    ]
+   ],
+   [
+    161,
+    0.0079,
+    7,
+    5e-05,
+    [
+     0.12,
+     -0.254,
+     1.064
+    ]
+   ],
+   [
+    151,
+    0.0009,
+    12,
+    0.0,
+    [
+     0.208,
+     -0.283,
+     1.0
+    ]
+   ],
+   [
+    151,
+    0.0267,
+    27,
+    0.00076,
+    [
+     0.168,
+     -0.061,
+     1.335
+    ]
+   ],
+   [
+    137,
+    0.004,
+    35,
+    0.00014,
+    [
+     -0.111,
+     0.064,
+     2.026
+    ]
+   ],
+   [
+    137,
+    0.004,
+    35,
+    0.00014,
+    [
+     0.111,
+     0.064,
+     2.026
+    ]
+   ],
+   [
+    132,
+    0.008,
+    12,
+    -0.00093,
+    [
+     0.265,
+     -0.202,
+     0.938
+    ]
+   ],
+   [
+    132,
+    0.0082,
+    12,
+    -0.00091,
+    [
+     0.219,
+     -0.294,
+     0.881
+    ]
+   ],
+   [
+    130,
+    0.0009,
+    0,
+    0.0,
+    [
+     0.243,
+     -0.19,
+     1.094
+    ]
+   ]
+  ]
+ },
+ "cur_posweights": {
+  "verts_welded": 31964,
+  "tris": 60052,
+  "degenerate_tris": 56,
+  "boundary_edges": 3867,
+  "boundary_len_m": 64.139,
+  "nonmanifold_edge_uses": 607,
+  "winding_flip_edges": 12,
+  "islands": 223,
+  "islands_closed": 31,
+  "islands_closed_inside_out": 0,
+  "islands_small_lt50tris": 129,
+  "area_m2": 14.4828,
+  "regions": {
+   "L_foot": {
+    "verts": 237,
+    "tris": 449,
+    "area_m2": 0.1532,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.304,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_forearm": {
+    "verts": 1232,
+    "tris": 2351,
+    "area_m2": 0.5004,
+    "boundary_edges": 3,
+    "boundary_len_m": 0.062,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_hand": {
+    "verts": 3344,
+    "tris": 6646,
+    "area_m2": 0.0627,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_shin": {
+    "verts": 84,
+    "tris": 122,
+    "area_m2": 0.168,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "L_thigh": {
+    "verts": 1317,
+    "tris": 2440,
+    "area_m2": 2.208,
+    "boundary_edges": 124,
+    "boundary_len_m": 2.985,
+    "nonmanifold": 58,
+    "winding_flips": 1,
+    "islands_touching": 16
+   },
+   "L_upperarm": {
+    "verts": 697,
+    "tris": 1248,
+    "area_m2": 0.2656,
+    "boundary_edges": 34,
+    "boundary_len_m": 0.798,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "L_wing": {
+    "verts": 2485,
+    "tris": 4317,
+    "area_m2": 1.2716,
+    "boundary_edges": 617,
+    "boundary_len_m": 9.609,
+    "nonmanifold": 60,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "L_winglow": {
+    "verts": 1963,
+    "tris": 3360,
+    "area_m2": 1.0193,
+    "boundary_edges": 531,
+    "boundary_len_m": 7.467,
+    "nonmanifold": 57,
+    "winding_flips": 0,
+    "islands_touching": 30
+   },
+   "R_foot": {
+    "verts": 239,
+    "tris": 453,
+    "area_m2": 0.1533,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.304,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_forearm": {
+    "verts": 1235,
+    "tris": 2353,
+    "area_m2": 0.4997,
+    "boundary_edges": 3,
+    "boundary_len_m": 0.062,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_hand": {
+    "verts": 3344,
+    "tris": 6646,
+    "area_m2": 0.0627,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_shin": {
+    "verts": 84,
+    "tris": 122,
+    "area_m2": 0.168,
+    "boundary_edges": 0,
+    "boundary_len_m": 0.0,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 1
+   },
+   "R_thigh": {
+    "verts": 790,
+    "tris": 1423,
+    "area_m2": 2.1424,
+    "boundary_edges": 9,
+    "boundary_len_m": 0.844,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 5
+   },
+   "R_upperarm": {
+    "verts": 709,
+    "tris": 1269,
+    "area_m2": 0.2728,
+    "boundary_edges": 33,
+    "boundary_len_m": 0.766,
+    "nonmanifold": 0,
+    "winding_flips": 0,
+    "islands_touching": 2
+   },
+   "R_wing": {
+    "verts": 2485,
+    "tris": 4310,
+    "area_m2": 1.2686,
+    "boundary_edges": 624,
+    "boundary_len_m": 9.446,
+    "nonmanifold": 60,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "R_winglow": {
+    "verts": 1958,
+    "tris": 3352,
+    "area_m2": 1.0178,
+    "boundary_edges": 530,
+    "boundary_len_m": 7.624,
+    "nonmanifold": 54,
+    "winding_flips": 0,
+    "islands_touching": 29
+   },
+   "head_neck": {
+    "verts": 3690,
+    "tris": 6774,
+    "area_m2": 0.7255,
+    "boundary_edges": 460,
+    "boundary_len_m": 5.799,
+    "nonmanifold": 40,
+    "winding_flips": 0,
+    "islands_touching": 31
+   },
+   "torso": {
+    "verts": 6748,
+    "tris": 12417,
+    "area_m2": 2.5233,
+    "boundary_edges": 881,
+    "boundary_len_m": 18.07,
+    "nonmanifold": 278,
+    "winding_flips": 11,
+    "islands_touching": 56
+   }
+  },
+  "islands_top": [
+   [
+    6596,
+    0.0587,
+    0,
+    0.00053,
+    [
+     -0.606,
+     -0.106,
+     1.209
+    ]
+   ],
+   [
+    6596,
+    0.0587,
+    0,
+    0.00053,
+    [
+     0.606,
+     -0.106,
+     1.209
+    ]
+   ],
+   [
+    6264,
+    5.3158,
+    179,
+    0.04997,
+    [
+     -0.002,
+     0.015,
+     1.35
+    ]
+   ],
+   [
+    5632,
+    1.1118,
+    102,
+    0.09894,
+    [
+     0.0,
+     -0.088,
+     2.012
+    ]
+   ],
+   [
+    2896,
+    1.2057,
+    148,
+    0.03195,
+    [
+     0.322,
+     0.314,
+     1.796
+    ]
+   ],
+   [
+    2493,
+    0.9794,
+    170,
+    0.0212,
+    [
+     -0.346,
+     0.311,
+     1.069
+    ]
+   ],
+   [
+    2468,
+    0.9795,
+    155,
+    0.02115,
+    [
+     0.347,
+     0.311,
+     1.069
+    ]
+   ],
+   [
+    2132,
+    1.5534,
+    44,
+    0.03708,
+    [
+     -0.001,
+     -0.003,
+     0.451
+    ]
+   ],
+   [
+    2102,
+    0.9349,
+    114,
+    0.03771,
+    [
+     -0.367,
+     0.324,
+     1.853
+    ]
+   ],
+   [
+    2052,
+    0.1763,
+    18,
+    0.00037,
+    [
+     0.595,
+     -0.088,
+     1.223
+    ]
+   ],
+   [
+    2052,
+    0.1762,
+    18,
+    0.00037,
+    [
+     -0.595,
+     -0.088,
+     1.223
+    ]
+   ],
+   [
+    964,
+    0.0792,
+    4,
+    0.00041,
+    [
+     0.013,
+     0.154,
+     1.923
+    ]
+   ],
+   [
+    915,
+    0.1304,
+    163,
+    0.00912,
+    [
+     0.026,
+     -0.077,
+     1.361
+    ]
+   ],
+   [
+    800,
+    0.1416,
+    56,
+    0.00957,
+    [
+     -0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    800,
+    0.1416,
+    56,
+    0.00957,
+    [
+     0.26,
+     0.037,
+     1.782
+    ]
+   ],
+   [
+    783,
+    0.2678,
+    41,
+    -0.00549,
+    [
+     -0.204,
+     0.29,
+     1.647
+    ]
+   ],
+   [
+    506,
+    0.0834,
+    0,
+    0.00146,
+    [
+     -0.165,
+     -0.242,
+     1.258
+    ]
+   ],
+   [
+    430,
+    0.0301,
+    0,
+    0.00037,
+    [
+     -0.232,
+     -0.213,
+     1.055
+    ]
+   ],
+   [
+    430,
+    0.0303,
+    0,
+    0.00037,
+    [
+     -0.24,
+     -0.13,
+     1.074
+    ]
+   ],
+   [
+    412,
+    0.0293,
+    0,
+    0.00035,
+    [
+     -0.072,
+     -0.259,
+     1.232
+    ]
+   ],
+   [
+    352,
+    0.0769,
+    0,
+    0.00142,
+    [
+     -0.233,
+     -0.074,
+     1.34
+    ]
+   ],
+   [
+    253,
+    0.0014,
+    9,
+    0.0,
+    [
+     -0.229,
+     -0.216,
+     1.126
+    ]
+   ],
+   [
+    248,
+    0.0189,
+    26,
+    -0.00018,
+    [
+     -0.156,
+     -0.19,
+     1.29
+    ]
+   ],
+   [
+    242,
+    0.0039,
+    48,
+    5e-05,
+    [
+     -0.163,
+     -0.233,
+     1.27
+    ]
+   ],
+   [
+    232,
+    0.0054,
+    32,
+    -0.00025,
+    [
+     -0.193,
+     -0.047,
+     1.392
+    ]
+   ],
+   [
+    224,
+    0.0105,
+    50,
+    0.00039,
+    [
+     -0.001,
+     -0.232,
+     1.426
+    ]
+   ],
+   [
+    204,
+    0.0192,
+    41,
+    0.0,
+    [
+     0.18,
+     -0.185,
+     1.307
+    ]
+   ],
+   [
+    192,
+    0.009,
+    24,
+    0.00093,
+    [
+     0.217,
+     -0.293,
+     0.915
+    ]
+   ],
+   [
+    192,
+    0.0088,
+    24,
+    0.00093,
+    [
+     0.26,
+     -0.198,
+     0.971
+    ]
+   ],
+   [
+    187,
+    0.0085,
+    9,
+    1e-05,
+    [
+     0.148,
+     -0.234,
+     1.136
+    ]
+   ],
+   [
+    185,
+    0.001,
+    11,
+    1e-05,
+    [
+     0.202,
+     -0.266,
+     1.073
+    ]
+   ],
+   [
+    180,
+    0.0806,
+    0,
+    0.00146,
+    [
+     0.229,
+     -0.195,
+     1.195
+    ]
+   ],
+   [
+    161,
+    0.0079,
+    7,
+    5e-05,
+    [
+     0.12,
+     -0.254,
+     1.064
+    ]
+   ],
+   [
+    151,
+    0.0009,
+    12,
+    0.0,
+    [
+     0.208,
+     -0.283,
+     1.0
+    ]
+   ],
+   [
+    151,
+    0.0267,
+    27,
+    0.00076,
+    [
+     0.168,
+     -0.061,
+     1.335
+    ]
+   ],
+   [
+    137,
+    0.004,
+    35,
+    0.00014,
+    [
+     -0.111,
+     0.064,
+     2.026
+    ]
+   ],
+   [
+    137,
+    0.004,
+    35,
+    0.00014,
+    [
+     0.111,
+     0.064,
+     2.026
+    ]
+   ],
+   [
+    132,
+    0.008,
+    12,
+    -0.00093,
+    [
+     0.265,
+     -0.202,
+     0.938
+    ]
+   ],
+   [
+    132,
+    0.0082,
+    12,
+    -0.00091,
+    [
+     0.219,
+     -0.294,
+     0.881
+    ]
+   ],
+   [
+    130,
+    0.0009,
+    0,
+    0.0,
+    [
+     0.243,
+     -0.19,
+     1.094
+    ]
+   ]
+  ]
+ },
+ "cur_material_tris": {
+  "0": 46916,
+  "1": 13192
+ },
+ "raw_missing_in_cur": {
+  "L_foot": {
+   "no_counterpart_area_m2": 0.0052,
+   "no_counterpart_tris": 11,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "L_forearm": {
+   "no_counterpart_area_m2": 0.0009,
+   "no_counterpart_tris": 12,
+   "flipped_vs_other_area_m2": 0.00016,
+   "flipped_vs_other_tris": 2
+  },
+  "L_hand": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00049,
+   "flipped_vs_other_tris": 9
+  },
+  "L_shin": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "L_thigh": {
+   "no_counterpart_area_m2": 0.002,
+   "no_counterpart_tris": 6,
+   "flipped_vs_other_area_m2": 0.00024,
+   "flipped_vs_other_tris": 7
+  },
+  "L_upperarm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00013,
+   "flipped_vs_other_tris": 1
+  },
+  "L_wing": {
+   "no_counterpart_area_m2": 0.0028,
+   "no_counterpart_tris": 21,
+   "flipped_vs_other_area_m2": 0.00498,
+   "flipped_vs_other_tris": 8
+  },
+  "L_winglow": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 9e-05,
+   "flipped_vs_other_tris": 4
+  },
+  "R_foot": {
+   "no_counterpart_area_m2": 0.0052,
+   "no_counterpart_tris": 11,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "R_forearm": {
+   "no_counterpart_area_m2": 0.0011,
+   "no_counterpart_tris": 14,
+   "flipped_vs_other_area_m2": 0.00016,
+   "flipped_vs_other_tris": 2
+  },
+  "R_hand": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00049,
+   "flipped_vs_other_tris": 9
+  },
+  "R_shin": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "R_thigh": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "R_upperarm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00013,
+   "flipped_vs_other_tris": 1
+  },
+  "R_wing": {
+   "no_counterpart_area_m2": 0.0035,
+   "no_counterpart_tris": 26,
+   "flipped_vs_other_area_m2": 0.00528,
+   "flipped_vs_other_tris": 7
+  },
+  "R_winglow": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 4e-05,
+   "flipped_vs_other_tris": 2
+  },
+  "head_neck": {
+   "no_counterpart_area_m2": 0.0041,
+   "no_counterpart_tris": 44,
+   "flipped_vs_other_area_m2": 0.01031,
+   "flipped_vs_other_tris": 69
+  },
+  "torso": {
+   "no_counterpart_area_m2": 0.0054,
+   "no_counterpart_tris": 54,
+   "flipped_vs_other_area_m2": 0.00897,
+   "flipped_vs_other_tris": 87
+  }
+ },
+ "cur_missing_in_raw": {
+  "L_foot": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "L_forearm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 1
+  },
+  "L_hand": {
+   "no_counterpart_area_m2": 0.042,
+   "no_counterpart_tris": 4682,
+   "flipped_vs_other_area_m2": 0.00259,
+   "flipped_vs_other_tris": 295
+  },
+  "L_shin": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 1
+  },
+  "L_thigh": {
+   "no_counterpart_area_m2": 0.0002,
+   "no_counterpart_tris": 2,
+   "flipped_vs_other_area_m2": 0.00022,
+   "flipped_vs_other_tris": 8
+  },
+  "L_upperarm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00027,
+   "flipped_vs_other_tris": 6
+  },
+  "L_wing": {
+   "no_counterpart_area_m2": 0.0015,
+   "no_counterpart_tris": 4,
+   "flipped_vs_other_area_m2": 0.00262,
+   "flipped_vs_other_tris": 10
+  },
+  "L_winglow": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 5e-05,
+   "flipped_vs_other_tris": 4
+  },
+  "R_foot": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "R_forearm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00275,
+   "flipped_vs_other_tris": 3
+  },
+  "R_hand": {
+   "no_counterpart_area_m2": 0.042,
+   "no_counterpart_tris": 4693,
+   "flipped_vs_other_area_m2": 0.00255,
+   "flipped_vs_other_tris": 290
+  },
+  "R_shin": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 0
+  },
+  "R_thigh": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.0,
+   "flipped_vs_other_tris": 1
+  },
+  "R_upperarm": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00028,
+   "flipped_vs_other_tris": 6
+  },
+  "R_wing": {
+   "no_counterpart_area_m2": 0.0013,
+   "no_counterpart_tris": 3,
+   "flipped_vs_other_area_m2": 0.00353,
+   "flipped_vs_other_tris": 13
+  },
+  "R_winglow": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 3e-05,
+   "flipped_vs_other_tris": 1
+  },
+  "head_neck": {
+   "no_counterpart_area_m2": 0.0017,
+   "no_counterpart_tris": 4,
+   "flipped_vs_other_area_m2": 0.01089,
+   "flipped_vs_other_tris": 110
+  },
+  "torso": {
+   "no_counterpart_area_m2": 0.0,
+   "no_counterpart_tris": 0,
+   "flipped_vs_other_area_m2": 0.00549,
+   "flipped_vs_other_tris": 115
+  }
+ },
+ "raw_removed_clusters_cm2": [
+  [
+   "R_foot",
+   38.3,
+   [
+    -0.235,
+    -0.048,
+    0.111
+   ],
+   9
+  ],
+  [
+   "L_foot",
+   38.3,
+   [
+    0.235,
+    -0.048,
+    0.11
+   ],
+   9
+  ],
+  [
+   "torso",
+   16.7,
+   [
+    -0.108,
+    -0.218,
+    1.368
+   ],
+   3
+  ],
+  [
+   "L_wing",
+   16.4,
+   [
+    0.245,
+    0.342,
+    1.614
+   ],
+   4
+  ],
+  [
+   "R_wing",
+   16.3,
+   [
+    -0.245,
+    0.342,
+    1.614
+   ],
+   4
+  ],
+  [
+   "L_thigh",
+   8.1,
+   [
+    0.025,
+    -0.237,
+    0.541
+   ],
+   2
+  ],
+  [
+   "R_foot",
+   7.5,
+   [
+    -0.24,
+    -0.028,
+    0.126
+   ],
+   1
+  ],
+  [
+   "L_foot",
+   7.5,
+   [
+    0.24,
+    -0.028,
+    0.126
+   ],
+   1
+  ],
+  [
+   "R_forearm",
+   7.3,
+   [
+    -0.66,
+    -0.119,
+    1.185
+   ],
+   10
+  ],
+  [
+   "L_forearm",
+   6.5,
+   [
+    0.66,
+    -0.122,
+    1.185
+   ],
+   9
+  ],
+  [
+   "L_foot",
+   6.4,
+   [
+    0.204,
+    -0.055,
+    0.09
+   ],
+   1
+  ],
+  [
+   "R_foot",
+   6.4,
+   [
+    -0.204,
+    -0.055,
+    0.09
+   ],
+   1
+  ],
+  [
+   "head_neck",
+   6.3,
+   [
+    0.055,
+    -0.055,
+    2.04
+   ],
+   5
+  ],
+  [
+   "head_neck",
+   6.3,
+   [
+    -0.055,
+    -0.055,
+    2.04
+   ],
+   5
+  ],
+  [
+   "L_thigh",
+   6.0,
+   [
+    0.022,
+    -0.24,
+    0.599
+   ],
+   1
+  ],
+  [
+   "torso",
+   5.9,
+   [
+    -0.009,
+    -0.259,
+    1.351
+   ],
+   1
+  ],
+  [
+   "torso",
+   5.3,
+   [
+    -0.064,
+    -0.229,
+    1.38
+   ],
+   2
+  ],
+  [
+   "torso",
+   4.7,
+   [
+    0.123,
+    -0.218,
+    1.27
+   ],
+   9
+  ],
+  [
+   "L_thigh",
+   4.1,
+   [
+    0.089,
+    -0.231,
+    0.582
+   ],
+   1
+  ],
+  [
+   "head_neck",
+   3.9,
+   [
+    -0.035,
+    0.162,
+    1.93
+   ],
+   5
+  ],
+  [
+   "R_wing",
+   3.9,
+   [
+    -0.506,
+    0.353,
+    1.88
+   ],
+   1
+  ],
+  [
+   "torso",
+   3.8,
+   [
+    0.131,
+    -0.224,
+    1.303
+   ],
+   9
+  ],
+  [
+   "L_wing",
+   3.8,
+   [
+    0.456,
+    0.416,
+    1.887
+   ],
+   1
+  ],
+  [
+   "torso",
+   3.8,
+   [
+    -0.098,
+    -0.222,
+    1.344
+   ],
+   1
+  ],
+  [
+   "head_neck",
+   3.7,
+   [
+    0.068,
+    -0.018,
+    2.057
+   ],
+   3
+  ]
+ ],
+ "cur_added_clusters_cm2": [
+  [
+   "R_hand",
+   52.2,
+   [
+    -0.61,
+    -0.115,
+    1.203
+   ],
+   615
+  ],
+  [
+   "L_hand",
+   52.1,
+   [
+    0.61,
+    -0.115,
+    1.203
+   ],
+   612
+  ],
+  [
+   "R_hand",
+   47.0,
+   [
+    -0.551,
+    -0.056,
+    1.329
+   ],
+   341
+  ],
+  [
+   "L_hand",
+   46.7,
+   [
+    0.551,
+    -0.056,
+    1.329
+   ],
+   336
+  ],
+  [
+   "L_hand",
+   44.5,
+   [
+    0.592,
+    -0.122,
+    1.249
+   ],
+   380
+  ],
+  [
+   "R_hand",
+   44.2,
+   [
+    -0.592,
+    -0.123,
+    1.249
+   ],
+   379
+  ],
+  [
+   "L_hand",
+   41.4,
+   [
+    0.597,
+    -0.072,
+    1.198
+   ],
+   419
+  ],
+  [
+   "R_hand",
+   40.9,
+   [
+    -0.597,
+    -0.072,
+    1.198
+   ],
+   413
+  ],
+  [
+   "R_hand",
+   40.7,
+   [
+    -0.594,
+    -0.064,
+    1.26
+   ],
+   402
+  ],
+  [
+   "L_hand",
+   40.4,
+   [
+    0.594,
+    -0.064,
+    1.26
+   ],
+   400
+  ],
+  [
+   "L_hand",
+   34.8,
+   [
+    0.639,
+    -0.129,
+    1.138
+   ],
+   537
+  ],
+  [
+   "R_hand",
+   34.5,
+   [
+    -0.639,
+    -0.129,
+    1.138
+   ],
+   535
+  ],
+  [
+   "R_hand",
+   24.4,
+   [
+    -0.647,
+    -0.171,
+    1.142
+   ],
+   585
+  ],
+  [
+   "L_hand",
+   24.1,
+   [
+    0.647,
+    -0.171,
+    1.143
+   ],
+   580
+  ],
+  [
+   "L_hand",
+   22.4,
+   [
+    0.557,
+    -0.067,
+    1.255
+   ],
+   140
+  ],
+  [
+   "R_hand",
+   21.2,
+   [
+    -0.557,
+    -0.068,
+    1.255
+   ],
+   134
+  ],
+  [
+   "L_hand",
+   20.1,
+   [
+    0.546,
+    -0.019,
+    1.315
+   ],
+   130
+  ],
+  [
+   "R_hand",
+   20.1,
+   [
+    -0.546,
+    -0.019,
+    1.316
+   ],
+   136
+  ],
+  [
+   "L_hand",
+   19.0,
+   [
+    0.577,
+    -0.059,
+    1.307
+   ],
+   165
+  ],
+  [
+   "R_hand",
+   19.0,
+   [
+    -0.578,
+    -0.058,
+    1.307
+   ],
+   165
+  ],
+  [
+   "R_hand",
+   15.7,
+   [
+    -0.601,
+    -0.179,
+    1.217
+   ],
+   299
+  ],
+  [
+   "L_hand",
+   15.6,
+   [
+    0.601,
+    -0.179,
+    1.217
+   ],
+   297
+  ],
+  [
+   "R_hand",
+   14.5,
+   [
+    -0.565,
+    -0.113,
+    1.252
+   ],
+   102
+  ],
+  [
+   "L_hand",
+   14.0,
+   [
+    0.565,
+    -0.112,
+    1.251
+   ],
+   100
+  ],
+  [
+   "R_wing",
+   12.0,
+   [
+    -0.252,
+    0.356,
+    1.626
+   ],
+   2
+  ]
+ ],
+ "cur_pos_new_boundaries": {
+  "L_foot": {
+   "boundary_edges": 9,
+   "new_vs_raw": 9,
+   "new_len_m": 0.304
+  },
+  "L_forearm": {
+   "boundary_edges": 2,
+   "new_vs_raw": 2,
+   "new_len_m": 0.041
+  },
+  "L_thigh": {
+   "boundary_edges": 123,
+   "new_vs_raw": 6,
+   "new_len_m": 0.295
+  },
+  "L_upperarm": {
+   "boundary_edges": 34,
+   "new_vs_raw": 34,
+   "new_len_m": 0.786
+  },
+  "L_wing": {
+   "boundary_edges": 617,
+   "new_vs_raw": 57,
+   "new_len_m": 1.177
+  },
+  "L_winglow": {
+   "boundary_edges": 531,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "R_foot": {
+   "boundary_edges": 9,
+   "new_vs_raw": 9,
+   "new_len_m": 0.304
+  },
+  "R_forearm": {
+   "boundary_edges": 2,
+   "new_vs_raw": 2,
+   "new_len_m": 0.042
+  },
+  "R_thigh": {
+   "boundary_edges": 9,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "R_upperarm": {
+   "boundary_edges": 35,
+   "new_vs_raw": 35,
+   "new_len_m": 0.814
+  },
+  "R_wing": {
+   "boundary_edges": 624,
+   "new_vs_raw": 61,
+   "new_len_m": 1.23
+  },
+  "R_winglow": {
+   "boundary_edges": 530,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "head_neck": {
+   "boundary_edges": 459,
+   "new_vs_raw": 25,
+   "new_len_m": 0.277
+  },
+  "torso": {
+   "boundary_edges": 883,
+   "new_vs_raw": 280,
+   "new_len_m": 6.933
+  }
+ },
+ "cur_pos_new_boundary_clusters": [
+  [
+   "torso",
+   19,
+   [
+    0.175,
+    0.009,
+    1.375
+   ]
+  ],
+  [
+   "torso",
+   18,
+   [
+    0.12,
+    0.055,
+    1.383
+   ]
+  ],
+  [
+   "R_wing",
+   10,
+   [
+    -0.112,
+    0.184,
+    1.753
+   ]
+  ],
+  [
+   "torso",
+   10,
+   [
+    -0.174,
+    -0.053,
+    1.387
+   ]
+  ],
+  [
+   "L_wing",
+   9,
+   [
+    0.181,
+    0.238,
+    1.796
+   ]
+  ],
+  [
+   "R_wing",
+   9,
+   [
+    -0.181,
+    0.238,
+    1.796
+   ]
+  ],
+  [
+   "R_wing",
+   8,
+   [
+    -0.063,
+    0.177,
+    1.743
+   ]
+  ],
+  [
+   "L_wing",
+   8,
+   [
+    0.063,
+    0.176,
+    1.742
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.001,
+    0.08,
+    1.405
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.125,
+    0.123,
+    1.81
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    -0.125,
+    0.123,
+    1.81
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    -0.112,
+    0.052,
+    1.379
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.184,
+    -0.061,
+    1.411
+   ]
+  ],
+  [
+   "head_neck",
+   7,
+   [
+    -0.113,
+    0.079,
+    1.994
+   ]
+  ],
+  [
+   "torso",
+   7,
+   [
+    0.061,
+    0.07,
+    1.394
+   ]
+  ],
+  [
+   "L_wing",
+   7,
+   [
+    0.046,
+    0.17,
+    1.791
+   ]
+  ],
+  [
+   "head_neck",
+   7,
+   [
+    0.113,
+    0.079,
+    1.994
+   ]
+  ],
+  [
+   "R_wing",
+   7,
+   [
+    -0.048,
+    0.17,
+    1.791
+   ]
+  ],
+  [
+   "torso",
+   6,
+   [
+    0.158,
+    0.037,
+    1.371
+   ]
+  ],
+  [
+   "L_wing",
+   6,
+   [
+    0.111,
+    0.189,
+    1.747
+   ]
+  ],
+  [
+   "head_neck",
+   5,
+   [
+    -0.096,
+    0.096,
+    1.979
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.056,
+    0.07,
+    1.4
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    0.123,
+    0.005,
+    1.395
+   ]
+  ],
+  [
+   "head_neck",
+   5,
+   [
+    0.096,
+    0.096,
+    1.979
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.125,
+    0.003,
+    1.395
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.167,
+    -0.003,
+    1.374
+   ]
+  ],
+  [
+   "L_upperarm",
+   5,
+   [
+    0.435,
+    0.062,
+    1.548
+   ]
+  ],
+  [
+   "L_wing",
+   5,
+   [
+    0.244,
+    0.279,
+    1.811
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    0.17,
+    -0.062,
+    1.387
+   ]
+  ],
+  [
+   "R_upperarm",
+   5,
+   [
+    -0.435,
+    0.062,
+    1.548
+   ]
+  ]
+ ],
+ "cur_posw_new_boundaries": {
+  "L_foot": {
+   "boundary_edges": 9,
+   "new_vs_raw": 9,
+   "new_len_m": 0.304
+  },
+  "L_forearm": {
+   "boundary_edges": 2,
+   "new_vs_raw": 2,
+   "new_len_m": 0.041
+  },
+  "L_thigh": {
+   "boundary_edges": 123,
+   "new_vs_raw": 6,
+   "new_len_m": 0.295
+  },
+  "L_upperarm": {
+   "boundary_edges": 34,
+   "new_vs_raw": 34,
+   "new_len_m": 0.786
+  },
+  "L_wing": {
+   "boundary_edges": 617,
+   "new_vs_raw": 57,
+   "new_len_m": 1.177
+  },
+  "L_winglow": {
+   "boundary_edges": 531,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "R_foot": {
+   "boundary_edges": 9,
+   "new_vs_raw": 9,
+   "new_len_m": 0.304
+  },
+  "R_forearm": {
+   "boundary_edges": 2,
+   "new_vs_raw": 2,
+   "new_len_m": 0.042
+  },
+  "R_thigh": {
+   "boundary_edges": 9,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "R_upperarm": {
+   "boundary_edges": 35,
+   "new_vs_raw": 35,
+   "new_len_m": 0.814
+  },
+  "R_wing": {
+   "boundary_edges": 624,
+   "new_vs_raw": 61,
+   "new_len_m": 1.23
+  },
+  "R_winglow": {
+   "boundary_edges": 530,
+   "new_vs_raw": 0,
+   "new_len_m": 0.0
+  },
+  "head_neck": {
+   "boundary_edges": 459,
+   "new_vs_raw": 25,
+   "new_len_m": 0.277
+  },
+  "torso": {
+   "boundary_edges": 883,
+   "new_vs_raw": 280,
+   "new_len_m": 6.933
+  }
+ },
+ "cur_posw_new_boundary_clusters": [
+  [
+   "torso",
+   19,
+   [
+    0.175,
+    0.009,
+    1.375
+   ]
+  ],
+  [
+   "torso",
+   18,
+   [
+    0.12,
+    0.055,
+    1.383
+   ]
+  ],
+  [
+   "R_wing",
+   10,
+   [
+    -0.112,
+    0.184,
+    1.753
+   ]
+  ],
+  [
+   "torso",
+   10,
+   [
+    -0.174,
+    -0.053,
+    1.387
+   ]
+  ],
+  [
+   "L_wing",
+   9,
+   [
+    0.181,
+    0.238,
+    1.796
+   ]
+  ],
+  [
+   "R_wing",
+   9,
+   [
+    -0.181,
+    0.238,
+    1.796
+   ]
+  ],
+  [
+   "R_wing",
+   8,
+   [
+    -0.063,
+    0.177,
+    1.743
+   ]
+  ],
+  [
+   "L_wing",
+   8,
+   [
+    0.063,
+    0.176,
+    1.742
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.001,
+    0.08,
+    1.405
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.125,
+    0.123,
+    1.81
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    -0.125,
+    0.123,
+    1.81
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    -0.112,
+    0.052,
+    1.379
+   ]
+  ],
+  [
+   "torso",
+   8,
+   [
+    0.184,
+    -0.061,
+    1.411
+   ]
+  ],
+  [
+   "head_neck",
+   7,
+   [
+    -0.113,
+    0.079,
+    1.994
+   ]
+  ],
+  [
+   "torso",
+   7,
+   [
+    0.061,
+    0.07,
+    1.394
+   ]
+  ],
+  [
+   "L_wing",
+   7,
+   [
+    0.046,
+    0.17,
+    1.791
+   ]
+  ],
+  [
+   "head_neck",
+   7,
+   [
+    0.113,
+    0.079,
+    1.994
+   ]
+  ],
+  [
+   "R_wing",
+   7,
+   [
+    -0.048,
+    0.17,
+    1.791
+   ]
+  ],
+  [
+   "torso",
+   6,
+   [
+    0.158,
+    0.037,
+    1.371
+   ]
+  ],
+  [
+   "L_wing",
+   6,
+   [
+    0.111,
+    0.189,
+    1.747
+   ]
+  ],
+  [
+   "head_neck",
+   5,
+   [
+    -0.096,
+    0.096,
+    1.979
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.056,
+    0.07,
+    1.4
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    0.123,
+    0.005,
+    1.395
+   ]
+  ],
+  [
+   "head_neck",
+   5,
+   [
+    0.096,
+    0.096,
+    1.979
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.125,
+    0.003,
+    1.395
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    -0.167,
+    -0.003,
+    1.374
+   ]
+  ],
+  [
+   "L_upperarm",
+   5,
+   [
+    0.435,
+    0.062,
+    1.548
+   ]
+  ],
+  [
+   "L_wing",
+   5,
+   [
+    0.244,
+    0.279,
+    1.811
+   ]
+  ],
+  [
+   "torso",
+   5,
+   [
+    0.17,
+    -0.062,
+    1.387
+   ]
+  ],
+  [
+   "R_upperarm",
+   5,
+   [
+    -0.435,
+    0.062,
+    1.548
+   ]
+  ]
+ ],
+ "raw_boundary_clusters": [
+  [
+   "L_winglow",
+   41,
+   [
+    0.544,
+    0.43,
+    1.024
+   ]
+  ],
+  [
+   "R_winglow",
+   40,
+   [
+    -0.543,
+    0.43,
+    1.025
+   ]
+  ],
+  [
+   "head_neck",
+   35,
+   [
+    -0.0,
+    -0.139,
+    2.1
+   ]
+  ],
+  [
+   "torso",
+   32,
+   [
+    -0.173,
+    -0.233,
+    1.27
+   ]
+  ],
+  [
+   "L_winglow",
+   30,
+   [
+    0.185,
+    0.296,
+    1.137
+   ]
+  ],
+  [
+   "R_winglow",
+   28,
+   [
+    -0.185,
+    0.296,
+    1.136
+   ]
+  ],
+  [
+   "L_winglow",
+   27,
+   [
+    0.125,
+    0.231,
+    1.195
+   ]
+  ],
+  [
+   "R_winglow",
+   27,
+   [
+    -0.235,
+    0.245,
+    1.133
+   ]
+  ],
+  [
+   "L_winglow",
+   27,
+   [
+    0.235,
+    0.245,
+    1.132
+   ]
+  ],
+  [
+   "R_winglow",
+   27,
+   [
+    -0.125,
+    0.232,
+    1.195
+   ]
+  ],
+  [
+   "L_thigh",
+   25,
+   [
+    0.229,
+    -0.296,
+    0.917
+   ]
+  ],
+  [
+   "torso",
+   24,
+   [
+    0.002,
+    -0.236,
+    1.372
+   ]
+  ],
+  [
+   "head_neck",
+   24,
+   [
+    -0.061,
+    0.064,
+    2.236
+   ]
+  ],
+  [
+   "R_winglow",
+   24,
+   [
+    -0.362,
+    0.303,
+    1.089
+   ]
+  ],
+  [
+   "head_neck",
+   24,
+   [
+    0.06,
+    0.065,
+    2.234
+   ]
+  ],
+  [
+   "L_winglow",
+   24,
+   [
+    0.362,
+    0.303,
+    1.089
+   ]
+  ],
+  [
+   "L_winglow",
+   23,
+   [
+    0.301,
+    0.372,
+    1.089
+   ]
+  ],
+  [
+   "head_neck",
+   23,
+   [
+    -0.001,
+    0.087,
+    2.221
+   ]
+  ],
+  [
+   "R_winglow",
+   23,
+   [
+    -0.301,
+    0.372,
+    1.089
+   ]
+  ],
+  [
+   "head_neck",
+   22,
+   [
+    0.1,
+    0.0,
+    2.226
+   ]
+  ],
+  [
+   "head_neck",
+   22,
+   [
+    -0.1,
+    0.0,
+    2.226
+   ]
+  ],
+  [
+   "L_wing",
+   21,
+   [
+    0.298,
+    0.299,
+    1.796
+   ]
+  ],
+  [
+   "R_wing",
+   21,
+   [
+    -0.298,
+    0.299,
+    1.796
+   ]
+  ],
+  [
+   "R_winglow",
+   21,
+   [
+    -0.3,
+    0.281,
+    1.093
+   ]
+  ],
+  [
+   "R_forearm",
+   21,
+   [
+    -0.657,
+    -0.121,
+    1.183
+   ]
+  ],
+  [
+   "L_forearm",
+   21,
+   [
+    0.657,
+    -0.122,
+    1.183
+   ]
+  ],
+  [
+   "L_wing",
+   21,
+   [
+    0.42,
+    0.316,
+    1.924
+   ]
+  ],
+  [
+   "R_wing",
+   21,
+   [
+    -0.42,
+    0.317,
+    1.924
+   ]
+  ],
+  [
+   "L_winglow",
+   21,
+   [
+    0.301,
+    0.281,
+    1.093
+   ]
+  ],
+  [
+   "torso",
+   21,
+   [
+    0.245,
+    -0.191,
+    1.081
+   ]
+  ]
+ ]
+}

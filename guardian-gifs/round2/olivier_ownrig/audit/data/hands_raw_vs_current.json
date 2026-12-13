@@ -1,0 +1,196 @@
+{
+ "R": {
+  "islands": [
+   {
+    "island_tris": 1131,
+    "island_verts": 571,
+    "island_area_cm2": 1761.1,
+    "removed_tris": 943,
+    "removed_area_cm2": 1119.7,
+    "removed_above_wrist_cm2": 410.6,
+    "max_reach_above_wrist_cm": 31.7,
+    "centre": [
+     -0.618,
+     -0.108,
+     1.162
+    ],
+    "bones": {
+     "forearm_tw.r": 9,
+     "pinky_1.r": 8,
+     "pinky_3.r": 8
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 62,
+    "island_verts": 41,
+    "island_area_cm2": 30.7,
+    "removed_tris": 41,
+    "removed_area_cm2": 20.0,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -12.2,
+    "centre": [
+     -0.66,
+     -0.15,
+     1.193
+    ],
+    "bones": {
+     "index_1.r": 21,
+     "middle_1.r": 12,
+     "index_2.r": 8
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 66,
+    "island_verts": 44,
+    "island_area_cm2": 23.5,
+    "removed_tris": 51,
+    "removed_area_cm2": 19.1,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -10.7,
+    "centre": [
+     -0.645,
+     -0.072,
+     1.166
+    ],
+    "bones": {
+     "pinky_1.r": 26,
+     "forearm_tw.r": 25
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 67,
+    "island_verts": 45,
+    "island_area_cm2": 25.8,
+    "removed_tris": 38,
+    "removed_area_cm2": 16.7,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -11.7,
+    "centre": [
+     -0.66,
+     -0.105,
+     1.18
+    ],
+    "bones": {
+     "forearm_tw.r": 27,
+     "middle_1.r": 11
+    },
+    "whole_island_removed": false
+   }
+  ],
+  "removed_total_cm2": 1175.5,
+  "removed_above_wrist_cm2": 410.6,
+  "removed_above_wrist_2cm_cm2": 371.0,
+  "removed_above_wrist_by_region": {}
+ },
+ "L": {
+  "islands": [
+   {
+    "island_tris": 1131,
+    "island_verts": 571,
+    "island_area_cm2": 1761.3,
+    "removed_tris": 944,
+    "removed_area_cm2": 1142.0,
+    "removed_above_wrist_cm2": 432.7,
+    "max_reach_above_wrist_cm": 31.6,
+    "centre": [
+     0.617,
+     -0.108,
+     1.163
+    ],
+    "bones": {
+     "forearm_tw.l": 15,
+     "pinky_3.l": 8,
+     "thumb_3.l": 7
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 62,
+    "island_verts": 41,
+    "island_area_cm2": 30.1,
+    "removed_tris": 42,
+    "removed_area_cm2": 19.5,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -12.3,
+    "centre": [
+     0.659,
+     -0.15,
+     1.192
+    ],
+    "bones": {
+     "index_1.l": 23,
+     "middle_1.l": 14,
+     "index_2.l": 5
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 66,
+    "island_verts": 44,
+    "island_area_cm2": 23.2,
+    "removed_tris": 49,
+    "removed_area_cm2": 17.8,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -10.7,
+    "centre": [
+     0.645,
+     -0.072,
+     1.166
+    ],
+    "bones": {
+     "pinky_1.l": 25,
+     "forearm_tw.l": 24
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 66,
+    "island_verts": 44,
+    "island_area_cm2": 25.6,
+    "removed_tris": 38,
+    "removed_area_cm2": 16.4,
+    "removed_above_wrist_cm2": 0.0,
+    "max_reach_above_wrist_cm": -11.7,
+    "centre": [
+     0.66,
+     -0.106,
+     1.18
+    ],
+    "bones": {
+     "forearm_tw.l": 27,
+     "middle_1.l": 11
+    },
+    "whole_island_removed": false
+   },
+   {
+    "island_tris": 126,
+    "island_verts": 66,
+    "island_area_cm2": 86.3,
+    "removed_tris": 1,
+    "removed_area_cm2": 0.2,
+    "removed_above_wrist_cm2": 0.2,
+    "max_reach_above_wrist_cm": 15.7,
+    "centre": [
+     0.241,
+     -0.113,
+     1.287
+    ],
+    "bones": {
+     "sleeve.l": 1
+    },
+    "whole_island_removed": false
+   }
+  ],
+  "removed_total_cm2": 1195.8,
+  "removed_above_wrist_cm2": 432.9,
+  "removed_above_wrist_2cm_cm2": 393.2,
+  "removed_above_wrist_by_region": {}
+ },
+ "uv_kept_faces_same_as_raw": [
+  0,
+  0
+ ]
+}
