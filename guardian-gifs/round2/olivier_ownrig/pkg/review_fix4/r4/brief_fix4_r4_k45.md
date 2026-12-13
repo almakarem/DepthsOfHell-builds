@@ -1,0 +1,7 @@
+ROUND 4 (k45) ADDENDUM - read brief_fix4_r4.md, then brief_fix4_r4_k44.md, then this. Same material paths (take f23, showcase s20, strips6, hs23), same OUT folder rev/fix4_r4.
+New since k44 (k45 post-passes on every move; no new motion):
+F. GRIP SEAT: in every move the Balance's pole now lies against the gripping palm (it used to sit ~2.4 cm off the palm, past the finger roots). Flag a pole that floats off the fist, or a fist that sinks visibly through the pole, at z8.
+G. FINGER WRAP: the fingers now curl round the held prop (pole: fingertips on its far side; book hands: curled under/over the book). Flag any hand that reads as an open flat hand or straight fingers lying ON a prop at the game camera. ACCEPTED (do not re-flag unless worse than "draped at extreme close range"): weighing_slam's lower (left) fist around 0.5 s.
+H. SKULL CLEARANCE: in the ledger flick end (~2.0-2.4 s) and the slam start (0-0.45 s) the Balance stays >= ~8 cm off his head. Flag the Balance or a pan through or touching his head.
+I. The seat moved the Balance 3-4.5 cm in every move: flag anything NEW or REGRESSED vs the previous take (Balance through his book, robe, wings or arm that you can see at z8; e.g. sweep ~0.8-1.0 s Balance vs the held book; judgement ~1.7-1.8 s pans vs wing; ledger ~2.55 s pole vs the robe hem).
+Judge at the GAME CAMERA (z8 take frames); do not flag faults that only show at extreme close range. OUT OF SCOPE: the magenta glow at his death start (shared Soul Crystal loot light).
