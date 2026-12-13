@@ -1,5 +1,5 @@
 # Olivier (the ledger-keeper Guardian): package
-**Status (2026-12-13 ~22:45): READY (fix round 5, k47-k50).** Final cut: take f23 + showcase s20 (floor 12, seed 52, the refectory, zoom 8) on the k50i clips, rig v8 and the k50 HeldStow fold (game `tripo-rigs-olivier` c7683dfd; not merged). Tests 475 ok, ALL PASSED; peaks <= -1.7 dBTP. Review r7 (fresh): PASS, no HIGH. See "Fix round 5". (Round 4 was READY at adfa08df.)
+**Status (2026-12-14 ~03:30): NOT READY (fix round 6, k51-k52).** Both coordinator HIGHs fixed (slam wind-up pan over the head; ledger flick exit snap) and the gate blockers closed; final cut f23 + s20 re-taken on the k52f clips (game `tripo-rigs-olivier` 0db07024, WIP). Tests 475 ok ALL PASSED (rerun for the hook-spark flake); peaks <= -1.6 dBTP. Fresh review r8 FAIL on ONE item outside this round: Judgement (clip unchanged since k50) shows a pan over his face at z8 0.57-1.45 s (3D clearance 0.23 m: screen overlap, ruled MED in r4) - needs a coordinator call or a Judgement re-key. See "Fix round 6". (Round 5 was READY at c7683dfd.)
 
 Game: branch `tripo-rigs-olivier`, **d0125eb7** (package commits: a4919caf foley/events/test spawn, ab3b6e8d, 98c2e7c8 voice,
 7957d78d, 1d26d20d tint + landing pieces from the pan, 37cf9843 slam patch at the pan, 3ba61c62/8b8d018e/d0125eb7 ink + teardown fix). Clips untouched: gate B bake k33 (c405ccc9). Not merged, and his real fight wiring
@@ -388,7 +388,7 @@ k50i clips, rig v8. Evidence: `../gateB/part7/k47/` .. `k50/` (NOTES, crops, gat
 ### Gates (k50i clips, all clips every frame; gates/k50i.gates.txt)
 | gate | k50i | k49h |
 |---|---|---|
-| olgate past-cap / head under 8 cm | 0 / 0 | 0 / 2 (slam) |
+| olgate past-cap / head under 8 cm | 0 / 3 (CORRECTED in round 6: Tithe Balance 0.058 m @ f79, 3 frames, the swinging pans after the swap; the "0 / 0" first written here came from an older gate run. Fixed in k52: 0.194 m) | 0 / 2 (slam) |
 | floor (body + props) | 0 | 0 |
 | limb pairs | 4131 | 4134 |
 | pops (max) | 0.138 (death handslot.r; interest handslot.l 0.129) | 0.138 |
@@ -429,3 +429,19 @@ the book is still where the open book was (the game shots and r7 show no clash).
   of the waist 0.4-0.6 s.
 - LOW: a small pale lining patch inside the idle cuff at close range.
 - strut4 1531 vs 1519 for k45d like-for-like (wing_low tips; not visible at z8).
+
+## Fix round 6 (k51-k52, 2026-12-14) - NOT READY (r8: Judgement screen overlap, pre-existing)
+
+Coordinator's final review of k50: 2 HIGHs. Game 0db07024 (WIP; k52f clips + balance), tools gateB/part7/k52/.
+| item | before (k50) | after (k52f) | how |
+|---|---|---|---|
+| HIGH 1 slam wind-up (showcase 5.25-5.55 = slam 0.10-0.40 s) | a pan 0.4-0.75 m over his head, screen pan-head 0.058 | both fists low at his right hip, pans <= 1.69 m, screen 0.60 m; showcase 5.20-5.60: Balance low across the belt, nothing over the head (frames/sl_5.20-5.60.jpg) | gen sl_side (k51) |
+| HIGH 2 ledger flick exit | Balance across his body in ~3 frames, pan at the chin | low two-fist pass ~20 frames; Balance (handslot.l) <= 0.13 m/frame (k52e 0.17); l->r hand-over jump 0.17 m -> ~0.04 (pole carried in the right fist, slides to its mount); showcase 21.45-22.10 and phone 13.95-14.67: no snap, pans low (frames/lg_*, ph_*) | gen lg_low/lg_home (k51) + lx_ta/tb/t0 0.815/0.845/0.868, warp52 (retime f118-140 by grip travel + hand turn), swap52 |
+| slam book head clearance | 9.4 cm (k51: 7.2 at f3) | 8.6 cm (f113) | tuck52: the book starts its tuck from its f0 pose carried by the chest, not the turning hand |
+| Tithe Balance head clearance | 0.058 m @ f79, 3 frames (the round-5 "0 / 0" was stale) | 0.194 m | pan_swing PS_CLIP_DAMP tithe 1.8 (the swinging pans after the swap) |
+| ledger book f152 | 0.031 (k51c) | 0.145 m | lg_home |
+
+Bake diff vs k50i: only slam and ledger clips (tithe only in the Balance pan bake).
+Gates k52f (gates/k52f.gates.txt): olgate past-cap 0, head < 8 cm 0; floor 0; limb 4132; pops max 0.140 (ledger handslot.l f147, empty slot after the swap; death 0.138); elbow PASS; wrist PASS 0; prop_gate: no new types (slam/ledger/tithe subsets of k50i); strut4 1538 (k50i 1531, wing_low tips); probe 1.62 deg / 2.00 cm (same as k51c).
+Tests: gall 475 ok ALL PASSED; fin5 474 + the known hook-spark flake, rerun 475 ok ALL PASSED. Take f23 / showcase s20 (floor 12, seed 52, refectory, z8): rc 0, peaks <= -1.6 dBTP; rig v8, clips, balance and hand png not reverted.
+Review r8 (fresh, r8/review.md): A slam wind-up PASS, B flick exit PASS (MED: pole free of both hands ~4 frames at 2.15-2.22 in close shots; pans before belly/lower chest ~4 frames 2.20-2.27), C flick fist PASS (LOW: knuckles set back at x5), Tithe/slam book/Interest/Hook PASS. FAIL: HIGH-1 Judgement 0.57-1.45 s, a pan and the crossbar over his face at z8 (r8/S3_judg_head_*.jpg). Judgement is unchanged since k50 (r7 PASS); olgate Balance-head 0.232 m, i.e. the raised Balance overlaps his head from the high camera. Not re-keyed this round (budget): needs a coordinator call (accept as MED like r4, or re-key jw_pose lower / out to his right).
