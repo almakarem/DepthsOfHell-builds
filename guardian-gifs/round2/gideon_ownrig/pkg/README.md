@@ -344,3 +344,20 @@ MEDs (known, accepted):
 - Reviewer 4 extra MEDs, all on clips this round did not touch (bit-identical to k19f8; the take's camera side differs from the k18 strips, so the reviewer could not
   confirm them as regressions): Judgement walk-out 4.20-4.75 blade hidden by the body; Lance start / recovery blade hidden and the wind-up held at waist height;
   Last Rites 0.00-0.10 and 1.45-1.80 blade low; Dawn Arc wind-up blade tip-down and hidden behind the head at 0.95-1.05. LOW: Oath 0.00-0.05 blade low (the blend in from walk).
+
+### k19f10 Dawn Arc tail-guard (2026-12-13) -- READY
+Coordinator's last item fixed. Clips **k19f10** (md5 3dfcabd6; recipe `tools/character_fit/gideon_elbow_k19/crl10.sh`) = k19f9 + the Dawn Arc sword arm re-keyed on 0.017-0.917 s
+(frame 0 and the 0.96 s hit bit-identical) + the Oath sword elbow opened 14 deg at its fold (1.50-1.88 s; cut hits 0.78 / 1.352 / 2.08 bit-identical). Every other clip and range is unchanged (tdiff: right-arm bones only).
+- **Dawn Arc wind-up 0.25-0.75 s, before -> after:** elbow 1.66-1.96 m (above the shoulder, forearm vertical, the "hammer" arm) -> **1.31-1.54 m** (low by his side, below the shoulder at 1.66);
+  hand 1.37-1.49 m, 0.58 m out to his right -> **1.08 m at his right hip, 0.13 m behind it**; blade el -66..-82 deg (straight down) with the tip **0.29 m** off the floor -> blade **back and out to his right
+  (hips az -140), 20 deg down, tip 0.61 m off the floor at its lowest** (>= 20 cm on every frame). The upper arm is drawn back 15 deg (shoulder turned back). The rising cut then sweeps from behind him,
+  past his right side, up into the same hit; the elbow stays below the shoulder through the cut (was 2.00 m at 0.77 s). No ground VFX in the wind-up (events: step 0.35, whoosh 0.667, hit 0.967; the floor wave fires on the hit only).
+- **Oath 1.6-1.7 s:** peak elbow flex 142.5 -> 129 deg (hand world rotation kept, capfix for the wrist cap); blade direction unchanged.
+- Gates (k19f10): elbow rule 0 bad frames, elbow_gate PASS, twist hum>90 0, Blender capscan 0 (no new excess), sword / fist to head 10.9 / 19.8 cm (Oath sword 19.3), blade hidden max 25 % (consecrate, unchanged; Dawn 0 %),
+  diff19 0 (sword arm only), Dawn ribbon 2.8 deg offline / 3.8 deg in the game test (< 12), strut 0, tipscan: only the Dawn wind-up changed (min el -20 vs -82), pops max 0.131 m (unchanged; Dawn 0.079),
+  hand/blade per-frame step max 24 deg (k19f9 24.6), prop_gate: Dawn sword->skirt crossings 388 -> 0, Oath sword->head 15.9 -> 20.2 cm, other clips identical; floor 0 under. Limb gate Dawn 168 -> 172 (pair,frame) arm_r>trunk touches, worst depth unchanged 3.5 cm.
+- Tests `--only=gideon` --retries 0: ALL TESTS PASSED, 0 script errors, clean import.
+- Pages (top k19f9, bottom k19f10): `crops/fix4/gideon_dawnarc_windup_k19f9_vs_k19f10_dawnarc_{0.35,0.5,0.7}_ingame.jpg`, `crops/fix4/gideon_oath_elbow_k19f9_vs_k19f10_oath_{1.6,1.667}_ingame.jpg`.
+- Package RE-CUT from take **a24** and showcase **s20** (floor 12, seed 52, the refectory, z8). Peaks -1.6..-2.5 dBTP.
+- Fresh reviewer 5 (scoped: Dawn Arc 0-1.2, Oath 1.4-1.8, hit frames): **PASS, no HIGH, no MED.** "The hammer arm is gone"; no sparks on the floor; smooth rise, no flip; Oath hits match frame for frame.
+  LOWs: the tail-guard blade is partly hidden behind his body/shield at the take's camera side (reads quieter than before); the Oath elbow-guard underside is still faintly visible at 1.667 facing, much less claw-like.
