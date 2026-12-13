@@ -64,3 +64,16 @@ fingers sink ~4 mm deeper into the hilt than the bare glove did (glove already 6
 penetration (13 mm, hand.l) is the clip pose, unchanged by v3.
 Tests (gideon): 1 FAIL, Dawn Arc ribbon 17.5 deg; with rig19 + k19f10 clips ALL PASS (3.8 deg). The bones are byte-identical,
 so it is the k20c5 Dawn Arc clip (raw blade path 140.8 deg turn), k20 motion work.
+
+## Elbow + forearm twist (fix7, game WIP f9e16e44, model md5 73e51556)
+- Built (tools/character_fit/gideon_mesh_fix/elbow.py; verify4.py PASS: bones/skins/IBMs/clips and all old geometry byte-identical, weights changed only on right-forearm verts):
+  a filler ring lame inside the upper-arm plates (fills the mail gaps between the upper band and the V lame; rolled lower edge that arches up at the inner elbow),
+  a couter cup on the elbow point + fluted wing on the outer side (rigid elbow_h, fitted outside the plates at bends 0-130), an inner-elbow mail gusset
+  (upper arm -> elbow_h -> forearm), on his own plate material (the game's steel pass covers it).
+- Twist (right): roll share 0/.34/.66/.92 at s 0/.33/.66/.9 (was 0/.47/.84/.99). Left unchanged (clips never roll forearm_tw.l; a spread cost volume).
+- Volume (skin21, all clips): right mid 99.0 %, wrist 99.8 %, elbow crease 84.3 % (was 98.8/99.9/84.1).
+- Stills: elbow_grid_0_90_130_twist_cull_on/off.jpg (rows e0/e90/e130/twist +30/-30, cols FL/facing/FR), elbow_before_after_blender.jpg,
+  elbow_clip_sweep_FL_FR.jpg, elbow_ingame_closeup_amsa_vs_fix7.jpg.
+- OPEN: the in-game close-up does NOT yet match AMSA's framing (idle arm hangs, elbow at the HUD edge), and it shows mail plus flat plate pieces on the
+  upper arm under the pauldron in game; needs a review before this is called fixed. At e0 a 2-3 cm mail band (the crease) still shows at the inner elbow.
+  The couter apex has a pinched highlight; the wing reads as a plain disc; raw shards at the elbow back still show at 130 deg. Gauntlet polish not done.
