@@ -1,0 +1,6 @@
+k43 (olivier_b worker 24) - NOT READY (budget). Game WIP afcad6aa.
+- Probe gap EXPLAINED: k42 cmp.py converted qang (already degrees) to degrees again (x57.3). Real: 0.44 deg / 0.38 cm on k42e; PROBE_BARE (all game modifiers off) identical. Props rigid 0.0 cm after the probe refreshes BoneAttachment3D per seek. k43e: 2.28 deg max (interest hand.r f24, fastest regrip frame).
+- Reversed (underhand) right grip in interest/slam: total twist slam 135->92, interest 132->87; wrist gate interest 0 / slam 0 (all clips: ledger r 2 frames, k41d's).
+- Open hands root cause: the Tripo body's old hands (skinned only to the lowerarm) sat inside the malakar hands; collapsed (3229 verts) in olivier_tripo.glb. close_z = before, close4_z/close4_w = after (malakar fists now show; a few white slivers remain).
+- Gates k43e: olgate past-cap 0; FLOOR 0; strut4 1511 (k40c 1520); limb 4110 (accepted 4104); elbow PASS; keys flagged 0; prop_gate interest/slam no new types vs k40c; ledger k42 types still open (Balance/own_forearm f146-148 hand-off, Balance/skirt_legs f153). POPS FAIL: interest hand.l 0.166@32, slam handslot.r 0.265@97 (regrip window ends).
+- Tests: 11 groups + vfx_olivier/gem: 473 ok, 0 FAIL (after fixing the gem test's shadowed p0 parse error).
