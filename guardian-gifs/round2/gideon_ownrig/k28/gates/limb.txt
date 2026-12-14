@@ -1,0 +1,19 @@
+LIMB gideon_block        61 frames: 122 failing (pair,frame) | arm_l>trunk 61 fr (f0..) worst 4.7cm f0 n21; arm_r>trunk 61 fr (f0..) worst 6.0cm f0 n394
+LIMB gideon_charge       38 frames: 76 failing (pair,frame) | arm_l>trunk 38 fr (f0..) worst 4.9cm f0 n20; arm_r>trunk 38 fr (f0..) worst 6.0cm f0 n937
+LIMB gideon_charge_hit   67 frames: 134 failing (pair,frame) | arm_l>trunk 67 fr (f0..) worst 5.9cm f0 n27; arm_r>trunk 67 fr (f0..) worst 5.6cm f0 n302
+LIMB gideon_consecrate  157 frames: 182 failing (pair,frame) | arm_l>trunk 89 fr (f0..) worst 3.7cm f0 n13; arm_r>trunk 93 fr (f0..) worst 4.9cm f0 n256
+LIMB gideon_dawnarc     121 frames: 201 failing (pair,frame) | arm_l>trunk 94 fr (f0..) worst 3.8cm f0 n14; arm_r>trunk 107 fr (f0..) worst 5.9cm f0 n433
+LIMB gideon_hit          31 frames: 62 failing (pair,frame) | arm_l>trunk 31 fr (f0..) worst 3.7cm f0 n13; arm_r>trunk 31 fr (f0..) worst 3.1cm f0 n17
+LIMB gideon_idle        193 frames: 386 failing (pair,frame) | arm_l>trunk 193 fr (f0..) worst 3.6cm f0 n11; arm_r>trunk 193 fr (f0..) worst 5.4cm f0 n345
+LIMB gideon_judgement   265 frames: 371 failing (pair,frame) | arm_r>trunk 265 fr (f0..) worst 6.0cm f0 n574; arm_l>trunk 106 fr (f52..) worst 1.9cm f0 n2
+LIMB gideon_kneel       241 frames: 395 failing (pair,frame) | arm_r>trunk 241 fr (f0..) worst 2.8cm f0 n10; arm_l>trunk 154 fr (f17..) worst 4.2cm f9 n1
+LIMB gideon_lance       121 frames: 155 failing (pair,frame) | arm_r>trunk 121 fr (f0..) worst 6.0cm f0 n588; arm_l>trunk 34 fr (f35..) worst 2.3cm f0 n1
+LIMB gideon_lastrites   193 frames: 295 failing (pair,frame) | arm_l>trunk 114 fr (f0..) worst 5.2cm f0 n46; arm_r>trunk 181 fr (f0..) worst 6.0cm f0 n675
+LIMB gideon_oath        157 frames: 235 failing (pair,frame) | arm_r>trunk 136 fr (f0..) worst 5.0cm f0 n265; arm_l>trunk 99 fr (f31..) worst 2.2cm f0 n1
+LIMB gideon_parry        49 frames: 74 failing (pair,frame) | arm_r>trunk 33 fr (f0..) worst 6.0cm f0 n497; arm_l>trunk 41 fr (f1..) worst 1.7cm f0 n2
+LIMB gideon_riposte      55 frames: 70 failing (pair,frame) | arm_l>trunk 39 fr (f0..) worst 3.8cm f0 n13; arm_r>trunk 31 fr (f0..) worst 6.0cm f0 n762
+LIMB gideon_run          47 frames: 94 failing (pair,frame) | arm_l>trunk 47 fr (f0..) worst 4.2cm f0 n18; arm_r>trunk 47 fr (f0..) worst 6.0cm f0 n469
+LIMB gideon_stagger      97 frames: 187 failing (pair,frame) | arm_l>trunk 90 fr (f0..) worst 3.7cm f0 n13; arm_r>trunk 97 fr (f0..) worst 3.3cm f0 n16
+LIMB gideon_turn         55 frames: 110 failing (pair,frame) | arm_l>trunk 55 fr (f0..) worst 3.4cm f0 n12; arm_r>trunk 55 fr (f0..) worst 6.0cm f0 n533
+LIMB gideon_walk         73 frames: 146 failing (pair,frame) | arm_l>trunk 73 fr (f0..) worst 3.7cm f0 n13; arm_r>trunk 73 fr (f0..) worst 5.3cm f0 n365
+LIMB_TOTAL 3295

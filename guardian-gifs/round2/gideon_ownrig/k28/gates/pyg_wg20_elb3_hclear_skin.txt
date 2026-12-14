@@ -1,0 +1,43 @@
+== wg20
+TOTAL wbad 0 snapbad 0 lock 0 over 0 elbc 0 floor 62 rule 0 hum90 22
+== dawn
+k28f.glb                     ribbon worst   3.0 deg at  26% of 80 (rising 0.783-0.967 s), raw  45.8
+== elb3
+ELBOW_BAD_FRAMES 0
+== elbow_gate
+== C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/gideon_mot/k20m/k28f.glb
+elbow_gate: PASS
+== ext
+gideon_oath        hroll>120:  0 []  hum>90:  0 []  handstep max 34 @0.72
+gideon_riposte     hroll>120:  0 []  hum>90:  0 []  handstep max 35 @0.22
+gideon_stagger     hroll>120:  0 []  hum>90:  2 [0.77-0.78]  handstep max 44 @0.80
+== hclear
+HCLEAR gideon_block       fist->head min  54.8 cm @0.25s (<8cm   0 fr) | sword->head min  51.3 cm @0.25s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_charge      fist->head min  34.0 cm @0.62s (<8cm   0 fr) | sword->head min  34.0 cm @0.48s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_charge_hit  fist->head min  31.5 cm @0.43s (<8cm   0 fr) | sword->head min  30.0 cm @0.05s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_consecrate  fist->head min  22.2 cm @1.12s (<8cm   0 fr) | sword->head min  28.4 cm @0.33s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_dawnarc     fist->head min  23.2 cm @1.30s (<8cm   0 fr) | sword->head min  13.4 cm @1.40s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_hit         fist->head min  53.2 cm @0.15s (<8cm   0 fr) | sword->head min  46.9 cm @0.15s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_idle        fist->head min  56.9 cm @0.67s (<8cm   0 fr) | sword->head min  53.8 cm @0.90s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_judgement   fist->head min  54.3 cm @0.45s (<8cm   0 fr) | sword->head min  52.2 cm @0.15s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_kneel       fist->head min  27.8 cm @3.85s (<8cm   0 fr) | sword->head min  32.4 cm @4.00s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_lance       fist->head min  45.0 cm @0.23s (<8cm   0 fr) | sword->head min  38.8 cm @0.22s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_lastrites   fist->head min  40.3 cm @1.10s (<8cm   0 fr) | sword->head min  40.7 cm @1.37s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_oath        fist->head min  21.3 cm @1.20s (<8cm   0 fr) | sword->head min  27.9 cm @1.20s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_parry       fist->head min  35.1 cm @0.23s (<8cm   0 fr) | sword->head min  27.3 cm @0.27s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_riposte     fist->head min  29.3 cm @0.15s (<8cm   0 fr) | sword->head min  24.9 cm @0.17s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_run         fist->head min  56.3 cm @0.02s (<8cm   0 fr) | sword->head min  53.1 cm @0.38s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_stagger     fist->head min  62.2 cm @1.13s (<8cm   0 fr) | sword->head min  57.4 cm @1.12s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_turn        fist->head min  56.6 cm @0.75s (<8cm   0 fr) | sword->head min  53.5 cm @0.68s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR gideon_walk        fist->head min  57.0 cm @0.73s (<8cm   0 fr) | sword->head min  53.8 cm @0.72s (<8cm   0 fr) | blade hidden max   0% @0.00s yaw +0 (>30%   0 fr)
+HCLEAR_MIN_FIST 21.3 cm
+HCLEAR_MIN_SWORD 13.4 cm
+HCLEAR_HIDDEN_MAX 0%
+== skin21 (forearm volume)
+gideon_walk        l mid     100.6   0.68s
+gideon_walk        l wrist   100.0   0.68s
+gideon_walk        r elbow    93.6   0.17s
+gideon_walk        r mid     100.7   0.87s
+gideon_walk        r wrist   100.1   0.87s
+SKIN_MIN_RADIUS_PCT 84.8
+PYG_END
