@@ -1,0 +1,78 @@
+
+=== run_job t_k28c2 try 1 Mon Dec 14 17:50:36 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', '.', 'res://tests/run_tests.tscn', '--', '--only=gideon']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+vfx gideon
+  ok   Gideon: his 11 effects are built and listed in the manifest
+  ok   Gideon: the test spawn def loads him (data/test_mobs/gideon.json)
+  ok   Gideon: every move has his own look (["gideon_oath", "gideon_dawnarc", "gideon_consecrate", "gideon_lance", "gideon_charge", "gideon_lastrites", "gideon_parry", "gideon_judgement"])
+  ok   Gideon: his warnings are warm dark patches (alpha <= 0.45, not bright)
+  ok   Gideon: he spawns as Gideon and every move plays his own clip
+  ok   Gideon elbow rule: 18 clips x 2 arms, every frame: flex>110 roll<=60, flex>60 on the hinge (<=45), no flip >15/frame (bad {  }; first )
+  ok   Gideon: his sword's point is found up the blade from his hand (1.57 m)
+  ok   Gideon: his shield's face is on his shield (0.34 m)
+  ok   Gideon: his shield flare and thrust face his aim within 3 deg at 0/90/180/270 ([])
+  ok   Gideon: the lance's spear starts at his sword's point (0.00 m)
+  ok   Gideon: the lance is a round tapered spear (41 rings, 0 not round, butt 0.06 m -> leaf head 0.34 m at 77%, 3.4 m long, 0 steps)
+  ok   Gideon: the spear leaves a short fading trail behind it
+  ok   Gideon: the spear flies along his thrust
+  ok   Gideon: no ring or outline layer in any of his effects ([])
+  ok   Gideon: no near-white in his light (max channel >= 0.85 needs saturation >= 0.45; 56 colours from 12 recipes: [])
+  ok   Gideon: Consecrate's hallowed ground is deep amber (753309, v 0.46), soft to its edge (rim_soft 0.65, band 0.00), broken by cracks (f28f24)
+  ok   Gideon: his steel is laid over the plate only (base material the same: true; texels left as they were: 11/11, failing []; plate texels steeled 6/6; no emission)
+  ok   Gideon: his steel is silver, not gunmetal (metallic 0.12, tint (0.86, 0.95, 0.86))
+  ok   Gideon: the shield flare starts at his shield's face
+  ok   Gideon: the thrust starts at his sword's point
+  ok   Gideon: his floor light stops at the walls (0 vertices past a wall, 0 too far)
+  ok   Gideon: his columns stay under the wall tops (top 3.02 m)
+  gideon gideon_oath: state chase, hp 612.0, seen 4
+  gideon gideon_oath cape in the real move: worst 25 deg at frame 197 (speed 2.7 m/s, turning 60 deg/s)
+  ok   Gideon: gideon_oath: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  ok   Gideon: the oath's sword turn is seen whole in game (k28c: 11 frames over clip 1.92-2.15, clip 1.36-2.15 never above 1.90x: top 1.90x) and its blows still land on time (frame, clip s: [[46, 0.793], [72, 1.369], [98, 2.082]]; due at [0.78, 1.21, 1.64] s)
+  ok   Gideon: his cape chains are damped and carried (k27: 2 of 2 at drag 0.80, carry 0.75)
+  ok   Gideon: his cape springs give way in a quick turn (k27: 1.00 at 30 deg/s, 0.15 at 400 deg/s)
+  ok   Gideon: each of the oath's 3 blows draws its own blade trail (path lengths [9.35, 8.49, 6.64] m)
+  gideon gideon_dawnarc: state chase, hp 612.0, seen 2
+  gideon gideon_dawnarc cape in the real move: worst 26 deg at frame 225 (speed 2.7 m/s, turning 60 deg/s)
+  ok   Gideon: gideon_dawnarc: his cape springs are back on by its end (lowest influence 0.67, at the end 1.00)
+  ok   Gideon: Dawn Arc's light follows his blade from low to high (69 samples, 4.17 -> 5.07 m, span 3.20 m)
+  ok   Gideon: Dawn Arc's ribbon is one smooth rising curve (worst turn 2.4 deg at 23% of 107 drawn segments over 5.2 m, raw blade path 31.2 deg; drop after its top 0.00 m)
+  ok   Gideon: Dawn Arc's ribbon is gone 0.19 s after his blow (swing end + 0.14 s; at most + 0.2 s)
+  ok   Gideon: Dawn Arc's wave travels along the floor toward the hero (ran 4.57 m, direction dot 1.00)
+  gideon gideon_consecrate: state chase, hp 612.0, seen 2
+  gideon gideon_consecrate cape in the real move: worst 58 deg at frame 66 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_consecrate: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  gideon gideon_lance: state chase, hp 612.0, seen 2
+  gideon gideon_lance cape in the real move: worst 31 deg at frame 72 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_lance: his cape springs are back on by its end (lowest influence 0.61, at the end 1.00)
+  ok   Gideon: a real Lance of Light throws his spear of light
+  ok   Gideon: the lance's spear is gone in a blink, by the hero's recovery (spear 13 frames, its floor light 25 frames; last seen 13 frames after he began to recover)
+  gideon gideon_judgement: state chase, hp 612.0, seen 7
+  gideon gideon_judgement cape in the real move: worst 59 deg at frame 110 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_judgement: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  gideon gideon_lastrites: state chase, hp 612.0, seen 5
+  gideon gideon_lastrites cape in the real move: worst 26 deg at frame 61 (speed 2.5 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_lastrites: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  ok   Gideon: Last Rites' bash bursts at his shield (0.22 m from its face)
+  ok   Gideon: Last Rites' thrust lights the blade to the hero (its end 0.00 m from his chest)
+  gideon gideon_charge: state chase, hp 612.0, seen 3
+  gideon gideon_charge cape in the real move: worst 35 deg at frame 62 (speed 19.4 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_charge: his cape springs are back on by its end (lowest influence 0.39, at the end 1.00)
+  ok   Gideon: the charge's shield burst plays on the frame he meets the hero, at his shield (hit frame 1709, flare +0, burst +1 frames, 0.06 m from the shield face)
+  gideon charge run: hero (2.950942, 0.0, 26.9216), him (9.950941, 0.0, 26.9216), aim (-1.0, 0.0, 0.0), states ["windup", "active", "recover", "chase"], top speed 19.4 m/s, nearest 2.16 m
+  ok   Gideon: his charge stops on the hero, never runs through (furthest -2.16 m past where the hero stood when hit, to the end of his recovery)
+  ok   Gideon: each move plays its effects once per event ([])
+  ok   Gideon: no ring mesh in his light in any move (0)
+  ok   Gideon: his warnings are cut at the walls (FloorClip; missing [])
+  ok   Gideon: each blow lands on his clip's own hit ([])
+  ok   Gideon: his effects add no light, and he never glows ([])
+  gideon cape clip gideon_lastrites first frames: [18.0, 18.0, 19.0, 18.0, 18.0, 18.0, 18.0, 18.0]
+  gideon cape clip gideon_consecrate first frames: [22.0, 22.0, 22.0, 21.0, 21.0, 21.0, 21.0, 20.0]
+  gideon cape clip gideon_judgement first frames: [54.0, 52.0, 50.0, 48.0, 45.0, 43.0, 41.0, 39.0]
+  gideon cape stock gideon_lastrites first frames: [57.0, 55.0, 53.0, 51.0, 49.0, 47.0, 45.0, 43.0]
+  gideon cape stock gideon_consecrate first frames: [22.0, 22.0, 22.0, 21.0, 21.0, 21.0, 21.0, 20.0]
+  gideon cape stock gideon_judgement first frames: [54.0, 52.0, 50.0, 48.0, 45.0, 43.0, 41.0, 39.0]
+  gideon cape worst angle from hanging: { "clip lastrites": 26.0, "clip consecrate": 58.0, "clip judgement": 59.0, "stock lastrites": 26.0, "stock consecrate": 58.0, "stock judgement": 59.0 } (at s: { "clip lastrites": 2.93, "clip consecrate": 2.72, "clip judgement": 4.55, "stock lastrites": 2.97, "stock consecrate": 2.72, "stock judgement": 4.57 })
+  ok   Gideon: his cape springs never throw the cape past its clip's own drape (worst bone within 25 deg of the clip's own and under 70 deg: { "clip lastrites": 26.0, "clip consecrate": 58.0, "clip judgement": 59.0, "stock lastrites": 26.0, "stock consecrate": 58.0, "stock judgement": 59.0 })
+  ok   all tests ran to the end
+ALL TESTS PASSED
