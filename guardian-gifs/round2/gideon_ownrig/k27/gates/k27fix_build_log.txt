@@ -1,0 +1,8 @@
+CONS B0 [-0.28  0.69 -0.67] B1 [-0.2  -0.83  0.52] residual spin 11
+gideon_consecrate 24..48 (0.400..0.800): phi +46..+244 spin -20..+10 | wrist raw max ro 31 fl 39 dv 11 | elbow flex(beta) 70..99
+JUDG flat spin -4..34
+JUDG ref B(chest) [-0.56  0.81  0.19]
+gideon_judgement 5..63 (0.083..1.050): phi +6..+55 spin -20..-10 | wrist raw max ro 23 fl 12 dv 24 | elbow flex(beta) 78..103
+LR blade el -9..61 -> -2..61; fist chest-frame lateral -0.63..-0.51 -> -0.62..-0.34, height -0.30..0.04 -> -0.29..0.04
+gideon_lastrites 55..118 (0.917..1.967): phi -2..+85 spin +0..+40 | wrist raw max ro 38 fl 41 dv 36 | elbow flex(beta) 51..120
+K27FIX ['cons', 'judg', 'lr'] C:/Users/TheAMSA/AppData/Local/Temp/claude/89ca071e4e027929/31b07e89-4d45-4c5f-a08d-1da2f48cf8a2/scratchpad/gideon_mot/k20m/k27b.glb
