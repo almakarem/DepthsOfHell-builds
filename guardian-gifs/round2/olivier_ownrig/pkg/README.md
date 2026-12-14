@@ -1,5 +1,5 @@
 # Olivier (the ledger-keeper Guardian): package
-**Status (2026-12-14 ~03:30): NOT READY (fix round 6, k51-k52).** Both coordinator HIGHs fixed (slam wind-up pan over the head; ledger flick exit snap) and the gate blockers closed; final cut f23 + s20 re-taken on the k52f clips (game `tripo-rigs-olivier` 0db07024, WIP). Tests 475 ok ALL PASSED (rerun for the hook-spark flake); peaks <= -1.6 dBTP. Fresh review r8 FAIL on ONE item outside this round: Judgement (clip unchanged since k50) shows a pan over his face at z8 0.57-1.45 s (3D clearance 0.23 m: screen overlap, ruled MED in r4) - needs a coordinator call or a Judgement re-key. See "Fix round 6". (Round 5 was READY at c7683dfd.)
+**Status (2026-12-14 ~05:00): READY (fix round 6, k51-k53).** Coordinator HIGHs (slam wind-up, ledger flick exit), review r8 HIGH (Judgement pan over the face) and the coordinator's flick-exit grip all fixed; final cut f23 + s20 re-taken on the k53h clips (game `tripo-rigs-olivier` 91c15841, clips/balance in 0a81fee7). Tests 475 ok ALL PASSED; peaks <= -1.6 dBTP; fresh review r9 PASS (no HIGH). See "Fix round 6".
 
 Game: branch `tripo-rigs-olivier`, **d0125eb7** (package commits: a4919caf foley/events/test spawn, ab3b6e8d, 98c2e7c8 voice,
 7957d78d, 1d26d20d tint + landing pieces from the pan, 37cf9843 slam patch at the pan, 3ba61c62/8b8d018e/d0125eb7 ink + teardown fix). Clips untouched: gate B bake k33 (c405ccc9). Not merged, and his real fight wiring
@@ -430,7 +430,7 @@ the book is still where the open book was (the game shots and r7 show no clash).
 - LOW: a small pale lining patch inside the idle cuff at close range.
 - strut4 1531 vs 1519 for k45d like-for-like (wing_low tips; not visible at z8).
 
-## Fix round 6 (k51-k52, 2026-12-14) - NOT READY (r8: Judgement screen overlap, pre-existing)
+## Fix round 6 (k51-k53, 2026-12-14) - READY (r9 PASS)
 
 Coordinator's final review of k50: 2 HIGHs. Game 0db07024 (WIP; k52f clips + balance), tools gateB/part7/k52/.
 | item | before (k50) | after (k52f) | how |
@@ -445,3 +445,14 @@ Bake diff vs k50i: only slam and ledger clips (tithe only in the Balance pan bak
 Gates k52f (gates/k52f.gates.txt): olgate past-cap 0, head < 8 cm 0; floor 0; limb 4132; pops max 0.140 (ledger handslot.l f147, empty slot after the swap; death 0.138); elbow PASS; wrist PASS 0; prop_gate: no new types (slam/ledger/tithe subsets of k50i); strut4 1538 (k50i 1531, wing_low tips); probe 1.62 deg / 2.00 cm (same as k51c).
 Tests: gall 475 ok ALL PASSED; fin5 474 + the known hook-spark flake, rerun 475 ok ALL PASSED. Take f23 / showcase s20 (floor 12, seed 52, refectory, z8): rc 0, peaks <= -1.6 dBTP; rig v8, clips, balance and hand png not reverted.
 Review r8 (fresh, r8/review.md): A slam wind-up PASS, B flick exit PASS (MED: pole free of both hands ~4 frames at 2.15-2.22 in close shots; pans before belly/lower chest ~4 frames 2.20-2.27), C flick fist PASS (LOW: knuckles set back at x5), Tithe/slam book/Interest/Hook PASS. FAIL: HIGH-1 Judgement 0.57-1.45 s, a pan and the crossbar over his face at z8 (r8/S3_judg_head_*.jpg). Judgement is unchanged since k50 (r7 PASS); olgate Balance-head 0.232 m, i.e. the raised Balance overlaps his head from the high camera. Not re-keyed this round (budget): needs a coordinator call (accept as MED like r4, or re-key jw_pose lower / out to his right).
+
+### k53 (r8 HIGH Judgement + coordinator: flick-exit grip REQUIRED)
+Game 91c15841 (clips + balance k53h in 0a81fee7), tools/evidence gateB/part7/k53/.
+| item | before (k52f) | after (k53h) | how |
+|---|---|---|---|
+| r8 HIGH Judgement 0.57-1.45 s: pan + crossbar over his face at z8 | screen pan/chain/crossbar to head centre, 0.4-2.4 s: 0.006 m (yaw -90), 0.056 (-67.5), 0.241 (-45) | >= 0.333 m at every yaw -90..45 (0.378 / 0.333 / 0.376 / 0.491 / 0.710 / 0.898 / 0.979); rear yaws >= 0.30; olgate head-Balance 0.232 -> 0.439 m | jw_pose: arm out to his right and FORWARD at head height, pole tilted out (jw_u (0.8,-0.6,-0.4), jw_l (0.8,-0.6,-0.05), jw_aim (-0.35,-0.15,1.0)); elbow bend 16.6-21.1 deg, sway/lean/pan lag kept, shoulder_raise.r 139 -> 99 (cap 140) |
+| flick exit: pole touching neither hand (r8 MED, coordinator REQUIRED) | palm-to-pole, nearest fist, f110-156: worst 44.1 cm (24 frames > 4 cm, f123-149) | worst 1.7 cm, 0 frames > 4 cm (pole_k53h.txt) | grip53: the Balance rides rigid in the left fist from the flick, twists about its own axis to the swap pose, turns about the left palm onto the right palm (both fists on it f138-143), then swap52 carries it in the right fist |
+| r7 MED upper pan by his ear 2.0-2.4 | - | cleared (same screen numbers) | the re-key |
+Bake diff vs k52f: only judgement and ledger. Gates k53h: olgate past-cap 0, head < 8 cm 0; floor 0 (prop_gate FLOOR_TOTAL 0); limb 4132; pops max 0.140 (unchanged); elbow PASS; wrist 0; prop_gate no new types (ledger adds a 36-face balance x own_forearm contact at the regrip, judgement own_forearm 944 -> 18); strut4 1533 (k52f 1538); probe 1.62 deg / 2.00 cm. Tests 475 ok ALL PASSED (gall and fin5). Take f23 / showcase s20 (floor 12, seed 52, refectory, z8): rc 0, peaks <= -1.6 dBTP; rig, clips, balance and hand png checked unchanged after restore_shared.
+Review r9 (fresh, gateB/part7/k53/r9/review.md): PASS, no HIGH. MED: ledger exit pan crosses his lower chest/belly ~5 frames (showcase 21.65-21.73), never the face; Judgement at the z8 facing angle reads as the Balance held forward at chest height more than "raised". LOW: judgement arm near straight at showcase 28.5; flick fist mostly behind the cuff; Tithe pan rim touches the back of his head ~3 frames (1.37-1.42).
+

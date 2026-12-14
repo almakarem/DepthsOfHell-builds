@@ -1,0 +1,7 @@
+import: 0 script/parse errors, 0 ERROR lines
+0
+ALL TESTS PASSED
+    (olivier: Balance as drawn: length 3.95, lowest 0.050, top 0.195, raw-frame top 0.418; spread (3.228059, 58.30344, 96.32555) flat true thin (-0.000641, 0.999985, -0.005525))
+  olivier swap: open false shut true anim olivier_tithe
+  ok   Olivier: the Tithe's open and closed ledgers swap on the same frame, at the snap, the closed one folding out of the open one (0.6759 / 0.6759 / 0.6759, fold { "from": "olivier_ledger_open", "time": 0.25, "scale": 0.55 })
+GALL_END
