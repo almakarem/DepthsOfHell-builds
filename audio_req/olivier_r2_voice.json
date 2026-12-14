@@ -1,0 +1,762 @@
+{
+ "_comment": "Round 2 request (olivier_r2, 2026-12-14) for Olivier, the Ledger-Keeper: the fallen archangel who keeps Hell's books. New shout lines for his 8 new attacks and the story-bible mechanics (Ledger Debt, Interest, Scales, Tithe vaults, Debt Collectors, No Mercy, Judgement of Worth, Bankrupt), plus new foley. Same voice and voice_fx as round 1 (audio_req/olivier_voice/olivier_voice.json). Cold, precise, faintly bored, contemptuous: every blow is a transaction; a flash of old angelic pride in the wing lines. NOTHING was sent from this PC: the coordinator makes the takes in the cloud. Design: handoff/olivier_r2_20261214.md.",
+ "voice": "olivier",
+ "voice_id": "Zlb1dXrM653N07WRdFW3",
+ "voice_name": "Joseph (ElevenLabs premade)",
+ "voice_id_from": "data/voice_cast.json voices.olivier (round 1 pick, in game)",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "output_format": "mp3_44100_128",
+ "request": {
+  "method": "POST",
+  "path": "/v1/text-to-speech/Zlb1dXrM653N07WRdFW3?output_format=mp3_44100_128",
+  "headers": {
+   "Accept": "audio/mpeg",
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "model_id": "eleven_v3"
+  }
+ },
+ "voice_fx": {
+  "source": "data/voice_fx.json voices.olivier (already in game)",
+  "same_as": "audio_req/olivier_voice/olivier_voice.json voice_fx"
+ },
+ "after_import": "Shouts: keys are the ability ids (olivier_twinpans ... olivier_bankrupt) and moment keys Olivier.gd says (phase3, debt_full, interest_tick, scales_throw, scales_tipped, collectors, vault_broken, no_mercy, beggar_killed, beggar_spared, judgement_worth, bankrupt_balanced): the lines sit under minibosses.olivier.shouts_pending in data/test_mobs/olivier.json and move to shouts.<key> when the files exist (a shout without its file stays silent). Files: assets/audio/voice_olivier_shout_<key without olivier_>_<n>.mp3.",
+ "items": [
+  {
+   "key": "olivier_twinpans",
+   "base": "voice_olivier_shout_twinpans",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Debit. Credit. Balance!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_twinpans_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Twin Pans (3-hit flail) (shouts.olivier_twinpans)"
+  },
+  {
+   "key": "olivier_twinpans",
+   "base": "voice_olivier_shout_twinpans",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Both sides of the ledger.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_twinpans_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Twin Pans (3-hit flail) (shouts.olivier_twinpans)"
+  },
+  {
+   "key": "olivier_foreclose",
+   "base": "voice_olivier_shout_foreclose",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Foreclosed.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_foreclose_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Foreclosure (seals stamp the floor into spikes/pits) (shouts.olivier_foreclose)"
+  },
+  {
+   "key": "olivier_foreclose",
+   "base": "voice_olivier_shout_foreclose",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] This ground is mine now.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_foreclose_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Foreclosure (seals stamp the floor into spikes/pits) (shouts.olivier_foreclose)"
+  },
+  {
+   "key": "olivier_toll",
+   "base": "voice_olivier_shout_toll",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] The toll compounds.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_toll_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Compounding Toll (coin counter over his head) (shouts.olivier_toll)"
+  },
+  {
+   "key": "olivier_toll",
+   "base": "voice_olivier_shout_toll",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Every moment, you owe more.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_toll_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Compounding Toll (coin counter over his head) (shouts.olivier_toll)"
+  },
+  {
+   "key": "olivier_collateral",
+   "base": "voice_olivier_shout_collateral",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Collateral, if you please.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_collateral_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Collateral (a gem seized into a floor coin) (shouts.olivier_collateral)"
+  },
+  {
+   "key": "olivier_collateral",
+   "base": "voice_olivier_shout_collateral",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Held against your debt.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_collateral_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Collateral (a gem seized into a floor coin) (shouts.olivier_collateral)"
+  },
+  {
+   "key": "olivier_garnish",
+   "base": "voice_olivier_shout_garnish",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Your wages are garnished.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_garnish_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Garnishment (pan chains latch and drain) (shouts.olivier_garnish)"
+  },
+  {
+   "key": "olivier_garnish",
+   "base": "voice_olivier_shout_garnish",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] I will take it from your pay.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_garnish_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Garnishment (pan chains latch and drain) (shouts.olivier_garnish)"
+  },
+  {
+   "key": "olivier_wings",
+   "base": "voice_olivier_shout_wings",
+   "kind": "shout",
+   "text": "[a flash of old pride] Behold what I was.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_wings_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Gilded Wings (feather fan, rise and dive) (shouts.olivier_wings)"
+  },
+  {
+   "key": "olivier_wings",
+   "base": "voice_olivier_shout_wings",
+   "kind": "shout",
+   "text": "[cold fury] Fall, as I fell.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_wings_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Gilded Wings (feather fan, rise and dive) (shouts.olivier_wings)"
+  },
+  {
+   "key": "olivier_audit",
+   "base": "voice_olivier_shout_audit",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Let us audit your conduct.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_audit_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Audit (the hero's recent hits fly back as gold blades) (shouts.olivier_audit)"
+  },
+  {
+   "key": "olivier_audit",
+   "base": "voice_olivier_shout_audit",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Every blow, accounted for.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_audit_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Audit (the hero's recent hits fly back as gold blades) (shouts.olivier_audit)"
+  },
+  {
+   "key": "olivier_bankrupt",
+   "base": "voice_olivier_shout_bankrupt",
+   "kind": "shout",
+   "text": "[final, almost gentle] Bankrupt.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_bankrupt_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Bankrupt (P3 ultimate: the floor turns gold, the Scales tip) (shouts.olivier_bankrupt)"
+  },
+  {
+   "key": "olivier_bankrupt",
+   "base": "voice_olivier_shout_bankrupt",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Your account is closed. Permanently.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_bankrupt_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Bankrupt (P3 ultimate: the floor turns gold, the Scales tip) (shouts.olivier_bankrupt)"
+  },
+  {
+   "key": "phase3",
+   "base": "voice_olivier_shout_phase3",
+   "kind": "shout",
+   "text": "[controlled rage] I kept Heaven's books once. Now I close yours!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_phase3_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "P3 entry (Bankrupt phase; the halo breaks) (shouts.phase3)"
+  },
+  {
+   "key": "phase3",
+   "base": "voice_olivier_shout_phase3",
+   "kind": "shout",
+   "text": "[controlled rage] No more credit. No more mercy!",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_phase3_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "P3 entry (Bankrupt phase; the halo breaks) (shouts.phase3)"
+  },
+  {
+   "key": "debt_full",
+   "base": "voice_olivier_shout_debt_full",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Your debt is called in.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_debt_full_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Ledger Debt reaches its cap (Foreclosure on the hero) (shouts.debt_full)"
+  },
+  {
+   "key": "debt_full",
+   "base": "voice_olivier_shout_debt_full",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Payment is due. In full.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_debt_full_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Ledger Debt reaches its cap (Foreclosure on the hero) (shouts.debt_full)"
+  },
+  {
+   "key": "interest_tick",
+   "base": "voice_olivier_shout_interest_tick",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] It grows while you breathe.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_interest_tick_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Interest compounds (P2, rare) (shouts.interest_tick)"
+  },
+  {
+   "key": "interest_tick",
+   "base": "voice_olivier_shout_interest_tick",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Interest never sleeps.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_interest_tick_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Interest compounds (P2, rare) (shouts.interest_tick)"
+  },
+  {
+   "key": "scales_throw",
+   "base": "voice_olivier_shout_scales_throw",
+   "kind": "shout",
+   "text": "[contemptuous] Buying your way out? How human.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_scales_throw_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero throws crystals onto the Scales (shouts.scales_throw)"
+  },
+  {
+   "key": "scales_throw",
+   "base": "voice_olivier_shout_scales_throw",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Paying in at last?",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_scales_throw_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero throws crystals onto the Scales (shouts.scales_throw)"
+  },
+  {
+   "key": "scales_tipped",
+   "base": "voice_olivier_shout_scales_tipped",
+   "kind": "shout",
+   "text": "[shaken] You... tipped the scales?",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_scales_tipped_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the Scales tip against him: he staggers (shouts.scales_tipped)"
+  },
+  {
+   "key": "scales_tipped",
+   "base": "voice_olivier_shout_scales_tipped",
+   "kind": "shout",
+   "text": "[shaken] Impossible. The scales do not lie.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_scales_tipped_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the Scales tip against him: he staggers (shouts.scales_tipped)"
+  },
+  {
+   "key": "collectors",
+   "base": "voice_olivier_shout_collectors",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Collectors! Recover my property.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_collectors_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Debt Collectors summoned (shouts.collectors)"
+  },
+  {
+   "key": "collectors",
+   "base": "voice_olivier_shout_collectors",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Fetch it. Every last coin.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_collectors_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Debt Collectors summoned (shouts.collectors)"
+  },
+  {
+   "key": "vault_broken",
+   "base": "voice_olivier_shout_vault_broken",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Vandalism, on top of everything.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_vault_broken_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero breaks a Tithe Vault (shouts.vault_broken)"
+  },
+  {
+   "key": "vault_broken",
+   "base": "voice_olivier_shout_vault_broken",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] That was held in trust.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_vault_broken_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero breaks a Tithe Vault (shouts.vault_broken)"
+  },
+  {
+   "key": "no_mercy",
+   "base": "voice_olivier_shout_no_mercy",
+   "kind": "shout",
+   "text": "[idle, faintly amused] Beggars. Charity, or profit? Either way, it is written down.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_no_mercy_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "No Mercy: beggar souls appear (P3) (shouts.no_mercy)"
+  },
+  {
+   "key": "no_mercy",
+   "base": "voice_olivier_shout_no_mercy",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Their crystals are yours, if you have the stomach.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_no_mercy_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "No Mercy: beggar souls appear (P3) (shouts.no_mercy)"
+  },
+  {
+   "key": "beggar_killed",
+   "base": "voice_olivier_shout_beggar_killed",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Profitable. And entered.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_beggar_killed_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero kills a beggar soul (shouts.beggar_killed)"
+  },
+  {
+   "key": "beggar_killed",
+   "base": "voice_olivier_shout_beggar_killed",
+   "kind": "shout",
+   "text": "[a dry approval] Now you understand accounts.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_beggar_killed_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero kills a beggar soul (shouts.beggar_killed)"
+  },
+  {
+   "key": "beggar_spared",
+   "base": "voice_olivier_shout_beggar_spared",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Mercy. How very... unprofitable.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_beggar_spared_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the beggars are left alone (they leave) (shouts.beggar_spared)"
+  },
+  {
+   "key": "beggar_spared",
+   "base": "voice_olivier_shout_beggar_spared",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Sentiment. Noted, in red.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_beggar_spared_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the beggars are left alone (they leave) (shouts.beggar_spared)"
+  },
+  {
+   "key": "judgement_worth",
+   "base": "voice_olivier_shout_judgement_worth",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Let your worth be weighed.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_judgement_worth_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "Judgement of Worth (the arena split gold / dark by the Scales) (shouts.judgement_worth)"
+  },
+  {
+   "key": "judgement_worth",
+   "base": "voice_olivier_shout_judgement_worth",
+   "kind": "shout",
+   "text": "[cold, precise, aristocratic] Gold or ink. Choose your side.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_judgement_worth_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "Judgement of Worth (the arena split gold / dark by the Scales) (shouts.judgement_worth)"
+  },
+  {
+   "key": "bankrupt_balanced",
+   "base": "voice_olivier_shout_bankrupt_balanced",
+   "kind": "shout",
+   "text": "[stunned, then grudging] Balanced. ...Well. Well done.",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_bankrupt_balanced_0.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero balances the Scales during Bankrupt (he staggers) (shouts.bankrupt_balanced)"
+  },
+  {
+   "key": "bankrupt_balanced",
+   "base": "voice_olivier_shout_bankrupt_balanced",
+   "kind": "shout",
+   "text": "[stunned] The books... balance?",
+   "takes": 1,
+   "files": [
+    "assets/audio/voice_olivier_shout_bankrupt_balanced_1.mp3"
+   ],
+   "existing": [],
+   "used_by": "the hero balances the Scales during Bankrupt (he staggers) (shouts.bankrupt_balanced)"
+  }
+ ],
+ "sfx_request": {
+  "method": "POST",
+  "path": "/v1/sound-generation",
+  "headers": {
+   "Content-Type": "application/json",
+   "xi-api-key": "$ELEVENLABS_API_KEY"
+  },
+  "body": {
+   "text": "<item text>",
+   "duration_seconds": "<item duration_seconds>",
+   "prompt_influence": "<item prompt_influence>"
+  },
+  "after": "convert to 44.1 kHz mono 16-bit WAV, trim silence, peaks <= -1.5 dBTP; files assets/audio/<key>.wav; wired by OlivierFx / data/guardian_sounds.json olivier (round 2)."
+ },
+ "sfx": [
+  {
+   "key": "ol_coin_bounce",
+   "kind": "sfx",
+   "text": "a few heavy tarnished brass coins dropping on a stone floor, two short bounces each and a dull metallic clink, close, dry, no reverb tail",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_coin_bounce.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_seal_stamp",
+   "kind": "sfx",
+   "text": "a heavy wax seal stamp pressed hard onto stone: a soft thick wax squelch with a deep wooden thud under it, then a faint crackle",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_seal_stamp.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_ink_burn",
+   "kind": "sfx",
+   "text": "a quill scratching fast across parchment, the scratch turning into a low hiss of ink searing into stone, dry, no fire roar",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_ink_burn.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_chain_latch",
+   "kind": "sfx",
+   "text": "a heavy brass chain whipping out and snapping tight around something, a clamp of metal pans closing, metallic rattle",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_chain_latch.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_chain_snap",
+   "kind": "sfx",
+   "text": "a taut heavy chain snapping under strain, links pinging apart and clattering onto a stone floor",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_chain_snap.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_drain_tick",
+   "kind": "sfx",
+   "text": "a single small crystal clinking up a metal chain, a soft glassy tick",
+   "duration_seconds": 0.4,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_drain_tick.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_vault_lock",
+   "kind": "sfx",
+   "text": "a small heavy brass strongbox slammed shut, a key turning in an old lock, a wax seal pressed on",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_vault_lock.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_vault_break",
+   "kind": "sfx",
+   "text": "a brass strongbox smashed open, metal hinges bursting, coins and gems spilling onto stone",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_vault_break.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_scales_tip",
+   "kind": "sfx",
+   "text": "a giant brass balance scale tipping: a long creak of a heavy metal beam, chains rattling, a deep thud as one pan bottoms out",
+   "duration_seconds": 2.0,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_scales_tip.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_weight_roll",
+   "kind": "sfx",
+   "text": "a huge brass weight rolling heavily across a stone floor, a low rumbling grind, loopable",
+   "duration_seconds": 2.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_weight_roll.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_halo_crack",
+   "kind": "sfx",
+   "text": "a solid metal ring cracking in two, a sharp dull crack of old tarnished gold, a few small fragments falling, no chime",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_halo_crack.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_gold_floor",
+   "kind": "sfx",
+   "text": "metal leaf spreading over a stone floor, a rising crackling metallic shimmer, like thin coins flipping over one after another, no magic sparkle",
+   "duration_seconds": 2.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_gold_floor.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_feather_fan",
+   "kind": "sfx",
+   "text": "a fan of sharp metal feathers thrown in a wing sweep, several thin blades whooshing past and thunking into stone",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_feather_fan.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_dive_impact",
+   "kind": "sfx",
+   "text": "a heavy armoured figure diving from above and slamming a brass weight into stone, a deep impact with stone cracking and coins scattering",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_dive_impact.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_counter_tick",
+   "kind": "sfx",
+   "text": "one tarnished coin dropped onto a small stack of coins, a precise bright-but-dull metallic tick, like an abacus bead",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_counter_tick.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_spikes",
+   "kind": "sfx",
+   "text": "brass spikes bursting up through stone tiles, a grinding scrape and a sharp metallic shing, no ring",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_spikes.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_floor_sink",
+   "kind": "sfx",
+   "text": "a square of stone floor collapsing into a pit, a heavy grinding drop, dust and small stones falling far down",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_floor_sink.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_blades",
+   "kind": "sfx",
+   "text": "several thin gold blades whirling through the air toward the listener, spinning metallic whooshes, dry",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_blades.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_collector_cackle",
+   "kind": "sfx",
+   "text": "a small greedy goblin cackling, quick and wheezy, coins jingling in a sack",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_collector_cackle.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_beggar_plea",
+   "kind": "sfx",
+   "text": "a faint hollow ghostly murmur of a beggar asking for alms, soft, breathy, no words",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_beggar_plea.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  },
+  {
+   "key": "ol_crystal_throw",
+   "kind": "sfx",
+   "text": "a handful of small crystals thrown into a brass pan, glassy clatter on metal",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.5,
+   "files": [
+    "assets/audio/ol_crystal_throw.wav"
+   ],
+   "used_by": "OlivierFx round 2 (olivier_r2), see handoff/olivier_r2_20261214.md"
+  }
+ ],
+ "totals": {
+  "shout_lines": 40,
+  "shout_keys": 20,
+  "sfx": 21
+ }
+}
