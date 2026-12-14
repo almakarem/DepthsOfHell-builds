@@ -1,0 +1,103 @@
+# Olivier r2 READY
+
+Olivier round 2 (worker olivier_r2, sessions 1-11, 2026-12-14/15). Game branch `tripo-rigs-olivier-r2` @ a778ec9f (worktree
+DoH_rigs_ol), clips **k59c** (bake k59b). Design: handoff/olivier_r2_20261214.md (section 9 = the session log). NOT merged into
+tripo-rigs (merge on AMSA's yes).
+
+## What is here
+- `clips/olivier_<attack>_z8.mp4`: one clip per attack / mechanic / phase change at z8 (floor 12, seed 52, the refectory; take p5),
+  `clips/olivier_cursed_*_z8.mp4`: the cursed altar rematch form (take p6).
+- `olivier_showcase.mp4` (the whole fight P1 -> P3 -> death, then the cursed form), `olivier_showcase_contact.jpg`
+  (showcase_contact.py from DoH_rigs_gm, --events this worktree's data/guardian_events), `olivier_phone.mp4` (every segment, 960x540).
+- `olivier_silhouettes.jpg` + `olivier_siliou.txt`: every attack clip at its key frame(s), flat silhouettes at the game pitch from
+  yaw 0/45/-45/90/-90 + textured; pair IoU.
+- `review/`: the fresh reviewer's review_round1.md + its key frames, and the frames after the fixes (fixed_*.jpg, from p5).
+- `bankrupt_look/`: l4 = rejected (doomed floor read as lava), l6 = front, l7 = front-left (accepted).
+- `peaks.txt`: true peak of every file (all <= -1.5 dBTP; limiter target -1.6).
+
+## Attacks: switch per phase and mode (data/test_mobs/olivier.json `kit.attacks`; "on": false = off everywhere)
+| attack | id | clip | normal | cursed |
+|---|---|---|---|---|
+| Sweep | olivier_sweep | olivier_sweep | P1-3 | P1-3 |
+| Weighing Slam | olivier_slam | olivier_slam | P1-3 | P1-3 |
+| Hook (real chain pull) | olivier_hook | olivier_hook | P1-3 | P1-3 |
+| Coin Spray | olivier_coins | olivier_coins | P1-3 | P1-3 |
+| Ledger Lines | olivier_ledger | olivier_ledger | P1-3 | P1-3 |
+| Tithe (+ Tithe Vaults) | olivier_tithe | olivier_tithe | P1-3 | P1-3 |
+| Compound Interest | olivier_interest | olivier_interest | P2-3 | P1-3 |
+| Judgement of Worth | olivier_judgement | olivier_judgement | P3 | P2-3 |
+| N7 Twin Pans | olivier_twinpans | olivier_twinpans (new) | P1-3 | P1-3 |
+| N1 Foreclosure | olivier_foreclose | olivier_foreclose (new) | P1-3 | P1-3 |
+| N6 Compounding Toll | olivier_toll | olivier_toll (new) | P2-3 | P1-3 |
+| N5 Collateral | olivier_collateral | olivier_tithe (shared) | P2-3 | P1-3 |
+| N3 Garnishment | olivier_garnish | olivier_garnish (new) | P2-3 | P1-3 |
+| N4 Gilded Wings | olivier_wings | olivier_wings (new) | P2-3 | P1-3 |
+| N2 Audit | olivier_audit | olivier_audit (new) | P3 | P2-3 |
+| N8 Bankrupt (P3 ultimate) | olivier_bankrupt | olivier_bankrupt (new) | P3 (6 s after entry, then every 28 s) | P2-3 (every 20 s) |
+
+## Mechanics (`kit.mechanics`, same per-phase/per-mode switches; OLIVIER_MECH_OFF=a,b turns some off; OLIVIER_KIT=0 = merged r1 behaviour)
+- halo (cracked halo phase marker, P1-3), ledger_debt (Debt 0-100, Foreclosure at 100), interest (P2-3 / cursed P1-3), tithe_vaults,
+  scales (P2-3: crystal throws stagger him; Bankrupt's balance), debt_collectors (P2-3), weights (P2-3: Miser/Waster push brass weights;
+  a weight into him staggers him), judgement_of_worth (P3), no_mercy (P3 normal only: 3 beggar souls).
+- **Humanity/Blood StoryTally** (scripts/meta/story_tally.gd): hidden per-slot humanity/blood integers + an event log, saved in the
+  slot (main.gd `story_tally`), dev console `tally` / `tally humanity N` / `tally blood N`. No Mercy: killing a beggar soul = +25
+  crystals and +1 Blood ("olivier_beggar_killed"); each one alive when he dies or after 40 s = +1 Humanity ("olivier_beggar_spared").
+- Phases: P1 Ledger (100-66 %), P2 Weights (66-33 %, "phase" shout, Scales + Weights + 2 collectors), P3 Bankrupt (33-0 %, "phase3").
+- Note: the per-attack takes ran with OLIVIER_MECH_OFF=weights (a rolling weight hitting him after a staged regroup staggered him
+  and cut the attack); the weights are shown in the cursed take.
+
+## Tests
+Final run s11g (a778ec9f): **ALL TESTS PASSED, 791 ok, 0 SCRIPT ERROR**: the gate groups (guardian_tripo, joint_lock, held_stow,
+pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps) + all 21 Olivier groups (vfx_olivier,
+olivier_kit, olivier_kit_fx, story_tally, olivier_debt, olivier_vaults, olivier_scales, olivier_worth, olivier_collectors, olivier_mercy,
+olivier_weights, olivier_break, olivier_collateral, olivier_toll, olivier_twinpans, olivier_foreclose, olivier_garnish, olivier_audit,
+olivier_noglow, olivier_wings, olivier_bankrupt). New this session: Bankrupt tile look (lit textured gold metal never lemon, stone not
+metal, no emission, dark seams, underlay on the floor top); his death = dark brass sparks only, no light flash.
+Known flakes under a parallel Godot take (pass alone): Hook chain links, Judgement gold half, Weights pusher, olivier_worth plate count.
+
+## Gates (clips k59c, unchanged this session)
+wrist PASS 0; in-game probe PROBE_MAX 1.62 deg / 2.00 cm; cmp vs k58f 0.00000 m on every old clip; face check 16 yaws (no prop over the
+face: wings 0.202 m screen / 0.471 3D, bankrupt 0.351 / 0.547); prop_gate FLOOR_TOTAL 0 (only accepted crossing types); strut other 0;
+slide 0 except the wings aloft run (he is lifted in game); pops <= 0.026 m new clips; keys FLAGGED 0; elbow PASS; import 0 errors.
+Silhouettes (olivier_siliou.txt): highest pairs sweep beat 1 ~ twin pans beat 1 0.948 (same key pose, see LOWs), bankrupt stamp ~
+crush 0.896 (same clip, same move twice by design), hook ~ garnish 0.841; every other pair < 0.84.
+
+## Self-review and review (lessons 13)
+- Manager on the Bankrupt sheet k3b (flat stickers, black void, bright orange grid): the tiles sat under the floor top, so the lit floor
+  showed in every gap. Now: bevelled tarnished-gold metal plates (metal/roughness map, hammered normal, per-tile tint) and charred cracked
+  stone (ash flecks, dark oxblood seams, no emission), on a dark underlay at the floor top. Viewed front (l6) and front-left (l7).
+- I found in take p1: when the tiles settle, the underlay sank under the floor top and the grid lit for a second. Fixed: tiles and underlay fade out.
+- Fresh reviewer (review/review_round1.md) on p1: FAIL, 2 HIGH, both fixed and re-taken (p5, viewed):
+  HIGH 1, death: the stock miniboss death burst (gold sparks + a light flash over him) washed his robe near-white. Fixed:
+  Olivier.death_glow() = dark brass sparks only.
+  HIGH 2, the Bankrupt grid on settle: fixed as above.
+  MED fixed: the floor Scales read chartreuse (brass + teal verdigris base). Now tarnished brass with an old-gold base.
+  Other MEDs judged and kept as LOWs (below).
+- Answers: each attack reads differently at z8 except sweep/twin pans beat 1 and tithe/ledger lanes. No open sleeve, cut or missing
+  forearm (the §21 see-into question). No white glow on him after the fix. No lime. The halo is a non-emissive gold ring.
+
+## Shared files touched (for the merge)
+- scripts/world/character_model.gd: `own_flash` (Callable: a Guardian's own hit flash instead of the white overlay) and `hold_at(frac)`.
+- scripts/combat/combat.gd: `hit_look` asks `enemy.own_hit_look(world, at, push, crit, heavy)` first (Olivier: coins + brass dust, no light/ring).
+- scripts/enemies/enemy.gd: `_break_look` / `_break_embers` split out so a Guardian can own its Break look.
+- scripts/main.gd: StoryTally reset/save/load; guardian_fight staging moves `hp=`, `ol_weight`, `ol_collateral`, `ol_gem`, `ol_strikes`
+  (--strikes, --strike_crit, --strike_dmg, --strike_break), `ol_crystals=N`, `ol_bk_throw` (--throw_at, --throws), `ol_vault`, `ol_cursed`.
+- scripts/meta/story_tally.gd (new, class_name StoryTally), scripts/ui/dev_console.gd (`tally`).
+- tests/run_tests.gd (Olivier groups), tools/character_fit/{gmoves.py, gmoves_c1.py, pan_swing.py, prop_gate.py},
+  tools/derive_guardian_foley.py, tools/sound_prompts.json, assets/audio/ol_*.wav, tools/voice/raw/voice_olivier_shout_*.mp3.
+- player_stats.gd is NOT touched.
+- Gideon (DoH_rigs_gm) has the same white hit flash / crit light / stock Break as Olivier had: the generic hooks above fix it there too.
+
+## Open LOWs
+- Sweep beat 1 and Twin Pans beat 1 share a key pose and ribbon (IoU 0.948). Twin Pans separates when the seals land. Fixing it needs a clip round.
+- Tithe and Ledger Lines both lay a black ink lane with gold glyphs (both round 1).
+- Hook ~ Garnish silhouette 0.841. Collateral reuses the Tithe clip.
+- Compounding Toll: the coin stack over his head is the toll counter, so it floats by design. The attack itself is quiet at z8.
+- Bankrupt: the big hanging pan's tarnish reads as mustard camo at close range. At front-left, the weight / safe circle can be off camera.
+- The ribbon trails of Sweep and Twin Pans are thin and nearly lemon.
+- Foreclosure seals are bright orange-red on flat olive squares. The Wings' shed feathers lie flat like leaves. A few lemon coins in the Slam.
+- Judgement's ink lane runs through the dining table (props are not masked).
+- Hook 1.2 s: seen edge-on, the halo seems to sit into the crown (close crop only).
+- Not his: the hero's stock sword trail in Audit (staged strikes); stock white hit sparks on a collector the hero hits (cursed take,
+  ~28 s); the pushers, collectors and beggars use the plain test mob models (tan / blue figures).
+- The per-attack takes ran with the Weights mechanic off (see Mechanics). The wings own_forearm prop crossings (322) are the accepted class.

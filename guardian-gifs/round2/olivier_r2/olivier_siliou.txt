@@ -1,0 +1,301 @@
+pair IoU of the flat silhouettes (props included), per view ['yaw 0', 'yaw 45', 'yaw -45', 'yaw 90', 'yaw -90']; min = the view that tells them apart best
+0.948 (max 0.963) sweep 1 f43 ~ twin pans 1 f40 | 0.95 0.96 0.96 0.95 0.95  FLAG
+0.896 (max 0.956) bankrupt stamp f53 ~ bankrupt crush f222 | 0.94 0.90 0.96 0.90 0.93  FLAG
+0.841 (max 0.977) hook f43 ~ garnish f43 | 0.91 0.94 0.98 0.90 0.84
+0.831 (max 0.919) sweep 2 f79 ~ twin pans 2 f69 | 0.92 0.87 0.92 0.83 0.88
+0.785 (max 0.881) foreclose 2 f66 ~ bankrupt stamp f53 | 0.82 0.81 0.88 0.79 0.86
+0.782 (max 0.844) hook f43 ~ wings dive f147 | 0.78 0.81 0.84 0.84 0.79
+0.778 (max 0.884) garnish f43 ~ audit f65 | 0.85 0.78 0.88 0.79 0.79
+0.769 (max 0.848) garnish f43 ~ wings dive f147 | 0.82 0.81 0.85 0.81 0.77
+0.769 (max 0.860) foreclose 2 f66 ~ bankrupt crush f222 | 0.83 0.79 0.86 0.77 0.86
+0.765 (max 0.875) bankrupt hold f126 ~ bankrupt crush f222 | 0.82 0.76 0.87 0.79 0.78
+0.764 (max 0.864) bankrupt stamp f53 ~ bankrupt hold f126 | 0.82 0.76 0.86 0.78 0.79
+0.758 (max 0.863) twin pans 3 f98 ~ audit f65 | 0.83 0.79 0.86 0.79 0.76
+0.756 (max 0.828) audit f65 ~ wings dive f147 | 0.81 0.82 0.83 0.78 0.76
+0.740 (max 0.792) idle ~ bankrupt hold f126 | 0.74 0.77 0.79 0.74 0.76
+0.726 (max 0.842) toll f27 ~ bankrupt crush f222 | 0.81 0.79 0.84 0.73 0.77
+0.723 (max 0.822) foreclose 2 f66 ~ bankrupt hold f126 | 0.76 0.72 0.82 0.76 0.80
+0.722 (max 0.871) hook f43 ~ audit f65 | 0.83 0.78 0.87 0.81 0.72
+0.718 (max 0.816) toll f27 ~ bankrupt hold f126 | 0.78 0.76 0.82 0.72 0.74
+0.706 (max 0.758) twin pans 3 f98 ~ wings dive f147 | 0.74 0.73 0.76 0.72 0.71
+0.704 (max 0.830) foreclose 1 f36 ~ toll f27 | 0.82 0.83 0.79 0.70 0.74
+0.704 (max 0.748) idle ~ toll f27 | 0.71 0.70 0.75 0.70 0.71
+0.700 (max 0.855) toll f27 ~ bankrupt stamp f53 | 0.81 0.81 0.85 0.70 0.78
+0.688 (max 0.831) foreclose 2 f66 ~ toll f27 | 0.77 0.79 0.83 0.69 0.79
+0.685 (max 0.822) twin pans 3 f98 ~ garnish f43 | 0.79 0.72 0.82 0.76 0.68
+0.683 (max 0.752) idle ~ bankrupt crush f222 | 0.72 0.69 0.75 0.68 0.70
+0.682 (max 0.733) idle ~ bankrupt stamp f53 | 0.71 0.69 0.73 0.68 0.70
+0.667 (max 0.815) hook f43 ~ twin pans 3 f98 | 0.76 0.72 0.81 0.76 0.67
+0.655 (max 0.760) foreclose 1 f36 ~ bankrupt crush f222 | 0.76 0.72 0.71 0.65 0.68
+0.646 (max 0.799) sweep 1 f43 ~ bankrupt stamp f53 | 0.80 0.72 0.69 0.68 0.65
+0.644 (max 0.716) wings sweep f61 ~ bankrupt stamp f53 | 0.72 0.69 0.70 0.64 0.66
+0.643 (max 0.713) wings sweep f61 ~ bankrupt crush f222 | 0.71 0.67 0.69 0.65 0.64
+0.643 (max 0.759) twin pans 1 f40 ~ bankrupt hold f126 | 0.76 0.70 0.70 0.65 0.64
+0.642 (max 0.751) sweep 1 f43 ~ bankrupt hold f126 | 0.75 0.70 0.70 0.67 0.64
+0.642 (max 0.722) idle ~ foreclose 2 f66 | 0.68 0.65 0.72 0.64 0.70
+0.641 (max 0.736) foreclose 1 f36 ~ bankrupt hold f126 | 0.74 0.69 0.70 0.64 0.67
+0.641 (max 0.808) hit react f8 ~ toll f27 | 0.81 0.72 0.76 0.64 0.65
+0.639 (max 0.753) foreclose 1 f36 ~ bankrupt stamp f53 | 0.75 0.71 0.72 0.64 0.69
+0.639 (max 0.788) twin pans 2 f69 ~ foreclose 1 f36 | 0.79 0.69 0.73 0.65 0.64
+0.635 (max 0.791) twin pans 1 f40 ~ bankrupt stamp f53 | 0.79 0.71 0.70 0.67 0.63
+0.634 (max 0.717) sweep 1 f43 ~ foreclose 2 f66 | 0.72 0.70 0.71 0.65 0.63
+0.630 (max 0.690) sweep 1 f43 ~ wings sweep f61 | 0.69 0.68 0.65 0.63 0.66
+0.630 (max 0.835) sweep 2 f79 ~ foreclose 1 f36 | 0.83 0.70 0.75 0.65 0.63
+0.629 (max 0.763) hit react f8 ~ bankrupt stamp f53 | 0.76 0.72 0.70 0.63 0.63
+0.628 (max 0.785) sweep 1 f43 ~ bankrupt crush f222 | 0.78 0.73 0.69 0.69 0.63
+0.627 (max 0.720) idle ~ hit react f8 | 0.72 0.68 0.69 0.63 0.63
+0.625 (max 0.735) foreclose 1 f36 ~ foreclose 2 f66 | 0.73 0.72 0.73 0.62 0.71
+0.624 (max 0.781) hit react f8 ~ bankrupt crush f222 | 0.78 0.72 0.71 0.65 0.62
+0.623 (max 0.751) sweep 1 f43 ~ toll f27 | 0.75 0.70 0.69 0.67 0.62
+0.623 (max 0.739) sweep 1 f43 ~ tithe/collat f45 | 0.74 0.71 0.65 0.62 0.65
+0.622 (max 0.798) hit react f8 ~ bankrupt hold f126 | 0.80 0.71 0.71 0.65 0.62
+0.622 (max 0.718) twin pans 1 f40 ~ foreclose 2 f66 | 0.72 0.69 0.72 0.65 0.62
+0.622 (max 0.737) tithe/collat f45 ~ twin pans 1 f40 | 0.74 0.69 0.65 0.62 0.64
+0.621 (max 0.724) toll f27 ~ wings sweep f61 | 0.69 0.68 0.72 0.62 0.65
+0.619 (max 0.698) twin pans 1 f40 ~ wings sweep f61 | 0.70 0.67 0.65 0.62 0.65
+0.616 (max 0.787) twin pans 1 f40 ~ bankrupt crush f222 | 0.79 0.72 0.69 0.67 0.62
+0.614 (max 0.782) coins f49 ~ bankrupt crush f222 | 0.78 0.64 0.72 0.61 0.64
+0.614 (max 0.754) twin pans 1 f40 ~ toll f27 | 0.75 0.70 0.69 0.67 0.61
+0.612 (max 0.709) wings sweep f61 ~ bankrupt hold f126 | 0.71 0.65 0.71 0.61 0.62
+0.612 (max 0.728) sweep 1 f43 ~ foreclose 1 f36 | 0.73 0.66 0.65 0.63 0.61
+0.609 (max 0.756) sweep 1 f43 ~ garnish f43 | 0.76 0.62 0.74 0.64 0.61
+0.608 (max 0.757) sweep 1 f43 ~ hook f43 | 0.76 0.62 0.74 0.64 0.61
+0.608 (max 0.746) hit react f8 ~ foreclose 2 f66 | 0.75 0.68 0.71 0.61 0.63
+0.608 (max 0.766) twin pans 1 f40 ~ garnish f43 | 0.77 0.62 0.74 0.64 0.61
+0.606 (max 0.768) hook f43 ~ twin pans 1 f40 | 0.77 0.62 0.74 0.64 0.61
+0.606 (max 0.694) idle ~ foreclose 1 f36 | 0.69 0.66 0.67 0.61 0.69
+0.605 (max 0.746) coins f49 ~ garnish f43 | 0.75 0.62 0.71 0.64 0.61
+0.603 (max 0.767) coins f49 ~ bankrupt stamp f53 | 0.77 0.63 0.73 0.60 0.65
+0.602 (max 0.733) twin pans 1 f40 ~ foreclose 1 f36 | 0.73 0.65 0.65 0.64 0.60
+0.602 (max 0.714) coins f49 ~ wings dive f147 | 0.71 0.61 0.71 0.64 0.60
+0.597 (max 0.729) coins f49 ~ bankrupt hold f126 | 0.73 0.62 0.70 0.60 0.62
+0.596 (max 0.688) garnish f43 ~ wings sweep f61 | 0.66 0.61 0.69 0.65 0.60
+0.596 (max 0.678) foreclose 2 f66 ~ wings sweep f61 | 0.66 0.62 0.68 0.60 0.63
+0.596 (max 0.657) idle ~ ledger f56 | 0.64 0.66 0.60 0.60 0.62
+0.595 (max 0.708) ledger f56 ~ bankrupt hold f126 | 0.70 0.71 0.64 0.60 0.61
+0.594 (max 0.728) hook f43 ~ coins f49 | 0.73 0.61 0.70 0.65 0.59
+0.593 (max 0.697) twin pans 1 f40 ~ wings dive f147 | 0.70 0.59 0.69 0.64 0.60
+0.593 (max 0.695) sweep 1 f43 ~ wings dive f147 | 0.70 0.59 0.69 0.64 0.61
+0.592 (max 0.711) ledger f56 ~ bankrupt crush f222 | 0.71 0.67 0.63 0.59 0.59
+0.591 (max 0.705) ledger f56 ~ bankrupt stamp f53 | 0.70 0.68 0.64 0.59 0.60
+0.590 (max 0.748) foreclose 1 f36 ~ wings sweep f61 | 0.70 0.64 0.75 0.59 0.63
+0.590 (max 0.736) coins f49 ~ audit f65 | 0.74 0.59 0.69 0.61 0.59
+0.590 (max 0.670) idle ~ sweep 1 f43 | 0.67 0.64 0.63 0.61 0.59
+0.589 (max 0.787) sweep 2 f79 ~ toll f27 | 0.79 0.66 0.78 0.59 0.66
+0.588 (max 0.698) hook f43 ~ wings sweep f61 | 0.66 0.61 0.70 0.66 0.59
+0.587 (max 0.760) coins f49 ~ twin pans 2 f69 | 0.76 0.60 0.74 0.59 0.62
+0.585 (max 0.746) coins f49 ~ foreclose 2 f66 | 0.75 0.60 0.72 0.59 0.61
+0.585 (max 0.671) idle ~ twin pans 1 f40 | 0.67 0.64 0.63 0.59 0.58
+0.584 (max 0.674) wings sweep f61 ~ wings dive f147 | 0.66 0.63 0.67 0.66 0.58
+0.582 (max 0.771) twin pans 2 f69 ~ toll f27 | 0.75 0.65 0.77 0.58 0.67
+0.581 (max 0.710) ledger f56 ~ tithe/collat f45 | 0.68 0.71 0.59 0.59 0.58
+0.581 (max 0.705) ledger f56 ~ foreclose 2 f66 | 0.71 0.66 0.63 0.59 0.58
+0.580 (max 0.692) idle ~ wings sweep f61 | 0.69 0.60 0.65 0.58 0.59
+0.577 (max 0.739) sweep 1 f43 ~ audit f65 | 0.74 0.58 0.72 0.64 0.59
+0.576 (max 0.797) sweep 2 f79 ~ coins f49 | 0.80 0.60 0.74 0.58 0.61
+0.576 (max 0.744) twin pans 1 f40 ~ audit f65 | 0.74 0.58 0.72 0.64 0.60
+0.575 (max 0.707) ledger f56 ~ toll f27 | 0.71 0.67 0.63 0.64 0.58
+0.574 (max 0.727) twin pans 1 f40 ~ twin pans 2 f69 | 0.73 0.61 0.62 0.57 0.58
+0.574 (max 0.692) ledger f56 ~ foreclose 1 f36 | 0.69 0.62 0.57 0.61 0.60
+0.573 (max 0.773) coins f49 ~ toll f27 | 0.77 0.65 0.70 0.63 0.57
+0.573 (max 0.782) hit react f8 ~ foreclose 1 f36 | 0.78 0.69 0.76 0.57 0.64
+0.573 (max 0.634) slam f55 ~ toll f27 | 0.63 0.58 0.63 0.59 0.57
+0.573 (max 0.654) slam f55 ~ foreclose 1 f36 | 0.64 0.57 0.65 0.57 0.58
+0.571 (max 0.723) ledger f56 ~ twin pans 1 f40 | 0.72 0.70 0.57 0.57 0.57
+0.570 (max 0.670) audit f65 ~ wings sweep f61 | 0.67 0.60 0.66 0.63 0.57
+0.569 (max 0.727) sweep 2 f79 ~ twin pans 1 f40 | 0.73 0.60 0.63 0.57 0.58
+0.569 (max 0.765) sweep 2 f79 ~ bankrupt stamp f53 | 0.74 0.63 0.76 0.57 0.62
+0.568 (max 0.762) sweep 2 f79 ~ bankrupt crush f222 | 0.76 0.64 0.75 0.57 0.62
+0.568 (max 0.720) sweep 1 f43 ~ sweep 2 f79 | 0.72 0.60 0.62 0.57 0.57
+0.567 (max 0.707) twin pans 2 f69 ~ wings dive f147 | 0.71 0.57 0.70 0.60 0.57
+0.567 (max 0.752) twin pans 2 f69 ~ bankrupt crush f222 | 0.75 0.62 0.75 0.57 0.63
+0.565 (max 0.640) idle ~ coins f49 | 0.64 0.57 0.62 0.57 0.57
+0.565 (max 0.720) sweep 1 f43 ~ ledger f56 | 0.72 0.70 0.57 0.56 0.58
+0.565 (max 0.761) twin pans 2 f69 ~ bankrupt stamp f53 | 0.72 0.62 0.76 0.56 0.62
+0.562 (max 0.734) sweep 2 f79 ~ bankrupt hold f126 | 0.73 0.62 0.71 0.56 0.61
+0.561 (max 0.713) sweep 1 f43 ~ twin pans 2 f69 | 0.71 0.60 0.62 0.56 0.57
+0.560 (max 0.670) coins f49 ~ wings sweep f61 | 0.67 0.58 0.65 0.56 0.57
+0.559 (max 0.741) hit react f8 ~ coins f49 | 0.74 0.60 0.60 0.58 0.56
+0.559 (max 0.723) coins f49 ~ twin pans 3 f98 | 0.72 0.59 0.66 0.60 0.56
+0.557 (max 0.695) sweep 1 f43 ~ twin pans 3 f98 | 0.68 0.56 0.69 0.63 0.57
+0.557 (max 0.722) sweep 2 f79 ~ wings dive f147 | 0.72 0.57 0.71 0.60 0.56
+0.554 (max 0.694) twin pans 1 f40 ~ twin pans 3 f98 | 0.69 0.55 0.69 0.63 0.57
+0.554 (max 0.630) slam f55 ~ bankrupt crush f222 | 0.63 0.57 0.59 0.56 0.55
+0.553 (max 0.709) hook f43 ~ twin pans 2 f69 | 0.71 0.57 0.68 0.60 0.55
+0.552 (max 0.733) twin pans 2 f69 ~ bankrupt hold f126 | 0.73 0.60 0.70 0.55 0.62
+0.552 (max 0.695) twin pans 2 f69 ~ wings sweep f61 | 0.69 0.58 0.68 0.56 0.55
+0.551 (max 0.627) twin pans 3 f98 ~ wings sweep f61 | 0.62 0.57 0.63 0.61 0.55
+0.551 (max 0.722) hit react f8 ~ sweep 1 f43 | 0.72 0.66 0.63 0.59 0.55
+0.551 (max 0.617) hit react f8 ~ slam f55 | 0.62 0.55 0.61 0.60 0.61
+0.551 (max 0.617) slam f55 ~ bankrupt stamp f53 | 0.62 0.58 0.60 0.55 0.56
+0.551 (max 0.787) coins f49 ~ foreclose 1 f36 | 0.79 0.60 0.63 0.57 0.55
+0.549 (max 0.674) idle ~ wings aloft f112 | 0.67 0.58 0.67 0.55 0.63
+0.549 (max 0.793) sweep 2 f79 ~ foreclose 2 f66 | 0.72 0.62 0.79 0.55 0.62
+0.549 (max 0.671) twin pans 2 f69 ~ wings aloft f112 | 0.67 0.60 0.60 0.55 0.62
+0.548 (max 0.731) hit react f8 ~ twin pans 1 f40 | 0.73 0.66 0.63 0.59 0.55
+0.547 (max 0.708) twin pans 2 f69 ~ garnish f43 | 0.71 0.56 0.69 0.59 0.55
+0.546 (max 0.610) sweep 1 f43 ~ wings aloft f112 | 0.61 0.55 0.55 0.57 0.56
+0.545 (max 0.671) interest f72 ~ judgement f81 | 0.65 0.61 0.67 0.55 0.65
+0.545 (max 0.757) twin pans 2 f69 ~ foreclose 2 f66 | 0.69 0.61 0.76 0.55 0.62
+0.543 (max 0.698) sweep 2 f79 ~ wings sweep f61 | 0.70 0.59 0.69 0.55 0.54
+0.543 (max 0.612) slam f55 ~ foreclose 2 f66 | 0.61 0.57 0.61 0.54 0.55
+0.542 (max 0.697) sweep 2 f79 ~ hook f43 | 0.70 0.55 0.70 0.60 0.54
+0.542 (max 0.717) coins f49 ~ ledger f56 | 0.72 0.66 0.59 0.56 0.54
+0.542 (max 0.668) tithe/collat f45 ~ bankrupt crush f222 | 0.67 0.64 0.56 0.55 0.54
+0.541 (max 0.657) wings sweep f61 ~ wings aloft f112 | 0.63 0.56 0.66 0.54 0.60
+0.541 (max 0.623) tithe/collat f45 ~ wings dive f147 | 0.62 0.57 0.57 0.54 0.55
+0.541 (max 0.728) garnish f43 ~ bankrupt stamp f53 | 0.73 0.58 0.72 0.62 0.54
+0.541 (max 0.700) twin pans 2 f69 ~ audit f65 | 0.70 0.56 0.66 0.60 0.54
+0.541 (max 0.663) wings aloft f112 ~ bankrupt hold f126 | 0.66 0.57 0.61 0.54 0.61
+0.541 (max 0.676) tithe/collat f45 ~ bankrupt stamp f53 | 0.67 0.68 0.57 0.54 0.55
+0.540 (max 0.649) wings aloft f112 ~ bankrupt stamp f53 | 0.65 0.59 0.58 0.54 0.63
+0.540 (max 0.687) foreclose 1 f36 ~ wings aloft f112 | 0.65 0.62 0.69 0.54 0.66
+0.540 (max 0.760) coins f49 ~ twin pans 1 f40 | 0.76 0.65 0.60 0.54 0.58
+0.538 (max 0.644) sweep 2 f79 ~ slam f55 | 0.64 0.54 0.62 0.54 0.56
+0.538 (max 0.607) twin pans 1 f40 ~ wings aloft f112 | 0.61 0.54 0.55 0.55 0.56
+0.538 (max 0.670) sweep 2 f79 ~ wings aloft f112 | 0.67 0.60 0.59 0.54 0.61
+0.538 (max 0.648) wings aloft f112 ~ bankrupt crush f222 | 0.65 0.57 0.59 0.54 0.61
+0.537 (max 0.750) hit react f8 ~ sweep 2 f79 | 0.75 0.58 0.67 0.54 0.58
+0.536 (max 0.639) tithe/collat f45 ~ audit f65 | 0.64 0.55 0.62 0.54 0.54
+0.536 (max 0.755) sweep 1 f43 ~ coins f49 | 0.76 0.65 0.60 0.54 0.58
+0.536 (max 0.645) idle ~ judgement f81 | 0.63 0.59 0.64 0.54 0.62
+0.533 (max 0.657) hook f43 ~ tithe/collat f45 | 0.66 0.59 0.61 0.54 0.53
+0.533 (max 0.662) tithe/collat f45 ~ garnish f43 | 0.66 0.59 0.61 0.54 0.53
+0.533 (max 0.707) ledger f56 ~ garnish f43 | 0.71 0.60 0.60 0.56 0.53
+0.533 (max 0.648) slam f55 ~ wings sweep f61 | 0.58 0.56 0.65 0.53 0.56
+0.532 (max 0.642) tithe/collat f45 ~ bankrupt hold f126 | 0.64 0.64 0.56 0.54 0.53
+0.532 (max 0.714) sweep 2 f79 ~ garnish f43 | 0.71 0.55 0.69 0.59 0.53
+0.531 (max 0.718) hit react f8 ~ wings aloft f112 | 0.69 0.60 0.72 0.53 0.67
+0.531 (max 0.660) toll f27 ~ wings aloft f112 | 0.66 0.60 0.64 0.53 0.65
+0.531 (max 0.721) hook f43 ~ bankrupt stamp f53 | 0.72 0.58 0.72 0.62 0.53
+0.531 (max 0.722) hit react f8 ~ twin pans 2 f69 | 0.72 0.58 0.67 0.53 0.57
+0.531 (max 0.641) tithe/collat f45 ~ foreclose 2 f66 | 0.64 0.63 0.57 0.53 0.54
+0.530 (max 0.592) slam f55 ~ bankrupt hold f126 | 0.59 0.53 0.56 0.54 0.55
+0.530 (max 0.641) tithe/collat f45 ~ twin pans 3 f98 | 0.64 0.53 0.60 0.56 0.53
+0.529 (max 0.718) wings dive f147 ~ bankrupt stamp f53 | 0.69 0.56 0.72 0.61 0.53
+0.529 (max 0.665) hit react f8 ~ wings sweep f61 | 0.67 0.59 0.67 0.53 0.62
+0.529 (max 0.680) ledger f56 ~ wings sweep f61 | 0.68 0.64 0.58 0.53 0.53
+0.528 (max 0.697) ledger f56 ~ wings dive f147 | 0.70 0.58 0.60 0.57 0.53
+0.528 (max 0.626) foreclose 2 f66 ~ wings aloft f112 | 0.62 0.57 0.57 0.53 0.63
+0.527 (max 0.616) judgement f81 ~ twin pans 1 f40 | 0.62 0.53 0.61 0.56 0.58
+0.527 (max 0.670) hit react f8 ~ interest f72 | 0.67 0.55 0.58 0.53 0.59
+0.527 (max 0.619) slam f55 ~ twin pans 2 f69 | 0.61 0.54 0.62 0.53 0.57
+0.526 (max 0.699) wings dive f147 ~ bankrupt hold f126 | 0.70 0.56 0.70 0.61 0.53
+0.526 (max 0.734) garnish f43 ~ bankrupt crush f222 | 0.73 0.59 0.71 0.63 0.53
+0.525 (max 0.696) hook f43 ~ ledger f56 | 0.70 0.60 0.60 0.56 0.53
+0.525 (max 0.727) garnish f43 ~ bankrupt hold f126 | 0.73 0.58 0.70 0.61 0.53
+0.524 (max 0.632) interest f72 ~ toll f27 | 0.63 0.55 0.59 0.52 0.60
+0.524 (max 0.668) idle ~ wings dive f147 | 0.67 0.53 0.65 0.61 0.52
+0.524 (max 0.640) idle ~ garnish f43 | 0.64 0.55 0.63 0.59 0.52
+0.524 (max 0.619) sweep 1 f43 ~ judgement f81 | 0.62 0.52 0.61 0.55 0.57
+0.523 (max 0.651) tithe/collat f45 ~ toll f27 | 0.65 0.63 0.55 0.55 0.52
+0.522 (max 0.737) foreclose 1 f36 ~ wings dive f147 | 0.74 0.52 0.67 0.61 0.52
+0.521 (max 0.723) hook f43 ~ bankrupt hold f126 | 0.72 0.58 0.70 0.62 0.52
+0.521 (max 0.678) idle ~ interest f72 | 0.62 0.52 0.64 0.58 0.68
+0.519 (max 0.746) foreclose 1 f36 ~ garnish f43 | 0.75 0.53 0.67 0.60 0.52
+0.518 (max 0.731) hook f43 ~ foreclose 2 f66 | 0.68 0.54 0.73 0.58 0.52
+0.518 (max 0.628) tithe/collat f45 ~ foreclose 1 f36 | 0.63 0.59 0.52 0.52 0.53
+0.517 (max 0.720) audit f65 ~ bankrupt stamp f53 | 0.72 0.54 0.68 0.61 0.52
+0.517 (max 0.706) sweep 2 f79 ~ audit f65 | 0.71 0.54 0.67 0.60 0.52
+0.516 (max 0.706) wings dive f147 ~ bankrupt crush f222 | 0.70 0.56 0.71 0.63 0.52
+0.516 (max 0.725) hook f43 ~ bankrupt crush f222 | 0.73 0.58 0.71 0.63 0.52
+0.516 (max 0.718) hook f43 ~ foreclose 1 f36 | 0.72 0.53 0.67 0.60 0.52
+0.516 (max 0.739) hit react f8 ~ wings dive f147 | 0.74 0.54 0.64 0.59 0.52
+0.515 (max 0.649) interest f72 ~ bankrupt hold f126 | 0.65 0.52 0.64 0.53 0.61
+0.515 (max 0.673) slam f55 ~ coins f49 | 0.67 0.60 0.61 0.57 0.52
+0.514 (max 0.730) garnish f43 ~ toll f27 | 0.73 0.55 0.69 0.62 0.51
+0.514 (max 0.689) hit react f8 ~ ledger f56 | 0.69 0.63 0.54 0.56 0.51
+0.514 (max 0.645) judgement f81 ~ bankrupt stamp f53 | 0.64 0.57 0.57 0.51 0.56
+0.513 (max 0.729) foreclose 2 f66 ~ garnish f43 | 0.70 0.54 0.73 0.58 0.51
+0.512 (max 0.645) tithe/collat f45 ~ wings sweep f61 | 0.64 0.62 0.52 0.51 0.52
+0.512 (max 0.648) judgement f81 ~ wings aloft f112 | 0.65 0.60 0.55 0.51 0.60
+0.512 (max 0.645) interest f72 ~ bankrupt stamp f53 | 0.64 0.51 0.62 0.53 0.62
+0.512 (max 0.641) judgement f81 ~ bankrupt hold f126 | 0.64 0.59 0.60 0.51 0.58
+0.511 (max 0.638) idle ~ hook f43 | 0.63 0.55 0.64 0.59 0.51
+0.511 (max 0.729) foreclose 2 f66 ~ wings dive f147 | 0.68 0.52 0.73 0.57 0.51
+0.511 (max 0.637) interest f72 ~ foreclose 2 f66 | 0.64 0.56 0.63 0.51 0.60
+0.510 (max 0.727) audit f65 ~ bankrupt hold f126 | 0.73 0.55 0.66 0.62 0.51
+0.510 (max 0.645) idle ~ audit f65 | 0.65 0.53 0.61 0.59 0.51
+0.509 (max 0.712) toll f27 ~ wings dive f147 | 0.71 0.54 0.69 0.61 0.51
+0.509 (max 0.681) idle ~ sweep 2 f79 | 0.68 0.57 0.66 0.51 0.58
+0.509 (max 0.689) ledger f56 ~ audit f65 | 0.69 0.56 0.57 0.56 0.51
+0.509 (max 0.663) twin pans 3 f98 ~ bankrupt stamp f53 | 0.66 0.52 0.65 0.60 0.51
+0.508 (max 0.717) hook f43 ~ toll f27 | 0.72 0.56 0.69 0.62 0.51
+0.507 (max 0.679) idle ~ twin pans 2 f69 | 0.68 0.57 0.67 0.51 0.59
+0.507 (max 0.720) hit react f8 ~ hook f43 | 0.72 0.56 0.63 0.57 0.51
+0.506 (max 0.723) audit f65 ~ bankrupt crush f222 | 0.72 0.55 0.67 0.62 0.51
+0.506 (max 0.742) hit react f8 ~ garnish f43 | 0.74 0.56 0.63 0.57 0.51
+0.505 (max 0.632) slam f55 ~ wings dive f147 | 0.62 0.51 0.63 0.55 0.51
+0.505 (max 0.610) sweep 1 f43 ~ slam f55 | 0.61 0.60 0.56 0.54 0.51
+0.505 (max 0.614) interest f72 ~ wings aloft f112 | 0.61 0.51 0.50 0.52 0.57
+0.503 (max 0.602) idle ~ tithe/collat f45 | 0.57 0.60 0.51 0.52 0.50
+0.503 (max 0.608) slam f55 ~ twin pans 1 f40 | 0.61 0.60 0.56 0.54 0.50
+0.503 (max 0.651) interest f72 ~ bankrupt crush f222 | 0.65 0.50 0.62 0.51 0.60
+0.503 (max 0.727) foreclose 1 f36 ~ audit f65 | 0.73 0.51 0.65 0.60 0.50
+0.503 (max 0.672) ledger f56 ~ twin pans 2 f69 | 0.67 0.58 0.60 0.50 0.54
+0.503 (max 0.695) sweep 2 f79 ~ ledger f56 | 0.69 0.59 0.60 0.50 0.54
+0.502 (max 0.628) slam f55 ~ hook f43 | 0.60 0.52 0.63 0.55 0.50
+0.502 (max 0.650) ledger f56 ~ twin pans 3 f98 | 0.65 0.55 0.54 0.56 0.50
+0.500 (max 0.628) judgement f81 ~ bankrupt crush f222 | 0.63 0.56 0.57 0.50 0.54
+0.499 (max 0.663) twin pans 3 f98 ~ bankrupt crush f222 | 0.66 0.52 0.64 0.60 0.50
+0.498 (max 0.622) twin pans 2 f69 ~ twin pans 3 f98 | 0.62 0.50 0.62 0.55 0.53
+0.498 (max 0.723) audit f65 ~ toll f27 | 0.72 0.52 0.66 0.61 0.50
+0.497 (max 0.630) hit react f8 ~ tithe/collat f45 | 0.63 0.61 0.50 0.50 0.50
+0.496 (max 0.612) judgement f81 ~ foreclose 2 f66 | 0.61 0.56 0.56 0.50 0.56
+0.495 (max 0.604) slam f55 ~ ledger f56 | 0.60 0.58 0.50 0.59 0.54
+0.495 (max 0.599) interest f72 ~ ledger f56 | 0.60 0.54 0.49 0.50 0.55
+0.494 (max 0.697) foreclose 2 f66 ~ audit f65 | 0.68 0.51 0.70 0.58 0.49
+0.493 (max 0.569) idle ~ slam f55 | 0.54 0.49 0.55 0.53 0.57
+0.493 (max 0.660) twin pans 3 f98 ~ bankrupt hold f126 | 0.66 0.51 0.63 0.59 0.49
+0.491 (max 0.728) hit react f8 ~ audit f65 | 0.73 0.53 0.61 0.57 0.49
+0.490 (max 0.646) sweep 2 f79 ~ twin pans 3 f98 | 0.65 0.49 0.63 0.56 0.52
+0.489 (max 0.580) idle ~ twin pans 3 f98 | 0.58 0.49 0.57 0.58 0.49
+0.488 (max 0.606) slam f55 ~ twin pans 3 f98 | 0.61 0.53 0.60 0.57 0.49
+0.486 (max 0.642) slam f55 ~ audit f65 | 0.61 0.51 0.64 0.55 0.49
+0.485 (max 0.575) slam f55 ~ wings aloft f112 | 0.51 0.49 0.55 0.49 0.58
+0.485 (max 0.662) twin pans 3 f98 ~ foreclose 2 f66 | 0.65 0.49 0.66 0.56 0.48
+0.485 (max 0.686) coins f49 ~ tithe/collat f45 | 0.69 0.64 0.54 0.48 0.54
+0.485 (max 0.593) wings aloft f112 ~ wings dive f147 | 0.59 0.48 0.56 0.54 0.52
+0.484 (max 0.669) twin pans 3 f98 ~ toll f27 | 0.67 0.50 0.63 0.60 0.48
+0.484 (max 0.639) slam f55 ~ garnish f43 | 0.62 0.52 0.64 0.55 0.48
+0.483 (max 0.587) slam f55 ~ tithe/collat f45 | 0.57 0.59 0.48 0.57 0.50
+0.483 (max 0.677) hit react f8 ~ twin pans 3 f98 | 0.68 0.50 0.59 0.55 0.48
+0.481 (max 0.565) ledger f56 ~ wings aloft f112 | 0.56 0.53 0.50 0.48 0.53
+0.479 (max 0.680) twin pans 3 f98 ~ foreclose 1 f36 | 0.68 0.48 0.62 0.58 0.48
+0.477 (max 0.623) sweep 1 f43 ~ interest f72 | 0.62 0.48 0.62 0.50 0.54
+0.476 (max 0.632) interest f72 ~ twin pans 1 f40 | 0.63 0.48 0.62 0.50 0.53
+0.476 (max 0.592) judgement f81 ~ tithe/collat f45 | 0.59 0.54 0.53 0.48 0.50
+0.475 (max 0.574) hook f43 ~ wings aloft f112 | 0.57 0.47 0.55 0.52 0.51
+0.473 (max 0.570) garnish f43 ~ wings aloft f112 | 0.57 0.47 0.54 0.51 0.51
+0.471 (max 0.611) judgement f81 ~ toll f27 | 0.61 0.57 0.55 0.47 0.57
+0.468 (max 0.570) audit f65 ~ wings aloft f112 | 0.57 0.47 0.52 0.51 0.50
+0.465 (max 0.584) interest f72 ~ tithe/collat f45 | 0.58 0.50 0.52 0.47 0.47
+0.464 (max 0.611) interest f72 ~ foreclose 1 f36 | 0.61 0.55 0.54 0.46 0.60
+0.460 (max 0.619) sweep 2 f79 ~ tithe/collat f45 | 0.62 0.54 0.51 0.46 0.49
+0.456 (max 0.562) judgement f81 ~ wings sweep f61 | 0.56 0.46 0.51 0.48 0.50
+0.455 (max 0.624) tithe/collat f45 ~ twin pans 2 f69 | 0.62 0.54 0.52 0.45 0.51
+0.455 (max 0.623) hit react f8 ~ judgement f81 | 0.62 0.59 0.54 0.45 0.55
+0.447 (max 0.616) coins f49 ~ wings aloft f112 | 0.62 0.51 0.52 0.45 0.55
+0.443 (max 0.549) tithe/collat f45 ~ wings aloft f112 | 0.55 0.54 0.44 0.49 0.52
+0.442 (max 0.558) slam f55 ~ interest f72 | 0.49 0.44 0.45 0.47 0.56
+0.440 (max 0.610) coins f49 ~ interest f72 | 0.61 0.47 0.53 0.44 0.50
+0.436 (max 0.590) coins f49 ~ judgement f81 | 0.59 0.51 0.49 0.44 0.48
+0.436 (max 0.548) judgement f81 ~ garnish f43 | 0.54 0.44 0.55 0.48 0.47
+0.434 (max 0.584) judgement f81 ~ ledger f56 | 0.58 0.57 0.50 0.43 0.52
+0.434 (max 0.554) hook f43 ~ judgement f81 | 0.54 0.43 0.55 0.48 0.48
+0.434 (max 0.601) sweep 2 f79 ~ interest f72 | 0.60 0.49 0.55 0.43 0.54
+0.431 (max 0.590) interest f72 ~ twin pans 2 f69 | 0.59 0.49 0.53 0.43 0.54
+0.431 (max 0.535) judgement f81 ~ wings dive f147 | 0.52 0.43 0.53 0.48 0.48
+0.428 (max 0.518) twin pans 3 f98 ~ wings aloft f112 | 0.52 0.43 0.50 0.48 0.47
+0.424 (max 0.597) judgement f81 ~ foreclose 1 f36 | 0.57 0.54 0.53 0.42 0.60
+0.423 (max 0.574) interest f72 ~ wings sweep f61 | 0.57 0.42 0.53 0.45 0.51
+0.407 (max 0.557) judgement f81 ~ twin pans 2 f69 | 0.55 0.49 0.51 0.41 0.56
+0.407 (max 0.540) judgement f81 ~ audit f65 | 0.52 0.41 0.54 0.47 0.48
+0.405 (max 0.563) sweep 2 f79 ~ judgement f81 | 0.56 0.50 0.50 0.41 0.56
+0.397 (max 0.600) interest f72 ~ garnish f43 | 0.58 0.40 0.60 0.48 0.47
+0.395 (max 0.606) hook f43 ~ interest f72 | 0.57 0.40 0.61 0.48 0.47
+0.389 (max 0.584) interest f72 ~ wings dive f147 | 0.55 0.39 0.58 0.48 0.48
+0.388 (max 0.515) judgement f81 ~ twin pans 3 f98 | 0.51 0.39 0.52 0.47 0.47
+0.388 (max 0.532) slam f55 ~ judgement f81 | 0.47 0.45 0.43 0.39 0.53
+0.378 (max 0.585) interest f72 ~ audit f65 | 0.55 0.38 0.58 0.47 0.46
+0.369 (max 0.559) interest f72 ~ twin pans 3 f98 | 0.52 0.37 0.56 0.48 0.46
