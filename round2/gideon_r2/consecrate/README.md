@@ -1,0 +1,5 @@
+# Gideon round 2: Consecrate (gideon_mot s4, 2026-12-14)
+- consecrate_k28_vs_r2_z8.jpg: k28 (row above) vs the new clip c16 (row below), z8 floor 12 seed 52 (the refectory), facing / front-left / front-right; beats raise (k28 0.75 / new 0.82), drive 1.00, kneel 1.40, rise 2.00.
+  New: two-hand raise to a chamber beside his head on his right, drive into a half kneel (right knee down, back straight, head up), blade vertical in the stone, rise.
+- raise_attempt_c15_not_adopted.jpg: the manager's hybrid (right hand lifts the sword straight up beside the right shoulder, left joins at the drive). Heroic at facing/FR 0.80-0.88, but at FL the hilt stands over his chin and at 1.00 the joined fists cross his face at all three cameras -> not installed (game branch tripo-rigs-gideon-motion keeps the c12 raise, now c16 with the kneel cape fix).
+- holy_ground_it4_*.jpg: Consecrate's holy ground is now a cracked disc of heaved stone plates with molten amber gaps (no radial seams, no lightning). it4 facing = plates too dark/flat; it4b FL = plates too faint (thin amber net); it4c is in code (takes pending).
