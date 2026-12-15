@@ -1,10 +1,46 @@
-# Olivier r2 READY (fix round, session 12)
+# Olivier r2 READY (fix round 2, session 13)
 
-Olivier round 2 (worker olivier_r2, sessions 1-12, 2026-12-14/15). Game branch `tripo-rigs-olivier-r2` @ a8eb8d8f (worktree
-DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in session 12). Design: handoff/olivier_r2_20261214.md (section 9 = the session log,
-"Session 12" = this fix round). NOT merged into tripo-rigs (merge on AMSA's yes).
+Olivier round 2 (worker olivier_r2, sessions 1-13, 2026-12-14/15). Game branch `tripo-rigs-olivier-r2` @ 2cb591dd (worktree
+DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in sessions 12-13). Design: handoff/olivier_r2_20261214.md (section 9 = the session
+log, "Session 13" = this fix round). NOT merged into tripo-rigs (merge on AMSA's yes).
 
-## Session 12 fixes (the coordinator's contact-sheet check)
+## Session 13 fixes (the final independent check: FIX, 3 HIGH)
+Takes p11 (normal) / p10 (cursed), z8, floor 12, seed 52, the refectory. Every still I looked at is in `look/` (names below).
+1. **HIGH 1, the cream ring round his torso** (toll clip 3.9-4.2 s, showcase 44.6 s). Source: not the toll. The staged hero blow
+   after the toll threw him into the wall and the stock WALL SLAM look drew `Effects.ring` (an additive, emissive cream torus at the
+   contact, chest height) plus pale sparks. Now `Enemy._slammed_fx` (a new virtual, the stock look by default) is his own
+   `OlivierKitFx.slam_look`: dark dust, dark debris, a few minted coins knocked loose, the stock sound/shake/hit-stop; no ring,
+   nothing pale, no light. The same for every add of his fight. The stock stagger/Break ring was already his own (s4); the Edict
+   ring skips Guardians. Re-checked in the new cut: `look/sheet_flagged_clips.jpg` (toll clip 3.9 / 4.05 / 4.2 s), `look/sheet_showcase_44.jpg` (showcase 43.6-46.1 s): no ring.
+2. **HIGH 2, the white hit look on his adds** (showcase 78.2-78.4 s and audit 0.2-0.45 s: glowing white floor ring, white starburst;
+   showcase 133.3-133.5 s: a collector flashing solid white). Every add his fight spawns (beggar souls, debt collectors, Miser/Waster
+   pushers) and every hittable object (weights, Tithe Vaults) has `own_hit_look` = `OlivierKitFx.add_hit_look`: ash (beggars) or brass
+   dust (the rest) and, on heavy blows and crits, minted coins knocked loose; no light, no starburst, no floor ring. The adds' models
+   answer every body flash with `OlivierKitFx.add_flash` (a short shaded darkening, never a fill). olivier_noglow now covers light /
+   heavy / crit / killing blows on each add type, the weight and the vault, plus his and an add's wall slam. The "pale fan" was
+   the hero's own pale-steel sword ribbon: in his fight a plain blade's ribbon is dark old gold (`WeaponTrail.fight_steel`, set
+   by him, cleared when he leaves; element gems keep their colour). Re-checked: `look/sheet_flagged_clips.jpg` + `look/zoom_audit_0.3s.jpg` (audit clip 0.2 / 0.3 / 0.45 s), `look/sheet_showcase_78.jpg` (77.4-78.8 s), `look/sheet_showcase_133.jpg` (132.6-134.3 s): no white ring, no starburst, no white body flash; a dark ribbon and coins.
+3. **HIGH 3, Foreclosure** (mustard sticker squares, party-hat cones). The warning plate is four bevelled hammered plates of the
+   Bankrupt floor (the same mesh and the lit tarnished-gold metal material: hammered normal, umber tarnish) over a dark old-gold
+   underlay, so the seams are dark; no raised border. The spikes are 7-9 FACETED tarnished-brass pikes (five-sided collar, waisted
+   shaft, hard point, flat-shaded, darker at the foot and the point), one in three flattened into a quill nib, heights 0.55-1.4 m,
+   each leaning 0.08-0.4 rad its own way; the plates heave and the floor round the square cracks (char cracks running out, heaved
+   stone chips at the rim). No green, no emission. Re-checked: `look/foreclosure_clip_2.0s.jpg`, `look/foreclosure_clip_3.0s.jpg`, `look/sheet_fixes_clips.jpg`, `look/v13a_foreclosure_crops.jpg`.
+4. **MED 4, adds at z8**: beggar souls are a warm mid ash-grey (never pale), kneel after a short walk (the PickUp clip held low, the
+   hand out) with a tarnished-brass alms cup in the hand; collectors are dark umber (not black) with a tarnished-brass mask and a
+   brass lantern (amber glass, lit, no emission) in the off hand, a warmer sack. Re-checked: `look/sheet_showcase_78.jpg` (grey beggar souls), `look/p9_collectors_crop.jpg` (collectors: see LOWs).
+5. **MED 5, Garnishment**: every drain tick three minted brass coins ride each chain up from the clamp into his pan (with the gem). Re-checked: `look/garnishment_clip_2.5s.jpg`, `look/garnishment_clip_4.0s.jpg`, `look/p9_garnish_coins_crop.jpg`.
+6. **MED 6, Collateral**: no ink lane (neither the warning lane nor the ruled floor script; the Tithe keeps them). Re-checked: `look/collateral_clip_0.4s.jpg`, `look/collateral_clip_1.2s.jpg`.
+7. **MED 7, Bankrupt weight**: the dark tarnished brass of the weight drums (old-gold bands, dark verdigris streaks), and it drops in
+   on its chains from 0.9 m above its hang, the chains paying out, and jolts to a stop (no scale pop). Re-checked: `look/v13a_bankrupt_weight_drop.jpg` (the drop, frame by frame, quick take v13a, same code).
+8. **Twin Pans warnings** (the stock red translucent wedges on hits 2 and 3): each wedge is his own ledger cone warning
+   (`OlivierKitFx.warn_cone`: old-gold rails along the edges and the far arc, a dark umber-ink fan ruled out to the arc). Re-checked: `look/twinpans_clip_0.9s.jpg`, `look/twinpans_clip_1.6s.jpg`.
+9. **Stock white/pale scan** of his fight: hero blows on his objects (weights, vaults: done above), adds' deaths (stock blood pool and
+   dark red chips, no light), his death (dark brass, s11), slams (done above), pickups (none pale). The hero's swing ribbon: dark old
+   gold in his fight (above). Left (not his): the hero's red hit flash, hero skill/status tints (a magenta status tint on him
+   at showcase ~133 s is the hero's skill), damage numbers.
+
+## Session 12 fixes (kept)
 1. **HIGH, seals** (flat saturated orange-red discs with a gold cross and a ring of dots): every seal (phase change Hp 0.6 / 0.3,
    Foreclosure, Slam, Twin Pans hit 3, Judgement / Interest weights, Wings dive, Bankrupt, Scales, Break) is now a real 3D lump of
    thick DARK OXBLOOD wax: a stamped face, a raised rim, a rounded shoulder, an uneven edge running out in 3-5 drips with beads.
@@ -31,15 +67,13 @@ DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in session 12). Design: hando
    silhouette page and IoU table are the session-11 ones (still valid).
 
 ## What is here
-- `clips/olivier_<attack>_z8.mp4`: one clip per attack / mechanic / phase change at z8 (floor 12, seed 52, the refectory; take p7, session 12),
-  `clips/olivier_cursed_*_z8.mp4`: the cursed altar rematch form (take p8).
+- `clips/olivier_<attack>_z8.mp4`: one clip per attack / mechanic / phase change at z8 (floor 12, seed 52, the refectory; take p11, session 13),
+  `clips/olivier_cursed_*_z8.mp4`: the cursed altar rematch form (take p10).
 - `olivier_showcase.mp4` (the whole fight P1 -> P3 -> death, then the cursed form), `olivier_showcase_contact.jpg`
   (showcase_contact.py from DoH_rigs_gm, --events this worktree's data/guardian_events), `olivier_phone.mp4` (every segment, 960x540).
-- `olivier_silhouettes.jpg` + `olivier_siliou.txt`: every attack clip at its key frame(s), flat silhouettes at the game pitch from
-  yaw 0/45/-45/90/-90 + textured; pair IoU.
-- `s12_look/`: the stills I viewed for the session 12 fixes (z8, floor 12, seed 52, refectory).
-- `review/`: the fresh reviewer's review_round1.md + its key frames, and the frames after the fixes (fixed_*.jpg, from p5).
-- `bankrupt_look/`: l4 = rejected (doomed floor read as lava), l6 = front, l7 = front-left (accepted).
+- `olivier_silhouettes.jpg` + `olivier_siliou.txt`: every attack clip at its key frame(s); clips unchanged (k59c), still valid.
+- `look/`: the stills I viewed for the session 13 fixes (z8, floor 12, seed 52, refectory); `s12_look/`: session 12's.
+- `review/`, `bankrupt_look/`: as before.
 - `peaks.txt`: true peak of every file (all <= -1.6 dBTP; limiter target -1.6).
 
 ## Attacks: switch per phase and mode (data/test_mobs/olivier.json `kit.attacks`; "on": false = off everywhere)
@@ -110,6 +144,8 @@ crush 0.896 (same clip, same move twice by design), hook ~ garnish 0.841; every 
 - scripts/world/character_model.gd: `own_flash` (Callable: a Guardian's own hit flash instead of the white overlay) and `hold_at(frac)`.
 - scripts/combat/combat.gd: `hit_look` asks `enemy.own_hit_look(world, at, push, crit, heavy)` first (Olivier: coins + brass dust, no light/ring).
 - scripts/enemies/enemy.gd: `_break_look` / `_break_embers` split out so a Guardian can own its Break look.
+- scripts/enemies/enemy.gd (s13): `_slammed_fx(world, at, n, k, wall)`, the wall/mob slam look as a virtual (stock by default).
+- scripts/combat/weapon_trail.gd (s13): `static var fight_steel` (alpha 0 = none): a fight's own colour for a plain blade's ribbon.
 - scripts/main.gd: StoryTally reset/save/load; guardian_fight staging moves `hp=`, `ol_weight`, `ol_collateral`, `ol_gem`, `ol_strikes`
   (--strikes, --strike_crit, --strike_dmg, --strike_break), `ol_crystals=N`, `ol_bk_throw` (--throw_at, --throws), `ol_vault`, `ol_cursed`.
 - scripts/meta/story_tally.gd (new, class_name StoryTally), scripts/ui/dev_console.gd (`tally`).
@@ -117,6 +153,9 @@ crush 0.896 (same clip, same move twice by design), hook ~ garnish 0.841; every 
   tools/derive_guardian_foley.py, tools/sound_prompts.json, assets/audio/ol_*.wav, tools/voice/raw/voice_olivier_shout_*.mp3.
 - player_stats.gd is NOT touched.
 - Gideon (DoH_rigs_gm) has the same white hit flash / crit light / stock Break as Olivier had: the generic hooks above fix it there too.
+
+## Tests
+At 2cb591dd: the gate groups + combat_fx + every Olivier group: ALL TESTS PASSED, 852 ok, 0 SCRIPT ERROR.
 
 ## Open LOWs
 - Sweep beat 1 and Twin Pans beat 1 share a key pose (IoU 0.948); the wakes now differ in colour only slightly. Twin Pans separates
@@ -130,7 +169,10 @@ crush 0.896 (same clip, same move twice by design), hook ~ garnish 0.841; every 
 - The Wings' shed feathers lie flat like leaves. A few verdigris coins read yellow-green in the Slam / coin spills.
 - Judgement's ink lane runs through the dining table (props are not masked).
 - Hook 1.2 s: seen edge-on, the halo seems to sit into the crown (close crop only).
-- Not his: the hero's stock sword trail in Audit (staged strikes); stock white hit sparks on an add the hero hits; the adds are
-  still the stand-in KayKit bodies (re-dressed) until AMSA's Tripo models exist.
+- Collectors at z8 still read mostly as dark hooded figures from the default camera (the lantern / mask are small, partly
+  hidden by the hood); beggars read as warm grey kneeling figures. The adds are still the stand-in KayKit bodies (re-dressed)
+  until AMSA's Tripo models exist.
+- Garnishment's riding coins are small at z8 (visible on the chains, not bold).
+- Not his: the hero's red hit flash and hero skill / status tints.
 - The per-attack takes ran with the Weights mechanic off (see Mechanics); the weights and pushers are in the cursed take.
   The wings own_forearm prop crossings (322) are the accepted class.
