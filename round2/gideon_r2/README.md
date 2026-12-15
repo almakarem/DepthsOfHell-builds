@@ -1,4 +1,35 @@
-# Gideon r2 READY (session 13 finish, on top of the s12 fix round)
+# Gideon r2 READY (session 14: the Final Judgement as the signature wipe + Sun Brand colours)
+
+Game branch `tripo-rigs-gideon-motion` (worktree DoH_rigs_gm), clips `gideon_clips.glb` = r12 m2 (UNCHANGED). Showcase = the s13
+take `s13_show2` with its Sun Brand unit and its Final Judgement unit (each from the regroup cut before it to the next regroup cut,
+same lengths) replaced by the same units of the s14 take `s14_fj4` (z8, floor 12, seed 52, the refectory, HUD on, P2 staged before
+the cut, horns out, P3 at the oath; the boss bar matches at every seam). Phone, contact sheet, clips and strips re-cut from that
+spliced take. Design + log: handoff/gideon_r2_20261214.md §9 session 14.
+
+## Session 14: the Final Judgement (showcase 62.5-74.3 s; stills in `s14_look/`)
+| # | change | where to look | seen |
+|---|---|---|---|
+| 1 | He stays KNELT behind the planted shield for the whole count. (The plant clip was held at its very end, ran out and was re-held from its start every 1.5 s: he re-planted the shield all through the s12/s13 count.) | 65-72 | half kneel behind the shield, sword raised, through 8..1 and the fall |
+| 2 | The hero is staged BESIDE the shadow first (walks to the lit floor at its side, the camera side), then steps INTO it at ~3 (takes only: GIDEON_STAGE `beside~1.0,step~5.0`, a real run via Player.stage_walk) | 65.1, 66.6, 68.1 (`look_fj_pre0.jpg`) | the dark tapering shadow from the shield foot on lit floor, the hero standing next to it, then in it |
+| 3 | 8 tall soft god-ray beams of amber-gold sunlight from above (9 m, soft silhouette, no caps, drifting streaks, dust motes), leaning away from the camera, sweeping slowly round and in toward him; each LIGHTS the floor it touches (a lit pool + a narrow downward SpotLight3D, no shadows); a sun pool on the floor round the planted shield with its shadow cut out of it, so the wedge reads as the shield's shadow; the room dims only a little (exposure x0.68, was x0.40) | 65-72 | the wedge is the only dark shape on a warm lit floor |
+| 4 | At 0 THE SUN FALLS: the whole field floods golden-amber (the stone itself lit, heat shimmer read back from the screen), dust thrown up across the field, scorch spreading over every tile outside the shadow (ember lips, then char), a hard camera shake (0.75 + 0.4); the beams are swallowed by the light; the wedge stays dark and clean; ~1.4 s later it all fades back, the scorch last | 72.3-73.8 (`look_fj_fall.jpg`) | reads as the sun falling on the room, the hero untouched in the shadow |
+| 5 | Light on the world, never on a body: no emission, no tint, no outline on any character; a beam whose light or rising column would fall on him or the hero dims out | all | bodies keep their own colours |
+
+## Session 14: Sun Brand (showcase 54.8-56.8 s; `s14_look/look_sunbrand.jpg`)
+The rays and flame ridges are old gold at the heart, an amber body and a BROAD dark char margin and charred tips (own shader,
+SB_GOLD 0.64/0.42/0.13, SB_AMBER 0.48/0.21/0.045, SB_CHAR 0.13/0.065/0.03), no longer a bright yellow streak.
+
+Peaks <= -1.8 dBTP (`peaks.txt`). Tests `--only=gideon` (final commit): see §9 session 14 (0 script/compile errors, ALL TESTS PASSED).
+
+## LOWs (s14)
+- The splice seams are camera cuts (regroups); the Sickness counter in the HUD corner jumps at them (9 -> 2 at 54.9, 10 -> 3 at
+  64.5), and the post-fall scorch is still fading at the cut to the Judgement (76.3).
+- At 0 the red floor tiles read deep orange under the wash (golden on the pale tiles).
+- Sun Brand flame tongues are a little see-through where they cross the struck hero.
+
+
+---
+## Earlier: the s13 README (its times still hold: the spliced units keep their lengths)
 
 Game branch `tripo-rigs-gideon-motion` (worktree DoH_rigs_gm), clips `gideon_clips.glb` = r12 m2 (UNCHANGED this session: no clip
 edits). Showcase = ONE take `s13_show2` (z8, floor 12, seed 52, the refectory, HUD on). Design + log: handoff/gideon_r2_20261214.md
