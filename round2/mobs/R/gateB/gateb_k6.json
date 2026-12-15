@@ -1,0 +1,1018 @@
+{
+ "Hold": {
+  "frames": 301,
+  "worst": {
+   "shoulder_raise.l": [
+    30.9,
+    187
+   ],
+   "shoulder_back.l": [
+    0.0,
+    0
+   ],
+   "elbow.l": [
+    75.5,
+    187
+   ],
+   "wrist.l": [
+    2.3,
+    36
+   ],
+   "forearm_roll.l": [
+    4.6,
+    58
+   ],
+   "hip_forward.l": [
+    11.4,
+    42
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    1.2,
+    222
+   ],
+   "knee.l": [
+    23.7,
+    36
+   ],
+   "shin_back.l": [
+    13.5,
+    192
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    29.9,
+    160
+   ],
+   "shoulder_back.r": [
+    0.0,
+    0
+   ],
+   "elbow.r": [
+    75.5,
+    296
+   ],
+   "wrist.r": [
+    2.2,
+    147
+   ],
+   "forearm_roll.r": [
+    4.6,
+    300
+   ],
+   "hip_forward.r": [
+    13.5,
+    184
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    1.3,
+    54
+   ],
+   "knee.r": [
+    23.8,
+    191
+   ],
+   "shin_back.r": [
+    11.7,
+    32
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    6.5,
+    78
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 6.0,
+   "side": 15.6,
+   "roll": 5.6
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.0526,
+    "contact_frames": 301,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.0526,
+    "contact_frames": 301,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   }
+  }
+ },
+ "Idle": {
+  "frames": 361,
+  "worst": {
+   "shoulder_raise.l": [
+    13.8,
+    51
+   ],
+   "shoulder_back.l": [
+    0.0,
+    0
+   ],
+   "wrist.l": [
+    6.3,
+    245
+   ],
+   "forearm_roll.l": [
+    0.0,
+    360
+   ],
+   "hip_forward.l": [
+    10.8,
+    25
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    2.5,
+    267
+   ],
+   "knee.l": [
+    22.5,
+    152
+   ],
+   "shin_back.l": [
+    12.9,
+    271
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    13.9,
+    265
+   ],
+   "shoulder_back.r": [
+    0.0,
+    0
+   ],
+   "wrist.r": [
+    6.2,
+    96
+   ],
+   "forearm_roll.r": [
+    0.0,
+    360
+   ],
+   "hip_forward.r": [
+    12.8,
+    27
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    2.4,
+    84
+   ],
+   "knee.r": [
+    22.7,
+    151
+   ],
+   "shin_back.r": [
+    11.1,
+    152
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    12.0,
+    229
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 6.1,
+   "side": 8.9,
+   "roll": 1.4
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.0513,
+    "contact_frames": 308,
+    "ground_speed": 0.0,
+    "slide_spread": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.0513,
+    "contact_frames": 308,
+    "ground_speed": 0.0,
+    "slide_spread": 0.0
+   }
+  }
+ },
+ "Idle_A": {
+  "frames": 205,
+  "worst": {
+   "shoulder_raise.l": [
+    68.5,
+    72
+   ],
+   "shoulder_back.l": [
+    12.9,
+    35
+   ],
+   "wrist.l": [
+    6.2,
+    29
+   ],
+   "forearm_roll.l": [
+    7.3,
+    46
+   ],
+   "hip_forward.l": [
+    7.8,
+    0
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    4.7,
+    44
+   ],
+   "knee.l": [
+    18.7,
+    0
+   ],
+   "shin_back.l": [
+    10.2,
+    0
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    12.0,
+    43
+   ],
+   "shoulder_back.r": [
+    0.0,
+    0
+   ],
+   "wrist.r": [
+    3.8,
+    204
+   ],
+   "forearm_roll.r": [
+    0.0,
+    204
+   ],
+   "hip_forward.r": [
+    11.0,
+    54
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    0.5,
+    0
+   ],
+   "knee.r": [
+    19.0,
+    53
+   ],
+   "shin_back.r": [
+    9.3,
+    0
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    7.2,
+    135
+   ],
+   "elbow.l": [
+    102.1,
+    51
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 6.6,
+   "side": 19.4,
+   "roll": 11.0
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 205,
+    "ground_speed": 0.0,
+    "slide_spread": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 205,
+    "ground_speed": 0.0,
+    "slide_spread": 0.0
+   }
+  }
+ },
+ "Idle_B": {
+  "frames": 241,
+  "worst": {
+   "shoulder_raise.l": [
+    11.6,
+    234
+   ],
+   "shoulder_back.l": [
+    0.0,
+    0
+   ],
+   "wrist.l": [
+    6.1,
+    100
+   ],
+   "forearm_roll.l": [
+    0.0,
+    240
+   ],
+   "hip_forward.l": [
+    7.8,
+    0
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    6.5,
+    100
+   ],
+   "knee.l": [
+    18.7,
+    0
+   ],
+   "shin_back.l": [
+    10.4,
+    64
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    24.0,
+    111
+   ],
+   "shoulder_back.r": [
+    12.7,
+    119
+   ],
+   "wrist.r": [
+    3.8,
+    240
+   ],
+   "forearm_roll.r": [
+    3.1,
+    123
+   ],
+   "hip_forward.r": [
+    11.3,
+    152
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    0.5,
+    0
+   ],
+   "knee.r": [
+    19.1,
+    68
+   ],
+   "shin_back.r": [
+    9.3,
+    0
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    31.9,
+    118
+   ],
+   "elbow.r": [
+    22.7,
+    112
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 6.0,
+   "side": 7.3,
+   "roll": 4.2
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 241,
+    "ground_speed": -0.0,
+    "slide_spread": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 241,
+    "ground_speed": 0.0,
+    "slide_spread": 0.0
+   }
+  }
+ },
+ "Run": {
+  "frames": 44,
+  "worst": {
+   "shoulder_raise.l": [
+    39.5,
+    21
+   ],
+   "shoulder_back.l": [
+    5.0,
+    0
+   ],
+   "elbow.l": [
+    29.6,
+    43
+   ],
+   "wrist.l": [
+    8.2,
+    34
+   ],
+   "forearm_roll.l": [
+    4.2,
+    0
+   ],
+   "hip_forward.l": [
+    33.8,
+    34
+   ],
+   "hip_back.l": [
+    12.6,
+    22
+   ],
+   "hip_out.l": [
+    4.3,
+    34
+   ],
+   "knee.l": [
+    52.2,
+    31
+   ],
+   "shin_back.l": [
+    37.3,
+    26
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    40.4,
+    43
+   ],
+   "shoulder_back.r": [
+    6.0,
+    22
+   ],
+   "wrist.r": [
+    8.4,
+    12
+   ],
+   "forearm_roll.r": [
+    4.2,
+    21
+   ],
+   "hip_forward.r": [
+    33.6,
+    18
+   ],
+   "hip_back.r": [
+    12.4,
+    1
+   ],
+   "hip_out.r": [
+    4.4,
+    12
+   ],
+   "knee.r": [
+    52.3,
+    10
+   ],
+   "shin_back.r": [
+    37.3,
+    5
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    2.7,
+    18
+   ],
+   "elbow.r": [
+    29.6,
+    22
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 11.3,
+   "side": 16.4,
+   "roll": 3.0
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.0386,
+    "contact_frames": 13,
+    "ground_speed": 1.932,
+    "slide_spread": 0.638
+   },
+   "r": {
+    "toe_floor_z": 0.0542,
+    "contact_frames": 16,
+    "ground_speed": 1.932,
+    "slide_spread": 0.698
+   }
+  }
+ },
+ "Talk_A": {
+  "frames": 217,
+  "worst": {
+   "shoulder_raise.l": [
+    20.2,
+    157
+   ],
+   "shoulder_back.l": [
+    0.0,
+    0
+   ],
+   "wrist.l": [
+    19.5,
+    76
+   ],
+   "forearm_roll.l": [
+    5.6,
+    76
+   ],
+   "hip_forward.l": [
+    7.8,
+    0
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    4.5,
+    216
+   ],
+   "knee.l": [
+    18.7,
+    0
+   ],
+   "shin_back.l": [
+    10.2,
+    0
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    37.0,
+    135
+   ],
+   "shoulder_back.r": [
+    7.3,
+    135
+   ],
+   "wrist.r": [
+    19.6,
+    135
+   ],
+   "forearm_roll.r": [
+    5.0,
+    172
+   ],
+   "hip_forward.r": [
+    11.0,
+    158
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    0.8,
+    39
+   ],
+   "knee.r": [
+    19.0,
+    21
+   ],
+   "shin_back.r": [
+    9.3,
+    0
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    3.8,
+    100
+   ],
+   "elbow.r": [
+    58.4,
+    41
+   ],
+   "elbow.l": [
+    37.8,
+    74
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 30.2,
+   "side": 20.4,
+   "roll": 3.6
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 217,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 217,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   }
+  }
+ },
+ "Talk_B": {
+  "frames": 229,
+  "worst": {
+   "shoulder_raise.l": [
+    41.2,
+    100
+   ],
+   "shoulder_back.l": [
+    10.5,
+    186
+   ],
+   "wrist.l": [
+    12.7,
+    17
+   ],
+   "forearm_roll.l": [
+    6.1,
+    102
+   ],
+   "hip_forward.l": [
+    7.8,
+    0
+   ],
+   "hip_back.l": [
+    0.0,
+    0
+   ],
+   "hip_out.l": [
+    4.9,
+    163
+   ],
+   "knee.l": [
+    18.7,
+    0
+   ],
+   "shin_back.l": [
+    10.2,
+    192
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    45.3,
+    122
+   ],
+   "shoulder_back.r": [
+    0.8,
+    55
+   ],
+   "wrist.r": [
+    20.1,
+    154
+   ],
+   "forearm_roll.r": [
+    4.2,
+    22
+   ],
+   "hip_forward.r": [
+    11.2,
+    107
+   ],
+   "hip_back.r": [
+    0.0,
+    0
+   ],
+   "hip_out.r": [
+    0.5,
+    0
+   ],
+   "knee.r": [
+    19.0,
+    83
+   ],
+   "shin_back.r": [
+    9.3,
+    0
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    14.6,
+    142
+   ],
+   "elbow.l": [
+    95.3,
+    150
+   ],
+   "elbow.r": [
+    65.2,
+    55
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 29.4,
+   "side": 19.7,
+   "roll": 4.8
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 229,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   },
+   "r": {
+    "toe_floor_z": 0.035,
+    "contact_frames": 229,
+    "max_slide_per_frame_cm": 0.0,
+    "total_slide_cm": 0.0
+   }
+  }
+ },
+ "Walk": {
+  "frames": 73,
+  "worst": {
+   "shoulder_raise.l": [
+    21.8,
+    35
+   ],
+   "shoulder_back.l": [
+    11.8,
+    71
+   ],
+   "wrist.l": [
+    3.9,
+    54
+   ],
+   "forearm_roll.l": [
+    0.0,
+    72
+   ],
+   "hip_forward.l": [
+    32.5,
+    65
+   ],
+   "hip_back.l": [
+    6.8,
+    47
+   ],
+   "hip_out.l": [
+    3.5,
+    59
+   ],
+   "knee.l": [
+    47.1,
+    59
+   ],
+   "shin_back.l": [
+    29.4,
+    53
+   ],
+   "arm_across.l": [
+    0.0,
+    0
+   ],
+   "arm_in.l": [
+    0.0,
+    0
+   ],
+   "shoulder_raise.r": [
+    22.7,
+    1
+   ],
+   "shoulder_back.r": [
+    12.8,
+    37
+   ],
+   "wrist.r": [
+    3.9,
+    18
+   ],
+   "forearm_roll.r": [
+    0.0,
+    72
+   ],
+   "hip_forward.r": [
+    32.5,
+    29
+   ],
+   "hip_back.r": [
+    6.8,
+    11
+   ],
+   "hip_out.r": [
+    3.5,
+    23
+   ],
+   "knee.r": [
+    47.1,
+    23
+   ],
+   "shin_back.r": [
+    29.4,
+    17
+   ],
+   "arm_across.r": [
+    0.0,
+    0
+   ],
+   "arm_in.r": [
+    0.0,
+    0
+   ],
+   "head_turn": [
+    2.2,
+    60
+   ]
+  },
+  "past_caps": {},
+  "roll_rule_fails": [],
+  "n_roll_fails": 0,
+  "roll_flips": [],
+  "wrist_max": {
+   "flex": 3.7,
+   "side": 8.0,
+   "roll": 1.3
+  },
+  "hand_snaps": [],
+  "n_hand_snaps": 0,
+  "feet": {
+   "l": {
+    "toe_floor_z": 0.039,
+    "contact_frames": 20,
+    "ground_speed": 0.688,
+    "slide_spread": 0.009
+   },
+   "r": {
+    "toe_floor_z": 0.0541,
+    "contact_frames": 26,
+    "ground_speed": 0.688,
+    "slide_spread": 0.068
+   }
+  }
+ }
+}
