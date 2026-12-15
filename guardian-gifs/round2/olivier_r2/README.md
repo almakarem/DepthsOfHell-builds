@@ -1,8 +1,35 @@
-# Olivier r2 READY (fix round 2, session 13)
+# Olivier r2 READY (fix round 2, sessions 13-14)
 
-Olivier round 2 (worker olivier_r2, sessions 1-13, 2026-12-14/15). Game branch `tripo-rigs-olivier-r2` @ 2cb591dd (worktree
-DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in sessions 12-13). Design: handoff/olivier_r2_20261214.md (section 9 = the session
-log, "Session 13" = this fix round). NOT merged into tripo-rigs (merge on AMSA's yes).
+Olivier round 2 (worker olivier_r2, sessions 1-14, 2026-12-14/15). Game branch `tripo-rigs-olivier-r2` @ 5cb3685a (worktree
+DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in sessions 12-14). Design: handoff/olivier_r2_20261214.md (section 9 = the session
+log, "Session 13" / "Session 14" = these fix rounds). NOT merged into tripo-rigs (merge on AMSA's yes).
+
+## Session 14 fixes (the three things left "not his" in session 13: they were on screen in his fight, so they are his now)
+Takes **p12** (normal, at fabb1d66; 5cb3685a only changes the cursed form's flash) / **p14** (cursed, 5cb3685a), z8, floor 12, seed 52, the refectory; package
+re-cut with `pk/cut2.sh p12 p14` (30 clips, peaks <= -1.6 dBTP). The session 13 cut is kept as pkg_s13 in the worker's scratch.
+Every still I looked at is in `look/s14_*` (names below).
+1. **The hero's red hurt flash** in his fight is now his dark look: `Olivier._hero_no_tint` puts `_hero_flash` on the hero's
+   `CharacterModel.own_flash` (the same hook as his own flash; Gideon s11 does the same) = a short shaded darkening plus brass dust
+   and ash, no red fill; undone in `_die` / `_exit_tree`. Re-checked: `look/s14_p12_foreclosure_0.9-2.5s.jpg`,
+   `look/s14_p12_foreclosure_hero_hit_1.85-2.25s.jpg` (the pikes hit the hero: dark, no red flash).
+2. **The pale pink fan** (showcase ~78 s) = the hero's reach arc (`Effects.slash_arc`, drawn ADDITIVE) plus his WeaponTrail
+   ribbon (also additive): added over the lit cream/red floor, even the dark old-gold ribbon of s13 read as a pale peach fan.
+   Now in a fight that sets `WeaponTrail.fight_steel`: `Effects.slash_arc(..., dark := true)` draws MIXED (alpha 0.4) in the fight
+   colour darkened (player.gd `dark_arc`), the ribbon draws mixed at 0.6 with a darker edge (weapon_trail.gd `_dark`), and an
+   element gem's colour sinks 60 % into the fight colour (`tint_for`). Re-checked: `look/s14_p12_strikes_0.0-0.7s.jpg`,
+   `look/s14_p12_strikes_0.75-1.5s.jpg`, `look/s14_p12_strikes_arc_1.14-1.26s.jpg` (the arc is a faint dark umber fan, its
+   pixels ~(118, 46, 22)), `look/s14_sheet_showcase_77.4-79.4s.jpg` (no pale fan).
+3. **The magenta at showcase ~133 s was NOT the hero's skill** (session 13's README said so: wrong). It was MiniBoss.become_cursed
+   on Olivier himself: the stock cursed look = a lasting purple tint with a magenta EMISSION on every surface plus magenta embers.
+   `Olivier.become_cursed` keeps the stock rules (hp, damage, speed, extra circles, quiet enrage) but its look is his: a lit shaded
+   multiply `CURSED_TINT` (0.62, 0.50, 0.46) on his body and robe cream, no emission, a slow drift of dark ash (`CursedAsh`), no embers.
+   Found by looking at the new cursed take p13: the hero's strikes turned his robe PALE again (each hit flash set the cream to
+   HIT_TINT 0.80, lighter than the cursed 0.62): `robe_tint` now multiplies the cream's resting tint (5cb3685a), re-taken as p14.
+   Re-checked: `look/s14_p13_cursed_strikes_pale_BEFORE_fix.jpg` (before), `look/s14_p14_cursed_strikes_0.2-1.2s.jpg` (after: dark
+   umber through every hit), `look/s14_p14_cursed_form_0.5-2.0s.jpg`, `look/s14_sheet_showcase_132.6-136.0s.jpg` (no magenta, no pale).
+4. Tests: olivier_noglow covers all three (the hero's flash in his fight is the dark one and is undone when he leaves; no additive
+   slash arc or ribbon while his fight colour is set; the cursed form: no emissive surface, darkened materials, dark ash only, the
+   cream darkened for good, and a hit flash never lightens it).
 
 ## Session 13 fixes (the final independent check: FIX, 3 HIGH)
 Takes p11 (normal) / p10 (cursed), z8, floor 12, seed 52, the refectory. Every still I looked at is in `look/` (names below).
@@ -37,8 +64,8 @@ Takes p11 (normal) / p10 (cursed), z8, floor 12, seed 52, the refectory. Every s
    (`OlivierKitFx.warn_cone`: old-gold rails along the edges and the far arc, a dark umber-ink fan ruled out to the arc). Re-checked: `look/twinpans_clip_0.9s.jpg`, `look/twinpans_clip_1.6s.jpg`.
 9. **Stock white/pale scan** of his fight: hero blows on his objects (weights, vaults: done above), adds' deaths (stock blood pool and
    dark red chips, no light), his death (dark brass, s11), slams (done above), pickups (none pale). The hero's swing ribbon: dark old
-   gold in his fight (above). Left (not his): the hero's red hit flash, hero skill/status tints (a magenta status tint on him
-   at showcase ~133 s is the hero's skill), damage numbers.
+   gold in his fight (above). Left at s13 (CORRECTED in s14): the hero's red hit flash (now his dark look) and "a magenta status
+   tint on him at showcase ~133 s is the hero's skill": WRONG, it was the stock cursed form on Olivier (fixed in s14, above).
 
 ## Session 12 fixes (kept)
 1. **HIGH, seals** (flat saturated orange-red discs with a gold cross and a ring of dots): every seal (phase change Hp 0.6 / 0.3,
@@ -146,16 +173,21 @@ crush 0.896 (same clip, same move twice by design), hook ~ garnish 0.841; every 
 - scripts/enemies/enemy.gd: `_break_look` / `_break_embers` split out so a Guardian can own its Break look.
 - scripts/enemies/enemy.gd (s13): `_slammed_fx(world, at, n, k, wall)`, the wall/mob slam look as a virtual (stock by default).
 - scripts/combat/weapon_trail.gd (s13): `static var fight_steel` (alpha 0 = none): a fight's own colour for a plain blade's ribbon.
+  (s14) a hero's ribbon draws MIXED (not additive, 0.6 alpha, darker edge) while `fight_steel` is set; `tint_for` sinks an element
+  colour 60 % into it.
+- scripts/combat/effects.gd (s14): `slash_arc(..., duration, dark := false)`: `dark` draws the arc mixed at 0.4 alpha (default unchanged).
+- scripts/player/player.gd (s14): `_resolve_hit` passes `dark_arc` (the reach arc in `fight_steel` darkened, mixed) while `fight_steel` is set.
 - scripts/main.gd: StoryTally reset/save/load; guardian_fight staging moves `hp=`, `ol_weight`, `ol_collateral`, `ol_gem`, `ol_strikes`
   (--strikes, --strike_crit, --strike_dmg, --strike_break), `ol_crystals=N`, `ol_bk_throw` (--throw_at, --throws), `ol_vault`, `ol_cursed`.
 - scripts/meta/story_tally.gd (new, class_name StoryTally), scripts/ui/dev_console.gd (`tally`).
-- tests/run_tests.gd (Olivier groups), tools/character_fit/{gmoves.py, gmoves_c1.py, pan_swing.py, prop_gate.py},
+- tests/run_tests.gd (Olivier groups; s14: olivier_noglow hero flash / dark arc and ribbon / cursed form checks), tools/character_fit/{gmoves.py, gmoves_c1.py, pan_swing.py, prop_gate.py},
   tools/derive_guardian_foley.py, tools/sound_prompts.json, assets/audio/ol_*.wav, tools/voice/raw/voice_olivier_shout_*.mp3.
 - player_stats.gd is NOT touched.
 - Gideon (DoH_rigs_gm) has the same white hit flash / crit light / stock Break as Olivier had: the generic hooks above fix it there too.
 
 ## Tests
-At 2cb591dd: the gate groups + combat_fx + every Olivier group: ALL TESTS PASSED, 852 ok, 0 SCRIPT ERROR.
+At 5cb3685a (s14d): the gate groups + combat_fx + every Olivier group: ALL TESTS PASSED, 870 ok, 0 SCRIPT ERROR.
+Earlier: s13h at 2cb591dd, ALL TESTS PASSED, 852 ok, 0 SCRIPT ERROR.
 
 ## Open LOWs
 - Sweep beat 1 and Twin Pans beat 1 share a key pose (IoU 0.948); the wakes now differ in colour only slightly. Twin Pans separates
@@ -173,6 +205,6 @@ At 2cb591dd: the gate groups + combat_fx + every Olivier group: ALL TESTS PASSED
   hidden by the hood); beggars read as warm grey kneeling figures. The adds are still the stand-in KayKit bodies (re-dressed)
   until AMSA's Tripo models exist.
 - Garnishment's riding coins are small at z8 (visible on the chains, not bold).
-- Not his: the hero's red hit flash and hero skill / status tints.
+- The hero's own skill / status tints (other than in his fight's flash) and damage numbers stay stock.
 - The per-attack takes ran with the Weights mechanic off (see Mechanics); the weights and pushers are in the cursed take.
   The wings own_forearm prop crossings (322) are the accepted class.
