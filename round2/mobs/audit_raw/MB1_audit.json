@@ -1,0 +1,373 @@
+{
+ "code": "MB1",
+ "file": "MB1_front_Cartoon_skeleton_with_tattered_clothing_and_chains_Tripo_P2_Game_Ready_f3403cd6.glb",
+ "facing_in_file": "+X",
+ "height": 0.9995,
+ "tris": 15866,
+ "verts_welded": 8541,
+ "game_size": "h1.8",
+ "islands": 159,
+ "islands_floating": [
+  {
+   "verts": 13,
+   "area_cm2": 8.53,
+   "span": 0.0733,
+   "gap_cm": 2.35,
+   "region": "arms/wings",
+   "centre": [
+    -0.176,
+    0.012,
+    0.07
+   ]
+  }
+ ],
+ "islands_tiny": 105,
+ "islands_top": [
+  {
+   "verts": 662,
+   "area_cm2": 1857.19,
+   "span": 0.2171,
+   "gap_cm": 0.33,
+   "region": "head",
+   "centre": [
+    0.002,
+    -0.008,
+    0.429
+   ]
+  },
+  {
+   "verts": 360,
+   "area_cm2": 1541.46,
+   "span": 0.3476,
+   "gap_cm": 0.33,
+   "region": "hips/thighs",
+   "centre": [
+    0.005,
+    0.023,
+    -0.061
+   ]
+  },
+  {
+   "verts": 359,
+   "area_cm2": 1950.89,
+   "span": 0.2474,
+   "gap_cm": 0.41,
+   "region": "torso",
+   "centre": [
+    0.003,
+    0.029,
+    0.024
+   ]
+  },
+  {
+   "verts": 357,
+   "area_cm2": 1169.04,
+   "span": 0.2089,
+   "gap_cm": 0.15,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.05,
+    0.145
+   ]
+  },
+  {
+   "verts": 326,
+   "area_cm2": 729.27,
+   "span": 0.1611,
+   "gap_cm": 0.09,
+   "region": "head",
+   "centre": [
+    0.002,
+    0.037,
+    0.343
+   ]
+  },
+  {
+   "verts": 242,
+   "area_cm2": 1250.29,
+   "span": 0.2581,
+   "gap_cm": 0.12,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.016,
+    0.042
+   ]
+  },
+  {
+   "verts": 189,
+   "area_cm2": 258.58,
+   "span": 0.0992,
+   "gap_cm": 0.22,
+   "region": "arms/wings",
+   "centre": [
+    0.228,
+    -0.031,
+    -0.022
+   ]
+  },
+  {
+   "verts": 187,
+   "area_cm2": 257.81,
+   "span": 0.0992,
+   "gap_cm": 0.22,
+   "region": "arms/wings",
+   "centre": [
+    -0.223,
+    -0.031,
+    -0.022
+   ]
+  }
+ ],
+ "boundary_edges": 781,
+ "nonmanifold_edges": 888,
+ "open_loops": 52,
+ "open_loops_big": [
+  {
+   "edges": 266,
+   "perimeter_cm": 320.7,
+   "span_cm": 60.9,
+   "region": "hips/thighs",
+   "centre": [
+    0.008,
+    0.022,
+    -0.071
+   ]
+  },
+  {
+   "edges": 126,
+   "perimeter_cm": 126.3,
+   "span_cm": 45.2,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.013,
+    0.052
+   ]
+  },
+  {
+   "edges": 28,
+   "perimeter_cm": 88.8,
+   "span_cm": 40.5,
+   "region": "hips/thighs",
+   "centre": [
+    -0.003,
+    0.019,
+    0.019
+   ]
+  },
+  {
+   "edges": 27,
+   "perimeter_cm": 57.7,
+   "span_cm": 24.0,
+   "region": "hips/thighs",
+   "centre": [
+    0.084,
+    0.009,
+    -0.114
+   ]
+  },
+  {
+   "edges": 23,
+   "perimeter_cm": 55.1,
+   "span_cm": 23.8,
+   "region": "legs/hem",
+   "centre": [
+    0.081,
+    0.021,
+    -0.335
+   ]
+  },
+  {
+   "edges": 19,
+   "perimeter_cm": 43.1,
+   "span_cm": 19.7,
+   "region": "arms/wings",
+   "centre": [
+    0.141,
+    0.035,
+    0.202
+   ]
+  },
+  {
+   "edges": 20,
+   "perimeter_cm": 40.1,
+   "span_cm": 17.0,
+   "region": "hips/thighs",
+   "centre": [
+    -0.081,
+    0.002,
+    -0.111
+   ]
+  },
+  {
+   "edges": 19,
+   "perimeter_cm": 38.8,
+   "span_cm": 17.6,
+   "region": "arms/wings",
+   "centre": [
+    -0.135,
+    0.035,
+    0.209
+   ]
+  },
+  {
+   "edges": 13,
+   "perimeter_cm": 34.1,
+   "span_cm": 16.3,
+   "region": "legs/hem",
+   "centre": [
+    -0.062,
+    0.03,
+    -0.316
+   ]
+  },
+  {
+   "edges": 10,
+   "perimeter_cm": 28.9,
+   "span_cm": 10.6,
+   "region": "head",
+   "centre": [
+    0.004,
+    0.032,
+    0.374
+   ]
+  },
+  {
+   "edges": 13,
+   "perimeter_cm": 28.2,
+   "span_cm": 13.2,
+   "region": "arms/wings",
+   "centre": [
+    -0.176,
+    0.012,
+    0.07
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 26.0,
+   "span_cm": 11.8,
+   "region": "legs/hem",
+   "centre": [
+    -0.075,
+    0.012,
+    -0.331
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 12.2,
+   "span_cm": 5.2,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.051,
+    0.319
+   ]
+  },
+  {
+   "edges": 6,
+   "perimeter_cm": 11.9,
+   "span_cm": 6.1,
+   "region": "torso",
+   "centre": [
+    0.003,
+    0.062,
+    0.187
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 11.7,
+   "span_cm": 6.1,
+   "region": "head",
+   "centre": [
+    0.003,
+    0.041,
+    0.344
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 11.2,
+   "span_cm": 4.3,
+   "region": "feet",
+   "centre": [
+    -0.087,
+    0.012,
+    -0.465
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 10.4,
+   "span_cm": 3.8,
+   "region": "torso",
+   "centre": [
+    -0.002,
+    0.064,
+    0.253
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 10.4,
+   "span_cm": 4.5,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.068,
+    0.281
+   ]
+  },
+  {
+   "edges": 4,
+   "perimeter_cm": 9.3,
+   "span_cm": 4.3,
+   "region": "torso",
+   "centre": [
+    0.002,
+    0.069,
+    0.229
+   ]
+  }
+ ],
+ "open_by_region": {
+  "hips/thighs": 518.8,
+  "torso": 226.2,
+  "legs/hem": 129.3,
+  "arms/wings": 124.1,
+  "head": 126.8,
+  "feet": 17.1
+ },
+ "open_sheet_share": {
+  "arms/wings": 0.0,
+  "feet": 0.001,
+  "head": 0.008,
+  "hips/thighs": 0.025,
+  "legs/hem": 0.001,
+  "torso": 0.008
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0266
+  },
+  "back": {
+   "red_share_of_body": 0.0181
+  },
+  "left": {
+   "red_share_of_body": 0.0178
+  },
+  "right": {
+   "red_share_of_body": 0.01
+  },
+  "game3q": {
+   "red_share_of_body": 0.0185
+  },
+  "low3q": {
+   "red_share_of_body": 0.0519
+  }
+ }
+}

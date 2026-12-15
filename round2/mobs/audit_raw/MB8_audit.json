@@ -1,0 +1,133 @@
+{
+ "code": "MB8",
+ "file": "MB8_hound.glb",
+ "facing_in_file": "+X",
+ "height": 0.6489,
+ "tris": 16863,
+ "verts_welded": 8455,
+ "game_size": "l1.3",
+ "islands": 5,
+ "islands_floating": [],
+ "islands_tiny": 0,
+ "islands_top": [
+  {
+   "verts": 8108,
+   "area_cm2": 13280.54,
+   "span": 1.8836,
+   "gap_cm": 0.43,
+   "region": "body",
+   "centre": [
+    0.006,
+    -0.127,
+    0.329
+   ]
+  },
+  {
+   "verts": 141,
+   "area_cm2": 147.8,
+   "span": 0.213,
+   "gap_cm": 0.11,
+   "region": "head",
+   "centre": [
+    0.011,
+    -0.405,
+    0.489
+   ]
+  },
+  {
+   "verts": 120,
+   "area_cm2": 530.36,
+   "span": 0.34,
+   "gap_cm": 0.18,
+   "region": "head",
+   "centre": [
+    0.006,
+    -0.261,
+    0.493
+   ]
+  },
+  {
+   "verts": 45,
+   "area_cm2": 16.86,
+   "span": 0.0584,
+   "gap_cm": 0.14,
+   "region": "head",
+   "centre": [
+    0.039,
+    -0.405,
+    0.548
+   ]
+  },
+  {
+   "verts": 41,
+   "area_cm2": 16.63,
+   "span": 0.0575,
+   "gap_cm": 0.11,
+   "region": "head",
+   "centre": [
+    -0.024,
+    -0.406,
+    0.547
+   ]
+  }
+ ],
+ "boundary_edges": 91,
+ "nonmanifold_edges": 135,
+ "open_loops": 32,
+ "open_loops_big": [
+  {
+   "edges": 8,
+   "perimeter_cm": 9.2,
+   "span_cm": 4.1,
+   "region": "head",
+   "centre": [
+    0.035,
+    -0.398,
+    0.549
+   ]
+  },
+  {
+   "edges": 8,
+   "perimeter_cm": 9.1,
+   "span_cm": 4.1,
+   "region": "head",
+   "centre": [
+    -0.021,
+    -0.4,
+    0.549
+   ]
+  }
+ ],
+ "open_by_region": {
+  "head": 93.5,
+  "body": 13.0
+ },
+ "open_sheet_share": {
+  "body": 0.0,
+  "body/low": 0.0,
+  "head": 0.001,
+  "head/low": 0.0,
+  "tail": 0.0,
+  "tail/low": 0.0
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0
+  },
+  "back": {
+   "red_share_of_body": 0.0
+  },
+  "left": {
+   "red_share_of_body": 0.0
+  },
+  "right": {
+   "red_share_of_body": 0.0005
+  },
+  "game3q": {
+   "red_share_of_body": 0.0
+  },
+  "low3q": {
+   "red_share_of_body": 0.0
+  }
+ }
+}

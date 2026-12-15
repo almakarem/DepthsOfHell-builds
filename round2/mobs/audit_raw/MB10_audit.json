@@ -1,0 +1,304 @@
+{
+ "code": "MB10",
+ "file": "MB10_imp.glb",
+ "facing_in_file": "+X",
+ "height": 0.9995,
+ "tris": 15251,
+ "verts_welded": 8073,
+ "game_size": "h1.1",
+ "islands": 33,
+ "islands_floating": [],
+ "islands_tiny": 29,
+ "islands_top": [
+  {
+   "verts": 4754,
+   "area_cm2": 9169.06,
+   "span": 1.1679,
+   "gap_cm": 0.12,
+   "region": "torso",
+   "centre": [
+    -0.0,
+    -0.127,
+    0.541
+   ]
+  },
+  {
+   "verts": 1734,
+   "area_cm2": 2579.82,
+   "span": 0.7484,
+   "gap_cm": 0.18,
+   "region": "hips/thighs",
+   "centre": [
+    0.023,
+    -0.038,
+    0.323
+   ]
+  },
+  {
+   "verts": 565,
+   "area_cm2": 1337.05,
+   "span": 0.5287,
+   "gap_cm": 0.84,
+   "region": "arms/wings",
+   "centre": [
+    0.2,
+    0.039,
+    0.712
+   ]
+  },
+  {
+   "verts": 563,
+   "area_cm2": 1336.27,
+   "span": 0.5284,
+   "gap_cm": 0.22,
+   "region": "arms/wings",
+   "centre": [
+    -0.201,
+    0.039,
+    0.712
+   ]
+  },
+  {
+   "verts": 38,
+   "area_cm2": 8.56,
+   "span": 0.038,
+   "gap_cm": 0.11,
+   "region": "torso",
+   "centre": [
+    0.011,
+    -0.209,
+    0.766
+   ]
+  },
+  {
+   "verts": 38,
+   "area_cm2": 8.5,
+   "span": 0.038,
+   "gap_cm": 0.11,
+   "region": "torso",
+   "centre": [
+    -0.012,
+    -0.209,
+    0.766
+   ]
+  },
+  {
+   "verts": 33,
+   "area_cm2": 4.88,
+   "span": 0.0271,
+   "gap_cm": 0.08,
+   "region": "torso",
+   "centre": [
+    -0.009,
+    -0.204,
+    0.75
+   ]
+  },
+  {
+   "verts": 31,
+   "area_cm2": 4.75,
+   "span": 0.0266,
+   "gap_cm": 0.05,
+   "region": "torso",
+   "centre": [
+    0.008,
+    -0.204,
+    0.75
+   ]
+  }
+ ],
+ "boundary_edges": 896,
+ "nonmanifold_edges": 941,
+ "open_loops": 45,
+ "open_loops_big": [
+  {
+   "edges": 379,
+   "perimeter_cm": 247.3,
+   "span_cm": 46.2,
+   "region": "hips/thighs",
+   "centre": [
+    0.007,
+    -0.097,
+    0.307
+   ]
+  },
+  {
+   "edges": 48,
+   "perimeter_cm": 57.2,
+   "span_cm": 26.1,
+   "region": "torso",
+   "centre": [
+    -0.099,
+    0.016,
+    0.658
+   ]
+  },
+  {
+   "edges": 48,
+   "perimeter_cm": 57.2,
+   "span_cm": 26.0,
+   "region": "torso",
+   "centre": [
+    0.098,
+    0.016,
+    0.658
+   ]
+  },
+  {
+   "edges": 27,
+   "perimeter_cm": 53.1,
+   "span_cm": 23.1,
+   "region": "hips/thighs",
+   "centre": [
+    -0.0,
+    -0.091,
+    0.477
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 32.0,
+   "span_cm": 17.9,
+   "region": "arms/wings",
+   "centre": [
+    -0.301,
+    0.089,
+    0.623
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 32.0,
+   "span_cm": 17.9,
+   "region": "arms/wings",
+   "centre": [
+    0.3,
+    0.089,
+    0.623
+   ]
+  },
+  {
+   "edges": 29,
+   "perimeter_cm": 17.5,
+   "span_cm": 4.1,
+   "region": "torso",
+   "centre": [
+    0.011,
+    -0.208,
+    0.767
+   ]
+  },
+  {
+   "edges": 29,
+   "perimeter_cm": 17.4,
+   "span_cm": 4.1,
+   "region": "torso",
+   "centre": [
+    -0.012,
+    -0.208,
+    0.767
+   ]
+  },
+  {
+   "edges": 14,
+   "perimeter_cm": 12.8,
+   "span_cm": 9.6,
+   "region": "arms/wings",
+   "centre": [
+    -0.243,
+    0.091,
+    0.629
+   ]
+  },
+  {
+   "edges": 14,
+   "perimeter_cm": 12.8,
+   "span_cm": 9.6,
+   "region": "arms/wings",
+   "centre": [
+    0.242,
+    0.091,
+    0.629
+   ]
+  },
+  {
+   "edges": 21,
+   "perimeter_cm": 11.5,
+   "span_cm": 2.9,
+   "region": "torso",
+   "centre": [
+    0.008,
+    -0.203,
+    0.75
+   ]
+  },
+  {
+   "edges": 22,
+   "perimeter_cm": 11.3,
+   "span_cm": 2.9,
+   "region": "torso",
+   "centre": [
+    -0.009,
+    -0.203,
+    0.75
+   ]
+  },
+  {
+   "edges": 3,
+   "perimeter_cm": 11.1,
+   "span_cm": 10.5,
+   "region": "arms/wings",
+   "centre": [
+    -0.16,
+    0.034,
+    0.71
+   ]
+  },
+  {
+   "edges": 3,
+   "perimeter_cm": 11.1,
+   "span_cm": 10.5,
+   "region": "arms/wings",
+   "centre": [
+    0.16,
+    0.034,
+    0.71
+   ]
+  }
+ ],
+ "open_by_region": {
+  "hips/thighs": 303.6,
+  "torso": 278.1,
+  "arms/wings": 120.3,
+  "legs/hem": 5.7,
+  "head": 6.2
+ },
+ "open_sheet_share": {
+  "arms/wings": 0.048,
+  "feet": 0.0,
+  "head": 0.0,
+  "hips/thighs": 0.006,
+  "legs/hem": 0.036,
+  "torso": 0.017
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0442
+  },
+  "back": {
+   "red_share_of_body": 0.0032
+  },
+  "left": {
+   "red_share_of_body": 0.0247
+  },
+  "right": {
+   "red_share_of_body": 0.0217
+  },
+  "game3q": {
+   "red_share_of_body": 0.0147
+  },
+  "low3q": {
+   "red_share_of_body": 0.0647
+  }
+ }
+}

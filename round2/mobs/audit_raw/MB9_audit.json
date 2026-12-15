@@ -1,0 +1,368 @@
+{
+ "code": "MB9",
+ "file": "MB9_rat.glb",
+ "facing_in_file": "-X",
+ "height": 0.3735,
+ "tris": 7186,
+ "verts_welded": 4717,
+ "game_size": "l0.75",
+ "islands": 217,
+ "islands_floating": [],
+ "islands_tiny": 212,
+ "islands_top": [
+  {
+   "verts": 2984,
+   "area_cm2": 3081.56,
+   "span": 2.9715,
+   "gap_cm": 0.05,
+   "region": "body",
+   "centre": [
+    0.0,
+    -0.124,
+    0.131
+   ]
+  },
+  {
+   "verts": 52,
+   "area_cm2": 11.45,
+   "span": 0.1155,
+   "gap_cm": 0.17,
+   "region": "head",
+   "centre": [
+    -0.0,
+    -0.462,
+    0.186
+   ]
+  },
+  {
+   "verts": 43,
+   "area_cm2": 6.13,
+   "span": 0.2206,
+   "gap_cm": 0.08,
+   "region": "head",
+   "centre": [
+    -0.009,
+    -0.352,
+    0.307
+   ]
+  },
+  {
+   "verts": 42,
+   "area_cm2": 6.36,
+   "span": 0.1952,
+   "gap_cm": 0.23,
+   "region": "head",
+   "centre": [
+    0.063,
+    -0.343,
+    0.228
+   ]
+  },
+  {
+   "verts": 42,
+   "area_cm2": 6.35,
+   "span": 0.1952,
+   "gap_cm": 0.23,
+   "region": "head",
+   "centre": [
+    -0.064,
+    -0.343,
+    0.228
+   ]
+  },
+  {
+   "verts": 37,
+   "area_cm2": 5.45,
+   "span": 0.1077,
+   "gap_cm": 0.12,
+   "region": "body",
+   "centre": [
+    0.037,
+    0.072,
+    0.263
+   ]
+  },
+  {
+   "verts": 37,
+   "area_cm2": 5.42,
+   "span": 0.107,
+   "gap_cm": 0.12,
+   "region": "body",
+   "centre": [
+    -0.037,
+    0.072,
+    0.263
+   ]
+  },
+  {
+   "verts": 27,
+   "area_cm2": 3.12,
+   "span": 0.1624,
+   "gap_cm": 0.08,
+   "region": "body",
+   "centre": [
+    -0.0,
+    -0.168,
+    0.339
+   ]
+  }
+ ],
+ "boundary_edges": 1830,
+ "nonmanifold_edges": 1840,
+ "open_loops": 222,
+ "open_loops_big": [
+  {
+   "edges": 62,
+   "perimeter_cm": 75.7,
+   "span_cm": 6.2,
+   "region": "head",
+   "centre": [
+    -0.007,
+    -0.353,
+    0.306
+   ]
+  },
+  {
+   "edges": 37,
+   "perimeter_cm": 37.5,
+   "span_cm": 4.6,
+   "region": "body",
+   "centre": [
+    -0.0,
+    -0.167,
+    0.338
+   ]
+  },
+  {
+   "edges": 48,
+   "perimeter_cm": 35.2,
+   "span_cm": 5.5,
+   "region": "head",
+   "centre": [
+    0.063,
+    -0.343,
+    0.228
+   ]
+  },
+  {
+   "edges": 48,
+   "perimeter_cm": 35.0,
+   "span_cm": 5.5,
+   "region": "head",
+   "centre": [
+    -0.063,
+    -0.343,
+    0.228
+   ]
+  },
+  {
+   "edges": 30,
+   "perimeter_cm": 32.6,
+   "span_cm": 6.7,
+   "region": "body",
+   "centre": [
+    0.013,
+    0.124,
+    0.197
+   ]
+  },
+  {
+   "edges": 30,
+   "perimeter_cm": 32.6,
+   "span_cm": 6.7,
+   "region": "body",
+   "centre": [
+    -0.013,
+    0.124,
+    0.197
+   ]
+  },
+  {
+   "edges": 21,
+   "perimeter_cm": 30.1,
+   "span_cm": 5.1,
+   "region": "head",
+   "centre": [
+    0.006,
+    -0.237,
+    0.307
+   ]
+  },
+  {
+   "edges": 21,
+   "perimeter_cm": 26.7,
+   "span_cm": 7.2,
+   "region": "body/low",
+   "centre": [
+    -0.019,
+    -0.181,
+    0.094
+   ]
+  },
+  {
+   "edges": 21,
+   "perimeter_cm": 26.7,
+   "span_cm": 7.2,
+   "region": "body/low",
+   "centre": [
+    0.019,
+    -0.181,
+    0.094
+   ]
+  },
+  {
+   "edges": 25,
+   "perimeter_cm": 25.4,
+   "span_cm": 3.7,
+   "region": "head",
+   "centre": [
+    0.002,
+    -0.302,
+    0.301
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 24.9,
+   "span_cm": 5.4,
+   "region": "head",
+   "centre": [
+    -0.007,
+    -0.217,
+    0.313
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 24.1,
+   "span_cm": 6.2,
+   "region": "body",
+   "centre": [
+    -0.025,
+    0.125,
+    0.179
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 24.1,
+   "span_cm": 6.2,
+   "region": "body",
+   "centre": [
+    0.025,
+    0.125,
+    0.179
+   ]
+  },
+  {
+   "edges": 20,
+   "perimeter_cm": 24.0,
+   "span_cm": 4.2,
+   "region": "body",
+   "centre": [
+    0.0,
+    0.022,
+    0.324
+   ]
+  },
+  {
+   "edges": 18,
+   "perimeter_cm": 22.8,
+   "span_cm": 5.1,
+   "region": "body",
+   "centre": [
+    0.009,
+    -0.046,
+    0.345
+   ]
+  },
+  {
+   "edges": 19,
+   "perimeter_cm": 22.8,
+   "span_cm": 5.1,
+   "region": "body",
+   "centre": [
+    -0.009,
+    -0.047,
+    0.346
+   ]
+  },
+  {
+   "edges": 24,
+   "perimeter_cm": 21.4,
+   "span_cm": 6.1,
+   "region": "body/low",
+   "centre": [
+    -0.01,
+    0.099,
+    0.11
+   ]
+  },
+  {
+   "edges": 21,
+   "perimeter_cm": 21.3,
+   "span_cm": 3.6,
+   "region": "head",
+   "centre": [
+    0.0,
+    -0.26,
+    0.301
+   ]
+  },
+  {
+   "edges": 15,
+   "perimeter_cm": 20.2,
+   "span_cm": 8.3,
+   "region": "body",
+   "centre": [
+    -0.023,
+    0.198,
+    0.22
+   ]
+  },
+  {
+   "edges": 19,
+   "perimeter_cm": 19.9,
+   "span_cm": 3.2,
+   "region": "head",
+   "centre": [
+    0.0,
+    -0.325,
+    0.304
+   ]
+  }
+ ],
+ "open_by_region": {
+  "head": 817.7,
+  "body": 897.1,
+  "body/low": 205.9,
+  "head/low": 47.1
+ },
+ "open_sheet_share": {
+  "body": 0.005,
+  "body/low": 0.015,
+  "head": 0.002,
+  "head/low": 0.0,
+  "tail": 0.0
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0038
+  },
+  "back": {
+   "red_share_of_body": 0.0046
+  },
+  "left": {
+   "red_share_of_body": 0.0117
+  },
+  "right": {
+   "red_share_of_body": 0.0098
+  },
+  "game3q": {
+   "red_share_of_body": 0.0001
+  },
+  "low3q": {
+   "red_share_of_body": 0.0073
+  }
+ }
+}
