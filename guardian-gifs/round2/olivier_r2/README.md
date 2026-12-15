@@ -74,7 +74,7 @@ DoH_rigs_ol), clips **k59c** (bake k59b, unchanged in session 12). Design: hando
   and cut the attack); the weights are shown in the cursed take.
 
 ## Tests
-Final run s12d (a8eb8d8f): **ALL TESTS PASSED, 792 ok, 0 SCRIPT ERROR**: the gate groups (guardian_tripo, joint_lock, held_stow,
+Final run s12f (a8eb8d8f): **ALL TESTS PASSED, 792 ok, 0 SCRIPT ERROR**: the gate groups (guardian_tripo, joint_lock, held_stow,
 pan_springs, skinning, mob_models, guardian_death_props, own_clips_only, clip_events, spring_jumps) + all 21 Olivier groups (vfx_olivier,
 olivier_kit, olivier_kit_fx, story_tally, olivier_debt, olivier_vaults, olivier_scales, olivier_worth, olivier_collectors, olivier_mercy,
 olivier_weights, olivier_break, olivier_collateral, olivier_toll, olivier_twinpans, olivier_foreclose, olivier_garnish, olivier_audit,
@@ -82,7 +82,7 @@ olivier_noglow, olivier_wings, olivier_bankrupt). New in session 12: the seal is
 brass cross, no emission, cracked as it settles. The Bankrupt "hero on his half is crushed" check failed once in the full run
 (passed alone); the test now holds the hero on the doomed half until the crush.
 Known flakes under a parallel Godot take (pass alone): Hook chain links, Judgement gold half, Weights pusher, olivier_worth plate count
-(s12d: worth plates 0 once, passed alone s12e). The takes p7/p8 ran at 61d50ab6; a8eb8d8f only adds the Sweep wake fallback when walls cut
+(s12d at 61d50ab6: worth plates 0 and the Sweep-coins check once, both passed alone s12e; the Sweep fix followed, passed alone s12e). The takes p7/p8 ran at 61d50ab6; a8eb8d8f only adds the Sweep wake fallback when walls cut
 every run of its arc (it hugs him instead of being dropped).
 
 ## Gates (clips k59c, unchanged this session)
