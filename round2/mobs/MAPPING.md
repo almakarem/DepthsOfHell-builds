@@ -1,10 +1,10 @@
-# Circle 1-3 mobs and Olivier's adds: which Tripo base each one wears (DRAFT for AMSA)
+# Circle 1-3 mobs and Olivier's adds: which Tripo base each one wears (approved to build 2026-12-15, with the answers below)
 
 Every regular mob in `data/mobs.json` that spawns in Circles 1-3 (dungeon_generator MOB_TABLES), plus Oathbreaker,
 Sister Madeleine, the Penitent Sister summon and Olivier's fight adds. Variants are made in Blender from the base:
 recolour (texture hue/value shift, masked where needed), fitted pieces (helmet, hood, tabard, chains, belly), and the
 held weapon on the hand socket. Each base gets its own rig and clip set; variants share the base rig and clips, plus
-attack clips for their weapon where it differs. **Nothing is built until AMSA OKs this table.**
+attack clips for their weapon where it differs. Base rigs and clips first, then the variants.
 
 ## Circle 1 (floors 1-1 to 1-5)
 
@@ -20,7 +20,7 @@ attack clips for their weapon where it differs. **Nothing is built until AMSA OK
 | Fallen Reaver (reaver, x1.15) | MB5 brute | iron pauldron + chain over the chest | two-handed axe | cleave (overhead), rush (charge) |
 | Oathless Knight (knight, x1.05) | MB4 knight | as modelled, torn black tabard | sword R, round shield L | slash, shield bash |
 | Blighted Druid (druid) | MB2 robed man | robe recoloured moss green, bramble crown | gnarled staff | mend (raise), bramble (long cast) |
-| Oathbreaker (oathbreaker) | MB6 lean wanderer | torn knightly tabard, broken chains on the wrists | none (or a broken sword R, AMSA's call) | rend |
+| Oathbreaker (oathbreaker) | MB6 lean wanderer | torn knightly tabard, broken chains on the wrists | broken sword R | rend |
 | Sister Madeleine (madeleine, x1.08, miniboss) | MB3 nun | white wimple trim, rosary, richer habit | censer on a chain R | censer swing, censer spin, rosary cast, hymn, pray, incense (6 own clips) |
 
 ## Circle 2 (floors 2-1 to 2-5)
@@ -42,7 +42,7 @@ attack clips for their weapon where it differs. **Nothing is built until AMSA OK
 | Swill Hound (swill_hound, x0.8) | MB8 hound | as modelled (genitals removed) | none | lunge, bite (snout forward 0..+25 deg at bite peaks) |
 | Rain Wraith (rain_wraith) | MB7 legless ghost | pale sleet recolour, hood (Blender) | none | sleet (shoot), touch |
 | Penitent Sister (penitent_sister) + summon | MB3 nun | as modelled (less gloss) | none | charge, claw |
-| Flagellant (flagellant) | MB5 brute | tall white penitent's hood with eye holes, welts painted on the back; scaled to about 1.85 m | knotted scourge R | scourge (chop), whip (horizontal) |
+| Flagellant (flagellant) | MB5 brute | DARK SACKCLOTH penitent's hood (never a tall white pointed hood: it read as KKK), welts painted on the back; scaled to about 1.85 m; kept simple, its own Tripo model comes in batch 2 | knotted scourge R | scourge (chop), whip (horizontal) |
 | Candle Bearer (candle_bearer) | MB2 robed man | brown hood as modelled | pole crowned with tapers | kindle (raise), candle (chop) |
 | Glutton (glutton, x1.25) | MB5 brute | enlarged belly (Blender), stained bib | none | belly (slam), maul |
 | Maw (maw) | **keep classic** | a mouth in the floor: no base fits | - | - |
@@ -84,8 +84,9 @@ R Ruth, T Talitha: idle, walk, run, talk/gesture. WK Whole Knight: the same plus
 | O-M1 | humanoid, hunched | idle, walk, run, hit, death | sack swing, grab, push |
 | O-M2 | humanoid | idle, walk, run, hit, death | plead, fling |
 
-## Open questions for AMSA
-1. Watcher, Maw, Reliquary Mimic and Hollow Cherub keep their classic bodies (no batch-1 base fits). OK, or should any of them get a Tripo model in a later batch?
-2. Oathbreaker: empty-handed as now, or a broken sword?
-3. Madeleine is a miniboss with six clips of her own: do her on MB3 in this batch, or leave her classic until the regular mobs are in?
-4. Miser and Waster on O-M1 / O-M2 recolours (rather than MB6 / MB5), so all of Olivier's adds look like one family: OK?
+## Answers (coordinator, 2026-12-15)
+1. Watcher, Maw, Reliquary Mimic and Hollow Cherub stay classic; the first three get their own Tripo models in batch 2 (X1-X3).
+2. Oathbreaker: broken sword in the right hand (may change).
+3. Madeleine on MB3 in this batch, after the regular MB3 clips pass.
+4. Miser and Waster: verdigris recolours of O-M1 / O-M2, kept as reusable variants (they are also Circle 4 floor mobs).
+5. Flagellant: dark sackcloth hood, simple; its own Tripo model comes in batch 2 (X4-X9).
