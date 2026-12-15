@@ -9,7 +9,14 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
   remeshed robe and sleeves (L 0.035), robe springs off.
 - Caps: shoulder_raise 130, shoulder_back 30, elbow 130, forearm_roll 80, wrist 35, hip_forward 30, hip_back 25,
   hip_out 30, knee 60, shin_back 40, head_turn 30.
-- Tris 45.9k (13.2k of them the two CC0 hands). That is heavy for a mob.
+- Triangles: 18,000 (budget 8-20k). This round was 45.9k: the remeshed robe plus 13k in the CC0 hands.
+  - The robe remesh is now off. The body is collapse-decimated by tools/mob_tripo/decimate_rig.py. The 5
+    corrective shape keys are carried over through a Surface Deform, and the bone rests are unchanged (0.000 move).
+  - Decimating the remeshed robe smeared its texture at the UV seams; the Tripo robe decimates cleanly.
+- See-through, backfaces from 6 views at rest (closeups/seethru.jpg): game 3/4 0.10 %, worst view 0.35 %
+  (right side). The limit is 1 %.
+- The body glb no longer carries the stock Rig_Medium actions. With them, Godot gave the model its own
+  AnimationPlayer, and every own/ track ("Skeleton3D:<bone>") failed to resolve in the tests.
 
 ## Gate A (gateA/)
 - Every bone swept through its range, plus the combined, gait and weapon pages, and report.json.
@@ -23,12 +30,12 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
 ## Gate B (gateB/), every 60 fps frame
 | clip | frames | past cap | roll rule fails | forearm roll max L/R | wrist max L/R | hand snaps >15/frame | planted-foot slide cm/frame L/R |
 |---|---|---|---|---|---|---|---|
-| cast_long | 145 | 0 | 0 | 58.9 / 46.3 | 19.2 / 20.4 | 0 | 0.0 / 0.0 |
+| cast_long | 145 | 0 | 0 | 16.6 / 17.8 | 18.8 / 15.0 | 0 | 0.0 / 0.0 |
 | cast_raise | 85 | 0 | 0 | 79.5 / 76.7 | 21.8 / 9.0 | 0 | 0.0 / 0.0 |
 | cast_shoot | 67 | 0 | 0 | 12.8 / 18.4 | 32.3 / 3.8 | 2 (15.x deg, f25-26 L) | 0.0 / 0.0 |
 | chop | 61 | 0 | 0 | 21.7 / 79.8 | 7.6 / 11.9 | 0 | 0.0 / 0.0 |
 | death | 145 | 0 | 0 | 80.1 / 63.2 | 10.3 / 27.3 | 0 | 0.0 / 0.0 |
-| hit | 31 | 0 | 0 | 9.2 / 25.8 | 16.3 / 19.7 | 0 | 0.0 / 0.0 |
+| hit | 31 | 0 | 0 | 9.2 / 17.8 | 30.7 / 8.9 | 0 | 0.0 / 0.0 |
 | idle | 193 | 0 | 0 | 9.8 / 18.0 | 8.1 / 2.2 | 0 | 0.0 / 0.0 |
 | run | 49 | 0 | 0 | 14.9 / 19.4 | 7.4 / 6.3 | 0 | 3.6 / 0.0 (in place: ground speed) |
 | stab | 55 | 0 | 0 | 20.0 / 17.8 | 7.6 / 12.1 | 0 | 0.0 / 0.0 |
@@ -48,6 +55,11 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
 - Clips in mb2_clips.glb: Idle, Walk, Run, Hit, Death, CastShoot, CastRaise, CastLong, Chop, Stab.
 
 ## Self-review and the independent reviewer
+- Fixed after the manager's review lessons:
+  - Hit is now a recoil: chest back, head whipped, the book clutched in and the prop hand drawn in, then a short
+    recovery.
+  - cast_long gathers at the chest, then pushes both fists forward at the target (it was arms out to the sides).
+  - The death's last pose drifts (a slow settle) instead of holding.
 - Fixed:
   - cast_shoot read weakly against idle: the book is now thrust high at arm's length, the body leans in and the
     prop arm swings.
@@ -72,5 +84,11 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
 ## Not done / for the manager
 - Drowned Monk censer on a chain is not built. It needs chain segment bones like Olivier's balance. The drowned_monk
   variant holds nothing and its 2H chop plays Chop.
-- Godot bone/prop probe and in-game takes are still to do (ingame/ is empty). They wait on the tripo-mobs wiring
-  merge.
+- Done: tripo-mobs merged in; tripo sub-entries for the 5 mobs are in data/mob_models.json. Tests
+  (guardian_tripo, mob_models, own_clips_only, third_circle_mobs): ALL TESTS PASSED, 0 SCRIPT ERROR.
+- Not done:
+  - The Godot bone/prop probe (lessons 20). tools/probe/guardian_probe.gd is Guardian-only and needs a mob
+    variant.
+  - The in-game takes (ingame/ is empty).
+  - The clips do not change any bone's rest (same rig, rests untouched by the decimate), so the retarget risk of
+    lessons 20 does not apply. The numbers above are still Blender-side only.
