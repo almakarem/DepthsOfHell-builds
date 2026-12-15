@@ -1,0 +1,53 @@
+# MB1 skeleton (tripo-mobs-mb1): Damned Minion, Damned Warrior, Damned Rogue, Ossuary Swarm
+
+One Tripo body, own rig (rig_a.py `mob_mb1`), one clip set, four mobs. Game size 1.8 m (scale 0.7816 before each mob's own scale).
+
+- Body: rigid skeleton weighting, each loose bone piece on one bone (skull/jaw head, ribs chest, scapulae shoulder,
+  humerus upperarm, ...), the gaps between ribs and limb bones left open; floating bits deleted (129 cm² incl. the
+  8.5 cm² bit by the left hand); loincloth given a back and 8 kilt panels; chains and rags on spring chains.
+  Decimated 36,375 -> 18,000 triangles (mob budget 8-20k), weights kept.
+- Props built in Blender (tools/mob_tripo/props_mb1.py): rusted short blade (minion), axe + round shield strapped on the
+  left forearm (warrior), two daggers (rogue). Swarm: no weapon, rattle = Slash.
+- Clips (mb1_clips.glb, 60 fps): Idle, Walk, Run, Hit, Death, Slash, Chop, JumpChop, Lunge, Cut.
+
+## Folders
+- gateA/ every bone through its range (bar, caps, shoulder, gait, weapon pages), warrior props.
+- gateB/ each clip, 8 frames, rows front / side / game camera; idle+walk+run+hit+death+chop+jumpchop with the warrior's
+  props, slash with the minion's, lunge+cut+idle with the rogue's.
+- closeups/ extreme frames: arms (chop/jumpchop windups, hit, death, lunge, cut, run, walk), legs (slash, run touchdown, death).
+- ingame/ Godot takes, Mob look New, zoom 12 and 8.
+
+## Gate B numbers (tools/mob_tripo/gate_b_mb1.py, final clips)
+| clip | caps over | roll @flex>110 | max roll step | wrist max flex/radial/roll/snap | foot slide |
+|---|---|---|---|---|---|
+| idle | 0 | 0 | 0 | 1/18/4/0 | 0.00 cm/f |
+| walk | 0 | 0 | 0 | 1/14/4/0 | dev 0.05 cm/f at 0.85 m/s |
+| run | 0 | 0 | 0 | 1/18/4/0 | dev 4.38 cm/f at 3.61 m/s (right touchdown, 2 frames) |
+| hit | 0 | 0 | 2 | 2/19/8/5 | 0.00 |
+| death | 0 | 0 | 9 | 18/21/14/5 | 0.00 (until the hips land) |
+| slash | 0 | 0 | 23 | 22/21/9/2 | 0.00 |
+| chop | 0 | 0 | 15 | 16/25/9/3 | 0.00 |
+| jumpchop | 0 | 0 | 19 | 28/18/11/5 | 0.06 |
+| lunge | 0 | 0 | 2 | 1/21/4/6 | 0.00 |
+| cut | 0 | 0 | 30 | 16/25/10/3 | 0.00 |
+
+Prop gate (per mob, its clips): 0 crossings for warrior, minion and rogue; no prop under the floor. Body dips under
+the floor 0.9-2.3 cm (rig units, about 1-1.8 cm in game) on a toe for a few frames in chop, slash, lunge, cut, jumpchop
+crouch, death kneel. Springs move in every clip (83-166 deg).
+Mesh audit (handoff/tools/mesh_audit): arm coverage 100 %, nothing removed above the wrists; removed clusters are the
+debris bits.
+
+## Review
+Self-review §13 a-g and one independent reviewer (fixed checklist, sheets only). Reviewer flags and what was done:
+- Shield: the board sat on the inside of the forearm, the fist drawn over its plain back -> turned half round about
+  the forearm (face and boss out, fist hidden behind it); prop gate 0 crossings after.
+- Hit: axe arm flung out -> tucked to the chest (chest back, head whips, arms in).
+- Jumpchop reads close to chop at game zoom (crouch, small rise, deeper finish) -> accepted minor; the game moves the
+  body through the dash.
+- Lunge: low dagger runs along the thigh in side view (36-59) -> accepted minor (prop gate finds no crossing).
+- All else PASS (shoulders, knees/hem, no shells or missing forearms, elbow roll, wrists, feet, gaps open).
+
+## Accepted minors
+- Run right-foot touchdown skids ~2 frames (4.4 cm/f dev); left clean.
+- Toe dips of 1-2 cm in one-shots (above).
+- Jumpchop is a short hop.
