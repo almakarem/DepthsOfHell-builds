@@ -1,0 +1,110 @@
+{
+ "gid": "MB8",
+ "raw": "MB8_hound.glb",
+ "game_scale": 1.53,
+ "materials": [
+  [
+   "mb8",
+   true
+  ]
+ ],
+ "height_glb": 0.993,
+ "raw_tris": 16863,
+ "cur_tris": 16863,
+ "cur_hand_tris": 0,
+ "align_mean_mm": 1.37,
+ "align_rot_k": 3,
+ "raw_removed_total_cm2": 1759.5,
+ "arms": {
+  "L": {
+   "upperarm_cm2": 0.0,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 0.0,
+   "hand_cm2": 0.0,
+   "above_wrist_cm2": 0.0,
+   "above_wrist_reach_cm": 0.0,
+   "islands_above_wrist": [],
+   "island_losses_ge5cm2": 0,
+   "hand_island_above_wrist_cm2": 0,
+   "noncc0_past_wrist_cm2": 0.0,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  },
+  "R": {
+   "upperarm_cm2": 0.0,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 0.0,
+   "hand_cm2": 0.0,
+   "above_wrist_cm2": 0.0,
+   "above_wrist_reach_cm": 0.0,
+   "islands_above_wrist": [],
+   "island_losses_ge5cm2": 0,
+   "hand_island_above_wrist_cm2": 0,
+   "noncc0_past_wrist_cm2": 0.0,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  }
+ },
+ "contact_zone_removed": {
+  "L": {
+   "cm2": 0.0,
+   "where": null
+  },
+  "R": {
+   "cm2": 0.0,
+   "where": null
+  }
+ },
+ "other_removed_clusters": [
+  [
+   87.5,
+   [
+    -0.09,
+    0.41,
+    0.63
+   ]
+  ],
+  [
+   83.5,
+   [
+    0.08,
+    0.22,
+    0.54
+   ]
+  ],
+  [
+   81.0,
+   [
+    0.0,
+    0.32,
+    0.54
+   ]
+  ],
+  [
+   80.3,
+   [
+    -0.08,
+    0.25,
+    0.48
+   ]
+  ],
+  [
+   77.1,
+   [
+    -0.09,
+    0.41,
+    0.56
+   ]
+  ],
+  [
+   76.6,
+   [
+    0.09,
+    0.25,
+    0.48
+   ]
+  ]
+ ],
+ "clips": [],
+ "pick": null
+}

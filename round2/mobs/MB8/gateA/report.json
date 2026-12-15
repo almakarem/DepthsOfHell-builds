@@ -1,0 +1,2441 @@
+{
+ "hips": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "up 15": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.1,
+    0.4,
+    0.52
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 26.3
+  },
+  "down 15": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.51,
+    0.82
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 26.3
+  },
+  "yaw L 15": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    0.0,
+    0.68,
+    0.35
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 26.2
+  },
+  "yaw R 15": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    -0.61,
+    0.76
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 26.2
+  },
+  "roll 10": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.49,
+    0.83
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 12.1
+  }
+ },
+ "back": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "up 15": {
+   "worst": 1.39,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.14,
+    0.79
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.9
+  },
+  "down 15": {
+   "worst": 1.22,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.14,
+    0.56
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.9
+  },
+  "yaw L 15": {
+   "worst": 1.13,
+   "n_bad": 0,
+   "at": [
+    -0.08,
+    0.16,
+    0.71
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.5
+  },
+  "yaw R 15": {
+   "worst": 1.15,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.08,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.5
+  },
+  "roll 10": {
+   "worst": 1.07,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.08,
+    0.6
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 12.4
+  }
+ },
+ "front": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "up 15": {
+   "worst": 1.34,
+   "n_bad": 0,
+   "at": [
+    -0.0,
+    -0.18,
+    0.83
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.3
+  },
+  "down 15": {
+   "worst": 1.43,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.11,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.3
+  },
+  "yaw L 20": {
+   "worst": 1.24,
+   "n_bad": 0,
+   "at": [
+    -0.1,
+    -0.13,
+    0.67
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.6
+  },
+  "yaw R 20": {
+   "worst": 1.26,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    -0.16,
+    0.69
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.6
+  },
+  "roll 10": {
+   "worst": 1.16,
+   "n_bad": 0,
+   "at": [
+    0.14,
+    -0.21,
+    0.56
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 12.8
+  }
+ },
+ "tail": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "up 45": {
+   "worst": 1.69,
+   "n_bad": 0,
+   "at": [
+    -0.0,
+    0.41,
+    0.64
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 40.1
+  },
+  "down 10": {
+   "worst": 1.08,
+   "n_bad": 0,
+   "at": [
+    0.0,
+    0.47,
+    0.67
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 9.1
+  },
+  "left 40": {
+   "worst": 1.12,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    0.39,
+    0.64
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.9
+  },
+  "right 40": {
+   "worst": 1.18,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.46,
+    0.67
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.9
+  }
+ },
+ "upperleg.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 50": {
+   "worst": 1.79,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 50.0
+  },
+  "fwd 25": {
+   "worst": 1.42,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 25.6
+  },
+  "back 20": {
+   "worst": 1.2,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    0.39,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.5
+  },
+  "back 40": {
+   "worst": 1.41,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    0.39,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 40.4
+  },
+  "out 20": {
+   "worst": 1.07,
+   "n_bad": 0,
+   "at": [
+    0.04,
+    0.29,
+    0.6
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.4
+  },
+  "in 10": {
+   "worst": 1.12,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    0.35,
+    0.73
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.2
+  }
+ },
+ "lowerleg.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 40": {
+   "worst": 2.39,
+   "n_bad": 3,
+   "at": [
+    0.13,
+    0.37,
+    0.46
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 28.2
+  },
+  "fwd 20": {
+   "worst": 1.7,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    0.37,
+    0.46
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.3
+  },
+  "back 22": {
+   "worst": 1.95,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.31,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 16.1
+  },
+  "back 45": {
+   "worst": 2.88,
+   "n_bad": 3,
+   "at": [
+    0.09,
+    0.31,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 31.5
+  }
+ },
+ "foot.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 50": {
+   "worst": 1.2,
+   "n_bad": 0,
+   "at": [
+    0.11,
+    0.49,
+    0.25
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.2
+  },
+  "fwd 25": {
+   "worst": 1.13,
+   "n_bad": 0,
+   "at": [
+    0.11,
+    0.49,
+    0.25
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 11.4
+  },
+  "back 17": {
+   "worst": 1.25,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    0.4,
+    0.23
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 8.0
+  },
+  "back 35": {
+   "worst": 1.47,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    0.4,
+    0.23
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 15.8
+  }
+ },
+ "toes.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 40": {
+   "worst": 1.53,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    0.45,
+    0.05
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 6.6
+  },
+  "fwd 20": {
+   "worst": 1.28,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    0.45,
+    0.05
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 3.3
+  },
+  "back 15": {
+   "worst": 1.23,
+   "n_bad": 0,
+   "at": [
+    0.12,
+    0.4,
+    0.09
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.5
+  },
+  "back 30": {
+   "worst": 1.45,
+   "n_bad": 0,
+   "at": [
+    0.12,
+    0.4,
+    0.09
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.0
+  }
+ },
+ "scapula.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 15": {
+   "worst": 1.84,
+   "n_bad": 0,
+   "at": [
+    0.04,
+    -0.31,
+    0.5
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.8
+  },
+  "fwd 7": {
+   "worst": 1.42,
+   "n_bad": 0,
+   "at": [
+    0.04,
+    -0.31,
+    0.5
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.4
+  },
+  "back 7": {
+   "worst": 1.3,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    -0.34,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.4
+  },
+  "back 15": {
+   "worst": 1.79,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    -0.34,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.8
+  }
+ },
+ "fleg.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 55": {
+   "worst": 2.84,
+   "n_bad": 4,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 52.8
+  },
+  "fwd 27": {
+   "worst": 1.91,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 27.2
+  },
+  "back 20": {
+   "worst": 1.24,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    -0.18,
+    0.47
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.8
+  },
+  "back 40": {
+   "worst": 1.52,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    -0.18,
+    0.47
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 39.1
+  },
+  "out 20": {
+   "worst": 1.6,
+   "n_bad": 0,
+   "at": [
+    0.04,
+    -0.31,
+    0.5
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.8
+  },
+  "in 10": {
+   "worst": 1.06,
+   "n_bad": 0,
+   "at": [
+    0.04,
+    -0.31,
+    0.5
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 9.9
+  }
+ },
+ "fleg_fore.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 95": {
+   "worst": 2.25,
+   "n_bad": 1,
+   "at": [
+    0.13,
+    -0.17,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 68.5
+  },
+  "fwd 47": {
+   "worst": 1.76,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    -0.17,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.4
+  },
+  "back 12": {
+   "worst": 1.2,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    -0.26,
+    0.41
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.1
+  },
+  "back 25": {
+   "worst": 1.39,
+   "n_bad": 0,
+   "at": [
+    0.13,
+    -0.26,
+    0.41
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.1
+  }
+ },
+ "fleg_paw.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 10": {
+   "worst": 1.24,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.21,
+    0.1
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 3.2
+  },
+  "fwd 5": {
+   "worst": 1.12,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.21,
+    0.1
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 1.6
+  },
+  "back 47": {
+   "worst": 1.5,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.27,
+    0.14
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.7
+  },
+  "back 95": {
+   "worst": 2.01,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    -0.21,
+    0.12
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 27.0
+  }
+ },
+ "fleg_toes.l": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 30": {
+   "worst": 1.32,
+   "n_bad": 0,
+   "at": [
+    0.11,
+    -0.28,
+    0.02
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  },
+  "fwd 15": {
+   "worst": 1.17,
+   "n_bad": 0,
+   "at": [
+    0.1,
+    -0.24,
+    0.03
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.9
+  },
+  "back 15": {
+   "worst": 1.38,
+   "n_bad": 0,
+   "at": [
+    0.11,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.9
+  },
+  "back 30": {
+   "worst": 1.74,
+   "n_bad": 0,
+   "at": [
+    0.11,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  }
+ },
+ "upperleg.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 50": {
+   "worst": 1.66,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 50.0
+  },
+  "fwd 25": {
+   "worst": 1.32,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 25.6
+  },
+  "back 20": {
+   "worst": 1.37,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.5
+  },
+  "back 40": {
+   "worst": 1.79,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 40.4
+  },
+  "out 20": {
+   "worst": 1.06,
+   "n_bad": 0,
+   "at": [
+    -0.05,
+    0.39,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.4
+  },
+  "in 10": {
+   "worst": 1.14,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    0.4,
+    0.65
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.2
+  }
+ },
+ "lowerleg.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 40": {
+   "worst": 2.34,
+   "n_bad": 2,
+   "at": [
+    -0.12,
+    0.25,
+    0.52
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 28.2
+  },
+  "fwd 20": {
+   "worst": 1.6,
+   "n_bad": 0,
+   "at": [
+    -0.12,
+    0.25,
+    0.52
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.3
+  },
+  "back 22": {
+   "worst": 1.47,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    0.38,
+    0.48
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 16.1
+  },
+  "back 45": {
+   "worst": 1.98,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    0.38,
+    0.48
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 31.5
+  }
+ },
+ "foot.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 50": {
+   "worst": 1.39,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    0.49,
+    0.24
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.2
+  },
+  "fwd 25": {
+   "worst": 1.22,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    0.49,
+    0.24
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 11.4
+  },
+  "back 17": {
+   "worst": 1.28,
+   "n_bad": 0,
+   "at": [
+    -0.13,
+    0.4,
+    0.23
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 8.0
+  },
+  "back 35": {
+   "worst": 1.55,
+   "n_bad": 0,
+   "at": [
+    -0.13,
+    0.4,
+    0.23
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 15.8
+  }
+ },
+ "toes.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 40": {
+   "worst": 1.56,
+   "n_bad": 0,
+   "at": [
+    -0.13,
+    0.44,
+    0.05
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 6.6
+  },
+  "fwd 20": {
+   "worst": 1.29,
+   "n_bad": 0,
+   "at": [
+    -0.13,
+    0.44,
+    0.05
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 3.3
+  },
+  "back 15": {
+   "worst": 1.32,
+   "n_bad": 0,
+   "at": [
+    -0.12,
+    0.4,
+    0.09
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.5
+  },
+  "back 30": {
+   "worst": 1.63,
+   "n_bad": 0,
+   "at": [
+    -0.12,
+    0.4,
+    0.09
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.0
+  }
+ },
+ "scapula.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 15": {
+   "worst": 1.65,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.15,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.8
+  },
+  "fwd 7": {
+   "worst": 1.3,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.15,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.4
+  },
+  "back 7": {
+   "worst": 1.39,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    -0.28,
+    0.44
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.4
+  },
+  "back 15": {
+   "worst": 1.86,
+   "n_bad": 0,
+   "at": [
+    -0.07,
+    -0.28,
+    0.44
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.8
+  }
+ },
+ "fleg.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 55": {
+   "worst": 2.76,
+   "n_bad": 7,
+   "at": [
+    0.01,
+    -0.1,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 52.8
+  },
+  "fwd 27": {
+   "worst": 1.87,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.1,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 27.2
+  },
+  "back 20": {
+   "worst": 1.39,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.13,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.8
+  },
+  "back 40": {
+   "worst": 1.92,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.13,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 39.1
+  },
+  "out 20": {
+   "worst": 1.65,
+   "n_bad": 0,
+   "at": [
+    0.02,
+    -0.13,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.8
+  },
+  "in 10": {
+   "worst": 1.03,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.21,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 9.9
+  }
+ },
+ "fleg_fore.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 95": {
+   "worst": 1.84,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    -0.17,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 68.5
+  },
+  "fwd 47": {
+   "worst": 1.54,
+   "n_bad": 0,
+   "at": [
+    -0.11,
+    -0.17,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.4
+  },
+  "back 12": {
+   "worst": 1.18,
+   "n_bad": 0,
+   "at": [
+    -0.1,
+    -0.27,
+    0.4
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 10.1
+  },
+  "back 25": {
+   "worst": 1.35,
+   "n_bad": 0,
+   "at": [
+    -0.1,
+    -0.27,
+    0.4
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.1
+  }
+ },
+ "fleg_paw.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 10": {
+   "worst": 1.15,
+   "n_bad": 0,
+   "at": [
+    -0.08,
+    -0.21,
+    0.1
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 3.2
+  },
+  "fwd 5": {
+   "worst": 1.08,
+   "n_bad": 0,
+   "at": [
+    -0.08,
+    -0.21,
+    0.1
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 1.6
+  },
+  "back 47": {
+   "worst": 1.86,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.7
+  },
+  "back 95": {
+   "worst": 2.75,
+   "n_bad": 1,
+   "at": [
+    -0.09,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 27.0
+  }
+ },
+ "fleg_toes.r": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "fwd 30": {
+   "worst": 1.29,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.28,
+    0.02
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  },
+  "fwd 15": {
+   "worst": 1.14,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.28,
+    0.02
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.9
+  },
+  "back 15": {
+   "worst": 1.43,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.9
+  },
+  "back 30": {
+   "worst": 1.83,
+   "n_bad": 0,
+   "at": [
+    -0.09,
+    -0.3,
+    0.06
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  }
+ },
+ "neck": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "nod down 30": {
+   "worst": 1.93,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.34,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.7
+  },
+  "nod up 30": {
+   "worst": 1.6,
+   "n_bad": 0,
+   "at": [
+    0.03,
+    -0.46,
+    0.7
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 22.7
+  },
+  "turn L 25": {
+   "worst": 1.4,
+   "n_bad": 0,
+   "at": [
+    -0.04,
+    -0.46,
+    0.73
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 18.8
+  },
+  "turn R 25": {
+   "worst": 1.47,
+   "n_bad": 0,
+   "at": [
+    0.03,
+    -0.46,
+    0.7
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 18.8
+  },
+  "tilt 12": {
+   "worst": 1.45,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.34,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 6.7
+  },
+  "tilt -12": {
+   "worst": 1.38,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.34,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 6.7
+  }
+ },
+ "neck_up": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "nod down 30": {
+   "worst": 1.84,
+   "n_bad": 0,
+   "at": [
+    0.02,
+    -0.35,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 17.6
+  },
+  "nod up 30": {
+   "worst": 1.5,
+   "n_bad": 0,
+   "at": [
+    0.02,
+    -0.46,
+    0.7
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 17.6
+  },
+  "turn L 25": {
+   "worst": 1.4,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.34,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.7
+  },
+  "turn R 25": {
+   "worst": 1.5,
+   "n_bad": 0,
+   "at": [
+    0.07,
+    -0.46,
+    0.75
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.7
+  },
+  "tilt 12": {
+   "worst": 1.17,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.34,
+    0.85
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.3
+  },
+  "tilt -12": {
+   "worst": 1.28,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.3
+  }
+ },
+ "skull": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "nod down 30": {
+   "worst": 3.98,
+   "n_bad": 3,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.5
+  },
+  "nod up 30": {
+   "worst": 3.51,
+   "n_bad": 4,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.5
+  },
+  "turn L 30": {
+   "worst": 1.68,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.3
+  },
+  "turn R 30": {
+   "worst": 3.41,
+   "n_bad": 2,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 14.3
+  },
+  "tilt 15": {
+   "worst": 1.87,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    -0.52,
+    0.92
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  },
+  "tilt -15": {
+   "worst": 2.25,
+   "n_bad": 1,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  },
+  "nod 25+jaw 26": {
+   "worst": 3.42,
+   "n_bad": 1,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.1
+  }
+ },
+ "jaw": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "shut 6": {
+   "worst": 1.16,
+   "n_bad": 0,
+   "at": [
+    0.05,
+    -0.63,
+    0.78
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 1.9
+  },
+  "open 13": {
+   "worst": 1.34,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    -0.6,
+    0.75
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 4.1
+  },
+  "open 26": {
+   "worst": 1.66,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    -0.6,
+    0.75
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 8.1
+  },
+  "open 26 + nod up 25": {
+   "worst": 2.94,
+   "n_bad": 3,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 12.1
+  },
+  "open 26 + turn 30": {
+   "worst": 1.7,
+   "n_bad": 0,
+   "at": [
+    -0.02,
+    -0.6,
+    0.75
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 15.0
+  }
+ },
+ "spring_tail": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "link 1 fwd 10": {
+   "worst": 1.71,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.46,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 7.3
+  },
+  "link 1 side 40": {
+   "worst": 3.26,
+   "n_bad": 3,
+   "at": [
+    0.01,
+    0.46,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 20.7
+  },
+  "link 2 fwd 10": {
+   "worst": 1.13,
+   "n_bad": 0,
+   "at": [
+    0.02,
+    0.56,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 5.7
+  },
+  "link 2 side 40": {
+   "worst": 1.38,
+   "n_bad": 0,
+   "at": [
+    0.02,
+    0.53,
+    0.47
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 13.8
+  },
+  "link 3 fwd 10": {
+   "worst": 1.08,
+   "n_bad": 0,
+   "at": [
+    0.0,
+    0.56,
+    0.42
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 4.1
+  },
+  "link 3 side 40": {
+   "worst": 1.36,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.59,
+    0.39
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 8.4
+  },
+  "link 4 fwd 10": {
+   "worst": 1.11,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.73,
+    0.33
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 2.5
+  },
+  "link 4 side 40": {
+   "worst": 1.12,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.74,
+    0.33
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 4.6
+  },
+  "all back 40": {
+   "worst": 2.88,
+   "n_bad": 1,
+   "at": [
+    0.01,
+    0.46,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 28.6
+  },
+  "curl fwd 10 each": {
+   "worst": 1.71,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.46,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 19.5
+  },
+  "wave": {
+   "worst": 2.08,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    0.46,
+    0.63
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 7.0
+  }
+ },
+ "zz_combined": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "walk contact": {
+   "worst": 1.87,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.1,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.7
+  },
+  "walk passing": {
+   "worst": 1.83,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.13,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.7
+  },
+  "run gather": {
+   "worst": 2.42,
+   "n_bad": 3,
+   "at": [
+    0.09,
+    0.31,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 29.9
+  },
+  "run stretch": {
+   "worst": 3.45,
+   "n_bad": 8,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 47.6
+  },
+  "bite": {
+   "worst": 1.95,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 32.7
+  },
+  "lunge reach": {
+   "worst": 3.68,
+   "n_bad": 11,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 45.0
+  },
+  "crouch": {
+   "worst": 1.63,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.31,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.5
+  },
+  "head turned": {
+   "worst": 2.04,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.7
+  },
+  "head up": {
+   "worst": 2.05,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.7
+  }
+ },
+ "zz_read": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "walk contact": {
+   "worst": 1.87,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.1,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.7
+  },
+  "bite": {
+   "worst": 1.95,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 32.7
+  },
+  "lunge reach": {
+   "worst": 3.68,
+   "n_bad": 11,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 45.0
+  },
+  "head turned": {
+   "worst": 2.04,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.7
+  },
+  "crouch": {
+   "worst": 1.63,
+   "n_bad": 0,
+   "at": [
+    0.09,
+    0.31,
+    0.54
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.5
+  }
+ },
+ "zz_edge": {
+  "rest": {
+   "worst": 1.0,
+   "n_bad": 0,
+   "at": [
+    -0.16,
+    -0.31,
+    0.01
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 0.0
+  },
+  "walk passing": {
+   "worst": 1.83,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.13,
+    0.43
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 24.7
+  },
+  "run stretch": {
+   "worst": 3.45,
+   "n_bad": 8,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 47.6
+  },
+  "bite": {
+   "worst": 1.95,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 32.7
+  },
+  "lunge reach": {
+   "worst": 3.68,
+   "n_bad": 11,
+   "at": [
+    0.01,
+    -0.03,
+    0.45
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 45.0
+  },
+  "head turned": {
+   "worst": 2.04,
+   "n_bad": 0,
+   "at": [
+    0.01,
+    -0.42,
+    0.89
+   ],
+   "squash": 0.0,
+   "head_clear_cm": {},
+   "head_pen_cm": {},
+   "moved_cm": 37.7
+  }
+ }
+}
