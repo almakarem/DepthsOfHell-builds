@@ -1,0 +1,38 @@
+# MB6 lean wanderer (worker mob_mb6)
+
+One Tripo body (MB6, game height 1.8 m) for three mobs: **Damned Huntsman** (crossbow), **Tormentor** (meat hook on a
+spring chain R, iron gaff L), **Oathbreaker** (broken sword R). Branch `tripo-mobs-mb6` (DepthsOfHell).
+
+- Body `assets/characters/mobs/mb6/mb6_tripo.glb`: rig b5, 19,498 triangles (rig_a FEAT `tri_budget` 19500, a collapse
+  over the finished mesh; raw Tripo 16k + cc0 hands + re-meshed regions were 40k). No stock clips in the glb.
+- Clips `mb6_clips.glb` (k14): Idle Walk Run Hit Death Shoot Volley (Huntsman/Oathbreaker locomotion),
+  IdleT WalkT RunT HitT HookThrow Lash (Tormentor: the hook hangs clear of his leg), Rend. Death is shared.
+- data/mob_models.json `tripo` entries for huntsman, tormentor, oathbreaker (aliases, ground walk 1.045 / run 4.05
+  model u/s, "attacks": arrow->own/Shoot, volley->own/Volley, hook->own/HookThrow, lash->own/Lash, rend->own/Rend).
+
+## What was checked (numbers)
+- Gate A (every bone through its range, 3 prop variants): body clean; shoulder_raise capped 120 (the vest armhole
+  crinkles in the back view past that). Sheets: gateA/.
+- Mesh audit (handoff/tools/mesh_audit): arm coverage 100 % (test 140 deg raise and the highest clip raise, Rend f7
+  119.5 deg); removed raw area = replaced hands + wrist cuffs only; no see-through in the z8 renders.
+- Clips k14: joint caps 0 frames over in every clip; elbow_gate PASS; wrist_gate PASS (0 frame-hands);
+  prop gate 0 crossings in every clip of all three variants; foot drift Walk 0.77 cm, idle/attacks/hit 0.
+- Ground speed: walk 1.045 / 1.046, run 4.125 / 3.97 (l/r) model u/s.
+- Gate B sheets (every 3rd-5th frame, idle every 12th; front / side / game): gateB/. Close-ups of extreme frames:
+  closeups/ (ref_raw.jpg = the raw model).
+
+## Review (one independent reviewer, fixed checklist) and fixes
+1. Head sank into the hood in deep forward bends (Rend, Lash, Death) -> head held up toward the target. Fixed.
+2. Gaff through the thighs while buckling in Death, across the face in the recoil and HitT -> held out from him. Fixed
+   (prop gate 0 crossings).
+3. Death too slow (2.2 s, still stretches) -> 1.8 s, slow settle on the floor instead of a frozen hold. Fixed.
+4. Pale skin band at the wrists between glove and bracer: the raw model's own bare wrist; accepted minor.
+5. HookThrow and Lash windups alike for ~0.2 s: they end differently (throw/haul vs downward whip); accepted.
+Also (manager lessons): Hit is a recoil (chest back, head whips, arms in); no hold over 0.3 s in one-shots.
+
+## Accepted minors
+- Boot edge 2-4 cm (game) into the floor in wide attack stances (foot roll); 3.6 cm heel at the start of the death crouch.
+- Run touchdown frames: the planted foot slips ~2 cm (game) at contact start/end.
+- Crossbow tip ~8 cm (game) under the floor for a few frames as the body lands in Death.
+- Hook chain: prop gate hangs it straight down through the floor on the dead body; the game's FloorLimit lays it.
+- Vest armhole slightly jagged when an arm goes forward/across (close-up only, as in the raw).
