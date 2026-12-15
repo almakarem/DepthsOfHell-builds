@@ -36,3 +36,14 @@ Also (manager lessons): Hit is a recoil (chest back, head whips, arms in); no ho
 - Crossbow tip ~8 cm (game) under the floor for a few frames as the body lands in Death.
 - Hook chain: prop gate hangs it straight down through the floor on the dead body; the game's FloorLimit lays it.
 - Vest armhole slightly jagged when an arm goes forward/across (close-up only, as in the raw).
+
+## In game (Mob look New) and probe
+- ingame/: idle z12/z8 (front, back, turned 40), attacks held at 0.25/0.45/0.6 (front and turned 60), hit, death
+  z8/z12, volley_h (left: Volley, lobbed; right: Shoot, level). Huntsman, Tormentor, Oathbreaker left to right.
+- Bone/prop probe (lessons 20, tools/mob_tripo/mb6/probe.tscn vs probe_blender.py; 5 samples per clip, hips/head/
+  hands/hand slots/feet/toes): max slot axis error 0.1-1.3 deg in every clip but Walk/WalkT/Run (2.1-4.2 deg, the
+  empty/gaff left hand mid-stride; 0.7-1.9 cm game); positions under 1 cm game elsewhere. Handslot travel is not
+  dropped by own_clips anywhere it matters (weapons stay gripped in the death too).
+- Tests --only=guardian_tripo,mob_models,own_clips_only,second_circle_mobs,variety,two_handed: all pass but
+  "bone_bow (new)" (the hero's bow draw, not a mob test). "couldn't resolve track": 0. No emissive in any glb.
+- variety and mob_models tests now set Mob look Classic (they check the classic looks of huntsman and tormentor).
