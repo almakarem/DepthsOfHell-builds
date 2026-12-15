@@ -1,0 +1,571 @@
+{
+ "mob_mb4_bash": {
+  "frames": 61,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    13.4,
+    24.0,
+    24.1,
+    10.7
+   ],
+   "r": [
+    9.4,
+    24.0,
+    7.7,
+    3.8
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    98.2,
+    80.2
+   ],
+   "r": [
+    104.7,
+    58.7
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 40,
+    "max_cm_per_frame": 0.42,
+    "at": 42
+   },
+   "r": {
+    "contact_frames": 26,
+    "max_cm_per_frame": 0.92,
+    "at": 5
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    7,
+    1.55
+   ],
+   [
+    "head",
+    7,
+    1.19
+   ],
+   [
+    "hand.l",
+    5,
+    2.54
+   ],
+   [
+    "hand.r",
+    28,
+    1.38
+   ],
+   [
+    "foot.l",
+    4,
+    3.05
+   ],
+   [
+    "foot.r",
+    2,
+    3.33
+   ],
+   [
+    "handslot.l",
+    12,
+    2.44
+   ],
+   [
+    "handslot.r",
+    28,
+    2.43
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_death": {
+  "frames": 145,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    13.6,
+    11.1,
+    10.7,
+    1.0
+   ],
+   "r": [
+    14.8,
+    22.7,
+    2.5,
+    2.0
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    45.8,
+    79.0
+   ],
+   "r": [
+    61.0,
+    32.0
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 21,
+    "max_cm_per_frame": 0.66,
+    "at": 31
+   },
+   "r": {
+    "contact_frames": 38,
+    "max_cm_per_frame": 0.69,
+    "at": 39
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    36,
+    1.39
+   ],
+   [
+    "head",
+    36,
+    1.38
+   ],
+   [
+    "hand.l",
+    36,
+    1.72
+   ],
+   [
+    "hand.r",
+    36,
+    1.61
+   ],
+   [
+    "foot.l",
+    60,
+    2.03
+   ],
+   [
+    "foot.r",
+    77,
+    2.78
+   ],
+   [
+    "handslot.l",
+    35,
+    3.33
+   ],
+   [
+    "handslot.r",
+    19,
+    8.25
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_hit": {
+  "frames": 31,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    6.5,
+    10.7,
+    15.2,
+    4.8
+   ],
+   "r": [
+    29.8,
+    24.0,
+    4.7,
+    5.3
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    97.5,
+    76.0
+   ],
+   "r": [
+    95.5,
+    30.6
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 30,
+    "max_cm_per_frame": 0.0,
+    "at": 24
+   },
+   "r": {
+    "contact_frames": 30,
+    "max_cm_per_frame": 0.0,
+    "at": 4
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    8,
+    0.32
+   ],
+   [
+    "head",
+    8,
+    0.78
+   ],
+   [
+    "hand.l",
+    8,
+    1.89
+   ],
+   [
+    "hand.r",
+    8,
+    1.11
+   ],
+   [
+    "handslot.l",
+    1,
+    2.48
+   ],
+   [
+    "handslot.r",
+    8,
+    1.11
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_idle": {
+  "frames": 193,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    5.2,
+    11.4,
+    10.2,
+    0.1
+   ],
+   "r": [
+    7.6,
+    24.0,
+    3.3,
+    0.3
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    43.6,
+    76.0
+   ],
+   "r": [
+    62.6,
+    32.2
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 192,
+    "max_cm_per_frame": 0.0,
+    "at": 1
+   },
+   "r": {
+    "contact_frames": 192,
+    "max_cm_per_frame": 0.0,
+    "at": 1
+   }
+  },
+  "pop": [],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_run": {
+  "frames": 47,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    6.4,
+    10.1,
+    12.6,
+    0.4
+   ],
+   "r": [
+    8.7,
+    7.7,
+    5.3,
+    0.2
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    50.5,
+    76.0
+   ],
+   "r": [
+    58.3,
+    37.1
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 18,
+    "ground_speed_mps": -2.322,
+    "max_dev_cm_per_frame": 7.7,
+    "lateral_max_cm_per_frame": 0.05
+   },
+   "r": {
+    "contact_frames": 18,
+    "ground_speed_mps": -2.282,
+    "max_dev_cm_per_frame": 7.95,
+    "lateral_max_cm_per_frame": 0.05
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    45,
+    2.15
+   ],
+   [
+    "head",
+    45,
+    2.14
+   ],
+   [
+    "hand.l",
+    45,
+    2.02
+   ],
+   [
+    "hand.r",
+    45,
+    1.99
+   ],
+   [
+    "foot.l",
+    45,
+    3.15
+   ],
+   [
+    "foot.r",
+    22,
+    2.79
+   ],
+   [
+    "handslot.l",
+    45,
+    2.0
+   ],
+   [
+    "handslot.r",
+    45,
+    1.97
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_slash": {
+  "frames": 73,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    12.0,
+    18.9,
+    11.0,
+    6.5
+   ],
+   "r": [
+    17.3,
+    24.0,
+    28.0,
+    8.5
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    72.6,
+    76.4
+   ],
+   "r": [
+    112.3,
+    77.0
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 58,
+    "max_cm_per_frame": 2.08,
+    "at": 28
+   },
+   "r": {
+    "contact_frames": 70,
+    "max_cm_per_frame": 0.0,
+    "at": 66
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    30,
+    1.13
+   ],
+   [
+    "head",
+    30,
+    1.41
+   ],
+   [
+    "hand.l",
+    30,
+    4.06
+   ],
+   [
+    "hand.r",
+    33,
+    20.46
+   ],
+   [
+    "foot.l",
+    27,
+    2.92
+   ],
+   [
+    "foot.r",
+    30,
+    1.37
+   ],
+   [
+    "handslot.l",
+    30,
+    4.75
+   ],
+   [
+    "handslot.r",
+    33,
+    24.41
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ },
+ "mob_mb4_walk": {
+  "frames": 73,
+  "cap_over": {},
+  "roll_bad": [],
+  "roll_flip": [],
+  "wrist": {
+   "l": [
+    4.7,
+    11.6,
+    10.4,
+    0.1
+   ],
+   "r": [
+    7.0,
+    24.0,
+    2.9,
+    0.5
+   ]
+  },
+  "wrist_bad": [],
+  "elbow_max": {
+   "l": [
+    43.3,
+    76.0
+   ],
+   "r": [
+    61.3,
+    31.0
+   ]
+  },
+  "slide": {
+   "l": {
+    "contact_frames": 40,
+    "ground_speed_mps": -0.787,
+    "max_dev_cm_per_frame": 2.33,
+    "lateral_max_cm_per_frame": 0.04
+   },
+   "r": {
+    "contact_frames": 40,
+    "ground_speed_mps": -0.787,
+    "max_dev_cm_per_frame": 2.32,
+    "lateral_max_cm_per_frame": 0.04
+   }
+  },
+  "pop": [
+   [
+    "hips",
+    40,
+    0.43
+   ],
+   [
+    "head",
+    40,
+    0.42
+   ],
+   [
+    "hand.l",
+    40,
+    0.47
+   ],
+   [
+    "hand.r",
+    40,
+    0.46
+   ],
+   [
+    "foot.l",
+    1,
+    0.65
+   ],
+   [
+    "foot.r",
+    37,
+    0.66
+   ],
+   [
+    "handslot.l",
+    40,
+    0.46
+   ],
+   [
+    "handslot.r",
+    40,
+    0.44
+   ]
+  ],
+  "roll_bad_n": 0,
+  "roll_flip_n": 0,
+  "wrist_bad_n": 0
+ }
+}
