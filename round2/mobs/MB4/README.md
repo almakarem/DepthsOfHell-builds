@@ -62,3 +62,11 @@ Run foot slide 6.8 cm; thrust slightly diagonal; spearhead small; knee notches f
 - data/mob_models.json: `knight.tripo` = entries/mb4.json without `variants`/`gate_*`; `soldier.tripo` = the same with `variants.soldier` merged over it (clips mb4_spear_clips.glb, its anims, its attacks, held spear + tower).
 - Gate tools: entries/mb4.json `gate_mob_models` (mob_mb4, mob_mb4_spear).
 - Soldier recolour variant later (same body).
+
+## Godot (4.7.2, branch merged with tripo-mobs 3d622049, local knight/soldier "tripo" wiring)
+- Probe (tools/mob_tripo/mb4_probe.gd) vs the Blender bake, every clip every 0.1 s, 12 bones: rest diff 0.04 deg; pose error at most 0.5 cm / 1.4 deg (Run toes 1.1 cm / 4.2 deg at the loop seam). The game plays the clips as baked.
+- In-game takes (ingame/, guardian_look shot mode, Mob look New, zoom 12 and 8): 0 "couldn't resolve track" warnings in all 12 runs.
+- Tests `--only=guardian_tripo,mob_models,own_clips_only,variety,second_circle_floors,second_circle_mobs`: 0 script errors, 0 unresolved tracks, 6 FAIL, all old-look pins the wiring has to update:
+  - variety: "Oathless Knight: the 2.0 ...glb" requires a kaykit2 path (now mb4_tripo.glb).
+  - mob_models: soldier "spawns wearing its own model" / "drawn at its scale" / "falls back to its stand-in" check the pre-Tripo soldier entry; "a soldier stands KayKit-tall" wants > 1.9 m, the brief's size is 1.85 m (measured 1.8).
+  - "every Guardian's Tripo body exists (swill_hound)": MB8 assets not imported in this worktree (the import run crashed on exit), not MB4.
