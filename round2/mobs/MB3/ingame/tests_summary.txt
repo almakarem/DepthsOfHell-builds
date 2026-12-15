@@ -1,0 +1,496 @@
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+  ok   floor 3-6 is the Chapel of Louviers
+  ok   a flooded nave: the chapel stands in water
+  ok   3 bell ropes, 2 holy water fonts, 3 chandeliers, 4 confession booths
+  ok   rows of pews and stone pillars (12 pews)
+  ok   the bells and booths stand along the side walls
+  ok   the altar under the rose window at the far end, the baptismal font in the middle
+  ok   pillars and the baptismal font are solid
+  ok   Luvart waits behind Sister Madeleine, tied to her by three threads
+  ok   the threads can't be struck until her shield breaks
+  ok   a bell rope offers its toll
+  ok   a blow while pulling stops the toll
+  ok   held 1.5 s, it tolls, then rests 30 s
+  ok   a party's bells rest 20 s
+  ok   walking through a holy water font: Anointed 8 s, the font refills in 20 s
+  ok   an empty font anoints no one until it refills
+  ok   a pew stands between a wave and the hero behind it
+  ok   it takes the blow and breaks
+  ok   pews regrow between phases
+  ok   a hero inside a confession booth is in it
+  ok   it holds a while
+  ok   and breaks after 6 s of use
+  ok   each chandelier hangs from a chain you can strike
+  ok   three blows and the chain parts: the chandelier drops, once
+  ok   a Sister under it is crushed
+  ok   behind a pillar is shadow, the open nave isn't
+  ok   chapel takes you to Luvart
+  ok   luvart window opens the threads
+  ok   luvart halo runs
+  ok   luvart verdict runs
+  ok   luvart gusts runs
+  ok   luvart stun runs
+  ok   luvart bell runs
+  ok   luvart sisters calls them
+  ok   phase 2 lifts her into the air
+  ok   luvart possession sets the meter
+  ok   luvart gates turns the minimum phase times off
+  ok   and back on
+  ok   Madeleine can only be killed from the console in phase 3
+  ok   her Choir lays a fan of stained-glass light with motes in it
+  ok   it stays while she sweeps
+  ok   a stagger cuts the sweep short: the light goes with it
+  ok   ...and is freed
+  ok   she prays at 10%: no light left behind
+  ok   she dies: no light left behind
+  ok   no Choir light anywhere in the nave
+  ok   the ascension mid-sweep takes the light away
+  ok   frozen mid-sweep, the light still frees itself 2.9 s on
+  ok   freeing her frees her light
+  ok   his HUD is up
+  ok   a hint shows under his bar: ethereal
+  ok   the first: what his ghost means, in one short line
+  ok   the rest wait their turn, never all at once
+  ok   a hint for what's happening now goes ahead of the general ones
+  ok   a hint for shield
+  ok   a hint for threads
+  ok   a hint for choir
+  ok   a hint for hymn
+  ok   a hint for pews
+  ok   a hint for halo
+  ok   a hint for verdict
+  ok   a hint for sisters
+  ok   a hint for anchors
+  ok   a hint for possession
+  ok   a hint for hide
+  ok   a hint for gusts
+  ok   a hint for crash
+  ok   a hint for falling
+  ok   a hint for phase3
+  ok   a hint for protect
+  ok   a hint for fate
+  ok   a hint for dash
+  ok   a hint for bell
+  ok   a hint for chandelier
+  ok   a hint shown this run is never queued again
+  ok   the Codex has a How to fight Luvart page, a line per mechanic
+  ok   the Falling Light: light gathers into him
+  ok   it fills as the ten seconds run (0.50)
+  ok   the pews stand through the Falling Light (their shadows are safe)
+  ok   he takes his full shape
+  ok   the charge is let go
+  ok   the release's ring smashes every pew in the nave
+  ok   broken boards left lying where each stood
+  ok   they cover nothing now
+  ok   and block no one
+  ok   and they don't grow back
+  ok   phase 3: he runs 1.7x as fast as before
+  ok   and leaps less: running on after you weighs in against a gap closer
+  ok   far off, he leaps 9 times in 200 looks (was every look)
+  ok   far off, he dashes most of the way (11.3 m)
+  ok   the dash is telegraphed: a line to where he'll stop
+  ok   then he goes
+  ok   and straight into a blow: scythe_combo
+  ok   its wind-up shorter than its own, still telegraphed
+  ok   the gap closed (2.2 m left)
+  ok   30,000 HP (pools 15,000 / 9,000 / 6,000), defence 110
+  ok   locked gates at 50% and 20%
+  ok   a blow on him counts 10% (9.5 of 95.2)
+  ok   small grey numbers and a ghostly bar while the rule holds
+  ok   Anointed: 35%
+  ok   blows on Madeleine wear her shield, never her life or his HP
+  ok   the shield is 8% of his HP
+  ok   about 4 s unhit and it is full again
+  ok   broken: for 6 s the three threads glow and can be struck
+  ok   a blow on a thread counts 150% to his HP
+  ok   Anointed: 250%
+  ok   each thread snaps at its cap
+  ok   all three cut in one window: he staggers 3 s
+  ok   a whole window is worth at most 9% + 5% (12.7% here, the first thread's test blows aside)
+  ok   the shield reforms untouchable for 10 s, 10% tougher
+  ok   it can't be touched while it reforms
+  ok   a new window no sooner than 20 s after the last
+  ok   after 20 s it opens again
+  ok   a bell stuns him 2 s and deals 4% of his max HP
+  ok   and cracks 35% of her shield
+  ok   a chandelier dropped on her: 8% of his max HP and a 3 s stagger
+  ok   Madeleine lured onto his lit sigil: 6%
+  ok   two Penitent Sisters crawl from the water
+  ok   a Sister reaching him heals him 3%
+  ok   never past the phase's top
+  ok   she swings and spins the censer, throws the rosary, sings hymns, calls the Choir of Lies and the incense
+  ok   the rosary flail wraps the hero and pulls them in
+  ok   a dash breaks free
+  ok   caught in the Choir of Lies: Silenced (no skills or gems)
+  ok   standing in a hymn ring's gap, it passes by
+  ok   the False Halo rolls out from him
+  ok   her incense fills a quarter of the nave
+  ok   a bell's toll blows it away
+  ok   the gate at 50%: what's past it is thrown away, phase 2 begins
+  ok   at 50% he rips her into the air: no damage while it plays
+  ok   four Reliquary Anchors slam down at the edges
+  ok   Madeleine hangs over the nave, out of reach (6.5 m)
+  ok   the Anchors stand at the room's edges
+  ok   five with three heroes
+  ok   up close he's out of reach
+  ok   from range, 10%
+  ok   her aura fills the Possession meter, twice as fast near the Anchors' smoke
+  ok   standing in a font, it doesn't rise
+  ok   inside a confession booth it drains, and you can't attack
+  ok   a bell's toll clears 30%
+  ok   full: Hijacked 3 s, his mask on your face
+  ok   the HUD says so
+  ok   three dash taps cut it to 1.5 s
+  ok   he hides in one Anchor (it glows white)
+  ok   that one is immune
+  ok   a bell's toll throws him out
+  ok   a blow on an Anchor counts in full, up to the per-hit cap
+  ok   an Anchor breaks: its chain whips up into him for 7%
+  ok   she drops lower
+  ok   one at a time: the next is warded 12 s
+  ok   his wing gusts batter the Anchors
+  ok   a gust flying north hits the rose window
+  ok   and glass rains on the Anchors below it
+  ok   a Sister at an Anchor's top mends it
+  ok   after 75 s a broken Anchor rises again
+  ok   all Anchors gone: she crashes to the floor
+  ok   both stunned 8 s, the threads wide open
+  ok   the crash's 10% stops at the 20% gate
+  ok   at 20% he tears free; she drops unconscious in the middle
+  ok   the threads and Anchors are gone
+  ok   the falling light burns the hero in the open
+  ok   behind a pillar, in its shadow, it can't
+  ok   after 10 s he stands in his full shape
+  ok   twin halo scythes, and he can be struck
+  ok   no 10% rule: full damage
+  ok   Madeleine has her own small bar; she can't be struck
+  ok   the hero's blows never hurt her
+  ok   a bell still stuns him, at half the chunk (2%)
+  ok   a hero standing in the swing takes it for her
+  ok   his cleave across the middle cuts her life (22%)
+  ok   each finished scythe combo comes faster
+  ok   combos of 3 to 5 swings
+  ok   she lives: at 10% she wakes and prays, binding him 4 s
+  ok   she dies: he heals 15% and rages, harder and faster
+  ok   with bigger cleaves
+  ok   the per-hit cap: no blow past 2% of his max HP (then the 10%)
+  ok   chained and bounced blows count half
+  ok   a chapel chunk is a fixed share: never a crit, gear never raises it
+  ok   a window is worth at most 14%
+  ok   a gate stops damage at 50%
+  ok   reached in 10 s, it holds until phase 1 has run 105 s (on the HUD)
+  ok   then it opens
+  ok   the 10% rule is shown
+  ok   after one breaks the next is warded 12 s
+  ok   the ward: past 0.6%/s over 3 s, 80% is cut (5.4% of 20% raw got through)
+  ok   a gold sheen on his bar while it cuts
+  ok   a party's Luvart has more HP, and every cap with it
+  ok   a perfect, maxed build needs 248 s (P1 105, P2 115, light and P3 28): at least 4 minutes
+  ok   walking in, the gate falls and the fight begins, his rules under his bar
+  ok   he falls; Madeleine lived
+  ok   he drops the key to the Fourth Circle
+  ok   his Tether, a relic and her Rosary (she lived): luvarts_tether, censer_of_louviers, madeleines_rosary
+  ok   and her journal
+  ok   a cursed altar rises where he fell
+  ok   the key opens the way down
+  ok   through it: the end card
+  ok   THIRD CIRCLE CLEARED, next the Fourth Circle
+  ok   if she died: his journal, and no Rosary
+  ok   the Broken Halo, the Censer of Louviers, Madeleine's Rosary and Luvart's Tether
+  ok   none of them is ever a random drop
+  ok   the Rosary: once a floor, her prayer heals you under 25%
+  ok   only once a floor
+  ok   
+  ok   the cursed rematch raises a cursed Luvart with his vessel
+  ok   and the fight starts at once
+  ok   his storm bolts land as the lightning writ, sigil first
+  ok   he comes down from the tempest with its own landing
+  ok   his wings spread as the phase turns
+  ok   Heaven's Verdict comes down as pillars of falling light
+  ok   one on every lit square (13)
+  ok   shedding the vessel he lets the light burst out
+  ok   his scythes swing with the halo scythe's gold blade
+  ok   mired_soul has a Codex page and a home in the Third Circle
+  ok   swill_hound has a Codex page and a home in the Third Circle
+  ok   rain_wraith has a Codex page and a home in the Third Circle
+  ok   penitent_sister has a Codex page and a home in the Third Circle
+  ok   flagellant has a Codex page and a home in the Third Circle
+  ok   candle_bearer has a Codex page and a home in the Third Circle
+  ok   glutton has a Codex page and a home in the Third Circle
+  ok   maw has a Codex page and a home in the Third Circle
+  ok   larder_rat has a Codex page and a home in the Third Circle
+  ok   confessor has a Codex page and a home in the Third Circle
+  ok   reliquary_mimic has a Codex page and a home in the Third Circle
+  ok   hollow_cherub has a Codex page and a home in the Third Circle
+  ok   drowned_monk has a Codex page and a home in the Third Circle
+  ok   ossuary_swarm has a Codex page and a home in the Third Circle
+  ok   possessed has a Codex page and a home in the Third Circle
+  ok   a mired_soul spawns, attacks (grasp) and hurts
+  ok   a swill_hound spawns, attacks (lunge) and hurts
+  ok   a rain_wraith spawns, attacks (sleet) and hurts
+  ok   a penitent_sister spawns, attacks (claw) and hurts
+  ok   a flagellant spawns, attacks (whip) and hurts
+  ok   a candle_bearer spawns, attacks (kindle) and hurts
+  ok   a glutton spawns, attacks (maul) and hurts
+  ok   a maw spawns, attacks (swallow) and hurts
+  ok   a larder_rat spawns, attacks (nibble) and hurts
+  ok   a confessor spawns, attacks (confess) and hurts
+  ok   a reliquary_mimic spawns, attacks (snap) and hurts
+  ok   a hollow_cherub spawns, attacks (triple) and hurts
+  ok   a drowned_monk spawns, attacks (drown) and hurts
+  ok   a ossuary_swarm spawns, attacks (rattle) and hurts
+  ok   a possessed spawns, attacks (shade) and hurts
+  ok   a Mired Soul lies sunk out of sight
+  ok   and climbs out when you come near
+  ok   its grasp holds you and slows you
+  ok   a Penitent Sister sinks into the flood and comes up at your back
+  ok   she rises
+  ok   without the bell she has no charge
+  ok   the Abbess's bell gives her the charge
+  ok   a Flagellant's scourge costs him blood and drives the others on (16.2 -> 21.0)
+  ok   a Glutton bursts into slowing sludge
+  ok   a Maw swallows you whole
+  ok   mash and it spits you out
+  ok   a Larder Rat eats the loot you left lying
+  ok   and gives it back when it dies
+  ok   a Confessor turns your Berserk into penance: slower blows and dash
+  ok   a Reliquary Mimic stands as a reliquary
+  ok   and springs when you come close
+  ok   a Rain Wraith fades out in the rain (0.08)
+  ok   and shows itself up close
+  ok   a Possessed goes into a mob: it swells (97 -> 213 HP)
+  ok   and comes out of it when it dies
+  ok   a Swill Hound's front legs swing on their own bones
+  ok   the twenty Third Circle models stand on the KayKit rigs, one light unlit mesh each, with the clips and their own bones ()
+  ok   the Tripo body wins, its nulls drop keys, the rest carries over (["glb", "rig", "scale", "clips", "held", "tripo"])
+  ok   the Classic Guardian look falls back to the old body (none here)
+  ok   a mob's Tripo body is worn while the Mob look is New
+  ok   the Guardian look does not change a mob's body
+  ok   the Classic Mob look falls back to the stand-in body, Guardians unchanged
+  ok   its weapons go in the named hands at their grip
+  ok   every Blender Guardian weapon loads
+  ok   every Guardian's Tripo body and weapons exist ([])
+  ok   a body with no corrective shapes gets no corrective driver
+  ok   Isaac's body gets the corrective driver for its elbow shapes (4)
+  ok   at rest its elbow corrective is off, bent past 112 degrees it is full (0.00 -> 1.00 at 118)
+  ok   Malakar's body says how fast its walk covers ground
+  ok   walking a fifth faster than its stride plays the walk a fifth faster (malakar_walk x1.20)
+  ok   far above walking pace it runs if it has a run, and never plays faster than its cap (malakar_run x1.50)
+  ok   its march loops, so every chop of the hold is animated
+  ok   his belt tails each bump off a capsule down his hips (2 tails, 2 capsules)
+  ok   the tails' rest place lies outside the hips capsule
+  ok   lazarus: knows which clips are its own
+  ok   lazarus: no stock clip gets through ()
+  ok   lazarus: has its own idle (asked as Idle_Combat -> 'lazarus_idle')
+  ok   lazarus: has its own move (asked as Walking_D_Skeletons -> 'lazarus_walk')
+  ok   lazarus: has its own death (asked as Death_C_Skeletons -> 'lazarus_death')
+  ok   lazarus: every move has a clip of its own (missing: )
+  ok   lazarus: a hit leaves it in its own clip (lazarus_block)
+  ok   lilith: knows which clips are its own
+  ok   lilith: no stock clip gets through ()
+  ok   lilith: has its own idle (asked as Idle -> 'lilith_idle')
+  ok   lilith: has its own move (asked as Running_A -> 'lilith_walk')
+  ok   lilith: has its own death (asked as Death_A -> 'lilith_death')
+  ok   lilith: every move has a clip of its own (missing: )
+  ok   lilith: a hit leaves it in its own clip (lilith_block)
+  ok   malakar: knows which clips are its own
+  ok   malakar: no stock clip gets through ()
+  ok   malakar: has its own idle (asked as 2H_Melee_Idle -> 'malakar_idle')
+  ok   malakar: has its own move (asked as Walking_A -> 'malakar_walk')
+  ok   malakar: has its own death (asked as Death_B -> 'malakar_death')
+  ok   malakar: every move has a clip of its own (missing: )
+  ok   malakar: a hit leaves it in its own clip (malakar_block)
+  ok   isaac: knows which clips are its own
+  ok   isaac: no stock clip gets through ()
+  ok   isaac: has its own idle (asked as Idle_Combat -> 'isaac_idle')
+  ok   isaac: has its own move (asked as Walking_D_Skeletons -> 'isaac_walk')
+  ok   isaac: has its own death (asked as Death_C_Skeletons -> 'isaac_death')
+  ok   isaac: every move has a clip of its own (missing: )
+  ok   isaac: a hit leaves it in its own clip (isaac_block)
+  ok   evelyn: knows which clips are its own
+  ok   evelyn: no stock clip gets through ()
+  ok   evelyn: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_idle')
+  ok   evelyn: has its own move (asked as Running_A -> 'evelyn_walk')
+  ok   evelyn: has its own death (asked as Death_B -> 'evelyn_death')
+  ok   evelyn: every move has a clip of its own (missing: )
+  ok   evelyn: a hit leaves it in its own clip (evelyn_block)
+  ok   lazarus_chained: knows which clips are its own
+  ok   lazarus_chained: no stock clip gets through ()
+  ok   lazarus_chained: has its own idle (asked as Idle_Combat -> 'lazarus_chained_idle')
+  ok   lazarus_chained: has its own move (asked as Walking_D_Skeletons -> 'lazarus_chained_walk')
+  ok   lazarus_chained: has its own death (asked as Death_C_Skeletons -> 'lazarus_chained_death')
+  ok   lazarus_chained: every move has a clip of its own (missing: )
+  ok   lazarus_chained: a hit leaves it in its own clip (lazarus_chained_block)
+  ok   ravus: knows which clips are its own
+  ok   ravus: no stock clip gets through ()
+  ok   ravus: has its own idle (asked as Idle -> 'ravus_idle')
+  ok   ravus: has its own move (asked as Running_B -> 'ravus_walk')
+  ok   ravus: has its own death (asked as Death_A -> 'ravus_death')
+  ok   ravus: every move has a clip of its own (missing: )
+  ok   ravus: a hit leaves it in its own clip (ravus_hit)
+  ok   aria: knows which clips are its own
+  ok   aria: no stock clip gets through ()
+  ok   aria: has its own idle (asked as Idle -> 'aria_idle')
+  ok   aria: has its own move (asked as Running_A -> 'aria_walk')
+  ok   aria: has its own death (asked as Death_A -> 'aria_death')
+  ok   aria: every move has a clip of its own (missing: )
+  ok   aria: a hit leaves it in its own clip (aria_hit)
+  ok   lucia: knows which clips are its own
+  ok   lucia: no stock clip gets through ()
+  ok   lucia: has its own idle (asked as Idle -> 'lucia_idle')
+  ok   lucia: has its own move (asked as Walking_A -> 'lucia_walk')
+  ok   lucia: has its own death (asked as Death_A -> 'lucia_death')
+  ok   lucia: every move has a clip of its own (missing: )
+  ok   lucia: a hit leaves it in its own clip (lucia_hit)
+  ok   evelyn_judged: knows which clips are its own
+  ok   evelyn_judged: no stock clip gets through ()
+  ok   evelyn_judged: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_judged_idle')
+  ok   evelyn_judged: has its own move (asked as Running_A -> 'evelyn_judged_walk')
+  ok   evelyn_judged: has its own death (asked as Death_B -> 'evelyn_judged_death')
+  ok   evelyn_judged: every move has a clip of its own (missing: )
+  ok   evelyn_judged: a hit leaves it in its own clip (evelyn_judged_block)
+  ok   cerberus: knows which clips are its own
+  ok   cerberus: no stock clip gets through ()
+  ok   cerberus: has its own idle (asked as Idle -> 'cerberus_idle')
+  ok   cerberus: has its own move (asked as Running_A -> 'cerberus_walk')
+  ok   cerberus: has its own death (asked as Death_A -> 'cerberus_death')
+  ok   cerberus: every move has a clip of its own (missing: )
+  ok   cerberus: a hit leaves it in its own clip (cerberus_hit)
+  ok   abbess: knows which clips are its own
+  ok   abbess: no stock clip gets through ()
+  ok   abbess: has its own idle (asked as Idle -> 'abbess_idle')
+  ok   abbess: has its own move (asked as Walking_B -> 'abbess_walk')
+  ok   abbess: has its own death (asked as Death_A -> 'abbess_death')
+  ok   abbess: every move has a clip of its own (missing: )
+  ok   abbess: a hit leaves it in its own clip (abbess_hit)
+  ok   gorger: knows which clips are its own
+  ok   gorger: no stock clip gets through ()
+  ok   gorger: has its own idle (asked as Idle -> 'gorger_idle')
+  ok   gorger: has its own move (asked as Walking_C -> 'gorger_walk')
+  ok   gorger: has its own death (asked as Death_A -> 'gorger_death')
+  ok   gorger: every move has a clip of its own (missing: )
+  ok   gorger: a hit leaves it in its own clip (gorger_hit)
+  ok   inquisitor: knows which clips are its own
+  ok   inquisitor: no stock clip gets through ()
+  ok   inquisitor: has its own idle (asked as Idle -> 'inquisitor_idle')
+  ok   inquisitor: has its own move (asked as Walking_A -> 'inquisitor_walk')
+  ok   inquisitor: has its own death (asked as Death_A -> 'inquisitor_death')
+  ok   inquisitor: every move has a clip of its own (missing: )
+  ok   inquisitor: a hit leaves it in its own clip (inquisitor_hit)
+  ok   inquisitor: all his own clips are there (missing [])
+  ok   inquisitor: he holds his iron and his shackle (2 props)
+  ok   inquisitor: his head bone's axis runs up (0.92), the hat's room sits on it
+  ok   inquisitor: his iron and shackle keep off his head and hat in every clip (nearest 0.72 m from its middle, heat 1.65 s inquisitor_brand)
+  ok   inquisitor: in the overhead holds (["verdict", "pyre"], 303 frames, every vertex) his iron and shackle keep 8 cm off his hat, brim and skull (0 samples in, least margin 0.004 m, )
+  ok   inquisitor: in the overhead holds the shackle's fist is over his shoulder (highest 0.698 m) only with both hands on the haft (widest gap 0.65 m, pyre 2.036 s)
+  ok   inquisitor: the shackle's fist never goes above his shoulder outside the two-handed overhead holds (highest -0.026 m over it, chains 1.10 s)
+  ok   inquisitor: the shackle's chain is pulled taut in the throw's hold only (hold 1.00, windup 0.00, idle 0.00)
+  ok   bell_ringer: knows which clips are its own
+  ok   bell_ringer: no stock clip gets through ()
+  ok   bell_ringer: has its own idle (asked as Idle -> 'bell_ringer_idle')
+  ok   bell_ringer: has its own move (asked as Walking_C -> 'bell_ringer_walk')
+  ok   bell_ringer: has its own death (asked as Death_A -> 'bell_ringer_death')
+  ok   bell_ringer: every move has a clip of its own (missing: )
+  ok   bell_ringer: a hit leaves it in its own clip (bell_ringer_hit)
+  ok   the Bell Ringer has all his own clips (missing: [])
+  ok   the Bell Ringer's own body carries no stock look's clip library
+  ok   every stock name the game may ask of him plays one of his own clips ()
+  ok   the Bell Ringer holds his bell on a bone
+  ok   the Bell Ringer's bell clears his skull and hood by 8 cm or more (nearest 0.141, swing at 0.90)
+  ok   cerberus: every clip asked of him is his own ()
+  ok   cerberus: his clips only turn bones (and move his hips) ()
+  ok   cerberus: a severed head stays gone while his idle plays (0.05)
+  ok   Lucia has all her own clips (missing: [])
+  ok   Lucia holds her sword on a bone
+  ok   Lucia's blade clears the top of her head and her halo by 8 cm or more (nearest 0.097, starfall at 0.28)
+  ok   the Abbess has all her own clips (missing: [])
+  ok   the Abbess holds her crozier and her bell on bones (2)
+  ok   her crozier and bell clear her head, veil and wimple by 8 cm or more (nearest 0.195, abbess_crozier hook at 0.75)
+  ok   lazarus: the first death drops him (state dead)
+  ok   lazarus: he falls in his own death (lazarus_death)
+  ok   lazarus: he gets back up (state spawning)
+  ok   lazarus: he rises in his own rise (lazarus_rise)
+  ok   lazarus: the second death is his own too (lazarus_death)
+  ok   lazarus_chained: the first death drops him (state dead)
+  ok   lazarus_chained: he falls in his own death (lazarus_chained_death)
+  ok   lazarus_chained: he gets back up (state spawning)
+  ok   lazarus_chained: he rises in his own rise (lazarus_chained_rise)
+  ok   lazarus_chained: the second death is his own too (lazarus_chained_death)
+  ok   the Gorger holds his cleaver and his meat on bones, and his head, belly and pot are found (2657/760/459)
+  ok   the Gorger's cleaver clears his face, skull and crown by 8 cm or more (nearest 0.339, gorger_forks at 1.38)
+  ok   the Gorger's meat clears his face, skull and crown by 8 cm or more (nearest 0.124, gorger_feast at 2.50)
+  ok   the Gorger's meat clears his belly by 8 cm or more (nearest 0.384, gorger_walk at 0.99)
+  ok   the Gorger's meat clears the pot on his hip by 8 cm or more (nearest 0.269, gorger_belly at 1.50)
+  ok   the Gorger's meat arm bends its elbow 120 or less (most 91.9, gorger_forks at 0.28)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
