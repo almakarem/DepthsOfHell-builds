@@ -121,6 +121,7 @@ Reviewer flags and what was done:
 4. **Death opened with 0.8 s of standing: fixed.** It is now 0.55 s: the stagger is bigger and the fall starts at 0.56 s.
 5. **Lunge hind-leg tuck folded the croup: fixed.** The tuck is about half what it was.
 6. **The down-side forepaw ended in the mouth: fixed** (self-review, Death end pose).
+7. **Death end pose had the upper hind leg sticking up: fixed** (manager). It now eases down and falls across the lower hind leg (Death_f080_game, Death_f132_game). Death metrics unchanged.
 
 Accepted minors (close-up only):
 - The belly fill is a little lighter and streaked against the hide at a 3x crop, and a small nub remains between the
