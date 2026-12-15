@@ -1,21 +1,30 @@
-# Gideon r2 READY (session 11)
+# Gideon r2 session 12 FIX ROUND (on top of the s11 package)
 
-Gideon round 2 (worker gideon_mot, sessions 1-11, 2026-12-14/15). Game branch `tripo-rigs-gideon-motion` @ b91a29b7 (worktree
-DoH_rigs_gm). Design + session log: handoff/gideon_r2_20261214.md (§9). NOT merged into tripo-rigs (merge on AMSA's yes).
-AMSA's k28 rejection: "Consecrate looks hideous, and that is it? that is all his attacks? we need more" -> a new Consecrate,
-8 new attacks, 3 phases, the bible mechanics, the Final Judgement, the prayer + fight-2 handoff.
+Game branch `tripo-rigs-gideon-motion` (worktree DoH_rigs_gm), clips `gideon_clips.glb` = r12 m2 (md5 ffd2a7c3; 26 old clips
+byte-identical, riposte_stance + vigil re-authored, gideon_fj_plant new). Showcase = ONE take `s12_show` (z8, floor 12, seed 52,
+the refectory, HUD on). Consecrate untouched (it passed). Design + log: handoff/gideon_r2_20261214.md §9 session 12.
 
-## What is here
-- `gideon_showcase.mp4`: ONE take, the whole fight at z8 (floor 12, seed 52, the refectory; never seed 23), HUD on (`--hud --bar=1`):
-  P1 (Oath, Dawn Arc, Shield Charge, Shield Wall, Riposte Stance + the hero striking it, Penitent Sweep, Martyr's Thrust, Last Rites,
-  Parry) -> P2 entry (his dark phase change + the horns prompt; the horns let out) -> Consecrate (holy ground) + Lance, Rising Dawn,
-  Pilgrim's Leap, Sun Brand, Vigil (Sickness) -> P3 entry = the Final Judgement (the hero in the shield's shadow) -> Judgement
-  columns, Last Rites -> 0 HP: the prayer, the one lightning strike, the Hand of Heaven rises, the bar refills GOLD.
-- `gideon_phone.mp4` (every segment, 960x540, labelled), `gideon_showcase_contact.jpg` (showcase_contact.py, one tile per move).
-- `clips/gideon_<phase>_<attack>_z8.mp4`: one clip per attack / phase change / Final Judgement / handoff, cut from the showcase take.
-- `strips/`: 6 frames of every clip (what the reviewers looked at). `review/`: the fresh reviewer reports + their grabs.
-- `s11_look/`: the stills I viewed for the session-11 fixes. `peaks.txt`: true peak of every file (all <= -1.6 dBTP).
-- `attacks/`, `consecrate/`: the earlier pages (silhouettes s9, the Consecrate redo), kept.
+## The fixes (times = the NEW gideon_showcase.mp4; stills in `s12_look/t<time>.jpg`)
+| # | fix | where to look |
+|---|---|---|
+| HIGH 1 | Rising Dawn spires = the holy-ground plate stone (lit warm brown, no emission, chunky toned facets) with WIDE straight amber seams (own unshaded pass), no zigzags; spawned clear of every body (1.05 m: stepped 1.15 m aside or skipped) | 48.3-49.1 |
+| HIGH 2 | Final Judgement: a NEW clip gideon_fj_plant: he lifts the shield, DRIVES it rim-first into the floor 0.6 m in front and kneels right behind it (the planted copy takes the held shield's exact transform: no jump); the hero is staged 1.9 m down the shadow, off the shield; the safe ground = a soft TAPERING ink shadow from the shield foot (no outline); shafts capless + soft-edged; a full-field amber wash (to the walls, the shadow carved out) rising in the count, full at 0 | 63.5-73.0 (plant 63.5-64.5, count 68-71, wash 72.3-73.0) |
+| MED 3 | Sun Brand: ridges of old-gold flame tongues stand up along every ray (1.5 m at the sword -> .55 m) | 55.0-55.8 |
+| MED 4 | P2 entry: his Consecrate plunge (a 2.3 s body beat) and at the blow the stone round him breaks into heaved plates with wide cracks | 37.3-38.5 |
+| MED 5 | Pilgrim's Leap: the shot is framed 1 m higher (`--lift`) | 50.6-51.4 (PARTLY: the helm still touches the boss-bar title at the apex, 51.2) |
+| MED 6 | Telegraphs: a thick ragged groove ETCHED in the stone, broken into runs, a broken deep-amber seam (no thin outline) on every Gideon warning incl. Vigil's; the leap mark's rim ragged + broken | 55.0 (Sun Brand), 59.5 (Vigil), 77.0 (Judgement rings), 51.4 (leap mark) |
+| MED 7 | Riposte Stance: a beckon (the blade point flicks at the foe twice a loop, head nods) + a glint up the blade edge each loop. Vigil: both knees, sword planted point-down, BOTH HANDS FOLDED on the hilt, head bowed, + Sickness waves rolling out from him | clips/gideon_p1_riposte_stance_z8.mp4; 59.5-60.2 |
+| LOW | the HoH is held in frame after the reveal and the take runs 3 s longer | 90-99.5 |
+
+Gates (clips): wg20/lwg/elb3 0, elbow_gate PASS, hclear fist >= 18.9 / sword >= 22.1 cm, FACEBOX game 0 / show16 0 / CHIN 0 (all 3),
+capeang <= 63; prop_gate fj_plant 0, riposte_stance 0, vigil = shield>skirt 189 @f19 (the set-down, as before) + the two-hand
+grip (by design) + sword>skirt 20 / sword>torso 24 (minor). Peaks <= -1.6 dBTP (`peaks.txt`). Tests: `--only=gideon` ALL PASSED.
+
+## Open / LOWs
+- The FJ count digits sat under the boss-bar title in this take (lifted to 4.3 m); now 3.7 m in the game (not re-taken).
+- Leap apex still grazes the boss bar at 51.2 s (more lift or a lower apex framing next).
+- Spires read darker than the plates on their shadow side (lit stone, as asked; could go lighter).
+- NOT done: the Judgement column tinting the hero (LOW), the Thrust hard cut at ~26.5 s (LOW).
 
 ## Attacks: switch per phase and mode (data/test_mobs/gideon.json `kit.attacks`; "on": false = off everywhere; GIDEON_KIT=0 = k28c)
 | attack | id | normal | cursed |
