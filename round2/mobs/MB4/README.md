@@ -70,3 +70,11 @@ Run foot slide 6.8 cm; thrust slightly diagonal; spearhead small; knee notches f
   - variety: "Oathless Knight: the 2.0 ...glb" requires a kaykit2 path (now mb4_tripo.glb).
   - mob_models: soldier "spawns wearing its own model" / "drawn at its scale" / "falls back to its stand-in" check the pre-Tripo soldier entry; "a soldier stands KayKit-tall" wants > 1.9 m, the brief's size is 1.85 m (measured 1.8).
   - "every Guardian's Tripo body exists (swill_hound)": MB8 assets not imported in this worktree (the import run crashed on exit), not MB4.
+
+## Review 2 (soldier thrust): fixed
+- Spear vs tower shield: new gate `tools/character_fit/spear_board_gate.py` tests the haft (its long axis, 400 samples) against the board's box, grown by the haft radius, on every frame of every soldier clip: 0 crossings in all 7 clips (gateB/soldier_spear_board.txt). Least clearance in the thrust is 0.13 rig units (10 cm game), at the guard (f0). In the old thrust the haft was also 0.6 m or more from the board: the "bend" at f18 is where the side and lside tiles meet, and in lside the board hides the middle of a haft that runs behind it.
+- Re-keyed as a shield-wall stab: the tower stays before him through the whole thrust (only a little angled, 0.15-0.2 off square), and the spear is driven out past its right edge, level, straight ahead. Before: closeups/before_thrust_board_out_left.jpg. After: closeups/spear_arms.jpg, gateB/soldier_thrust.jpg, and closeups/thrust_shieldwall_top.jpg (straight down: the haft beside the board, never across it).
+- Soldier gate B re-run (bake k22s): caps 0, elbow-roll 0, wrist bad 0 (thrust wrist R 36/24/18/11 flex/dev/roll/snap; the 36 is flex, limit 38), prop crossings 0, floor 0, no frozen holds; thrust feet planted, slide 0.
+- Godot: probe on the new clips 0.02 cm / 0.02 deg (Thrust); in-game takes ingame/soldier_Thrust_shieldwall_*.jpg, 0 unresolved tracks.
+- Tests: the soldier height bound is now 1.7-2.8 m (approved). 5 old-look FAILs remain for the merge: the knight's 2.0 path, three pre-Tripo soldier checks, and the height line, which now fails only on its gloom ratio (gloom 1.6 m < 0.8 x soldier 1.8 m). swill_hound passes now that MB8 is imported.
+- Emissive: none in any MB4 glb (no emissiveFactor, no emissive texture, no KHR_materials_emissive_strength).
