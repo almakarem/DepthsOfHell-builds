@@ -1,0 +1,72 @@
+{
+ "code": "X7",
+ "file": "X7_cherub.glb",
+ "facing_in_file": "+X",
+ "height": 0.9995,
+ "tris": 16840,
+ "verts_welded": 8422,
+ "game_size": "h0.9",
+ "islands": 1,
+ "islands_floating": [
+  {
+   "verts": 8422,
+   "area_cm2": 12128.37,
+   "span": 1.2889,
+   "gap_cm": null,
+   "region": "torso",
+   "centre": [
+    -0.005,
+    0.014,
+    0.123
+   ]
+  }
+ ],
+ "islands_tiny": 0,
+ "islands_top": [
+  {
+   "verts": 8422,
+   "area_cm2": 12128.37,
+   "span": 1.2889,
+   "gap_cm": null,
+   "region": "torso",
+   "centre": [
+    -0.005,
+    0.014,
+    0.123
+   ]
+  }
+ ],
+ "boundary_edges": 0,
+ "nonmanifold_edges": 0,
+ "open_loops": 0,
+ "open_loops_big": [],
+ "open_by_region": {},
+ "open_sheet_share": {
+  "arms/wings": 0.0,
+  "feet": 0.0,
+  "head": 0.0,
+  "hips/thighs": 0.0,
+  "legs/hem": 0.0,
+  "torso": 0.0
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0
+  },
+  "back": {
+   "red_share_of_body": 0.0
+  },
+  "left": {
+   "red_share_of_body": 0.0
+  },
+  "right": {
+   "red_share_of_body": 0.0
+  },
+  "game3q": {
+   "red_share_of_body": 0.0
+  },
+  "low3q": {
+   "red_share_of_body": 0.0
+  }
+ }
+}

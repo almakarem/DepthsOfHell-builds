@@ -1,0 +1,262 @@
+{
+ "code": "X1",
+ "file": "X1_maw.glb",
+ "facing_in_file": "+X",
+ "height": 0.8804,
+ "tris": 15705,
+ "verts_welded": 7972,
+ "game_size": "l1.6",
+ "islands": 11,
+ "islands_floating": [
+  {
+   "verts": 6141,
+   "area_cm2": 46874.27,
+   "span": 1.4363,
+   "gap_cm": 1.05,
+   "region": "body",
+   "centre": [
+    -0.005,
+    -0.032,
+    0.091
+   ]
+  },
+  {
+   "verts": 590,
+   "area_cm2": 27773.99,
+   "span": 1.3904,
+   "gap_cm": 1.09,
+   "region": "body",
+   "centre": [
+    -0.24,
+    -0.049,
+    0.057
+   ]
+  },
+  {
+   "verts": 10,
+   "area_cm2": 1.02,
+   "span": 0.0261,
+   "gap_cm": 4.01,
+   "region": "head",
+   "centre": [
+    0.115,
+    -0.203,
+    0.12
+   ]
+  }
+ ],
+ "islands_tiny": 6,
+ "islands_top": [
+  {
+   "verts": 6141,
+   "area_cm2": 46874.27,
+   "span": 1.4363,
+   "gap_cm": 1.05,
+   "region": "body",
+   "centre": [
+    -0.005,
+    -0.032,
+    0.091
+   ]
+  },
+  {
+   "verts": 590,
+   "area_cm2": 27773.99,
+   "span": 1.3904,
+   "gap_cm": 1.09,
+   "region": "body",
+   "centre": [
+    -0.24,
+    -0.049,
+    0.057
+   ]
+  },
+  {
+   "verts": 575,
+   "area_cm2": 5983.9,
+   "span": 0.6857,
+   "gap_cm": 0.45,
+   "region": "head",
+   "centre": [
+    -0.089,
+    -0.236,
+    0.078
+   ]
+  },
+  {
+   "verts": 490,
+   "area_cm2": 23009.71,
+   "span": 1.2139,
+   "gap_cm": 0.31,
+   "region": "body",
+   "centre": [
+    0.295,
+    0.032,
+    0.098
+   ]
+  },
+  {
+   "verts": 42,
+   "area_cm2": 4.31,
+   "span": 0.0141,
+   "gap_cm": 0.12,
+   "region": "head",
+   "centre": [
+    0.09,
+    -0.2,
+    0.181
+   ]
+  },
+  {
+   "verts": 34,
+   "area_cm2": 6.14,
+   "span": 0.0727,
+   "gap_cm": 0.55,
+   "region": "head",
+   "centre": [
+    -0.072,
+    -0.329,
+    0.025
+   ]
+  },
+  {
+   "verts": 30,
+   "area_cm2": 7.57,
+   "span": 0.1328,
+   "gap_cm": 0.71,
+   "region": "body",
+   "centre": [
+    -0.104,
+    -0.172,
+    0.229
+   ]
+  },
+  {
+   "verts": 20,
+   "area_cm2": 71.18,
+   "span": 0.0686,
+   "gap_cm": 0.31,
+   "region": "head",
+   "centre": [
+    0.268,
+    -0.258,
+    0.028
+   ]
+  }
+ ],
+ "boundary_edges": 213,
+ "nonmanifold_edges": 214,
+ "open_loops": 10,
+ "open_loops_big": [
+  {
+   "edges": 73,
+   "perimeter_cm": 189.3,
+   "span_cm": 81.3,
+   "region": "body/low",
+   "centre": [
+    -0.005,
+    0.167,
+    -0.343
+   ]
+  },
+  {
+   "edges": 30,
+   "perimeter_cm": 41.0,
+   "span_cm": 19.8,
+   "region": "body",
+   "centre": [
+    -0.104,
+    -0.172,
+    0.229
+   ]
+  },
+  {
+   "edges": 28,
+   "perimeter_cm": 35.2,
+   "span_cm": 17.1,
+   "region": "head",
+   "centre": [
+    0.087,
+    -0.2,
+    0.233
+   ]
+  },
+  {
+   "edges": 34,
+   "perimeter_cm": 33.4,
+   "span_cm": 10.9,
+   "region": "head",
+   "centre": [
+    -0.072,
+    -0.329,
+    0.025
+   ]
+  },
+  {
+   "edges": 10,
+   "perimeter_cm": 20.6,
+   "span_cm": 9.4,
+   "region": "head",
+   "centre": [
+    0.269,
+    -0.256,
+    0.021
+   ]
+  },
+  {
+   "edges": 10,
+   "perimeter_cm": 17.2,
+   "span_cm": 7.9,
+   "region": "body",
+   "centre": [
+    -0.331,
+    0.205,
+    0.177
+   ]
+  },
+  {
+   "edges": 10,
+   "perimeter_cm": 16.6,
+   "span_cm": 7.2,
+   "region": "head",
+   "centre": [
+    0.295,
+    -0.272,
+    0.021
+   ]
+  }
+ ],
+ "open_by_region": {
+  "body/low": 189.3,
+  "body": 73.4,
+  "head": 114.1
+ },
+ "open_sheet_share": {
+  "body": 0.011,
+  "body/low": 0.134,
+  "head": 0.015,
+  "head/low": 0.0,
+  "tail": 0.0,
+  "tail/low": 0.252
+ },
+ "seethru": {
+  "front": {
+   "red_share_of_body": 0.0
+  },
+  "back": {
+   "red_share_of_body": 0.0922
+  },
+  "left": {
+   "red_share_of_body": 0.0003
+  },
+  "right": {
+   "red_share_of_body": 0.0096
+  },
+  "game3q": {
+   "red_share_of_body": 0.0
+  },
+  "low3q": {
+   "red_share_of_body": 0.0038
+  }
+ }
+}

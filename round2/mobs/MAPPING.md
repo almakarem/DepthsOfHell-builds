@@ -28,8 +28,8 @@ attack clips for their weapon where it differs. Base rigs and clips first, then 
 | Mob (id) | Base | Variant | Held | Attacks to key |
 |---|---|---|---|---|
 | Storm Harpy (harpy, x0.95) | MB11 harpy | as modelled | none (talons) | dive, rake; fly + wing flaps |
-| Watcher of the Law (watcher) | **keep classic** | floating eye in a cage: no base fits | - | - |
-| Executor of Sentences (executor, x1.3) | MB5 brute | executioner's hood, leather apron | huge axe | behead (overhead), sweep |
+| Watcher of the Law (watcher) | **X3 own body** | caged floating eye (own rig: eye + lids, cage, chain links) | none | edict (raise), stare (shoot); float |
+| Executor of Sentences (executor, x1.3) | **X5 own body** | as modelled (hood mask, straps, apron) | huge axe | behead (overhead), sweep |
 | Tormentor (tormentor, x1.05) | MB6 lean wanderer | jailer: keys and chains on the belt, hood down | meat hook on a chain R, iron gaff L | hook (throw), lash |
 | Soldier of the Law (soldier) | MB4 knight | recoloured court livery (blue-grey tabard over the plate) | spear R, tower shield L | thrust, shove |
 | Gloom (gloom, x0.55) | MB7 legless ghost | recoloured near-black shadow, faint eyes | none | brush; float |
@@ -38,21 +38,21 @@ attack clips for their weapon where it differs. Base rigs and clips first, then 
 
 | Mob (id) | Base | Variant | Held | Attacks to key |
 |---|---|---|---|---|
-| Mired Soul (mired_soul) | MB7 legless ghost | mud recolour (brown-grey, wet dark hem) | none | grasp (raise), claw |
+| Mired Soul (mired_soul) | **X8 own body** | as modelled (mud drops removed, puddle ring thickened) | none | grasp (raise), claw; sludge drift |
 | Swill Hound (swill_hound, x0.8) | MB8 hound | as modelled (genitals removed) | none | lunge, bite (snout forward 0..+25 deg at bite peaks) |
 | Rain Wraith (rain_wraith) | MB7 legless ghost | pale sleet recolour, hood (Blender) | none | sleet (shoot), touch |
 | Penitent Sister (penitent_sister) + summon | MB3 nun | as modelled (less gloss) | none | charge, claw |
-| Flagellant (flagellant) | MB5 brute | DARK SACKCLOTH penitent's hood (never a tall white pointed hood: it read as KKK), welts painted on the back; scaled to about 1.85 m; kept simple, its own Tripo model comes in batch 2 | knotted scourge R | scourge (chop), whip (horizontal) |
+| Flagellant (flagellant) | **X6 own body** | as modelled (dark sackcloth hood) | knotted scourge R | scourge (chop), whip (horizontal) |
 | Candle Bearer (candle_bearer) | MB2 robed man | brown hood as modelled | pole crowned with tapers | kindle (raise), candle (chop) |
-| Glutton (glutton, x1.25) | MB5 brute | enlarged belly (Blender), stained bib | none | belly (slam), maul |
-| Maw (maw) | **keep classic** | a mouth in the floor: no base fits | - | - |
+| Glutton (glutton, x1.25) | **X4 own body** | as modelled | none | belly (slam), maul |
+| Maw (maw) | **X1 own body** | as modelled (own rig: jaw/lips, tongue chain, throat; ring fixed to the floor) | none | swallow (long), snap |
 | Larder Rat (larder_rat, x0.7) | MB9 rat | as modelled (debris removed) | none | nibble (bite + lunge, snout forward at peaks) |
 | Confessor (confessor) | MB2 robed man | black cassock recolour, purple stole, hood deep | rod with a silver cross | confess (long cast), rod (chop) |
-| Reliquary Mimic (reliquary_mimic) | **keep classic** | a box with legs: no base fits | - | - |
-| Hollow Cherub (hollow_cherub) | **keep classic** | plaster baby with little wings; MB10 would read as an imp | - | - |
+| Reliquary Mimic (reliquary_mimic) | **X2 own body** | as modelled (own rig: box, hinged lid jaw, tongue, four claw legs) | none | pounce (leap), snap |
+| Hollow Cherub (hollow_cherub) | **X7 own body** | as modelled (own rig: small winged body, wings cut free at the root) | none | triple (shoot), light (shoot); fly + wing flaps |
 | Drowned Monk (drowned_monk, x1.1) | MB2 robed man | bloated grey-green recolour, weed strands, hood back | bronze censer on a chain R | drown (raise), censer (chop) |
 | Ossuary Swarm (ossuary_swarm, x0.55) | MB1 skeleton | as modelled, no weapon | none | rattle |
-| Possessed (possessed, x0.95) | MB7 legless ghost | dark violet recolour, nun's veil rags (from MB3's veil) | none | shade (shoot), touch |
+| Possessed (possessed, x0.95) | **X9 own body** | as modelled (loose shreds removed, sleeve backs, hem thickened) | none | shade (shoot), touch; float |
 
 ## Olivier's fight adds
 
@@ -62,6 +62,25 @@ attack clips for their weapon where it differs. Base rigs and clips first, then 
 | Beggar Soul | O-M2 | as modelled | Olivier's bowl/coin as now | idle, walk, plead (kneel, hands up), hit, death |
 | Miser (weights) | O-M1 | verdigris recolour, no sack | none | walk, push (shoulder to the weight), hit, death |
 | Waster (weights) | O-M2 | verdigris recolour | none | run, fling, hit, death |
+
+## Batch 2 own bodies (coordinator, 2026-12-15)
+X1 Maw, X2 Reliquary Mimic, X3 Watcher, X4 Glutton, X5 Executor, X6 Flagellant, X7 Hollow Cherub, X8 Mired Soul and
+X9 Possessed now wear their OWN Tripo bodies (raw audit: audit_raw_b2/). The MB5 Glutton/Executor/Flagellant variants
+and the MB7 Mired Soul/Possessed variants are dropped; the attacks stay as listed. Own rig types: X1 mouth/jaw +
+tongue chain, X2 hinged lid jaw + four legs, X3 floating eye + lids + cage + chains, X7 small winged body; X4-X6
+humanoid, X8/X9 legless ghosts (like MB7). Queued after the batch-1 bases.
+
+| Code | Clips |
+|---|---|
+| X1 | idle (breathe, tongue loll), swallow, snap, hit, death (closes, sinks) |
+| X2 | idle (shut, lid twitch), walk/scuttle, pounce, snap, hit, death |
+| X3 | float idle (eye looks about), drift, edict, stare, hit, death (cage drops) |
+| X4 | idle, walk, run, belly slam, maul, hit, death |
+| X5 | idle, walk, run, behead, sweep, hit, death |
+| X6 | idle, walk, run, scourge, whip, hit, death |
+| X7 | hover idle, fly, triple shot, light, hit, death; wing flaps |
+| X8 | float idle, drift, grasp, claw, hit, death |
+| X9 | float idle, drift, shade, touch, hit, death |
 
 ## Not mobs: story characters
 R Ruth, T Talitha: idle, walk, run, talk/gesture. WK Whole Knight: the same plus a basic combat set (guard, slash, thrust, block, hit, death; his weapon and halo are Blender props).
@@ -74,9 +93,9 @@ R Ruth, T Talitha: idle, walk, run, talk/gesture. WK Whole Knight: the same plus
 | MB2 | humanoid, robe panels | idle, walk, run, hit, death | 2 casts (shoot, raise), long cast, dagger stab, 1H chop (rod/candle), censer chop |
 | MB3 | humanoid, robe panels, veil | idle, walk, run, hit, death | charge, claw; Madeleine's 6 censer/prayer clips |
 | MB4 | humanoid, plate | idle, walk, run, hit, death | sword slash + shield bash; spear thrust + shield shove |
-| MB5 | humanoid, kilt | idle, walk, run, hit, death | 2H overhead + sweep; rush; scourge chop + whip; belly slam + maul |
+| MB5 | humanoid, kilt | idle, walk, run, hit, death | 2H overhead cleave + rush (Reaver) |
 | MB6 | humanoid | idle, walk, run, hit, death | crossbow shoot; hook throw + lash; rend |
-| MB7 | ghost (spine + hem chains, no legs) | float idle, drift, fast drift, hit, death | wail, claw/touch, grasp, cast |
+| MB7 | ghost (spine + hem chains, no legs) | float idle, drift, fast drift, hit, death | wail (Lost Soul), brush (Gloom), sleet + touch (Rain Wraith) |
 | MB8 | quadruped | idle, walk, run, hit, death | bite, lunge |
 | MB9 | quadruped + tail chain | idle, walk, run, hit, death | bite, lunge |
 | MB10 | humanoid + wings + tail | idle (hover), walk, fly, hit, death | spit, claw, wing flaps |
