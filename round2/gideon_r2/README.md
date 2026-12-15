@@ -1,30 +1,28 @@
-# Gideon r2 session 12 FIX ROUND (on top of the s11 package)
+# Gideon r2 READY (session 13 finish, on top of the s12 fix round)
 
-Game branch `tripo-rigs-gideon-motion` (worktree DoH_rigs_gm), clips `gideon_clips.glb` = r12 m2 (md5 ffd2a7c3; 26 old clips
-byte-identical, riposte_stance + vigil re-authored, gideon_fj_plant new). Showcase = ONE take `s12_show` (z8, floor 12, seed 52,
-the refectory, HUD on). Consecrate untouched (it passed). Design + log: handoff/gideon_r2_20261214.md §9 session 12.
+Game branch `tripo-rigs-gideon-motion` (worktree DoH_rigs_gm), clips `gideon_clips.glb` = r12 m2 (UNCHANGED this session: no clip
+edits). Showcase = ONE take `s13_show2` (z8, floor 12, seed 52, the refectory, HUD on). Design + log: handoff/gideon_r2_20261214.md
+§9 session 13.
 
-## The fixes (times = the NEW gideon_showcase.mp4; stills in `s12_look/t<time>.jpg`)
-| # | fix | where to look |
-|---|---|---|
-| HIGH 1 | Rising Dawn spires = the holy-ground plate stone (lit warm brown, no emission, chunky toned facets) with WIDE straight amber seams (own unshaded pass), no zigzags; spawned clear of every body (1.05 m: stepped 1.15 m aside or skipped) | 48.3-49.1 |
-| HIGH 2 | Final Judgement: a NEW clip gideon_fj_plant: he lifts the shield, DRIVES it rim-first into the floor 0.6 m in front and kneels right behind it (the planted copy takes the held shield's exact transform: no jump); the hero is staged 1.9 m down the shadow, off the shield; the safe ground = a soft TAPERING ink shadow from the shield foot (no outline); shafts capless + soft-edged; a full-field amber wash (to the walls, the shadow carved out) rising in the count, full at 0 | 63.5-73.0 (plant 63.5-64.5, count 68-71, wash 72.3-73.0) |
-| MED 3 | Sun Brand: ridges of old-gold flame tongues stand up along every ray (1.5 m at the sword -> .55 m) | 55.0-55.8 |
-| MED 4 | P2 entry: his Consecrate plunge (a 2.3 s body beat) and at the blow the stone round him breaks into heaved plates with wide cracks | 37.3-38.5 |
-| MED 5 | Pilgrim's Leap: the shot is framed 1 m higher (`--lift`) | 50.6-51.4 (PARTLY: the helm still touches the boss-bar title at the apex, 51.2) |
-| MED 6 | Telegraphs: a thick ragged groove ETCHED in the stone, broken into runs, a broken deep-amber seam (no thin outline) on every Gideon warning incl. Vigil's; the leap mark's rim ragged + broken | 55.0 (Sun Brand), 59.5 (Vigil), 77.0 (Judgement rings), 51.4 (leap mark) |
-| MED 7 | Riposte Stance: a beckon (the blade point flicks at the foe twice a loop, head nods) + a glint up the blade edge each loop. Vigil: both knees, sword planted point-down, BOTH HANDS FOLDED on the hilt, head bowed, + Sickness waves rolling out from him | clips/gideon_p1_riposte_stance_z8.mp4; 59.5-60.2 |
-| LOW | the HoH is held in frame after the reveal and the take runs 3 s longer | 90-99.5 |
+## Session 13 fixes (manager review of the s12 look2 sheet; times = the NEW gideon_showcase.mp4; stills in `s13_look/`)
+| # | fix | where to look | seen |
+|---|---|---|---|
+| 1 | Final Judgement count digits at 3.1 m over him (were 4.3 m in the s12 take, 3.7 m untaken) | 66.0-71.0 (`t66.0`, `t68.0`, `t70.0`) | the digits sit between the boss bar and his helm, clear of the bar |
+| 2 | Pilgrim's Leap: the take camera now holds its lift through the airborne part (`--focus_up_gideon_leap=2.0 --focus_hold=1`, main.gd; takes only) | 51.0-51.2 (`t51.0`, `t51.05`, `t51.2`) | his whole body is below the HUD at the apex |
+| 3 | Rising Dawn spires lighter (warm lit stone 0.40/0.29/0.17 -> 0.66/0.53/0.35, light wraps their shadow side; no emission) | 48.3-49.0 | read as lit stone, not cut-outs |
+| 4 | Telegraph groove (Vigil, Judgement, every Gideon warning): a WIDE (0.44 m) near-black groove that seldom breaks, darkest at its middle, a chipped lip, a deep-amber smouldering seam inside (mottled, not dashed) | 59.8-61.4 (Vigil), 77.0-77.6 (Judgement) | reads etched in the stone, not a dashed UI line |
+| 5 | Vigil Sickness waves: dark (0.24/0.14/0.035), dense (a .9), taller, with a dark band on the floor at the foot; no glow | 59.8-61.4 | dark ripples rolling out inside the ring |
+| 6a | Judgement columns drawn from their far side only (cull_front): a hero standing in one is not washed yellow | 77.0-77.6 | the hero keeps his colours (a little Effekseer spark over him) |
+| 6b | Martyr's Thrust: its own lunge clip runs on through the dash (it popped upright mid-slide) | 26.6-27.2 | the low lunge carries through the slide, rises smoothly |
+| 7 | Riposte Stance beckon (s12 clip) | 19.0-21.0 (`t19.2`, `t19.6`; clips/gideon_p1_riposte_stance_z8.mp4) | the blade point flicks at the foe, glint up the edge |
 
-Gates (clips): wg20/lwg/elb3 0, elbow_gate PASS, hclear fist >= 18.9 / sword >= 22.1 cm, FACEBOX game 0 / show16 0 / CHIN 0 (all 3),
-capeang <= 63; prop_gate fj_plant 0, riposte_stance 0, vigil = shield>skirt 189 @f19 (the set-down, as before) + the two-hand
-grip (by design) + sword>skirt 20 / sword>torso 24 (minor). Peaks <= -1.6 dBTP (`peaks.txt`). Tests: `--only=gideon` ALL PASSED.
+Peaks <= -1.6 dBTP (`peaks.txt`). Tests `--only=gideon` (final commit): 0 script/compile errors, ALL TESTS PASSED.
 
-## Open / LOWs
-- The FJ count digits sat under the boss-bar title in this take (lifted to 4.3 m); now 3.7 m in the game (not re-taken).
-- Leap apex still grazes the boss bar at 51.2 s (more lift or a lower apex framing next).
-- Spires read darker than the plates on their shadow side (lit stone, as asked; could go lighter).
-- NOT done: the Judgement column tinting the hero (LOW), the Thrust hard cut at ~26.5 s (LOW).
+## LOWs
+- FJ count: when he stands tall the digit's foot meets his helm crest (it is clear of the bar and readable).
+- Leap apex: his raised sword tip reaches the boss bar's lower edge for a few frames (the body is clear).
+- Judgement column: the Effekseer column's sparks still pass over the hero (the GDScript shaft no longer tints him).
+- From s12: vigil sword>torso 24 at the rise; the take's staged knock shows the stock wall-slam ring (staging only).
 
 ## Attacks: switch per phase and mode (data/test_mobs/gideon.json `kit.attacks`; "on": false = off everywhere; GIDEON_KIT=0 = k28c)
 | attack | id | normal | cursed |
