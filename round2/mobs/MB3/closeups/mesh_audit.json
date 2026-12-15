@@ -167,7 +167,7 @@
   "Claw",
   "Death",
   "Hit",
-  "Idle.001",
+  "Idle",
   "Idle_Ready",
   "Rise",
   "Run",
@@ -284,9 +284,9 @@
     },
     {
      "t": 0.5,
-     "all_pct": 46.0,
+     "all_pct": 42.0,
      "body_side_pct": 89.0,
-     "first_hit_facing_axis": 22
+     "first_hit_facing_axis": 20
     },
     {
      "t": 0.7,
@@ -298,21 +298,21 @@
    "forearm": [
     {
      "t": 0.3,
-     "all_pct": 31.0,
+     "all_pct": 29.0,
      "body_side_pct": 0.0,
-     "first_hit_facing_axis": 10
+     "first_hit_facing_axis": 14
     },
     {
      "t": 0.5,
-     "all_pct": 33.0,
+     "all_pct": 31.0,
      "body_side_pct": 0.0,
      "first_hit_facing_axis": 15
     },
     {
      "t": 0.7,
-     "all_pct": 65.0,
-     "body_side_pct": 39.0,
-     "first_hit_facing_axis": 31
+     "all_pct": 67.0,
+     "body_side_pct": 44.0,
+     "first_hit_facing_axis": 32
     }
    ]
   }
