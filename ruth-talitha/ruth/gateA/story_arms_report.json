@@ -1,0 +1,272 @@
+{
+ "gid": "mob_r",
+ "glb": "C:/Users/TheAMSA/AppData/Local/Temp/claude/s/597170813354/scratchpad/r/b8/b8.glb",
+ "bones": {
+  "page.p_story_arms": [
+   {
+    "pose": "crossed arms",
+    "max_stretch": 3.95,
+    "edges_bad": 13,
+    "worst_at": [
+     0.345,
+     0.065,
+     1.385
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "elbow.l": 85,
+     "wrist.l": 16,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "arm_across.l": 11,
+     "shoulder_raise.r": 26,
+     "elbow.r": 82,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1,
+     "arm_across.r": 11,
+     "forearm_rise.l": 7,
+     "forearm_rise.r": 3
+    },
+    "past_cap": [
+     "arm_across.l 11>0",
+     "arm_across.r 11>0"
+    ],
+    "skull_clear": {}
+   },
+   {
+    "pose": "hug child",
+    "max_stretch": 5.38,
+    "edges_bad": 63,
+    "worst_at": [
+     0.408,
+     0.088,
+     1.545
+    ],
+    "angles": {
+     "shoulder_raise.l": 56,
+     "elbow.l": 72,
+     "wrist.l": 16,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "arm_across.l": 5,
+     "shoulder_raise.r": 56,
+     "elbow.r": 72,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1,
+     "arm_across.r": 5,
+     "forearm_rise.l": 3,
+     "forearm_rise.r": 3
+    },
+    "past_cap": [
+     "arm_across.l 5>0",
+     "arm_across.r 5>0"
+    ],
+    "skull_clear": {}
+   },
+   {
+    "pose": "cradle baby",
+    "max_stretch": 3.72,
+    "edges_bad": 20,
+    "worst_at": [
+     0.345,
+     0.065,
+     1.385
+    ],
+    "angles": {
+     "shoulder_raise.l": 29,
+     "elbow.l": 83,
+     "wrist.l": 16,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "arm_across.l": 9,
+     "shoulder_raise.r": 35,
+     "elbow.r": 69,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1,
+     "arm_across.r": 9,
+     "forearm_rise.l": 15,
+     "forearm_rise.r": 9
+    },
+    "past_cap": [
+     "arm_across.l 9>0",
+     "arm_across.r 9>0"
+    ],
+    "skull_clear": {}
+   },
+   {
+    "pose": "face in hands",
+    "max_stretch": 8.32,
+    "edges_bad": 114,
+    "worst_at": [
+     -0.044,
+     0.113,
+     1.954
+    ],
+    "angles": {
+     "shoulder_raise.l": 49,
+     "elbow.l": 100,
+     "wrist.l": 16,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "shoulder_raise.r": 49,
+     "elbow.r": 100,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1,
+     "forearm_rise.l": 69,
+     "forearm_rise.r": 69
+    },
+    "past_cap": [],
+    "skull_clear": {}
+   },
+   {
+    "pose": "comfort (r hand at hip)",
+    "max_stretch": 2.0,
+    "edges_bad": 0,
+    "worst_at": [
+     -0.41,
+     0.1,
+     1.569
+    ],
+    "angles": {
+     "shoulder_raise.l": 27,
+     "shoulder_out.l": 27,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "shoulder_raise.r": 27,
+     "elbow.r": 17,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1
+    },
+    "past_cap": [],
+    "skull_clear": {}
+   },
+   {
+    "pose": "tend table",
+    "max_stretch": 3.42,
+    "edges_bad": 10,
+    "worst_at": [
+     0.408,
+     0.088,
+     1.545
+    ],
+    "angles": {
+     "shoulder_raise.l": 24,
+     "elbow.l": 42,
+     "wrist.l": 16,
+     "hip_out.l": 4,
+     "shin_back.l": 1,
+     "shoulder_raise.r": 24,
+     "elbow.r": 42,
+     "wrist.r": 16,
+     "hip_out.r": 4,
+     "shin_back.r": 1
+    },
+    "past_cap": [],
+    "skull_clear": {}
+   }
+  ],
+  "page.p_story_legs": [
+   {
+    "pose": "kneel (r knee down)",
+    "max_stretch": 9.61,
+    "edges_bad": 288,
+    "worst_at": [
+     -0.058,
+     0.382,
+     0.367
+    ],
+    "angles": {
+     "shoulder_raise.l": 27,
+     "shoulder_out.l": 27,
+     "hip_forward.l": 81,
+     "hip_out.l": 39,
+     "knee.l": 83,
+     "shin_back.l": 3,
+     "shoulder_raise.r": 27,
+     "shoulder_out.r": 27,
+     "hip_back.r": 14,
+     "hip_out.r": 5,
+     "knee.r": 68,
+     "shin_back.r": 83
+    },
+    "past_cap": [
+     "hip_forward.l 81>35",
+     "hip_out.l 39>25",
+     "knee.l 83>70",
+     "shin_back.r 83>40"
+    ],
+    "skull_clear": {}
+   },
+   {
+    "pose": "kneel bowed",
+    "max_stretch": 9.61,
+    "edges_bad": 282,
+    "worst_at": [
+     -0.058,
+     0.382,
+     0.367
+    ],
+    "angles": {
+     "shoulder_raise.l": 28,
+     "shoulder_out.l": 28,
+     "shoulder_back.l": 7,
+     "hip_forward.l": 81,
+     "hip_out.l": 39,
+     "knee.l": 83,
+     "shin_back.l": 3,
+     "shoulder_raise.r": 28,
+     "shoulder_out.r": 28,
+     "shoulder_back.r": 7,
+     "hip_back.r": 14,
+     "hip_out.r": 5,
+     "knee.r": 68,
+     "shin_back.r": 83,
+     "trunk_bend": 8
+    },
+    "past_cap": [
+     "hip_forward.l 81>35",
+     "hip_out.l 39>25",
+     "knee.l 83>70",
+     "shin_back.r 83>40"
+    ],
+    "skull_clear": {}
+   },
+   {
+    "pose": "squat",
+    "max_stretch": 7.34,
+    "edges_bad": 25,
+    "worst_at": [
+     0.049,
+     0.044,
+     0.718
+    ],
+    "angles": {
+     "shoulder_raise.l": 27,
+     "shoulder_out.l": 27,
+     "hip_forward.l": 60,
+     "hip_out.l": 17,
+     "knee.l": 85,
+     "shin_back.l": 27,
+     "shoulder_raise.r": 27,
+     "shoulder_out.r": 27,
+     "hip_forward.r": 60,
+     "hip_out.r": 17,
+     "knee.r": 85,
+     "shin_back.r": 27
+    },
+    "past_cap": [
+     "hip_forward.l 60>35",
+     "hip_forward.r 60>35",
+     "knee.l 85>70",
+     "knee.r 85>70"
+    ],
+    "skull_clear": {}
+   }
+  ]
+ }
+}
