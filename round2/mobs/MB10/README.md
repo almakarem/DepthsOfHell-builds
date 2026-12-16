@@ -47,7 +47,11 @@ bare and with the game's layers on. 0 "couldn't resolve track" (the body glb car
 First probe run caught it: with the stock Rig_Medium clips left in the body glb, every own/ track failed to resolve
 and the imp stood still in game (manager's MB2 lesson; fixed the same way).
 ingame/: guardian_look shots, Mob look New, zoom 12 and 8 (idle; Throw/Claw/Hit/Death held at 0.42; Walk/Run/
-Throw/Death held at 0.97; --solo versions).
+Throw/Death held at 0.97; --solo versions). h_*.jpg are the final takes after the game fix below; the earlier ones
+show mobs.json's stand-in horn cones (glowing) over his own horns.
+Game fix on the branch: enemy.gd skips the mobs.json "horns" cones for a fitted body (custom_look).
+Tests (--only=guardian_tripo,mob_models,own_clips_only,first_circle --retries 0): ALL TESTS PASSED, 0 SCRIPT
+ERROR, 0 "couldn't resolve track". No emissive in either glb.
 
 ## Self-review (13 a-g) and the independent reviewer
 Self-review a-g: shoulders/armpits clean to raise 110 (capped there); elbows bend without candy-wrapping
