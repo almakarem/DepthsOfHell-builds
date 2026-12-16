@@ -37,3 +37,16 @@ Fixed:
 - Blows hit her at 30% and mostly frighten her.
 
 (autoplay_k12_sheet: one frame every 30 s of the first ~5 minutes; it shows tuning, not a finished route.)
+
+## Round 3: tour_z8.mp4 (game 1341a4e4), after round 2 (FAIL)
+- The tour now sets her beside each beat, so Gideon's meeting and the unmasking are on camera. In round 2 the random layout kept both out of shot.
+- Gideon turns to her, and the view widens to hold them both while they talk.
+- The unmasking: she stands beside him, there is a flash, and his wings open, then the dialogue.
+- No Curse badge until the floor ends.
+- Hands come out of walls the camera sees.
+- Niches throw off whatever chased her.
+- Nothing is near Ajvar when he comes back.
+- "seen!" shows instead of "sneaking".
+- The start line waits for the banner.
+- The first wake has its own line.
+- The handprint is bigger, with a faint red light.
