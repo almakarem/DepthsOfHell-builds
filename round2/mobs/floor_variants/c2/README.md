@@ -118,3 +118,7 @@ The texture-level body luma, from `fv_paint.py`'s report (base Color map vs vari
 | lost_soul | -1% |
 
 The tests were re-run after r2 on the same groups: ALL TESTS PASSED, 0 SCRIPT ERROR, 0 "couldn't resolve track", no blend-shape-count drop. The albedo stays the only change, with no emissive.
+
+## r2 tweak: lost_soul hem
+
+The 2-3 teal hem read a little bright and cyan at z8. Its saturation and value are now about 15% lower, in the hem area only; the skin is unchanged. Body texture luma: -3% against today. `lostsoul_23_hem_tweak.jpg` shows it at z8 on 2-3: today vs r2 before the tweak vs after. Tests re-run in one glock hold: ALL TESTS PASSED, 0 SCRIPT ERROR, 0 "couldn't resolve track".
