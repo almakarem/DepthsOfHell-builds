@@ -50,3 +50,11 @@ Fixed:
 - The start line waits for the banner.
 - The first wake has its own line.
 - The handprint is bigger, with a faint red light.
+
+## Round 4: tour_z12.mp4 (game 5cc4eaf1), after round 3 (FAIL)
+- The marks sat on the cell edge, inside the wall's stone, so they were invisible. They now go on the wall's real face (found by a ray), on bare stretches only (no shelves or buttresses). A test checks each one is within 0.15 m of the face.
+- The wings fold away before Ajvar comes back.
+- Gideon walks over to her before they talk.
+- No mimics on her floor. Nothing is left standing on her when she wakes.
+- The push is stronger.
+- The tour turns the camera to the twist wall as it rises.
