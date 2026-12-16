@@ -89,3 +89,25 @@ verdigris multiply now keeps brightness (0.82, 1.22, 1.02).
 Open: in the shot tool the Waster's held own/Fling frame shows arms low rather than the heave; the Godot bone probe
 of Fling matches Blender (<= 0.4 cm), so the clip plays right; a live fling take needs the weights scene (the shot
 tool has no weight).
+
+## Fix round 1 (coordinator review)
+1. Cup -> a small wooden begging bowl on his Tripo body: top r 0.10, bottom r 0.065, h 0.08 model units (x 0.745:
+   about 15 cm across, 6 cm deep), wood (0.30, 0.20, 0.11), rough 0.8, dark mouth disc, thin rim. The code-built bowl
+   (olivier_beggar.gd BOWL / WOOD, Tripo body only; the stand-in keeps its old cup) and om2_cup.glb match.
+2. Upright: its mouth now lies along the mean "up" of handslot.r over Idle, Walk, Plead and IdlePlead,
+   so it is no longer lined up with the palm normal, which was 40 degrees off and tipped it toward pouring.
+   CUP_AT_TRIPO is (-0.032, 0.024, -0.044) and CUP_ROT_TRIPO is (-42.5, -20.0, 48.9).
+   Tilt from upright (gateB/bowl_tilt.txt): Idle 12, Walk 15, Plead 16, IdlePlead 14 degrees max. Hit swings it
+   to 53 degrees during the recoil.
+   Prop gate (gateB/prop_gate_beggar.txt), beggar clips: the bowl touches his own hand and fingers, 5-11 faces
+   crossing (Idle 8, Walk 11, Plead 11, IdlePlead 5, Hit 11). Nothing reaches the body, the legs or the floor.
+   Takes: ingame/v3_bowl_z8.jpg (Idle, Walk, Plead, IdlePlead) and v3_bowl_z5.jpg show it small, upright and held
+   forward.
+3. Real Fling take: main.gd guardian_look `--weight` gives the Waster one of Olivier's brass weights and runs him
+   live (filmed with --write-movie at 30 fps, z6). ingame/fling_sequence_z6.jpg shows the load at 1.4-1.8 s, the
+   heave with his hands on the drum at 1.87 s, the release at 1.93-1.97 s when the drum leaves, then the
+   follow-through. ingame/fling_release_z6_f58.jpg is the still at the release.
+   The take caught a facing bug, now fixed. Turning the node toward the weight with look_at, while Enemy also turns
+   the model toward the hero, set him heaving off to one side. The body now turns square to the weight
+   (OlivierPusher._face_weight). The stock path is unchanged.
+Tests rerun: ALL TESTS PASSED (248 ok, 0 FAIL, 0 "couldn't resolve track"). Probe vs Blender is unchanged, worst 1.2 cm.
