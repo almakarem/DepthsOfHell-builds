@@ -1,6 +1,6 @@
 # MB7: the legless ghost (round 2, mobs)
 
-The base for **Lost Soul** (wail), **Gloom** (brush) and **Rain Wraith** (sleet shoot and touch). Branch `tripo-mobs-mb7`, commit 4867c609.
+The base for **Lost Soul** (wail), **Gloom** (brush) and **Rain Wraith** (sleet shoot and touch). Branch `tripo-mobs-mb7`, commit 9db40aa7 (round 2 4867c609, then the no-emission fix).
 
 ## Round 2 rework (manager review of 63be55f / f9947124)
 1. **Hit** is now a real recoil. The chest snaps back and away (chest X-16 Z12), the head whips (X-20 Z18), and both arms come IN and up (raise 60-64, elbow 84-88), then counter-sway and settle by 0.6 s. At the game camera it reads clearly differently from Wail's spread arms (gateB/attacks.jpg, cols 3 and 7).
@@ -11,6 +11,8 @@ The base for **Lost Soul** (wail), **Gloom** (brush) and **Rain Wraith** (sleet 
    - `mb7_gloom.glb`: the same body, repainted near-black with faint pale-violet eyes. 17.9k tris.
    - `mb7_rain_wraith.glb`: a pale sleet repaint, pale-blue eyes, and a simple cloth hood (lat-long cowl round head and hair, face opening, draped to the shoulders, weighted to head/neck/chest). 19.4k tris.
    - Both share the skeleton, so mb7_clips.glb drives them. The tripo entries for gloom and rain_wraith point at them (data/mob_models.json, tools/mob_tripo/entries/mb7.json).
+   - **Never self-lit** (manager fix after round 2): the eyes are albedo paint only, toned down: faint pale violet (0.48,0.42,0.62) on Gloom and pale blue (0.62,0.72,0.82) on Rain Wraith. Neither glb has an emissiveFactor or KHR_materials_emissive_strength. variants.jpg and ingame/ingame_z8*.jpg are re-shot on this build.
+   - **Gloom size:** mobs.json scale 0.55 × entry scale 1.0. The drawn height in Godot (tests' _drawn_height: mesh top × model scale) is 0.99 m, under the 1.44 m (0.8 × 1.8 m) limit. The test line reads "the gloom is small (1.0 m)". ingame/ingame_z8_crop.jpg shows it between a Lost Soul and a Rain Wraith.
    - A Godot fix was found here. Blender's jpg carries Exif/ICC segments, Godot 4.7's glTF import refuses that embedded jpg, and the body came in white. variant_mb7.py now strips those segments.
 
 ## Base
@@ -92,4 +94,3 @@ Caps (joint_caps on the rig): shoulder raise 120, back 30, elbow 110, forearm ro
   - Hit PASS and Death PASS (the opening could drift more; it does).
   - Cast's gather was at the face: FIXED, now the hands are before the chest and the palms face out at release.
   - See-through PASS, variants PASS. Nit: the hood top is a smooth dome. ACCEPTED: it reads as cloth at the game camera.
-- Gloom's eyes read brighter than "faint" in close renders. They are small at the game camera.
