@@ -56,11 +56,14 @@ Game scale 0.5106 (1.2 m tall, hunched). The body is 18.5k triangles, collapsed 
   - Miser: no sack. IdleFree and WalkFree are aliased.
 
 ## Godot (Mob look New)
-- In-game takes in `ingame/`: z12 and z8, idle and attack.
-  - The collector holds Grab and the Miser holds Push, both at 0.45 of the clip.
-  - On the left of each take is the collector with his sack. On the right is the Miser, tinted verdigris, with no sack.
-  - The yellow cross under the collector is his ink summon effect.
-- Tests (`guardian_tripo, mob_models, own_clips_only, olivier_collectors, olivier_weights, olivier_kit`):
+- In-game takes in `ingame/`, re-shot at z8 with the hero in the middle, the collector on his left and the Miser on his right. Each take has a full frame and a 2x crop (`*_crop.jpg`).
+  - Poses: idle, walk (0.25 of the clip), attack (collector Grab and Miser Push, 0.45 of the clip), swing (collector SackSwing at the top of the wind-up and Miser Push, 0.3 of the clip).
+  - Command: `--shot=... --scenario=roster --mobs=olivier_collector,olivier_miser --zoom=8 --pose=P --frac=F --gap=1.9 --ahead=0 --hero --heights --set=mob_look:new`
+- **Drawn height in game** (top of the meshes above the floor, from `--heights`): hero 2.29 (crown included), collector 1.20, Miser 1.20. Each add is 52% of the hero.
+  - The first takes measured collector 0.84 and Miser 1.02, because each script's DEF scale (0.7 and 0.85, sized for the old stand-in) multiplied the entry scale.
+  - The entry scales are now 0.7294 for the collector and 0.6007 for the Miser, so both stand the designed 1.2 m. This also keeps the 0.33 m/s walk speed true.
+- Tests after the rescale (mob_models, own_clips_only, olivier_collectors, olivier_weights): ALL TESTS PASSED.
+- Earlier tests (`guardian_tripo, mob_models, own_clips_only, olivier_collectors, olivier_weights, olivier_kit`):
   - All pass except one. The Olivier boss Hook chain effect ("a miss: the chain drops slack", in olivier kit fx) fails. That test is outside this change.
   - 0 SCRIPT ERROR or Parse Error.
   - 0 "couldn't resolve track", because the stock Rig_Medium clips are stripped from `om1_tripo.glb`.
