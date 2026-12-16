@@ -58,3 +58,7 @@ Fixed:
 - No mimics on her floor. Nothing is left standing on her when she wakes.
 - The push is stronger.
 - The tour turns the camera to the twist wall as it rises.
+
+## Round 5: tour_z14.mp4 (game 79d4c190), after round 4 (narrow FAIL: the twist wall)
+- The shifting wall now rumbles first (0.9 s), and a red seam glows across the corridor with a red glare. It grinds up over 1.8 s with dust and small shakes, then the glow fades.
+- The tour holds the camera on it, at about 0:30–0:34. tour_z14_twist_strip.jpg shows 2 frames per second of 0:28–0:40.
