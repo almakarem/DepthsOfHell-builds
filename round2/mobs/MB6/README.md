@@ -47,3 +47,12 @@ Also (manager lessons): Hit is a recoil (chest back, head whips, arms in); no ho
 - Tests --only=guardian_tripo,mob_models,own_clips_only,second_circle_mobs,variety,two_handed: all pass but
   "bone_bow (new)" (the hero's bow draw, not a mob test). "couldn't resolve track": 0. No emissive in any glb.
 - variety and mob_models tests now set Mob look Classic (they check the classic looks of huntsman and tormentor).
+
+## Shoot re-key (manager review, round 2; branch commit 5bc22ed5, clips k16)
+- An aimed shot: the stock at the right shoulder, his cheek down by it, the bow held along the mob's facing (the bolt's
+  flight) with its prod level; the left hand under the fore-stock. Body turn reduced so the left arm stays in its cap.
+- **Bow axis vs facing at the release frame (f33 of 79): 6.1 deg** (aim hold f24-45: 5.1-8.5 deg; prod tilt under 2 deg).
+- Gates on k16: caps 0 over, elbow_gate PASS, wrist_gate PASS, prop gate 0 crossings in every clip of all three
+  variants, probe Shoot max 0.2 cm / 0.2 deg (other clips unchanged).
+- In game: ingame/shoot3_z8.jpg and shoot3_z12.jpg: three huntsmen held at the release, turned 0 (facing the camera:
+  the bow foreshortened toward it), +45 and -45. gateB/mob_mb6_Shoot.jpg and closeups/shoot_hands.jpg re-rendered.
