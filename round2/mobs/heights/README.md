@@ -1,3 +1,129 @@
+# Tripo mob heights: the fix (worker mob_heights, 2026-12-16, round 2)
+
+DoH branch `tripo-mobs-heights` (merged origin/tripo-mobs 7b435b01). The coordinator approved scaling the mobs, not
+Ajvar. Only the tripo "scale" numbers changed, in data/mob_models.json and tools/mob_tripo/entries/*.json (each file
+checked with json.loads):
+- **×1.15** on every Tripo humanoid: harpy, tormentor, soldier, knight, penitent_sister (+ summon), madeleine,
+  candle_bearer, confessor, drowned_monk, cultist, druid, huntsman, oathbreaker, mob_mb6 (×3 gate ids), olivier_beggar,
+  olivier_waster, possessed (X9) and flagellant (X6, which merged in at the old human scale).
+- **MB1 skeletons:** ×1.15 was applied at merge (0.8988). Not scaled again.
+- **Big mobs:** reaver ×1.30, glutton ×1.40, executor ×1.40.
+- **Unchanged:** rat, imp, gloom, hound, the ghosts (lost_soul, rain_wraith), the collector and the Miser (designed
+  small), plus mired_soul (X8), watcher (X3), maw and ossuary_swarm.
+
+**Ajvar: 2.28 m** (crown included). Heights are posed Idle tops over the floor, with held props included.
+All measured in one Godot hold. "old new" is the first audit.
+
+![lineup](lineup_z8_rescaled.jpg)
+
+`lineup_z8_rescaled.jpg`, z8, left to right: Ajvar, Beggar, Waster, Collector, Miser, knight, flagellant, reaver,
+glutton, executor, imp, rat.
+
+| mob | classic m | old new m | new m | factor | new/Ajvar | note |
+|---|---|---|---|---|---|---|
+| larder_rat | 0.66 | 0.49 | 0.49 | - | 21% | small, long not tall, reads at z8 |
+| maw | 1.28 | - | 0.72 | - | 31% | floor ring, unchanged |
+| swill_hound | 0.98 | 0.95 | 0.95 | - | 42% | hound |
+| ossuary_swarm | 1.29 | - | 0.95 | - | 42% | small skeleton by design (mobs.json scale) |
+| gloom | 1.60 | 0.98 | 0.98 | - | 43% | small (about half a man), reads at z8 |
+| mired_soul | 1.90 | - | 1.06 | - | 46% | X8 sludge column (rises from its puddle), unchanged |
+| imp | 1.63 | 1.09 | 1.09 | - | 48% | small, reads at z8 |
+| olivier_collector | 1.55 | 1.16 | 1.16 | - | 51% | goblin, designed 1.2 m |
+| olivier_miser | 1.88 | 1.16 | 1.16 | - | 51% | goblin, designed 1.2 m |
+| watcher | 2.90 | - | 1.21 | - | 53% | X3 floating caged eye, unchanged |
+| lost_soul | 1.99 | 1.70 | 1.70 | - | 75% | ghost, unchanged |
+| rain_wraith | 2.16 | 1.83 | 1.83 | - | 80% | ghost, unchanged |
+| penitent_sister_summon | 2.03 | 1.59 | 1.83 | x1.15 | 80% |  |
+| penitent_sister | 1.31 | 1.68 | 1.93 | x1.15 | 85% |  |
+| possessed | 2.02 | - | 1.96 | x1.15 | 86% | X9 ghost nun, x1.15 as asked |
+| olivier_beggar | 1.62 | 1.72 | 1.98 | x1.15 | 87% |  |
+| olivier_waster | 1.83 | 1.72 | 1.98 | x1.15 | 87% |  |
+| flagellant | 2.16 | - | 1.98 | x1.15 | 87% | X6, merged at the old human scale: given the same x1.15 |
+| skel_minion | 1.91 | - | 1.99 | - | 87% | MB1 at 0.8988 (x1.15, applied at merge) |
+| tormentor | 2.28 | 1.73 | 1.99 | x1.15 | 87% |  |
+| oathbreaker | 2.10 | 1.73 | 1.99 | x1.15 | 87% |  |
+| harpy | 2.25 | 1.75 | 2.01 | x1.15 | 88% |  |
+| huntsman | 2.24 | 1.73 | 2.03 | x1.15 | 89% |  |
+| cultist | 2.13 | 1.80 | 2.07 | x1.15 | 90% |  |
+| madeleine | 2.39 | 1.81 | 2.08 | x1.15 | 91% |  |
+| skel_rogue | 2.17 | - | 2.10 | - | 92% | MB1 at 0.8988 |
+| confessor | 2.17 | 1.85 | 2.12 | x1.15 | 93% |  |
+| drowned_monk | 2.23 | 1.98 | 2.27 | x1.15 | 100% |  |
+| knight | 2.63 | 1.99 | 2.28 | x1.15 | 100% |  |
+| druid | 2.72 | 1.94 | 2.33 | x1.15 | 102% |  |
+| candle_bearer | 2.62 | 2.11 | 2.42 | x1.15 | 106% | candle on top |
+| skel_warrior | 2.79 | - | 2.42 | - | 106% | MB1 at 0.8988 |
+| reaver | 2.70 | 2.05 | 2.66 | x1.30 | 117% |  |
+| executor | 3.69 | 2.44 | 2.74 | x1.40 | 120% | body (axe low in this Idle frame); the first audit's 2.44 m "old new" was the raised axe tip, body was about 1.96 |
+| glutton | 2.35 | 1.98 | 2.76 | x1.40 | 121% |  |
+| soldier | 2.45 | 2.47 | 2.85 | x1.15 | 125% | spear tip; body about 2.28 m like the knight |
+
+## Held props
+- Every held prop hangs on a BoneAttachment3D under the scaled model, so it scales with the body. This covers the
+  executor's axe, the soldier's spear and shield, the candle pole, the censers, the rosary and the beggar's bowl
+  (CUP_AT_TRIPO is handslot-local). No script places a hand offset in metres.
+- The in-game GRIP probe (mob_heights shot) shows every attachment at 0.0000 m off its posed bone, with bone-local
+  offsets unchanged. The beggar's bowl is at (-0.032, 0.024, -0.044), 0.051 m in the world at scale 0.857.
+- No prop offset changed, so prop_gate only needed re-running where clips changed (MB6) and for the executor.
+
+## Collision (gameplay unchanged)
+mob_models' scale does not touch collision. The capsule (r 0.5 × mobs.json scale, h 2.1 ×), hit_radius (0.45 ×) and the
+HP bar (2.7 × + 0.2) all use only mobs.json's "scale" (Enemy._build_body, hit_radius()).
+
+| big mob | body m | reach off middle m | capsule r | capsule h | hit_radius |
+|---|---|---|---|---|---|
+| executor | 2.74 | 2.31 | 0.650 | 2.730 | 0.585 |
+| glutton | 2.76 | 0.93 | 0.625 | 2.625 | 0.563 |
+| reaver | 2.66 | 1.13 | 0.575 | 2.415 | 0.517 |
+
+The glutton's and reaver's bodies now stand taller than their capsules. Their widths are inside a reasonable reach.
+No gameplay number changed.
+
+## Doorways
+`doorway_z8_s1.jpg` and `doorway_z8_s2.jpg`: the executor, glutton and reaver walk out of a 4-cell corridor through a
+doorway (2 seeds). Doorways here are open 4 m cells with no lintel. The heads stay under the wall tops, and nothing
+passes through a wall at z8.
+
+## Executor ×1.40
+- The first audit's 2.44 m was his raised axe tip; his body was about 1.96 m. ×1.25 made him only 2.45 m (107%).
+- At ×1.40 he stands 2.74 m (120%).
+- Blender prop gate: 0 floor frames. face_occlusion: all clips under 15%, Death 13.6% at most.
+
+## Death-floor fixes (tools/probe/mob_death_floor.gd, game metres; the probe's reference floor is y 0, Ground.TOP 0.05)
+
+### Huntsman crossbow: −0.069 → +0.023
+- gmoves_mb6 Death now lays the right fist at 0.16 (was 0.09; new params lay_z_r, lay_turn_r, lay_spread_r). Turning
+  the fist about the crossbow instead didn't help (−0.08 to −0.63). Above ~0.18 the arm can't reach and the hold flips
+  the prop under him.
+- Rebuilt mb6_clips (60 fps) with the MB6 pipeline: forearm twist, wrist fix, gate B 0 failing, elbow and wrist PASS.
+- Prop gate: crossbow −0.109 → −0.001, Oathbreaker sword −0.021 → 0. The Tormentor's hookchain is the spring chain the
+  game floors (DeadFloor), unchanged. The body's −0.047 at f71–76 mid-fall was already in the shipped bake.
+- face_occlusion: Huntsman Death fright peaks 17.5% at f10 (named exception, cap 18%). Tormentor and Oath PASS.
+
+### Madeleine rosary: −0.086 → +0.057
+- A code fix with no clip change, so the hand stays planted. HangingChain now rests on the floor's drawn top
+  (FloorPieces.surface_at) instead of the feet's y.
+- The rosary cross has end_drop 0.115, so it lies on its foot; the cross's post was what went into the tiles.
+
+`death_end_before_after.jpg` shows the last Death frame before and after: the Huntsman close, Madeleine as a z8 crop,
+and both at z8. The before and after runs drew different rooms.
+
+### Other death-floor numbers (lowest held mesh, m)
+candle_bearer 0.256, confessor 0.324, cultist 0.040, druid 0.288, executor 0.717, flagellant 0.053, knight 0.103,
+oathbreaker 0.059, reaver 0.379, soldier 0.086, tormentor −0.235 (the skinned hookchain; springs floored, as before).
+drowned_monk censer −0.42: the probe doesn't call rise(), so the monk is still sunk in it.
+
+## face_occlusion and scale
+The Blender check is a ratio of the head box to the props, which scale together, so it is scale-invariant. It was
+re-run only where clips changed (MB6) and for the executor, as asked.
+
+## Tests
+`--only=mob_models,own_clips_only,guardian_tripo,first_circle,second_circle_mobs,third_circle_mobs,olivier_mercy,olivier_weights,olivier_collectors,variety`:
+- ALL TESTS PASSED. 0 SCRIPT ERROR / Parse Error, 0 "couldn't resolve track".
+- The soldier's "man-tall" check was widened to 1.95–2.35 m (approved).
+
+---
+
 # Tripo mob heights audit (worker mob_heights, 2026-12-16)
 
 DoH branch `tripo-mobs-heights` at 5df79862 (from local tripo-mobs 50b9b929, O-M1 merged). Measured in game in one Godot hold with
