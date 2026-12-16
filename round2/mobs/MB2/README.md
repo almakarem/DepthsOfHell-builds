@@ -86,9 +86,37 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
   variant holds nothing and its 2H chop plays Chop.
 - Done: tripo-mobs merged in; tripo sub-entries for the 5 mobs are in data/mob_models.json. Tests
   (guardian_tripo, mob_models, own_clips_only, third_circle_mobs): ALL TESTS PASSED, 0 SCRIPT ERROR.
-- Not done:
-  - The Godot bone/prop probe (lessons 20). tools/probe/guardian_probe.gd is Guardian-only and needs a mob
-    variant.
-  - The in-game takes (ingame/ is empty).
-  - The clips do not change any bone's rest (same rig, rests untouched by the decimate), so the retarget risk of
-    lessons 20 does not apply. The numbers above are still Blender-side only.
+- Done since (part 2): the in-game takes and the Godot bone/prop probe, see "In game" below. The candle_bearer's
+  taper flames had an emissive material: now albedo paint only (no emissiveFactor / KHR_materials_emissive_strength in any
+  MB2 glb; same geometry).
+
+## In game (`ingame/`)
+- Branch tripo-mobs-mb2 with origin/tripo-mobs merged in (e621eff9). Mob look New, floor 1, seed 52, `main.gd`
+  guardian_look `--mobs=cultist,druid,candle_bearer,confessor,drowned_monk --gap=2.2`; `--rise` (new flag) brings up the
+  Drowned Monk, which otherwise lies sunk until the hero comes near.
+- Left to right: cultist, druid, candle_bearer, confessor, drowned_monk. At z8 the drowned_monk is under the minimap
+  (it is in the z12 shots).
+  - `idle_z12_full.jpg` + `idle_z12_crop3x.jpg`: idle. Props are in the right hands (book L + dagger R, staff, taper
+    pole, cross rod; the monk is empty-handed). The robes are solid, and the mob stands about as tall as the hero.
+  - `attack_z12_full.jpg` + `attack_z12_crop3x.jpg`, `attack_z8_full.jpg` + `attack_z8_crop2x.jpg`: each mob's first
+    attack held at 57 % (`--pose=attack`), the peak of the strike.
+  - `clips_z8_full.jpg` + `clips_z8_crop2x.jpg`: CastShoot, CastRaise, CastLong, Chop held at 55 %.
+  - `idle_z8_full.jpg` and `back_z8_full.jpg` (seen from behind): no see-through.
+- Godot bone/prop probe (lessons 20): `tools/probe/mob_probe.gd` (Godot) vs `tools/probe/mob_probe_blender.py`. Both
+  use the same body and clips, every 5th frame of all 10 clips, and the bones hips, head, hand.r/l and handslot.r/l. They
+  also sample the point 0.5 m along each socket's +Y: the props hang on the sockets with a zero offset, so this point
+  is the prop's shaft. Numbers per clip are in `probe_vs_blender.json`.
+  - Worst difference over all frames: Idle 0.22 cm, Walk 0.29, Run 0.26, Hit 1.0, Death 0.53, CastShoot 0.73,
+    CastRaise 0.59, CastLong 0.43, Chop 3.08, Stab 2.09.
+  - At the attack peaks (the frame where the right socket reaches farthest forward), the hands and sockets differ by
+    0.04-0.4 cm and Stab's by 1.0-2.1 cm.
+  - The larger numbers fall only on the fastest swing frames (5-10 cm per frame). There they are 0.2-0.6 of one
+    frame's travel: Godot interpolates between the keys differently from Blender. This is not a rest or retarget
+    offset, because the rest/idle matches within 0.2 cm.
+  - All 10 clips load into "own"; Idle, Walk and Run loop.
+- Tests (`--only=guardian_tripo,mob_models,own_clips_only,second_circle_mobs,third_circle_mobs`): ALL TESTS PASSED,
+  0 SCRIPT ERROR, "couldn't resolve track" 0.
+- For the manager to judge: at the game camera, CastRaise (druid, candle_bearer, drowned_monk "drown") lifts both
+  fists out wide at head height. This is the invoke-from-above pose, as in the stock Spellcast_Raise. The forward
+  release is CastShoot (cultist) and CastLong.
+
