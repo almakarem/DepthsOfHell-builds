@@ -1,0 +1,858 @@
+{
+ "gid": "mob_mb2",
+ "rig": "C:/Users/TheAMSA/Documents/Projects/DoH_mob_mb2/assets/characters/mobs/mb2/mb2_tripo.glb",
+ "clips": {
+  "mob_mb2_cast_long": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     127
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.6476,
+     131
+    ],
+    "mb2_taper_pole->head": [
+     0.3272,
+     21
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.6245,
+     17
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1479,
+     144
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.8984,
+     53
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.9598,
+     55
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.495,
+     105
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_taper_pole tilt from upright": [
+     25.6666,
+     114
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_raise": {
+   "frames": 85,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.5805,
+     23
+    ],
+    "mb2_taper_pole->head": [
+     0.641,
+     0
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.4919,
+     46
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1639,
+     0
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.7366,
+     19
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.6626,
+     20
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.3872,
+     46
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     84
+    ],
+    "mb2_taper_pole tilt from upright": [
+     26.8515,
+     24
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_shoot": {
+   "frames": 67,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.5964,
+     25
+    ],
+    "mb2_taper_pole->head": [
+     0.6118,
+     60
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.691,
+     19
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1372,
+     64
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.7186,
+     32
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.7219,
+     32
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.5627,
+     19
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0451,
+     30
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     66
+    ],
+    "mb2_taper_pole tilt from upright": [
+     50.274,
+     32
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_censer_swing": {
+   "frames": 73,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     62
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.5979,
+     9
+    ],
+    "mb2_taper_pole->head": [
+     0.638,
+     71
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.3965,
+     51
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.0094,
+     30
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.6683,
+     52
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.6889,
+     53
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.4604,
+     51
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0602,
+     13
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     72
+    ],
+    "mb2_taper_pole tilt from upright": [
+     47.5628,
+     27
+    ]
+   },
+   "touches": {
+    "mb2_taper_pole->skirt_legs": [
+     0.0094,
+     30
+    ]
+   },
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_chop": {
+   "frames": 61,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     51
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.6442,
+     56
+    ],
+    "mb2_taper_pole->head": [
+     0.5882,
+     23
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.4319,
+     44
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1341,
+     58
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.7878,
+     14
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.7591,
+     14
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.45,
+     44
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.9398,
+     52
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     60
+    ],
+    "mb2_taper_pole tilt from upright": [
+     89.2202,
+     38
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_death": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     113
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.2611,
+     108
+    ],
+    "mb2_taper_pole->head": [
+     0.5577,
+     97
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.5251,
+     62
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1635,
+     0
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.9013,
+     0
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.9733,
+     0
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.4625,
+     63
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.9398,
+     136
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_taper_pole tilt from upright": [
+     89.9945,
+     134
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_hit": {
+   "frames": 31,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     22
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.6869,
+     0
+    ],
+    "mb2_taper_pole->head": [
+     0.503,
+     15
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.586,
+     15
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1603,
+     0
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.8986,
+     13
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.8251,
+     12
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.5386,
+     7
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     30
+    ],
+    "mb2_taper_pole tilt from upright": [
+     17.4683,
+     13
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_idle": {
+   "frames": 193,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     191
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.6659,
+     164
+    ],
+    "mb2_taper_pole->head": [
+     0.6241,
+     156
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.7316,
+     27
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1501,
+     162
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.8995,
+     23
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.9726,
+     19
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.5795,
+     122
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     192
+    ],
+    "mb2_taper_pole tilt from upright": [
+     11.1559,
+     164
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_run": {
+   "frames": 49,
+   "worst": {
+    "floor: body lowest z": [
+     0.0006,
+     23
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.566,
+     26
+    ],
+    "mb2_taper_pole->head": [
+     0.5679,
+     3
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.7147,
+     4
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1243,
+     13
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.9227,
+     36
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.974,
+     31
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.5843,
+     39
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     48
+    ],
+    "mb2_taper_pole tilt from upright": [
+     14.2767,
+     29
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_stab": {
+   "frames": 55,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     50
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.5535,
+     18
+    ],
+    "mb2_taper_pole->head": [
+     0.5868,
+     5
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.3724,
+     26
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.0001,
+     27
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     90.0,
+     43
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.5204,
+     26
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.5502,
+     26
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.4642,
+     26
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     1.0,
+     45
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     54
+    ],
+    "mb2_taper_pole tilt from upright": [
+     54.6677,
+     26
+    ]
+   },
+   "touches": {
+    "mb2_taper_pole->skirt_legs": [
+     0.0001,
+     27
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     90.0,
+     43
+    ]
+   },
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_walk": {
+   "frames": 79,
+   "worst": {
+    "floor: body lowest z": [
+     0.0018,
+     16
+    ],
+    "floor: mb2_taper_pole lowest z": [
+     0.6356,
+     36
+    ],
+    "mb2_taper_pole->head": [
+     0.6329,
+     24
+    ],
+    "mb2_taper_pole through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->torso": [
+     0.7312,
+     0
+    ],
+    "mb2_taper_pole through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->skirt_legs": [
+     0.1253,
+     26
+    ],
+    "mb2_taper_pole through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->arm_l": [
+     0.8855,
+     41
+    ],
+    "mb2_taper_pole through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->hand_l": [
+     0.9393,
+     40
+    ],
+    "mb2_taper_pole through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole->own_forearm": [
+     0.5768,
+     0
+    ],
+    "mb2_taper_pole through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_taper_pole grip offset (axis to fist hollow)": [
+     0.0332,
+     78
+    ],
+    "mb2_taper_pole tilt from upright": [
+     11.7671,
+     69
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  }
+ },
+ "floor_tol": 0.005,
+ "floor_frames_under": 0
+}

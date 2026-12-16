@@ -1,0 +1,844 @@
+{
+ "gid": "mob_mb2",
+ "rig": "assets/characters/mobs/mb2/mb2_confessor.glb",
+ "clips": {
+  "mob_mb2_cast_long": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     127
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     1.0577,
+     128
+    ],
+    "mb2_cross_rod->head": [
+     0.2397,
+     22
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.3836,
+     18
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.2704,
+     14
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.6399,
+     48
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.6814,
+     108
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1349,
+     107
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.1818,
+     115
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_cross_rod tilt from upright": [
+     25.6666,
+     114
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_raise": {
+   "frames": 85,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.967,
+     23
+    ],
+    "mb2_cross_rod->head": [
+     0.5915,
+     58
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4396,
+     46
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.3121,
+     0
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.6909,
+     21
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.658,
+     21
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1287,
+     39
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     84
+    ],
+    "mb2_cross_rod tilt from upright": [
+     26.8515,
+     24
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_shoot": {
+   "frames": 67,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.9638,
+     27
+    ],
+    "mb2_cross_rod->head": [
+     0.5872,
+     60
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4286,
+     19
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.2608,
+     59
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.711,
+     32
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.7367,
+     19
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1778,
+     19
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.1818,
+     31
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     66
+    ],
+    "mb2_cross_rod tilt from upright": [
+     50.274,
+     32
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_censer_swing": {
+   "frames": 73,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     62
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.9478,
+     13
+    ],
+    "mb2_cross_rod->head": [
+     0.5965,
+     72
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4413,
+     51
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.2199,
+     28
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.7011,
+     52
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.6853,
+     52
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.0729,
+     37
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.6061,
+     33
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     72
+    ],
+    "mb2_cross_rod tilt from upright": [
+     47.5628,
+     27
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_chop": {
+   "frames": 61,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     51
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.8951,
+     35
+    ],
+    "mb2_cross_rod->head": [
+     0.3886,
+     14
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.329,
+     44
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.1365,
+     35
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.763,
+     0
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.8335,
+     35
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.0482,
+     44
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.7576,
+     33
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     60
+    ],
+    "mb2_cross_rod tilt from upright": [
+     89.2202,
+     38
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_death": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     113
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.3432,
+     107
+    ],
+    "mb2_cross_rod->head": [
+     0.4648,
+     96
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.3973,
+     61
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.2334,
+     47
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.763,
+     0
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.844,
+     0
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.0606,
+     63
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.6061,
+     121
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_cross_rod tilt from upright": [
+     89.9945,
+     134
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_hit": {
+   "frames": 31,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     22
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     1.1106,
+     0
+    ],
+    "mb2_cross_rod->head": [
+     0.4642,
+     15
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4447,
+     5
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.3097,
+     0
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.7458,
+     13
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.6533,
+     12
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1901,
+     7
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     30
+    ],
+    "mb2_cross_rod tilt from upright": [
+     17.4683,
+     13
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_idle": {
+   "frames": 193,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     191
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     1.0889,
+     164
+    ],
+    "mb2_cross_rod->head": [
+     0.5832,
+     146
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4506,
+     118
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.3028,
+     165
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.7629,
+     66
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.8435,
+     20
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1921,
+     20
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     192
+    ],
+    "mb2_cross_rod tilt from upright": [
+     11.1559,
+     164
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_run": {
+   "frames": 49,
+   "worst": {
+    "floor: body lowest z": [
+     0.0006,
+     23
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.9843,
+     26
+    ],
+    "mb2_cross_rod->head": [
+     0.5554,
+     2
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4975,
+     47
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.331,
+     12
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.7562,
+     40
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.8065,
+     27
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.2032,
+     41
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     48
+    ],
+    "mb2_cross_rod tilt from upright": [
+     14.2767,
+     29
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_stab": {
+   "frames": 55,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     50
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     0.8899,
+     11
+    ],
+    "mb2_cross_rod->head": [
+     0.5439,
+     16
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.3605,
+     38
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.1354,
+     21
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.5844,
+     38
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.5376,
+     38
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.073,
+     26
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     1.0,
+     44
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     54
+    ],
+    "mb2_cross_rod tilt from upright": [
+     54.6677,
+     26
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_walk": {
+   "frames": 79,
+   "worst": {
+    "floor: body lowest z": [
+     0.0018,
+     16
+    ],
+    "floor: mb2_cross_rod lowest z": [
+     1.0596,
+     36
+    ],
+    "mb2_cross_rod->head": [
+     0.5927,
+     12
+    ],
+    "mb2_cross_rod through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->torso": [
+     0.4404,
+     0
+    ],
+    "mb2_cross_rod through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->skirt_legs": [
+     0.2849,
+     73
+    ],
+    "mb2_cross_rod through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->arm_l": [
+     0.745,
+     39
+    ],
+    "mb2_cross_rod through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->hand_l": [
+     0.8083,
+     39
+    ],
+    "mb2_cross_rod through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod->own_forearm": [
+     0.1902,
+     76
+    ],
+    "mb2_cross_rod through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_cross_rod grip offset (axis to fist hollow)": [
+     0.0332,
+     78
+    ],
+    "mb2_cross_rod tilt from upright": [
+     11.7671,
+     69
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  }
+ },
+ "floor_tol": 0.005,
+ "floor_frames_under": 0
+}

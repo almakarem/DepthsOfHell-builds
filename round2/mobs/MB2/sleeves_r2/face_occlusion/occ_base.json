@@ -1,0 +1,267 @@
+{
+ "gid": "mob_mb2",
+ "limit": 0.15,
+ "step": 2,
+ "clips": {
+  "mob_mb2_cast_long": {
+   "front": {
+    "worst_pct": 9.9,
+    "frame": 28
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.6,
+    "frame": 16
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_cast_raise": {
+   "front": {
+    "worst_pct": 14.2,
+    "frame": 40
+   },
+   "fleft": {
+    "worst_pct": 1.8,
+    "frame": 68
+   },
+   "fright": {
+    "worst_pct": 11.8,
+    "frame": 22
+   },
+   "game": {
+    "worst_pct": 13.2,
+    "frame": 46
+   }
+  },
+  "mob_mb2_cast_shoot": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 24.3,
+    "frame": 26
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_censer_swing": {
+   "front": {
+    "worst_pct": 13.6,
+    "frame": 32
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.4,
+    "frame": 66
+   },
+   "game": {
+    "worst_pct": 3.4,
+    "frame": 18
+   }
+  },
+  "mob_mb2_chop": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 2.6,
+    "frame": 14
+   },
+   "fright": {
+    "worst_pct": 13.7,
+    "frame": 56
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_death": {
+   "front": {
+    "worst_pct": 0.9,
+    "frame": 114
+   },
+   "fleft": {
+    "worst_pct": 8.6,
+    "frame": 118
+   },
+   "fright": {
+    "worst_pct": 14.4,
+    "frame": 32
+   },
+   "game": {
+    "worst_pct": 2.7,
+    "frame": 80
+   }
+  },
+  "mob_mb2_hit": {
+   "front": {
+    "worst_pct": 2.2,
+    "frame": 10
+   },
+   "fleft": {
+    "worst_pct": 0.6,
+    "frame": 12
+   },
+   "fright": {
+    "worst_pct": 10.9,
+    "frame": 2
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.3,
+    "frame": 18
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_stab": {
+   "front": {
+    "worst_pct": 22.4,
+    "frame": 44
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 24.4,
+    "frame": 8
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "mob_mb2_walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": [
+  [
+   "mob_mb2_cast_shoot",
+   "fright",
+   26,
+   24.3
+  ],
+  [
+   "mob_mb2_cast_shoot",
+   "fright",
+   56,
+   17.7
+  ],
+  [
+   "mob_mb2_cast_shoot",
+   "fright",
+   58,
+   21.0
+  ],
+  [
+   "mob_mb2_cast_shoot",
+   "fright",
+   60,
+   16.4
+  ],
+  [
+   "mob_mb2_stab",
+   "fright",
+   6,
+   18.8
+  ],
+  [
+   "mob_mb2_stab",
+   "fright",
+   8,
+   24.4
+  ],
+  [
+   "mob_mb2_stab",
+   "fright",
+   10,
+   22.2
+  ],
+  [
+   "mob_mb2_stab",
+   "fright",
+   12,
+   17.5
+  ],
+  [
+   "mob_mb2_stab",
+   "front",
+   44,
+   22.4
+  ],
+  [
+   "mob_mb2_stab",
+   "front",
+   46,
+   17.8
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "mob_mb2_cast_long": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": -0.005,
+   "inside": [
+    6,
+    8
+   ],
+   "worst_frame": 6,
+   "end_low_z": 0.33,
+   "n_inside": 2
+  }
+ },
+ "mob_mb2_cast_raise": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.114,
+   "inside": [],
+   "worst_frame": 0,
+   "end_low_z": 0.234,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_cast_shoot": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.059,
+   "inside": [],
+   "worst_frame": 20,
+   "end_low_z": 0.202,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_censer_swing": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.114,
+   "inside": [],
+   "worst_frame": 0,
+   "end_low_z": 0.167,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_chop": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": -0.101,
+   "inside": [
+    14,
+    16,
+    18,
+    20
+   ],
+   "worst_frame": 18,
+   "end_low_z": 0.056,
+   "n_inside": 4
+  }
+ },
+ "mob_mb2_death": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.061,
+   "inside": [],
+   "worst_frame": 20,
+   "end_low_z": -0.607,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_hit": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.024,
+   "inside": [],
+   "worst_frame": 4,
+   "end_low_z": 0.388,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_idle": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.103,
+   "inside": [],
+   "worst_frame": 52,
+   "end_low_z": 0.366,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_run": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.05,
+   "inside": [],
+   "worst_frame": 6,
+   "end_low_z": 0.261,
+   "n_inside": 0
+  }
+ },
+ "mob_mb2_stab": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": -0.044,
+   "inside": [
+    8
+   ],
+   "worst_frame": 8,
+   "end_low_z": 0.121,
+   "n_inside": 1
+  }
+ },
+ "mob_mb2_walk": {
+  "censer": {
+   "min_chain": 1.0,
+   "min_end": 0.067,
+   "inside": [],
+   "worst_frame": 10,
+   "end_low_z": 0.337,
+   "n_inside": 0
+  }
+ }
+}

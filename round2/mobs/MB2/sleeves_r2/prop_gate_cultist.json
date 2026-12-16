@@ -1,0 +1,1944 @@
+{
+ "gid": "mob_mb2",
+ "rig": "assets/characters/mobs/mb2/mb2_cultist.glb",
+ "clips": {
+  "mob_mb2_cast_long": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     127
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.2166,
+     127
+    ],
+    "floor: mb2_book lowest z": [
+     1.3466,
+     103
+    ],
+    "mb2_dagger->head": [
+     0.4227,
+     20
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.2661,
+     19
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.2781,
+     18
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.5831,
+     114
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.5758,
+     113
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0269,
+     0
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0909,
+     115
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_dagger tilt from upright": [
+     25.6666,
+     114
+    ],
+    "mb2_book->head": [
+     0.5149,
+     21
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.2048,
+     19
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2326,
+     18
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.4475,
+     111
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.4594,
+     112
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0681,
+     22
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.4419,
+     75
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     144
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.4365,
+     113
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.2134,
+     79
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.4342,
+     113
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0,
+     60
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_raise": {
+   "frames": 85,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.1193,
+     23
+    ],
+    "floor: mb2_book lowest z": [
+     0.8564,
+     23
+    ],
+    "mb2_dagger->head": [
+     0.5942,
+     0
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3842,
+     84
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.3742,
+     0
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7491,
+     22
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.7284,
+     22
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0263,
+     22
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     84
+    ],
+    "mb2_dagger tilt from upright": [
+     26.8515,
+     24
+    ],
+    "mb2_book->head": [
+     0.4347,
+     46
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.2374,
+     21
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.0767,
+     22
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.4748,
+     21
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.6157,
+     22
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0742,
+     77
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     1.0,
+     20
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     84
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0451,
+     5
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.5738,
+     21
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3848,
+     58
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.5738,
+     21
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0099,
+     46
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_cast_shoot": {
+   "frames": 67,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     58
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.0895,
+     28
+    ],
+    "floor: mb2_book lowest z": [
+     1.3693,
+     65
+    ],
+    "mb2_dagger->head": [
+     0.5691,
+     18
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.305,
+     32
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.3159,
+     55
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7321,
+     9
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.6945,
+     19
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0171,
+     55
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     66
+    ],
+    "mb2_dagger tilt from upright": [
+     50.274,
+     32
+    ],
+    "mb2_book->head": [
+     0.3127,
+     18
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.0646,
+     18
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2669,
+     18
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.4513,
+     18
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.619,
+     19
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0732,
+     49
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     1.0,
+     9
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     66
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.5972,
+     19
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.0197,
+     23
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.4915,
+     21
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.1204,
+     65
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_censer_swing": {
+   "frames": 73,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     62
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.0734,
+     27
+    ],
+    "floor: mb2_book lowest z": [
+     1.1015,
+     30
+    ],
+    "mb2_dagger->head": [
+     0.5942,
+     0
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3725,
+     21
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.3273,
+     27
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7691,
+     0
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.7544,
+     53
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.02,
+     22
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     1.0,
+     33
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     72
+    ],
+    "mb2_dagger tilt from upright": [
+     47.5628,
+     27
+    ],
+    "mb2_book->head": [
+     0.6702,
+     0
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.3263,
+     72
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.3036,
+     29
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.5742,
+     58
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.6873,
+     60
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     72
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     1.0,
+     17
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     72
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0452,
+     64
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.6507,
+     59
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3751,
+     8
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.159,
+     22
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0032,
+     52
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0024,
+     52
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0002,
+     64
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_chop": {
+   "frames": 61,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     51
+    ],
+    "floor: mb2_dagger lowest z": [
+     0.9749,
+     35
+    ],
+    "floor: mb2_book lowest z": [
+     1.1519,
+     33
+    ],
+    "mb2_dagger->head": [
+     0.3097,
+     14
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.2752,
+     14
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.1861,
+     35
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7649,
+     35
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.7905,
+     35
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0269,
+     0
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.2273,
+     34
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     60
+    ],
+    "mb2_dagger tilt from upright": [
+     89.2202,
+     38
+    ],
+    "mb2_book->head": [
+     0.6622,
+     9
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.22,
+     44
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.1983,
+     35
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.5675,
+     35
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.6932,
+     35
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     60
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.9767,
+     17
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     60
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.6708,
+     35
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.4025,
+     0
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.5262,
+     46
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0,
+     27
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_death": {
+   "frames": 145,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     113
+    ],
+    "floor: mb2_dagger lowest z": [
+     0.3565,
+     106
+    ],
+    "floor: mb2_book lowest z": [
+     0.0226,
+     124
+    ],
+    "mb2_dagger->head": [
+     0.5437,
+     96
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3842,
+     0
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.2482,
+     45
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7691,
+     0
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.8393,
+     0
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0183,
+     35
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     144
+    ],
+    "mb2_dagger tilt from upright": [
+     89.9945,
+     134
+    ],
+    "mb2_book->head": [
+     0.449,
+     97
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.3256,
+     0
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2643,
+     44
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.7063,
+     0
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.7238,
+     0
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     0
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.2093,
+     6
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     144
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.7213,
+     0
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3012,
+     13
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.6779,
+     0
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0001,
+     75
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_hit": {
+   "frames": 31,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     22
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.273,
+     0
+    ],
+    "floor: mb2_book lowest z": [
+     1.3762,
+     0
+    ],
+    "mb2_dagger->head": [
+     0.5909,
+     21
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3177,
+     10
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.322,
+     10
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.6435,
+     13
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.5476,
+     12
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0259,
+     25
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.1364,
+     10
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     30
+    ],
+    "mb2_dagger tilt from upright": [
+     17.4683,
+     13
+    ],
+    "mb2_book->head": [
+     0.3803,
+     11
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.0655,
+     10
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2533,
+     9
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.4213,
+     10
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.4967,
+     9
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     30
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.7674,
+     21
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     30
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.341,
+     11
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.2528,
+     22
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.3369,
+     11
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0006,
+     19
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_idle": {
+   "frames": 193,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     191
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.2515,
+     166
+    ],
+    "floor: mb2_book lowest z": [
+     1.3512,
+     164
+    ],
+    "mb2_dagger->head": [
+     0.5868,
+     124
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3817,
+     25
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.371,
+     164
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7682,
+     171
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.8392,
+     15
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0261,
+     69
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     192
+    ],
+    "mb2_dagger tilt from upright": [
+     11.1559,
+     164
+    ],
+    "mb2_book->head": [
+     0.658,
+     125
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.3255,
+     145
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.319,
+     162
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.7052,
+     124
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.7232,
+     125
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0747,
+     18
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.3721,
+     18
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     192
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.7206,
+     23
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3793,
+     30
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.6766,
+     51
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.137,
+     130
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_run": {
+   "frames": 49,
+   "worst": {
+    "floor: body lowest z": [
+     0.0006,
+     23
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.1459,
+     26
+    ],
+    "floor: mb2_book lowest z": [
+     1.2628,
+     3
+    ],
+    "mb2_dagger->head": [
+     0.5975,
+     1
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.406,
+     48
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.3994,
+     47
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7492,
+     42
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.7859,
+     26
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0212,
+     20
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     48
+    ],
+    "mb2_dagger tilt from upright": [
+     14.2767,
+     29
+    ],
+    "mb2_book->head": [
+     0.6366,
+     24
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.2957,
+     25
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2802,
+     25
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.6038,
+     24
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.6735,
+     28
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     26
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.2093,
+     48
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     48
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.673,
+     28
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3841,
+     33
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.651,
+     42
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0004,
+     29
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_stab": {
+   "frames": 55,
+   "worst": {
+    "floor: body lowest z": [
+     0.004,
+     50
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.0218,
+     13
+    ],
+    "floor: mb2_book lowest z": [
+     1.2132,
+     26
+    ],
+    "mb2_dagger->head": [
+     0.5926,
+     54
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.2943,
+     15
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.167,
+     14
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.6625,
+     38
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.5961,
+     38
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0182,
+     16
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     1.0,
+     22
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     54
+    ],
+    "mb2_dagger tilt from upright": [
+     54.6677,
+     26
+    ],
+    "mb2_book->head": [
+     0.6249,
+     38
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.1778,
+     26
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.1693,
+     26
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.383,
+     38
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.4485,
+     38
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0753,
+     54
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     1.0,
+     14
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     54
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.4176,
+     38
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.146,
+     20
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.0948,
+     26
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0008,
+     51
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  },
+  "mob_mb2_walk": {
+   "frames": 79,
+   "worst": {
+    "floor: body lowest z": [
+     0.0018,
+     16
+    ],
+    "floor: mb2_dagger lowest z": [
+     1.222,
+     36
+    ],
+    "floor: mb2_book lowest z": [
+     1.3245,
+     37
+    ],
+    "mb2_dagger->head": [
+     0.587,
+     3
+    ],
+    "mb2_dagger through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->torso": [
+     0.3756,
+     78
+    ],
+    "mb2_dagger through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->skirt_legs": [
+     0.3545,
+     77
+    ],
+    "mb2_dagger through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->arm_l": [
+     0.7516,
+     40
+    ],
+    "mb2_dagger through arm_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->hand_l": [
+     0.8041,
+     39
+    ],
+    "mb2_dagger through hand_l (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger->own_forearm": [
+     0.0245,
+     36
+    ],
+    "mb2_dagger through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger in front outline": [
+     0.0,
+     0
+    ],
+    "mb2_dagger grip offset (axis to fist hollow)": [
+     0.0332,
+     78
+    ],
+    "mb2_dagger tilt from upright": [
+     11.7671,
+     69
+    ],
+    "mb2_book->head": [
+     0.6494,
+     39
+    ],
+    "mb2_book through head (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->torso": [
+     0.2847,
+     40
+    ],
+    "mb2_book through torso (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->skirt_legs": [
+     0.2801,
+     41
+    ],
+    "mb2_book through skirt_legs (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->arm_r": [
+     0.6567,
+     39
+    ],
+    "mb2_book through arm_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->hand_r": [
+     0.6909,
+     39
+    ],
+    "mb2_book through hand_r (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book->own_forearm": [
+     0.0737,
+     37
+    ],
+    "mb2_book through own_forearm (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book in front outline": [
+     0.2093,
+     78
+    ],
+    "mb2_book gap thumb pad": [
+     0.0616,
+     78
+    ],
+    "mb2_book gap nearest finger pad": [
+     0.0356,
+     0
+    ],
+    "mb2_dagger<->mb2_book": [
+     0.6853,
+     39
+    ],
+    "mb2_dagger through mb2_book (faces crossing)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (game view)": [
+     0.3954,
+     42
+    ],
+    "mb2_dagger hides head/hood (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (game view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (front view)": [
+     0.6621,
+     46
+    ],
+    "mb2_dagger hides head/hood (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_dagger hides face (front view, share)": [
+     0.0,
+     0
+    ],
+    "mb2_book under mb2_dagger hand/shaft, 2D gap (side view)": [
+     0.0715,
+     33
+    ]
+   },
+   "touches": {},
+   "floor_under": {},
+   "floor_sinks_on_purpose": false
+  }
+ },
+ "floor_tol": 0.005,
+ "floor_frames_under": 0
+}

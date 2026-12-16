@@ -147,3 +147,65 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
   `cast_raise_closeup_front_game.jpg` (gather and peak).
 - Accepted minor: the raised right bell sleeve shows its dark inside at the cuff in the close-up. As before, it is not
   visible at z8.
+
+## Round 2 review: sleeves with the arms up, variants, face occlusion (2026-12-16, `sleeves_r2/`)
+Branch `tripo-mobs-mb2` (tripo-mobs merged in at 2e7e9638). Clips k25, body b7L.
+
+### Sleeves
+The old CastRaise f49 showed each wide sleeve as a hollow tube standing round the raised forearm (see-through, pale cuff ring).
+Now, as the forearm rises past 60 deg, the sleeve.l/r bone (hinged at the elbow) slides the whole sleeve 0.22 m back along the
+forearm and swings its hem 70 deg toward gravity: the cloth gathers and hangs at the elbow and the forearm reads bare.
+- `tools/mob_tripo/sleeve_lining.py` (new step after decimate): a dark, matte, single-sided lining 4 mm inside the sleeve cloth
+  (1708 faces) and a skin forearm tube per arm (72 faces, the hands' own median skin texel, lowerarm -> forearm_tw -> wrist
+  weights), so no forearm is missing under the slid sleeve. Body 17995 tris, 3 materials, no emissive.
+- rig_a.py bell_sleeve "slide" drape + rig prop `sleeve_drive`; helpers_drive.sleeve reads it; clips.py keys sleeve.* location;
+  **scripts/world/mob_models.gd own_clips keeps sleeve.* position tracks** (without it the game dropped the slide: the probe was
+  22 cm off on sleeve.r at the CastRaise peak).
+- `f49_before_after.jpg` (top before b6, bottom after; front / FL / FR / game), `armsup_all_views.jpg` (cast_raise 40/49/62/70,
+  chop 6/12, hit 5/12), `variants_sheet.jpg` (the five looks, idle and CastRaise peak).
+
+### Face occlusion (coordinator add-on; `face_occlusion/`)
+`table.md`: worst covered % of the head box per clip, before (k21) and after (k25), every variant, and whether that variant
+plays the clip. **Every clip a variant plays now passes (15 %).** Fixed: druid idle/walk/run/cast_raise/cast_long/death,
+candle_bearer chop (23 -> 14) and death (24 -> 14), Drowned Monk CastRaise (censer 19.7 -> 10.8). Still over 15 % only in clips
+that variant never plays: base/candle_bearer cast_shoot and stab, druid cast_shoot, censer_swing and stab.
+- How: rest/walk/run carry the prop out at his side (upright, top leaning out); CastRaise's prop fist goes out beside the head
+  with the elbow back (the staff stands 15 deg off upright, was 31 deg before); the gather a little wider; chop, cast_shoot and
+  death keep the pole's top out to his right; the dead pole lies out to his right. The druid grips his staff 12 cm lower.
+- `face_occ_<variant>_before_after.jpg`: the fixed frames, front / FL / FR / game, k21 left, k25 right (the censer is drawn
+  in game only, see `ingame/`). The check models the Drowned Monk's censer as a plumb pot on its 0.25 m chain (patch in
+  handoff/mob_mb2_face_occlusion_censer.patch for the tool).
+
+### Gates (k25)
+- Gate A (`gateA/`, all pages): combined 1208 bad edges, max stretch 15.09 (was 41.77).
+- Gate B (`gate_b_numbers.json`, every 60 fps frame, 11 clips): 0 past cap, 0 roll fails, 0 flips, 0 wrist > 40. cast_shoot:
+  2 frames at exactly 15 deg on the left hand (f25/26, unchanged from the shipped clip). Shoulder raise max 122 (CastRaise) and
+  124 (Death), cap 130.
+- Prop gate (`prop_gate_*.json`): cultist, confessor clean; druid and candle_bearer only in Stab / CenserSwing, which they never
+  play (their stock Stab maps to own/Chop).
+- Hang gate (`hang_gate_drowned_monk.json`, censer chain 0.25, game scale 0.766): CastRaise +11.4 cm, Hit +2.4, Run +5.0, Walk
+  +6.7, Idle +10.3, CenserSwing +11.4, Death +6.1; CastLong -0.5 cm on 2 frames (was -0.9 with the same settings; the monk
+  never plays it). Chop/Stab negative, unplayed.
+- Godot probe (`probe_vs_blender.json`, druid, sleeves included, clips imported at 60 fps): worst 0.77 cm.
+- Tests (guardian_tripo, mob_models, own_clips_only, first_circle, second_circle_mobs, third_circle_mobs): ALL TESTS PASSED,
+  0 SCRIPT ERROR / Parse Error, 0 "couldn't resolve track". mb2_clips.glb.import is tracked at animation/fps=60.
+- See-through audit at z8 (`audit/`): no hole.
+
+### In game (`ingame/`)
+- `raise_z8_peak` (+`_crop2x`): cultist, druid, candle_bearer, drowned_monk held at the CastRaise peak (58 %), z8; the high game
+  camera foreshortens the raised arms. `raise_z8_attack`: the same through their own first attack.
+- `variants_z8` (+`_crop2x`): cultist, druid, candle_bearer, confessor, drowned_monk side by side, z8.
+- `f49_closeup_druid`, `_turn40`: the CastRaise peak close up (z3.5): bare forearms, the sleeves gathered at the elbows.
+- `robe_closeup_candle` (z3.5) and `robe_z8_candle`: faceting check; the robe reads soft, no facets at either zoom.
+- `censer_strike_z5`, `censer_windup_z5_turn60`: the Drowned Monk's CenserSwing; `monk_raise_censer_z4_fr`: his CastRaise from
+  the front-right, the censer hanging beside his head, clear of the face. `druid_idle_z4_fr`: the staff beside him, off his face.
+- `hit_chop_z8`: druid Hit, candle_bearer and confessor Chop.
+
+### Independent reviewer and fixes
+- Drowned Monk read as plain olive, close to the Druid -> repainted cold blue-grey with slimy green weed strands. FIXED.
+- Forearm more saturated than the hands -> the tube takes the hands' median skin texel. FIXED.
+- Mid-raise the dark lining shows as a dark bell round the forearm (transitional frames); the gathered sleeve reads jagged (the
+  Tripo robe's own torn hem, bunched). Accepted at the game camera.
+- A thin dark slit on the right chest with the right arm raised: identical in the shipped b6 (a notch in the Tripo robe). Minor.
+- Shoulder sheet stretch only in gate A poses past the caps. Cultist's face shadowed by the raised book at the peak. Accepted.
+- Drowned Monk hood pushed back: not a modest edit (no head modelled under the hood), left up.
