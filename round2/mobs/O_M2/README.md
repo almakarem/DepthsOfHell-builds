@@ -81,3 +81,11 @@ the chest in Hit, hit roll flip (stance lock off for Hit), kneel too upright / s
 Accepted minors (close-up only): knee 100 in gate A pokes the robe front (no clip goes past 101 kneeling, where the
 shin leaves under the hem); torn sleeve shards fan at elbow 90+ / roll 80; thumb-root crease at wrist side -30;
 a dark ring at the hood back in the death lie; Run reads as a hurried hunched shuffle (in character).
+
+## In-game takes v2 (ingame/v2_*.jpg, z8 and z5, after the verdigris fix)
+Left to right: beggar kneeling (own/IdlePlead) with the cup held out, the Waster (verdigris, own paint kept), beggar
+in Hit; walk take: beggar Walk, Waster Run, beggar Death lie. The first Waster take (hold_z8) read near black: the
+verdigris multiply now keeps brightness (0.82, 1.22, 1.02).
+Open: in the shot tool the Waster's held own/Fling frame shows arms low rather than the heave; the Godot bone probe
+of Fling matches Blender (<= 0.4 cm), so the clip plays right; a live fling take needs the weights scene (the shot
+tool has no weight).
