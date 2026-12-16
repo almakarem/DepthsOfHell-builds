@@ -54,3 +54,16 @@ Game scale 0.5106 (1.2 m tall, hunched). The body is 18.5k triangles, collapsed 
 - `data/mob_models.json`: new `olivier_collector` and `olivier_miser` entries, each with only a "tripo" sub-entry, so the classic look falls back to the stand-in.
   - Collector: the sack is held. Idle, Walk, Run, Hit and Death are aliased to own clips.
   - Miser: no sack. IdleFree and WalkFree are aliased.
+
+## Godot (Mob look New)
+- In-game takes in `ingame/`: z12 and z8, idle and attack.
+  - The collector holds Grab and the Miser holds Push, both at 0.45 of the clip.
+  - On the left of each take is the collector with his sack. On the right is the Miser, tinted verdigris, with no sack.
+  - The yellow cross under the collector is his ink summon effect.
+- Tests (`guardian_tripo, mob_models, own_clips_only, olivier_collectors, olivier_weights, olivier_kit`):
+  - All pass except one. The Olivier boss Hook chain effect ("a miss: the chain drops slack", in olivier kit fx) fails. That test is outside this change.
+  - 0 SCRIPT ERROR or Parse Error.
+  - 0 "couldn't resolve track", because the stock Rig_Medium clips are stripped from `om1_tripo.glb`.
+- No emissive material in the body, clips or sack glb.
+- Sack texture fix: the sack's colour JPEG had an ICC profile, and Godot 4.7 refused it, so the sack rendered white. `om1_sack.py` now drops the APP2 segment after export. The pixels are unchanged.
+- Shot tool: the `scripts/main.gd` roster shot can now place `olivier_collector` and `olivier_miser`. They are not in mobs.json, so they are summoned off the floor's Guardian. This change only affects that shot tool.
