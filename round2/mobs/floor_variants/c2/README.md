@@ -4,7 +4,7 @@ DepthsOfHell branch `tripo-mobs-fv-c2`, rebased on tripo-mobs fad2574a. The vari
 
 All changes are albedo only (no emissive anywhere). The paints are new albedo files made by script from the shipped Color maps (`tools/mob_tripo/fv_c2/fv_paint.py`). The pieces are built in Blender (`tools/mob_tripo/fv_c2/fv_pieces.py`).
 
-**Start here:** `c2_lineup_z8.jpg`. It shows, in game on the real C2 floors under the floor's own light (no key light), z8 game camera, CURRENT vs VARIANT for every line. The last two columns are an extra view: from behind at z8, or z12. The full frames are in `ingame/` (`cur_*` and `var_*` at z8, z12 and z8 back; attack poses at z8). `look_blender.jpg` holds the earlier Blender look renders.
+**Start here:** `c2_lineup_z8_r2.jpg` (r2, values lifted after the coordinator's review; see the r2 section below). The r1 sheet, `c2_lineup_z8.jpg`, is kept for comparison. It shows, in game on the real C2 floors under the floor's own light (no key light), z8 game camera, CURRENT vs VARIANT for every line. The last two columns are an extra view: from behind at z8, or z12. The full frames are in `ingame/` (`cur_*` and `var_*` at z8, z12 and z8 back; attack poses at z8). `look_blender.jpg` holds the earlier Blender look renders.
 
 ## Lines
 
@@ -76,3 +76,45 @@ No emissive factor or emissive-strength extension appears in any new or modified
 - **skel_warrior / skel_rogue bone:** under the cold C2 floor light it reads as dark slate with a blue cast (lineup rows 1 and 2). The Blender render under neutral light shows a grey slate. Please judge whether it is too blue in game.
 - **2-5 verdict tabard:** from behind under the 2-5 candle light, the black bar reads as dark stripes on bright bone-white.
 - **lost_soul:** the first in-game pass missed it, because fv_wire put its block on the wrong mob (lost_soul's tripo entry is a single line). This is fixed, and the stills here are from after the fix.
+
+## r2: values lifted (coordinator review)
+
+r1 came out much darker than today's mobs under the blue C2 light and lost contrast with the stone. In r2:
+
+- The bone and the knight's plate keep their own luminance. Only the hue goes cooler and greyer: `tint()` keeps the texel's luma, where r1's `keep_value` darkened it.
+- The wet darkening at the skeletons' feet is lighter.
+- The cultist's robe is a mid blue-grey ink, with the hem still dark.
+- The lost_soul is near today's value, keeping the blue-green skin and the teal soak at the hem.
+- The 2-5 tabard is an aged parchment, `#b3a993` (about 70% value), with the black bars kept.
+- The soldier's C2 tabard is unchanged.
+
+Rows 1, 2, 3, 4, 5 and 7 were re-shot (`ingame/var_r2_*`). Row 6 is r1.
+
+### Body luma at z8, current vs r2
+
+Each figure is the mean luma over the mob's own pixels. Those pixels are found against an empty-floor shot of the same floor (`ingame/empty_*`), matched to each shot's exposure on the box border. The mask includes the mob's shadow and held props. The 2-5 boxes also pick up the candle light, so their numbers are rough.
+
+| line | view | current | r2 | change |
+|---|---|---|---|---|
+| 1 skel_warrior 2-1 | front | 0.197 | 0.199 | +1% |
+| 1 skel_warrior 2-1 | back | 0.206 | 0.207 | +0% |
+| 2 skel_rogue 2-2 | front | 0.156 | 0.144 | -8% (the hood stays dark) |
+| 3 knight 2-1 | front | 0.142 | 0.137 | -3% (with the dark tabard) |
+| 3 knight 2-1 | back | 0.167 | 0.156 | -6% |
+| 4 cultist 2-2 | front | 0.089 | 0.108 | +22% |
+| 5 lost_soul 2-3 | front | 0.268 | 0.275 | +3% |
+| 6 soldier C2 (unchanged) | front | 0.152 | 0.152 | 0% |
+| 6 soldier C2 (unchanged) | back | 0.143 | 0.147 | +3% |
+| 7 soldier 2-5 | front | 0.529 | 0.523 | -1% |
+| 7 soldier 2-5 | back | 0.549 | 0.524 | -4% |
+
+The texture-level body luma, from `fv_paint.py`'s report (base Color map vs variant albedo, over the mesh's texels):
+
+| paint | change |
+|---|---|
+| bone | +3% |
+| plate | 0% (steel texels only) |
+| cultist robe | +47% (the red's value was low; the ink is mid blue-grey) |
+| lost_soul | -1% |
+
+The tests were re-run after r2 on the same groups: ALL TESTS PASSED, 0 SCRIPT ERROR, 0 "couldn't resolve track", no blend-shape-count drop. The albedo stays the only change, with no emissive.
