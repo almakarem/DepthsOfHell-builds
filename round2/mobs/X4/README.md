@@ -28,3 +28,21 @@ frame ~112, the frames where the hips land.
 - A small fold sticks out behind the upper arm when the trunk bows with the arms hanging (Belly 56-110).
 - Black notches show at the inner elbows in front close-ups (the seam; culled render). In game the material is double-sided.
 - Death: the toes drag over the landing frames.
+
+## Godot (tripo-mobs-x4, Godot 4.7.2)
+- `--import`, then tests `--only=guardian_tripo,mob_models,own_clips_only,third_circle_mobs`: ALL TESTS PASSED
+  (284 ok; "a glutton spawns, attacks (maul) and hurts", "a Glutton bursts into slowing sludge").
+  SCRIPT ERROR 0, Parse Error 0, "couldn't resolve track" 0 (import, tests, probe and all 13 takes).
+- Bone probe (lessons §20, `tools/mob_tripo/x4/probe.tscn` + `probe_blender.py`): the game's own clips on the body
+  against Blender at the quarters and at the attack peaks. Worst per clip in ingame/probe.txt: Idle 0.001 ru,
+  Belly 0.002, Hit 0.004, Death 0.007, Walk 0.003, Run 0.012, Maul 0.040 ru (right hand in the fastest swipe frames,
+  about 3.4 cm in game; Godot's animation import compression). Rests unchanged; nothing off at the peaks.
+
+## In-game take (ingame/)
+main.gd `guardian_look`, `--mobs=glutton`, Mob look New, 1280x720 at the game camera:
+idle z12/z8, Belly slam at its blow (frac 0.42 = 0.9 s) z12/z8 and side z8, Belly gather (0.25) z12,
+Maul at its blow (0.42 = 0.75 s) z12/z8 and side z8, Hit z12, Death (end) z12, back z8, and beside the hero z12
+(`glutton_player_z12`: he stands about the hero's height and twice his width, as a 2.0 m glutton should).
+crops_sheet1/2.jpg are 2-3x crops of the same frames.
+Checked by eye at z12 and z8: no see-through (well under 1 %), no arm tears or seam openings in the raised Maul arm or
+the Belly heave, body textured (not white), no glow. No fixes were needed.

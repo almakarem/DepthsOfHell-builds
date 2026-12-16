@@ -1,0 +1,10 @@
+Godot bone probe (tools/mob_tripo/x4/probe.tscn, game's own_clips on x4_tripo.glb) vs Blender (probe_blender.py),
+skeleton space, rig units (1 ru = 0.85 m in game). Samples: 0, 1/4, 1/2, 3/4, end of every clip, plus
+Belly 0.8/0.9/1.0 s and Maul 0.65/0.75/0.85 s (the peaks). Worst bone per clip:
+PROBECMP Belly      pos 0.0021 ru (hand.l, 1.0 s)
+PROBECMP Death      pos 0.0074 ru (hand.r, 3/4)
+PROBECMP Hit        pos 0.0036 ru (hand.r, 1/4)
+PROBECMP Idle       pos 0.0009 ru (hand.l, 3/4)
+PROBECMP Maul       pos 0.0400 ru (hand.r, 0.65 s; 0.037 at the 0.75 s blow) = about 3.4 cm, fastest swipe frames
+PROBECMP Run        pos 0.0120 ru (toes.l, 1/2)
+PROBECMP Walk       pos 0.0028 ru (toes.r, 1/2)
