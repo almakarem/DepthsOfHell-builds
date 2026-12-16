@@ -1,0 +1,530 @@
+{
+ "jaws": [
+  {
+   "pose": "rest",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "hood gape -30",
+   "stretch": 4.268,
+   "stretch_at": [
+    0.145,
+    -0.19,
+    0.414
+   ],
+   "stretch_p999": 2.782,
+   "teeth": 2,
+   "strain_max": 1.88,
+   "tongue_in": 0,
+   "bite_in": 13,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": true
+  },
+  {
+   "pose": "hood half 19",
+   "stretch": 6.611,
+   "stretch_at": [
+    0.143,
+    -0.185,
+    0.424
+   ],
+   "stretch_p999": 2.5,
+   "teeth": 10,
+   "strain_max": 1.19,
+   "tongue_in": 0,
+   "bite_in": 46,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": true
+  },
+  {
+   "pose": "hood shut 38 (tongue in)",
+   "stretch": 7.511,
+   "stretch_at": [
+    0.396,
+    -0.068,
+    0.249
+   ],
+   "stretch_p999": 4.176,
+   "teeth": 90,
+   "strain_max": 1.617,
+   "tongue_in": 89,
+   "bite_in": 239,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0777,
+   "bad": true
+  },
+  {
+   "pose": "hood side 6",
+   "stretch": 1.969,
+   "stretch_at": [
+    0.413,
+    -0.059,
+    0.273
+   ],
+   "stretch_p999": 1.327,
+   "teeth": 7,
+   "strain_max": 1.325,
+   "tongue_in": 0,
+   "bite_in": 8,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": true
+  },
+  {
+   "pose": "lower open -22",
+   "stretch": 7.125,
+   "stretch_at": [
+    -0.043,
+    -0.438,
+    0.103
+   ],
+   "stretch_p999": 2.751,
+   "teeth": 26,
+   "strain_max": 1.809,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "lower shut 12 (tongue in)",
+   "stretch": 1.553,
+   "stretch_at": [
+    0.08,
+    -0.393,
+    0.155
+   ],
+   "stretch_p999": 1.446,
+   "teeth": 2,
+   "strain_max": 1.247,
+   "tongue_in": 66,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0777,
+   "bad": true
+  },
+  {
+   "pose": "lips out 18",
+   "stretch": 4.038,
+   "stretch_at": [
+    0.143,
+    -0.179,
+    0.445
+   ],
+   "stretch_p999": 1.634,
+   "teeth": 14,
+   "strain_max": 1.605,
+   "tongue_in": 2,
+   "bite_in": 2,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "lips in -8",
+   "stretch": 2.254,
+   "stretch_at": [
+    0.145,
+    -0.19,
+    0.414
+   ],
+   "stretch_p999": 1.267,
+   "teeth": 1,
+   "strain_max": 1.245,
+   "tongue_in": 1,
+   "bite_in": 3,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  }
+ ],
+ "tongue": [
+  {
+   "pose": "rest",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "curl up 14",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0625,
+   "bad": false
+  },
+  {
+   "pose": "droop -8",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 76,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": -0.047,
+   "bad": true
+  },
+  {
+   "pose": "root up 6",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0668,
+   "bad": false
+  },
+  {
+   "pose": "root down -22",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 89,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": -0.0183,
+   "bad": true
+  },
+  {
+   "pose": "left 12",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 4,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "right -12",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 11,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": true
+  },
+  {
+   "pose": "roll 10",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 108,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.06,
+   "bad": true
+  },
+  {
+   "pose": "drawn in",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 89,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0777,
+   "bad": true
+  },
+  {
+   "pose": "lolls left+droop",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 81,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": -0.0511,
+   "bad": true
+  },
+  {
+   "pose": "flick up+right",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 15,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0625,
+   "bad": true
+  }
+ ],
+ "combo": [
+  {
+   "pose": "rest",
+   "stretch": 1.0,
+   "stretch_at": [
+    -0.383,
+    -0.127,
+    0.064
+   ],
+   "stretch_p999": 1.0,
+   "teeth": 0,
+   "strain_max": 1.0,
+   "tongue_in": 0,
+   "bite_in": 0,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.069,
+   "bad": false
+  },
+  {
+   "pose": "full gape",
+   "stretch": 7.324,
+   "stretch_at": [
+    0.08,
+    -0.393,
+    0.155
+   ],
+   "stretch_p999": 3.395,
+   "teeth": 37,
+   "strain_max": 2.334,
+   "tongue_in": 106,
+   "bite_in": 12,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0147,
+   "bad": true
+  },
+  {
+   "pose": "full gape + swell",
+   "stretch": 10.822,
+   "stretch_at": [
+    0.082,
+    -0.365,
+    0.041
+   ],
+   "stretch_p999": 4.391,
+   "teeth": 56,
+   "strain_max": 2.592,
+   "tongue_in": 77,
+   "bite_in": 12,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0079,
+   "bad": true
+  },
+  {
+   "pose": "shut",
+   "stretch": 9.465,
+   "stretch_at": [
+    0.396,
+    -0.068,
+    0.249
+   ],
+   "stretch_p999": 4.405,
+   "teeth": 98,
+   "strain_max": 1.691,
+   "tongue_in": 58,
+   "bite_in": 361,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0777,
+   "bad": true
+  },
+  {
+   "pose": "shut + swell (gulp)",
+   "stretch": 7.673,
+   "stretch_at": [
+    0.356,
+    -0.059,
+    0.344
+   ],
+   "stretch_p999": 4.113,
+   "teeth": 108,
+   "strain_max": 1.868,
+   "tongue_in": 64,
+   "bite_in": 367,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0759,
+   "bad": true
+  },
+  {
+   "pose": "swell only",
+   "stretch": 1.522,
+   "stretch_at": [
+    0.458,
+    -0.05,
+    0.182
+   ],
+   "stretch_p999": 1.356,
+   "teeth": 2,
+   "strain_max": 1.296,
+   "tongue_in": 1,
+   "bite_in": 8,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0666,
+   "bad": true
+  },
+  {
+   "pose": "squeeze only",
+   "stretch": 1.298,
+   "stretch_at": [
+    -0.225,
+    -0.062,
+    0.231
+   ],
+   "stretch_p999": 1.215,
+   "teeth": 0,
+   "strain_max": 1.184,
+   "tongue_in": 2,
+   "bite_in": 9,
+   "ring_move": 0.0,
+   "flesh_low": 0.0689,
+   "tongue_low": 0.0715,
+   "bad": true
+  },
+  {
+   "pose": "shut, sink 0.25",
+   "stretch": 9.465,
+   "stretch_at": [
+    0.396,
+    -0.068,
+    0.249
+   ],
+   "stretch_p999": 4.405,
+   "teeth": 98,
+   "strain_max": 1.691,
+   "tongue_in": 58,
+   "bite_in": 362,
+   "ring_move": 0.0,
+   "flesh_low": -0.1811,
+   "tongue_low": -0.1723,
+   "bad": true
+  },
+  {
+   "pose": "shut, sink -0.75",
+   "stretch": 9.465,
+   "stretch_at": [
+    0.396,
+    -0.068,
+    0.249
+   ],
+   "stretch_p999": 4.405,
+   "teeth": 98,
+   "strain_max": 1.691,
+   "tongue_in": 58,
+   "bite_in": 361,
+   "ring_move": 0.0,
+   "flesh_low": -0.6811,
+   "tongue_low": -0.6723,
+   "bad": true
+  }
+ ]
+}
