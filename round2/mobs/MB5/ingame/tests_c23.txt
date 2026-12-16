@@ -1,0 +1,286 @@
+  ok   1-1: skeletons the base, not all of it (78% of 129 mobs; huntsman, skel_minion, skel_warrior)
+  ok   1-1 brings in the Damned Huntsman (28 of them over 5 seeds)
+  ok   1-2: skeletons the base, not all of it (73% of 138 mobs; huntsman, reaver, skel_minion, skel_rogue, skel_warrior)
+  ok   1-2 brings in the Fallen Reaver (22 of them over 5 seeds)
+  ok   1-3: skeletons the base, not all of it (63% of 196 mobs; huntsman, imp, knight, reaver, skel_minion, skel_rogue, skel_warrior)
+  ok   1-3 brings in the Oathless Knight (31 of them over 5 seeds)
+  ok   1-4: skeletons the base, not all of it (35% of 194 mobs; cultist, druid, imp, knight, reaver, skel_rogue, skel_warrior)
+  ok   1-4 brings in the Blighted Druid (20 of them over 5 seeds)
+  ok   1-5: skeletons the base, not all of it (31% of 266 mobs; cultist, druid, huntsman, imp, knight, lost_soul, skel_rogue, skel_warrior)
+  ok   every floor has at least three kinds of mob on every seed
+  ok   each floor's roster differs from the one above and none shrinks
+  ok   a room's theme leans its mix (cultists to the shrines), never adding a mob the floor lacks
+  ok   every barrel, box and crate on a floor breaks: none stands there unbreakable (0)
+  ok   the pack's mugs (18) and ammo crates (75) furnish kitchens and storerooms
+  ok   Damned Huntsman: the 2.0 Ranger.glb, holding arrow_bow.gltf, a clip for every move, tinted, no light
+  ok   Damned Huntsman has a Codex page and is hit as flesh
+  ok   Fallen Reaver: the 2.0 Barbarian.glb, holding axe_2handed.gltf, a clip for every move, tinted, no light
+  ok   Fallen Reaver has a Codex page and is hit as flesh
+  ok   Oathless Knight: the 2.0 Knight.glb, holding sword_1handed.gltf, a clip for every move, tinted, no light
+  ok   Oathless Knight has a Codex page and is hit as metal
+  ok   Blighted Druid: the 2.0 Druid.glb, holding druid_staff.gltf, a clip for every move, tinted, no light
+  ok   Blighted Druid has a Codex page and is hit as flesh
+  ok   Fanatical Cultist: the 2.0 Rogue_Hooded.glb, holding dagger.gltf, a clip for every move, tinted, no light
+  ok   Fanatical Cultist has a Codex page and is hit as flesh
+  ok   Lost Soul: the 2.0 Rogue.glb, holding nothing, a clip for every move, tinted, no light
+  ok   Lost Soul has a Codex page and is hit as soul
+  ok   Damned Huntsman hurts the hero (arrow)
+  ok   Damned Huntsman dies (Death_B) and leaves a body
+  ok   Fallen Reaver hurts the hero (rush)
+  ok   Fallen Reaver dies (Death_B) and leaves a body
+  ok   Oathless Knight hurts the hero (slash)
+  ok   Oathless Knight dies (Death_A) and leaves a body
+  ok   Blighted Druid hurts the hero (bramble)
+  ok   Blighted Druid dies (Death_A) and leaves a body
+  ok   Fanatical Cultist hurts the hero (bolt)
+  ok   Fanatical Cultist dies (Death_A) and leaves a body
+  ok   a huntsman's shot is an arrow: no glow, no light
+  ok   the Oathless Knight's shield takes most of a blow from the front (23 vs 91 from behind)
+  ok   a heavy blow breaks his guard and staggers him
+  ok   the druid sees a wounded ally
+  ok   and mends it (12 to 25 HP)
+  ok   a champion Reaver pack is tougher and frenzied
+  ok   the Lost Merchant is AMSA's own model
+  ok   a hp_potion on the floor is the pack's potion_medium_red
+  ok   a mana_potion on the floor is the pack's potion_medium_blue
+  ok   a dropped sword lies as the sword_1handed
+  ok   a dropped bow lies as the bow_withString
+  ok   a dropped greatsword lies as the sword_2handed
+  ok   a dropped axe lies as the axe_1handed
+  ok   dropped armour lies as a shield
+  ok   what the pack has no model for keeps its glowing shape
+  ok   a journal lies as the pack's closed tome
+  ok   data/mob_models.json lists the nine models and the Third Circle's ["abbess", "aria", "bell_ringer", "candle_bearer", "cerberus", "confessor", "drowned_monk", "executor", "flagellant", "gloom", "glutton", "gorger", "harpy", "hollow_cherub", "inquisitor", "larder_rat", "lucia", "maw", "mired_soul", "ossuary_swarm", "penitent_sister", "possessed", "rain_wraith", "ravus", "reliquary_mimic", "soldier", "swill_hound", "tormentor", "watcher"]
+  ok   harpy: its model is there (harpy.glb)
+  ok   harpy: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   harpy: one light skinned mesh (3436 triangles)
+  ok   harpy: no emission, no lights on it (AMSA's rule)
+  ok   harpy: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   watcher: its model is there (watcher.glb)
+  ok   watcher: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   watcher: one light skinned mesh (3666 triangles)
+  ok   watcher: no emission, no lights on it (AMSA's rule)
+  ok   watcher: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   executor: its model is there (executor.glb)
+  ok   executor: skinned to the KayKit Rig_Large, every bone where the pack has it []
+  ok   executor: one light skinned mesh (2168 triangles)
+  ok   executor: no emission, no lights on it (AMSA's rule)
+  ok   executor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   tormentor: its model is there (tormentor.glb)
+  ok   tormentor: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   tormentor: one light skinned mesh (4182 triangles)
+  ok   tormentor: no emission, no lights on it (AMSA's rule)
+  ok   tormentor: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   soldier: its model is there (soldier.glb)
+  ok   soldier: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   soldier: one light skinned mesh (1928 triangles)
+  ok   soldier: no emission, no lights on it (AMSA's rule)
+  ok   soldier: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   gloom: its model is there (gloom.glb)
+  ok   gloom: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   gloom: one light skinned mesh (728 triangles)
+  ok   gloom: no emission, no lights on it (AMSA's rule)
+  ok   gloom: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   ravus: its model is there (ravus.glb)
+  ok   ravus: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   ravus: one light skinned mesh (2764 triangles)
+  ok   ravus: no emission, no lights on it (AMSA's rule)
+  ok   ravus: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   aria: its model is there (aria.glb)
+  ok   aria: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   aria: one light skinned mesh (2552 triangles)
+  ok   aria: no emission, no lights on it (AMSA's rule)
+  ok   aria: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   lucia: its model is there (lucia.glb)
+  ok   lucia: skinned to the KayKit Rig_Medium, every bone where the pack has it []
+  ok   lucia: one light skinned mesh (2896 triangles)
+  ok   lucia: no emission, no lights on it (AMSA's rule)
+  ok   lucia: idle, run, walk, swing, flinch and death (and its own moves) all move its mesh []
+  ok   harpy spawns wearing its own model, no stand-in weapons or tint
+  ok   harpy is drawn at its mobs.json scale times its entry's (1.00)
+  ok   watcher spawns wearing its own model, no stand-in weapons or tint
+  ok   watcher is drawn at its mobs.json scale times its entry's (1.15)
+  ok   executor spawns wearing its own model, no stand-in weapons or tint
+  ok   executor is drawn at its mobs.json scale times its entry's (0.78)
+  ok   tormentor spawns wearing its own model, no stand-in weapons or tint
+  ok   tormentor is drawn at its mobs.json scale times its entry's (1.00)
+  ok   soldier spawns wearing its own model, no stand-in weapons or tint
+  ok   soldier is drawn at its mobs.json scale times its entry's (1.00)
+  ok   gloom spawns wearing its own model, no stand-in weapons or tint
+  ok   gloom is drawn at its mobs.json scale times its entry's (0.70)
+  ok   ravus spawns wearing its own model, no stand-in weapons or tint
+  ok   ravus is drawn at its mobs.json scale times its entry's (1.60)
+  ok   aria spawns wearing its own model, no stand-in weapons or tint
+  ok   aria is drawn at its mobs.json scale times its entry's (1.50)
+  ok   lucia spawns wearing its own model, no stand-in weapons or tint
+  ok   lucia is drawn at its mobs.json scale times its entry's (1.50)
+  ok   the Executor towers (3.7 m), the gloom is small (1.6 m), a soldier stands KayKit-tall (2.5 m)
+  ok   under Mob look New a soldier wears the MB4 Tripo body and stands man-tall (1.85 m)
+  ok   the harpy's wings beat on their own bones
+  ok   and lie still when she dies
+  ok   with its .glb missing the soldier falls back to its stand-in (Skeleton_Warrior.glb)
+  ok   and with no mob_models.json Ravus does too
+  ok   a mob that isn't listed keeps its own look
+  ok   the Tripo body wins, its nulls drop keys, the rest carries over (["glb", "rig", "scale", "clips", "held", "tripo"])
+  ok   the Classic Guardian look falls back to the old body (none here)
+  ok   a mob's Tripo body is worn while the Mob look is New
+  ok   the Guardian look does not change a mob's body
+  ok   the Classic Mob look falls back to the stand-in body, Guardians unchanged
+  ok   its weapons go in the named hands at their grip
+  ok   every Blender Guardian weapon loads
+  ok   every Guardian's Tripo body and weapons exist ([])
+  ok   a body with no corrective shapes gets no corrective driver
+  ok   Isaac's body gets the corrective driver for its elbow shapes (4)
+  ok   at rest its elbow corrective is off, bent past 112 degrees it is full (0.00 -> 1.00 at 118)
+  ok   Malakar's body says how fast its walk covers ground
+  ok   walking a fifth faster than its stride plays the walk a fifth faster (malakar_walk x1.20)
+  ok   far above walking pace it runs if it has a run, and never plays faster than its cap (malakar_run x1.50)
+  ok   its march loops, so every chop of the hold is animated
+  ok   his belt tails each bump off a capsule down his hips (2 tails, 2 capsules)
+  ok   the tails' rest place lies outside the hips capsule
+  ok   lazarus: knows which clips are its own
+  ok   lazarus: no stock clip gets through ()
+  ok   lazarus: has its own idle (asked as Idle_Combat -> 'lazarus_idle')
+  ok   lazarus: has its own move (asked as Walking_D_Skeletons -> 'lazarus_walk')
+  ok   lazarus: has its own death (asked as Death_C_Skeletons -> 'lazarus_death')
+  ok   lazarus: every move has a clip of its own (missing: )
+  ok   lazarus: a hit leaves it in its own clip (lazarus_block)
+  ok   lilith: knows which clips are its own
+  ok   lilith: no stock clip gets through ()
+  ok   lilith: has its own idle (asked as Idle -> 'lilith_idle')
+  ok   lilith: has its own move (asked as Running_A -> 'lilith_walk')
+  ok   lilith: has its own death (asked as Death_A -> 'lilith_death')
+  ok   lilith: every move has a clip of its own (missing: )
+  ok   lilith: a hit leaves it in its own clip (lilith_block)
+  ok   malakar: knows which clips are its own
+  ok   malakar: no stock clip gets through ()
+  ok   malakar: has its own idle (asked as 2H_Melee_Idle -> 'malakar_idle')
+  ok   malakar: has its own move (asked as Walking_A -> 'malakar_walk')
+  ok   malakar: has its own death (asked as Death_B -> 'malakar_death')
+  ok   malakar: every move has a clip of its own (missing: )
+  ok   malakar: a hit leaves it in its own clip (malakar_block)
+  ok   isaac: knows which clips are its own
+  ok   isaac: no stock clip gets through ()
+  ok   isaac: has its own idle (asked as Idle_Combat -> 'isaac_idle')
+  ok   isaac: has its own move (asked as Walking_D_Skeletons -> 'isaac_walk')
+  ok   isaac: has its own death (asked as Death_C_Skeletons -> 'isaac_death')
+  ok   isaac: every move has a clip of its own (missing: )
+  ok   isaac: a hit leaves it in its own clip (isaac_block)
+  ok   evelyn: knows which clips are its own
+  ok   evelyn: no stock clip gets through ()
+  ok   evelyn: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_idle')
+  ok   evelyn: has its own move (asked as Running_A -> 'evelyn_walk')
+  ok   evelyn: has its own death (asked as Death_B -> 'evelyn_death')
+  ok   evelyn: every move has a clip of its own (missing: )
+  ok   evelyn: a hit leaves it in its own clip (evelyn_block)
+  ok   lazarus_chained: knows which clips are its own
+  ok   lazarus_chained: no stock clip gets through ()
+  ok   lazarus_chained: has its own idle (asked as Idle_Combat -> 'lazarus_chained_idle')
+  ok   lazarus_chained: has its own move (asked as Walking_D_Skeletons -> 'lazarus_chained_walk')
+  ok   lazarus_chained: has its own death (asked as Death_C_Skeletons -> 'lazarus_chained_death')
+  ok   lazarus_chained: every move has a clip of its own (missing: )
+  ok   lazarus_chained: a hit leaves it in its own clip (lazarus_chained_block)
+  ok   ravus: knows which clips are its own
+  ok   ravus: no stock clip gets through ()
+  ok   ravus: has its own idle (asked as Idle -> 'ravus_idle')
+  ok   ravus: has its own move (asked as Running_B -> 'ravus_walk')
+  ok   ravus: has its own death (asked as Death_A -> 'ravus_death')
+  ok   ravus: every move has a clip of its own (missing: )
+  ok   ravus: a hit leaves it in its own clip (ravus_hit)
+  ok   aria: knows which clips are its own
+  ok   aria: no stock clip gets through ()
+  ok   aria: has its own idle (asked as Idle -> 'aria_idle')
+  ok   aria: has its own move (asked as Running_A -> 'aria_walk')
+  ok   aria: has its own death (asked as Death_A -> 'aria_death')
+  ok   aria: every move has a clip of its own (missing: )
+  ok   aria: a hit leaves it in its own clip (aria_hit)
+  ok   lucia: knows which clips are its own
+  ok   lucia: no stock clip gets through ()
+  ok   lucia: has its own idle (asked as Idle -> 'lucia_idle')
+  ok   lucia: has its own move (asked as Walking_A -> 'lucia_walk')
+  ok   lucia: has its own death (asked as Death_A -> 'lucia_death')
+  ok   lucia: every move has a clip of its own (missing: )
+  ok   lucia: a hit leaves it in its own clip (lucia_hit)
+  ok   evelyn_judged: knows which clips are its own
+  ok   evelyn_judged: no stock clip gets through ()
+  ok   evelyn_judged: has its own idle (asked as 2H_Melee_Idle -> 'evelyn_judged_idle')
+  ok   evelyn_judged: has its own move (asked as Running_A -> 'evelyn_judged_walk')
+  ok   evelyn_judged: has its own death (asked as Death_B -> 'evelyn_judged_death')
+  ok   evelyn_judged: every move has a clip of its own (missing: )
+  ok   evelyn_judged: a hit leaves it in its own clip (evelyn_judged_block)
+  ok   cerberus: knows which clips are its own
+  ok   cerberus: no stock clip gets through ()
+  ok   cerberus: has its own idle (asked as Idle -> 'cerberus_idle')
+  ok   cerberus: has its own move (asked as Running_A -> 'cerberus_walk')
+  ok   cerberus: has its own death (asked as Death_A -> 'cerberus_death')
+  ok   cerberus: every move has a clip of its own (missing: )
+  ok   cerberus: a hit leaves it in its own clip (cerberus_hit)
+  ok   abbess: knows which clips are its own
+  ok   abbess: no stock clip gets through ()
+  ok   abbess: has its own idle (asked as Idle -> 'abbess_idle')
+  ok   abbess: has its own move (asked as Walking_B -> 'abbess_walk')
+  ok   abbess: has its own death (asked as Death_A -> 'abbess_death')
+  ok   abbess: every move has a clip of its own (missing: )
+  ok   abbess: a hit leaves it in its own clip (abbess_hit)
+  ok   gorger: knows which clips are its own
+  ok   gorger: no stock clip gets through ()
+  ok   gorger: has its own idle (asked as Idle -> 'gorger_idle')
+  ok   gorger: has its own move (asked as Walking_C -> 'gorger_walk')
+  ok   gorger: has its own death (asked as Death_A -> 'gorger_death')
+  ok   gorger: every move has a clip of its own (missing: )
+  ok   gorger: a hit leaves it in its own clip (gorger_hit)
+  ok   inquisitor: knows which clips are its own
+  ok   inquisitor: no stock clip gets through ()
+  ok   inquisitor: has its own idle (asked as Idle -> 'inquisitor_idle')
+  ok   inquisitor: has its own move (asked as Walking_A -> 'inquisitor_walk')
+  ok   inquisitor: has its own death (asked as Death_A -> 'inquisitor_death')
+  ok   inquisitor: every move has a clip of its own (missing: )
+  ok   inquisitor: a hit leaves it in its own clip (inquisitor_hit)
+  ok   inquisitor: all his own clips are there (missing [])
+  ok   inquisitor: he holds his iron and his shackle (2 props)
+  ok   inquisitor: his head bone's axis runs up (0.92), the hat's room sits on it
+  ok   inquisitor: his iron and shackle keep off his head and hat in every clip (nearest 0.72 m from its middle, heat 1.65 s inquisitor_brand)
+  ok   inquisitor: in the overhead holds (["verdict", "pyre"], 303 frames, every vertex) his iron and shackle keep 8 cm off his hat, brim and skull (0 samples in, least margin 0.004 m, )
+  ok   inquisitor: in the overhead holds the shackle's fist is over his shoulder (highest 0.698 m) only with both hands on the haft (widest gap 0.65 m, pyre 2.036 s)
+  ok   inquisitor: the shackle's fist never goes above his shoulder outside the two-handed overhead holds (highest -0.026 m over it, chains 1.10 s)
+  ok   inquisitor: the shackle's chain is pulled taut in the throw's hold only (hold 1.00, windup 0.00, idle 0.00)
+  ok   bell_ringer: knows which clips are its own
+  ok   bell_ringer: no stock clip gets through ()
+  ok   bell_ringer: has its own idle (asked as Idle -> 'bell_ringer_idle')
+  ok   bell_ringer: has its own move (asked as Walking_C -> 'bell_ringer_walk')
+  ok   bell_ringer: has its own death (asked as Death_A -> 'bell_ringer_death')
+  ok   bell_ringer: every move has a clip of its own (missing: )
+  ok   bell_ringer: a hit leaves it in its own clip (bell_ringer_hit)
+  ok   the Bell Ringer has all his own clips (missing: [])
+  ok   the Bell Ringer's own body carries no stock look's clip library
+  ok   every stock name the game may ask of him plays one of his own clips ()
+  ok   the Bell Ringer holds his bell on a bone
+  ok   the Bell Ringer's bell clears his skull and hood by 8 cm or more (nearest 0.141, swing at 0.90)
+  ok   cerberus: every clip asked of him is his own ()
+  ok   cerberus: his clips only turn bones (and move his hips) ()
+  ok   cerberus: a severed head stays gone while his idle plays (0.05)
+  ok   Lucia has all her own clips (missing: [])
+  ok   Lucia holds her sword on a bone
+  ok   Lucia's blade clears the top of her head and her halo by 8 cm or more (nearest 0.097, starfall at 0.28)
+  ok   the Abbess has all her own clips (missing: [])
+  ok   the Abbess holds her crozier and her bell on bones (2)
+  ok   her crozier and bell clear her head, veil and wimple by 8 cm or more (nearest 0.195, abbess_crozier hook at 0.75)
+  ok   lazarus: the first death drops him (state dead)
+  ok   lazarus: he falls in his own death (lazarus_death)
+  ok   lazarus: he gets back up (state spawning)
+  ok   lazarus: he rises in his own rise (lazarus_rise)
+  ok   lazarus: the second death is his own too (lazarus_death)
+  ok   lazarus_chained: the first death drops him (state dead)
+  ok   lazarus_chained: he falls in his own death (lazarus_chained_death)
+  ok   lazarus_chained: he gets back up (state spawning)
+  ok   lazarus_chained: he rises in his own rise (lazarus_chained_rise)
+  ok   lazarus_chained: the second death is his own too (lazarus_chained_death)
+  ok   the Gorger holds his cleaver and his meat on bones, and his head, belly and pot are found (2657/760/459)
+  ok   the Gorger's cleaver clears his face, skull and crown by 8 cm or more (nearest 0.339, gorger_forks at 1.38)
+  ok   the Gorger's meat clears his face, skull and crown by 8 cm or more (nearest 0.124, gorger_feast at 2.50)
+  ok   the Gorger's meat clears his belly by 8 cm or more (nearest 0.384, gorger_walk at 0.99)
+  ok   the Gorger's meat clears the pot on his hip by 8 cm or more (nearest 0.269, gorger_belly at 1.50)
+  ok   the Gorger's meat arm bends its elbow 120 or less (most 91.9, gorger_forks at 0.28)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED (285 ok, 0 FAIL; SCRIPT ERROR 0, Parse Error 0, couldn't resolve track 0)

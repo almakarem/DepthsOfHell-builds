@@ -8,7 +8,7 @@ Branch `tripo-mobs-mb5`:
 - `tools/character_fit/gate_b_mob.py`, `clip_frames.py`
 - `tools/mob_tripo/mb5_props.py` (the axe)
 - `tools/mob_tripo/entries/mb5.json`, `data/mob_models.json` "reaver"
-- `tools/probe/mob_probe.gd` (Godot bone/prop probe)
+- `tools/probe/mob_probe_mb5.gd/.tscn` (Godot bone/prop probe, PROBE_ID=reaver)
 
 ## Body (b18)
 - 19,000 triangles (manager budget 8-20k): two-pass collapse, the CC0 hands 13.2k -> 3.6k, the rest 20.7k -> 15.4k.
@@ -43,15 +43,23 @@ Key fixes: per-frame left-hand regrip onto the haft (the eased curves let the fi
 1.0 m with the butt 12 cm past the left fist (it went through the kilt); cleave bite and sweep follow-through held off
 the belly; the death's axe kept above the floor and the kilt laid along the thighs.
 
-## Godot
-- Probe (Godot vs Blender, bones + the held axe, clips c22): every clip within 4 mm and 0.5 deg (`ingame/probe_c22.txt`).
-  "couldn't resolve track": 0. No SCRIPT ERROR / Parse Error. No emissive material in any glb.
-- Tests (`--only=guardian_tripo,mob_models,own_clips_only,variety`, c22): 283 ok, 1 FAIL: the variety test checks the
-  reaver's classic KayKit 2.0 look but Mob look New gives him the Tripo body. Fixed on the branch (that check runs
-  under Mob look Classic); the re-run is still pending (Godot queue).
-- In-game takes (guardian_look, Mob look New, c22 clips): `ingame/take1..7` (take4 hung and was killed).
-  take1-2 idle: held toward the camera the axe hardly read -> ready pose changed (c23: head up and out past his right
-  shoulder). The c23 clips are committed; their in-game takes and probe are still pending.
+## Godot (final pass: body b18, clips c23; branch merged with origin/tripo-mobs d8a5b79a)
+- Import: no SCRIPT ERROR / Parse Error, 0 "couldn't resolve track". No emissive material in any glb.
+- Probe (Godot vs Blender pred23, bones + the held axe, every 6th frame of every clip; `ingame/probe_c23.txt`):
+  worst 4 mm (Rush, hand.l) and 0.4 deg (Cleave, handslot.r). Every clip within 4 mm / 0.4 deg.
+- Tests `--only=guardian_tripo,mob_models,own_clips_only,variety`: ALL TESTS PASSED, 285 ok, 0 FAIL
+  (`ingame/tests_c23.txt`). The variety test runs under Mob look Classic from its top (tripo-mobs' MB6 change); the
+  branch's own duplicate of that was dropped in the merge. 0 SCRIPT ERROR, 0 Parse Error, 0 "couldn't resolve track".
+- In-game takes (guardian_look, Mob look New, c23; `ingame/c23/`, `reaver_crops_3x.jpg` = the reaver cropped 3x):
+  - `idle_z12`, `idle_z8`, `idle_turn60_z8`: the c23 ready pose puts the axe head up beside his right shoulder with
+    the haft across his belly. At z8 the pale blade now reads as an axe against the floor (the c22 takes showed only a
+    stick); at z12 it is small but visible as a blade by the shoulder. Turned 60 deg the haft and head read clearly.
+  - `cleave_death_pair_z8` (+ `_crop_3x`): left, Cleave at its blow (0.417): bent over, axe chopped down to the floor
+    in front. Right, Death at 0.417: staggering back, the axe slipping to one hand. (`cleave_peak_z8` and
+    `death_mid_z8` from the first launch are kept but are blocked by a chest / another mob in the random room.)
+  - `sweep_peak_z8`: the flat blow, axe low and across in front at hip height; differs from the Cleave's downward chop.
+  - `rush_z8`: bent hard forward, haft levelled. `hit_z8`: head thrown back, chest back, arms in.
+  - `death_end_z8`: face down, axe on the floor beside him, nothing under the floor.
 
 ## Review
 One independent reviewer (sheets + checklist). Flags and fixes:
