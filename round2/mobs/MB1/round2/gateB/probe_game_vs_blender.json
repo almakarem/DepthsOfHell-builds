@@ -1,0 +1,102 @@
+{
+ "Chop": {
+  "pos": 0.0005,
+  "ang": 0.04,
+  "where": "hand.l k6",
+  "where_ang": "upperarm.l:y k6",
+  "len": [
+   1.5,
+   1.5
+  ]
+ },
+ "Cut": {
+  "pos": 0.0011,
+  "ang": 0.19,
+  "where": "handslot.r k2",
+  "where_ang": "head:z k2",
+  "len": [
+   1.1,
+   1.1
+  ]
+ },
+ "Death": {
+  "pos": 0.0052,
+  "ang": 0.08,
+  "where": "handslot.r k2",
+  "where_ang": "head:y k2",
+  "len": [
+   2.0,
+   2.0
+  ]
+ },
+ "Hit": {
+  "pos": 0.0006,
+  "ang": 0.06,
+  "where": "lowerarm.l k2",
+  "where_ang": "handslot.l:z k2",
+  "len": [
+   0.5,
+   0.5
+  ]
+ },
+ "Idle": {
+  "pos": 0.0006,
+  "ang": 0.06,
+  "where": "hand.r k1",
+  "where_ang": "handslot.r:z k3",
+  "len": [
+   3.0,
+   3.0
+  ]
+ },
+ "JumpChop": {
+  "pos": 0.0019,
+  "ang": 0.18,
+  "where": "lowerarm.l k5",
+  "where_ang": "handslot.l:z k5",
+  "len": [
+   1.8,
+   1.8
+  ]
+ },
+ "Lunge": {
+  "pos": 0.0022,
+  "ang": 0.21,
+  "where": "handslot.r k2",
+  "where_ang": "handslot.l:y k2",
+  "len": [
+   1.4,
+   1.4
+  ]
+ },
+ "Run": {
+  "pos": 0.0017,
+  "ang": 0.26,
+  "where": "handslot.l k1",
+  "where_ang": "handslot.r:z k1",
+  "len": [
+   0.617,
+   0.617
+  ]
+ },
+ "Slash": {
+  "pos": 0.0007,
+  "ang": 0.14,
+  "where": "upperarm.l k1",
+  "where_ang": "handslot.l:z k6",
+  "len": [
+   1.3,
+   1.3
+  ]
+ },
+ "Walk": {
+  "pos": 0.0035,
+  "ang": 0.36,
+  "where": "lowerarm.l k3",
+  "where_ang": "handslot.l:z k3",
+  "len": [
+   1.0,
+   1.0
+  ]
+ }
+}
