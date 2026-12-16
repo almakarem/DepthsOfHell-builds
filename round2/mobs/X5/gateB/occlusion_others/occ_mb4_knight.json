@@ -1,0 +1,357 @@
+{
+ "gid": "mob_mb4",
+ "limit": 0.15,
+ "step": 3,
+ "clips": {
+  "Bash": {
+   "front": {
+    "worst_pct": 85.9,
+    "frame": 24
+   },
+   "fleft": {
+    "worst_pct": 57.1,
+    "frame": 12
+   },
+   "fright": {
+    "worst_pct": 37.4,
+    "frame": 30
+   },
+   "game": {
+    "worst_pct": 11.2,
+    "frame": 12
+   }
+  },
+  "Death": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 2.9,
+    "frame": 117
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 1.6,
+    "frame": 90
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 66.4,
+    "frame": 9
+   },
+   "fleft": {
+    "worst_pct": 77.4,
+    "frame": 9
+   },
+   "fright": {
+    "worst_pct": 18.6,
+    "frame": 9
+   },
+   "game": {
+    "worst_pct": 4.6,
+    "frame": 9
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Slash": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 4.8,
+    "frame": 27
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": [
+  [
+   "Bash",
+   "front",
+   9,
+   47.1
+  ],
+  [
+   "Bash",
+   "fleft",
+   9,
+   16.9
+  ],
+  [
+   "Bash",
+   "fright",
+   9,
+   15.7
+  ],
+  [
+   "Bash",
+   "front",
+   12,
+   71.0
+  ],
+  [
+   "Bash",
+   "fleft",
+   12,
+   57.1
+  ],
+  [
+   "Bash",
+   "fright",
+   12,
+   19.2
+  ],
+  [
+   "Bash",
+   "front",
+   15,
+   73.2
+  ],
+  [
+   "Bash",
+   "fleft",
+   15,
+   37.9
+  ],
+  [
+   "Bash",
+   "front",
+   18,
+   80.4
+  ],
+  [
+   "Bash",
+   "fleft",
+   18,
+   29.4
+  ],
+  [
+   "Bash",
+   "front",
+   21,
+   82.8
+  ],
+  [
+   "Bash",
+   "fleft",
+   21,
+   38.2
+  ],
+  [
+   "Bash",
+   "fright",
+   21,
+   25.2
+  ],
+  [
+   "Bash",
+   "front",
+   24,
+   85.9
+  ],
+  [
+   "Bash",
+   "fleft",
+   24,
+   28.2
+  ],
+  [
+   "Bash",
+   "fright",
+   24,
+   19.6
+  ],
+  [
+   "Bash",
+   "front",
+   27,
+   83.4
+  ],
+  [
+   "Bash",
+   "fleft",
+   27,
+   34.4
+  ],
+  [
+   "Bash",
+   "fright",
+   27,
+   22.0
+  ],
+  [
+   "Bash",
+   "front",
+   30,
+   83.8
+  ],
+  [
+   "Bash",
+   "fleft",
+   30,
+   30.8
+  ],
+  [
+   "Bash",
+   "fright",
+   30,
+   37.4
+  ],
+  [
+   "Bash",
+   "front",
+   33,
+   31.1
+  ],
+  [
+   "Hit",
+   "front",
+   6,
+   27.0
+  ],
+  [
+   "Hit",
+   "fleft",
+   6,
+   40.5
+  ],
+  [
+   "Hit",
+   "fright",
+   6,
+   17.4
+  ],
+  [
+   "Hit",
+   "front",
+   9,
+   66.4
+  ],
+  [
+   "Hit",
+   "fleft",
+   9,
+   77.4
+  ],
+  [
+   "Hit",
+   "fright",
+   9,
+   18.6
+  ],
+  [
+   "Hit",
+   "front",
+   12,
+   65.6
+  ],
+  [
+   "Hit",
+   "fleft",
+   12,
+   71.1
+  ],
+  [
+   "Hit",
+   "fright",
+   12,
+   18.6
+  ],
+  [
+   "Hit",
+   "front",
+   15,
+   50.4
+  ],
+  [
+   "Hit",
+   "fleft",
+   15,
+   53.4
+  ],
+  [
+   "Hit",
+   "fright",
+   15,
+   18.1
+  ],
+  [
+   "Hit",
+   "front",
+   18,
+   19.1
+  ],
+  [
+   "Hit",
+   "fleft",
+   18,
+   27.0
+  ]
+ ]
+}

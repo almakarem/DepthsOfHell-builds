@@ -1,0 +1,453 @@
+{
+ "gid": "mob_mb2",
+ "limit": 0.15,
+ "step": 3,
+ "clips": {
+  "CastLong": {
+   "front": {
+    "worst_pct": 9.0,
+    "frame": 114
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 15.0,
+    "frame": 138
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "CastRaise": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 15.2,
+    "frame": 78
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "CastShoot": {
+   "front": {
+    "worst_pct": 4.0,
+    "frame": 51
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 17.0,
+    "frame": 24
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Chop": {
+   "front": {
+    "worst_pct": 7.6,
+    "frame": 54
+   },
+   "fleft": {
+    "worst_pct": 3.4,
+    "frame": 18
+   },
+   "fright": {
+    "worst_pct": 14.8,
+    "frame": 60
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Death": {
+   "front": {
+    "worst_pct": 13.4,
+    "frame": 114
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 19.3,
+    "frame": 84
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 3.5,
+    "frame": 12
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 15.2,
+    "frame": 3
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 15.3,
+    "frame": 153
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 18.2,
+    "frame": 36
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Stab": {
+   "front": {
+    "worst_pct": 14.0,
+    "frame": 48
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 17.8,
+    "frame": 3
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 15.2,
+    "frame": 66
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": [
+  [
+   "CastRaise",
+   "fright",
+   78,
+   15.2
+  ],
+  [
+   "CastRaise",
+   "fright",
+   84,
+   15.2
+  ],
+  [
+   "CastShoot",
+   "fright",
+   6,
+   15.1
+  ],
+  [
+   "CastShoot",
+   "fright",
+   24,
+   17.0
+  ],
+  [
+   "CastShoot",
+   "fright",
+   63,
+   16.9
+  ],
+  [
+   "CastShoot",
+   "fright",
+   66,
+   15.8
+  ],
+  [
+   "Death",
+   "fright",
+   81,
+   15.8
+  ],
+  [
+   "Death",
+   "fright",
+   84,
+   19.3
+  ],
+  [
+   "Death",
+   "fright",
+   87,
+   19.3
+  ],
+  [
+   "Death",
+   "fright",
+   90,
+   15.1
+  ],
+  [
+   "Hit",
+   "fright",
+   3,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   135,
+   15.1
+  ],
+  [
+   "Idle",
+   "fright",
+   138,
+   15.1
+  ],
+  [
+   "Idle",
+   "fright",
+   141,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   144,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   147,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   150,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   153,
+   15.3
+  ],
+  [
+   "Idle",
+   "fright",
+   156,
+   15.2
+  ],
+  [
+   "Idle",
+   "fright",
+   159,
+   15.1
+  ],
+  [
+   "Idle",
+   "fright",
+   177,
+   15.1
+  ],
+  [
+   "Idle",
+   "fright",
+   180,
+   15.3
+  ],
+  [
+   "Idle",
+   "fright",
+   183,
+   15.1
+  ],
+  [
+   "Run",
+   "fright",
+   0,
+   17.2
+  ],
+  [
+   "Run",
+   "fright",
+   3,
+   17.2
+  ],
+  [
+   "Run",
+   "fright",
+   6,
+   17.2
+  ],
+  [
+   "Run",
+   "fright",
+   9,
+   16.9
+  ],
+  [
+   "Run",
+   "fright",
+   12,
+   15.8
+  ],
+  [
+   "Run",
+   "fright",
+   24,
+   16.0
+  ],
+  [
+   "Run",
+   "fright",
+   27,
+   17.3
+  ],
+  [
+   "Run",
+   "fright",
+   30,
+   18.1
+  ],
+  [
+   "Run",
+   "fright",
+   33,
+   17.9
+  ],
+  [
+   "Run",
+   "fright",
+   36,
+   18.2
+  ],
+  [
+   "Run",
+   "fright",
+   39,
+   18.1
+  ],
+  [
+   "Run",
+   "fright",
+   42,
+   17.8
+  ],
+  [
+   "Run",
+   "fright",
+   45,
+   17.5
+  ],
+  [
+   "Run",
+   "fright",
+   48,
+   17.2
+  ],
+  [
+   "Stab",
+   "fright",
+   3,
+   17.8
+  ],
+  [
+   "Stab",
+   "fright",
+   6,
+   15.3
+  ],
+  [
+   "Stab",
+   "fright",
+   54,
+   15.7
+  ],
+  [
+   "Walk",
+   "fright",
+   0,
+   15.2
+  ],
+  [
+   "Walk",
+   "fright",
+   36,
+   15.1
+  ],
+  [
+   "Walk",
+   "fright",
+   66,
+   15.2
+  ],
+  [
+   "Walk",
+   "fright",
+   78,
+   15.2
+  ]
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "gid": "mob_mb2",
+ "limit": 0.15,
+ "step": 3,
+ "clips": {
+  "CastLong": {
+   "front": {
+    "worst_pct": 6.4,
+    "frame": 27
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.2,
+    "frame": 6
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "CastRaise": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.7,
+    "frame": 3
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "CastShoot": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.4,
+    "frame": 66
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Chop": {
+   "front": {
+    "worst_pct": 0.5,
+    "frame": 54
+   },
+   "fleft": {
+    "worst_pct": 2.0,
+    "frame": 15
+   },
+   "fright": {
+    "worst_pct": 10.9,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Death": {
+   "front": {
+    "worst_pct": 4.5,
+    "frame": 117
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.4,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 4.6,
+    "frame": 12
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.9,
+    "frame": 30
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.8,
+    "frame": 33
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.3,
+    "frame": 6
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Stab": {
+   "front": {
+    "worst_pct": 5.2,
+    "frame": 48
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.5,
+    "frame": 54
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.7,
+    "frame": 27
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": []
+}

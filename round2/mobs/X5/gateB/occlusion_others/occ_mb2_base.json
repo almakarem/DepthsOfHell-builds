@@ -1,0 +1,375 @@
+{
+ "gid": "mob_mb2",
+ "limit": 0.15,
+ "step": 3,
+ "clips": {
+  "CastLong": {
+   "front": {
+    "worst_pct": 8.3,
+    "frame": 27
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.5,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "CastRaise": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 12.7,
+    "frame": 69
+   },
+   "fright": {
+    "worst_pct": 10.9,
+    "frame": 75
+   },
+   "game": {
+    "worst_pct": 10.7,
+    "frame": 57
+   }
+  },
+  "CastShoot": {
+   "front": {
+    "worst_pct": 18.7,
+    "frame": 39
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.8,
+    "frame": 24
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Chop": {
+   "front": {
+    "worst_pct": 23.2,
+    "frame": 54
+   },
+   "fleft": {
+    "worst_pct": 2.5,
+    "frame": 15
+   },
+   "fright": {
+    "worst_pct": 10.5,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Death": {
+   "front": {
+    "worst_pct": 22.6,
+    "frame": 123
+   },
+   "fleft": {
+    "worst_pct": 8.6,
+    "frame": 120
+   },
+   "fright": {
+    "worst_pct": 16.4,
+    "frame": 84
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 6.1,
+    "frame": 12
+   },
+   "fleft": {
+    "worst_pct": 0.6,
+    "frame": 12
+   },
+   "fright": {
+    "worst_pct": 11.2,
+    "frame": 27
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 11.8,
+    "frame": 12
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 13.2,
+    "frame": 33
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Stab": {
+   "front": {
+    "worst_pct": 20.4,
+    "frame": 45
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 24.9,
+    "frame": 6
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 10.4,
+    "frame": 12
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": [
+  [
+   "CastShoot",
+   "front",
+   30,
+   16.3
+  ],
+  [
+   "CastShoot",
+   "front",
+   33,
+   16.3
+  ],
+  [
+   "CastShoot",
+   "front",
+   36,
+   17.9
+  ],
+  [
+   "CastShoot",
+   "front",
+   39,
+   18.7
+  ],
+  [
+   "CastShoot",
+   "front",
+   42,
+   18.0
+  ],
+  [
+   "CastShoot",
+   "front",
+   45,
+   17.3
+  ],
+  [
+   "CastShoot",
+   "front",
+   48,
+   17.5
+  ],
+  [
+   "CastShoot",
+   "front",
+   51,
+   17.2
+  ],
+  [
+   "Chop",
+   "front",
+   54,
+   23.2
+  ],
+  [
+   "Death",
+   "front",
+   12,
+   15.1
+  ],
+  [
+   "Death",
+   "fright",
+   84,
+   16.4
+  ],
+  [
+   "Death",
+   "front",
+   90,
+   20.6
+  ],
+  [
+   "Death",
+   "front",
+   93,
+   15.9
+  ],
+  [
+   "Death",
+   "front",
+   108,
+   17.0
+  ],
+  [
+   "Death",
+   "front",
+   111,
+   21.6
+  ],
+  [
+   "Death",
+   "front",
+   114,
+   21.6
+  ],
+  [
+   "Death",
+   "front",
+   117,
+   21.5
+  ],
+  [
+   "Death",
+   "front",
+   120,
+   22.5
+  ],
+  [
+   "Death",
+   "front",
+   123,
+   22.6
+  ],
+  [
+   "Death",
+   "front",
+   126,
+   22.5
+  ],
+  [
+   "Death",
+   "front",
+   129,
+   22.3
+  ],
+  [
+   "Death",
+   "front",
+   132,
+   22.1
+  ],
+  [
+   "Death",
+   "front",
+   135,
+   21.7
+  ],
+  [
+   "Death",
+   "front",
+   138,
+   21.3
+  ],
+  [
+   "Death",
+   "front",
+   141,
+   21.5
+  ],
+  [
+   "Death",
+   "front",
+   144,
+   20.9
+  ],
+  [
+   "Stab",
+   "fright",
+   6,
+   24.9
+  ],
+  [
+   "Stab",
+   "fright",
+   9,
+   23.5
+  ],
+  [
+   "Stab",
+   "fright",
+   12,
+   15.9
+  ],
+  [
+   "Stab",
+   "front",
+   45,
+   20.4
+  ],
+  [
+   "Stab",
+   "front",
+   48,
+   18.1
+  ]
+ ]
+}
