@@ -21,3 +21,19 @@ One frame every 30 s of a 10-minute scripted autoplay (a bot walking her route; 
 ## Systems
 fear/heartbeat meter + vignette + procedural heartbeat; noise radius (fear, sneak, still, hidden); spotting with line of sight; chasers lose her when hidden/out of range; repel pulse (strength grows with fear); faint -> wake at checkpoint (lit niches, marks, Gideon, calm rooms further on), damned pushed away, 8 s calm; twist walls (plain corridor only, nav-checked); wall hands; Gideon (aura heal-of-fear + burn); marks saved to Story.state.talitha.marks; unmasking -> key, floor done; co-op partners are shades. No elites, no room events, ~55% of the damned, nothing near her start, niches or Gideon.
 Tests: tests/story_tests.gd `story_talitha` (all passing).
+
+## Round 2: tour_z5.mp4 (game b7fc8beb), after the first final check (FAIL)
+Fixed:
+- The Merchant's wings: a flash, and dark bat wings open from his back between his greeting and her "Why does the shop man have wings?".
+- Nothing of the damned in or near the shop when she unmasks him, or when Ajvar comes back.
+- A child's HUD: no hotbar, mana, potions or Curse. A big FEAR meter with a pulsing heart, a small HURT bar, and one line of words that replaces itself (no pile-ups).
+- She has her own soft warm light.
+- The shifting wall is the floor's own brick wall.
+- Hands are pale with fingers, out of a glowing crack.
+- Marks are bigger, on walls the camera sees, and make a glint. The ribbon is a red bow on a nail.
+- Niches are warm candlelight (no purple disc).
+- The camera frames Gideon when he speaks, and he has a portrait, cut from AMSA's concept art.
+- Her pulse is pale (not the damned's red).
+- Blows hit her at 30% and mostly frighten her.
+
+(autoplay_k12_sheet: one frame every 30 s of the first ~5 minutes; it shows tuning, not a finished route.)
