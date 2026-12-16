@@ -1,6 +1,6 @@
 # Talitha (T): review package
 
-- Branch: `tripo-chars-talitha`. Rig b21, clips c14 (commit aba9f97f; c14 = c13 with the hug re-keyed), shipped to `assets/characters/npc/talitha/`:
+- Branch: `tripo-chars-talitha`. Rig b21, clips c15 (commit 76062af1; c15 = c14 with a quicker sneak and the walk/talk_a/idle_b arms brought in), shipped to `assets/characters/npc/talitha/`:
   - `talitha.glb`: the body, no animations;
   - `talitha_clips.glb`: clips named `talitha_<name>`.
 - own_scale is 0.5319, so she stands 1.25 m tall in game.
@@ -10,9 +10,9 @@
 | clip | kind | ground speed |
 |---|---|---|
 | talitha_idle | loop | 0 |
-| talitha_walk | loop (c13: arms swing from the shoulder) | 0.873 rig u/s = **0.464 m/s** |
+| talitha_walk | loop (c15: arms hang near her sides as in idle, gentle swing) | 0.873 rig u/s = **0.464 m/s** |
 | talitha_run | loop (c13: flight phase, long strides, arms pumping) | 5.14 rig u/s = **2.734 m/s** |
-| talitha_sneak | loop (crouched creep) | 0.411 rig u/s = **0.219 m/s** |
+| talitha_sneak | loop (c15: quick crouched tiptoe creep, longer quicker steps) | 1.57 rig u/s = **0.835 m/s** |
 | talitha_scared | loop (c13: shrinks back, leaning away, both hands up palms out, glancing about) | 0 |
 | talitha_cower | loop (crouched, hands over the back of her head) | 0 |
 | talitha_draw | loop (c13: chalk hand at face height and above, big sweeping strokes, the other arm reached out on the wall) | 0 |
@@ -75,6 +75,12 @@
   - Faint end: the legs are on the floor (body lowered 0.14 rig, thighs 4 degrees down, feet pointed). The dress flare goes into the floor, which hides it.
 - **The T-pose at the start of each take:** it comes from how the model is set up, and is not part of the clips. `CharacterModel.setup` calls `anim.play(base_anim)` with the raw name `"Idle"`. Her player has only `talitha_*` clips, so nothing plays and the skeleton stays at rest. The roster then calls `loop(talitha_<clip>)`, which blends in from that rest pose over 0.25 s (`OWN_BLEND_LOOP`). The game would show the same if a keeper NPC on her own model spawned on screen before its first loop, or if no alias maps `Idle` to `talitha_idle`. Fix (not on this branch; it is shared code): have setup play `clip(base_anim)`, or blend 0 when nothing is playing yet.
 
+
+- **c15 (Fable c14 recheck and gameplay speeds):**
+  - Walk read as hands on hips (c13/c14 elbows flared): the upper arms now hang near her sides with the elbow pointing back, only the forearm angled out past the skirt; swing about 17 degrees back to 19 forward of her side. Talk_a (f163) and Idle_B elbows kept in the same way; run fists kept off her midline.
+  - Sneak: 0.56 s cycle, stride 0.36 U, duty 0.58, lean 20, crouch drop 0.12 (from 0.20: in the deeper crouch the knee caps shortened the longer steps frame by frame and the feet slid). Stance speed is steady through the stance (1.57 u/s); the gate B spread (0.89 / 0.76) is the toe-off frames.
+  - Run left at 2.734 m/s: a longer stride (3.4 m/s) made the landing and toe-off slip 3-4 cm, so it was not cheap.
+  - `run_z8` dropped out of the run at 3.9 s because the NPC's idle fidgets (idle_a/b/c) cut in; the roster now clears them when `--npc-anim` is given. Re-taken in run 6 with walk, run, sneak, talk_a (open spot) and idle_b.
 
 ## Known minors
 - The dress hem dips 3-4 cm into the floor while she kneels (Kneel, Pickup).
