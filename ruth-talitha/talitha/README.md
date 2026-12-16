@@ -55,7 +55,7 @@
 - **Godot:**
   - The import is clean.
   - SCRIPT ERROR / Parse Error / "couldn't resolve track" = 0 over the import and all 20 take logs.
-  - The bone probe (tools/mob_tripo/npc_probe.gd plus npc_probe_blend.py) finds the Godot and Blender rests equal. The pose comparison is in the report.
+  - The bone probe (tools/mob_tripo/npc_probe.gd plus npc_probe_blend.py) finds the Godot and Blender rests equal. Every clip sampled at 7 times: worst 1.5 cm / 2.4 degrees (run, between keys); all other clips under 0.5 cm / 1.9 degrees.
 - **Independent review:**
   - Flagged: shoulder "horns" when she bent forward. Cause: hips weight on her shoulder tops. Fixed in b21; gate A spine/chest bend stretch went from 29-35 to 2-5.
   - Flagged: hug read as hands on her belly. Fixed: arms wider and higher.
