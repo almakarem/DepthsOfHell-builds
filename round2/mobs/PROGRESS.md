@@ -7,7 +7,7 @@ Game branch `tripo-mobs` in DepthsOfHell. A model is merged only after the coord
 | MB3 | Madeleine (nun) | passed, merged | 7f207396 (round 3) | MB3/ |
 | MB4 | soldier, knight | passed, merged; face-occlusion fix round open (spear shaft) | in 689c4f69 | MB4/ |
 | MB5 | Fallen Reaver | passed (skin was the review key light), merged | 689c4f69 | MB5/ |
-| MB6 | tormentor, huntsman, oathbreaker | passed, merged; prop variants in progress | 47fc2f5c | MB6/ |
+| MB6 | tormentor, huntsman, oathbreaker | passed, merged; floor variants (hood/quiver, key ring/chains, tabard/cuffs) awaiting Godot takes | 47fc2f5c | MB6/ |
 | MB7 | lost_soul, gloom, rain_wraith | passed, merged; lost_soul held opaque under ghost alpha | 8d276da7 | MB7/ |
 | MB8 | (see MB8/) | passed, merged | in 2cc13dbb | MB8/ |
 | MB9 | larder_rat | passed, merged | 86441ce2 | MB9/ |
@@ -21,9 +21,9 @@ Game branch `tripo-mobs` in DepthsOfHell. A model is merged only after the coord
 | MB2 | cultist, druid, candle_bearer, confessor, drowned_monk | merged as WIP; sleeves, recolours, censer and face fixes in progress | 2cc13dbb (WIP) | MB2/ |
 | MB1 | skel_minion, skel_warrior, skel_rogue, ossuary_swarm | round 2 in progress (JumpChop, variants, re-shoot) | not merged | MB1/ |
 | X1 | maw | fix round (back cleft, spawn, launch) | not merged | X1/ |
-| X8 | mired_soul | passed; sink-depth check before merge | not merged | X8/ |
-| X3 | watcher | building | not merged | X3/ |
-| X6 | flagellant | building | not merged | X6/ |
+| X8 | mired_soul | round 2 passed, sink check fixed, merged (Godot bone probe re-run owed) | b969a3dd | X8/ |
+| X3 | watcher | final Godot hold, then READY | not merged | X3/ |
+| X6 | flagellant | round 2 passed (stiff death pose accepted minor), merged | 8d39d6ca | X6/ |
 | X2, X7 | mimic, cherub | not started (waiting on RAM) | | |
 
 Shared work: 60 fps clip import (fps60/), height audit (heights/), face_occlusion.py (shields excluded).
