@@ -1,0 +1,10418 @@
+{
+ "abbess_clips": {
+  "abbess_baptism": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.0365,
+    "bone": "middle_2.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.9,
+    "max_keys": 58,
+    "frames": 115,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "ring_1.r",
+    "frame": 67,
+    "t": 1.117,
+    "len": 1.9,
+    "max_keys": 108,
+    "frames": 115,
+    "bones": 81
+   }
+  },
+  "abbess_bell": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0453,
+    "bone": "middle_3.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0034,
+    "bone": "handslot.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 1.8,
+    "max_keys": 106,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "abbess_bellall": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0098,
+    "bone": "middle_3.l",
+    "frame": 69,
+    "t": 1.15,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "pinky_3.l",
+    "frame": 103,
+    "t": 1.717,
+    "len": 2.0,
+    "max_keys": 114,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "abbess_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.158,
+    "bone": "handslot.r",
+    "frame": 5,
+    "t": 0.083,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0275,
+    "bone": "handslot.r",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "abbess_flood": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0329,
+    "bone": "handslot.r",
+    "frame": 81,
+    "t": 1.35,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "middle_2.l",
+    "frame": 32,
+    "t": 0.533,
+    "len": 2.0,
+    "max_keys": 119,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "abbess_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0266,
+    "bone": "middle_2.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.009,
+    "bone": "pinky_2.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.45,
+    "max_keys": 27,
+    "frames": 28,
+    "bones": 81
+   }
+  },
+  "abbess_hook": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0436,
+    "bone": "handslot.r",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0123,
+    "bone": "ring_2.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 1.5,
+    "max_keys": 86,
+    "frames": 91,
+    "bones": 81
+   }
+  },
+  "abbess_idle": {
+   "len_bl": 3.1833,
+   "g30": {
+    "err": 0.0034,
+    "bone": "pinky_2.l",
+    "frame": 25,
+    "t": 0.417,
+    "len": 3.1833,
+    "max_keys": 87,
+    "frames": 192,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "toes.r",
+    "frame": 72,
+    "t": 1.2,
+    "len": 3.1833,
+    "max_keys": 121,
+    "frames": 192,
+    "bones": 81
+   }
+  },
+  "abbess_rise": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0347,
+    "bone": "handslot.r",
+    "frame": 67,
+    "t": 1.117,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0062,
+    "bone": "middle_2.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.6,
+    "max_keys": 87,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "abbess_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0114,
+    "bone": "pinky_2.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "pinky_2.r",
+    "frame": 91,
+    "t": 1.517,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "abbess_run": {
+   "len_bl": 0.7833,
+   "g30": {
+    "err": 0.0094,
+    "bone": "foot.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.7833,
+    "max_keys": 25,
+    "frames": 48,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "handslot.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.7833,
+    "max_keys": 48,
+    "frames": 48,
+    "bones": 81
+   }
+  },
+  "abbess_sink": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0234,
+    "bone": "pinky_3.r",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.6,
+    "max_keys": 44,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "pinky_3.l",
+    "frame": 32,
+    "t": 0.533,
+    "len": 1.6,
+    "max_keys": 80,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "abbess_splash": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0123,
+    "bone": "ring_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "pinky_2.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.3,
+    "max_keys": 77,
+    "frames": 79,
+    "bones": 81
+   }
+  },
+  "abbess_vespers": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0041,
+    "bone": "thumb_1.l",
+    "frame": 139,
+    "t": 2.317,
+    "len": 3.2,
+    "max_keys": 94,
+    "frames": 193,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "pinky_3.l",
+    "frame": 78,
+    "t": 1.3,
+    "len": 3.2,
+    "max_keys": 178,
+    "frames": 193,
+    "bones": 81
+   }
+  },
+  "abbess_walk": {
+   "len_bl": 1.2833,
+   "g30": {
+    "err": 0.0041,
+    "bone": "knee_h.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.2833,
+    "max_keys": 40,
+    "frames": 78,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "index_2.r",
+    "frame": 34,
+    "t": 0.567,
+    "len": 1.2833,
+    "max_keys": 76,
+    "frames": 78,
+    "bones": 81
+   }
+  }
+ },
+ "aria_clips": {
+  "aria_charm": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0179,
+    "bone": "spring_tail_c_4",
+    "frame": 57,
+    "t": 0.95,
+    "len": 2.6,
+    "max_keys": 78,
+    "frames": 157,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "pinky_3.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 2.6,
+    "max_keys": 149,
+    "frames": 157,
+    "bones": 79
+   }
+  },
+  "aria_claws": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0311,
+    "bone": "ring_2.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "middle_3.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.4,
+    "max_keys": 85,
+    "frames": 85,
+    "bones": 79
+   }
+  },
+  "aria_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1176,
+    "bone": "foot.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "wing_hand.r",
+    "frame": 92,
+    "t": 1.533,
+    "len": 2.4,
+    "max_keys": 136,
+    "frames": 145,
+    "bones": 79
+   }
+  },
+  "aria_gust": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.0171,
+    "bone": "pinky_3.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.9,
+    "max_keys": 58,
+    "frames": 115,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0057,
+    "bone": "spring_tail_c_4",
+    "frame": 61,
+    "t": 1.017,
+    "len": 1.9,
+    "max_keys": 110,
+    "frames": 115,
+    "bones": 79
+   }
+  },
+  "aria_heartbreak": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.0223,
+    "bone": "middle_3.r",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.9,
+    "max_keys": 58,
+    "frames": 115,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "spring_tail_c_4",
+    "frame": 30,
+    "t": 0.5,
+    "len": 1.9,
+    "max_keys": 105,
+    "frames": 115,
+    "bones": 79
+   }
+  },
+  "aria_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0145,
+    "bone": "pinky_2.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 79
+   }
+  },
+  "aria_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0013,
+    "bone": "spring_tail_c_4",
+    "frame": 117,
+    "t": 1.95,
+    "len": 3.0,
+    "max_keys": 86,
+    "frames": 181,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "spring_tail_c_4",
+    "frame": 117,
+    "t": 1.95,
+    "len": 3.0,
+    "max_keys": 144,
+    "frames": 181,
+    "bones": 79
+   }
+  },
+  "aria_kiss": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.016,
+    "bone": "ring_3.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0111,
+    "bone": "toes.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.8,
+    "max_keys": 104,
+    "frames": 109,
+    "bones": 79
+   }
+  },
+  "aria_masquerade": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0436,
+    "bone": "pinky_3.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0048,
+    "bone": "spring_tail_c_4",
+    "frame": 76,
+    "t": 1.267,
+    "len": 2.4,
+    "max_keys": 138,
+    "frames": 145,
+    "bones": 79
+   }
+  },
+  "aria_mirror": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.0351,
+    "bone": "spring_tail_c_4",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.9,
+    "max_keys": 57,
+    "frames": 115,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "spring_tail_c_4",
+    "frame": 62,
+    "t": 1.033,
+    "len": 1.9,
+    "max_keys": 110,
+    "frames": 115,
+    "bones": 79
+   }
+  },
+  "aria_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0045,
+    "bone": "pinky_3.l",
+    "frame": 57,
+    "t": 0.95,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0044,
+    "bone": "spring_tail_c_4",
+    "frame": 80,
+    "t": 1.333,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 79
+   }
+  },
+  "aria_run": {
+   "len_bl": 0.6667,
+   "g30": {
+    "err": 0.0308,
+    "bone": "foot.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 0.6667,
+    "max_keys": 21,
+    "frames": 41,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "spring_tail_c_4",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.6667,
+    "max_keys": 41,
+    "frames": 41,
+    "bones": 79
+   }
+  },
+  "aria_tail": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.1347,
+    "bone": "spring_tail_c_4",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0075,
+    "bone": "toes.l",
+    "frame": 30,
+    "t": 0.5,
+    "len": 1.4,
+    "max_keys": 80,
+    "frames": 85,
+    "bones": 79
+   }
+  },
+  "aria_walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0089,
+    "bone": "knee_h.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 79
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "pinky_3.l",
+    "frame": 20,
+    "t": 0.333,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 79
+   }
+  }
+ },
+ "bell_ringer_clips": {
+  "bell_ringer_choir": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0856,
+    "bone": "spring_chain_la_3",
+    "frame": 5,
+    "t": 0.083,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0229,
+    "bone": "spring_chain_la_3",
+    "frame": 86,
+    "t": 1.433,
+    "len": 2.0,
+    "max_keys": 118,
+    "frames": 121,
+    "bones": 87
+   }
+  },
+  "bell_ringer_climb": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0709,
+    "bone": "spring_chain_la_3",
+    "frame": 5,
+    "t": 0.083,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0102,
+    "bone": "spring_chain_la_3",
+    "frame": 16,
+    "t": 0.267,
+    "len": 2.4,
+    "max_keys": 140,
+    "frames": 145,
+    "bones": 87
+   }
+  },
+  "bell_ringer_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1455,
+    "bone": "spring_chain_rb_3",
+    "frame": 119,
+    "t": 1.983,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0837,
+    "bone": "spring_chain_rb_3",
+    "frame": 119,
+    "t": 1.983,
+    "len": 2.4,
+    "max_keys": 136,
+    "frames": 145,
+    "bones": 87
+   }
+  },
+  "bell_ringer_drop": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1489,
+    "bone": "index_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0165,
+    "bone": "spring_chain_la_3",
+    "frame": 34,
+    "t": 0.567,
+    "len": 1.8,
+    "max_keys": 105,
+    "frames": 109,
+    "bones": 87
+   }
+  },
+  "bell_ringer_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0645,
+    "bone": "spring_chain_la_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0014,
+    "bone": "spring_chain_la_3",
+    "frame": 16,
+    "t": 0.267,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 87
+   }
+  },
+  "bell_ringer_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0191,
+    "bone": "spring_chain_ra_3",
+    "frame": 81,
+    "t": 1.35,
+    "len": 3.0,
+    "max_keys": 82,
+    "frames": 181,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "spring_chain_la_3",
+    "frame": 159,
+    "t": 2.65,
+    "len": 3.0,
+    "max_keys": 121,
+    "frames": 181,
+    "bones": 87
+   }
+  },
+  "bell_ringer_knell": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0907,
+    "bone": "spring_chain_la_3",
+    "frame": 7,
+    "t": 0.117,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0136,
+    "bone": "index_2.r",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.2,
+    "max_keys": 130,
+    "frames": 133,
+    "bones": 87
+   }
+  },
+  "bell_ringer_lash": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.1323,
+    "bone": "spring_chain_la_3",
+    "frame": 31,
+    "t": 0.517,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.009,
+    "bone": "toes.l",
+    "frame": 28,
+    "t": 0.467,
+    "len": 1.3,
+    "max_keys": 79,
+    "frames": 79,
+    "bones": 87
+   }
+  },
+  "bell_ringer_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0767,
+    "bone": "spring_chain_la_3",
+    "frame": 131,
+    "t": 2.183,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0071,
+    "bone": "spring_chain_la_3",
+    "frame": 120,
+    "t": 2.0,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 87
+   }
+  },
+  "bell_ringer_run": {
+   "len_bl": 0.9167,
+   "g30": {
+    "err": 0.0466,
+    "bone": "spring_chain_la_3",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.9167,
+    "max_keys": 29,
+    "frames": 56,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "index_2.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 0.9167,
+    "max_keys": 56,
+    "frames": 56,
+    "bones": 87
+   }
+  },
+  "bell_ringer_slam": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0778,
+    "bone": "index_3.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "index_3.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.8,
+    "max_keys": 105,
+    "frames": 109,
+    "bones": 87
+   }
+  },
+  "bell_ringer_spin": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0356,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0284,
+    "bone": "foot.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 87
+   }
+  },
+  "bell_ringer_swing": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0769,
+    "bone": "spring_chain_la_3",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "toes.l",
+    "frame": 91,
+    "t": 1.517,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 87
+   }
+  },
+  "bell_ringer_toll": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0986,
+    "bone": "middle_3.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.003,
+    "bone": "pinky_1.r",
+    "frame": 48,
+    "t": 0.8,
+    "len": 1.4,
+    "max_keys": 84,
+    "frames": 85,
+    "bones": 87
+   }
+  },
+  "bell_ringer_trap": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1629,
+    "bone": "spring_chain_ra_3",
+    "frame": 65,
+    "t": 1.083,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0064,
+    "bone": "spring_chain_la_3",
+    "frame": 86,
+    "t": 1.433,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 87
+   }
+  },
+  "bell_ringer_walk": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.055,
+    "bone": "spring_chain_la_3",
+    "frame": 53,
+    "t": 0.883,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 87
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "ring_1.r",
+    "frame": 42,
+    "t": 0.7,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 87
+   }
+  }
+ },
+ "cerberus_clips": {
+  "cerberus_air": {
+   "len_bl": 0.4,
+   "g30": {
+    "err": 0.0121,
+    "bone": "fleg_toes.l",
+    "frame": 6,
+    "t": 0.1,
+    "len": 0.4,
+    "max_keys": 13,
+    "frames": 25,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "fleg_toes.l",
+    "frame": 6,
+    "t": 0.1,
+    "len": 0.4,
+    "max_keys": 25,
+    "frames": 25,
+    "bones": 70
+   }
+  },
+  "cerberus_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0048,
+    "bone": "spring_tail_3",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "spring_tail_3",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 70
+   }
+  },
+  "cerberus_breath": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0419,
+    "bone": "jaw.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "toes.l",
+    "frame": 6,
+    "t": 0.1,
+    "len": 1.6,
+    "max_keys": 95,
+    "frames": 97,
+    "bones": 70
+   }
+  },
+  "cerberus_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 1.2735,
+    "bone": "fleg_toes.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.4,
+    "max_keys": 48,
+    "frames": 145,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0207,
+    "bone": "toes.l",
+    "frame": 64,
+    "t": 1.067,
+    "len": 2.4,
+    "max_keys": 91,
+    "frames": 145,
+    "bones": 70
+   }
+  },
+  "cerberus_hit": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0831,
+    "bone": "fleg_toes.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0044,
+    "bone": "fleg_toes.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.6,
+    "max_keys": 36,
+    "frames": 37,
+    "bones": 70
+   }
+  },
+  "cerberus_howl": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0376,
+    "bone": "jaw.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 2.0,
+    "max_keys": 59,
+    "frames": 121,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "jaw.l",
+    "frame": 109,
+    "t": 1.817,
+    "len": 2.0,
+    "max_keys": 98,
+    "frames": 121,
+    "bones": 70
+   }
+  },
+  "cerberus_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0085,
+    "bone": "fleg_toes.r",
+    "frame": 46,
+    "t": 0.767,
+    "len": 3.0,
+    "max_keys": 86,
+    "frames": 181,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0087,
+    "bone": "fleg_toes.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 3.0,
+    "max_keys": 163,
+    "frames": 181,
+    "bones": 70
+   }
+  },
+  "cerberus_land": {
+   "len_bl": 0.7667,
+   "g30": {
+    "err": 0.1749,
+    "bone": "fleg_toes.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.7667,
+    "max_keys": 24,
+    "frames": 47,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0054,
+    "bone": "skull.m",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.7667,
+    "max_keys": 45,
+    "frames": 47,
+    "bones": 70
+   }
+  },
+  "cerberus_lap": {
+   "len_bl": 0.4167,
+   "g30": {
+    "err": 0.2452,
+    "bone": "fleg_toes.l",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.4167,
+    "max_keys": 14,
+    "frames": 26,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.006,
+    "bone": "spring_tail_3",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.4167,
+    "max_keys": 26,
+    "frames": 26,
+    "bones": 70
+   }
+  },
+  "cerberus_leap": {
+   "len_bl": 0.5667,
+   "g30": {
+    "err": 0.1238,
+    "bone": "toes.l",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.5667,
+    "max_keys": 18,
+    "frames": 35,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0138,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 0.5667,
+    "max_keys": 34,
+    "frames": 35,
+    "bones": 70
+   }
+  },
+  "cerberus_maul": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.1313,
+    "bone": "fleg_toes.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "fleg_toes.l",
+    "frame": 60,
+    "t": 1.0,
+    "len": 1.3,
+    "max_keys": 76,
+    "frames": 79,
+    "bones": 70
+   }
+  },
+  "cerberus_pounce": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1743,
+    "bone": "fleg_toes.r",
+    "frame": 65,
+    "t": 1.083,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "skull.m",
+    "frame": 87,
+    "t": 1.45,
+    "len": 1.8,
+    "max_keys": 101,
+    "frames": 109,
+    "bones": 70
+   }
+  },
+  "cerberus_roar": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0406,
+    "bone": "fleg_toes.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 2.4,
+    "max_keys": 70,
+    "frames": 145,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0287,
+    "bone": "fleg_toes.r",
+    "frame": 116,
+    "t": 1.933,
+    "len": 2.4,
+    "max_keys": 127,
+    "frames": 145,
+    "bones": 70
+   }
+  },
+  "cerberus_run": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.2039,
+    "bone": "fleg_toes.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "spring_tail_3",
+    "frame": 27,
+    "t": 0.45,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 70
+   }
+  },
+  "cerberus_rush": {
+   "len_bl": 0.6333,
+   "g30": {
+    "err": 0.4201,
+    "bone": "fleg_toes.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 0.6333,
+    "max_keys": 20,
+    "frames": 39,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "jaw.m",
+    "frame": 24,
+    "t": 0.4,
+    "len": 0.6333,
+    "max_keys": 39,
+    "frames": 39,
+    "bones": 70
+   }
+  },
+  "cerberus_snap": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0472,
+    "bone": "skull.m",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0088,
+    "bone": "fleg_toes.l",
+    "frame": 28,
+    "t": 0.467,
+    "len": 1.1,
+    "max_keys": 65,
+    "frames": 67,
+    "bones": 70
+   }
+  },
+  "cerberus_three": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0883,
+    "bone": "skull.m",
+    "frame": 31,
+    "t": 0.517,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0045,
+    "bone": "fleg_toes.l",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.4,
+    "max_keys": 79,
+    "frames": 85,
+    "bones": 70
+   }
+  },
+  "cerberus_walk": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0284,
+    "bone": "fleg_fore.r",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 70
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "spring_tail_3",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.4,
+    "max_keys": 83,
+    "frames": 85,
+    "bones": 70
+   }
+  }
+ },
+ "evelyn_clips": {
+  "evelyn_bash": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0399,
+    "bone": "pinky_2.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "elbow_h.l",
+    "frame": 26,
+    "t": 0.433,
+    "len": 0.9,
+    "max_keys": 53,
+    "frames": 55,
+    "bones": 71
+   }
+  },
+  "evelyn_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0171,
+    "bone": "elbow_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "middle_2.r",
+    "frame": 15,
+    "t": 0.25,
+    "len": 0.6,
+    "max_keys": 36,
+    "frames": 37,
+    "bones": 71
+   }
+  },
+  "evelyn_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0022,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.0,
+    "max_keys": 30,
+    "frames": 61,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "elbow_h.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.0,
+    "max_keys": 54,
+    "frames": 61,
+    "bones": 71
+   }
+  },
+  "evelyn_combo": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.1532,
+    "bone": "index_3.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0161,
+    "bone": "toes.l",
+    "frame": 44,
+    "t": 0.733,
+    "len": 2.0,
+    "max_keys": 116,
+    "frames": 121,
+    "bones": 71
+   }
+  },
+  "evelyn_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1784,
+    "bone": "foot.l",
+    "frame": 31,
+    "t": 0.517,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.014,
+    "bone": "toes.r",
+    "frame": 102,
+    "t": 1.7,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 71
+   }
+  },
+  "evelyn_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0096,
+    "bone": "index_1.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 71
+   }
+  },
+  "evelyn_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0029,
+    "bone": "index_2.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 3.0,
+    "max_keys": 85,
+    "frames": 181,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "elbow_h.l",
+    "frame": 115,
+    "t": 1.917,
+    "len": 3.0,
+    "max_keys": 133,
+    "frames": 181,
+    "bones": 71
+   }
+  },
+  "evelyn_leap": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0555,
+    "bone": "elbow_h.r",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0051,
+    "bone": "elbow_h.r",
+    "frame": 34,
+    "t": 0.567,
+    "len": 1.8,
+    "max_keys": 104,
+    "frames": 109,
+    "bones": 71
+   }
+  },
+  "evelyn_parry": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0012,
+    "bone": "middle_2.r",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "pinky_1.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 71
+   }
+  },
+  "evelyn_plant": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0371,
+    "bone": "elbow_h.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "pinky_2.l",
+    "frame": 79,
+    "t": 1.317,
+    "len": 1.8,
+    "max_keys": 103,
+    "frames": 109,
+    "bones": 71
+   }
+  },
+  "evelyn_riposte": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0248,
+    "bone": "elbow_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0038,
+    "bone": "pinky_2.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 71
+   }
+  },
+  "evelyn_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0103,
+    "bone": "elbow_h.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "pit.r",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 71
+   }
+  },
+  "evelyn_run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0244,
+    "bone": "knee_h.l",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "index_1.r",
+    "frame": 34,
+    "t": 0.567,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 71
+   }
+  },
+  "evelyn_rush": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0258,
+    "bone": "foot.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "elbow_h.l",
+    "frame": 26,
+    "t": 0.433,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 71
+   }
+  },
+  "evelyn_walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0087,
+    "bone": "knee_h.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "index_2.r",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 71
+   }
+  },
+  "evelyn_wings": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0313,
+    "bone": "pinky_1.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 71
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "elbow_h.l",
+    "frame": 69,
+    "t": 1.15,
+    "len": 1.8,
+    "max_keys": 102,
+    "frames": 109,
+    "bones": 71
+   }
+  }
+ },
+ "evelyn_judged_clips": {
+  "evelyn_judged_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0086,
+    "bone": "spring_chain_wl_3",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "index_3.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_bound": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0713,
+    "bone": "spring_chain_wr_3",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0842,
+    "bone": "toes.l",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0022,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.0,
+    "max_keys": 30,
+    "frames": 61,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "index_1.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.0,
+    "max_keys": 54,
+    "frames": 61,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_crownbash": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0399,
+    "bone": "elbow_h.l",
+    "frame": 23,
+    "t": 0.383,
+    "len": 1.1,
+    "max_keys": 33,
+    "frames": 67,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "index_2.r",
+    "frame": 30,
+    "t": 0.5,
+    "len": 1.1,
+    "max_keys": 65,
+    "frames": 67,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0632,
+    "bone": "knee_h.l",
+    "frame": 31,
+    "t": 0.517,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0097,
+    "bone": "toes.r",
+    "frame": 103,
+    "t": 1.717,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0091,
+    "bone": "index_1.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0036,
+    "bone": "index_2.r",
+    "frame": 26,
+    "t": 0.433,
+    "len": 3.0,
+    "max_keys": 84,
+    "frames": 181,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "pinky_2.r",
+    "frame": 161,
+    "t": 2.683,
+    "len": 3.0,
+    "max_keys": 130,
+    "frames": 181,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_listen": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0041,
+    "bone": "index_3.r",
+    "frame": 203,
+    "t": 3.383,
+    "len": 3.6,
+    "max_keys": 105,
+    "frames": 217,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "index_2.r",
+    "frame": 185,
+    "t": 3.083,
+    "len": 3.6,
+    "max_keys": 199,
+    "frames": 217,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_lunge": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0634,
+    "bone": "index_2.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0719,
+    "bone": "toes.l",
+    "frame": 42,
+    "t": 0.7,
+    "len": 1.6,
+    "max_keys": 95,
+    "frames": 97,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.036,
+    "bone": "spring_chain_wr_3",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0045,
+    "bone": "spring_chain_wr_3",
+    "frame": 57,
+    "t": 0.95,
+    "len": 2.2,
+    "max_keys": 128,
+    "frames": 133,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0439,
+    "bone": "upperarm_tw.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "index_2.r",
+    "frame": 12,
+    "t": 0.2,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_rush": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0264,
+    "bone": "foot.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "elbow_h.r",
+    "frame": 26,
+    "t": 0.433,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_scales": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0179,
+    "bone": "pinky_3.r",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "ring_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 2.4,
+    "max_keys": 138,
+    "frames": 145,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_sealslam": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0276,
+    "bone": "middle_2.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "ring_2.l",
+    "frame": 88,
+    "t": 1.467,
+    "len": 2.0,
+    "max_keys": 115,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_twohand": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0853,
+    "bone": "index_2.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0064,
+    "bone": "elbow_h.r",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.2,
+    "max_keys": 131,
+    "frames": 133,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_verdict": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1609,
+    "bone": "pinky_2.r",
+    "frame": 65,
+    "t": 1.083,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "index_2.r",
+    "frame": 97,
+    "t": 1.617,
+    "len": 2.6,
+    "max_keys": 153,
+    "frames": 157,
+    "bones": 77
+   }
+  },
+  "evelyn_judged_walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0102,
+    "bone": "index_2.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0046,
+    "bone": "index_2.r",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 77
+   }
+  }
+ },
+ "gideon_clips": {
+  "gideon_block": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0209,
+    "bone": "pinky_3.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.0,
+    "max_keys": 30,
+    "frames": 61,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "ring_2.l",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.0,
+    "max_keys": 54,
+    "frames": 61,
+    "bones": 77
+   }
+  },
+  "gideon_charge": {
+   "len_bl": 0.6167,
+   "g30": {
+    "err": 0.0233,
+    "bone": "spring_cape_r_3",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.6167,
+    "max_keys": 20,
+    "frames": 38,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "pinky_2.l",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.6167,
+    "max_keys": 38,
+    "frames": 38,
+    "bones": 77
+   }
+  },
+  "gideon_charge_hit": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0478,
+    "bone": "knee_h.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0046,
+    "bone": "pinky_2.l",
+    "frame": 24,
+    "t": 0.4,
+    "len": 1.1,
+    "max_keys": 67,
+    "frames": 67,
+    "bones": 77
+   }
+  },
+  "gideon_consecrate": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0499,
+    "bone": "handslot.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 2.6,
+    "max_keys": 76,
+    "frames": 157,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0137,
+    "bone": "handslot.l",
+    "frame": 128,
+    "t": 2.133,
+    "len": 2.6,
+    "max_keys": 139,
+    "frames": 157,
+    "bones": 77
+   }
+  },
+  "gideon_dawnarc": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0395,
+    "bone": "spring_cape_l_3",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0453,
+    "bone": "pinky_2.r",
+    "frame": 48,
+    "t": 0.8,
+    "len": 2.0,
+    "max_keys": 120,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "gideon_fj_plant": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.1544,
+    "bone": "spring_cape_l_3",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.5,
+    "max_keys": 30,
+    "frames": 91,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "toes.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.5,
+    "max_keys": 56,
+    "frames": 91,
+    "bones": 77
+   }
+  },
+  "gideon_hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0057,
+    "bone": "index_1.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "toes.l",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 77
+   }
+  },
+  "gideon_idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0027,
+    "bone": "pinky_2.r",
+    "frame": 88,
+    "t": 1.467,
+    "len": 3.2,
+    "max_keys": 82,
+    "frames": 193,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "pinky_2.r",
+    "frame": 88,
+    "t": 1.467,
+    "len": 3.2,
+    "max_keys": 120,
+    "frames": 193,
+    "bones": 77
+   }
+  },
+  "gideon_judgement": {
+   "len_bl": 4.4,
+   "g30": {
+    "err": 0.0433,
+    "bone": "toes.l",
+    "frame": 62,
+    "t": 1.033,
+    "len": 4.4,
+    "max_keys": 130,
+    "frames": 265,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.003,
+    "bone": "pinky_3.r",
+    "frame": 42,
+    "t": 0.7,
+    "len": 4.4,
+    "max_keys": 237,
+    "frames": 265,
+    "bones": 77
+   }
+  },
+  "gideon_kneel": {
+   "len_bl": 4.0,
+   "g30": {
+    "err": 0.1415,
+    "bone": "handslot.l",
+    "frame": 77,
+    "t": 1.283,
+    "len": 4.0,
+    "max_keys": 113,
+    "frames": 241,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0115,
+    "bone": "handslot.l",
+    "frame": 73,
+    "t": 1.217,
+    "len": 4.0,
+    "max_keys": 203,
+    "frames": 241,
+    "bones": 77
+   }
+  },
+  "gideon_lance": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.054,
+    "bone": "toes.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "middle_3.r",
+    "frame": 69,
+    "t": 1.15,
+    "len": 2.0,
+    "max_keys": 118,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "gideon_lastrites": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0501,
+    "bone": "toes.l",
+    "frame": 164,
+    "t": 2.733,
+    "len": 3.2,
+    "max_keys": 96,
+    "frames": 193,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0064,
+    "bone": "middle_2.l",
+    "frame": 94,
+    "t": 1.567,
+    "len": 3.2,
+    "max_keys": 189,
+    "frames": 193,
+    "bones": 77
+   }
+  },
+  "gideon_leap": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1448,
+    "bone": "middle_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.022,
+    "bone": "pinky_2.r",
+    "frame": 14,
+    "t": 0.233,
+    "len": 1.8,
+    "max_keys": 104,
+    "frames": 109,
+    "bones": 77
+   }
+  },
+  "gideon_oath": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1747,
+    "bone": "index_1.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0396,
+    "bone": "middle_2.r",
+    "frame": 82,
+    "t": 1.367,
+    "len": 2.6,
+    "max_keys": 154,
+    "frames": 157,
+    "bones": 77
+   }
+  },
+  "gideon_parry": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0229,
+    "bone": "knee_h.l",
+    "frame": 17,
+    "t": 0.283,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "toes.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.8,
+    "max_keys": 48,
+    "frames": 49,
+    "bones": 77
+   }
+  },
+  "gideon_riposte": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.1413,
+    "bone": "pinky_2.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0496,
+    "bone": "pinky_2.r",
+    "frame": 14,
+    "t": 0.233,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 77
+   }
+  },
+  "gideon_riposte2": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0747,
+    "bone": "spring_cape_l_3",
+    "frame": 3,
+    "t": 0.05,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0048,
+    "bone": "index_2.r",
+    "frame": 31,
+    "t": 0.517,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 77
+   }
+  },
+  "gideon_riposte_stance": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0189,
+    "bone": "elbow_h.r",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0034,
+    "bone": "index_2.l",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.6,
+    "max_keys": 93,
+    "frames": 97,
+    "bones": 77
+   }
+  },
+  "gideon_risingdawn": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0504,
+    "bone": "spring_cape_l_3",
+    "frame": 43,
+    "t": 0.717,
+    "len": 2.0,
+    "max_keys": 59,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0081,
+    "bone": "pinky_2.r",
+    "frame": 54,
+    "t": 0.9,
+    "len": 2.0,
+    "max_keys": 111,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "gideon_run": {
+   "len_bl": 0.7667,
+   "g30": {
+    "err": 0.0337,
+    "bone": "knee_h.r",
+    "frame": 43,
+    "t": 0.717,
+    "len": 0.7667,
+    "max_keys": 24,
+    "frames": 47,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "ring_2.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7667,
+    "max_keys": 47,
+    "frames": 47,
+    "bones": 77
+   }
+  },
+  "gideon_shieldwall": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0049,
+    "bone": "spring_cape_l_3",
+    "frame": 34,
+    "t": 0.567,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0014,
+    "bone": "pinky_2.l",
+    "frame": 34,
+    "t": 0.567,
+    "len": 1.2,
+    "max_keys": 72,
+    "frames": 73,
+    "bones": 77
+   }
+  },
+  "gideon_shieldwall_bash": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.1056,
+    "bone": "spring_cape_l_3",
+    "frame": 23,
+    "t": 0.383,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "spring_cape_l_3",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.4,
+    "max_keys": 83,
+    "frames": 85,
+    "bones": 77
+   }
+  },
+  "gideon_stagger": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0753,
+    "bone": "index_3.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.1148,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.6,
+    "max_keys": 97,
+    "frames": 97,
+    "bones": 77
+   }
+  },
+  "gideon_sunbrand": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0844,
+    "bone": "spring_cape_r_3",
+    "frame": 47,
+    "t": 0.783,
+    "len": 2.4,
+    "max_keys": 53,
+    "frames": 145,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "toes.l",
+    "frame": 122,
+    "t": 2.033,
+    "len": 2.4,
+    "max_keys": 102,
+    "frames": 145,
+    "bones": 77
+   }
+  },
+  "gideon_sweep": {
+   "len_bl": 1.7,
+   "g30": {
+    "err": 0.0465,
+    "bone": "elbow_h.r",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.7,
+    "max_keys": 51,
+    "frames": 103,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0088,
+    "bone": "elbow_h.r",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.7,
+    "max_keys": 98,
+    "frames": 103,
+    "bones": 77
+   }
+  },
+  "gideon_thrust": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.1538,
+    "bone": "spring_cape_l_3",
+    "frame": 85,
+    "t": 1.417,
+    "len": 1.9,
+    "max_keys": 57,
+    "frames": 115,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0063,
+    "bone": "pinky_2.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 1.9,
+    "max_keys": 111,
+    "frames": 115,
+    "bones": 77
+   }
+  },
+  "gideon_turn": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0053,
+    "bone": "toes.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "pinky_2.r",
+    "frame": 15,
+    "t": 0.25,
+    "len": 0.9,
+    "max_keys": 54,
+    "frames": 55,
+    "bones": 77
+   }
+  },
+  "gideon_vigil": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0891,
+    "bone": "handslot.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 3.6,
+    "max_keys": 79,
+    "frames": 217,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0051,
+    "bone": "pinky_3.l",
+    "frame": 180,
+    "t": 3.0,
+    "len": 3.6,
+    "max_keys": 130,
+    "frames": 217,
+    "bones": 77
+   }
+  },
+  "gideon_walk": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0085,
+    "bone": "knee_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "pinky_2.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 1.2,
+    "max_keys": 72,
+    "frames": 73,
+    "bones": 77
+   }
+  }
+ },
+ "gideon_hoh_clips": {
+  "gideon_hoh_catch": {
+   "len_bl": 1.3667,
+   "g30": {
+    "err": 0.0428,
+    "bone": "index_1.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 1.375,
+    "max_keys": 42,
+    "frames": 83,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.007,
+    "bone": "toes.l",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.375,
+    "max_keys": 53,
+    "frames": 83,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_combo": {
+   "len_bl": 2.3667,
+   "g30": {
+    "err": 0.1175,
+    "bone": "elbow_h.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.375,
+    "max_keys": 73,
+    "frames": 143,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0091,
+    "bone": "index_1.r",
+    "frame": 95,
+    "t": 1.583,
+    "len": 2.375,
+    "max_keys": 96,
+    "frames": 143,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_death": {
+   "len_bl": 2.5833,
+   "g30": {
+    "err": 0.0704,
+    "bone": "knee_h.l",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.5833,
+    "max_keys": 77,
+    "frames": 156,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0106,
+    "bone": "haloslot",
+    "frame": 95,
+    "t": 1.583,
+    "len": 2.5833,
+    "max_keys": 99,
+    "frames": 156,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_empty": {
+   "len_bl": 2.1667,
+   "g30": {
+    "err": 0.0038,
+    "bone": "index_2.l",
+    "frame": 34,
+    "t": 0.567,
+    "len": 2.1667,
+    "max_keys": 62,
+    "frames": 131,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "middle_3.r",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.1667,
+    "max_keys": 94,
+    "frames": 131,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_groundstorm": {
+   "len_bl": 3.1667,
+   "g30": {
+    "err": 0.0522,
+    "bone": "index_2.r",
+    "frame": 137,
+    "t": 2.283,
+    "len": 3.1667,
+    "max_keys": 96,
+    "frames": 191,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0091,
+    "bone": "pit.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 3.1667,
+    "max_keys": 128,
+    "frames": 191,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_heaven": {
+   "len_bl": 3.5833,
+   "g30": {
+    "err": 0.127,
+    "bone": "index_2.r",
+    "frame": 190,
+    "t": 3.167,
+    "len": 3.5833,
+    "max_keys": 106,
+    "frames": 216,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0858,
+    "bone": "index_2.r",
+    "frame": 190,
+    "t": 3.167,
+    "len": 3.5833,
+    "max_keys": 154,
+    "frames": 216,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0112,
+    "bone": "index_2.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0015,
+    "bone": "spring_cape_l_3",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.5,
+    "max_keys": 27,
+    "frames": 31,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_idle": {
+   "len_bl": 3.5833,
+   "g30": {
+    "err": 0.0038,
+    "bone": "pinky_2.l",
+    "frame": 38,
+    "t": 0.633,
+    "len": 3.5833,
+    "max_keys": 80,
+    "frames": 216,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "middle_2.r",
+    "frame": 137,
+    "t": 2.283,
+    "len": 3.5833,
+    "max_keys": 112,
+    "frames": 216,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_javelin": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0696,
+    "bone": "thumb_3.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.7917,
+    "max_keys": 55,
+    "frames": 108,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0156,
+    "bone": "pinky_2.l",
+    "frame": 60,
+    "t": 1.0,
+    "len": 1.7917,
+    "max_keys": 73,
+    "frames": 108,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_lunge": {
+   "len_bl": 1.5833,
+   "g30": {
+    "err": 0.0525,
+    "bone": "thumb_3.r",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.5833,
+    "max_keys": 49,
+    "frames": 96,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0055,
+    "bone": "middle_2.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.5833,
+    "max_keys": 68,
+    "frames": 96,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_parry": {
+   "len_bl": 1.1667,
+   "g30": {
+    "err": 0.0123,
+    "bone": "middle_2.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.1667,
+    "max_keys": 31,
+    "frames": 71,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0062,
+    "bone": "pinky_1.l",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.1667,
+    "max_keys": 45,
+    "frames": 71,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_prayer": {
+   "len_bl": 4.3667,
+   "g30": {
+    "err": 0.0199,
+    "bone": "spring_cape_r_3",
+    "frame": 225,
+    "t": 3.75,
+    "len": 4.375,
+    "max_keys": 129,
+    "frames": 263,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.003,
+    "bone": "toes.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 4.375,
+    "max_keys": 169,
+    "frames": 263,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_rain": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0104,
+    "bone": "pinky_2.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 3.0,
+    "max_keys": 89,
+    "frames": 181,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "toes.r",
+    "frame": 120,
+    "t": 2.0,
+    "len": 3.0,
+    "max_keys": 127,
+    "frames": 181,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_rapture": {
+   "len_bl": 4.0,
+   "g30": {
+    "err": 0.0068,
+    "bone": "index_2.l",
+    "frame": 195,
+    "t": 3.25,
+    "len": 4.0,
+    "max_keys": 117,
+    "frames": 241,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "index_1.l",
+    "frame": 72,
+    "t": 1.2,
+    "len": 4.0,
+    "max_keys": 159,
+    "frames": 241,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_run": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0378,
+    "bone": "knee_h.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 0.7917,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "index_1.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7917,
+    "max_keys": 41,
+    "frames": 49,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_shieldthrow": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0537,
+    "bone": "middle_2.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.7917,
+    "max_keys": 54,
+    "frames": 108,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0278,
+    "bone": "middle_3.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.7917,
+    "max_keys": 66,
+    "frames": 108,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_stagger": {
+   "len_bl": 1.5833,
+   "g30": {
+    "err": 0.0402,
+    "bone": "toes.r",
+    "frame": 5,
+    "t": 0.083,
+    "len": 1.5833,
+    "max_keys": 49,
+    "frames": 96,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0034,
+    "bone": "ring_1.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 1.5833,
+    "max_keys": 70,
+    "frames": 96,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_swordcombo": {
+   "len_bl": 2.5833,
+   "g30": {
+    "err": 0.1405,
+    "bone": "index_3.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 2.5833,
+    "max_keys": 79,
+    "frames": 156,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0086,
+    "bone": "index_1.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 2.5833,
+    "max_keys": 105,
+    "frames": 156,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_throw": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0908,
+    "bone": "index_2.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.0093,
+    "bone": "hand.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 2.0,
+    "max_keys": 86,
+    "frames": 121,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_thunderstep": {
+   "len_bl": 1.3667,
+   "g30": {
+    "err": 0.0268,
+    "bone": "index_2.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.375,
+    "max_keys": 43,
+    "frames": 83,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "spring_cape_l_3",
+    "frame": 55,
+    "t": 0.917,
+    "len": 1.375,
+    "max_keys": 62,
+    "frames": 83,
+    "bones": 78
+   }
+  },
+  "gideon_hoh_walk": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0052,
+    "bone": "knee_h.l",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.2917,
+    "max_keys": 40,
+    "frames": 78,
+    "bones": 78
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "index_1.r",
+    "frame": 60,
+    "t": 1.0,
+    "len": 1.2917,
+    "max_keys": 57,
+    "frames": 78,
+    "bones": 78
+   }
+  }
+ },
+ "gorger_clips": {
+  "gorger_belly": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0844,
+    "bone": "pinky_2.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0083,
+    "bone": "middle_2.r",
+    "frame": 115,
+    "t": 1.917,
+    "len": 2.4,
+    "max_keys": 131,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "gorger_brace": {
+   "len_bl": 1.1833,
+   "g30": {
+    "err": 0.0019,
+    "bone": "middle_2.l",
+    "frame": 69,
+    "t": 1.15,
+    "len": 1.1833,
+    "max_keys": 35,
+    "frames": 72,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0048,
+    "bone": "toes.r",
+    "frame": 66,
+    "t": 1.1,
+    "len": 1.1833,
+    "max_keys": 59,
+    "frames": 72,
+    "bones": 81
+   }
+  },
+  "gorger_charge": {
+   "len_bl": 0.7833,
+   "g30": {
+    "err": 0.0154,
+    "bone": "toes.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.7833,
+    "max_keys": 25,
+    "frames": 48,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "pinky_1.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.7833,
+    "max_keys": 48,
+    "frames": 48,
+    "bones": 81
+   }
+  },
+  "gorger_chop": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.1492,
+    "bone": "index_2.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0097,
+    "bone": "toes.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.2,
+    "max_keys": 123,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "gorger_club": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.1058,
+    "bone": "middle_2.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.0,
+    "max_keys": 59,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "pinky_2.r",
+    "frame": 115,
+    "t": 1.917,
+    "len": 2.0,
+    "max_keys": 110,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "gorger_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1238,
+    "bone": "toes.l",
+    "frame": 81,
+    "t": 1.35,
+    "len": 2.4,
+    "max_keys": 70,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0112,
+    "bone": "toes.l",
+    "frame": 54,
+    "t": 0.9,
+    "len": 2.4,
+    "max_keys": 130,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "gorger_devour": {
+   "len_bl": 3.4,
+   "g30": {
+    "err": 0.0421,
+    "bone": "index_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 3.4,
+    "max_keys": 101,
+    "frames": 205,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "pinky_2.l",
+    "frame": 133,
+    "t": 2.217,
+    "len": 3.4,
+    "max_keys": 195,
+    "frames": 205,
+    "bones": 81
+   }
+  },
+  "gorger_feast": {
+   "len_bl": 5.0,
+   "g30": {
+    "err": 0.0426,
+    "bone": "index_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 5.0,
+    "max_keys": 141,
+    "frames": 301,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0067,
+    "bone": "ring_2.r",
+    "frame": 268,
+    "t": 4.467,
+    "len": 5.0,
+    "max_keys": 267,
+    "frames": 301,
+    "bones": 81
+   }
+  },
+  "gorger_forks": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.1173,
+    "bone": "middle_2.l",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "pinky_1.l",
+    "frame": 16,
+    "t": 0.267,
+    "len": 2.2,
+    "max_keys": 133,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "gorger_hit": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.1025,
+    "bone": "index_2.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "pinky_2.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 81
+   }
+  },
+  "gorger_idle": {
+   "len_bl": 3.5833,
+   "g30": {
+    "err": 0.0051,
+    "bone": "pinky_2.r",
+    "frame": 178,
+    "t": 2.967,
+    "len": 3.5833,
+    "max_keys": 100,
+    "frames": 216,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0053,
+    "bone": "ring_2.r",
+    "frame": 177,
+    "t": 2.95,
+    "len": 3.5833,
+    "max_keys": 136,
+    "frames": 216,
+    "bones": 81
+   }
+  },
+  "gorger_rats": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1528,
+    "bone": "pinky_2.l",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0152,
+    "bone": "middle_2.l",
+    "frame": 125,
+    "t": 2.083,
+    "len": 2.4,
+    "max_keys": 143,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "gorger_retch": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0412,
+    "bone": "index_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.006,
+    "bone": "pinky_2.r",
+    "frame": 44,
+    "t": 0.733,
+    "len": 2.0,
+    "max_keys": 117,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "gorger_roar": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0854,
+    "bone": "index_3.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "pinky_2.r",
+    "frame": 32,
+    "t": 0.533,
+    "len": 2.4,
+    "max_keys": 139,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "gorger_walk": {
+   "len_bl": 1.5833,
+   "g30": {
+    "err": 0.0104,
+    "bone": "knee_h.l",
+    "frame": 59,
+    "t": 0.983,
+    "len": 1.5833,
+    "max_keys": 49,
+    "frames": 96,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "toes.l",
+    "frame": 89,
+    "t": 1.483,
+    "len": 1.5833,
+    "max_keys": 92,
+    "frames": 96,
+    "bones": 81
+   }
+  }
+ },
+ "inquisitor_clips": {
+  "inquisitor_brand": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0285,
+    "bone": "middle_2.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "index_2.l",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.8,
+    "max_keys": 103,
+    "frames": 109,
+    "bones": 84
+   }
+  },
+  "inquisitor_chains": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0651,
+    "bone": "pinky_2.l",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "handslot.l",
+    "frame": 81,
+    "t": 1.35,
+    "len": 2.2,
+    "max_keys": 128,
+    "frames": 133,
+    "bones": 84
+   }
+  },
+  "inquisitor_confess": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0752,
+    "bone": "index_3.r",
+    "frame": 57,
+    "t": 0.95,
+    "len": 2.6,
+    "max_keys": 76,
+    "frames": 157,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0046,
+    "bone": "pinky_3.l",
+    "frame": 73,
+    "t": 1.217,
+    "len": 2.6,
+    "max_keys": 140,
+    "frames": 157,
+    "bones": 84
+   }
+  },
+  "inquisitor_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0746,
+    "bone": "handslot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0077,
+    "bone": "handslot.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 2.4,
+    "max_keys": 129,
+    "frames": 145,
+    "bones": 84
+   }
+  },
+  "inquisitor_heat": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0143,
+    "bone": "knee_h.r",
+    "frame": 97,
+    "t": 1.617,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "pinky_2.l",
+    "frame": 123,
+    "t": 2.05,
+    "len": 2.2,
+    "max_keys": 125,
+    "frames": 133,
+    "bones": 84
+   }
+  },
+  "inquisitor_hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0244,
+    "bone": "spring_chain_cl_3",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0045,
+    "bone": "pinky_2.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 84
+   }
+  },
+  "inquisitor_idle": {
+   "len_bl": 3.1833,
+   "g30": {
+    "err": 0.0025,
+    "bone": "pinky_2.l",
+    "frame": 132,
+    "t": 2.2,
+    "len": 3.1833,
+    "max_keys": 83,
+    "frames": 192,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "toes.r",
+    "frame": 32,
+    "t": 0.533,
+    "len": 3.1833,
+    "max_keys": 145,
+    "frames": 192,
+    "bones": 84
+   }
+  },
+  "inquisitor_pyre": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0797,
+    "bone": "pinky_2.r",
+    "frame": 111,
+    "t": 1.85,
+    "len": 2.4,
+    "max_keys": 57,
+    "frames": 145,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0286,
+    "bone": "middle_2.l",
+    "frame": 128,
+    "t": 2.133,
+    "len": 2.4,
+    "max_keys": 106,
+    "frames": 145,
+    "bones": 84
+   }
+  },
+  "inquisitor_roar": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0594,
+    "bone": "index_3.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "middle_2.l",
+    "frame": 104,
+    "t": 1.733,
+    "len": 2.4,
+    "max_keys": 127,
+    "frames": 145,
+    "bones": 84
+   }
+  },
+  "inquisitor_run": {
+   "len_bl": 0.7833,
+   "g30": {
+    "err": 0.0372,
+    "bone": "pinky_2.l",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.7833,
+    "max_keys": 25,
+    "frames": 48,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "pinky_1.r",
+    "frame": 36,
+    "t": 0.6,
+    "len": 0.7833,
+    "max_keys": 48,
+    "frames": 48,
+    "bones": 84
+   }
+  },
+  "inquisitor_shackle": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0984,
+    "bone": "pinky_2.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.8,
+    "max_keys": 46,
+    "frames": 109,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.014,
+    "bone": "spring_chain_cl_3",
+    "frame": 98,
+    "t": 1.633,
+    "len": 1.8,
+    "max_keys": 84,
+    "frames": 109,
+    "bones": 84
+   }
+  },
+  "inquisitor_splash": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0426,
+    "bone": "index_2.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "index_1.r",
+    "frame": 75,
+    "t": 1.25,
+    "len": 2.0,
+    "max_keys": 116,
+    "frames": 121,
+    "bones": 84
+   }
+  },
+  "inquisitor_verdict": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1952,
+    "bone": "spring_chain_cl_3",
+    "frame": 83,
+    "t": 1.383,
+    "len": 2.6,
+    "max_keys": 74,
+    "frames": 157,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "middle_2.l",
+    "frame": 14,
+    "t": 0.233,
+    "len": 2.6,
+    "max_keys": 133,
+    "frames": 157,
+    "bones": 84
+   }
+  },
+  "inquisitor_walk": {
+   "len_bl": 1.3833,
+   "g30": {
+    "err": 0.0114,
+    "bone": "spring_chain_cl_3",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.3833,
+    "max_keys": 43,
+    "frames": 84,
+    "bones": 84
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "index_1.r",
+    "frame": 64,
+    "t": 1.067,
+    "len": 1.3833,
+    "max_keys": 84,
+    "frames": 84,
+    "bones": 84
+   }
+  }
+ },
+ "isaac_clips": {
+  "isaac_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0098,
+    "bone": "pinky_3.l",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "index_2.r",
+    "frame": 22,
+    "t": 0.367,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 104
+   }
+  },
+  "isaac_brimstone": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0603,
+    "bone": "index_3.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "toes.r",
+    "frame": 52,
+    "t": 0.867,
+    "len": 1.6,
+    "max_keys": 91,
+    "frames": 97,
+    "bones": 104
+   }
+  },
+  "isaac_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0988,
+    "bone": "knee_h.r",
+    "frame": 61,
+    "t": 1.017,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0247,
+    "bone": "handslot.r",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.4,
+    "max_keys": 129,
+    "frames": 145,
+    "bones": 104
+   }
+  },
+  "isaac_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0363,
+    "bone": "middle_2.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0013,
+    "bone": "pinky_2.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 104
+   }
+  },
+  "isaac_idle": {
+   "len_bl": 4.0,
+   "g30": {
+    "err": 0.0034,
+    "bone": "pinky_2.r",
+    "frame": 78,
+    "t": 1.3,
+    "len": 4.0,
+    "max_keys": 112,
+    "frames": 241,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "pinky_3.r",
+    "frame": 79,
+    "t": 1.317,
+    "len": 4.0,
+    "max_keys": 185,
+    "frames": 241,
+    "bones": 104
+   }
+  },
+  "isaac_pages": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.1295,
+    "bone": "pinky_3.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0113,
+    "bone": "toes.l",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.3,
+    "max_keys": 79,
+    "frames": 79,
+    "bones": 104
+   }
+  },
+  "isaac_rapture": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0015,
+    "bone": "index_3.l",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "pinky_2.r",
+    "frame": 54,
+    "t": 0.9,
+    "len": 1.6,
+    "max_keys": 94,
+    "frames": 97,
+    "bones": 104
+   }
+  },
+  "isaac_ray": {
+   "len_bl": 4.0,
+   "g30": {
+    "err": 0.0251,
+    "bone": "elbow_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 4.0,
+    "max_keys": 119,
+    "frames": 241,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0429,
+    "bone": "toes.l",
+    "frame": 13,
+    "t": 0.217,
+    "len": 4.0,
+    "max_keys": 227,
+    "frames": 241,
+    "bones": 104
+   }
+  },
+  "isaac_ring": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0414,
+    "bone": "index_3.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "index_3.l",
+    "frame": 48,
+    "t": 0.8,
+    "len": 1.5,
+    "max_keys": 88,
+    "frames": 91,
+    "bones": 104
+   }
+  },
+  "isaac_roar": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0076,
+    "bone": "ring_3.r",
+    "frame": 29,
+    "t": 0.483,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "toes.r",
+    "frame": 103,
+    "t": 1.717,
+    "len": 2.4,
+    "max_keys": 141,
+    "frames": 145,
+    "bones": 104
+   }
+  },
+  "isaac_run": {
+   "len_bl": 0.6667,
+   "g30": {
+    "err": 0.0386,
+    "bone": "toes.l",
+    "frame": 12,
+    "t": 0.2,
+    "len": 0.6667,
+    "max_keys": 21,
+    "frames": 41,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "index_2.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.6667,
+    "max_keys": 41,
+    "frames": 41,
+    "bones": 104
+   }
+  },
+  "isaac_sermon": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0165,
+    "bone": "index_3.r",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "index_1.r",
+    "frame": 50,
+    "t": 0.833,
+    "len": 2.4,
+    "max_keys": 141,
+    "frames": 145,
+    "bones": 104
+   }
+  },
+  "isaac_sunburst": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.1198,
+    "bone": "pinky_3.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "pinky_3.l",
+    "frame": 60,
+    "t": 1.0,
+    "len": 1.6,
+    "max_keys": 97,
+    "frames": 97,
+    "bones": 104
+   }
+  },
+  "isaac_walk": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0079,
+    "bone": "knee_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 104
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "index_3.l",
+    "frame": 20,
+    "t": 0.333,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 104
+   }
+  }
+ },
+ "lazarus_chained_clips": {
+  "lazarus_chained_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.1105,
+    "bone": "spring_chain_wl_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0083,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 4,
+    "t": 0.067,
+    "len": 0.6,
+    "max_keys": 36,
+    "frames": 37,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.002,
+    "bone": "kilt_f_lo_lo_lo",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "foot.r",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.0,
+    "max_keys": 59,
+    "frames": 61,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_brand": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0486,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0245,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 52,
+    "t": 0.867,
+    "len": 2.4,
+    "max_keys": 137,
+    "frames": 145,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_cross": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0816,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 83,
+    "t": 1.383,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0718,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 56,
+    "t": 0.933,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_cyclone": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.2925,
+    "bone": "spring_chain_wr_3",
+    "frame": 27,
+    "t": 0.45,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0511,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 27,
+    "t": 0.45,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_death": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1296,
+    "bone": "spring_chain_al_3",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0196,
+    "bone": "kilt_fr_lo_lo_lo_lo",
+    "frame": 15,
+    "t": 0.25,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_emerge": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0443,
+    "bone": "index_2.l",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "ring_3.l",
+    "frame": 59,
+    "t": 0.983,
+    "len": 1.4,
+    "max_keys": 84,
+    "frames": 85,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0491,
+    "bone": "spring_chain_wl_3",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0153,
+    "bone": "kilt_fr_lo_lo_lo_lo",
+    "frame": 6,
+    "t": 0.1,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_idle": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0017,
+    "bone": "thumb_3.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 2.6,
+    "max_keys": 76,
+    "frames": 157,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0016,
+    "bone": "elbow_h.l",
+    "frame": 100,
+    "t": 1.667,
+    "len": 2.6,
+    "max_keys": 143,
+    "frames": 157,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_rise": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0699,
+    "bone": "kilt_fr_lo_lo_lo_lo",
+    "frame": 19,
+    "t": 0.317,
+    "len": 2.6,
+    "max_keys": 78,
+    "frames": 157,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0204,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 20,
+    "t": 0.333,
+    "len": 2.6,
+    "max_keys": 149,
+    "frames": 157,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0762,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 41,
+    "t": 0.683,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0223,
+    "bone": "kilt_f_lo_lo_lo_lo",
+    "frame": 87,
+    "t": 1.45,
+    "len": 2.2,
+    "max_keys": 129,
+    "frames": 133,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.2093,
+    "bone": "kilt_f_lo_lo_lo_lo",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0308,
+    "bone": "kilt_bl_lo_lo_lo_lo",
+    "frame": 18,
+    "t": 0.3,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_sealbreak": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0739,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0315,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 122,
+    "t": 2.033,
+    "len": 2.4,
+    "max_keys": 141,
+    "frames": 145,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_strangle": {
+   "len_bl": 2.1,
+   "g30": {
+    "err": 0.1155,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 57,
+    "t": 0.95,
+    "len": 2.1,
+    "max_keys": 62,
+    "frames": 127,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0549,
+    "bone": "kilt_b_lo_lo_lo_lo",
+    "frame": 44,
+    "t": 0.733,
+    "len": 2.1,
+    "max_keys": 119,
+    "frames": 127,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_sweep": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.1126,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.0,
+    "max_keys": 60,
+    "frames": 121,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0275,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 13,
+    "t": 0.217,
+    "len": 2.0,
+    "max_keys": 115,
+    "frames": 121,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_tripwire": {
+   "len_bl": 1.9,
+   "g30": {
+    "err": 0.1803,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.9,
+    "max_keys": 57,
+    "frames": 115,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0276,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 108,
+    "t": 1.8,
+    "len": 1.9,
+    "max_keys": 106,
+    "frames": 115,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_under": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0078,
+    "bone": "knee_h.l",
+    "frame": 73,
+    "t": 1.217,
+    "len": 1.4,
+    "max_keys": 41,
+    "frames": 85,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "middle_2.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.4,
+    "max_keys": 77,
+    "frames": 85,
+    "bones": 165
+   }
+  },
+  "lazarus_chained_walk": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0444,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 165
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "index_1.r",
+    "frame": 46,
+    "t": 0.767,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 165
+   }
+  }
+ },
+ "lazarus_clips": {
+  "lazarus_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0133,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 24,
+    "t": 0.4,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0133,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.6,
+    "max_keys": 35,
+    "frames": 37,
+    "bones": 155
+   }
+  },
+  "lazarus_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.002,
+    "bone": "kilt_f_lo_lo_lo_lo",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "kilt_f_lo_lo_lo_lo",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.0,
+    "max_keys": 60,
+    "frames": 61,
+    "bones": 155
+   }
+  },
+  "lazarus_burrow": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0078,
+    "bone": "knee_h.r",
+    "frame": 73,
+    "t": 1.217,
+    "len": 1.4,
+    "max_keys": 41,
+    "frames": 85,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "middle_2.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.4,
+    "max_keys": 78,
+    "frames": 85,
+    "bones": 155
+   }
+  },
+  "lazarus_charge": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.4107,
+    "bone": "kilt_fr_lo_lo_lo_lo",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0403,
+    "bone": "kilt_b_lo_lo_lo_lo",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 155
+   }
+  },
+  "lazarus_chop": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.1951,
+    "bone": "middle_2.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0225,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 28,
+    "t": 0.467,
+    "len": 1.6,
+    "max_keys": 91,
+    "frames": 97,
+    "bones": 155
+   }
+  },
+  "lazarus_death": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.1659,
+    "bone": "toes.l",
+    "frame": 89,
+    "t": 1.483,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0184,
+    "bone": "kilt_rb_lo_lo_lo_lo",
+    "frame": 66,
+    "t": 1.1,
+    "len": 2.2,
+    "max_keys": 125,
+    "frames": 133,
+    "bones": 155
+   }
+  },
+  "lazarus_emerge": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0458,
+    "bone": "index_2.l",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0045,
+    "bone": "middle_2.l",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.4,
+    "max_keys": 85,
+    "frames": 85,
+    "bones": 155
+   }
+  },
+  "lazarus_graves": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0978,
+    "bone": "pinky_2.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 59,
+    "frames": 121,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0142,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 48,
+    "t": 0.8,
+    "len": 2.0,
+    "max_keys": 116,
+    "frames": 121,
+    "bones": 155
+   }
+  },
+  "lazarus_guard": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0193,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0172,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 2,
+    "t": 0.033,
+    "len": 1.6,
+    "max_keys": 97,
+    "frames": 97,
+    "bones": 155
+   }
+  },
+  "lazarus_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0146,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0053,
+    "bone": "kilt_r_lo_lo_lo_lo",
+    "frame": 2,
+    "t": 0.033,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 155
+   }
+  },
+  "lazarus_idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0018,
+    "bone": "elbow_h.l",
+    "frame": 40,
+    "t": 0.667,
+    "len": 3.2,
+    "max_keys": 91,
+    "frames": 193,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "elbow_h.l",
+    "frame": 122,
+    "t": 2.033,
+    "len": 3.2,
+    "max_keys": 173,
+    "frames": 193,
+    "bones": 155
+   }
+  },
+  "lazarus_rise": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1476,
+    "bone": "kilt_f_lo_lo_lo_lo",
+    "frame": 89,
+    "t": 1.483,
+    "len": 2.6,
+    "max_keys": 77,
+    "frames": 157,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0456,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 54,
+    "t": 0.9,
+    "len": 2.6,
+    "max_keys": 142,
+    "frames": 157,
+    "bones": 155
+   }
+  },
+  "lazarus_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0199,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 30,
+    "t": 0.5,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0186,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 34,
+    "t": 0.567,
+    "len": 2.2,
+    "max_keys": 126,
+    "frames": 133,
+    "bones": 155
+   }
+  },
+  "lazarus_roots": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.1512,
+    "bone": "middle_2.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0292,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 70,
+    "t": 1.167,
+    "len": 1.6,
+    "max_keys": 91,
+    "frames": 97,
+    "bones": 155
+   }
+  },
+  "lazarus_run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.3165,
+    "bone": "kilt_fr_lo_lo_lo_lo",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0922,
+    "bone": "kilt_bl_lo_lo_lo_lo",
+    "frame": 18,
+    "t": 0.3,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 155
+   }
+  },
+  "lazarus_toss": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0836,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.5,
+    "max_keys": 45,
+    "frames": 91,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0278,
+    "bone": "kilt_l_lo_lo_lo_lo",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.5,
+    "max_keys": 86,
+    "frames": 91,
+    "bones": 155
+   }
+  },
+  "lazarus_walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0356,
+    "bone": "kilt_fl_lo_lo_lo_lo",
+    "frame": 3,
+    "t": 0.05,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0057,
+    "bone": "pinky_2.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 1.1,
+    "max_keys": 67,
+    "frames": 67,
+    "bones": 155
+   }
+  },
+  "lazarus_whirl": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.1094,
+    "bone": "kilt_bl_lo_lo_lo_lo",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 155
+   },
+   "g60": {
+    "err": 0.0127,
+    "bone": "kilt_lb_lo_lo",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.9,
+    "max_keys": 54,
+    "frames": 55,
+    "bones": 155
+   }
+  }
+ },
+ "lilith_clips": {
+  "lilith_ashstep": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0134,
+    "bone": "toes.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "toes.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.0,
+    "max_keys": 59,
+    "frames": 61,
+    "bones": 86
+   }
+  },
+  "lilith_ashstep_in": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0125,
+    "bone": "knee_h.l",
+    "frame": 53,
+    "t": 0.883,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0127,
+    "bone": "toes.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.0,
+    "max_keys": 58,
+    "frames": 61,
+    "bones": 86
+   }
+  },
+  "lilith_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0072,
+    "bone": "elbow_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "index_3.r",
+    "frame": 22,
+    "t": 0.367,
+    "len": 0.6,
+    "max_keys": 36,
+    "frames": 37,
+    "bones": 86
+   }
+  },
+  "lilith_book": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.034,
+    "bone": "ring_2.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "middle_3.l",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.6,
+    "max_keys": 90,
+    "frames": 97,
+    "bones": 86
+   }
+  },
+  "lilith_brew": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0903,
+    "bone": "index_1.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "toes.l",
+    "frame": 28,
+    "t": 0.467,
+    "len": 1.3,
+    "max_keys": 75,
+    "frames": 79,
+    "bones": 86
+   }
+  },
+  "lilith_charms": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0325,
+    "bone": "middle_3.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0038,
+    "bone": "middle_3.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.3,
+    "max_keys": 73,
+    "frames": 79,
+    "bones": 86
+   }
+  },
+  "lilith_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1038,
+    "bone": "handslot.l",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.4,
+    "max_keys": 70,
+    "frames": 145,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0222,
+    "bone": "handslot.r",
+    "frame": 93,
+    "t": 1.55,
+    "len": 2.4,
+    "max_keys": 127,
+    "frames": 145,
+    "bones": 86
+   }
+  },
+  "lilith_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0365,
+    "bone": "index_2.r",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0009,
+    "bone": "pinky_2.l",
+    "frame": 18,
+    "t": 0.3,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 86
+   }
+  },
+  "lilith_idle": {
+   "len_bl": 4.0,
+   "g30": {
+    "err": 0.003,
+    "bone": "ring_2.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 4.0,
+    "max_keys": 111,
+    "frames": 241,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "middle_2.r",
+    "frame": 63,
+    "t": 1.05,
+    "len": 4.0,
+    "max_keys": 176,
+    "frames": 241,
+    "bones": 86
+   }
+  },
+  "lilith_pages": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0893,
+    "bone": "knee_h.l",
+    "frame": 71,
+    "t": 1.183,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "index_2.r",
+    "frame": 44,
+    "t": 0.733,
+    "len": 1.4,
+    "max_keys": 81,
+    "frames": 85,
+    "bones": 86
+   }
+  },
+  "lilith_pyre": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0597,
+    "bone": "middle_3.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "middle_3.l",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.5,
+    "max_keys": 84,
+    "frames": 91,
+    "bones": 86
+   }
+  },
+  "lilith_roar": {
+   "len_bl": 2.1,
+   "g30": {
+    "err": 0.012,
+    "bone": "middle_3.r",
+    "frame": 72,
+    "t": 1.2,
+    "len": 2.1,
+    "max_keys": 62,
+    "frames": 127,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0038,
+    "bone": "toes.l",
+    "frame": 88,
+    "t": 1.467,
+    "len": 2.1,
+    "max_keys": 119,
+    "frames": 127,
+    "bones": 86
+   }
+  },
+  "lilith_run": {
+   "len_bl": 0.4833,
+   "g30": {
+    "err": 0.0296,
+    "bone": "knee_h.l",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.4833,
+    "max_keys": 16,
+    "frames": 30,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "middle_3.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.4833,
+    "max_keys": 30,
+    "frames": 30,
+    "bones": 86
+   }
+  },
+  "lilith_skycurse": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0064,
+    "bone": "middle_3.r",
+    "frame": 113,
+    "t": 1.883,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "index_3.l",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.2,
+    "max_keys": 129,
+    "frames": 133,
+    "bones": 86
+   }
+  },
+  "lilith_twigs": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0654,
+    "bone": "elbow_h.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0054,
+    "bone": "toes.l",
+    "frame": 74,
+    "t": 1.233,
+    "len": 1.3,
+    "max_keys": 79,
+    "frames": 79,
+    "bones": 86
+   }
+  },
+  "lilith_walk": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0716,
+    "bone": "toes.l",
+    "frame": 6,
+    "t": 0.1,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 86
+   },
+   "g60": {
+    "err": 0.0238,
+    "bone": "toes.r",
+    "frame": 30,
+    "t": 0.5,
+    "len": 0.8,
+    "max_keys": 49,
+    "frames": 49,
+    "bones": 86
+   }
+  }
+ },
+ "lucia_clips": {
+  "lucia_constellation": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0502,
+    "bone": "index_2.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 2.2,
+    "max_keys": 64,
+    "frames": 133,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0106,
+    "bone": "pinky_2.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 2.2,
+    "max_keys": 120,
+    "frames": 133,
+    "bones": 77
+   }
+  },
+  "lucia_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0959,
+    "bone": "toes.l",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.4,
+    "max_keys": 69,
+    "frames": 145,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0103,
+    "bone": "toes.l",
+    "frame": 87,
+    "t": 1.45,
+    "len": 2.4,
+    "max_keys": 129,
+    "frames": 145,
+    "bones": 77
+   }
+  },
+  "lucia_dive": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.1504,
+    "bone": "pinky_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 2.0,
+    "max_keys": 59,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "wing_tip.l",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.0,
+    "max_keys": 109,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "lucia_eclipse": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0849,
+    "bone": "index_2.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 2.6,
+    "max_keys": 74,
+    "frames": 157,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "index_2.r",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.6,
+    "max_keys": 138,
+    "frames": 157,
+    "bones": 77
+   }
+  },
+  "lucia_feathers": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0845,
+    "bone": "middle_3.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0048,
+    "bone": "index_3.l",
+    "frame": 42,
+    "t": 0.7,
+    "len": 1.8,
+    "max_keys": 103,
+    "frames": 109,
+    "bones": 77
+   }
+  },
+  "lucia_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0408,
+    "bone": "index_2.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0056,
+    "bone": "pinky_1.r",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 77
+   }
+  },
+  "lucia_idle": {
+   "len_bl": 2.9833,
+   "g30": {
+    "err": 0.0037,
+    "bone": "index_2.r",
+    "frame": 38,
+    "t": 0.633,
+    "len": 2.9833,
+    "max_keys": 80,
+    "frames": 180,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "index_2.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.9833,
+    "max_keys": 117,
+    "frames": 180,
+    "bones": 77
+   }
+  },
+  "lucia_kneel": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.032,
+    "bone": "pinky_2.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "pinky_2.l",
+    "frame": 58,
+    "t": 0.967,
+    "len": 1.0,
+    "max_keys": 60,
+    "frames": 61,
+    "bones": 77
+   }
+  },
+  "lucia_lance": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0895,
+    "bone": "middle_3.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0158,
+    "bone": "toes.r",
+    "frame": 58,
+    "t": 0.967,
+    "len": 1.6,
+    "max_keys": 95,
+    "frames": 97,
+    "bones": 77
+   }
+  },
+  "lucia_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0088,
+    "bone": "middle_3.l",
+    "frame": 3,
+    "t": 0.05,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0046,
+    "bone": "index_2.l",
+    "frame": 61,
+    "t": 1.017,
+    "len": 2.2,
+    "max_keys": 126,
+    "frames": 133,
+    "bones": 77
+   }
+  },
+  "lucia_run": {
+   "len_bl": 0.7,
+   "g30": {
+    "err": 0.0497,
+    "bone": "index_3.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.7,
+    "max_keys": 22,
+    "frames": 43,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "middle_2.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7,
+    "max_keys": 43,
+    "frames": 43,
+    "bones": 77
+   }
+  },
+  "lucia_shard": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.069,
+    "bone": "pinky_3.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 2.0,
+    "max_keys": 60,
+    "frames": 121,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.014,
+    "bone": "middle_3.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 2.0,
+    "max_keys": 115,
+    "frames": 121,
+    "bones": 77
+   }
+  },
+  "lucia_standup": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.01,
+    "bone": "knee_h.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "index_2.l",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.0,
+    "max_keys": 59,
+    "frames": 61,
+    "bones": 77
+   }
+  },
+  "lucia_starfall": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.1543,
+    "bone": "middle_3.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0173,
+    "bone": "index_2.r",
+    "frame": 54,
+    "t": 0.9,
+    "len": 2.2,
+    "max_keys": 123,
+    "frames": 133,
+    "bones": 77
+   }
+  },
+  "lucia_supernova": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0308,
+    "bone": "middle_3.l",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.4,
+    "max_keys": 70,
+    "frames": 145,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0083,
+    "bone": "middle_3.l",
+    "frame": 97,
+    "t": 1.617,
+    "len": 2.4,
+    "max_keys": 127,
+    "frames": 145,
+    "bones": 77
+   }
+  },
+  "lucia_walk": {
+   "len_bl": 1.0833,
+   "g30": {
+    "err": 0.0108,
+    "bone": "middle_3.l",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.0833,
+    "max_keys": 34,
+    "frames": 66,
+    "bones": 77
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "index_2.l",
+    "frame": 18,
+    "t": 0.3,
+    "len": 1.0833,
+    "max_keys": 65,
+    "frames": 66,
+    "bones": 77
+   }
+  }
+ },
+ "malakar_clips": {
+  "malakar_block": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.4594,
+    "bone": "pinky_1.l",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "spring_chain_l_3",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 95
+   }
+  },
+  "malakar_brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0306,
+    "bone": "elbow_h.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "spring_chain_l_3",
+    "frame": 44,
+    "t": 0.733,
+    "len": 1.0,
+    "max_keys": 58,
+    "frames": 61,
+    "bones": 95
+   }
+  },
+  "malakar_chains": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0577,
+    "bone": "toes.l",
+    "frame": 30,
+    "t": 0.5,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0416,
+    "bone": "kilt_r_lo",
+    "frame": 61,
+    "t": 1.017,
+    "len": 1.6,
+    "max_keys": 92,
+    "frames": 97,
+    "bones": 95
+   }
+  },
+  "malakar_charge": {
+   "len_bl": 0.65,
+   "g30": {
+    "err": 0.0567,
+    "bone": "elbow_h.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.65,
+    "max_keys": 21,
+    "frames": 40,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.008,
+    "bone": "kilt_r_lo",
+    "frame": 14,
+    "t": 0.233,
+    "len": 0.65,
+    "max_keys": 40,
+    "frames": 40,
+    "bones": 95
+   }
+  },
+  "malakar_chop": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.2594,
+    "bone": "elbow_h.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "toes.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 2.4,
+    "max_keys": 143,
+    "frames": 145,
+    "bones": 95
+   }
+  },
+  "malakar_death": {
+   "len_bl": 3.1,
+   "g30": {
+    "err": 0.1713,
+    "bone": "toes.r",
+    "frame": 69,
+    "t": 1.15,
+    "len": 3.1,
+    "max_keys": 89,
+    "frames": 187,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0095,
+    "bone": "handslot.r",
+    "frame": 105,
+    "t": 1.75,
+    "len": 3.1,
+    "max_keys": 169,
+    "frames": 187,
+    "bones": 95
+   }
+  },
+  "malakar_execute": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1842,
+    "bone": "elbow_h.l",
+    "frame": 137,
+    "t": 2.283,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0318,
+    "bone": "kilt_r_lo",
+    "frame": 35,
+    "t": 0.583,
+    "len": 2.6,
+    "max_keys": 155,
+    "frames": 157,
+    "bones": 95
+   }
+  },
+  "malakar_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.0269,
+    "bone": "spring_chain_r_1",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "toes.l",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 95
+   }
+  },
+  "malakar_idle": {
+   "len_bl": 5.0,
+   "g30": {
+    "err": 0.004,
+    "bone": "middle_2.l",
+    "frame": 233,
+    "t": 3.883,
+    "len": 5.0,
+    "max_keys": 97,
+    "frames": 301,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "middle_2.l",
+    "frame": 238,
+    "t": 3.967,
+    "len": 5.0,
+    "max_keys": 126,
+    "frames": 301,
+    "bones": 95
+   }
+  },
+  "malakar_lash": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0614,
+    "bone": "kilt_l_lo",
+    "frame": 18,
+    "t": 0.3,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0614,
+    "bone": "kilt_l_lo",
+    "frame": 18,
+    "t": 0.3,
+    "len": 1.5,
+    "max_keys": 87,
+    "frames": 91,
+    "bones": 95
+   }
+  },
+  "malakar_march": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.3545,
+    "bone": "index_3.l",
+    "frame": 6,
+    "t": 0.1,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0091,
+    "bone": "index_2.l",
+    "frame": 3,
+    "t": 0.05,
+    "len": 1.8,
+    "max_keys": 106,
+    "frames": 109,
+    "bones": 95
+   }
+  },
+  "malakar_roar": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0234,
+    "bone": "spring_chain_r_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "pinky_2.l",
+    "frame": 61,
+    "t": 1.017,
+    "len": 2.4,
+    "max_keys": 141,
+    "frames": 145,
+    "bones": 95
+   }
+  },
+  "malakar_run": {
+   "len_bl": 0.7333,
+   "g30": {
+    "err": 0.216,
+    "bone": "middle_2.l",
+    "frame": 40,
+    "t": 0.667,
+    "len": 0.7333,
+    "max_keys": 23,
+    "frames": 45,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "pit.l",
+    "frame": 38,
+    "t": 0.633,
+    "len": 0.7333,
+    "max_keys": 45,
+    "frames": 45,
+    "bones": 95
+   }
+  },
+  "malakar_shackle": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0747,
+    "bone": "kilt_l_lo",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "index_3.l",
+    "frame": 68,
+    "t": 1.133,
+    "len": 1.8,
+    "max_keys": 105,
+    "frames": 109,
+    "bones": 95
+   }
+  },
+  "malakar_sweep": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.235,
+    "bone": "index_2.r",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.1612,
+    "bone": "pinky_2.r",
+    "frame": 98,
+    "t": 1.633,
+    "len": 2.0,
+    "max_keys": 120,
+    "frames": 121,
+    "bones": 95
+   }
+  },
+  "malakar_walk": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0252,
+    "bone": "kilt_r_lo",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 95
+   },
+   "g60": {
+    "err": 0.0137,
+    "bone": "toes.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.6,
+    "max_keys": 94,
+    "frames": 97,
+    "bones": 95
+   }
+  }
+ },
+ "mb10_clips": {
+  "Claw": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0436,
+    "bone": "handslot.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "wing_hand.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 1.0,
+    "max_keys": 60,
+    "frames": 61,
+    "bones": 60
+   }
+  },
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.1461,
+    "bone": "toes.l",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.4,
+    "max_keys": 65,
+    "frames": 145,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0105,
+    "bone": "toes.l",
+    "frame": 63,
+    "t": 1.05,
+    "len": 2.4,
+    "max_keys": 119,
+    "frames": 145,
+    "bones": 60
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0123,
+    "bone": "handslot.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "toes.l",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 60
+   }
+  },
+  "Idle": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0023,
+    "bone": "spring_tail_c_5",
+    "frame": 95,
+    "t": 1.583,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "spring_tail_c_5",
+    "frame": 95,
+    "t": 1.583,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 60
+   }
+  },
+  "Run": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0285,
+    "bone": "foot.l",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0011,
+    "bone": "handslot.r",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 60
+   }
+  },
+  "Spit": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0411,
+    "bone": "handslot.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "wing_hand.r",
+    "frame": 72,
+    "t": 1.2,
+    "len": 1.3,
+    "max_keys": 77,
+    "frames": 79,
+    "bones": 60
+   }
+  },
+  "Walk": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0098,
+    "bone": "foot.l",
+    "frame": 53,
+    "t": 0.883,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 60
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "spring_tail_c_4",
+    "frame": 42,
+    "t": 0.7,
+    "len": 0.9,
+    "max_keys": 54,
+    "frames": 55,
+    "bones": 60
+   }
+  }
+ },
+ "mb11_clips": {
+  "Death": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.1238,
+    "bone": "toes.l",
+    "frame": 75,
+    "t": 1.25,
+    "len": 2.2,
+    "max_keys": 55,
+    "frames": 133,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0103,
+    "bone": "toes.l",
+    "frame": 40,
+    "t": 0.667,
+    "len": 2.2,
+    "max_keys": 103,
+    "frames": 133,
+    "bones": 55
+   }
+  },
+  "Dive": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0409,
+    "bone": "wing_hand.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "toes.r",
+    "frame": 54,
+    "t": 0.9,
+    "len": 1.0,
+    "max_keys": 58,
+    "frames": 61,
+    "bones": 55
+   }
+  },
+  "Fly": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0056,
+    "bone": "wing_hand.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "handslot.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.8,
+    "max_keys": 45,
+    "frames": 49,
+    "bones": 55
+   }
+  },
+  "Hit": {
+   "len_bl": 0.55,
+   "g30": {
+    "err": 0.0174,
+    "bone": "handslot.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.55,
+    "max_keys": 18,
+    "frames": 34,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0011,
+    "bone": "wing_hand.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.55,
+    "max_keys": 34,
+    "frames": 34,
+    "bones": 55
+   }
+  },
+  "Hover": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0069,
+    "bone": "wing_hand.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "wing_hand.r",
+    "frame": 18,
+    "t": 0.3,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 55
+   }
+  },
+  "Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0019,
+    "bone": "handslot.r",
+    "frame": 168,
+    "t": 2.8,
+    "len": 3.2,
+    "max_keys": 95,
+    "frames": 193,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "handslot.r",
+    "frame": 168,
+    "t": 2.8,
+    "len": 3.2,
+    "max_keys": 171,
+    "frames": 193,
+    "bones": 55
+   }
+  },
+  "Land": {
+   "len_bl": 0.7,
+   "g30": {
+    "err": 0.0047,
+    "bone": "wing_hand.l",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7,
+    "max_keys": 22,
+    "frames": 43,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "wing_hand.r",
+    "frame": 36,
+    "t": 0.6,
+    "len": 0.7,
+    "max_keys": 42,
+    "frames": 43,
+    "bones": 55
+   }
+  },
+  "Plunge": {
+   "len_bl": 0.4,
+   "g30": {
+    "err": 0.0017,
+    "bone": "wing_hand.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.4,
+    "max_keys": 12,
+    "frames": 25,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0015,
+    "bone": "wing_hand.r",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.4,
+    "max_keys": 23,
+    "frames": 25,
+    "bones": 55
+   }
+  },
+  "Rake": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.054,
+    "bone": "handslot.l",
+    "frame": 23,
+    "t": 0.383,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0047,
+    "bone": "wing_hand.l",
+    "frame": 62,
+    "t": 1.033,
+    "len": 1.1,
+    "max_keys": 65,
+    "frames": 67,
+    "bones": 55
+   }
+  },
+  "Walk": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0062,
+    "bone": "knee_h.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 55
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "handslot.l",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 55
+   }
+  }
+ },
+ "mb2_clips": {
+  "CastLong": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0046,
+    "bone": "foot.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0048,
+    "bone": "pinky_2.l",
+    "frame": 82,
+    "t": 1.367,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 83
+   }
+  },
+  "CastRaise": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.036,
+    "bone": "pinky_3.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0061,
+    "bone": "pinky_3.l",
+    "frame": 61,
+    "t": 1.017,
+    "len": 1.4,
+    "max_keys": 83,
+    "frames": 85,
+    "bones": 83
+   }
+  },
+  "CastShoot": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0379,
+    "bone": "pinky_3.l",
+    "frame": 23,
+    "t": 0.383,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "ring_2.l",
+    "frame": 32,
+    "t": 0.533,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 83
+   }
+  },
+  "Chop": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0153,
+    "bone": "index_2.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "index_1.r",
+    "frame": 44,
+    "t": 0.733,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 83
+   }
+  },
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0466,
+    "bone": "knee_h.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "toes.l",
+    "frame": 126,
+    "t": 2.1,
+    "len": 2.4,
+    "max_keys": 136,
+    "frames": 145,
+    "bones": 83
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0231,
+    "bone": "toes.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0009,
+    "bone": "pinky_1.r",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 83
+   }
+  },
+  "Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0025,
+    "bone": "pinky_2.r",
+    "frame": 82,
+    "t": 1.367,
+    "len": 3.2,
+    "max_keys": 86,
+    "frames": 193,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "pinky_2.r",
+    "frame": 79,
+    "t": 1.317,
+    "len": 3.2,
+    "max_keys": 131,
+    "frames": 193,
+    "bones": 83
+   }
+  },
+  "Run": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0129,
+    "bone": "toes.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "index_1.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.8,
+    "max_keys": 49,
+    "frames": 49,
+    "bones": 83
+   }
+  },
+  "Stab": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0596,
+    "bone": "index_1.r",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "toes.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 83
+   }
+  },
+  "Walk": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0052,
+    "bone": "foot.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 83
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "pinky_1.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.3,
+    "max_keys": 79,
+    "frames": 79,
+    "bones": 83
+   }
+  }
+ },
+ "mb3_clips": {
+  "Claw": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.1242,
+    "bone": "handslot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0089,
+    "bone": "handslot.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 51
+   }
+  },
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0537,
+    "bone": "toes.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "toes.l",
+    "frame": 114,
+    "t": 1.9,
+    "len": 2.4,
+    "max_keys": 132,
+    "frames": 145,
+    "bones": 51
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0383,
+    "bone": "handslot.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0016,
+    "bone": "handslot.r",
+    "frame": 20,
+    "t": 0.333,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 51
+   }
+  },
+  "Idle": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0041,
+    "bone": "handslot.r",
+    "frame": 139,
+    "t": 2.317,
+    "len": 3.6,
+    "max_keys": 104,
+    "frames": 217,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "handslot.r",
+    "frame": 140,
+    "t": 2.333,
+    "len": 3.6,
+    "max_keys": 172,
+    "frames": 217,
+    "bones": 51
+   }
+  },
+  "Idle_Ready": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0023,
+    "bone": "handslot.l",
+    "frame": 12,
+    "t": 0.2,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "handslot.l",
+    "frame": 36,
+    "t": 0.6,
+    "len": 1.6,
+    "max_keys": 88,
+    "frames": 97,
+    "bones": 51
+   }
+  },
+  "Rise": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0022,
+    "bone": "toes.r",
+    "frame": 28,
+    "t": 0.467,
+    "len": 1.6,
+    "max_keys": 47,
+    "frames": 97,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "handslot.r",
+    "frame": 53,
+    "t": 0.883,
+    "len": 1.6,
+    "max_keys": 87,
+    "frames": 97,
+    "bones": 51
+   }
+  },
+  "Run": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0255,
+    "bone": "elbow_h.l",
+    "frame": 24,
+    "t": 0.4,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0078,
+    "bone": "elbow_h.l",
+    "frame": 24,
+    "t": 0.4,
+    "len": 0.8,
+    "max_keys": 49,
+    "frames": 49,
+    "bones": 51
+   }
+  },
+  "Run_Charge": {
+   "len_bl": 0.7,
+   "g30": {
+    "err": 0.0713,
+    "bone": "elbow_h.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.7,
+    "max_keys": 22,
+    "frames": 43,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0078,
+    "bone": "handslot.r",
+    "frame": 28,
+    "t": 0.467,
+    "len": 0.7,
+    "max_keys": 43,
+    "frames": 43,
+    "bones": 51
+   }
+  },
+  "Walk": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0053,
+    "bone": "elbow_h.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.4,
+    "max_keys": 42,
+    "frames": 85,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "handslot.r",
+    "frame": 53,
+    "t": 0.883,
+    "len": 1.4,
+    "max_keys": 83,
+    "frames": 85,
+    "bones": 51
+   }
+  }
+ },
+ "mb3_madeleine_clips": {
+  "Censer_Spin": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0023,
+    "bone": "handslot.r",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.6,
+    "max_keys": 18,
+    "frames": 37,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "handslot.r",
+    "frame": 20,
+    "t": 0.333,
+    "len": 0.6,
+    "max_keys": 31,
+    "frames": 37,
+    "bones": 51
+   }
+  },
+  "Censer_Spin_Start": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.005,
+    "bone": "handslot.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.0,
+    "max_keys": 26,
+    "frames": 61,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "hand.l",
+    "frame": 48,
+    "t": 0.8,
+    "len": 1.0,
+    "max_keys": 46,
+    "frames": 61,
+    "bones": 51
+   }
+  },
+  "Censer_Swing": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0407,
+    "bone": "handslot.r",
+    "frame": 17,
+    "t": 0.283,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0011,
+    "bone": "pit.r",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.0,
+    "max_keys": 59,
+    "frames": 61,
+    "bones": 51
+   }
+  },
+  "Collapse": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0063,
+    "bone": "handslot.l",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.5,
+    "max_keys": 39,
+    "frames": 91,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "handslot.l",
+    "frame": 75,
+    "t": 1.25,
+    "len": 1.5,
+    "max_keys": 72,
+    "frames": 91,
+    "bones": 51
+   }
+  },
+  "Crash": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0512,
+    "bone": "handslot.l",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.3,
+    "max_keys": 32,
+    "frames": 79,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "toes.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.3,
+    "max_keys": 58,
+    "frames": 79,
+    "bones": 51
+   }
+  },
+  "Hymn_Sing": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0085,
+    "bone": "handslot.r",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 53,
+    "frames": 121,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "handslot.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 2.0,
+    "max_keys": 95,
+    "frames": 121,
+    "bones": 51
+   }
+  },
+  "Incense_Wave": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.005,
+    "bone": "handslot.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "handslot.r",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.6,
+    "max_keys": 91,
+    "frames": 97,
+    "bones": 51
+   }
+  },
+  "Kneel_Pray": {
+   "len_bl": 2.8,
+   "g30": {
+    "err": 0.0024,
+    "bone": "handslot.r",
+    "frame": 89,
+    "t": 1.483,
+    "len": 2.8,
+    "max_keys": 72,
+    "frames": 169,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0025,
+    "bone": "handslot.r",
+    "frame": 88,
+    "t": 1.467,
+    "len": 2.8,
+    "max_keys": 125,
+    "frames": 169,
+    "bones": 51
+   }
+  },
+  "Lie_Death": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0013,
+    "bone": "handslot.l",
+    "frame": 19,
+    "t": 0.317,
+    "len": 1.6,
+    "max_keys": 36,
+    "frames": 97,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "handslot.l",
+    "frame": 22,
+    "t": 0.367,
+    "len": 1.6,
+    "max_keys": 66,
+    "frames": 97,
+    "bones": 51
+   }
+  },
+  "Lie_Floor": {
+   "len_bl": 3.8,
+   "g30": {
+    "err": 0.0023,
+    "bone": "handslot.l",
+    "frame": 130,
+    "t": 2.167,
+    "len": 3.8,
+    "max_keys": 37,
+    "frames": 229,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "handslot.r",
+    "frame": 119,
+    "t": 1.983,
+    "len": 3.8,
+    "max_keys": 49,
+    "frames": 229,
+    "bones": 51
+   }
+  },
+  "Lifted": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0021,
+    "bone": "hand.l",
+    "frame": 110,
+    "t": 1.833,
+    "len": 3.6,
+    "max_keys": 92,
+    "frames": 217,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "hand.l",
+    "frame": 95,
+    "t": 1.583,
+    "len": 3.6,
+    "max_keys": 138,
+    "frames": 217,
+    "bones": 51
+   }
+  },
+  "Nun_Glide": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0034,
+    "bone": "foot.l",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.6,
+    "max_keys": 33,
+    "frames": 97,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "handslot.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.6,
+    "max_keys": 37,
+    "frames": 97,
+    "bones": 51
+   }
+  },
+  "Nun_Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0028,
+    "bone": "handslot.r",
+    "frame": 97,
+    "t": 1.617,
+    "len": 3.2,
+    "max_keys": 33,
+    "frames": 193,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "handslot.r",
+    "frame": 96,
+    "t": 1.6,
+    "len": 3.2,
+    "max_keys": 44,
+    "frames": 193,
+    "bones": 51
+   }
+  },
+  "Nun_Reel": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0428,
+    "bone": "handslot.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.3,
+    "max_keys": 32,
+    "frames": 79,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "toes.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.3,
+    "max_keys": 58,
+    "frames": 79,
+    "bones": 51
+   }
+  },
+  "Pray": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0025,
+    "bone": "handslot.r",
+    "frame": 75,
+    "t": 1.25,
+    "len": 2.4,
+    "max_keys": 59,
+    "frames": 145,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "handslot.r",
+    "frame": 75,
+    "t": 1.25,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 51
+   }
+  },
+  "Rosary_Cast": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0363,
+    "bone": "handslot.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.009,
+    "bone": "handslot.l",
+    "frame": 54,
+    "t": 0.9,
+    "len": 1.2,
+    "max_keys": 71,
+    "frames": 73,
+    "bones": 51
+   }
+  },
+  "Wake_Kneel": {
+   "len_bl": 2.85,
+   "g30": {
+    "err": 0.0041,
+    "bone": "toes.r",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.85,
+    "max_keys": 81,
+    "frames": 172,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "handslot.l",
+    "frame": 61,
+    "t": 1.017,
+    "len": 2.85,
+    "max_keys": 148,
+    "frames": 172,
+    "bones": 51
+   }
+  }
+ },
+ "mb4_clips": {
+  "Bash": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0352,
+    "bone": "elbow_h.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0114,
+    "bone": "toes.l",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 69
+   }
+  },
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0687,
+    "bone": "toes.l",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0152,
+    "bone": "handslot.r",
+    "frame": 24,
+    "t": 0.4,
+    "len": 2.4,
+    "max_keys": 134,
+    "frames": 145,
+    "bones": 69
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0216,
+    "bone": "index_3.l",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "toes.l",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 69
+   }
+  },
+  "Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0035,
+    "bone": "middle_2.r",
+    "frame": 127,
+    "t": 2.117,
+    "len": 3.2,
+    "max_keys": 86,
+    "frames": 193,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "pinky_2.l",
+    "frame": 123,
+    "t": 2.05,
+    "len": 3.2,
+    "max_keys": 132,
+    "frames": 193,
+    "bones": 69
+   }
+  },
+  "Run": {
+   "len_bl": 0.7667,
+   "g30": {
+    "err": 0.0225,
+    "bone": "foot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.7667,
+    "max_keys": 24,
+    "frames": 47,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "index_2.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7667,
+    "max_keys": 47,
+    "frames": 47,
+    "bones": 69
+   }
+  },
+  "Slash": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.1853,
+    "bone": "index_2.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "middle_2.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.2,
+    "max_keys": 72,
+    "frames": 73,
+    "bones": 69
+   }
+  },
+  "Walk": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.006,
+    "bone": "knee_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "index_2.r",
+    "frame": 20,
+    "t": 0.333,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 69
+   }
+  }
+ },
+ "mb4_spear_clips": {
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0687,
+    "bone": "toes.l",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0114,
+    "bone": "handslot.r",
+    "frame": 17,
+    "t": 0.283,
+    "len": 2.4,
+    "max_keys": 136,
+    "frames": 145,
+    "bones": 69
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0062,
+    "bone": "pinky_1.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "toes.l",
+    "frame": 11,
+    "t": 0.183,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 69
+   }
+  },
+  "Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0033,
+    "bone": "index_2.r",
+    "frame": 128,
+    "t": 2.133,
+    "len": 3.2,
+    "max_keys": 86,
+    "frames": 193,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "ring_2.r",
+    "frame": 128,
+    "t": 2.133,
+    "len": 3.2,
+    "max_keys": 133,
+    "frames": 193,
+    "bones": 69
+   }
+  },
+  "Run": {
+   "len_bl": 0.7667,
+   "g30": {
+    "err": 0.0225,
+    "bone": "foot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.7667,
+    "max_keys": 24,
+    "frames": 47,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0038,
+    "bone": "index_2.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 0.7667,
+    "max_keys": 47,
+    "frames": 47,
+    "bones": 69
+   }
+  },
+  "Shove": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0194,
+    "bone": "toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "index_3.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 72,
+    "frames": 73,
+    "bones": 69
+   }
+  },
+  "Thrust": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0293,
+    "bone": "lowerleg.r",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.011,
+    "bone": "index_3.r",
+    "frame": 43,
+    "t": 0.717,
+    "len": 1.1,
+    "max_keys": 67,
+    "frames": 67,
+    "bones": 69
+   }
+  },
+  "Walk": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.006,
+    "bone": "knee_h.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 69
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "index_2.r",
+    "frame": 20,
+    "t": 0.333,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 69
+   }
+  }
+ },
+ "mb5_clips": {
+  "Brace": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0126,
+    "bone": "toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "index_2.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.0,
+    "max_keys": 60,
+    "frames": 61,
+    "bones": 81
+   }
+  },
+  "Cleave": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0506,
+    "bone": "elbow_h.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 2.4,
+    "max_keys": 72,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "pinky_2.r",
+    "frame": 115,
+    "t": 1.917,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0612,
+    "bone": "knee_h.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0093,
+    "bone": "toes.r",
+    "frame": 46,
+    "t": 0.767,
+    "len": 2.4,
+    "max_keys": 139,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0189,
+    "bone": "pinky_3.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0014,
+    "bone": "toes.l",
+    "frame": 2,
+    "t": 0.033,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 81
+   }
+  },
+  "Idle": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0042,
+    "bone": "pinky_2.l",
+    "frame": 169,
+    "t": 2.817,
+    "len": 3.2,
+    "max_keys": 84,
+    "frames": 193,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "pinky_1.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 3.2,
+    "max_keys": 121,
+    "frames": 193,
+    "bones": 81
+   }
+  },
+  "Run": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0155,
+    "bone": "toes.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "index_2.r",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.8,
+    "max_keys": 49,
+    "frames": 49,
+    "bones": 81
+   }
+  },
+  "Rush": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0119,
+    "bone": "toes.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0046,
+    "bone": "ring_1.l",
+    "frame": 41,
+    "t": 0.683,
+    "len": 1.6,
+    "max_keys": 96,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "Sweep": {
+   "len_bl": 2.15,
+   "g30": {
+    "err": 0.053,
+    "bone": "pinky_2.l",
+    "frame": 105,
+    "t": 1.75,
+    "len": 2.15,
+    "max_keys": 66,
+    "frames": 130,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "index_2.r",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.15,
+    "max_keys": 126,
+    "frames": 130,
+    "bones": 81
+   }
+  },
+  "Walk": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.006,
+    "bone": "knee_h.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "pinky_1.l",
+    "frame": 40,
+    "t": 0.667,
+    "len": 1.3,
+    "max_keys": 76,
+    "frames": 79,
+    "bones": 81
+   }
+  }
+ },
+ "mb6_clips": {
+  "Death": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0967,
+    "bone": "toes.l",
+    "frame": 75,
+    "t": 1.25,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "toes.l",
+    "frame": 97,
+    "t": 1.617,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0316,
+    "bone": "index_2.l",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "toes.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 81
+   }
+  },
+  "HitT": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0224,
+    "bone": "pinky_2.r",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "toes.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 81
+   }
+  },
+  "HookThrow": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.046,
+    "bone": "index_2.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "index_1.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.6,
+    "max_keys": 94,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "Idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.004,
+    "bone": "middle_1.l",
+    "frame": 160,
+    "t": 2.667,
+    "len": 3.0,
+    "max_keys": 79,
+    "frames": 181,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0033,
+    "bone": "index_1.l",
+    "frame": 160,
+    "t": 2.667,
+    "len": 3.0,
+    "max_keys": 122,
+    "frames": 181,
+    "bones": 81
+   }
+  },
+  "IdleT": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0045,
+    "bone": "pinky_2.r",
+    "frame": 160,
+    "t": 2.667,
+    "len": 3.0,
+    "max_keys": 79,
+    "frames": 181,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0043,
+    "bone": "ring_1.l",
+    "frame": 27,
+    "t": 0.45,
+    "len": 3.0,
+    "max_keys": 124,
+    "frames": 181,
+    "bones": 81
+   }
+  },
+  "Lash": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.1206,
+    "bone": "pinky_1.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0061,
+    "bone": "pinky_2.l",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.1,
+    "max_keys": 65,
+    "frames": 67,
+    "bones": 81
+   }
+  },
+  "Rend": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.096,
+    "bone": "index_2.r",
+    "frame": 29,
+    "t": 0.483,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "middle_3.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.2,
+    "max_keys": 68,
+    "frames": 73,
+    "bones": 81
+   }
+  },
+  "Run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0549,
+    "bone": "middle_2.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0107,
+    "bone": "toes.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 81
+   }
+  },
+  "RunT": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0324,
+    "bone": "knee_h.l",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0107,
+    "bone": "toes.l",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 81
+   }
+  },
+  "Shoot": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0174,
+    "bone": "thumb_3.l",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "index_2.l",
+    "frame": 56,
+    "t": 0.933,
+    "len": 1.3,
+    "max_keys": 79,
+    "frames": 79,
+    "bones": 81
+   }
+  },
+  "Volley": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0199,
+    "bone": "thumb_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.8,
+    "max_keys": 54,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0054,
+    "bone": "foot.l",
+    "frame": 76,
+    "t": 1.267,
+    "len": 1.8,
+    "max_keys": 103,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "Walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.021,
+    "bone": "pinky_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0056,
+    "bone": "index_1.r",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 81
+   }
+  },
+  "WalkT": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0098,
+    "bone": "hand.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0075,
+    "bone": "index_2.r",
+    "frame": 51,
+    "t": 0.85,
+    "len": 1.1,
+    "max_keys": 66,
+    "frames": 67,
+    "bones": 81
+   }
+  }
+ },
+ "mb7_clips": {
+  "Cast": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0109,
+    "bone": "spring_robe_bl_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0059,
+    "bone": "handslot.l",
+    "frame": 51,
+    "t": 0.85,
+    "len": 1.5,
+    "max_keys": 84,
+    "frames": 91,
+    "bones": 52
+   }
+  },
+  "Claw": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0423,
+    "bone": "handslot.r",
+    "frame": 21,
+    "t": 0.35,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0038,
+    "bone": "spring_robe_f_4",
+    "frame": 24,
+    "t": 0.4,
+    "len": 1.2,
+    "max_keys": 73,
+    "frames": 73,
+    "bones": 52
+   }
+  },
+  "Death": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0129,
+    "bone": "spring_robe_fr_4",
+    "frame": 70,
+    "t": 1.167,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.006,
+    "bone": "spring_robe_f_4",
+    "frame": 134,
+    "t": 2.233,
+    "len": 2.6,
+    "max_keys": 153,
+    "frames": 157,
+    "bones": 52
+   }
+  },
+  "Death_Low": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0107,
+    "bone": "spring_robe_bl_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "spring_robe_fr_4",
+    "frame": 84,
+    "t": 1.4,
+    "len": 2.6,
+    "max_keys": 155,
+    "frames": 157,
+    "bones": 52
+   }
+  },
+  "Float": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0017,
+    "bone": "spring_robe_l_4",
+    "frame": 142,
+    "t": 2.367,
+    "len": 3.0,
+    "max_keys": 86,
+    "frames": 181,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "spring_robe_br_4",
+    "frame": 164,
+    "t": 2.733,
+    "len": 3.0,
+    "max_keys": 123,
+    "frames": 181,
+    "bones": 52
+   }
+  },
+  "Float_Drift": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0011,
+    "bone": "spring_robe_l_4",
+    "frame": 74,
+    "t": 1.233,
+    "len": 1.6,
+    "max_keys": 48,
+    "frames": 97,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0016,
+    "bone": "handslot.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 1.6,
+    "max_keys": 79,
+    "frames": 97,
+    "bones": 52
+   }
+  },
+  "Float_Fast": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.002,
+    "bone": "spring_robe_bl_4",
+    "frame": 38,
+    "t": 0.633,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "handslot.l",
+    "frame": 30,
+    "t": 0.5,
+    "len": 1.0,
+    "max_keys": 58,
+    "frames": 61,
+    "bones": 52
+   }
+  },
+  "Grasp": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0126,
+    "bone": "handslot.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "handslot.l",
+    "frame": 78,
+    "t": 1.3,
+    "len": 2.0,
+    "max_keys": 115,
+    "frames": 121,
+    "bones": 52
+   }
+  },
+  "Hit": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.1392,
+    "bone": "handslot.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0013,
+    "bone": "spring_robe_fr_4",
+    "frame": 34,
+    "t": 0.567,
+    "len": 0.6,
+    "max_keys": 37,
+    "frames": 37,
+    "bones": 52
+   }
+  },
+  "Rise": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0098,
+    "bone": "spring_robe_bl_3",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.003,
+    "bone": "handslot.l",
+    "frame": 36,
+    "t": 0.6,
+    "len": 1.4,
+    "max_keys": 81,
+    "frames": 85,
+    "bones": 52
+   }
+  },
+  "Wail": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0144,
+    "bone": "handslot.r",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "handslot.l",
+    "frame": 76,
+    "t": 1.267,
+    "len": 1.8,
+    "max_keys": 102,
+    "frames": 109,
+    "bones": 52
+   }
+  }
+ },
+ "mb8_clips": {
+  "Bite": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0113,
+    "bone": "fleg_paw.l",
+    "frame": 57,
+    "t": 0.95,
+    "len": 1.0,
+    "max_keys": 30,
+    "frames": 61,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.0014,
+    "bone": "toes.l",
+    "frame": 52,
+    "t": 0.867,
+    "len": 1.0,
+    "max_keys": 59,
+    "frames": 61,
+    "bones": 44
+   }
+  },
+  "Death": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0486,
+    "bone": "fleg_paw.r",
+    "frame": 61,
+    "t": 1.017,
+    "len": 2.2,
+    "max_keys": 48,
+    "frames": 133,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "handslot.r",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.2,
+    "max_keys": 91,
+    "frames": 133,
+    "bones": 44
+   }
+  },
+  "Hit": {
+   "len_bl": 0.55,
+   "g30": {
+    "err": 0.018,
+    "bone": "fleg_paw.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.55,
+    "max_keys": 18,
+    "frames": 34,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "fleg_toes.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.55,
+    "max_keys": 34,
+    "frames": 34,
+    "bones": 44
+   }
+  },
+  "Idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.004,
+    "bone": "fleg_toes.r",
+    "frame": 144,
+    "t": 2.4,
+    "len": 3.0,
+    "max_keys": 83,
+    "frames": 181,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.0031,
+    "bone": "fleg_toes.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 3.0,
+    "max_keys": 147,
+    "frames": 181,
+    "bones": 44
+   }
+  },
+  "Lunge": {
+   "len_bl": 1.65,
+   "g30": {
+    "err": 0.0672,
+    "bone": "toes.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.65,
+    "max_keys": 47,
+    "frames": 100,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "spring_tail_4",
+    "frame": 60,
+    "t": 1.0,
+    "len": 1.65,
+    "max_keys": 90,
+    "frames": 100,
+    "bones": 44
+   }
+  },
+  "Run": {
+   "len_bl": 0.3667,
+   "g30": {
+    "err": 0.1836,
+    "bone": "fleg_toes.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.3667,
+    "max_keys": 12,
+    "frames": 23,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.0144,
+    "bone": "toes.l",
+    "frame": 15,
+    "t": 0.25,
+    "len": 0.3667,
+    "max_keys": 23,
+    "frames": 23,
+    "bones": 44
+   }
+  },
+  "Walk": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0187,
+    "bone": "toes.r",
+    "frame": 15,
+    "t": 0.25,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 44
+   },
+   "g60": {
+    "err": 0.0009,
+    "bone": "fleg_toes.l",
+    "frame": 20,
+    "t": 0.333,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 44
+   }
+  }
+ },
+ "mb9_clips": {
+  "Bite": {
+   "len_bl": 0.8,
+   "g30": {
+    "err": 0.0023,
+    "bone": "skull",
+    "frame": 23,
+    "t": 0.383,
+    "len": 0.8,
+    "max_keys": 25,
+    "frames": 49,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0009,
+    "bone": "fleg_fore.l",
+    "frame": 29,
+    "t": 0.483,
+    "len": 0.8,
+    "max_keys": 49,
+    "frames": 49,
+    "bones": 45
+   }
+  },
+  "Death": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0059,
+    "bone": "handslot.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 52,
+    "frames": 109,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "handslot.l",
+    "frame": 54,
+    "t": 0.9,
+    "len": 1.8,
+    "max_keys": 88,
+    "frames": 109,
+    "bones": 45
+   }
+  },
+  "Hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0109,
+    "bone": "spring_tail_6",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0004,
+    "bone": "spring_tail_6",
+    "frame": 19,
+    "t": 0.317,
+    "len": 0.5,
+    "max_keys": 31,
+    "frames": 31,
+    "bones": 45
+   }
+  },
+  "Idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0017,
+    "bone": "jaw",
+    "frame": 36,
+    "t": 0.6,
+    "len": 3.0,
+    "max_keys": 91,
+    "frames": 181,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "upperarm.l",
+    "frame": 94,
+    "t": 1.567,
+    "len": 3.0,
+    "max_keys": 174,
+    "frames": 181,
+    "bones": 45
+   }
+  },
+  "Lunge": {
+   "len_bl": 1.0,
+   "g30": {
+    "err": 0.0119,
+    "bone": "lowerarm.l",
+    "frame": 19,
+    "t": 0.317,
+    "len": 1.0,
+    "max_keys": 31,
+    "frames": 61,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0008,
+    "bone": "upperarm.l",
+    "frame": 59,
+    "t": 0.983,
+    "len": 1.0,
+    "max_keys": 61,
+    "frames": 61,
+    "bones": 45
+   }
+  },
+  "Run": {
+   "len_bl": 0.2,
+   "g30": {
+    "err": 0.0341,
+    "bone": "foot.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.2,
+    "max_keys": 7,
+    "frames": 13,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0142,
+    "bone": "fleg_toes.l",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.2,
+    "max_keys": 13,
+    "frames": 13,
+    "bones": 45
+   }
+  },
+  "Walk": {
+   "len_bl": 0.4,
+   "g30": {
+    "err": 0.0046,
+    "bone": "fleg_paw.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.4,
+    "max_keys": 13,
+    "frames": 25,
+    "bones": 45
+   },
+   "g60": {
+    "err": 0.0003,
+    "bone": "toes.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.4,
+    "max_keys": 25,
+    "frames": 25,
+    "bones": 45
+   }
+  }
+ },
+ "olivier_clips": {
+  "olivier_audit": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0219,
+    "bone": "wing_hand.l",
+    "frame": 53,
+    "t": 0.883,
+    "len": 1.8,
+    "max_keys": 52,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "wing_hand.r",
+    "frame": 99,
+    "t": 1.65,
+    "len": 1.8,
+    "max_keys": 94,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "olivier_bankrupt": {
+   "len_bl": 4.4,
+   "g30": {
+    "err": 0.0036,
+    "bone": "ring_2.r",
+    "frame": 149,
+    "t": 2.483,
+    "len": 4.4,
+    "max_keys": 126,
+    "frames": 265,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0053,
+    "bone": "ring_2.r",
+    "frame": 151,
+    "t": 2.517,
+    "len": 4.4,
+    "max_keys": 219,
+    "frames": 265,
+    "bones": 81
+   }
+  },
+  "olivier_coins": {
+   "len_bl": 1.7,
+   "g30": {
+    "err": 0.0135,
+    "bone": "knee_h.r",
+    "frame": 101,
+    "t": 1.683,
+    "len": 1.7,
+    "max_keys": 52,
+    "frames": 103,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "pinky_1.l",
+    "frame": 69,
+    "t": 1.15,
+    "len": 1.7,
+    "max_keys": 96,
+    "frames": 103,
+    "bones": 81
+   }
+  },
+  "olivier_death": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.0473,
+    "bone": "handslot.l",
+    "frame": 132,
+    "t": 2.2,
+    "len": 3.0,
+    "max_keys": 88,
+    "frames": 181,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0243,
+    "bone": "handslot.l",
+    "frame": 87,
+    "t": 1.45,
+    "len": 3.0,
+    "max_keys": 167,
+    "frames": 181,
+    "bones": 81
+   }
+  },
+  "olivier_foreclose": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0127,
+    "bone": "middle_2.r",
+    "frame": 29,
+    "t": 0.483,
+    "len": 2.2,
+    "max_keys": 67,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "index_1.l",
+    "frame": 67,
+    "t": 1.117,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "olivier_garnish": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0329,
+    "bone": "wing_hand.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.006,
+    "bone": "middle_2.r",
+    "frame": 63,
+    "t": 1.05,
+    "len": 1.8,
+    "max_keys": 102,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "olivier_glide": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.0057,
+    "bone": "wing_low_hand.r",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.004,
+    "bone": "middle_2.r",
+    "frame": 40,
+    "t": 0.667,
+    "len": 1.1,
+    "max_keys": 65,
+    "frames": 67,
+    "bones": 81
+   }
+  },
+  "olivier_hit": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0114,
+    "bone": "ring_2.r",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0021,
+    "bone": "ring_1.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.5,
+    "max_keys": 30,
+    "frames": 31,
+    "bones": 81
+   }
+  },
+  "olivier_hook": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0329,
+    "bone": "wing_hand.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0028,
+    "bone": "index_1.l",
+    "frame": 13,
+    "t": 0.217,
+    "len": 1.8,
+    "max_keys": 107,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "olivier_idle": {
+   "len_bl": 3.5833,
+   "g30": {
+    "err": 0.0024,
+    "bone": "pinky_1.l",
+    "frame": 32,
+    "t": 0.533,
+    "len": 3.5833,
+    "max_keys": 82,
+    "frames": 216,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "toes.l",
+    "frame": 90,
+    "t": 1.5,
+    "len": 3.5833,
+    "max_keys": 121,
+    "frames": 216,
+    "bones": 81
+   }
+  },
+  "olivier_interest": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0609,
+    "bone": "index_1.l",
+    "frame": 33,
+    "t": 0.55,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "handslot.r",
+    "frame": 87,
+    "t": 1.45,
+    "len": 2.4,
+    "max_keys": 139,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "olivier_judgement": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0036,
+    "bone": "index_1.r",
+    "frame": 129,
+    "t": 2.15,
+    "len": 3.2,
+    "max_keys": 94,
+    "frames": 193,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "index_1.r",
+    "frame": 87,
+    "t": 1.45,
+    "len": 3.2,
+    "max_keys": 172,
+    "frames": 193,
+    "bones": 81
+   }
+  },
+  "olivier_ledger": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1098,
+    "bone": "handslot.l",
+    "frame": 147,
+    "t": 2.45,
+    "len": 2.6,
+    "max_keys": 79,
+    "frames": 157,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "index_2.l",
+    "frame": 89,
+    "t": 1.483,
+    "len": 2.6,
+    "max_keys": 154,
+    "frames": 157,
+    "bones": 81
+   }
+  },
+  "olivier_phase": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0166,
+    "bone": "spring_hair_b_1",
+    "frame": 53,
+    "t": 0.883,
+    "len": 2.4,
+    "max_keys": 69,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0056,
+    "bone": "ring_2.r",
+    "frame": 102,
+    "t": 1.7,
+    "len": 2.4,
+    "max_keys": 132,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "olivier_slam": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0831,
+    "bone": "index_1.l",
+    "frame": 103,
+    "t": 1.717,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0249,
+    "bone": "handslot.l",
+    "frame": 89,
+    "t": 1.483,
+    "len": 2.0,
+    "max_keys": 118,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "olivier_stagger": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0093,
+    "bone": "knee_h.r",
+    "frame": 1,
+    "t": 0.017,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "pinky_1.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 1.6,
+    "max_keys": 92,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "olivier_sweep": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0289,
+    "bone": "handslot.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "ring_3.r",
+    "frame": 42,
+    "t": 0.7,
+    "len": 2.0,
+    "max_keys": 118,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "olivier_tithe": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.0343,
+    "bone": "handslot.l",
+    "frame": 71,
+    "t": 1.183,
+    "len": 1.8,
+    "max_keys": 51,
+    "frames": 109,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0041,
+    "bone": "handslot.l",
+    "frame": 20,
+    "t": 0.333,
+    "len": 1.8,
+    "max_keys": 88,
+    "frames": 109,
+    "bones": 81
+   }
+  },
+  "olivier_toll": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0071,
+    "bone": "middle_2.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "middle_1.l",
+    "frame": 16,
+    "t": 0.267,
+    "len": 1.2,
+    "max_keys": 70,
+    "frames": 73,
+    "bones": 81
+   }
+  },
+  "olivier_turn": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0026,
+    "bone": "ring_2.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "middle_2.r",
+    "frame": 31,
+    "t": 0.517,
+    "len": 0.9,
+    "max_keys": 49,
+    "frames": 55,
+    "bones": 81
+   }
+  },
+  "olivier_twinpans": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0331,
+    "bone": "handslot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 2.4,
+    "max_keys": 73,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0036,
+    "bone": "handslot.r",
+    "frame": 70,
+    "t": 1.167,
+    "len": 2.4,
+    "max_keys": 141,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "olivier_walk": {
+   "len_bl": 1.4833,
+   "g30": {
+    "err": 0.0038,
+    "bone": "knee_h.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.4833,
+    "max_keys": 46,
+    "frames": 90,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0024,
+    "bone": "middle_2.r",
+    "frame": 24,
+    "t": 0.4,
+    "len": 1.4833,
+    "max_keys": 85,
+    "frames": 90,
+    "bones": 81
+   }
+  },
+  "olivier_wings": {
+   "len_bl": 3.4,
+   "g30": {
+    "err": 0.0331,
+    "bone": "knee_h.l",
+    "frame": 93,
+    "t": 1.55,
+    "len": 3.4,
+    "max_keys": 102,
+    "frames": 205,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "elbow_h.l",
+    "frame": 83,
+    "t": 1.383,
+    "len": 3.4,
+    "max_keys": 198,
+    "frames": 205,
+    "bones": 81
+   }
+  }
+ },
+ "om2_clips": {
+  "Death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0703,
+    "bone": "knee_h.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 2.4,
+    "max_keys": 71,
+    "frames": 145,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "toes.l",
+    "frame": 126,
+    "t": 2.1,
+    "len": 2.4,
+    "max_keys": 133,
+    "frames": 145,
+    "bones": 51
+   }
+  },
+  "Fling": {
+   "len_bl": 1.3,
+   "g30": {
+    "err": 0.0626,
+    "bone": "foot.r",
+    "frame": 31,
+    "t": 0.517,
+    "len": 1.3,
+    "max_keys": 40,
+    "frames": 79,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.002,
+    "bone": "handslot.r",
+    "frame": 71,
+    "t": 1.183,
+    "len": 1.3,
+    "max_keys": 77,
+    "frames": 79,
+    "bones": 51
+   }
+  },
+  "Hit": {
+   "len_bl": 0.55,
+   "g30": {
+    "err": 0.0173,
+    "bone": "handslot.r",
+    "frame": 5,
+    "t": 0.083,
+    "len": 0.55,
+    "max_keys": 18,
+    "frames": 34,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0012,
+    "bone": "handslot.r",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.55,
+    "max_keys": 32,
+    "frames": 34,
+    "bones": 51
+   }
+  },
+  "Idle": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0028,
+    "bone": "handslot.l",
+    "frame": 28,
+    "t": 0.467,
+    "len": 3.6,
+    "max_keys": 104,
+    "frames": 217,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "handslot.l",
+    "frame": 137,
+    "t": 2.283,
+    "len": 3.6,
+    "max_keys": 189,
+    "frames": 217,
+    "bones": 51
+   }
+  },
+  "IdlePlead": {
+   "len_bl": 2.8,
+   "g30": {
+    "err": 0.0025,
+    "bone": "handslot.l",
+    "frame": 18,
+    "t": 0.3,
+    "len": 2.8,
+    "max_keys": 57,
+    "frames": 169,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0027,
+    "bone": "elbow_h.l",
+    "frame": 128,
+    "t": 2.133,
+    "len": 2.8,
+    "max_keys": 67,
+    "frames": 169,
+    "bones": 51
+   }
+  },
+  "Plead": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.003,
+    "bone": "pit.r",
+    "frame": 35,
+    "t": 0.583,
+    "len": 1.8,
+    "max_keys": 50,
+    "frames": 109,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0044,
+    "bone": "toes.r",
+    "frame": 55,
+    "t": 0.917,
+    "len": 1.8,
+    "max_keys": 89,
+    "frames": 109,
+    "bones": 51
+   }
+  },
+  "Run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0103,
+    "bone": "knee_h.l",
+    "frame": 21,
+    "t": 0.35,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0017,
+    "bone": "toes.r",
+    "frame": 33,
+    "t": 0.55,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 51
+   }
+  },
+  "Walk": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0134,
+    "bone": "foot.l",
+    "frame": 52,
+    "t": 0.867,
+    "len": 1.4,
+    "max_keys": 42,
+    "frames": 85,
+    "bones": 51
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "handslot.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.4,
+    "max_keys": 82,
+    "frames": 85,
+    "bones": 51
+   }
+  }
+ },
+ "ravus_clips": {
+  "ravus_count": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.0299,
+    "bone": "middle_3.l",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.023,
+    "bone": "toes.r",
+    "frame": 68,
+    "t": 1.133,
+    "len": 1.6,
+    "max_keys": 94,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "ravus_cuts": {
+   "len_bl": 1.6,
+   "g30": {
+    "err": 0.097,
+    "bone": "elbow_h.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.6,
+    "max_keys": 49,
+    "frames": 97,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "middle_3.l",
+    "frame": 42,
+    "t": 0.7,
+    "len": 1.6,
+    "max_keys": 96,
+    "frames": 97,
+    "bones": 81
+   }
+  },
+  "ravus_dash": {
+   "len_bl": 0.5,
+   "g30": {
+    "err": 0.0016,
+    "bone": "middle_3.l",
+    "frame": 10,
+    "t": 0.167,
+    "len": 0.5,
+    "max_keys": 16,
+    "frames": 31,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "middle_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.5,
+    "max_keys": 29,
+    "frames": 31,
+    "bones": 81
+   }
+  },
+  "ravus_dash_recover": {
+   "len_bl": 0.3333,
+   "g30": {
+    "err": 0.0186,
+    "bone": "knee_h.l",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.3333,
+    "max_keys": 11,
+    "frames": 21,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "toes.r",
+    "frame": 12,
+    "t": 0.2,
+    "len": 0.3333,
+    "max_keys": 21,
+    "frames": 21,
+    "bones": 81
+   }
+  },
+  "ravus_dash_wind": {
+   "len_bl": 0.25,
+   "g30": {
+    "err": 0.0596,
+    "bone": "middle_3.l",
+    "frame": 3,
+    "t": 0.05,
+    "len": 0.25,
+    "max_keys": 9,
+    "frames": 16,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "elbow_h.r",
+    "frame": 12,
+    "t": 0.2,
+    "len": 0.25,
+    "max_keys": 16,
+    "frames": 16,
+    "bones": 81
+   }
+  },
+  "ravus_death": {
+   "len_bl": 2.4,
+   "g30": {
+    "err": 0.0975,
+    "bone": "handslot.r",
+    "frame": 23,
+    "t": 0.383,
+    "len": 2.4,
+    "max_keys": 69,
+    "frames": 145,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0231,
+    "bone": "handslot.r",
+    "frame": 26,
+    "t": 0.433,
+    "len": 2.4,
+    "max_keys": 126,
+    "frames": 145,
+    "bones": 81
+   }
+  },
+  "ravus_gallows": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.0717,
+    "bone": "toes.r",
+    "frame": 72,
+    "t": 1.2,
+    "len": 2.6,
+    "max_keys": 78,
+    "frames": 157,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0049,
+    "bone": "pinky_1.r",
+    "frame": 116,
+    "t": 1.933,
+    "len": 2.6,
+    "max_keys": 152,
+    "frames": 157,
+    "bones": 81
+   }
+  },
+  "ravus_hit": {
+   "len_bl": 0.45,
+   "g30": {
+    "err": 0.011,
+    "bone": "middle_3.l",
+    "frame": 7,
+    "t": 0.117,
+    "len": 0.45,
+    "max_keys": 15,
+    "frames": 28,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0016,
+    "bone": "toes.r",
+    "frame": 4,
+    "t": 0.067,
+    "len": 0.45,
+    "max_keys": 28,
+    "frames": 28,
+    "bones": 81
+   }
+  },
+  "ravus_idle": {
+   "len_bl": 3.0,
+   "g30": {
+    "err": 0.003,
+    "bone": "middle_3.l",
+    "frame": 118,
+    "t": 1.967,
+    "len": 3.0,
+    "max_keys": 82,
+    "frames": 181,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0032,
+    "bone": "middle_3.l",
+    "frame": 115,
+    "t": 1.917,
+    "len": 3.0,
+    "max_keys": 135,
+    "frames": 181,
+    "bones": 81
+   }
+  },
+  "ravus_mist": {
+   "len_bl": 1.2,
+   "g30": {
+    "err": 0.0379,
+    "bone": "toes.r",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.2,
+    "max_keys": 37,
+    "frames": 73,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0378,
+    "bone": "toes.r",
+    "frame": 50,
+    "t": 0.833,
+    "len": 1.2,
+    "max_keys": 72,
+    "frames": 73,
+    "bones": 81
+   }
+  },
+  "ravus_nooses": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0489,
+    "bone": "middle_2.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.2,
+    "max_keys": 65,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "middle_2.l",
+    "frame": 38,
+    "t": 0.633,
+    "len": 2.2,
+    "max_keys": 118,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "ravus_phase": {
+   "len_bl": 2.0,
+   "g30": {
+    "err": 0.0365,
+    "bone": "middle_3.l",
+    "frame": 49,
+    "t": 0.817,
+    "len": 2.0,
+    "max_keys": 61,
+    "frames": 121,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0262,
+    "bone": "toes.r",
+    "frame": 85,
+    "t": 1.417,
+    "len": 2.0,
+    "max_keys": 113,
+    "frames": 121,
+    "bones": 81
+   }
+  },
+  "ravus_roar": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0325,
+    "bone": "knee_h.r",
+    "frame": 97,
+    "t": 1.617,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "index_2.r",
+    "frame": 72,
+    "t": 1.2,
+    "len": 2.2,
+    "max_keys": 125,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "ravus_run": {
+   "len_bl": 0.7167,
+   "g30": {
+    "err": 0.0312,
+    "bone": "middle_3.l",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.7167,
+    "max_keys": 23,
+    "frames": 44,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0019,
+    "bone": "index_1.l",
+    "frame": 35,
+    "t": 0.583,
+    "len": 0.7167,
+    "max_keys": 44,
+    "frames": 44,
+    "bones": 81
+   }
+  },
+  "ravus_wail": {
+   "len_bl": 2.2,
+   "g30": {
+    "err": 0.0481,
+    "bone": "middle_3.l",
+    "frame": 55,
+    "t": 0.917,
+    "len": 2.2,
+    "max_keys": 66,
+    "frames": 133,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0042,
+    "bone": "index_2.r",
+    "frame": 77,
+    "t": 1.283,
+    "len": 2.2,
+    "max_keys": 127,
+    "frames": 133,
+    "bones": 81
+   }
+  },
+  "ravus_walk": {
+   "len_bl": 1.1,
+   "g30": {
+    "err": 0.03,
+    "bone": "toes.l",
+    "frame": 4,
+    "t": 0.067,
+    "len": 1.1,
+    "max_keys": 34,
+    "frames": 67,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0052,
+    "bone": "index_2.l",
+    "frame": 19,
+    "t": 0.317,
+    "len": 1.1,
+    "max_keys": 67,
+    "frames": 67,
+    "bones": 81
+   }
+  },
+  "ravus_wanted": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0275,
+    "bone": "pinky_3.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 1.5,
+    "max_keys": 46,
+    "frames": 91,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0029,
+    "bone": "pinky_3.r",
+    "frame": 47,
+    "t": 0.783,
+    "len": 1.5,
+    "max_keys": 90,
+    "frames": 91,
+    "bones": 81
+   }
+  }
+ },
+ "x4_clips": {
+  "Belly": {
+   "len_bl": 2.15,
+   "g30": {
+    "err": 0.0057,
+    "bone": "handslot.l",
+    "frame": 53,
+    "t": 0.883,
+    "len": 2.15,
+    "max_keys": 65,
+    "frames": 130,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0044,
+    "bone": "handslot.r",
+    "frame": 104,
+    "t": 1.733,
+    "len": 2.15,
+    "max_keys": 126,
+    "frames": 130,
+    "bones": 52
+   }
+  },
+  "Death": {
+   "len_bl": 2.6,
+   "g30": {
+    "err": 0.1072,
+    "bone": "head",
+    "frame": 111,
+    "t": 1.85,
+    "len": 2.6,
+    "max_keys": 77,
+    "frames": 157,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0051,
+    "bone": "elbow_h.l",
+    "frame": 98,
+    "t": 1.633,
+    "len": 2.6,
+    "max_keys": 132,
+    "frames": 157,
+    "bones": 52
+   }
+  },
+  "Hit": {
+   "len_bl": 0.55,
+   "g30": {
+    "err": 0.0138,
+    "bone": "handslot.r",
+    "frame": 9,
+    "t": 0.15,
+    "len": 0.55,
+    "max_keys": 18,
+    "frames": 34,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0022,
+    "bone": "hand.r",
+    "frame": 12,
+    "t": 0.2,
+    "len": 0.55,
+    "max_keys": 34,
+    "frames": 34,
+    "bones": 52
+   }
+  },
+  "Idle": {
+   "len_bl": 3.4,
+   "g30": {
+    "err": 0.0021,
+    "bone": "handslot.r",
+    "frame": 28,
+    "t": 0.467,
+    "len": 3.4,
+    "max_keys": 95,
+    "frames": 205,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0037,
+    "bone": "handslot.r",
+    "frame": 26,
+    "t": 0.433,
+    "len": 3.4,
+    "max_keys": 167,
+    "frames": 205,
+    "bones": 52
+   }
+  },
+  "Maul": {
+   "len_bl": 1.8,
+   "g30": {
+    "err": 0.1232,
+    "bone": "handslot.l",
+    "frame": 45,
+    "t": 0.75,
+    "len": 1.8,
+    "max_keys": 55,
+    "frames": 109,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.008,
+    "bone": "elbow_h.r",
+    "frame": 39,
+    "t": 0.65,
+    "len": 1.8,
+    "max_keys": 106,
+    "frames": 109,
+    "bones": 52
+   }
+  },
+  "Run": {
+   "len_bl": 0.9,
+   "g30": {
+    "err": 0.0361,
+    "bone": "foot.r",
+    "frame": 27,
+    "t": 0.45,
+    "len": 0.9,
+    "max_keys": 28,
+    "frames": 55,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0013,
+    "bone": "toes.r",
+    "frame": 8,
+    "t": 0.133,
+    "len": 0.9,
+    "max_keys": 55,
+    "frames": 55,
+    "bones": 52
+   }
+  },
+  "Walk": {
+   "len_bl": 1.5,
+   "g30": {
+    "err": 0.0042,
+    "bone": "toes.l",
+    "frame": 2,
+    "t": 0.033,
+    "len": 1.5,
+    "max_keys": 45,
+    "frames": 91,
+    "bones": 52
+   },
+   "g60": {
+    "err": 0.0026,
+    "bone": "hand.r",
+    "frame": 24,
+    "t": 0.4,
+    "len": 1.5,
+    "max_keys": 85,
+    "frames": 91,
+    "bones": 52
+   }
+  }
+ },
+ "x5_clips": {
+  "Behead": {
+   "len_bl": 3.2,
+   "g30": {
+    "err": 0.0935,
+    "bone": "pinky_3.l",
+    "frame": 73,
+    "t": 1.217,
+    "len": 3.2,
+    "max_keys": 91,
+    "frames": 193,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0034,
+    "bone": "index_2.r",
+    "frame": 31,
+    "t": 0.517,
+    "len": 3.2,
+    "max_keys": 171,
+    "frames": 193,
+    "bones": 81
+   }
+  },
+  "Death": {
+   "len_bl": 2.7,
+   "g30": {
+    "err": 0.1011,
+    "bone": "pinky_2.l",
+    "frame": 1,
+    "t": 0.017,
+    "len": 2.7,
+    "max_keys": 81,
+    "frames": 163,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0078,
+    "bone": "index_3.l",
+    "frame": 69,
+    "t": 1.15,
+    "len": 2.7,
+    "max_keys": 153,
+    "frames": 163,
+    "bones": 81
+   }
+  },
+  "Hit": {
+   "len_bl": 0.6,
+   "g30": {
+    "err": 0.0193,
+    "bone": "head",
+    "frame": 1,
+    "t": 0.017,
+    "len": 0.6,
+    "max_keys": 19,
+    "frames": 37,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0018,
+    "bone": "pinky_2.l",
+    "frame": 22,
+    "t": 0.367,
+    "len": 0.6,
+    "max_keys": 36,
+    "frames": 37,
+    "bones": 81
+   }
+  },
+  "Idle": {
+   "len_bl": 3.6,
+   "g30": {
+    "err": 0.0053,
+    "bone": "pinky_2.l",
+    "frame": 138,
+    "t": 2.3,
+    "len": 3.6,
+    "max_keys": 91,
+    "frames": 217,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "pinky_1.l",
+    "frame": 190,
+    "t": 3.167,
+    "len": 3.6,
+    "max_keys": 124,
+    "frames": 217,
+    "bones": 81
+   }
+  },
+  "Run": {
+   "len_bl": 0.8333,
+   "g30": {
+    "err": 0.0111,
+    "bone": "foot.r",
+    "frame": 25,
+    "t": 0.417,
+    "len": 0.8333,
+    "max_keys": 26,
+    "frames": 51,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0023,
+    "bone": "index_2.r",
+    "frame": 37,
+    "t": 0.617,
+    "len": 0.8333,
+    "max_keys": 51,
+    "frames": 51,
+    "bones": 81
+   }
+  },
+  "Sweep": {
+   "len_bl": 2.8,
+   "g30": {
+    "err": 0.0336,
+    "bone": "upperarm_tw.l",
+    "frame": 131,
+    "t": 2.183,
+    "len": 2.8,
+    "max_keys": 85,
+    "frames": 169,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0039,
+    "bone": "pinky_2.l",
+    "frame": 59,
+    "t": 0.983,
+    "len": 2.8,
+    "max_keys": 158,
+    "frames": 169,
+    "bones": 81
+   }
+  },
+  "Walk": {
+   "len_bl": 1.4,
+   "g30": {
+    "err": 0.0034,
+    "bone": "toes.r",
+    "frame": 11,
+    "t": 0.183,
+    "len": 1.4,
+    "max_keys": 43,
+    "frames": 85,
+    "bones": 81
+   },
+   "g60": {
+    "err": 0.0035,
+    "bone": "pinky_1.l",
+    "frame": 22,
+    "t": 0.367,
+    "len": 1.4,
+    "max_keys": 83,
+    "frames": 85,
+    "bones": 81
+   }
+  }
+ }
+}
