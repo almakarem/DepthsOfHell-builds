@@ -62,3 +62,18 @@ Fixed:
 ## Round 5: tour_z14.mp4 (game 79d4c190), after round 4 (narrow FAIL: the twist wall)
 - The shifting wall now rumbles first (0.9 s), and a red seam glows across the corridor with a red glare. It grinds up over 1.8 s with dust and small shakes, then the glow fades.
 - The tour holds the camera on it, at about 0:30–0:34. tour_z14_twist_strip.jpg shows 2 frames per second of 0:28–0:40.
+
+## Final: PASSED (Fable round 5). Showcase: showcase/talitha_floor_showcase.mp4 (game 603dcd8d)
+A 2-minute tour of every part of her floor, in order:
+1. the start;
+2. sneaking and her push;
+3. the lit niche;
+4. Hell grinding a wall shut;
+5. hands from the walls;
+6. fainting and waking;
+7. Ser Gideon;
+8. the handprint and ribbon;
+9. the Merchant's wings;
+10. the hand-back to Ajvar.
+
+Fixed after the check: she now shows in full through the dialogues (an i-frame blink had left only her outline).
