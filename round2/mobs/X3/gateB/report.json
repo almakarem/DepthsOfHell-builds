@@ -9,8 +9,8 @@
   "cage_depth_max": 0.0,
   "chain_hit_frames": [],
   "chain_depth_max": 0.0,
-  "floor_cage_min": 0.1404,
-  "floor_chain_min": -0.0809,
+  "floor_cage_min": 0.1429,
+  "floor_chain_min": -0.0742,
   "speed_spikes": [
    [
     "eye",
@@ -30,8 +30,8 @@
   ],
   "frozen_windows": [],
   "frozen_count": 0,
-  "loop_seam_deg": 0.16,
-  "chains_move_deg": 9.5
+  "loop_seam_deg": 0.17,
+  "chains_move_deg": 9.7
  },
  "Drift": {
   "frames": 120,
@@ -43,12 +43,12 @@
   "cage_depth_max": 0.0,
   "chain_hit_frames": [],
   "chain_depth_max": 0.0,
-  "floor_cage_min": 0.1225,
-  "floor_chain_min": -0.1091,
+  "floor_cage_min": 0.1267,
+  "floor_chain_min": -0.037,
   "speed_spikes": [],
   "frozen_windows": [],
   "frozen_count": 0,
-  "loop_seam_deg": 1.27,
+  "loop_seam_deg": 1.05,
   "chains_move_deg": 37.8
  },
  "Edict": {
@@ -61,8 +61,8 @@
   "cage_depth_max": 0.0,
   "chain_hit_frames": [],
   "chain_depth_max": 0.0,
-  "floor_cage_min": 0.0783,
-  "floor_chain_min": -0.0754,
+  "floor_cage_min": 0.1115,
+  "floor_chain_min": -0.1318,
   "speed_spikes": [
    [
     "lid_l",
@@ -78,7 +78,7 @@
   "frozen_windows": [],
   "frozen_count": 0,
   "loop_seam_deg": null,
-  "chains_move_deg": 269.1
+  "chains_move_deg": 253.6
  },
  "Stare": {
   "frames": 94,
@@ -90,8 +90,8 @@
   "cage_depth_max": 0.0,
   "chain_hit_frames": [],
   "chain_depth_max": 0.0,
-  "floor_cage_min": 0.112,
-  "floor_chain_min": -0.1135,
+  "floor_cage_min": 0.137,
+  "floor_chain_min": -0.0394,
   "speed_spikes": [
    [
     "hips",
@@ -127,7 +127,7 @@
   "frozen_windows": [],
   "frozen_count": 0,
   "loop_seam_deg": null,
-  "chains_move_deg": 264.0
+  "chains_move_deg": 270.1
  },
  "Hit": {
   "frames": 52,
@@ -139,44 +139,44 @@
   "cage_depth_max": 0.0,
   "chain_hit_frames": [],
   "chain_depth_max": 0.0,
-  "floor_cage_min": 0.1585,
-  "floor_chain_min": -0.0461,
+  "floor_cage_min": 0.1666,
+  "floor_chain_min": -0.044,
   "speed_spikes": [
    [
     "hips",
     2,
-    6.4
+    6.08
    ],
    [
     "chest",
     2,
-    6.82
+    6.7
    ],
    [
     "head",
     2,
-    7.08
+    6.95
    ],
    [
     "eye",
     1,
-    9.9
+    9.81
    ],
    [
     "lid_l",
     1,
-    20.93
+    20.92
    ],
    [
     "lid_u",
     1,
-    17.0
+    16.98
    ]
   ],
   "frozen_windows": [],
   "frozen_count": 0,
   "loop_seam_deg": null,
-  "chains_move_deg": 263.4
+  "chains_move_deg": 278.4
  },
  "Death": {
   "frames": 181,
@@ -187,18 +187,16 @@
   "cage_hit_frames": [],
   "cage_depth_max": 0.0,
   "chain_hit_frames": [
-   71,
-   72,
-   73
+   84
   ],
-  "chain_depth_max": 0.0084,
-  "floor_cage_min": 0.0003,
-  "floor_chain_min": 0.0037,
+  "chain_depth_max": 0.0041,
+  "floor_cage_min": 0.0026,
+  "floor_chain_min": -0.0042,
   "speed_spikes": [
    [
     "hips",
     3,
-    3.47
+    3.48
    ],
    [
     "chest",
@@ -229,6 +227,6 @@
   "frozen_windows": [],
   "frozen_count": 0,
   "loop_seam_deg": null,
-  "chains_move_deg": 272.1
+  "chains_move_deg": 266.0
  }
 }

@@ -29,7 +29,7 @@ Wiring: `tools/mob_tripo/entries/x3.json` plus the watcher `tripo` sub-entry in 
 
 Notes:
 - The armature is named `Rig_Medium`, so `CharacterModel.setup` gives it an AnimationPlayer like any Tripo mob.
-  **No game-code change.**
+  No game-code change is needed for the rig (one guard in watcher.gd: see In game).
 - The chains are `chain_*`, not `spring_*`, so the game adds no springs. All chain lag, overshoot, gravity and floor
   contact is baked from a verlet sim: 4 substeps, collision with the cage sphere, a carry of 0.65 and bend limits.
 - The lids are weighted from the measured rim profile by azimuth, with a falloff by angle from the rims. The ball band
@@ -63,14 +63,15 @@ ball to a 5-degree look that follows the cage.
 
 | Clip | Cage hit frames | Chain hit frames | Frozen windows | Loop seam | Chains move |
 |---|---|---|---|---|---|
-| Idle | 0 | 0 | 0 | 0.16° | 9.5° |
-| Drift | 0 | 0 | 0 | 1.27° | 37.8° |
-| Edict | 0 | 0 | 0 | - | 269° |
-| Stare | 0 | 0 | 0 | - | 264° |
-| Hit | 0 | 0 | 0 | - | 263° |
-| Death | 0 | 3 (f71-73, 8 mm) | 0 | - | 272° |
+| Idle | 0 | 0 | 0 | 0.17° | 9.7° |
+| Drift | 0 | 0 | 0 | 1.05° | 37.8° |
+| Edict | 0 | 0 | 0 | - | 254° |
+| Stare | 0 | 0 | 0 | - | 270° |
+| Hit | 0 | 0 | 0 | - | 278° |
+| Death | 0 | 1 (f84, 4 mm) | 0 | - | 266° |
 
-Death on the floor: the cage's lowest point is 0.3 mm above the floor and the chains' lowest point is 3.7 mm above it.
+Death on the floor: the cage's lowest point is 2.6 mm above the floor. The chain wire's lowest point is 4 mm below
+it, inside the link's half thickness.
 
 Speed spikes appear only at intended snaps: the Idle blink, the Edict widen, the Stare release (f45), the Hit jolt
 (f1-2) and the Death flinch.
@@ -90,9 +91,28 @@ passes the bar at the game camera. Its flags and what I did:
    eye close-up.
 3. A pale, faceted skin slab above a shut eye, seen from straight above (g0). **Accepted minor**: it shows only in a
    top close-up. The game camera sees the front.
-4. A chain link 8 mm into a bar for 3 frames of the Death landing. **Accepted minor** (it was 2.3 cm before the
+4. A chain link in a bar during the Death landing. **Accepted minor**: now 4 mm on 1 frame (it was 2.3 cm before the
    collision sphere was widened).
 5. The Death bounce is small. Accepted: a heavy cage.
 
-## In game
-See `ingame/` and the worker report.
+## In game (`ingame/`)
+The first Godot holds found three faults. All are fixed:
+- The clips were stamped at 24 fps, because the Blender scene was left at 24 fps while the keys were per 60 fps
+  frame. They played 2.5x slow (Idle 10 s). `clips_x3.py` now sets the scene to 60 fps, and gate B was rerun with the
+  same numbers. The mob_models test checks that Idle is 4 s and Hit is under 1 s.
+- The classic `Watcher` class held its own pale eyeball up over the model (`_build_eye`, 2.75 m up). That sat over
+  the X3 cage as a second eye.
+  **Game-code change (one guard):** `scripts/enemies/watcher.gd` `_ready()` builds that eye only when the body is not
+  the Tripo one (`custom_look.tripo`). The classic look keeps it. Test: "the X3 Watcher is its own eye".
+
+- At the 38-degree game camera, the eye showed low on the ball, and the caged sphere did not read as an eye. The
+  base pose tipped the front down (+8, the eye +5). It now tips it **up**: hips -12, the eye -6
+  (`closeups/base_pitch_game_camera.jpg`). Gate B was rerun: table above.
+
+Takes: five watchers held in Idle, Edict, Stare, Hit and Death, at zoom 12 and 8, Mob look New. The shot mode turns
+off physics, so they sit on the floor and not at float height.
+
+In-game takes, Mob look New, key light 0.4: `ingame/watcher_z8.jpg`, `watcher_z12.jpg` and `watcher_z8_crop2x.jpg`.
+Left to right: Idle, Edict (eye wide), Stare, Hit (eye squeezed shut), Death (half-lidded, rolled).
+
+`x3_clips.glb.import` is tracked with `animation/fps=60`. Godot's default of 30 would resample the 60 fps keys.
