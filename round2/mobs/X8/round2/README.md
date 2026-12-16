@@ -76,3 +76,37 @@ The sheets are in `gateB/` (clip_*, attacks, death_every3, death_side, gateb.jso
 - **`ingame/ingame_z8_crop2x.jpg`:** the same take at zoom 8, cropped and scaled 2x.
   - In game, Grasp at 0.42 reads as the pitched-over lunge, apart from Idle and Drift.
   - The Death heap shows no holes.
+
+## Sink check (coordinator, after the round-2 pass): Blender only
+Branch commit `8d574b68`. Sheets: `sink/sink_Death_game_every3.jpg` (f85-f169) and `sink/sink_Rise_game_every3.jpg` (f1-f61). They are rendered at the game camera (ortho, game pitch, about game zoom) with an opaque floor at z 0. Every frame's numbers are in `sink/sink.json`.
+
+**First run, on the round-2 build.** The checks gave:
+- **(a)** passed.
+- **(b)** failed. Below the floor, the arms reached up to 52 cm outside the puddle's opening (60 cm at the start of Rise), and the flared column reached up to 20 cm outside.
+- **(c)** passed.
+
+The fix:
+- `x8_common.column_solve`: once the body sinks, the sludge chain feet gather in toward the axis (to 10 % of their radius over 0.5 m of drop). The heap bulge is switched off while it is drawn down.
+- `clips_x8.py`: the Death sink (from 1.5 s) and the Rise start are upright, with both hands reaching up over the bowed head and elbows bent in, the right hand higher. Before, one arm was flung out and the body leaned.
+- Hit and the rest of the clips are unchanged.
+
+**Results on the fixed build:**
+- **(a) Column height above the floor:**
+  - Death: the highest column vertex is 0.42 m, at f85 before the sink, while the body still stands in its puddle. It drops below the puddle top (z 0.107) at f95 and below the floor from f98 on.
+  - Rise: the column is below the floor until f38 and comes back above it from f39.
+- **(b) Below-floor footprint:**
+  - Rise: 0 vertices outside the opening, on every frame.
+  - Death: below-floor vertices outside the opening's radius occur on 76 frames (f94-f169). The worst is 5.5 cm (column, f109-f111), and up to 89 vertices on a frame (arms and column, about 5 cm).
+  - All of them are inside the puddle's outer rim (rim radius 0.46-0.56 m, opening 0.33-0.46 m), so they sit under the puddle itself, never under bare floor next to it. 0 vertices are outside the rim, on all frames of both clips.
+- **(c) Game camera:**
+  - No stretched column shows above the floor on any frame.
+  - Death: the column shows above the puddle only on f85-f92, which is the normal skirt of a still-standing body. The body is fully under the floor from f125.
+  - Rise: the column shows only from f42, once the body has risen.
+  - Red pixels on the sink sheets: Death 0. Rise has 1 pixel, at f31.
+
+**Gate B on the new clips (`gateB/`, `closeups/`):**
+- 0 cap fails, 0 spikes and 0 snaps in every clip.
+- Hand to head, which was 0.1 cm with the arms over the head before the head was bowed:
+  - Death: 1.6 cm.
+  - Rise: 1.4 cm.
+- Death red at the game camera: 7 px over all renders, worst frame 0.004 %.
