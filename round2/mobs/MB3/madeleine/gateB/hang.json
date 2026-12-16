@@ -56,22 +56,21 @@
  "Collapse": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.118,
+   "min_end": 0.128,
    "inside": [],
-   "worst_frame": 12,
-   "end_low_z": -1.294,
+   "worst_frame": 4,
+   "end_low_z": -1.352,
    "n_inside": 0
   },
   "rosary": {
    "min_chain": 0.0,
-   "min_end": -0.032,
+   "min_end": -0.029,
    "inside": [
-    10,
     12
    ],
    "worst_frame": 12,
-   "end_low_z": -0.511,
-   "n_inside": 2
+   "end_low_z": -0.603,
+   "n_inside": 1
   }
  },
  "Crash": {
@@ -80,7 +79,7 @@
    "min_end": 0.117,
    "inside": [],
    "worst_frame": 0,
-   "end_low_z": -1.185,
+   "end_low_z": -1.201,
    "n_inside": 0
   },
   "rosary": {
@@ -88,14 +87,14 @@
    "min_end": 0.135,
    "inside": [],
    "worst_frame": 0,
-   "end_low_z": -0.484,
+   "end_low_z": -0.5,
    "n_inside": 0
   }
  },
  "Hymn_Sing": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.083,
+   "min_end": 0.088,
    "inside": [],
    "worst_frame": 6,
    "end_low_z": -0.254,
@@ -133,26 +132,26 @@
    "min_chain": 1.0,
    "min_end": 0.26,
    "inside": [],
-   "worst_frame": 36,
-   "end_low_z": -0.773,
+   "worst_frame": 46,
+   "end_low_z": -0.774,
    "n_inside": 0
   },
   "rosary": {
    "min_chain": 1.0,
    "min_end": 0.032,
    "inside": [],
-   "worst_frame": 30,
-   "end_low_z": 0.634,
+   "worst_frame": 26,
+   "end_low_z": 0.648,
    "n_inside": 0
   }
  },
  "Lie_Death": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.855,
+   "min_end": 0.844,
    "inside": [],
    "worst_frame": 8,
-   "end_low_z": -1.22,
+   "end_low_z": -1.219,
    "n_inside": 0
   },
   "rosary": {
@@ -160,17 +159,17 @@
    "min_end": 0.582,
    "inside": [],
    "worst_frame": 0,
-   "end_low_z": -0.598,
+   "end_low_z": -0.614,
    "n_inside": 0
   }
  },
  "Lie_Floor": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.958,
+   "min_end": 0.946,
    "inside": [],
-   "worst_frame": 90,
-   "end_low_z": -1.197,
+   "worst_frame": 0,
+   "end_low_z": -1.213,
    "n_inside": 0
   },
   "rosary": {
@@ -178,7 +177,7 @@
    "min_end": 0.582,
    "inside": [],
    "worst_frame": 90,
-   "end_low_z": -0.496,
+   "end_low_z": -0.512,
    "n_inside": 0
   }
  },
@@ -239,9 +238,9 @@
  "Nun_Reel": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.078,
+   "min_end": 0.073,
    "inside": [],
-   "worst_frame": 18,
+   "worst_frame": 22,
    "end_low_z": -0.254,
    "n_inside": 0
   },
@@ -250,32 +249,32 @@
    "min_end": 0.079,
    "inside": [],
    "worst_frame": 0,
-   "end_low_z": 0.547,
+   "end_low_z": 0.588,
    "n_inside": 0
   }
  },
  "Pray": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.153,
+   "min_end": 0.139,
    "inside": [],
-   "worst_frame": 32,
-   "end_low_z": -0.26,
+   "worst_frame": 58,
+   "end_low_z": -0.256,
    "n_inside": 0
   },
   "rosary": {
    "min_chain": 1.0,
-   "min_end": 0.091,
+   "min_end": 0.079,
    "inside": [],
-   "worst_frame": 28,
-   "end_low_z": 1.146,
+   "worst_frame": 58,
+   "end_low_z": 1.16,
    "n_inside": 0
   }
  },
  "Rosary_Cast": {
   "censer": {
    "min_chain": 1.0,
-   "min_end": 0.07,
+   "min_end": 0.071,
    "inside": [],
    "worst_frame": 14,
    "end_low_z": -0.286,
@@ -286,28 +285,31 @@
    "min_end": 0.079,
    "inside": [],
    "worst_frame": 0,
-   "end_low_z": 0.57,
+   "end_low_z": 0.568,
    "n_inside": 0
   }
  },
  "Wake_Kneel": {
   "censer": {
-   "min_chain": 1.0,
-   "min_end": 0.275,
-   "inside": [],
-   "worst_frame": 66,
-   "end_low_z": -1.282,
-   "n_inside": 0
+   "min_chain": 0.0,
+   "min_end": 0.254,
+   "inside": [
+    42
+   ],
+   "worst_frame": 60,
+   "end_low_z": -1.29,
+   "n_inside": 1
   },
   "rosary": {
    "min_chain": 0.0,
-   "min_end": 0.046,
+   "min_end": 0.035,
    "inside": [
+    32,
     34
    ],
    "worst_frame": 68,
-   "end_low_z": -0.483,
-   "n_inside": 1
+   "end_low_z": -0.555,
+   "n_inside": 2
   }
  }
 }
