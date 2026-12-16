@@ -50,8 +50,8 @@ chop and sweep). The elbows follow §18.
 | Run | 0.84 | | 1.777 m/s ground speed |
 | Hit | 0.6 | | Recoil: chest thrown back, head whipped back, fists pulled in with the haft upright against him |
 | Death | 2.7 | | See below |
-| Behead | 3.2 | 1.344 (0.42) | windup 1.45, so it plays at 0.93. Heaved up his right side, a held top, down onto his centre line |
-| Sweep | 2.8 | 1.176 (0.42) | windup 1.3, so it plays at 0.90. Wound back right, a flat waist-high swing across his front, carried past his left, brought up, back to ready |
+| Behead | 3.2 | 1.344 (0.42) | windup 1.45, so it plays at 0.93. The axe heaved up and back over his RIGHT shoulder (chest turned right, head turned back to the front, both fists high on his right, the axe head above his head), down over his right side onto his centre line, a 0.35 s impact hold, then recovery |
+| Sweep | 2.8 | 1.176 (0.42) | windup 1.3, so it plays at 0.90. Wound back right, a flat waist-high swing across his front, carried out past his LEFT hip at waist height (hips and chest turned 73 deg after it; the blade stays at least 1.3 rig units, 1.0 m in game, from his legs), brought up, back to ready |
 
 Death:
 - He reels back, buckles, pitches forward over planted feet and lies face down.
@@ -59,11 +59,11 @@ Death:
 - The axe does not drop from the hand. The mob path (`MobModels.own_clips`) keeps no position tracks except hips and
   root, so a slot keyed off the hand never leaves it in game (Godot probe: 2.7 m off).
 
-## Gates (final bake, see gateB/gates_final.txt)
+## Gates (final bake e1, coordinator round; see gateB/gates_final.txt)
 Every clip, every frame:
 - 0 past cap, 0 §18 roll fails, 0 roll flips, 0 §19 wrist > 40.
 - Prop gate: 0 crossings and 0 frames under the floor, every clip.
-- Hand snaps > 15 deg/frame only inside the blows (Behead 2, Sweep 3) and Death 1 (frame 2).
+- Hand snaps > 15 deg/frame only inside the blows (Behead 1, Sweep 3) and Death 1 (frame 2).
 - Foot slide 0 in the one-shots. Walk and Run show the treadmill plant speed (1.2 / 4.0-4.5 cm/f), which matches the
   ground speeds.
 
@@ -89,3 +89,13 @@ Accepted minors:
 - Sweep's follow-through carries the blade low over his shins (0 crossings).
 - A small dark hem/strap curl behind the right calf.
 - Gate A shoulder creases at extreme raises.
+
+## Coordinator round (2026-12-16)
+1. Behead windup: up and back over his right shoulder; his face is clear in front, front-left (fleft), front-right
+   (fright) and game views (closeups/cl_hands.jpg f45/f60, gateB/overview_Behead.jpg in the four views).
+2. Sweep follow-through: out past his left hip at waist height (cl_hands f100, overview_Sweep.jpg).
+3. Behead impact hold cut to 0.35 s (1.344-1.69 s), then up out of the bite; blow time unchanged (1.344 s of 3.2).
+4. Death axe: left in his fist. DroppedProps only acts on a slot the clip has moved off the hand (LET_GO 0.1-0.25
+   slot units), and the mob path strips every slot position track (MobModels.own_clips); a rotation-only slot cannot
+   take the axe to the floor. Using it would need own_clips to keep handslot position tracks, which this round
+   must not change. The axe lies flat on the floor beside him, in his outflung right fist.
