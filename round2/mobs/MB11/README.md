@@ -64,3 +64,14 @@ The knee 100 sweep (x15, a shard at the hock) and elbow 140 (x10, the feathers c
 ## Manager notes
 - harpy.gd plays Idle both aloft and on the ground. The entry maps Idle to own/Hover (wings beating, legs hanging), so on the ground for her 1.5 s she hovers just above the floor. own/Idle (perched) is in the clips file if harpy.gd ever plays a ground idle.
 - Running_B and Jump_Start map to own/Fly.
+- The shipped body has no stock Rig_Medium clips (FEAT `strip_actions`): 0 animations in the glb, and 0 "couldn't resolve track" lines in the test log.
+- Subdivision is set per FEAT (`subdiv_extra`, env MB11_SUBDIV) to keep her under 20k tris.
+- tests/run_tests.gd `_test_mob_models`: the Blender harpy checks (its own model, scale, "Flap" beats then lies still) now run under Mob look Classic. Under New she wears MB11 with `"flap": null`, which by design has no Flap node. Without this change those 4 checks fail (commit 7ea412ac).
+
+## In game (ingame/)
+Main shot mode with Mob look New:
+- look_idle_z12/z8 and look_attack_z12/z8 (guardian_look, --mobs=harpy --solo)
+- fight_dive_z12 and fight_rake_z8 (second_circle --mob=harpy --floor=6). Both are 8-frame sheets of the 24-frame takes, plus a crop of the dive's opening.
+
+She wears MB11 at 1.75 m with no tint. The idle hovers with her wings up. The dive cocks her wings up, stoops, and lands her on the target. The rake reads as a short downward claw at the player's side, but at z8 she is mostly behind the player model (game spacing, not the clip).
+- Not self-lit: mb11_tripo.glb has one material (mob_mb11) with no emissiveFactor, no emissiveTexture and no KHR_materials_emissive_strength (no extensionsUsed). mb11_clips.glb has no materials.
