@@ -46,3 +46,40 @@ Maul at its blow (0.42 = 0.75 s) z12/z8 and side z8, Hit z12, Death (end) z12, b
 crops_sheet1/2.jpg are 2-3x crops of the same frames.
 Checked by eye at z12 and z8: no see-through (well under 1 %), no arm tears or seam openings in the raised Maul arm or
 the Belly heave, body textured (not white), no glow. No fixes were needed.
+
+## Round 2 clips (review: "Belly reads as Idle at the game camera"; branch tripo-mobs-x4 ae0a9d23)
+`tools/character_fit/gmoves_x4.py`, blow times kept at 0.42 of each clip (Belly 0.9 of 2.15 s, Maul 0.75 of 1.8 s), all
+inside his caps (shoulder raise 90 / out 75 / back 30: the build refuses any key past them).
+- **Belly**: rocks back and gathers (arms up and out); lurches forward with a heavy step of the left foot (lifted mid-way),
+  hips riding forward, belly thrust out; at 0.42 his weight drops onto the belly (hips 0.48 of the leg down, trunk pitched
+  34 deg, head down, arms flung out wide), the belly bounces, then he heaves back up with his hands on his knees and draws
+  the foot back. Arms swing back only as far as the shoulder_back cap (30) allows with the trunk pitched over.
+- **Maul**: both arms raised to the shoulder cap with the elbows bent so the clawed hands are at the top of his head, the
+  trunk arched back from the hips (hip_pitch -12, so the hands sit higher without passing the cap); then hammered down
+  and across to his left in 4 frames: right hand across his front low, left arm flung out, trunk folded 38 deg, tilted and
+  twisted 38 deg; the follow-through low by his left knee. True overhead is past his proven 90 deg raise (the fused
+  armpit seam opens), so "high" is head height.
+- **Run**: pitched forward 22 deg, a deep bounce (bob 0.045, drop 0.09), the head down, bent arms pumped fore and aft.
+- Idle, Walk, Hit, Death unchanged.
+
+Gate B (gateB/round2/gate_b_summary.txt, every frame): every clip 0 past cap, 0 roll fails, 0 flips, 0 wrist over 40.
+Hand snaps over 15 deg/frame only in the strikes (Maul 12, Hit 1). Foot slide 0 in Idle/Hit/Belly/Maul (the Belly
+step lands lifted, no slide); Walk 0.8 and Run 4.9 cm/frame are the in-place ground speed; Death 4.3 at the landing.
+Elbow max: Maul 117 (cap 125). Sheets: gateB/round2/mob_x4_{Belly,Maul,Run,Walk}.jpg (front, side, game views).
+
+Silhouettes at the game camera (silhouettes/): `blender_idle_belly042_maul042_walk_run.jpg` (tools/mob_tripo/x4/sil.py:
+ortho, pitched 38 deg as iso_camera.gd) and the same three poses in game, three gluttons side by side
+(`ingame_z12_...`, `ingame_z8_...`). Belly 0.42 is low and wide with the head down; Maul 0.42 is lopsided (one arm
+flung out, one across). Both differ from Idle and from each other.
+
+Godot (one glock hold, 5 take launches of several gluttons each): import, tests (ALL TESTS PASSED, 284 ok), probe and
+takes: SCRIPT ERROR 0, Parse Error 0, "couldn't resolve track" 0. Probe vs Blender (worst per clip, rig units): Idle 0.001,
+Belly 0.002, Hit 0.004, Death 0.007, Walk 0.003, Run 0.036 (foot), Maul 0.115 (left hand, exactly at the 0.75 s blow;
+0.011 at 0.65 s). The Maul error is in the 4-frame smash: the clips glb imports at Godot's default animation/fps=30,
+so the game interpolates the 60 fps keys at half rate. Mob clip .import files are not tracked; a 60 fps import
+would remove it (manager's call).
+In-game round 2 (ingame/round2/): side by side at z12/z8, turned (Belly from his right, Maul from his left, Idle from
+behind), Walk/Run/Hit, and Idle beside the hero. In that last shot the dead glutton lies hidden behind a prop. The
+Death clip is unchanged, so ingame/glutton_death_z12.jpg from round 1 still stands.
+Accepted minors as before, plus: the Maul blow frame's forward fold is foreshortened from the game camera (the fold
+reads in the follow-through frames 0.46-0.6).
