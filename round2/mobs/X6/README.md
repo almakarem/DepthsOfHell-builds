@@ -50,3 +50,8 @@ sackcloth hood with a small floppy flap at the back - NOT a tall white pointed h
 ## Folders
 gateA/ (bone sweeps, b21), gateB/ (clip sheets: game 3/4 + side), closeups/, audit/ (mesh audit on body b21; its clip pose from k14), ingame/
 (game camera, Mob look New, zoom 12 and 8, hero hidden).
+
+## In game (ingame/, Mob look New, hero hidden: --solo --ahead=-1.5)
+row_z12_f42 / row_z8_f42: Idle, Scourge, Whip, Hit at 42 % (left to right). atk_z8 (28 %) and atk2_z8 (62 %): two Scourge
+(left: fist raised / over the shoulder), two Whip (right: wound back / swept across in front). death_z8: end of Death, two
+facings (cords lie on the floor). hood_z4: the dark sackcloth hood, front and side.
