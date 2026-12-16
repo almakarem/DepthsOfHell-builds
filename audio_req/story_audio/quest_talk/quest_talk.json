@@ -1,0 +1,1197 @@
+{
+ "_comment": "The conversation before each keeper step and Merchant quest (AMSA 2026-12-16). A keeper with a step to give opens with 'talk'; the player may pick each 'ask' option (more lore) any number of times, then 'accept' (opens the quest pop-up: title, objective, reward from story_systems.json, Accept / Not now) or 'decline'. 'chatter' = general talk from the keeper's 'Talk' option when nothing is due (one at random, not repeating the last). Speakers as in story.json.",
+ "keepers": {
+  "solomon": [
+   {
+    "talk": [
+     {
+      "speaker": "solomon",
+      "text": "You kill them and you never look at them. A Lurker, a Wretch, a Hound. Do you know how many kinds of damned there are?"
+     },
+     {
+      "speaker": "player",
+      "text": "Enough."
+     },
+     {
+      "speaker": "solomon",
+      "text": "There are exactly as many as there are sins, multiplied by every way a man can be sorry. I am cataloguing them. I need specimens."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Why catalogue the damned?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "I was given wisdom once. Wisdom is a hunger that never closes. Down here, the only thing left to know is them."
+       },
+       {
+        "speaker": "solomon",
+        "text": "If I can name every one, perhaps I can forget one. Just one. That would be a mercy."
+       }
+      ]
+     },
+     {
+      "label": "What do you need from me?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "Kill a hundred of a single kind. The same kind, over and over, until the pattern shows. Then come back and tell me what you saw."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Solomon's Catalogue",
+     "objective": "Slay 100 of one kind of the damned."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "solomon",
+      "text": "A hundred showed me the shape of them. The shape is not enough."
+     },
+     {
+      "speaker": "solomon",
+      "text": "When you kill one, does it look surprised? I need to know if they still expect anything."
+     }
+    ],
+    "ask": [
+     {
+      "label": "They don't look surprised.",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "No. Neither did I, when it was my turn. Two hundred and fifty, then. The numbers are beginning to mean something."
+       }
+      ]
+     },
+     {
+      "label": "What do the numbers mean?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "Every soul here is a sum. What it did, minus what it regretted. I am trying to find the remainder."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "The Remainder",
+     "objective": "Slay 250 of one kind of the damned."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "solomon",
+      "text": "Last night I woke and could not remember the name of a Wretch I studied for forty years."
+     },
+     {
+      "speaker": "player",
+      "text": "That sounds like a loss."
+     },
+     {
+      "speaker": "solomon",
+      "text": "It was the happiest hour I have had in a thousand years. Four hundred more. I think I am close."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Why do you want to forget?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "I asked God for wisdom and He gave it. He did not say it could never be put down. Every face I have ever read is still in here."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Close to Forgetting",
+     "objective": "Slay 400 of one kind of the damned."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "solomon",
+      "text": "I have started losing count. Not of them. Of me. Which day it is. Which book I was reading."
+     },
+     {
+      "speaker": "solomon",
+      "text": "Seven hundred. Count them for me; I can't any more."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Are you all right?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "For the first time since the Temple, I am not certain of something. You cannot imagine how light that feels."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Count Them For Me",
+     "objective": "Slay 700 of one kind of the damned."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "solomon",
+      "text": "One thousand. That is the number I asked for, in the dream at Gibeon. A thousand offerings for a single gift."
+     },
+     {
+      "speaker": "player",
+      "text": "And then?"
+     },
+     {
+      "speaker": "solomon",
+      "text": "And then I may forget them all. Every face. Even the ones I loved. Bring me the thousandth, and I will give you the seal I wore as a king."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Are you sure you want this?",
+      "lines": [
+       {
+        "speaker": "solomon",
+        "text": "No. That is how I know I am ready."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "The Thousandth Offering",
+     "objective": "Slay 1000 of one kind of the damned."
+    },
+    "accept": "A thousand, then.",
+    "decline": "Not now."
+   }
+  ],
+  "morgrim": [
+   {
+    "talk": [
+     {
+      "speaker": "morgrim",
+      "text": "That blade. Who sharpened it, a cow?"
+     },
+     {
+      "speaker": "player",
+      "text": "It works."
+     },
+     {
+      "speaker": "morgrim",
+      "text": "Works. A door 'works'. Bring it to +3 and show me, then we will talk about work."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What do you forge down here?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "Chains, mostly. Hell orders chains the way a tavern orders ale. I have not made a thing I liked in a thousand years."
+       }
+      ]
+     },
+     {
+      "label": "Why help me?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "Because you come back. Everyone else I forge for, I only see once."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Show Me",
+     "objective": "Raise any gear to +3 at the forge."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "morgrim",
+      "text": "+3 holds. Barely. To go further the steel needs iron that has been under strain."
+     },
+     {
+      "speaker": "morgrim",
+      "text": "The Second Circle hangs its sinners in chains that never rest. Bring me that iron, and take your gear to +6."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Why chain iron?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "Iron that has held a soul learns patience. It does not crack when you ask too much of it. Neither will your sword."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Iron That Held",
+     "objective": "Raise gear to +6 and bring chain iron from the Second Circle."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "morgrim",
+      "text": "You smell of rain. Good. The Third Circle's sleet freezes into glass if it falls on the dead long enough."
+     },
+     {
+      "speaker": "morgrim",
+      "text": "I need it to temper past +9. Nothing else cools fast enough."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Have you been down there?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "Once, to fetch a hammer someone threw. Never again. The rain talks."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Sleet Glass",
+     "objective": "Raise gear to +9 and bring sleet glass from the Third Circle."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "morgrim",
+      "text": "Gold that was never spent. The misers in the Fourth Circle hoard it until it forgets it was ever money."
+     },
+     {
+      "speaker": "player",
+      "text": "And that makes it good for steel?"
+     },
+     {
+      "speaker": "morgrim",
+      "text": "It makes it heavy with want. Fold it into a blade and the blade wants too. +12."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Is that safe?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "Nothing I make is safe. That is why it works."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Unspent Gold",
+     "objective": "Raise gear to +12 and bring miser's gold from the Fourth Circle."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "morgrim",
+      "text": "..."
+     },
+     {
+      "speaker": "morgrim",
+      "text": "+15. Nobody has ever brought me +15. If you do, I will forge you one thing. Mine. Not Hell's."
+     },
+     {
+      "speaker": "player",
+      "text": "Why now?"
+     }
+    ],
+    "ask": [
+     {
+      "label": "What will you make?",
+      "lines": [
+       {
+        "speaker": "morgrim",
+        "text": "I won't know until it is done. That is the point. Every other thing I have made, I knew before I lit the fire."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Forged From Every Circle",
+     "objective": "Raise gear to +15."
+    },
+    "accept": "Light the fire.",
+    "decline": "Not now."
+   }
+  ],
+  "kara": [
+   {
+    "talk": [
+     {
+      "speaker": "kara",
+      "text": "Twelfth. You look at me like you're trying to place me."
+     },
+     {
+      "speaker": "player",
+      "text": "Have we met?"
+     },
+     {
+      "speaker": "kara",
+      "text": "Once. A long time ago, at a door. Never mind. I need crystals, five hundred. I'm building something, and I don't take loans."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What are you building?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "A room. Somewhere in this Hall that's mine. Not a cell. Not a bank. Mine."
+       }
+      ]
+     },
+     {
+      "label": "What do I get?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "A better rate. I don't do charity either."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Kara's Room",
+     "objective": "Donate 500 crystals at the bank."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "kara",
+      "text": "When they locked me up, they took my comb. Bone, with a crack down the middle. Stupid thing to miss."
+     },
+     {
+      "speaker": "kara",
+      "text": "It went down to the Second Circle with the rest of what they took. Find it?"
+     }
+    ],
+    "ask": [
+     {
+      "label": "Who locked you up?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "The same ones who locked up everybody. I let someone through a door I was meant to hold. They made me sit in a cell longer than he was gone."
+       }
+      ]
+     },
+     {
+      "label": "Why the comb?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "My mother made it. I don't remember her face. I remember the comb."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "The Cracked Comb",
+     "objective": "Find Kara's comb in the Second Circle."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "kara",
+      "text": "There are cells like mine all over the circles. Somebody in one of them is still counting the bars."
+     },
+     {
+      "speaker": "kara",
+      "text": "Open one. Just one. I'll open a back room for you in return."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Why does it matter to you?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "Because nobody opened mine."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Count the Bars",
+     "objective": "Free a prisoner from a cell."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "kara",
+      "text": "Two thousand more."
+     },
+     {
+      "speaker": "player",
+      "text": "For what?"
+     },
+     {
+      "speaker": "kara",
+      "text": "Don't ask what for."
+     }
+    ],
+    "ask": [
+     {
+      "label": "I'm asking.",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "...A bed. A real one. And a window, painted on the wall. Laugh and I'll double it."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Don't Ask",
+     "objective": "Donate 2000 more crystals at the bank."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "kara",
+      "text": "There's one thing left. The key to my old cell. It never left Hell; keys down here don't."
+     },
+     {
+      "speaker": "kara",
+      "text": "Bring it to me. I want to lock that door from the outside, once."
+     }
+    ],
+    "ask": [
+     {
+      "label": "And then?",
+      "lines": [
+       {
+        "speaker": "kara",
+        "text": "And then, when you go again, Twelfth... take me with you."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "The Key to My Cell",
+     "objective": "Find the key to Kara's old cell."
+    },
+    "accept": "I'll find it.",
+    "decline": "Not now."
+   }
+  ],
+  "nyx": [
+   {
+    "talk": [
+     {
+      "speaker": "nyx",
+      "text": "Do you hear them? The grey ones, in the corners where nobody walks."
+     },
+     {
+      "speaker": "player",
+      "text": "I hear a lot of things down here."
+     },
+     {
+      "speaker": "nyx",
+      "text": "These are quieter. Souls nobody wept for. They fade if no one listens. Find one. Listen to it. Then tell me."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What happens when they fade?",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "Nothing. That is the worst of it. Not pain, not punishment. Just less of them, until there is none."
+       }
+      ]
+     },
+     {
+      "label": "Why do you weep for them?",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "Someone has to. It used to be my work, before. Now it is only my habit."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Someone Has to Listen",
+     "objective": "Find one unwept soul and hear its last memory."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "nyx",
+      "text": "The baker. I wept for him all night. I think he heard."
+     },
+     {
+      "speaker": "nyx",
+      "text": "Five more. Bring me their tokens, and I will weep for each of them, and give you a charm that brings you back once."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Does weeping help them?",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "It lets them go somewhere. I do not know where. Further than here."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Five Tokens",
+     "objective": "Hear five unwept souls."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "nyx",
+      "text": "There is a voice in the Third Circle I can't place. A child's. It doesn't sound dead."
+     },
+     {
+      "speaker": "player",
+      "text": "A child? Down here?"
+     },
+     {
+      "speaker": "nyx",
+      "text": "Ten souls, and keep your ears open in the rain. Tell me if you hear her."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What did the voice say?",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "Only one word. The same one, over and over. I won't say it. I think it was meant for you."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "A Voice in the Rain",
+     "objective": "Hear ten unwept souls."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "nyx",
+      "text": "Eighteen. My eyes are tired. I have wept more this year than in a century."
+     },
+     {
+      "speaker": "nyx",
+      "text": "Keep going. I would rather be tired than empty."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Rest, Nyx.",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "Banshees don't rest. We only get quieter."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Eighteen",
+     "objective": "Hear eighteen unwept souls."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "nyx",
+      "text": "Twenty-five. And then I want to tell you about the first soul I ever wept for."
+     },
+     {
+      "speaker": "player",
+      "text": "Who was it?"
+     },
+     {
+      "speaker": "nyx",
+      "text": "Bring me twenty-five first. Some things are only said once."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Is it hard to say?",
+      "lines": [
+       {
+        "speaker": "nyx",
+        "text": "It was easy to forget. That is why it's hard to say."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "The First Soul",
+     "objective": "Hear twenty-five unwept souls."
+    },
+    "accept": "Twenty-five.",
+    "decline": "Not now."
+   }
+  ],
+  "warden": [
+   {
+    "talk": [
+     {
+      "speaker": "warden",
+      "text": "You fight like a man who was taught by someone who hated him."
+     },
+     {
+      "speaker": "player",
+      "text": "I taught myself."
+     },
+     {
+      "speaker": "warden",
+      "text": "Then you hated yourself. Good. That can be used. Beat five Guardians and show me you can hold a door, not just break one."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What is the Pit?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "Where I put things that won't stay down. Win my trust and it opens to you."
+       }
+      ]
+     },
+     {
+      "label": "Who are you?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "The Warden. That is all the name I need. The other one I left at a door, years ago."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Hold a Door",
+     "objective": "Defeat five Guardians."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "warden",
+      "text": "Five. Fine. Guardians are guards. Princes are something else."
+     },
+     {
+      "speaker": "warden",
+      "text": "Two Princes, and the Pit opens wider. You'll want the room."
+     }
+    ],
+    "ask": [
+     {
+      "label": "You've fought Princes?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "I've buried one. Under a name that wasn't his."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Two Seats",
+     "objective": "Defeat two Princes."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "warden",
+      "text": "Anyone can win once. Win three rematches. Beat them when they know you're coming."
+     },
+     {
+      "speaker": "warden",
+      "text": "Do it, and I'll tell you where a certain sun-marked door can be found."
+     }
+    ],
+    "ask": [
+     {
+      "label": "A sun-marked door?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "A knight left it. He walks where he likes. I don't."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "When They Know",
+     "objective": "Win three rematches."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "warden",
+      "text": "Now bleed for it. Two cursed rematches, the altar's full fury."
+     },
+     {
+      "speaker": "player",
+      "text": "Why do you want me hurt?"
+     },
+     {
+      "speaker": "warden",
+      "text": "I don't. I want you able to take it. Those are different men."
+     }
+    ],
+    "ask": [
+     {
+      "label": "Did someone do this to you?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "Someone with a holy sword. He was gentle about it. That was worse."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "Bleed For It",
+     "objective": "Win two cursed rematches."
+    },
+    "accept": "I'll do it.",
+    "decline": "Not now."
+   },
+   {
+    "talk": [
+     {
+      "speaker": "warden",
+      "text": "You're ready. And then me."
+     },
+     {
+      "speaker": "player",
+      "text": "You want to fight me?"
+     },
+     {
+      "speaker": "warden",
+      "text": "I want to see what you are when nobody is watching. The Pit, Twelfth. You and I."
+     }
+    ],
+    "ask": [
+     {
+      "label": "What if I win?",
+      "lines": [
+       {
+        "speaker": "warden",
+        "text": "Then I'll tell you my name. The real one. You won't like it."
+       }
+      ]
+     }
+    ],
+    "popup": {
+     "title": "And Then Me",
+     "objective": "Defeat the Warden in the Pit."
+    },
+    "accept": "The Pit, then.",
+    "decline": "Not now."
+   }
+  ]
+ },
+ "merchant": {
+  "kitchen_coin": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "Ah, my favourite customer! My only customer, but still."
+    },
+    {
+     "speaker": "merchant",
+     "text": "I've lost something. A coin. Old, worn, worth nothing. It rolled under the Cook's stove, last time I delivered his knives."
+    },
+    {
+     "speaker": "player",
+     "text": "You want me to go into Behemoth's kitchen for a coin that's worth nothing?"
+    }
+   ],
+   "ask": [
+    {
+     "label": "Why does it matter?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "Sentiment. Terrible for business. It was the first coin I ever earned honestly. Which, down here, makes it a curiosity."
+      }
+     ]
+    },
+    {
+     "label": "What's in it for me?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "My gratitude, which is rarer than crystals. And a story, maybe, one day."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "A Worn Coin",
+    "objective": "Find the Merchant's worn coin in Behemoth's kitchen (floor 1-5)."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "sealed_letter": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "I need a courier. Someone who doesn't read other people's letters."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Carry this to a Guardian's door in the Second Circle and leave it there. Unopened. Can you do that?"
+    }
+   ],
+   "ask": [
+    {
+     "label": "Who is it for?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "For whoever opens that door one day. Not you. Not yet."
+      }
+     ]
+    },
+    {
+     "label": "What if I read it?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "Then I'll know. I always know. And you'll be a little worse off for it. Your choice."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "The Sealed Letter",
+    "objective": "Leave the Merchant's letter, unopened, at a Guardian's door in the Second Circle."
+   },
+   "accept": "I won't open it.",
+   "decline": "Not now."
+  },
+  "wooden_toy": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "Somewhere in the rain of the Third Circle there's a toy. Wooden. A little horse."
+    },
+    {
+     "speaker": "player",
+     "text": "A child's toy? Down here?"
+    },
+    {
+     "speaker": "merchant",
+     "text": "Things fall through. Little things. Bring it to me before the rain wears it smooth."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Whose is it?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "A girl's. Somebody carved it for her, badly, with too much love. ...I'm guessing. Merchants guess."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "A Little Horse",
+    "objective": "Find the wooden toy in the Third Circle."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "buy_debt": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "The Counting House keeps every soul's debt on paper. Paper can be bought."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Buy one back. Any soul. Four hundred crystals, and somebody down there stops owing."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Why would you pay for a stranger?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "I'm not paying. You are. I'm only telling you it can be done. The rest is between you and your pockets."
+      }
+     ]
+    },
+    {
+     "label": "Do you owe anyone?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "Everyone owes someone. My account is... complicated. Old. Family."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "Paid in Full",
+    "objective": "Buy back a soul's debt note in the Fourth Circle (400 crystals)."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "q5": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "There are wings in the Fifth Circle that fell from very high up."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Bring me one feather. Just one. For my collection."
+    }
+   ],
+   "ask": [
+    {
+     "label": "You collect feathers?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "I collect things I used to have. Ahem. Things I used to SELL. Stock. Inventory."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "A Fallen Feather",
+    "objective": "Bring a feather from a fallen wing in the Fifth Circle."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "q6": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "The Sixth Circle is all temper and no light. Take this candle stub."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Light it somewhere in the wrathful dark and leave it burning. Don't look back at it."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Why a candle?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "Somebody waiting at home used to keep one in the window. I thought the dark down there could use one."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "A Candle in the Dark",
+    "objective": "Light the candle stub in the Sixth Circle and leave it burning."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "q7": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "In the Seventh Circle they write down every broken promise. Whole libraries of them."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Find one. Any one. Bring it to me."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Why a broken promise?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "I made one, once. To someone I loved. I want to see if mine is in there."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "A Promise Broken",
+    "objective": "Find a written broken promise in the Seventh Circle."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "q8": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "Liars keep diaries. Did you know? They have to, to keep their stories straight."
+    },
+    {
+     "speaker": "merchant",
+     "text": "Bring me the last page of one, from the Eighth Circle. The last page is where they finally write the truth."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Are you a liar?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "I'm a merchant. It's a sort of cousin."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "The Last Page",
+    "objective": "Bring the last page of a liar's diary from the Eighth Circle."
+   },
+   "accept": "I'll do it.",
+   "decline": "Not now."
+  },
+  "q9": {
+   "talk": [
+    {
+     "speaker": "merchant",
+     "text": "The Ninth Circle. The bottom. The King's own floor."
+    },
+    {
+     "speaker": "merchant",
+     "text": "My last errand is the simplest one. Come back alive."
+    },
+    {
+     "speaker": "player",
+     "text": "That's not an errand."
+    }
+   ],
+   "ask": [
+    {
+     "label": "Why do you care?",
+     "lines": [
+      {
+       "speaker": "merchant",
+       "text": "...Bad for business, a dead customer. That's all. That's all it is."
+      }
+     ]
+    }
+   ],
+   "popup": {
+    "title": "Come Back Alive",
+    "objective": "Return from the Ninth Circle alive."
+   },
+   "accept": "I'll come back.",
+   "decline": "Not now."
+  }
+ },
+ "chatter": {
+  "solomon": [
+   "I read a soul's whole life once and could not find the moment it went wrong. I think there wasn't one. That frightens me more than the alternative.",
+   "Seven hundred wives, they wrote. It was not seven hundred. Historians cannot count, and I could not stop them.",
+   "If you find a book down there, bring it. Even a bad one. Especially a bad one. Bad books are honest about what people wanted."
+  ],
+  "morgrim": [
+   "Every chain in this Hall, I made. Every one. Don't touch them. They remember.",
+   "Hell doesn't want good steel. It wants steel that lasts. Those are different things.",
+   "Your gear's talking. It says you drop it when you die. Stop dying."
+  ],
+  "kara": [
+   "I counted the coins three times. They're all there. I'm told that makes me trustworthy. I think it makes me bored.",
+   "You look tired, Twelfth. Tired looks expensive on you.",
+   "Some doors you let people through. Some you don't. I've done both. I only regret one of them, and it isn't yours."
+  ],
+  "nyx": [
+   "Sit a moment. The Hall is quiet tonight. Quiet is rare.",
+   "The grey ones don't scream. That's how you know they've been forgotten.",
+   "I used to sing at deaths, up there. Now I only hum. Nobody here wants a song."
+  ],
+  "warden": [
+   "The Pit is quiet when you're gone. I don't like it quiet.",
+   "Light hurts you. I've seen you flinch at torches. Interesting.",
+   "Keep your guard higher on the left. Someone taught you badly, or taught you to lose."
+  ],
+  "merchant": [
+   "Business is slow. Business is always slow. You're my only customer, and you keep dying.",
+   "Did you eat? You never eat. Not that it's my business. Everything's my business. I'm a merchant.",
+   "That look on your face. Your... someone used to make that face. Never mind. Potions?"
+  ]
+ }
+}
