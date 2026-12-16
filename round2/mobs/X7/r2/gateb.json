@@ -1,0 +1,212 @@
+{
+ "Death": {
+  "frames": 145,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 7.3,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.003,
+  "skin_stretch_max": 4.65,
+  "skin_edges_over_2.2": 45,
+  "skin_worst_at": [
+   144,
+   [
+    0.251,
+    0.116,
+    1.596
+   ],
+   "head",
+   "chest"
+  ],
+  "wing_body_clear_at": 46,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 22.6,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.0016,
+  "wing_vs_chest_spine_hips_min_m": 0.2327
+ },
+ "Fly": {
+  "frames": 49,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 6.5,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.0564,
+  "skin_stretch_max": 3.43,
+  "skin_edges_over_2.2": 9,
+  "skin_worst_at": [
+   6,
+   [
+    -0.21,
+    0.164,
+    1.455
+   ],
+   "chest",
+   "chest"
+  ],
+  "wing_body_clear_at": 12,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 6.1,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.0029,
+  "wing_vs_chest_spine_hips_min_m": 0.2457
+ },
+ "Hit": {
+  "frames": 37,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 6.5,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.0502,
+  "skin_stretch_max": 4.26,
+  "skin_edges_over_2.2": 13,
+  "skin_worst_at": [
+   6,
+   [
+    -0.21,
+    0.164,
+    1.455
+   ],
+   "chest",
+   "chest"
+  ],
+  "wing_body_clear_at": 20,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 8.7,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.1083,
+  "wing_vs_chest_spine_hips_min_m": 0.1937
+ },
+ "Hover": {
+  "frames": 73,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 6.5,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.0124,
+  "skin_stretch_max": 2.24,
+  "skin_edges_over_2.2": 1,
+  "skin_worst_at": [
+   46,
+   [
+    0.62,
+    -0.011,
+    0.929
+   ],
+   "hand.l",
+   "wrist.l"
+  ],
+  "wing_body_clear_at": 16,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 3.1,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.0159,
+  "wing_vs_chest_spine_hips_min_m": 0.2482
+ },
+ "Light": {
+  "frames": 91,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 26.5,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.0217,
+  "skin_stretch_max": 7.28,
+  "skin_edges_over_2.2": 44,
+  "skin_worst_at": [
+   38,
+   [
+    -0.21,
+    0.164,
+    1.455
+   ],
+   "chest",
+   "chest"
+  ],
+  "wing_body_clear_at": 52,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 14.5,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.0114,
+  "wing_vs_chest_spine_hips_min_m": 0.2119
+ },
+ "Triple": {
+  "frames": 121,
+  "over_caps": {},
+  "roll_bad": 0,
+  "roll_bad_at": [],
+  "wrist_max": 21.1,
+  "wrist_cap": 35.0,
+  "spring_max_deg": 0.0,
+  "lowest_z": 0.0427,
+  "skin_stretch_max": 7.34,
+  "skin_edges_over_2.2": 174,
+  "skin_worst_at": [
+   51,
+   [
+    -0.21,
+    0.164,
+    1.455
+   ],
+   "chest",
+   "chest"
+  ],
+  "wing_body_clear_at": 45,
+  "longest_still_s": 0.0,
+  "wing_hand_bend_vs_rest_deg": 13.3,
+  "foot_slide": {
+   "l": {
+    "planted_frames": 0
+   },
+   "r": {
+    "planted_frames": 0
+   }
+  },
+  "wing_vs_head_neck_min_m": 0.0171,
+  "wing_vs_chest_spine_hips_min_m": 0.1843
+ }
+}
