@@ -42,7 +42,8 @@
 - `ingame/`: Godot roster takes of the shipped c13 clips (run 4). The c12 takes are in `ingame/old/`.
   - Command: `--scenario=roster --mobs=npc:talitha --own-scale=0.5319 --npc-anim=talitha_<clip> --zoom=12|8`.
   - All 25 clips at zoom 8 (death is the faint), plus idle, walk, talk_a and run at zoom 12.
-  - `hug_*`: staged with Ruth's shipped body (tripo-chars-ruth @ d2197fa6, own_scale 0.7234) playing her c-round ruth_hug, using the new roster flags `--mobs=npc:talitha,npc:ruth --own-scale=0.5319,0.7234 --npc-anim=talitha_hug,ruth_hug --npc-at=R:U,R:U --npc-yaw=D,D`. `hug_side28` (centres 0.28 m apart, side on to the camera) is the one that reads; side36 is too far apart, back/front hide her arms.
+  - `hug_pair22_z8`, `hug_pair22q_z8`: the c14 hug with Ruth's re-keyed ruth_hug (tripo-chars-ruth 7713b486, own_scale 0.7234). Talitha's root is 0.22 m in front of Ruth's, facing her, side on and three-quarter. Uses the new roster flags `--mobs=npc:talitha,npc:ruth --own-scale=0.5319,0.7234 --npc-anim=talitha_hug,ruth_hug --npc-at=R:U,R:U --npc-yaw=D,D`. The 3/4 take reads best: her arms round Ruth's waist, Ruth's round her shoulders.
+  - `hug_side28 / side36 / back / front`: the earlier c13 hug with Ruth's d2197fa6 hug, at wider spacings (side28 reads; side36 is too far apart).
   - `faint_mid / _left / _right`: the faint in three open spots (`--npc-at`), turned side on (`--npc-yaw=90`).
   - Each take has a full frame, a 2x crop around her, and a cropped mp4. The room is random per run; walk_z12, scared_z8 and cry_z8 were retaken moved to an open spot.
   - The first ~8 frames of each mp4 show her in the rest (T) pose: see Checks.
@@ -58,7 +59,7 @@
   - Kneel, Pickup and Getup slide ≤ 0.14 cm per frame.
 - **Godot:**
   - The import is clean.
-  - SCRIPT ERROR / Parse Error / "couldn't resolve track" = 0 over the import and all 34 run-4 take logs (plus the retakes).
+  - SCRIPT ERROR / Parse Error / "couldn't resolve track" = 0 over the import and all 34 run-4 take logs, the run-5 import and its 5 take logs.
   - The bone probe (tools/mob_tripo/npc_probe.gd plus npc_probe_blend.py) finds the Godot and Blender rests equal. Every clip sampled at 7 times: worst 1.5 cm / 2.4 degrees (run, between keys); all other clips under 0.5 cm / 1.9 degrees.
 - **Independent review:**
   - Flagged: shoulder "horns" when she bent forward. Cause: hips weight on her shoulder tops. Fixed in b21; gate A spine/chest bend stretch went from 29-35 to 2-5.
