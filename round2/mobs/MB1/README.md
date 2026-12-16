@@ -51,3 +51,13 @@ Self-review §13 a-g and one independent reviewer (fixed checklist, sheets only)
 - Run right-foot touchdown skids ~2 frames (4.4 cm/f dev); left clean.
 - Toe dips of 1-2 cm in one-shots (above).
 - Jumpchop is a short hop.
+
+## Game (tripo-mobs-mb1 merged with origin/tripo-mobs)
+- data/mob_models.json: "tripo" sub-entries for skel_minion, skel_warrior, skel_rogue, ossuary_swarm (look_setting
+  mob_look, own/ clips, per-mob held and attacks; jump_chop and lunge keep their clip through the dash).
+- Body glb: armature named Rig_Medium and no clips inside (RigClips gives it its player; own/ tracks resolve).
+  No emissive materials in any MB1 glb.
+- Tests `--only=guardian_tripo,mob_models,own_clips_only,third_circle_mobs`: ALL TESTS PASSED, 0 SCRIPT ERROR,
+  0 "couldn't resolve track". (tests/run_tests.gd: the unlisted-mob check now uses cultist.)
+- ingame/: guardian_look takes of minion, warrior, rogue, swarm (left to right), zoom 12, zoom 8, zoom 8 mid-attack,
+  zoom 8 from behind; 0 script errors and 0 unresolved tracks in each launch.
