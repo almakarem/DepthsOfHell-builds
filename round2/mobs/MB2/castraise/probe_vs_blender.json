@@ -1,0 +1,597 @@
+{
+ "CastLong": {
+  "length": 2.40000009536743,
+  "loop": false,
+  "worst_cm": 0.43,
+  "worst_at": [
+   "125",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.42,
+   "head": 0.42,
+   "hand.r": 0.43,
+   "hand.l": 0.42,
+   "handslot.r": 0.43,
+   "handslot.r+y": 0.43,
+   "handslot.l": 0.41,
+   "handslot.l+y": 0.42
+  },
+  "peak_frame": 45,
+  "peak": {
+   "hand.r": {
+    "blender": [
+     -0.405,
+     1.4406,
+     0.6827
+    ],
+    "godot": [
+     -0.4052,
+     1.4406,
+     0.6823
+    ],
+    "diff_cm": 0.04
+   },
+   "hand.l": {
+    "blender": [
+     0.3233,
+     1.3872,
+     0.681
+    ],
+    "godot": [
+     0.3234,
+     1.387,
+     0.6805
+    ],
+    "diff_cm": 0.05
+   },
+   "handslot.r": {
+    "blender": [
+     -0.3557,
+     1.4144,
+     0.7291
+    ],
+    "godot": [
+     -0.3558,
+     1.4144,
+     0.7287
+    ],
+    "diff_cm": 0.04
+   },
+   "handslot.r+y": {
+    "blender": [
+     -0.247,
+     1.8794,
+     0.8774
+    ],
+    "godot": [
+     -0.247,
+     1.8794,
+     0.8767
+    ],
+    "diff_cm": 0.07
+   },
+   "handslot.l": {
+    "blender": [
+     0.2737,
+     1.3986,
+     0.7328
+    ],
+    "godot": [
+     0.2738,
+     1.3983,
+     0.7323
+    ],
+    "diff_cm": 0.06
+   },
+   "handslot.l+y": {
+    "blender": [
+     0.2907,
+     1.89,
+     0.6424
+    ],
+    "godot": [
+     0.2905,
+     1.8898,
+     0.6419
+    ],
+    "diff_cm": 0.06
+   }
+  }
+ },
+ "CastRaise": {
+  "length": 1.39999997615814,
+  "loop": false,
+  "worst_cm": 0.91,
+  "worst_at": [
+   "45",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.06,
+   "head": 0.16,
+   "hand.r": 0.75,
+   "hand.l": 0.83,
+   "handslot.r": 0.77,
+   "handslot.r+y": 0.91,
+   "handslot.l": 0.88,
+   "handslot.l+y": 0.67
+  },
+  "peak_frame": 35,
+  "peak": {
+   "hand.r": {
+    "blender": [
+     -0.4925,
+     1.4223,
+     0.7075
+    ],
+    "godot": [
+     -0.4919,
+     1.4278,
+     0.7083
+    ],
+    "diff_cm": 0.56
+   },
+   "hand.l": {
+    "blender": [
+     0.3248,
+     1.2955,
+     0.6623
+    ],
+    "godot": [
+     0.3258,
+     1.3013,
+     0.664
+    ],
+    "diff_cm": 0.61
+   },
+   "handslot.r": {
+    "blender": [
+     -0.4436,
+     1.4173,
+     0.761
+    ],
+    "godot": [
+     -0.443,
+     1.423,
+     0.7617
+    ],
+    "diff_cm": 0.58
+   },
+   "handslot.r+y": {
+    "blender": [
+     -0.5257,
+     1.8955,
+     0.8817
+    ],
+    "godot": [
+     -0.5248,
+     1.9019,
+     0.88
+    ],
+    "diff_cm": 0.67
+   },
+   "handslot.l": {
+    "blender": [
+     0.268,
+     1.2861,
+     0.7065
+    ],
+    "godot": [
+     0.269,
+     1.2922,
+     0.7084
+    ],
+    "diff_cm": 0.65
+   },
+   "handslot.l+y": {
+    "blender": [
+     0.2032,
+     1.7813,
+     0.7303
+    ],
+    "godot": [
+     0.2031,
+     1.7874,
+     0.7275
+    ],
+    "diff_cm": 0.67
+   }
+  }
+ },
+ "CastShoot": {
+  "length": 1.10000002384186,
+  "loop": false,
+  "worst_cm": 0.73,
+  "worst_at": [
+   "25",
+   "handslot.l+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.27,
+   "head": 0.27,
+   "hand.r": 0.47,
+   "hand.l": 0.72,
+   "handslot.r": 0.47,
+   "handslot.r+y": 0.5,
+   "handslot.l": 0.71,
+   "handslot.l+y": 0.73
+  },
+  "peak_frame": 65,
+  "peak": {
+   "hand.r": {
+    "blender": [
+     -0.4558,
+     1.3449,
+     0.4187
+    ],
+    "godot": [
+     -0.4561,
+     1.3455,
+     0.418
+    ],
+    "diff_cm": 0.1
+   },
+   "hand.l": {
+    "blender": [
+     0.349,
+     1.3286,
+     0.466
+    ],
+    "godot": [
+     0.3498,
+     1.3311,
+     0.4681
+    ],
+    "diff_cm": 0.34
+   },
+   "handslot.r": {
+    "blender": [
+     -0.3985,
+     1.341,
+     0.4631
+    ],
+    "godot": [
+     -0.3988,
+     1.3414,
+     0.4624
+    ],
+    "diff_cm": 0.09
+   },
+   "handslot.r+y": {
+    "blender": [
+     -0.4212,
+     1.8349,
+     0.5372
+    ],
+    "godot": [
+     -0.4205,
+     1.8352,
+     0.5377
+    ],
+    "diff_cm": 0.09
+   },
+   "handslot.l": {
+    "blender": [
+     0.3007,
+     1.3324,
+     0.52
+    ],
+    "godot": [
+     0.3015,
+     1.3349,
+     0.5222
+    ],
+    "diff_cm": 0.34
+   },
+   "handslot.l+y": {
+    "blender": [
+     0.3011,
+     1.8313,
+     0.4864
+    ],
+    "godot": [
+     0.3016,
+     1.8338,
+     0.488
+    ],
+    "diff_cm": 0.3
+   }
+  }
+ },
+ "Chop": {
+  "length": 1.0,
+  "loop": false,
+  "worst_cm": 3.08,
+  "worst_at": [
+   "35",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.05,
+   "head": 0.18,
+   "hand.r": 1.33,
+   "hand.l": 0.75,
+   "handslot.r": 1.3,
+   "handslot.r+y": 3.08,
+   "handslot.l": 0.74,
+   "handslot.l+y": 0.58
+  },
+  "peak_frame": 55,
+  "peak": {
+   "hand.r": {
+    "blender": [
+     -0.3723,
+     1.2725,
+     0.4895
+    ],
+    "godot": [
+     -0.3731,
+     1.2721,
+     0.4893
+    ],
+    "diff_cm": 0.09
+   },
+   "hand.l": {
+    "blender": [
+     0.474,
+     1.2691,
+     0.317
+    ],
+    "godot": [
+     0.4734,
+     1.2688,
+     0.3167
+    ],
+    "diff_cm": 0.07
+   },
+   "handslot.r": {
+    "blender": [
+     -0.3132,
+     1.2391,
+     0.5154
+    ],
+    "godot": [
+     -0.3141,
+     1.2386,
+     0.5151
+    ],
+    "diff_cm": 0.11
+   },
+   "handslot.r+y": {
+    "blender": [
+     -0.2061,
+     1.6417,
+     0.792
+    ],
+    "godot": [
+     -0.2064,
+     1.6401,
+     0.7929
+    ],
+    "diff_cm": 0.19
+   },
+   "handslot.l": {
+    "blender": [
+     0.433,
+     1.2677,
+     0.3768
+    ],
+    "godot": [
+     0.4323,
+     1.2674,
+     0.3766
+    ],
+    "diff_cm": 0.08
+   },
+   "handslot.l+y": {
+    "blender": [
+     0.4438,
+     1.7672,
+     0.3969
+    ],
+    "godot": [
+     0.4433,
+     1.7669,
+     0.3969
+    ],
+    "diff_cm": 0.06
+   }
+  }
+ },
+ "Death": {
+  "length": 2.40000009536743,
+  "loop": false,
+  "worst_cm": 0.53,
+  "worst_at": [
+   "85",
+   "handslot.l+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.11,
+   "head": 0.18,
+   "hand.r": 0.41,
+   "hand.l": 0.4,
+   "handslot.r": 0.44,
+   "handslot.r+y": 0.42,
+   "handslot.l": 0.4,
+   "handslot.l+y": 0.53
+  }
+ },
+ "Hit": {
+  "length": 0.5,
+  "loop": false,
+  "worst_cm": 1.0,
+  "worst_at": [
+   "5",
+   "handslot.l+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.14,
+   "head": 0.45,
+   "hand.r": 0.22,
+   "hand.l": 0.8,
+   "handslot.r": 0.24,
+   "handslot.r+y": 0.4,
+   "handslot.l": 0.82,
+   "handslot.l+y": 1.0
+  }
+ },
+ "Idle": {
+  "length": 3.20000004768372,
+  "loop": true,
+  "worst_cm": 0.22,
+  "worst_at": [
+   "80",
+   "handslot.r"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.1,
+   "head": 0.09,
+   "hand.r": 0.22,
+   "hand.l": 0.19,
+   "handslot.r": 0.22,
+   "handslot.r+y": 0.21,
+   "handslot.l": 0.2,
+   "handslot.l+y": 0.14
+  }
+ },
+ "Run": {
+  "length": 0.800000011920929,
+  "loop": true,
+  "worst_cm": 0.26,
+  "worst_at": [
+   "45",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.24,
+   "head": 0.24,
+   "hand.r": 0.26,
+   "hand.l": 0.24,
+   "handslot.r": 0.26,
+   "handslot.r+y": 0.26,
+   "handslot.l": 0.24,
+   "handslot.l+y": 0.25
+  }
+ },
+ "Stab": {
+  "length": 0.899999976158142,
+  "loop": false,
+  "worst_cm": 2.09,
+  "worst_at": [
+   "25",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.05,
+   "head": 0.19,
+   "hand.r": 1.73,
+   "hand.l": 1.03,
+   "handslot.r": 1.72,
+   "handslot.r+y": 2.09,
+   "handslot.l": 1.0,
+   "handslot.l+y": 0.85
+  },
+  "peak_frame": 25,
+  "peak": {
+   "hand.r": {
+    "blender": [
+     0.1181,
+     1.3531,
+     0.7059
+    ],
+    "godot": [
+     0.1023,
+     1.3462,
+     0.7048
+    ],
+    "diff_cm": 1.73
+   },
+   "hand.l": {
+    "blender": [
+     0.4896,
+     1.239,
+     -0.0079
+    ],
+    "godot": [
+     0.4911,
+     1.2392,
+     0.0023
+    ],
+    "diff_cm": 1.03
+   },
+   "handslot.r": {
+    "blender": [
+     0.1801,
+     1.3155,
+     0.7091
+    ],
+    "godot": [
+     0.1643,
+     1.3086,
+     0.709
+    ],
+    "diff_cm": 1.72
+   },
+   "handslot.r+y": {
+    "blender": [
+     0.3386,
+     1.6071,
+     1.083
+    ],
+    "godot": [
+     0.3183,
+     1.6021,
+     1.0833
+    ],
+    "diff_cm": 2.09
+   },
+   "handslot.l": {
+    "blender": [
+     0.4689,
+     1.2294,
+     0.061
+    ],
+    "godot": [
+     0.4695,
+     1.2298,
+     0.071
+    ],
+    "diff_cm": 1.0
+   },
+   "handslot.l+y": {
+    "blender": [
+     0.5445,
+     1.7151,
+     0.1527
+    ],
+    "godot": [
+     0.5426,
+     1.7162,
+     0.1609
+    ],
+    "diff_cm": 0.85
+   }
+  }
+ },
+ "Walk": {
+  "length": 1.29999995231628,
+  "loop": true,
+  "worst_cm": 0.29,
+  "worst_at": [
+   "20",
+   "handslot.r+y"
+  ],
+  "worst_cm_per_bone": {
+   "hips": 0.09,
+   "head": 0.09,
+   "hand.r": 0.24,
+   "hand.l": 0.26,
+   "handslot.r": 0.23,
+   "handslot.r+y": 0.29,
+   "handslot.l": 0.27,
+   "handslot.l+y": 0.18
+  }
+ }
+}

@@ -120,3 +120,30 @@ drowned_monk (censer not built yet, see below). Game size 1.8 m (scale 0.766). B
   fists out wide at head height. This is the invoke-from-above pose, as in the stock Spellcast_Raise. The forward
   release is CastShoot (cultist) and CastLong.
 
+
+## CastRaise re-key (manager review, 2026-12-16): a high, narrow V (`castraise/`)
+- The clip is re-keyed in `gmoves_mobs.py` cr_gather / cr_up (clips k16):
+  - **Gather (16-36 %).** The body bows over both hands, which are drawn in low before the belly. The prop is held
+    upright and out at his right, so its butt stays clear of the robe.
+  - **Peak (50-74 %).** Both hands thrust up, close together, with the elbows forward. The left hand is open. The prop
+    goes up high and upright in the right fist beside it (the staff or pole lifted high). The chest lifts and the
+    head tips back.
+- How high the hands go is set by the proven shoulder_raise cap (130). At 146 the clip fails its caps. The hands reach
+  just above the crown seen from the front (`cast_raise_closeup_front_game.jpg`). From the game's high camera they
+  read in front of the brow.
+- Gate B, CastRaise: 0 past cap, 0 roll, 0 flips, wrist max 15.7/17.8. There are 3 hand snaps over 15 deg/frame (left
+  hand, 16-18, frames 38-40): the thrust itself. The other clips are unchanged (`gate_b_numbers.json`).
+- Prop gate, CastRaise, every frame: druid (staff), candle_bearer (taper pole) and cultist (dagger + book) have 0
+  crossings and 0 floor. The drowned_monk holds no rigid prop.
+- Godot probe (druid entry) vs Blender, CastRaise: worst 0.91 cm. At the frame of greatest reach the hands and sockets
+  differ by 0.56-0.67 cm (`probe_vs_blender.json`).
+- Tests (guardian_tripo, mob_models, own_clips_only, second_circle_mobs, third_circle_mobs): ALL TESTS PASSED,
+  "couldn't resolve track" 0.
+- In-game shots, CastRaise held, left to right cultist, druid, candle_bearer, drowned_monk:
+  - `raise_z8_peak_full.jpg` + `_crop2x`: 58 %, the peak.
+  - `raise_z8_gather_full.jpg` + `_crop2x`: 30 %, the gather.
+  - `raise_z12_peak_full.jpg`.
+- Blender sheets: `cast_raise_frames_druid.jpg` (game, front and side views, frames 0-84) and
+  `cast_raise_closeup_front_game.jpg` (gather and peak).
+- Accepted minor: the raised right bell sleeve shows its dark inside at the cuff in the close-up. As before, it is not
+  visible at z8.
