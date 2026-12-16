@@ -1,0 +1,10057 @@
+{
+ "_about": "Guardian clips glb, Godot imported clip vs Blender (clip_probe.gd vs clip_probe_blender.py), worst bone-origin distance over every bone and every 60 fps frame, rig units. p30 = animation/fps=30 (baseline 7e41a688); p60_opt = fps 60 with Godot's default import keyframe optimizer (0.01/0.01/3); p60 = fps 60 + optimizer off (branch tripo-rigs-fps60); rt60 / rt60_opt = runtime GLTFDocument bake at 60 without / with Animation.optimize(0.01,0.01,3) (diagnostic; rows whose rt60 shows handslot/haloslot 0.4-2.9 are a runtime-path artifact).",
+ "glbs": {
+  "abbess": {
+   "abbess_baptism": {
+    "p30": {
+     "err": 0.0365,
+     "bone": "middle_2.r",
+     "t": 0.65,
+     "max_keys": 58
+    },
+    "p60_opt": {
+     "err": 0.0027,
+     "bone": "ring_1.r",
+     "t": 1.117,
+     "max_keys": 108
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 1.667,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 1.667,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0027,
+     "bone": "ring_1.r",
+     "t": 1.117,
+     "max_keys": 108
+    }
+   },
+   "abbess_bell": {
+    "p30": {
+     "err": 0.0453,
+     "bone": "middle_3.l",
+     "t": 0.75,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0034,
+     "bone": "handslot.r",
+     "t": 0.85,
+     "max_keys": 106
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.767,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.767,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0034,
+     "bone": "handslot.r",
+     "t": 0.85,
+     "max_keys": 106
+    }
+   },
+   "abbess_bellall": {
+    "p30": {
+     "err": 0.0098,
+     "bone": "middle_3.l",
+     "t": 1.15,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "pinky_3.l",
+     "t": 1.717,
+     "max_keys": 114
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.267,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.267,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0036,
+     "bone": "pinky_3.l",
+     "t": 1.717,
+     "max_keys": 114
+    }
+   },
+   "abbess_death": {
+    "p30": {
+     "err": 0.158,
+     "bone": "handslot.r",
+     "t": 0.083,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0275,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 1.183,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 1.433,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0275,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 133
+    }
+   },
+   "abbess_flood": {
+    "p30": {
+     "err": 0.0329,
+     "bone": "handslot.r",
+     "t": 1.35,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0032,
+     "bone": "middle_2.l",
+     "t": 0.533,
+     "max_keys": 119
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.35,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.35,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0032,
+     "bone": "middle_2.l",
+     "t": 0.533,
+     "max_keys": 119
+    }
+   },
+   "abbess_hit": {
+    "p30": {
+     "err": 0.0266,
+     "bone": "middle_2.l",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.009,
+     "bone": "pinky_2.l",
+     "t": 0.133,
+     "max_keys": 27
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.l",
+     "t": 0.383,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "hand.l",
+     "t": 0.383,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.009,
+     "bone": "pinky_2.l",
+     "t": 0.133,
+     "max_keys": 27
+    }
+   },
+   "abbess_hook": {
+    "p30": {
+     "err": 0.0436,
+     "bone": "handslot.r",
+     "t": 0.817,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0123,
+     "bone": "ring_2.r",
+     "t": 0.917,
+     "max_keys": 86
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 0.817,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 0.817,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 0.0123,
+     "bone": "ring_2.r",
+     "t": 0.917,
+     "max_keys": 86
+    }
+   },
+   "abbess_idle": {
+    "p30": {
+     "err": 0.0034,
+     "bone": "pinky_2.l",
+     "t": 0.417,
+     "max_keys": 87
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "toes.r",
+     "t": 1.2,
+     "max_keys": 121
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "lowerarm.r",
+     "t": 0.05,
+     "max_keys": 192
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "lowerarm.r",
+     "t": 0.05,
+     "max_keys": 192
+    },
+    "rt60_opt": {
+     "err": 0.0026,
+     "bone": "toes.r",
+     "t": 1.2,
+     "max_keys": 121
+    }
+   },
+   "abbess_rise": {
+    "p30": {
+     "err": 0.0347,
+     "bone": "handslot.r",
+     "t": 1.117,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0062,
+     "bone": "middle_2.l",
+     "t": 0.25,
+     "max_keys": 87
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 0.867,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 0.867,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0062,
+     "bone": "middle_2.l",
+     "t": 0.25,
+     "max_keys": 87
+    }
+   },
+   "abbess_roar": {
+    "p30": {
+     "err": 0.0114,
+     "bone": "pinky_2.l",
+     "t": 0.85,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_2.r",
+     "t": 1.517,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.567,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.8,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_2.r",
+     "t": 1.517,
+     "max_keys": 127
+    }
+   },
+   "abbess_run": {
+    "p30": {
+     "err": 0.0094,
+     "bone": "foot.r",
+     "t": 0.05,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "handslot.r",
+     "t": 0.617,
+     "max_keys": 48
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.483,
+     "max_keys": 48
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.483,
+     "max_keys": 48
+    },
+    "rt60_opt": {
+     "err": 0.0028,
+     "bone": "handslot.r",
+     "t": 0.617,
+     "max_keys": 48
+    }
+   },
+   "abbess_sink": {
+    "p30": {
+     "err": 0.0234,
+     "bone": "pinky_3.r",
+     "t": 0.483,
+     "max_keys": 44
+    },
+    "p60_opt": {
+     "err": 0.0027,
+     "bone": "pinky_3.l",
+     "t": 0.533,
+     "max_keys": 80
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.l",
+     "t": 0.45,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 1.05,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0027,
+     "bone": "pinky_3.l",
+     "t": 0.533,
+     "max_keys": 80
+    }
+   },
+   "abbess_splash": {
+    "p30": {
+     "err": 0.0123,
+     "bone": "ring_2.r",
+     "t": 0.75,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "pinky_2.l",
+     "t": 0.483,
+     "max_keys": 77
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.067,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.067,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 0.0025,
+     "bone": "pinky_2.l",
+     "t": 0.483,
+     "max_keys": 77
+    }
+   },
+   "abbess_vespers": {
+    "p30": {
+     "err": 0.0041,
+     "bone": "thumb_1.l",
+     "t": 2.317,
+     "max_keys": 94
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_3.l",
+     "t": 1.3,
+     "max_keys": 178
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.3,
+     "max_keys": 193
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.3,
+     "max_keys": 193
+    },
+    "rt60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_3.l",
+     "t": 1.3,
+     "max_keys": 178
+    }
+   },
+   "abbess_walk": {
+    "p30": {
+     "err": 0.0041,
+     "bone": "knee_h.l",
+     "t": 0.817,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "index_2.r",
+     "t": 0.567,
+     "max_keys": 76
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 1.033,
+     "max_keys": 78
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 1.033,
+     "max_keys": 78
+    },
+    "rt60_opt": {
+     "err": 0.0021,
+     "bone": "index_2.r",
+     "t": 0.567,
+     "max_keys": 76
+    }
+   }
+  },
+  "aria": {
+   "aria_charm": {
+    "p30": {
+     "err": 0.0179,
+     "bone": "spring_tail_c_4",
+     "t": 0.95,
+     "max_keys": 78
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "pinky_3.l",
+     "t": 0.717,
+     "max_keys": 149
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.217,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.217,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "pinky_3.l",
+     "t": 0.717,
+     "max_keys": 149
+    }
+   },
+   "aria_claws": {
+    "p30": {
+     "err": 0.0311,
+     "bone": "ring_2.r",
+     "t": 0.583,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "middle_3.r",
+     "t": 0.75,
+     "max_keys": 85
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.1,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.1,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "middle_3.r",
+     "t": 0.75,
+     "max_keys": 85
+    }
+   },
+   "aria_death": {
+    "p30": {
+     "err": 0.1176,
+     "bone": "foot.l",
+     "t": 0.917,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "wing_hand.r",
+     "t": 1.533,
+     "max_keys": 136
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.917,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.917,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "wing_hand.r",
+     "t": 1.533,
+     "max_keys": 136
+    }
+   },
+   "aria_gust": {
+    "p30": {
+     "err": 0.0171,
+     "bone": "pinky_3.r",
+     "t": 0.783,
+     "max_keys": 58
+    },
+    "p60_opt": {
+     "err": 0.0057,
+     "bone": "spring_tail_c_4",
+     "t": 1.017,
+     "max_keys": 110
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.917,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.917,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0057,
+     "bone": "spring_tail_c_4",
+     "t": 1.017,
+     "max_keys": 110
+    }
+   },
+   "aria_heartbreak": {
+    "p30": {
+     "err": 0.0223,
+     "bone": "middle_3.r",
+     "t": 0.683,
+     "max_keys": 58
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "spring_tail_c_4",
+     "t": 0.5,
+     "max_keys": 105
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.083,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.083,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "spring_tail_c_4",
+     "t": 0.5,
+     "max_keys": 105
+    }
+   },
+   "aria_hit": {
+    "p30": {
+     "err": 0.0145,
+     "bone": "pinky_2.r",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "toes.l",
+     "t": 0.15,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.217,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.217,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "toes.l",
+     "t": 0.15,
+     "max_keys": 28
+    }
+   },
+   "aria_idle": {
+    "p30": {
+     "err": 0.0013,
+     "bone": "spring_tail_c_4",
+     "t": 1.95,
+     "max_keys": 86
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "spring_tail_c_4",
+     "t": 1.95,
+     "max_keys": 144
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.r",
+     "t": 2.067,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "wrist.r",
+     "t": 2.067,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.0025,
+     "bone": "spring_tail_c_4",
+     "t": 1.95,
+     "max_keys": 144
+    }
+   },
+   "aria_kiss": {
+    "p30": {
+     "err": 0.016,
+     "bone": "ring_3.r",
+     "t": 0.75,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0111,
+     "bone": "toes.l",
+     "t": 0.717,
+     "max_keys": 104
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_tail_c_3",
+     "t": 1.45,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.667,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0111,
+     "bone": "toes.l",
+     "t": 0.717,
+     "max_keys": 104
+    }
+   },
+   "aria_masquerade": {
+    "p30": {
+     "err": 0.0436,
+     "bone": "pinky_3.l",
+     "t": 0.85,
+     "max_keys": 72
+    },
+    "p60_opt": {
+     "err": 0.0048,
+     "bone": "spring_tail_c_4",
+     "t": 1.267,
+     "max_keys": 138
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 1.433,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 1.433,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0048,
+     "bone": "spring_tail_c_4",
+     "t": 1.267,
+     "max_keys": 138
+    }
+   },
+   "aria_mirror": {
+    "p30": {
+     "err": 0.0351,
+     "bone": "spring_tail_c_4",
+     "t": 0.683,
+     "max_keys": 57
+    },
+    "p60_opt": {
+     "err": 0.0047,
+     "bone": "spring_tail_c_4",
+     "t": 1.033,
+     "max_keys": 110
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.167,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.133,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0047,
+     "bone": "spring_tail_c_4",
+     "t": 1.033,
+     "max_keys": 110
+    }
+   },
+   "aria_roar": {
+    "p30": {
+     "err": 0.0045,
+     "bone": "pinky_3.l",
+     "t": 0.95,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0044,
+     "bone": "spring_tail_c_4",
+     "t": 1.333,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 1.467,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "upperarm_tw.l",
+     "t": 0.933,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0044,
+     "bone": "spring_tail_c_4",
+     "t": 1.333,
+     "max_keys": 127
+    }
+   },
+   "aria_run": {
+    "p30": {
+     "err": 0.0308,
+     "bone": "foot.l",
+     "t": 0.65,
+     "max_keys": 21
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "spring_tail_c_4",
+     "t": 0.167,
+     "max_keys": 41
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.167,
+     "max_keys": 41
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.167,
+     "max_keys": 41
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "spring_tail_c_4",
+     "t": 0.167,
+     "max_keys": 41
+    }
+   },
+   "aria_tail": {
+    "p30": {
+     "err": 0.1347,
+     "bone": "spring_tail_c_4",
+     "t": 0.583,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0075,
+     "bone": "toes.l",
+     "t": 0.5,
+     "max_keys": 80
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.l",
+     "t": 0.367,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.l",
+     "t": 0.367,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.0075,
+     "bone": "toes.l",
+     "t": 0.5,
+     "max_keys": 80
+    }
+   },
+   "aria_walk": {
+    "p30": {
+     "err": 0.0089,
+     "bone": "knee_h.l",
+     "t": 0.683,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0019,
+     "bone": "pinky_3.l",
+     "t": 0.333,
+     "max_keys": 66
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "lowerleg.r",
+     "t": 0.933,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "lowerleg.r",
+     "t": 0.933,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0019,
+     "bone": "pinky_3.l",
+     "t": 0.333,
+     "max_keys": 66
+    }
+   }
+  },
+  "bell_ringer": {
+   "bell_ringer_choir": {
+    "p30": {
+     "err": 0.0856,
+     "bone": "spring_chain_la_3",
+     "t": 0.083,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0229,
+     "bone": "spring_chain_la_3",
+     "t": 1.433,
+     "max_keys": 118
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 0.283,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 0.283,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0229,
+     "bone": "spring_chain_la_3",
+     "t": 1.433,
+     "max_keys": 118
+    }
+   },
+   "bell_ringer_climb": {
+    "p30": {
+     "err": 0.0709,
+     "bone": "spring_chain_la_3",
+     "t": 0.083,
+     "max_keys": 72
+    },
+    "p60_opt": {
+     "err": 0.0102,
+     "bone": "spring_chain_la_3",
+     "t": 0.267,
+     "max_keys": 140
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.25,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.25,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0102,
+     "bone": "spring_chain_la_3",
+     "t": 0.267,
+     "max_keys": 140
+    }
+   },
+   "bell_ringer_death": {
+    "p30": {
+     "err": 0.1455,
+     "bone": "spring_chain_rb_3",
+     "t": 1.983,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0837,
+     "bone": "spring_chain_rb_3",
+     "t": 1.983,
+     "max_keys": 136
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 2.067,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 2.067,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0837,
+     "bone": "spring_chain_rb_3",
+     "t": 1.983,
+     "max_keys": 136
+    }
+   },
+   "bell_ringer_drop": {
+    "p30": {
+     "err": 0.1489,
+     "bone": "index_2.r",
+     "t": 0.75,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0165,
+     "bone": "spring_chain_la_3",
+     "t": 0.567,
+     "max_keys": 105
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.333,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.333,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0165,
+     "bone": "spring_chain_la_3",
+     "t": 0.567,
+     "max_keys": 105
+    }
+   },
+   "bell_ringer_hit": {
+    "p30": {
+     "err": 0.0645,
+     "bone": "spring_chain_la_3",
+     "t": 0.017,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0014,
+     "bone": "spring_chain_la_3",
+     "t": 0.267,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.217,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.217,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.0014,
+     "bone": "spring_chain_la_3",
+     "t": 0.267,
+     "max_keys": 28
+    }
+   },
+   "bell_ringer_idle": {
+    "p30": {
+     "err": 0.0191,
+     "bone": "spring_chain_ra_3",
+     "t": 1.35,
+     "max_keys": 82
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "spring_chain_la_3",
+     "t": 2.65,
+     "max_keys": 121
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.8,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.8,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.0033,
+     "bone": "spring_chain_la_3",
+     "t": 2.65,
+     "max_keys": 121
+    }
+   },
+   "bell_ringer_knell": {
+    "p30": {
+     "err": 0.0907,
+     "bone": "spring_chain_la_3",
+     "t": 0.117,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0136,
+     "bone": "index_2.r",
+     "t": 1.55,
+     "max_keys": 130
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.717,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.717,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0136,
+     "bone": "index_2.r",
+     "t": 1.55,
+     "max_keys": 130
+    }
+   },
+   "bell_ringer_lash": {
+    "p30": {
+     "err": 0.1323,
+     "bone": "spring_chain_la_3",
+     "t": 0.517,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.009,
+     "bone": "toes.l",
+     "t": 0.467,
+     "max_keys": 79
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.55,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.55,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 0.009,
+     "bone": "toes.l",
+     "t": 0.467,
+     "max_keys": 79
+    }
+   },
+   "bell_ringer_roar": {
+    "p30": {
+     "err": 0.0767,
+     "bone": "spring_chain_la_3",
+     "t": 2.183,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0071,
+     "bone": "spring_chain_la_3",
+     "t": 2.0,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.6,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_chain_rb_1",
+     "t": 1.817,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0071,
+     "bone": "spring_chain_la_3",
+     "t": 2.0,
+     "max_keys": 127
+    }
+   },
+   "bell_ringer_run": {
+    "p30": {
+     "err": 0.0466,
+     "bone": "spring_chain_la_3",
+     "t": 0.417,
+     "max_keys": 29
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "index_2.l",
+     "t": 0.683,
+     "max_keys": 56
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 0.417,
+     "max_keys": 56
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 0.417,
+     "max_keys": 56
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "index_2.l",
+     "t": 0.683,
+     "max_keys": 56
+    }
+   },
+   "bell_ringer_slam": {
+    "p30": {
+     "err": 0.0778,
+     "bone": "index_3.l",
+     "t": 0.617,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "index_3.r",
+     "t": 0.55,
+     "max_keys": 105
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.033,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.033,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0033,
+     "bone": "index_3.r",
+     "t": 0.55,
+     "max_keys": 105
+    }
+   },
+   "bell_ringer_spin": {
+    "p30": {
+     "err": 0.0356,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0284,
+     "bone": "foot.l",
+     "t": 0.25,
+     "max_keys": 73
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.55,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 0.0476,
+     "bone": "spring_chain_la_3",
+     "t": 1.033,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 0.0487,
+     "bone": "spring_chain_la_3",
+     "t": 0.25,
+     "max_keys": 73
+    }
+   },
+   "bell_ringer_swing": {
+    "p30": {
+     "err": 0.0769,
+     "bone": "spring_chain_la_3",
+     "t": 0.15,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "toes.l",
+     "t": 1.517,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.383,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.383,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0041,
+     "bone": "toes.l",
+     "t": 1.517,
+     "max_keys": 107
+    }
+   },
+   "bell_ringer_toll": {
+    "p30": {
+     "err": 0.0986,
+     "bone": "middle_3.l",
+     "t": 0.483,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.003,
+     "bone": "pinky_1.r",
+     "t": 0.8,
+     "max_keys": 84
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.817,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.817,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.003,
+     "bone": "pinky_1.r",
+     "t": 0.8,
+     "max_keys": 84
+    }
+   },
+   "bell_ringer_trap": {
+    "p30": {
+     "err": 0.1629,
+     "bone": "spring_chain_ra_3",
+     "t": 1.083,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0064,
+     "bone": "spring_chain_la_3",
+     "t": 1.433,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pit.r",
+     "t": 0.067,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pit.r",
+     "t": 0.067,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0064,
+     "bone": "spring_chain_la_3",
+     "t": 1.433,
+     "max_keys": 107
+    }
+   },
+   "bell_ringer_walk": {
+    "p30": {
+     "err": 0.055,
+     "bone": "spring_chain_la_3",
+     "t": 0.883,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0035,
+     "bone": "ring_1.r",
+     "t": 0.7,
+     "max_keys": 55
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.017,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_chain_rb_3",
+     "t": 0.717,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0035,
+     "bone": "ring_1.r",
+     "t": 0.7,
+     "max_keys": 55
+    }
+   }
+  },
+  "cerberus": {
+   "cerberus_air": {
+    "p30": {
+     "err": 0.0121,
+     "bone": "fleg_toes.l",
+     "t": 0.1,
+     "max_keys": 13
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "fleg_toes.l",
+     "t": 0.1,
+     "max_keys": 25
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "fleg_paw.l",
+     "t": 0.083,
+     "max_keys": 25
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "fleg_paw.l",
+     "t": 0.083,
+     "max_keys": 25
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "fleg_toes.l",
+     "t": 0.1,
+     "max_keys": 25
+    }
+   },
+   "cerberus_brace": {
+    "p30": {
+     "err": 0.0048,
+     "bone": "spring_tail_3",
+     "t": 0.183,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0027,
+     "bone": "spring_tail_3",
+     "t": 0.483,
+     "max_keys": 61
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_collarchain_m_1",
+     "t": 0.4,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.1712,
+     "bone": "jaw.m",
+     "t": 0.383,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.1711,
+     "bone": "jaw.m",
+     "t": 0.4,
+     "max_keys": 61
+    }
+   },
+   "cerberus_breath": {
+    "p30": {
+     "err": 0.0419,
+     "bone": "jaw.l",
+     "t": 0.583,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "toes.l",
+     "t": 0.1,
+     "max_keys": 95
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_hair_manef_2",
+     "t": 0.033,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.1824,
+     "bone": "fleg_toes.l",
+     "t": 0.55,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.1829,
+     "bone": "fleg_toes.l",
+     "t": 0.55,
+     "max_keys": 95
+    }
+   },
+   "cerberus_death": {
+    "p30": {
+     "err": 1.2735,
+     "bone": "fleg_toes.r",
+     "t": 0.85,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0207,
+     "bone": "toes.l",
+     "t": 1.067,
+     "max_keys": 91
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.l",
+     "t": 0.783,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "neck.m",
+     "t": 0.233,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0207,
+     "bone": "toes.l",
+     "t": 1.067,
+     "max_keys": 91
+    }
+   },
+   "cerberus_hit": {
+    "p30": {
+     "err": 0.0831,
+     "bone": "fleg_toes.l",
+     "t": 0.083,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0044,
+     "bone": "fleg_toes.r",
+     "t": 0.15,
+     "max_keys": 36
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_collarchain_l_1",
+     "t": 0.333,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 2.7679,
+     "bone": "handslot.r",
+     "t": 0.6,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 2.7679,
+     "bone": "handslot.r",
+     "t": 0.6,
+     "max_keys": 36
+    }
+   },
+   "cerberus_howl": {
+    "p30": {
+     "err": 0.0376,
+     "bone": "jaw.r",
+     "t": 0.783,
+     "max_keys": 59
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "jaw.l",
+     "t": 1.817,
+     "max_keys": 98
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_collarchain_m_6",
+     "t": 0.0,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 2.7773,
+     "bone": "handslot.r",
+     "t": 0.833,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 2.7773,
+     "bone": "handslot.r",
+     "t": 0.833,
+     "max_keys": 98
+    }
+   },
+   "cerberus_idle": {
+    "p30": {
+     "err": 0.0085,
+     "bone": "fleg_toes.r",
+     "t": 0.767,
+     "max_keys": 86
+    },
+    "p60_opt": {
+     "err": 0.0087,
+     "bone": "fleg_toes.r",
+     "t": 0.783,
+     "max_keys": 163
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "neck.m",
+     "t": 1.133,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 2.7854,
+     "bone": "handslot.r",
+     "t": 0.517,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 2.7867,
+     "bone": "handslot.r",
+     "t": 0.667,
+     "max_keys": 163
+    }
+   },
+   "cerberus_land": {
+    "p30": {
+     "err": 0.1749,
+     "bone": "fleg_toes.r",
+     "t": 0.05,
+     "max_keys": 24
+    },
+    "p60_opt": {
+     "err": 0.0054,
+     "bone": "skull.m",
+     "t": 0.417,
+     "max_keys": 45
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "fleg_toes.r",
+     "t": 0.367,
+     "max_keys": 47
+    },
+    "rt60": {
+     "err": 2.8876,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 47
+    },
+    "rt60_opt": {
+     "err": 2.8876,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 45
+    }
+   },
+   "cerberus_lap": {
+    "p30": {
+     "err": 0.2452,
+     "bone": "fleg_toes.l",
+     "t": 0.383,
+     "max_keys": 14
+    },
+    "p60_opt": {
+     "err": 0.006,
+     "bone": "spring_tail_3",
+     "t": 0.317,
+     "max_keys": 26
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "fleg_paw.l",
+     "t": 0.05,
+     "max_keys": 26
+    },
+    "rt60": {
+     "err": 2.7801,
+     "bone": "handslot.r",
+     "t": 0.15,
+     "max_keys": 26
+    },
+    "rt60_opt": {
+     "err": 2.7801,
+     "bone": "handslot.r",
+     "t": 0.15,
+     "max_keys": 26
+    }
+   },
+   "cerberus_leap": {
+    "p30": {
+     "err": 0.1238,
+     "bone": "toes.l",
+     "t": 0.417,
+     "max_keys": 18
+    },
+    "p60_opt": {
+     "err": 0.0138,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 34
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "fleg.l",
+     "t": 0.383,
+     "max_keys": 35
+    },
+    "rt60": {
+     "err": 2.889,
+     "bone": "handslot.r",
+     "t": 0.517,
+     "max_keys": 35
+    },
+    "rt60_opt": {
+     "err": 2.889,
+     "bone": "handslot.r",
+     "t": 0.533,
+     "max_keys": 34
+    }
+   },
+   "cerberus_maul": {
+    "p30": {
+     "err": 0.1313,
+     "bone": "fleg_toes.l",
+     "t": 0.483,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "fleg_toes.l",
+     "t": 1.0,
+     "max_keys": 76
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "head.l",
+     "t": 0.65,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 2.8057,
+     "bone": "handslot.r",
+     "t": 0.55,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 2.8057,
+     "bone": "handslot.r",
+     "t": 0.55,
+     "max_keys": 76
+    }
+   },
+   "cerberus_pounce": {
+    "p30": {
+     "err": 0.1743,
+     "bone": "fleg_toes.r",
+     "t": 1.083,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0049,
+     "bone": "skull.m",
+     "t": 1.45,
+     "max_keys": 101
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_collarchain_l_2",
+     "t": 0.867,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 2.8891,
+     "bone": "handslot.r",
+     "t": 0.883,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 2.889,
+     "bone": "handslot.r",
+     "t": 0.883,
+     "max_keys": 101
+    }
+   },
+   "cerberus_roar": {
+    "p30": {
+     "err": 0.0406,
+     "bone": "fleg_toes.r",
+     "t": 0.417,
+     "max_keys": 70
+    },
+    "p60_opt": {
+     "err": 0.0287,
+     "bone": "fleg_toes.r",
+     "t": 1.933,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "jaw.l",
+     "t": 0.85,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 2.7684,
+     "bone": "handslot.r",
+     "t": 2.4,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 2.7684,
+     "bone": "handslot.r",
+     "t": 2.4,
+     "max_keys": 127
+    }
+   },
+   "cerberus_run": {
+    "p30": {
+     "err": 0.2039,
+     "bone": "fleg_toes.l",
+     "t": 0.583,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "spring_tail_3",
+     "t": 0.45,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_collarchain_m_3",
+     "t": 0.05,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 2.8267,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 2.8267,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 37
+    }
+   },
+   "cerberus_rush": {
+    "p30": {
+     "err": 0.4201,
+     "bone": "fleg_toes.l",
+     "t": 0.583,
+     "max_keys": 20
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "jaw.m",
+     "t": 0.4,
+     "max_keys": 39
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "lowerarm.l",
+     "t": 0.517,
+     "max_keys": 39
+    },
+    "rt60": {
+     "err": 2.8163,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 39
+    },
+    "rt60_opt": {
+     "err": 2.8163,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 39
+    }
+   },
+   "cerberus_snap": {
+    "p30": {
+     "err": 0.0472,
+     "bone": "skull.m",
+     "t": 0.283,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0088,
+     "bone": "fleg_toes.l",
+     "t": 0.467,
+     "max_keys": 65
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "fleg_fore.r",
+     "t": 0.167,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 2.7672,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 2.7672,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 65
+    }
+   },
+   "cerberus_three": {
+    "p30": {
+     "err": 0.0883,
+     "bone": "skull.m",
+     "t": 0.517,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0045,
+     "bone": "fleg_toes.l",
+     "t": 0.267,
+     "max_keys": 79
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "skull.r",
+     "t": 0.283,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 2.7669,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 2.7669,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 79
+    }
+   },
+   "cerberus_walk": {
+    "p30": {
+     "err": 0.0284,
+     "bone": "fleg_fore.r",
+     "t": 1.05,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0052,
+     "bone": "spring_tail_3",
+     "t": 1.05,
+     "max_keys": 83
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.l",
+     "t": 0.25,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 2.8013,
+     "bone": "handslot.r",
+     "t": 0.317,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 2.8017,
+     "bone": "handslot.r",
+     "t": 0.333,
+     "max_keys": 83
+    }
+   }
+  },
+  "evelyn": {
+   "evelyn_bash": {
+    "p30": {
+     "err": 0.0399,
+     "bone": "pinky_2.r",
+     "t": 0.383,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0018,
+     "bone": "elbow_h.l",
+     "t": 0.433,
+     "max_keys": 53
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 0.383,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 0.383,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0018,
+     "bone": "elbow_h.l",
+     "t": 0.433,
+     "max_keys": 53
+    }
+   },
+   "evelyn_block": {
+    "p30": {
+     "err": 0.0171,
+     "bone": "elbow_h.r",
+     "t": 0.15,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "middle_2.r",
+     "t": 0.25,
+     "max_keys": 36
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.567,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.567,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0022,
+     "bone": "middle_2.r",
+     "t": 0.25,
+     "max_keys": 36
+    }
+   },
+   "evelyn_brace": {
+    "p30": {
+     "err": 0.0022,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 30
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "elbow_h.r",
+     "t": 0.217,
+     "max_keys": 54
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "toes.l",
+     "t": 0.183,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.817,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0024,
+     "bone": "elbow_h.r",
+     "t": 0.217,
+     "max_keys": 54
+    }
+   },
+   "evelyn_combo": {
+    "p30": {
+     "err": 0.1532,
+     "bone": "index_3.r",
+     "t": 0.85,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0161,
+     "bone": "toes.l",
+     "t": 0.733,
+     "max_keys": 116
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 1.117,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 1.117,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0161,
+     "bone": "toes.l",
+     "t": 0.733,
+     "max_keys": 116
+    }
+   },
+   "evelyn_death": {
+    "p30": {
+     "err": 0.1784,
+     "bone": "foot.l",
+     "t": 0.517,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.014,
+     "bone": "toes.r",
+     "t": 1.7,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 1.167,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 1.167,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.014,
+     "bone": "toes.r",
+     "t": 1.7,
+     "max_keys": 133
+    }
+   },
+   "evelyn_hit": {
+    "p30": {
+     "err": 0.0096,
+     "bone": "index_1.r",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "toes.l",
+     "t": 0.15,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 0.05,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.367,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.3116,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 28
+    }
+   },
+   "evelyn_idle": {
+    "p30": {
+     "err": 0.0029,
+     "bone": "index_2.r",
+     "t": 0.55,
+     "max_keys": 85
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "elbow_h.l",
+     "t": 1.917,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.817,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 1.533,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.3128,
+     "bone": "handslot.r",
+     "t": 2.65,
+     "max_keys": 133
+    }
+   },
+   "evelyn_leap": {
+    "p30": {
+     "err": 0.0555,
+     "bone": "elbow_h.r",
+     "t": 0.683,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0051,
+     "bone": "elbow_h.r",
+     "t": 0.567,
+     "max_keys": 104
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.117,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.683,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.3119,
+     "bone": "handslot.r",
+     "t": 1.783,
+     "max_keys": 104
+    }
+   },
+   "evelyn_parry": {
+    "p30": {
+     "err": 0.0012,
+     "bone": "middle_2.r",
+     "t": 0.267,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "pinky_1.l",
+     "t": 0.133,
+     "max_keys": 61
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.45,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.312,
+     "bone": "handslot.r",
+     "t": 0.633,
+     "max_keys": 61
+    }
+   },
+   "evelyn_plant": {
+    "p30": {
+     "err": 0.0371,
+     "bone": "elbow_h.r",
+     "t": 0.65,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "pinky_2.l",
+     "t": 1.317,
+     "max_keys": 103
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.l",
+     "t": 0.633,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 1.417,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.3126,
+     "bone": "handslot.r",
+     "t": 1.117,
+     "max_keys": 103
+    }
+   },
+   "evelyn_riposte": {
+    "p30": {
+     "err": 0.0248,
+     "bone": "elbow_h.r",
+     "t": 0.15,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0038,
+     "bone": "pinky_2.r",
+     "t": 0.183,
+     "max_keys": 55
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.417,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.3139,
+     "bone": "handslot.r",
+     "t": 0.183,
+     "max_keys": 55
+    }
+   },
+   "evelyn_roar": {
+    "p30": {
+     "err": 0.0103,
+     "bone": "elbow_h.r",
+     "t": 0.35,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "pit.r",
+     "t": 1.117,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 1.45,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.313,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 127
+    }
+   },
+   "evelyn_run": {
+    "p30": {
+     "err": 0.0244,
+     "bone": "knee_h.l",
+     "t": 0.317,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "index_1.r",
+     "t": 0.567,
+     "max_keys": 44
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.7,
+     "max_keys": 44
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.517,
+     "max_keys": 44
+    },
+    "rt60_opt": {
+     "err": 0.3128,
+     "bone": "handslot.r",
+     "t": 0.567,
+     "max_keys": 44
+    }
+   },
+   "evelyn_rush": {
+    "p30": {
+     "err": 0.0258,
+     "bone": "foot.r",
+     "t": 0.05,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0018,
+     "bone": "elbow_h.l",
+     "t": 0.433,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 0.067,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.3116,
+     "bone": "handslot.r",
+     "t": 0.1,
+     "max_keys": 37
+    }
+   },
+   "evelyn_walk": {
+    "p30": {
+     "err": 0.0087,
+     "bone": "knee_h.l",
+     "t": 0.55,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "index_2.r",
+     "t": 0.283,
+     "max_keys": 66
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.r",
+     "t": 0.017,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.417,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.3133,
+     "bone": "handslot.r",
+     "t": 0.85,
+     "max_keys": 66
+    }
+   },
+   "evelyn_wings": {
+    "p30": {
+     "err": 0.0313,
+     "bone": "pinky_1.r",
+     "t": 0.75,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "elbow_h.l",
+     "t": 1.15,
+     "max_keys": 102
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.r",
+     "t": 1.6,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.3115,
+     "bone": "handslot.r",
+     "t": 0.5,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.3129,
+     "bone": "handslot.r",
+     "t": 1.217,
+     "max_keys": 102
+    }
+   }
+  },
+  "evelyn_judged": {
+   "evelyn_judged_block": {
+    "p30": {
+     "err": 0.0086,
+     "bone": "spring_chain_wl_3",
+     "t": 0.117,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "index_3.r",
+     "t": 0.217,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.533,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.533,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "index_3.r",
+     "t": 0.217,
+     "max_keys": 37
+    }
+   },
+   "evelyn_judged_bound": {
+    "p30": {
+     "err": 0.0713,
+     "bone": "spring_chain_wr_3",
+     "t": 0.583,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0842,
+     "bone": "toes.l",
+     "t": 0.783,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.567,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.567,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0842,
+     "bone": "toes.l",
+     "t": 0.783,
+     "max_keys": 107
+    }
+   },
+   "evelyn_judged_brace": {
+    "p30": {
+     "err": 0.0022,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 30
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "index_1.r",
+     "t": 0.217,
+     "max_keys": 54
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.15,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.15,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0024,
+     "bone": "index_1.r",
+     "t": 0.217,
+     "max_keys": 54
+    }
+   },
+   "evelyn_judged_crownbash": {
+    "p30": {
+     "err": 0.0399,
+     "bone": "elbow_h.l",
+     "t": 0.383,
+     "max_keys": 33
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "index_2.r",
+     "t": 0.5,
+     "max_keys": 65
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.3,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0126,
+     "bone": "spring_chain_wr_3",
+     "t": 0.183,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0139,
+     "bone": "spring_chain_wr_3",
+     "t": 0.267,
+     "max_keys": 65
+    }
+   },
+   "evelyn_judged_death": {
+    "p30": {
+     "err": 0.0632,
+     "bone": "knee_h.l",
+     "t": 0.517,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0097,
+     "bone": "toes.r",
+     "t": 1.717,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "lowerarm.l",
+     "t": 0.15,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "lowerarm.l",
+     "t": 0.15,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0097,
+     "bone": "toes.r",
+     "t": 1.717,
+     "max_keys": 133
+    }
+   },
+   "evelyn_judged_hit": {
+    "p30": {
+     "err": 0.0091,
+     "bone": "index_1.r",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "toes.l",
+     "t": 0.15,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.067,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.367,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.3957,
+     "bone": "handslot.l",
+     "t": 0.15,
+     "max_keys": 28
+    }
+   },
+   "evelyn_judged_idle": {
+    "p30": {
+     "err": 0.0036,
+     "bone": "index_2.r",
+     "t": 0.433,
+     "max_keys": 84
+    },
+    "p60_opt": {
+     "err": 0.0027,
+     "bone": "pinky_2.r",
+     "t": 2.683,
+     "max_keys": 130
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 2.0,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 1.533,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.3959,
+     "bone": "handslot.l",
+     "t": 2.567,
+     "max_keys": 130
+    }
+   },
+   "evelyn_judged_listen": {
+    "p30": {
+     "err": 0.0041,
+     "bone": "index_3.r",
+     "t": 3.383,
+     "max_keys": 105
+    },
+    "p60_opt": {
+     "err": 0.0047,
+     "bone": "index_2.r",
+     "t": 3.083,
+     "max_keys": 199
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 1.85,
+     "max_keys": 217
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 1.567,
+     "max_keys": 217
+    },
+    "rt60_opt": {
+     "err": 0.396,
+     "bone": "handslot.l",
+     "t": 0.683,
+     "max_keys": 199
+    }
+   },
+   "evelyn_judged_lunge": {
+    "p30": {
+     "err": 0.0634,
+     "bone": "index_2.r",
+     "t": 0.65,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0719,
+     "bone": "toes.l",
+     "t": 0.7,
+     "max_keys": 95
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 1.6,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 1.35,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.396,
+     "bone": "handslot.l",
+     "t": 0.817,
+     "max_keys": 95
+    }
+   },
+   "evelyn_judged_roar": {
+    "p30": {
+     "err": 0.036,
+     "bone": "spring_chain_wr_3",
+     "t": 0.983,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0045,
+     "bone": "spring_chain_wr_3",
+     "t": 0.95,
+     "max_keys": 128
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.117,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 1.45,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.3956,
+     "bone": "handslot.l",
+     "t": 0.483,
+     "max_keys": 128
+    }
+   },
+   "evelyn_judged_run": {
+    "p30": {
+     "err": 0.0439,
+     "bone": "upperarm_tw.r",
+     "t": 0.183,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "index_2.r",
+     "t": 0.2,
+     "max_keys": 44
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.0,
+     "max_keys": 44
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.467,
+     "max_keys": 44
+    },
+    "rt60_opt": {
+     "err": 0.3958,
+     "bone": "handslot.l",
+     "t": 0.083,
+     "max_keys": 44
+    }
+   },
+   "evelyn_judged_rush": {
+    "p30": {
+     "err": 0.0264,
+     "bone": "foot.r",
+     "t": 0.05,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "elbow_h.r",
+     "t": 0.433,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.467,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.133,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.3957,
+     "bone": "handslot.l",
+     "t": 0.433,
+     "max_keys": 37
+    }
+   },
+   "evelyn_judged_scales": {
+    "p30": {
+     "err": 0.0179,
+     "bone": "pinky_3.r",
+     "t": 0.983,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "ring_2.r",
+     "t": 0.75,
+     "max_keys": 138
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.717,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.917,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.3961,
+     "bone": "handslot.l",
+     "t": 0.65,
+     "max_keys": 138
+    }
+   },
+   "evelyn_judged_sealslam": {
+    "p30": {
+     "err": 0.0276,
+     "bone": "middle_2.l",
+     "t": 0.817,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "ring_2.l",
+     "t": 1.467,
+     "max_keys": 115
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.117,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 1.383,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.3972,
+     "bone": "handslot.l",
+     "t": 1.467,
+     "max_keys": 115
+    }
+   },
+   "evelyn_judged_twohand": {
+    "p30": {
+     "err": 0.0853,
+     "bone": "index_2.r",
+     "t": 0.917,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0064,
+     "bone": "elbow_h.r",
+     "t": 1.55,
+     "max_keys": 131
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.133,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.017,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.3958,
+     "bone": "handslot.l",
+     "t": 1.083,
+     "max_keys": 131
+    }
+   },
+   "evelyn_judged_verdict": {
+    "p30": {
+     "err": 0.1609,
+     "bone": "pinky_2.r",
+     "t": 1.083,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "index_2.r",
+     "t": 1.617,
+     "max_keys": 153
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 0.217,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.45,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.396,
+     "bone": "handslot.l",
+     "t": 1.217,
+     "max_keys": 153
+    }
+   },
+   "evelyn_judged_walk": {
+    "p30": {
+     "err": 0.0102,
+     "bone": "index_2.l",
+     "t": 0.683,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0046,
+     "bone": "index_2.r",
+     "t": 0.283,
+     "max_keys": 66
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.95,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.3953,
+     "bone": "handslot.l",
+     "t": 0.283,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.3964,
+     "bone": "handslot.l",
+     "t": 0.45,
+     "max_keys": 66
+    }
+   }
+  },
+  "gideon": {
+   "gideon_block": {
+    "p30": {
+     "err": 0.0209,
+     "bone": "pinky_3.r",
+     "t": 0.217,
+     "max_keys": 30
+    },
+    "p60_opt": {
+     "err": 0.0023,
+     "bone": "ring_2.l",
+     "t": 0.267,
+     "max_keys": 54
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.767,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.767,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0023,
+     "bone": "ring_2.l",
+     "t": 0.267,
+     "max_keys": 54
+    }
+   },
+   "gideon_charge": {
+    "p30": {
+     "err": 0.0233,
+     "bone": "spring_cape_r_3",
+     "t": 0.05,
+     "max_keys": 20
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "pinky_2.l",
+     "t": 0.417,
+     "max_keys": 38
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.3,
+     "max_keys": 38
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.3,
+     "max_keys": 38
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "pinky_2.l",
+     "t": 0.417,
+     "max_keys": 38
+    }
+   },
+   "gideon_charge_hit": {
+    "p30": {
+     "err": 0.0478,
+     "bone": "knee_h.r",
+     "t": 0.183,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0046,
+     "bone": "pinky_2.l",
+     "t": 0.4,
+     "max_keys": 67
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_cape_r_3",
+     "t": 1.067,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_cape_r_3",
+     "t": 1.067,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0046,
+     "bone": "pinky_2.l",
+     "t": 0.4,
+     "max_keys": 67
+    }
+   },
+   "gideon_consecrate": {
+    "p30": {
+     "err": 0.0499,
+     "bone": "handslot.l",
+     "t": 0.55,
+     "max_keys": 76
+    },
+    "p60_opt": {
+     "err": 0.0137,
+     "bone": "handslot.l",
+     "t": 2.133,
+     "max_keys": 139
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_cape_r_3",
+     "t": 1.917,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_cape_r_3",
+     "t": 1.917,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0137,
+     "bone": "handslot.l",
+     "t": 2.133,
+     "max_keys": 139
+    }
+   },
+   "gideon_dawnarc": {
+    "p30": {
+     "err": 0.0395,
+     "bone": "spring_cape_l_3",
+     "t": 0.85,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0453,
+     "bone": "pinky_2.r",
+     "t": 0.8,
+     "max_keys": 120
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.05,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_cape_r_3",
+     "t": 1.15,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0453,
+     "bone": "pinky_2.r",
+     "t": 0.8,
+     "max_keys": 120
+    }
+   },
+   "gideon_fj_plant": {
+    "p30": {
+     "err": 0.1544,
+     "bone": "spring_cape_l_3",
+     "t": 0.55,
+     "max_keys": 30
+    },
+    "p60_opt": {
+     "err": 0.0023,
+     "bone": "toes.l",
+     "t": 0.117,
+     "max_keys": 56
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.383,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 0.433,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 0.0023,
+     "bone": "toes.l",
+     "t": 0.117,
+     "max_keys": 56
+    }
+   },
+   "gideon_hit": {
+    "p30": {
+     "err": 0.0057,
+     "bone": "index_1.r",
+     "t": 0.117,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "toes.l",
+     "t": 0.183,
+     "max_keys": 31
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.067,
+     "max_keys": 31
+    },
+    "rt60": {
+     "err": 0.2163,
+     "bone": "spring_cape_l_3",
+     "t": 0.067,
+     "max_keys": 31
+    },
+    "rt60_opt": {
+     "err": 0.2168,
+     "bone": "spring_cape_l_3",
+     "t": 0.183,
+     "max_keys": 31
+    }
+   },
+   "gideon_idle": {
+    "p30": {
+     "err": 0.0027,
+     "bone": "pinky_2.r",
+     "t": 1.467,
+     "max_keys": 82
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "pinky_2.r",
+     "t": 1.467,
+     "max_keys": 120
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 0.3,
+     "max_keys": 193
+    },
+    "rt60": {
+     "err": 0.2163,
+     "bone": "spring_cape_l_3",
+     "t": 0.0,
+     "max_keys": 193
+    },
+    "rt60_opt": {
+     "err": 0.2163,
+     "bone": "spring_cape_l_3",
+     "t": 0.0,
+     "max_keys": 120
+    }
+   },
+   "gideon_judgement": {
+    "p30": {
+     "err": 0.0433,
+     "bone": "toes.l",
+     "t": 1.033,
+     "max_keys": 130
+    },
+    "p60_opt": {
+     "err": 0.003,
+     "bone": "pinky_3.r",
+     "t": 0.7,
+     "max_keys": 237
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.15,
+     "max_keys": 265
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.15,
+     "max_keys": 265
+    },
+    "rt60_opt": {
+     "err": 0.003,
+     "bone": "pinky_3.r",
+     "t": 0.7,
+     "max_keys": 237
+    }
+   },
+   "gideon_kneel": {
+    "p30": {
+     "err": 0.1415,
+     "bone": "handslot.l",
+     "t": 1.283,
+     "max_keys": 113
+    },
+    "p60_opt": {
+     "err": 0.0115,
+     "bone": "handslot.l",
+     "t": 1.217,
+     "max_keys": 203
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 1.367,
+     "max_keys": 241
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 1.367,
+     "max_keys": 241
+    },
+    "rt60_opt": {
+     "err": 0.0115,
+     "bone": "handslot.l",
+     "t": 1.217,
+     "max_keys": 203
+    }
+   },
+   "gideon_lance": {
+    "p30": {
+     "err": 0.054,
+     "bone": "toes.r",
+     "t": 0.617,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "middle_3.r",
+     "t": 1.15,
+     "max_keys": 118
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 1.65,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 1.467,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0022,
+     "bone": "middle_3.r",
+     "t": 1.15,
+     "max_keys": 118
+    }
+   },
+   "gideon_lastrites": {
+    "p30": {
+     "err": 0.0501,
+     "bone": "toes.l",
+     "t": 2.733,
+     "max_keys": 96
+    },
+    "p60_opt": {
+     "err": 0.0064,
+     "bone": "middle_2.l",
+     "t": 1.567,
+     "max_keys": 189
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 2.45,
+     "max_keys": 193
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "forearm_tw.r",
+     "t": 2.45,
+     "max_keys": 193
+    },
+    "rt60_opt": {
+     "err": 0.0064,
+     "bone": "middle_2.l",
+     "t": 1.567,
+     "max_keys": 189
+    }
+   },
+   "gideon_leap": {
+    "p30": {
+     "err": 0.1448,
+     "bone": "middle_2.r",
+     "t": 0.75,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.022,
+     "bone": "pinky_2.r",
+     "t": 0.233,
+     "max_keys": 104
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 1.717,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 1.717,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.022,
+     "bone": "pinky_2.r",
+     "t": 0.233,
+     "max_keys": 104
+    }
+   },
+   "gideon_oath": {
+    "p30": {
+     "err": 0.1747,
+     "bone": "index_1.r",
+     "t": 0.75,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0396,
+     "bone": "middle_2.r",
+     "t": 1.367,
+     "max_keys": 154
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.7,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.05,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0396,
+     "bone": "middle_2.r",
+     "t": 1.367,
+     "max_keys": 154
+    }
+   },
+   "gideon_parry": {
+    "p30": {
+     "err": 0.0229,
+     "bone": "knee_h.l",
+     "t": 0.283,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "toes.r",
+     "t": 0.117,
+     "max_keys": 48
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.8,
+     "max_keys": 49
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.8,
+     "max_keys": 49
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "toes.r",
+     "t": 0.117,
+     "max_keys": 48
+    }
+   },
+   "gideon_riposte": {
+    "p30": {
+     "err": 0.1413,
+     "bone": "pinky_2.r",
+     "t": 0.217,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0496,
+     "bone": "pinky_2.r",
+     "t": 0.233,
+     "max_keys": 55
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.5,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.5,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0496,
+     "bone": "pinky_2.r",
+     "t": 0.233,
+     "max_keys": 55
+    }
+   },
+   "gideon_riposte2": {
+    "p30": {
+     "err": 0.0747,
+     "bone": "spring_cape_l_3",
+     "t": 0.05,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0048,
+     "bone": "index_2.r",
+     "t": 0.517,
+     "max_keys": 61
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.233,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.233,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0048,
+     "bone": "index_2.r",
+     "t": 0.517,
+     "max_keys": 61
+    }
+   },
+   "gideon_riposte_stance": {
+    "p30": {
+     "err": 0.0189,
+     "bone": "elbow_h.r",
+     "t": 0.683,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0034,
+     "bone": "index_2.l",
+     "t": 0.833,
+     "max_keys": 93
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.2,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.l",
+     "t": 0.233,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0034,
+     "bone": "index_2.l",
+     "t": 0.833,
+     "max_keys": 93
+    }
+   },
+   "gideon_risingdawn": {
+    "p30": {
+     "err": 0.0504,
+     "bone": "spring_cape_l_3",
+     "t": 0.717,
+     "max_keys": 59
+    },
+    "p60_opt": {
+     "err": 0.0081,
+     "bone": "pinky_2.r",
+     "t": 0.9,
+     "max_keys": 111
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.l",
+     "t": 1.267,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.02,
+     "bone": "spring_cape_r_3",
+     "t": 0.883,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0202,
+     "bone": "spring_cape_r_3",
+     "t": 1.967,
+     "max_keys": 111
+    }
+   },
+   "gideon_run": {
+    "p30": {
+     "err": 0.0337,
+     "bone": "knee_h.r",
+     "t": 0.717,
+     "max_keys": 24
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "ring_2.r",
+     "t": 0.217,
+     "max_keys": 47
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.133,
+     "max_keys": 47
+    },
+    "rt60": {
+     "err": 0.02,
+     "bone": "spring_cape_r_3",
+     "t": 0.433,
+     "max_keys": 47
+    },
+    "rt60_opt": {
+     "err": 0.0213,
+     "bone": "spring_cape_r_3",
+     "t": 0.2,
+     "max_keys": 47
+    }
+   },
+   "gideon_shieldwall": {
+    "p30": {
+     "err": 0.0049,
+     "bone": "spring_cape_l_3",
+     "t": 0.567,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0014,
+     "bone": "pinky_2.l",
+     "t": 0.567,
+     "max_keys": 72
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.733,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 0.02,
+     "bone": "spring_cape_r_3",
+     "t": 0.117,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 0.0202,
+     "bone": "spring_cape_r_3",
+     "t": 0.7,
+     "max_keys": 72
+    }
+   },
+   "gideon_shieldwall_bash": {
+    "p30": {
+     "err": 0.1056,
+     "bone": "spring_cape_l_3",
+     "t": 0.383,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0049,
+     "bone": "spring_cape_l_3",
+     "t": 0.717,
+     "max_keys": 83
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.r",
+     "t": 0.017,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.55,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.0049,
+     "bone": "spring_cape_l_3",
+     "t": 0.717,
+     "max_keys": 83
+    }
+   },
+   "gideon_stagger": {
+    "p30": {
+     "err": 0.0753,
+     "bone": "index_3.r",
+     "t": 0.783,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.1148,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 97
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.883,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.883,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.1148,
+     "bone": "toes.l",
+     "t": 0.25,
+     "max_keys": 97
+    }
+   },
+   "gideon_sunbrand": {
+    "p30": {
+     "err": 0.0844,
+     "bone": "spring_cape_r_3",
+     "t": 0.783,
+     "max_keys": 53
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "toes.l",
+     "t": 2.033,
+     "max_keys": 102
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.r",
+     "t": 0.467,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.r",
+     "t": 0.467,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "toes.l",
+     "t": 2.033,
+     "max_keys": 102
+    }
+   },
+   "gideon_sweep": {
+    "p30": {
+     "err": 0.0465,
+     "bone": "elbow_h.r",
+     "t": 0.483,
+     "max_keys": 51
+    },
+    "p60_opt": {
+     "err": 0.0088,
+     "bone": "elbow_h.r",
+     "t": 0.283,
+     "max_keys": 98
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.65,
+     "max_keys": 103
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 1.633,
+     "max_keys": 103
+    },
+    "rt60_opt": {
+     "err": 0.0088,
+     "bone": "elbow_h.r",
+     "t": 0.283,
+     "max_keys": 98
+    }
+   },
+   "gideon_thrust": {
+    "p30": {
+     "err": 0.1538,
+     "bone": "spring_cape_l_3",
+     "t": 1.417,
+     "max_keys": 57
+    },
+    "p60_opt": {
+     "err": 0.0063,
+     "bone": "pinky_2.l",
+     "t": 0.133,
+     "max_keys": 111
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 1.0,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 1.0,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0063,
+     "bone": "pinky_2.l",
+     "t": 0.133,
+     "max_keys": 111
+    }
+   },
+   "gideon_turn": {
+    "p30": {
+     "err": 0.0053,
+     "bone": "toes.r",
+     "t": 0.45,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0032,
+     "bone": "pinky_2.r",
+     "t": 0.25,
+     "max_keys": 54
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.417,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.417,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0032,
+     "bone": "pinky_2.r",
+     "t": 0.25,
+     "max_keys": 54
+    }
+   },
+   "gideon_vigil": {
+    "p30": {
+     "err": 0.0891,
+     "bone": "handslot.l",
+     "t": 0.717,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0051,
+     "bone": "pinky_3.l",
+     "t": 3.0,
+     "max_keys": 130
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 3.5,
+     "max_keys": 217
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 3.5,
+     "max_keys": 217
+    },
+    "rt60_opt": {
+     "err": 0.0051,
+     "bone": "pinky_3.l",
+     "t": 3.0,
+     "max_keys": 130
+    }
+   },
+   "gideon_walk": {
+    "p30": {
+     "err": 0.0085,
+     "bone": "knee_h.r",
+     "t": 0.15,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "pinky_2.r",
+     "t": 0.917,
+     "max_keys": 72
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.0,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 0.0,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "pinky_2.r",
+     "t": 0.917,
+     "max_keys": 72
+    }
+   }
+  },
+  "gideon_hoh": {
+   "gideon_hoh_catch": {
+    "p30": {
+     "err": 0.0428,
+     "bone": "index_1.r",
+     "t": 0.417,
+     "max_keys": 42
+    },
+    "p60_opt": {
+     "err": 0.007,
+     "bone": "toes.l",
+     "t": 0.45,
+     "max_keys": 53
+    },
+    "p60": {
+     "err": 0.0001,
+     "bone": "index_1.r",
+     "t": 0.533,
+     "max_keys": 84
+    },
+    "rt60": {
+     "err": 0.0001,
+     "bone": "index_1.r",
+     "t": 0.533,
+     "max_keys": 84
+    },
+    "rt60_opt": {
+     "err": 0.007,
+     "bone": "toes.l",
+     "t": 0.45,
+     "max_keys": 53
+    }
+   },
+   "gideon_hoh_combo": {
+    "p30": {
+     "err": 0.1175,
+     "bone": "elbow_h.r",
+     "t": 0.917,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0091,
+     "bone": "index_1.r",
+     "t": 1.583,
+     "max_keys": 96
+    },
+    "p60": {
+     "err": 0.0015,
+     "bone": "elbow_h.r",
+     "t": 0.95,
+     "max_keys": 144
+    },
+    "rt60": {
+     "err": 0.0015,
+     "bone": "elbow_h.r",
+     "t": 0.95,
+     "max_keys": 144
+    },
+    "rt60_opt": {
+     "err": 0.0091,
+     "bone": "index_1.r",
+     "t": 1.583,
+     "max_keys": 96
+    }
+   },
+   "gideon_hoh_death": {
+    "p30": {
+     "err": 0.0704,
+     "bone": "knee_h.l",
+     "t": 1.75,
+     "max_keys": 77
+    },
+    "p60_opt": {
+     "err": 0.0106,
+     "bone": "haloslot",
+     "t": 1.583,
+     "max_keys": 99
+    },
+    "p60": {
+     "err": 0.0032,
+     "bone": "toes.l",
+     "t": 1.717,
+     "max_keys": 156
+    },
+    "rt60": {
+     "err": 0.0032,
+     "bone": "toes.l",
+     "t": 1.717,
+     "max_keys": 156
+    },
+    "rt60_opt": {
+     "err": 0.0106,
+     "bone": "haloslot",
+     "t": 1.583,
+     "max_keys": 99
+    }
+   },
+   "gideon_hoh_empty": {
+    "p30": {
+     "err": 0.0038,
+     "bone": "index_2.l",
+     "t": 0.567,
+     "max_keys": 62
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "middle_3.r",
+     "t": 1.283,
+     "max_keys": 94
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.383,
+     "max_keys": 131
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.05,
+     "max_keys": 131
+    },
+    "rt60_opt": {
+     "err": 2.2229,
+     "bone": "haloslot",
+     "t": 0.783,
+     "max_keys": 94
+    }
+   },
+   "gideon_hoh_groundstorm": {
+    "p30": {
+     "err": 0.0522,
+     "bone": "index_2.r",
+     "t": 2.283,
+     "max_keys": 96
+    },
+    "p60_opt": {
+     "err": 0.0091,
+     "bone": "pit.l",
+     "t": 0.583,
+     "max_keys": 128
+    },
+    "p60": {
+     "err": 0.0017,
+     "bone": "index_3.r",
+     "t": 2.133,
+     "max_keys": 191
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.567,
+     "max_keys": 191
+    },
+    "rt60_opt": {
+     "err": 2.2235,
+     "bone": "haloslot",
+     "t": 2.533,
+     "max_keys": 128
+    }
+   },
+   "gideon_hoh_heaven": {
+    "p30": {
+     "err": 0.127,
+     "bone": "index_2.r",
+     "t": 3.167,
+     "max_keys": 106
+    },
+    "p60_opt": {
+     "err": 0.0858,
+     "bone": "index_2.r",
+     "t": 3.167,
+     "max_keys": 154
+    },
+    "p60": {
+     "err": 0.0003,
+     "bone": "index_2.r",
+     "t": 3.133,
+     "max_keys": 216
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.8,
+     "max_keys": 216
+    },
+    "rt60_opt": {
+     "err": 2.2232,
+     "bone": "haloslot",
+     "t": 1.05,
+     "max_keys": 154
+    }
+   },
+   "gideon_hoh_hit": {
+    "p30": {
+     "err": 0.0112,
+     "bone": "index_2.l",
+     "t": 0.117,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0015,
+     "bone": "spring_cape_l_3",
+     "t": 0.167,
+     "max_keys": 27
+    },
+    "p60": {
+     "err": 0.0001,
+     "bone": "pinky_2.l",
+     "t": 0.05,
+     "max_keys": 31
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.483,
+     "max_keys": 31
+    },
+    "rt60_opt": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.483,
+     "max_keys": 27
+    }
+   },
+   "gideon_hoh_idle": {
+    "p30": {
+     "err": 0.0038,
+     "bone": "pinky_2.l",
+     "t": 0.633,
+     "max_keys": 80
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "middle_2.r",
+     "t": 2.283,
+     "max_keys": 112
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 2.217,
+     "max_keys": 216
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 3.25,
+     "max_keys": 216
+    },
+    "rt60_opt": {
+     "err": 2.2231,
+     "bone": "haloslot",
+     "t": 3.217,
+     "max_keys": 112
+    }
+   },
+   "gideon_hoh_javelin": {
+    "p30": {
+     "err": 0.0696,
+     "bone": "thumb_3.r",
+     "t": 0.75,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0156,
+     "bone": "pinky_2.l",
+     "t": 1.0,
+     "max_keys": 73
+    },
+    "p60": {
+     "err": 0.0007,
+     "bone": "pinky_2.r",
+     "t": 0.033,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.333,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 2.2227,
+     "bone": "haloslot",
+     "t": 0.633,
+     "max_keys": 73
+    }
+   },
+   "gideon_hoh_lunge": {
+    "p30": {
+     "err": 0.0525,
+     "bone": "thumb_3.r",
+     "t": 0.25,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0055,
+     "bone": "middle_2.r",
+     "t": 0.117,
+     "max_keys": 68
+    },
+    "p60": {
+     "err": 0.0006,
+     "bone": "elbow_h.r",
+     "t": 0.2,
+     "max_keys": 96
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.367,
+     "max_keys": 96
+    },
+    "rt60_opt": {
+     "err": 2.2231,
+     "bone": "haloslot",
+     "t": 0.533,
+     "max_keys": 68
+    }
+   },
+   "gideon_hoh_parry": {
+    "p30": {
+     "err": 0.0123,
+     "bone": "middle_2.l",
+     "t": 0.583,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0062,
+     "bone": "pinky_1.l",
+     "t": 0.283,
+     "max_keys": 45
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.467,
+     "max_keys": 71
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.033,
+     "max_keys": 71
+    },
+    "rt60_opt": {
+     "err": 2.2235,
+     "bone": "haloslot",
+     "t": 0.917,
+     "max_keys": 45
+    }
+   },
+   "gideon_hoh_prayer": {
+    "p30": {
+     "err": 0.0199,
+     "bone": "spring_cape_r_3",
+     "t": 3.75,
+     "max_keys": 129
+    },
+    "p60_opt": {
+     "err": 0.003,
+     "bone": "toes.l",
+     "t": 0.717,
+     "max_keys": 169
+    },
+    "p60": {
+     "err": 0.0001,
+     "bone": "spring_cape_l_3",
+     "t": 2.883,
+     "max_keys": 264
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 3.95,
+     "max_keys": 264
+    },
+    "rt60_opt": {
+     "err": 2.2229,
+     "bone": "haloslot",
+     "t": 0.5,
+     "max_keys": 169
+    }
+   },
+   "gideon_hoh_rain": {
+    "p30": {
+     "err": 0.0104,
+     "bone": "pinky_2.l",
+     "t": 0.917,
+     "max_keys": 89
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "toes.r",
+     "t": 2.0,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.55,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 2.45,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 2.2238,
+     "bone": "haloslot",
+     "t": 2.083,
+     "max_keys": 127
+    }
+   },
+   "gideon_hoh_rapture": {
+    "p30": {
+     "err": 0.0068,
+     "bone": "index_2.l",
+     "t": 3.25,
+     "max_keys": 117
+    },
+    "p60_opt": {
+     "err": 0.0035,
+     "bone": "index_1.l",
+     "t": 1.2,
+     "max_keys": 159
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.483,
+     "max_keys": 241
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.6,
+     "max_keys": 241
+    },
+    "rt60_opt": {
+     "err": 2.2233,
+     "bone": "haloslot",
+     "t": 3.05,
+     "max_keys": 159
+    }
+   },
+   "gideon_hoh_run": {
+    "p30": {
+     "err": 0.0378,
+     "bone": "knee_h.r",
+     "t": 0.75,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "index_1.r",
+     "t": 0.217,
+     "max_keys": 41
+    },
+    "p60": {
+     "err": 0.0002,
+     "bone": "foot.r",
+     "t": 0.783,
+     "max_keys": 49
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.317,
+     "max_keys": 49
+    },
+    "rt60_opt": {
+     "err": 2.2225,
+     "bone": "haloslot",
+     "t": 0.217,
+     "max_keys": 41
+    }
+   },
+   "gideon_hoh_shieldthrow": {
+    "p30": {
+     "err": 0.0537,
+     "bone": "middle_2.l",
+     "t": 0.583,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0278,
+     "bone": "middle_3.l",
+     "t": 0.717,
+     "max_keys": 66
+    },
+    "p60": {
+     "err": 0.0024,
+     "bone": "pinky_2.l",
+     "t": 0.367,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 1.367,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 2.2227,
+     "bone": "haloslot",
+     "t": 1.117,
+     "max_keys": 66
+    }
+   },
+   "gideon_hoh_stagger": {
+    "p30": {
+     "err": 0.0402,
+     "bone": "toes.r",
+     "t": 0.083,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0034,
+     "bone": "ring_1.l",
+     "t": 0.133,
+     "max_keys": 70
+    },
+    "p60": {
+     "err": 0.0001,
+     "bone": "toes.r",
+     "t": 0.117,
+     "max_keys": 96
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.9,
+     "max_keys": 96
+    },
+    "rt60_opt": {
+     "err": 2.2227,
+     "bone": "haloslot",
+     "t": 0.283,
+     "max_keys": 70
+    }
+   },
+   "gideon_hoh_swordcombo": {
+    "p30": {
+     "err": 0.1405,
+     "bone": "index_3.r",
+     "t": 0.583,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0086,
+     "bone": "index_1.r",
+     "t": 0.45,
+     "max_keys": 105
+    },
+    "p60": {
+     "err": 0.0072,
+     "bone": "index_3.r",
+     "t": 0.633,
+     "max_keys": 156
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.5,
+     "max_keys": 156
+    },
+    "rt60_opt": {
+     "err": 2.2231,
+     "bone": "haloslot",
+     "t": 0.167,
+     "max_keys": 105
+    }
+   },
+   "gideon_hoh_throw": {
+    "p30": {
+     "err": 0.0908,
+     "bone": "index_2.r",
+     "t": 0.583,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0093,
+     "bone": "hand.r",
+     "t": 0.117,
+     "max_keys": 86
+    },
+    "p60": {
+     "err": 0.0031,
+     "bone": "ring_2.r",
+     "t": 1.05,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.483,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 2.2227,
+     "bone": "haloslot",
+     "t": 1.25,
+     "max_keys": 86
+    }
+   },
+   "gideon_hoh_thunderstep": {
+    "p30": {
+     "err": 0.0268,
+     "bone": "index_2.l",
+     "t": 0.75,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "spring_cape_l_3",
+     "t": 0.917,
+     "max_keys": 62
+    },
+    "p60": {
+     "err": 0.0001,
+     "bone": "middle_2.l",
+     "t": 0.717,
+     "max_keys": 84
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.533,
+     "max_keys": 84
+    },
+    "rt60_opt": {
+     "err": 2.2225,
+     "bone": "haloslot",
+     "t": 0.333,
+     "max_keys": 62
+    }
+   },
+   "gideon_hoh_walk": {
+    "p30": {
+     "err": 0.0052,
+     "bone": "knee_h.l",
+     "t": 0.783,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.004,
+     "bone": "index_1.r",
+     "t": 1.0,
+     "max_keys": 57
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "foot.r",
+     "t": 0.617,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 2.2224,
+     "bone": "haloslot",
+     "t": 0.167,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 2.2229,
+     "bone": "haloslot",
+     "t": 0.967,
+     "max_keys": 57
+    }
+   }
+  },
+  "gorger": {
+   "gorger_belly": {
+    "p30": {
+     "err": 0.0844,
+     "bone": "pinky_2.l",
+     "t": 0.917,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0083,
+     "bone": "middle_2.r",
+     "t": 1.917,
+     "max_keys": 131
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.733,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_1.l",
+     "t": 2.4,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0083,
+     "bone": "middle_2.r",
+     "t": 1.917,
+     "max_keys": 131
+    }
+   },
+   "gorger_brace": {
+    "p30": {
+     "err": 0.0019,
+     "bone": "middle_2.l",
+     "t": 1.15,
+     "max_keys": 35
+    },
+    "p60_opt": {
+     "err": 0.0048,
+     "bone": "toes.r",
+     "t": 1.1,
+     "max_keys": 59
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.217,
+     "max_keys": 72
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.217,
+     "max_keys": 72
+    },
+    "rt60_opt": {
+     "err": 0.0048,
+     "bone": "toes.r",
+     "t": 1.1,
+     "max_keys": 59
+    }
+   },
+   "gorger_charge": {
+    "p30": {
+     "err": 0.0154,
+     "bone": "toes.r",
+     "t": 0.35,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_1.r",
+     "t": 0.417,
+     "max_keys": 48
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.133,
+     "max_keys": 48
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.217,
+     "max_keys": 48
+    },
+    "rt60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_1.r",
+     "t": 0.417,
+     "max_keys": 48
+    }
+   },
+   "gorger_chop": {
+    "p30": {
+     "err": 0.1492,
+     "bone": "index_2.r",
+     "t": 0.917,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0097,
+     "bone": "toes.l",
+     "t": 0.85,
+     "max_keys": 123
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thigh_tw.l",
+     "t": 0.383,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.35,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0097,
+     "bone": "toes.l",
+     "t": 0.85,
+     "max_keys": 123
+    }
+   },
+   "gorger_club": {
+    "p30": {
+     "err": 0.1058,
+     "bone": "middle_2.l",
+     "t": 0.85,
+     "max_keys": 59
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "pinky_2.r",
+     "t": 1.917,
+     "max_keys": 110
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.983,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.983,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0028,
+     "bone": "pinky_2.r",
+     "t": 1.917,
+     "max_keys": 110
+    }
+   },
+   "gorger_death": {
+    "p30": {
+     "err": 0.1238,
+     "bone": "toes.l",
+     "t": 1.35,
+     "max_keys": 70
+    },
+    "p60_opt": {
+     "err": 0.0112,
+     "bone": "toes.l",
+     "t": 0.9,
+     "max_keys": 130
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.667,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.667,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0112,
+     "bone": "toes.l",
+     "t": 0.9,
+     "max_keys": 130
+    }
+   },
+   "gorger_devour": {
+    "p30": {
+     "err": 0.0421,
+     "bone": "index_3.l",
+     "t": 0.117,
+     "max_keys": 101
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "pinky_2.l",
+     "t": 2.217,
+     "max_keys": 195
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.333,
+     "max_keys": 205
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 1.4,
+     "max_keys": 205
+    },
+    "rt60_opt": {
+     "err": 1.5558,
+     "bone": "handslot.r",
+     "t": 2.533,
+     "max_keys": 195
+    }
+   },
+   "gorger_feast": {
+    "p30": {
+     "err": 0.0426,
+     "bone": "index_3.l",
+     "t": 0.117,
+     "max_keys": 141
+    },
+    "p60_opt": {
+     "err": 0.0067,
+     "bone": "ring_2.r",
+     "t": 4.467,
+     "max_keys": 267
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 2.733,
+     "max_keys": 301
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 2.1,
+     "max_keys": 301
+    },
+    "rt60_opt": {
+     "err": 1.5567,
+     "bone": "handslot.r",
+     "t": 1.25,
+     "max_keys": 267
+    }
+   },
+   "gorger_forks": {
+    "p30": {
+     "err": 0.1173,
+     "bone": "middle_2.l",
+     "t": 1.55,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "pinky_1.l",
+     "t": 0.267,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 1.033,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 1.133,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 1.5556,
+     "bone": "handslot.r",
+     "t": 0.267,
+     "max_keys": 133
+    }
+   },
+   "gorger_hit": {
+    "p30": {
+     "err": 0.1025,
+     "bone": "index_2.r",
+     "t": 0.05,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.004,
+     "bone": "pinky_2.l",
+     "t": 0.133,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 0.167,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 0.1,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 1.5552,
+     "bone": "handslot.r",
+     "t": 0.133,
+     "max_keys": 37
+    }
+   },
+   "gorger_idle": {
+    "p30": {
+     "err": 0.0051,
+     "bone": "pinky_2.r",
+     "t": 2.967,
+     "max_keys": 100
+    },
+    "p60_opt": {
+     "err": 0.0053,
+     "bone": "ring_2.r",
+     "t": 2.95,
+     "max_keys": 136
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 2.65,
+     "max_keys": 216
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 3.3,
+     "max_keys": 216
+    },
+    "rt60_opt": {
+     "err": 1.5573,
+     "bone": "handslot.r",
+     "t": 2.933,
+     "max_keys": 136
+    }
+   },
+   "gorger_rats": {
+    "p30": {
+     "err": 0.1528,
+     "bone": "pinky_2.l",
+     "t": 1.55,
+     "max_keys": 72
+    },
+    "p60_opt": {
+     "err": 0.0152,
+     "bone": "middle_2.l",
+     "t": 2.083,
+     "max_keys": 143
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.383,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 2.067,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.5553,
+     "bone": "handslot.r",
+     "t": 1.5,
+     "max_keys": 143
+    }
+   },
+   "gorger_retch": {
+    "p30": {
+     "err": 0.0412,
+     "bone": "index_3.l",
+     "t": 0.117,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.006,
+     "bone": "pinky_2.r",
+     "t": 0.733,
+     "max_keys": 117
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 1.4,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 0.133,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 1.5566,
+     "bone": "handslot.r",
+     "t": 1.317,
+     "max_keys": 117
+    }
+   },
+   "gorger_roar": {
+    "p30": {
+     "err": 0.0854,
+     "bone": "index_3.r",
+     "t": 0.017,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0052,
+     "bone": "pinky_2.r",
+     "t": 0.533,
+     "max_keys": 139
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.3,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 1.983,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.5566,
+     "bone": "handslot.r",
+     "t": 2.283,
+     "max_keys": 139
+    }
+   },
+   "gorger_walk": {
+    "p30": {
+     "err": 0.0104,
+     "bone": "knee_h.l",
+     "t": 0.983,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0043,
+     "bone": "toes.l",
+     "t": 1.483,
+     "max_keys": 92
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "foot.l",
+     "t": 0.183,
+     "max_keys": 96
+    },
+    "rt60": {
+     "err": 1.5544,
+     "bone": "handslot.r",
+     "t": 0.3,
+     "max_keys": 96
+    },
+    "rt60_opt": {
+     "err": 1.556,
+     "bone": "handslot.r",
+     "t": 1.233,
+     "max_keys": 92
+    }
+   }
+  },
+  "inquisitor": {
+   "inquisitor_brand": {
+    "p30": {
+     "err": 0.0285,
+     "bone": "middle_2.l",
+     "t": 0.617,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.004,
+     "bone": "index_2.l",
+     "t": 1.05,
+     "max_keys": 103
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 1.567,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 1.567,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.004,
+     "bone": "index_2.l",
+     "t": 1.05,
+     "max_keys": 103
+    }
+   },
+   "inquisitor_chains": {
+    "p30": {
+     "err": 0.0651,
+     "bone": "pinky_2.l",
+     "t": 1.117,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "handslot.l",
+     "t": 1.35,
+     "max_keys": 128
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.283,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.283,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0041,
+     "bone": "handslot.l",
+     "t": 1.35,
+     "max_keys": 128
+    }
+   },
+   "inquisitor_confess": {
+    "p30": {
+     "err": 0.0752,
+     "bone": "index_3.r",
+     "t": 0.95,
+     "max_keys": 76
+    },
+    "p60_opt": {
+     "err": 0.0046,
+     "bone": "pinky_3.l",
+     "t": 1.217,
+     "max_keys": 140
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 1.467,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 1.467,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0046,
+     "bone": "pinky_3.l",
+     "t": 1.217,
+     "max_keys": 140
+    }
+   },
+   "inquisitor_death": {
+    "p30": {
+     "err": 0.0746,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0077,
+     "bone": "handslot.r",
+     "t": 0.45,
+     "max_keys": 129
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.933,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.933,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0077,
+     "bone": "handslot.r",
+     "t": 0.45,
+     "max_keys": 129
+    }
+   },
+   "inquisitor_heat": {
+    "p30": {
+     "err": 0.0143,
+     "bone": "knee_h.r",
+     "t": 1.617,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "pinky_2.l",
+     "t": 2.05,
+     "max_keys": 125
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 1.083,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 2.033,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 1.9472,
+     "bone": "handslot.r",
+     "t": 0.65,
+     "max_keys": 125
+    }
+   },
+   "inquisitor_hit": {
+    "p30": {
+     "err": 0.0244,
+     "bone": "spring_chain_cl_3",
+     "t": 0.217,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0045,
+     "bone": "pinky_2.r",
+     "t": 0.15,
+     "max_keys": 30
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.283,
+     "max_keys": 31
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 31
+    },
+    "rt60_opt": {
+     "err": 1.9461,
+     "bone": "handslot.r",
+     "t": 0.483,
+     "max_keys": 30
+    }
+   },
+   "inquisitor_idle": {
+    "p30": {
+     "err": 0.0025,
+     "bone": "pinky_2.l",
+     "t": 2.2,
+     "max_keys": 83
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "toes.r",
+     "t": 0.533,
+     "max_keys": 145
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.r",
+     "t": 0.317,
+     "max_keys": 192
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 1.567,
+     "max_keys": 192
+    },
+    "rt60_opt": {
+     "err": 1.9469,
+     "bone": "handslot.r",
+     "t": 0.717,
+     "max_keys": 145
+    }
+   },
+   "inquisitor_pyre": {
+    "p30": {
+     "err": 0.0797,
+     "bone": "pinky_2.r",
+     "t": 1.85,
+     "max_keys": 57
+    },
+    "p60_opt": {
+     "err": 0.0286,
+     "bone": "middle_2.l",
+     "t": 2.133,
+     "max_keys": 106
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.3,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 1.683,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.9471,
+     "bone": "handslot.r",
+     "t": 2.267,
+     "max_keys": 106
+    }
+   },
+   "inquisitor_roar": {
+    "p30": {
+     "err": 0.0594,
+     "bone": "index_3.r",
+     "t": 0.017,
+     "max_keys": 71
+    },
+    "p60_opt": {
+     "err": 0.0047,
+     "bone": "middle_2.l",
+     "t": 1.733,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 2.383,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 1.5,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.9474,
+     "bone": "handslot.r",
+     "t": 1.667,
+     "max_keys": 127
+    }
+   },
+   "inquisitor_run": {
+    "p30": {
+     "err": 0.0372,
+     "bone": "pinky_2.l",
+     "t": 0.383,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0017,
+     "bone": "pinky_1.r",
+     "t": 0.6,
+     "max_keys": 48
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.267,
+     "max_keys": 48
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 0.05,
+     "max_keys": 48
+    },
+    "rt60_opt": {
+     "err": 1.947,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 48
+    }
+   },
+   "inquisitor_shackle": {
+    "p30": {
+     "err": 0.0984,
+     "bone": "pinky_2.l",
+     "t": 0.683,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.014,
+     "bone": "spring_chain_cl_3",
+     "t": 1.633,
+     "max_keys": 84
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 0.567,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 1.467,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 1.9478,
+     "bone": "handslot.r",
+     "t": 1.7,
+     "max_keys": 84
+    }
+   },
+   "inquisitor_splash": {
+    "p30": {
+     "err": 0.0426,
+     "bone": "index_2.r",
+     "t": 0.85,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "index_1.r",
+     "t": 1.25,
+     "max_keys": 116
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.5,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 0.217,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 1.9462,
+     "bone": "handslot.r",
+     "t": 1.4,
+     "max_keys": 116
+    }
+   },
+   "inquisitor_verdict": {
+    "p30": {
+     "err": 0.1952,
+     "bone": "spring_chain_cl_3",
+     "t": 1.383,
+     "max_keys": 74
+    },
+    "p60_opt": {
+     "err": 0.004,
+     "bone": "middle_2.l",
+     "t": 0.233,
+     "max_keys": 133
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.433,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 2.533,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 1.947,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 133
+    }
+   },
+   "inquisitor_walk": {
+    "p30": {
+     "err": 0.0114,
+     "bone": "spring_chain_cl_3",
+     "t": 0.483,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "index_1.r",
+     "t": 1.067,
+     "max_keys": 84
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "foot.l",
+     "t": 0.133,
+     "max_keys": 84
+    },
+    "rt60": {
+     "err": 1.946,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 84
+    },
+    "rt60_opt": {
+     "err": 1.949,
+     "bone": "handslot.r",
+     "t": 0.367,
+     "max_keys": 84
+    }
+   }
+  },
+  "isaac": {
+   "isaac_block": {
+    "p30": {
+     "err": 0.0098,
+     "bone": "pinky_3.l",
+     "t": 0.017,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0018,
+     "bone": "index_2.r",
+     "t": 0.367,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 0.1,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.05,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0018,
+     "bone": "index_2.r",
+     "t": 0.367,
+     "max_keys": 37
+    }
+   },
+   "isaac_brimstone": {
+    "p30": {
+     "err": 0.0603,
+     "bone": "index_3.l",
+     "t": 0.65,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "toes.r",
+     "t": 0.867,
+     "max_keys": 91
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.383,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.383,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0021,
+     "bone": "toes.r",
+     "t": 0.867,
+     "max_keys": 91
+    }
+   },
+   "isaac_death": {
+    "p30": {
+     "err": 0.0988,
+     "bone": "knee_h.r",
+     "t": 1.017,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0247,
+     "bone": "handslot.r",
+     "t": 1.55,
+     "max_keys": 129
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.267,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.267,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0247,
+     "bone": "handslot.r",
+     "t": 1.55,
+     "max_keys": 129
+    }
+   },
+   "isaac_hit": {
+    "p30": {
+     "err": 0.0363,
+     "bone": "middle_2.l",
+     "t": 0.083,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0013,
+     "bone": "pinky_2.l",
+     "t": 0.117,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.267,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 0.017,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 1.8774,
+     "bone": "handslot.r",
+     "t": 0.133,
+     "max_keys": 28
+    }
+   },
+   "isaac_idle": {
+    "p30": {
+     "err": 0.0034,
+     "bone": "pinky_2.r",
+     "t": 1.3,
+     "max_keys": 112
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "pinky_3.r",
+     "t": 1.317,
+     "max_keys": 185
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.8,
+     "max_keys": 241
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 1.067,
+     "max_keys": 241
+    },
+    "rt60_opt": {
+     "err": 1.8776,
+     "bone": "handslot.r",
+     "t": 2.817,
+     "max_keys": 185
+    }
+   },
+   "isaac_pages": {
+    "p30": {
+     "err": 0.1295,
+     "bone": "pinky_3.l",
+     "t": 0.55,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0113,
+     "bone": "toes.l",
+     "t": 0.45,
+     "max_keys": 79
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.r",
+     "t": 0.517,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 0.7,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 1.8772,
+     "bone": "handslot.r",
+     "t": 0.833,
+     "max_keys": 79
+    }
+   },
+   "isaac_rapture": {
+    "p30": {
+     "err": 0.0015,
+     "bone": "index_3.l",
+     "t": 0.217,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0023,
+     "bone": "pinky_2.r",
+     "t": 0.9,
+     "max_keys": 94
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.933,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 0.783,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 1.8773,
+     "bone": "handslot.r",
+     "t": 1.567,
+     "max_keys": 94
+    }
+   },
+   "isaac_ray": {
+    "p30": {
+     "err": 0.0251,
+     "bone": "elbow_h.r",
+     "t": 0.15,
+     "max_keys": 119
+    },
+    "p60_opt": {
+     "err": 0.0429,
+     "bone": "toes.l",
+     "t": 0.217,
+     "max_keys": 227
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.r",
+     "t": 0.917,
+     "max_keys": 241
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 2.383,
+     "max_keys": 241
+    },
+    "rt60_opt": {
+     "err": 1.8813,
+     "bone": "handslot.r",
+     "t": 0.8,
+     "max_keys": 227
+    }
+   },
+   "isaac_ring": {
+    "p30": {
+     "err": 0.0414,
+     "bone": "index_3.l",
+     "t": 0.65,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "index_3.l",
+     "t": 0.8,
+     "max_keys": 88
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.0,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 1.15,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 1.879,
+     "bone": "handslot.r",
+     "t": 0.833,
+     "max_keys": 88
+    }
+   },
+   "isaac_roar": {
+    "p30": {
+     "err": 0.0076,
+     "bone": "ring_3.r",
+     "t": 0.483,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "toes.r",
+     "t": 1.717,
+     "max_keys": 141
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.15,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 1.833,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.8787,
+     "bone": "handslot.r",
+     "t": 0.85,
+     "max_keys": 141
+    }
+   },
+   "isaac_run": {
+    "p30": {
+     "err": 0.0386,
+     "bone": "toes.l",
+     "t": 0.2,
+     "max_keys": 21
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "index_2.r",
+     "t": 0.183,
+     "max_keys": 41
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "toes.l",
+     "t": 0.05,
+     "max_keys": 41
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 0.533,
+     "max_keys": 41
+    },
+    "rt60_opt": {
+     "err": 1.8777,
+     "bone": "handslot.r",
+     "t": 0.183,
+     "max_keys": 41
+    }
+   },
+   "isaac_sermon": {
+    "p30": {
+     "err": 0.0165,
+     "bone": "index_3.r",
+     "t": 0.983,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "index_1.r",
+     "t": 0.833,
+     "max_keys": 141
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 1.083,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 1.067,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.8789,
+     "bone": "handslot.r",
+     "t": 1.633,
+     "max_keys": 141
+    }
+   },
+   "isaac_sunburst": {
+    "p30": {
+     "err": 0.1198,
+     "bone": "pinky_3.l",
+     "t": 0.617,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0047,
+     "bone": "pinky_3.l",
+     "t": 1.0,
+     "max_keys": 97
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 0.683,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 0.267,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 1.8788,
+     "bone": "handslot.r",
+     "t": 1.017,
+     "max_keys": 97
+    }
+   },
+   "isaac_walk": {
+    "p30": {
+     "err": 0.0079,
+     "bone": "knee_h.r",
+     "t": 0.15,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0019,
+     "bone": "index_3.l",
+     "t": 0.333,
+     "max_keys": 73
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.35,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 1.8771,
+     "bone": "handslot.r",
+     "t": 1.133,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 1.8781,
+     "bone": "handslot.r",
+     "t": 0.333,
+     "max_keys": 73
+    }
+   }
+  },
+  "lazarus": {
+   "lazarus_block": {
+    "p30": {
+     "err": 0.0133,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.4,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0133,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.083,
+     "max_keys": 35
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.033,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 0.033,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0133,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.083,
+     "max_keys": 35
+    }
+   },
+   "lazarus_brace": {
+    "p30": {
+     "err": 0.002,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.95,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.95,
+     "max_keys": 60
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "kilt_fr_lo",
+     "t": 0.35,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0182,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.0,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0182,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.0,
+     "max_keys": 60
+    }
+   },
+   "lazarus_burrow": {
+    "p30": {
+     "err": 0.0078,
+     "bone": "knee_h.r",
+     "t": 1.217,
+     "max_keys": 41
+    },
+    "p60_opt": {
+     "err": 0.0023,
+     "bone": "middle_2.l",
+     "t": 0.817,
+     "max_keys": 78
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.033,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0417,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.217,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.0419,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.0,
+     "max_keys": 78
+    }
+   },
+   "lazarus_charge": {
+    "p30": {
+     "err": 0.4107,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.183,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0403,
+     "bone": "kilt_b_lo_lo_lo_lo",
+     "t": 0.017,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.417,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.417,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0403,
+     "bone": "kilt_b_lo_lo_lo_lo",
+     "t": 0.017,
+     "max_keys": 37
+    }
+   },
+   "lazarus_chop": {
+    "p30": {
+     "err": 0.1951,
+     "bone": "middle_2.r",
+     "t": 0.65,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0225,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.467,
+     "max_keys": 91
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.533,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0246,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.133,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0249,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.683,
+     "max_keys": 91
+    }
+   },
+   "lazarus_death": {
+    "p30": {
+     "err": 0.1659,
+     "bone": "toes.l",
+     "t": 1.483,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0184,
+     "bone": "kilt_rb_lo_lo_lo_lo",
+     "t": 1.1,
+     "max_keys": 125
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.1,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0246,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.5,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0396,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.9,
+     "max_keys": 125
+    }
+   },
+   "lazarus_emerge": {
+    "p30": {
+     "err": 0.0458,
+     "bone": "index_2.l",
+     "t": 0.45,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0045,
+     "bone": "middle_2.l",
+     "t": 0.283,
+     "max_keys": 85
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.0,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.8545,
+     "bone": "handslot.r",
+     "t": 0.717,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.855,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 85
+    }
+   },
+   "lazarus_graves": {
+    "p30": {
+     "err": 0.0978,
+     "bone": "pinky_2.l",
+     "t": 0.817,
+     "max_keys": 59
+    },
+    "p60_opt": {
+     "err": 0.0142,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.8,
+     "max_keys": 116
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.r",
+     "t": 1.417,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.8545,
+     "bone": "handslot.r",
+     "t": 1.633,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.8555,
+     "bone": "handslot.r",
+     "t": 0.7,
+     "max_keys": 116
+    }
+   },
+   "lazarus_guard": {
+    "p30": {
+     "err": 0.0193,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.017,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0172,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.033,
+     "max_keys": 97
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.667,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.8545,
+     "bone": "handslot.r",
+     "t": 1.183,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.855,
+     "bone": "handslot.r",
+     "t": 1.133,
+     "max_keys": 97
+    }
+   },
+   "lazarus_hit": {
+    "p30": {
+     "err": 0.0146,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.217,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0053,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.033,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.0,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.8545,
+     "bone": "handslot.r",
+     "t": 0.1,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.855,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 28
+    }
+   },
+   "lazarus_idle": {
+    "p30": {
+     "err": 0.0018,
+     "bone": "elbow_h.l",
+     "t": 0.667,
+     "max_keys": 91
+    },
+    "p60_opt": {
+     "err": 0.0017,
+     "bone": "elbow_h.l",
+     "t": 2.033,
+     "max_keys": 173
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.3,
+     "max_keys": 193
+    },
+    "rt60": {
+     "err": 0.8545,
+     "bone": "handslot.r",
+     "t": 2.95,
+     "max_keys": 193
+    },
+    "rt60_opt": {
+     "err": 0.8548,
+     "bone": "handslot.r",
+     "t": 2.283,
+     "max_keys": 173
+    }
+   },
+   "lazarus_rise": {
+    "p30": {
+     "err": 0.1476,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.483,
+     "max_keys": 77
+    },
+    "p60_opt": {
+     "err": 0.0456,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.9,
+     "max_keys": 142
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.15,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.15,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0456,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.9,
+     "max_keys": 142
+    }
+   },
+   "lazarus_roar": {
+    "p30": {
+     "err": 0.0199,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.5,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0186,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.567,
+     "max_keys": 126
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.r",
+     "t": 0.317,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.r",
+     "t": 0.317,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0186,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.567,
+     "max_keys": 126
+    }
+   },
+   "lazarus_roots": {
+    "p30": {
+     "err": 0.1512,
+     "bone": "middle_2.r",
+     "t": 0.617,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0292,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.167,
+     "max_keys": 91
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.383,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.383,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0292,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.167,
+     "max_keys": 91
+    }
+   },
+   "lazarus_run": {
+    "p30": {
+     "err": 0.3165,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.217,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0922,
+     "bone": "kilt_bl_lo_lo_lo_lo",
+     "t": 0.3,
+     "max_keys": 44
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.15,
+     "max_keys": 44
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.15,
+     "max_keys": 44
+    },
+    "rt60_opt": {
+     "err": 0.0922,
+     "bone": "kilt_bl_lo_lo_lo_lo",
+     "t": 0.3,
+     "max_keys": 44
+    }
+   },
+   "lazarus_toss": {
+    "p30": {
+     "err": 0.0836,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.583,
+     "max_keys": 45
+    },
+    "p60_opt": {
+     "err": 0.0278,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.583,
+     "max_keys": 86
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.833,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 0.0171,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.1,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 0.0278,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.583,
+     "max_keys": 86
+    }
+   },
+   "lazarus_walk": {
+    "p30": {
+     "err": 0.0356,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.05,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0057,
+     "bone": "pinky_2.r",
+     "t": 0.85,
+     "max_keys": 67
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "kilt_f_lo_lo_lo",
+     "t": 0.033,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "kilt_f_lo_lo_lo",
+     "t": 0.033,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0057,
+     "bone": "pinky_2.r",
+     "t": 0.85,
+     "max_keys": 67
+    }
+   },
+   "lazarus_whirl": {
+    "p30": {
+     "err": 0.1094,
+     "bone": "kilt_bl_lo_lo_lo_lo",
+     "t": 0.383,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0127,
+     "bone": "kilt_lb_lo_lo",
+     "t": 0.35,
+     "max_keys": 54
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.033,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.033,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0127,
+     "bone": "kilt_lb_lo_lo",
+     "t": 0.35,
+     "max_keys": 54
+    }
+   }
+  },
+  "lazarus_chained": {
+   "lazarus_chained_block": {
+    "p30": {
+     "err": 0.1105,
+     "bone": "spring_chain_wl_3",
+     "t": 0.017,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0083,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.067,
+     "max_keys": 36
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.l",
+     "t": 0.083,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.5,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0083,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.067,
+     "max_keys": 36
+    }
+   },
+   "lazarus_chained_brace": {
+    "p30": {
+     "err": 0.002,
+     "bone": "kilt_f_lo_lo_lo",
+     "t": 0.183,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "foot.r",
+     "t": 0.25,
+     "max_keys": 59
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.417,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0198,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.0,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0198,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.0,
+     "max_keys": 59
+    }
+   },
+   "lazarus_chained_brand": {
+    "p30": {
+     "err": 0.0486,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 1.75,
+     "max_keys": 72
+    },
+    "p60_opt": {
+     "err": 0.0245,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.867,
+     "max_keys": 137
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.883,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0566,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.883,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0587,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.483,
+     "max_keys": 137
+    }
+   },
+   "lazarus_chained_cross": {
+    "p30": {
+     "err": 0.0816,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 1.383,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0718,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.933,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.233,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 1.233,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0718,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.933,
+     "max_keys": 107
+    }
+   },
+   "lazarus_chained_cyclone": {
+    "p30": {
+     "err": 0.2925,
+     "bone": "spring_chain_wr_3",
+     "t": 0.45,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0511,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.45,
+     "max_keys": 55
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_rope_n_3",
+     "t": 0.033,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_rope_n_3",
+     "t": 0.033,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0511,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.45,
+     "max_keys": 55
+    }
+   },
+   "lazarus_chained_death": {
+    "p30": {
+     "err": 0.1296,
+     "bone": "spring_chain_al_3",
+     "t": 0.95,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0196,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.25,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_chain_wr_2",
+     "t": 1.1,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0025,
+     "bone": "kilt_f_lo_lo_lo",
+     "t": 1.367,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0196,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.25,
+     "max_keys": 107
+    }
+   },
+   "lazarus_chained_emerge": {
+    "p30": {
+     "err": 0.0443,
+     "bone": "index_2.l",
+     "t": 0.45,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "ring_3.l",
+     "t": 0.983,
+     "max_keys": 84
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "kilt_l_lo",
+     "t": 0.017,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.874,
+     "bone": "handslot.r",
+     "t": 0.417,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.8744,
+     "bone": "handslot.r",
+     "t": 0.617,
+     "max_keys": 84
+    }
+   },
+   "lazarus_chained_hit": {
+    "p30": {
+     "err": 0.0491,
+     "bone": "spring_chain_wl_3",
+     "t": 0.083,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0153,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.1,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_skirt_br_3",
+     "t": 0.167,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.874,
+     "bone": "handslot.r",
+     "t": 0.117,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.874,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 28
+    }
+   },
+   "lazarus_chained_idle": {
+    "p30": {
+     "err": 0.0017,
+     "bone": "thumb_3.l",
+     "t": 0.483,
+     "max_keys": 76
+    },
+    "p60_opt": {
+     "err": 0.0016,
+     "bone": "elbow_h.l",
+     "t": 1.667,
+     "max_keys": 143
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_chain_wr_2",
+     "t": 0.45,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.874,
+     "bone": "handslot.r",
+     "t": 2.55,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.8747,
+     "bone": "handslot.r",
+     "t": 1.85,
+     "max_keys": 143
+    }
+   },
+   "lazarus_chained_rise": {
+    "p30": {
+     "err": 0.0699,
+     "bone": "kilt_fr_lo_lo_lo_lo",
+     "t": 0.317,
+     "max_keys": 78
+    },
+    "p60_opt": {
+     "err": 0.0204,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.333,
+     "max_keys": 149
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 1.433,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 1.65,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0204,
+     "bone": "kilt_r_lo_lo_lo_lo",
+     "t": 0.333,
+     "max_keys": 149
+    }
+   },
+   "lazarus_chained_roar": {
+    "p30": {
+     "err": 0.0762,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.683,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0223,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.45,
+     "max_keys": 129
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 1.017,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0067,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.45,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0218,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.567,
+     "max_keys": 129
+    }
+   },
+   "lazarus_chained_run": {
+    "p30": {
+     "err": 0.2093,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.383,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0308,
+     "bone": "kilt_bl_lo_lo_lo_lo",
+     "t": 0.3,
+     "max_keys": 44
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.l",
+     "t": 0.3,
+     "max_keys": 44
+    },
+    "rt60": {
+     "err": 0.0042,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.15,
+     "max_keys": 44
+    },
+    "rt60_opt": {
+     "err": 0.0308,
+     "bone": "kilt_bl_lo_lo_lo_lo",
+     "t": 0.3,
+     "max_keys": 44
+    }
+   },
+   "lazarus_chained_sealbreak": {
+    "p30": {
+     "err": 0.0739,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.85,
+     "max_keys": 72
+    },
+    "p60_opt": {
+     "err": 0.0315,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 2.033,
+     "max_keys": 141
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.8,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0888,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.35,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0892,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.2,
+     "max_keys": 141
+    }
+   },
+   "lazarus_chained_strangle": {
+    "p30": {
+     "err": 0.1155,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.95,
+     "max_keys": 62
+    },
+    "p60_opt": {
+     "err": 0.0549,
+     "bone": "kilt_b_lo_lo_lo_lo",
+     "t": 0.733,
+     "max_keys": 119
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 1.6,
+     "max_keys": 127
+    },
+    "rt60": {
+     "err": 0.0888,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 1.1,
+     "max_keys": 127
+    },
+    "rt60_opt": {
+     "err": 0.0894,
+     "bone": "kilt_f_lo_lo_lo_lo",
+     "t": 0.25,
+     "max_keys": 119
+    }
+   },
+   "lazarus_chained_sweep": {
+    "p30": {
+     "err": 0.1126,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.85,
+     "max_keys": 60
+    },
+    "p60_opt": {
+     "err": 0.0275,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.217,
+     "max_keys": 115
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.867,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.867,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0275,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 0.217,
+     "max_keys": 115
+    }
+   },
+   "lazarus_chained_tripwire": {
+    "p30": {
+     "err": 0.1803,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.617,
+     "max_keys": 57
+    },
+    "p60_opt": {
+     "err": 0.0276,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.8,
+     "max_keys": 106
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 1.1,
+     "max_keys": 115
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 1.1,
+     "max_keys": 115
+    },
+    "rt60_opt": {
+     "err": 0.0276,
+     "bone": "kilt_l_lo_lo_lo_lo",
+     "t": 1.8,
+     "max_keys": 106
+    }
+   },
+   "lazarus_chained_under": {
+    "p30": {
+     "err": 0.0078,
+     "bone": "knee_h.l",
+     "t": 1.217,
+     "max_keys": 41
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "middle_2.l",
+     "t": 0.817,
+     "max_keys": 77
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.r",
+     "t": 1.25,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 0.0151,
+     "bone": "kilt_rb_lo_lo_lo_lo",
+     "t": 1.183,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 0.0151,
+     "bone": "kilt_rb_lo_lo_lo_lo",
+     "t": 0.033,
+     "max_keys": 77
+    }
+   },
+   "lazarus_chained_walk": {
+    "p30": {
+     "err": 0.0444,
+     "bone": "kilt_fl_lo_lo_lo_lo",
+     "t": 0.017,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0052,
+     "bone": "index_1.r",
+     "t": 0.767,
+     "max_keys": 61
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.533,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0151,
+     "bone": "kilt_rb_lo_lo_lo_lo",
+     "t": 0.65,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0157,
+     "bone": "kilt_rb_lo_lo_lo_lo",
+     "t": 0.733,
+     "max_keys": 61
+    }
+   }
+  },
+  "lilith": {
+   "lilith_ashstep": {
+    "p30": {
+     "err": 0.0134,
+     "bone": "toes.l",
+     "t": 0.083,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0047,
+     "bone": "toes.r",
+     "t": 0.583,
+     "max_keys": 59
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.l",
+     "t": 0.883,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.l",
+     "t": 0.65,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0047,
+     "bone": "toes.r",
+     "t": 0.583,
+     "max_keys": 59
+    }
+   },
+   "lilith_ashstep_in": {
+    "p30": {
+     "err": 0.0125,
+     "bone": "knee_h.l",
+     "t": 0.883,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0127,
+     "bone": "toes.l",
+     "t": 0.583,
+     "max_keys": 58
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.25,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.25,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0127,
+     "bone": "toes.l",
+     "t": 0.583,
+     "max_keys": 58
+    }
+   },
+   "lilith_block": {
+    "p30": {
+     "err": 0.0072,
+     "bone": "elbow_h.r",
+     "t": 0.15,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "index_3.r",
+     "t": 0.367,
+     "max_keys": 36
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.r",
+     "t": 0.167,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.0,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0026,
+     "bone": "index_3.r",
+     "t": 0.367,
+     "max_keys": 36
+    }
+   },
+   "lilith_book": {
+    "p30": {
+     "err": 0.034,
+     "bone": "ring_2.l",
+     "t": 0.65,
+     "max_keys": 48
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "middle_3.l",
+     "t": 0.95,
+     "max_keys": 90
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.333,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.067,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "middle_3.l",
+     "t": 0.95,
+     "max_keys": 90
+    }
+   },
+   "lilith_brew": {
+    "p30": {
+     "err": 0.0903,
+     "bone": "index_1.l",
+     "t": 0.483,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "toes.l",
+     "t": 0.467,
+     "max_keys": 75
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.317,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.317,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 0.0042,
+     "bone": "toes.l",
+     "t": 0.467,
+     "max_keys": 75
+    }
+   },
+   "lilith_charms": {
+    "p30": {
+     "err": 0.0325,
+     "bone": "middle_3.l",
+     "t": 0.483,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0038,
+     "bone": "middle_3.l",
+     "t": 0.817,
+     "max_keys": 73
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_robe_fl_1",
+     "t": 0.883,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "spring_robe_fl_1",
+     "t": 0.883,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 0.0038,
+     "bone": "middle_3.l",
+     "t": 0.817,
+     "max_keys": 73
+    }
+   },
+   "lilith_death": {
+    "p30": {
+     "err": 0.1038,
+     "bone": "handslot.l",
+     "t": 1.117,
+     "max_keys": 70
+    },
+    "p60_opt": {
+     "err": 0.0222,
+     "bone": "handslot.r",
+     "t": 1.55,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "toes.r",
+     "t": 1.683,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "toes.r",
+     "t": 1.683,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0222,
+     "bone": "handslot.r",
+     "t": 1.55,
+     "max_keys": 127
+    }
+   },
+   "lilith_hit": {
+    "p30": {
+     "err": 0.0365,
+     "bone": "index_2.r",
+     "t": 0.083,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0009,
+     "bone": "pinky_2.l",
+     "t": 0.3,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 0.183,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 0.083,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 1.6605,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 28
+    }
+   },
+   "lilith_idle": {
+    "p30": {
+     "err": 0.003,
+     "bone": "ring_2.l",
+     "t": 0.65,
+     "max_keys": 111
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "middle_2.r",
+     "t": 1.05,
+     "max_keys": 176
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 2.667,
+     "max_keys": 241
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 1.717,
+     "max_keys": 241
+    },
+    "rt60_opt": {
+     "err": 1.661,
+     "bone": "handslot.r",
+     "t": 2.9,
+     "max_keys": 176
+    }
+   },
+   "lilith_pages": {
+    "p30": {
+     "err": 0.0893,
+     "bone": "knee_h.l",
+     "t": 1.183,
+     "max_keys": 43
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "index_2.r",
+     "t": 0.733,
+     "max_keys": 81
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 1.017,
+     "max_keys": 85
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 1.317,
+     "max_keys": 85
+    },
+    "rt60_opt": {
+     "err": 1.6611,
+     "bone": "handslot.r",
+     "t": 0.467,
+     "max_keys": 81
+    }
+   },
+   "lilith_pyre": {
+    "p30": {
+     "err": 0.0597,
+     "bone": "middle_3.r",
+     "t": 0.617,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "middle_3.l",
+     "t": 1.05,
+     "max_keys": 84
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.l",
+     "t": 0.967,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 1.233,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 1.6609,
+     "bone": "handslot.r",
+     "t": 0.417,
+     "max_keys": 84
+    }
+   },
+   "lilith_roar": {
+    "p30": {
+     "err": 0.012,
+     "bone": "middle_3.r",
+     "t": 1.2,
+     "max_keys": 62
+    },
+    "p60_opt": {
+     "err": 0.0038,
+     "bone": "toes.l",
+     "t": 1.467,
+     "max_keys": 119
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.l",
+     "t": 0.233,
+     "max_keys": 127
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 1.283,
+     "max_keys": 127
+    },
+    "rt60_opt": {
+     "err": 1.6613,
+     "bone": "handslot.r",
+     "t": 1.433,
+     "max_keys": 119
+    }
+   },
+   "lilith_run": {
+    "p30": {
+     "err": 0.0296,
+     "bone": "knee_h.l",
+     "t": 0.183,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "middle_3.l",
+     "t": 0.083,
+     "max_keys": 30
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wrist.l",
+     "t": 0.35,
+     "max_keys": 30
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 30
+    },
+    "rt60_opt": {
+     "err": 1.6606,
+     "bone": "handslot.r",
+     "t": 0.15,
+     "max_keys": 30
+    }
+   },
+   "lilith_skycurse": {
+    "p30": {
+     "err": 0.0064,
+     "bone": "middle_3.r",
+     "t": 1.883,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "index_3.l",
+     "t": 1.117,
+     "max_keys": 129
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.967,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 1.4,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 1.6615,
+     "bone": "handslot.r",
+     "t": 1.883,
+     "max_keys": 129
+    }
+   },
+   "lilith_twigs": {
+    "p30": {
+     "err": 0.0654,
+     "bone": "elbow_h.r",
+     "t": 0.55,
+     "max_keys": 40
+    },
+    "p60_opt": {
+     "err": 0.0054,
+     "bone": "toes.l",
+     "t": 1.233,
+     "max_keys": 79
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 0.1,
+     "max_keys": 79
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 0.8,
+     "max_keys": 79
+    },
+    "rt60_opt": {
+     "err": 1.6614,
+     "bone": "handslot.r",
+     "t": 0.683,
+     "max_keys": 79
+    }
+   },
+   "lilith_walk": {
+    "p30": {
+     "err": 0.0716,
+     "bone": "toes.l",
+     "t": 0.1,
+     "max_keys": 25
+    },
+    "p60_opt": {
+     "err": 0.0238,
+     "bone": "toes.r",
+     "t": 0.5,
+     "max_keys": 49
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "foot.l",
+     "t": 0.233,
+     "max_keys": 49
+    },
+    "rt60": {
+     "err": 1.6604,
+     "bone": "handslot.r",
+     "t": 0.633,
+     "max_keys": 49
+    },
+    "rt60_opt": {
+     "err": 1.6611,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 49
+    }
+   }
+  },
+  "lucia": {
+   "lucia_constellation": {
+    "p30": {
+     "err": 0.0502,
+     "bone": "index_2.r",
+     "t": 0.417,
+     "max_keys": 64
+    },
+    "p60_opt": {
+     "err": 0.0106,
+     "bone": "pinky_2.r",
+     "t": 0.783,
+     "max_keys": 120
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.817,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 1.817,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0106,
+     "bone": "pinky_2.r",
+     "t": 0.783,
+     "max_keys": 120
+    }
+   },
+   "lucia_death": {
+    "p30": {
+     "err": 0.0959,
+     "bone": "toes.l",
+     "t": 1.75,
+     "max_keys": 69
+    },
+    "p60_opt": {
+     "err": 0.0103,
+     "bone": "toes.l",
+     "t": 1.45,
+     "max_keys": 129
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 1.4,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 1.4,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0103,
+     "bone": "toes.l",
+     "t": 1.45,
+     "max_keys": 129
+    }
+   },
+   "lucia_dive": {
+    "p30": {
+     "err": 0.1504,
+     "bone": "pinky_2.r",
+     "t": 0.75,
+     "max_keys": 59
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "wing_tip.l",
+     "t": 1.117,
+     "max_keys": 109
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.6,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 1.0662,
+     "bone": "handslot.r",
+     "t": 1.683,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 1.067,
+     "bone": "handslot.r",
+     "t": 0.8,
+     "max_keys": 109
+    }
+   },
+   "lucia_eclipse": {
+    "p30": {
+     "err": 0.0849,
+     "bone": "index_2.r",
+     "t": 0.75,
+     "max_keys": 74
+    },
+    "p60_opt": {
+     "err": 0.0052,
+     "bone": "index_2.r",
+     "t": 1.283,
+     "max_keys": 138
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.567,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 1.0662,
+     "bone": "handslot.r",
+     "t": 0.633,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 1.0688,
+     "bone": "handslot.r",
+     "t": 1.283,
+     "max_keys": 138
+    }
+   },
+   "lucia_feathers": {
+    "p30": {
+     "err": 0.0845,
+     "bone": "middle_3.l",
+     "t": 0.617,
+     "max_keys": 54
+    },
+    "p60_opt": {
+     "err": 0.0048,
+     "bone": "index_3.l",
+     "t": 0.7,
+     "max_keys": 103
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.l",
+     "t": 1.017,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 1.0662,
+     "bone": "handslot.r",
+     "t": 0.783,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 1.0672,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 103
+    }
+   },
+   "lucia_hit": {
+    "p30": {
+     "err": 0.0408,
+     "bone": "index_2.l",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0056,
+     "bone": "pinky_1.r",
+     "t": 0.133,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wing_tip.l",
+     "t": 0.283,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 1.0662,
+     "bone": "handslot.r",
+     "t": 0.083,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 1.0678,
+     "bone": "handslot.r",
+     "t": 0.133,
+     "max_keys": 28
+    }
+   },
+   "lucia_idle": {
+    "p30": {
+     "err": 0.0037,
+     "bone": "index_2.r",
+     "t": 0.633,
+     "max_keys": 80
+    },
+    "p60_opt": {
+     "err": 0.0025,
+     "bone": "index_2.r",
+     "t": 0.617,
+     "max_keys": 117
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "wing_tip.r",
+     "t": 1.9,
+     "max_keys": 180
+    },
+    "rt60": {
+     "err": 1.0663,
+     "bone": "handslot.r",
+     "t": 2.617,
+     "max_keys": 180
+    },
+    "rt60_opt": {
+     "err": 1.0666,
+     "bone": "handslot.r",
+     "t": 2.733,
+     "max_keys": 117
+    }
+   },
+   "lucia_kneel": {
+    "p30": {
+     "err": 0.032,
+     "bone": "pinky_2.l",
+     "t": 0.717,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "pinky_2.l",
+     "t": 0.967,
+     "max_keys": 60
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.817,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pit.r",
+     "t": 0.917,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0033,
+     "bone": "pinky_2.l",
+     "t": 0.967,
+     "max_keys": 60
+    }
+   },
+   "lucia_lance": {
+    "p30": {
+     "err": 0.0895,
+     "bone": "middle_3.l",
+     "t": 0.55,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0158,
+     "bone": "toes.r",
+     "t": 0.967,
+     "max_keys": 95
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.l",
+     "t": 1.533,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.17,
+     "bone": "handslot.r",
+     "t": 0.15,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.177,
+     "bone": "handslot.r",
+     "t": 0.133,
+     "max_keys": 95
+    }
+   },
+   "lucia_roar": {
+    "p30": {
+     "err": 0.0088,
+     "bone": "middle_3.l",
+     "t": 0.05,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0046,
+     "bone": "index_2.l",
+     "t": 1.017,
+     "max_keys": 126
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.633,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.17,
+     "bone": "handslot.r",
+     "t": 1.85,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.1715,
+     "bone": "handslot.r",
+     "t": 0.5,
+     "max_keys": 126
+    }
+   },
+   "lucia_run": {
+    "p30": {
+     "err": 0.0497,
+     "bone": "index_3.l",
+     "t": 0.617,
+     "max_keys": 22
+    },
+    "p60_opt": {
+     "err": 0.0023,
+     "bone": "middle_2.r",
+     "t": 0.217,
+     "max_keys": 43
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 0.15,
+     "max_keys": 43
+    },
+    "rt60": {
+     "err": 0.17,
+     "bone": "handslot.r",
+     "t": 0.45,
+     "max_keys": 43
+    },
+    "rt60_opt": {
+     "err": 0.1702,
+     "bone": "handslot.r",
+     "t": 0.567,
+     "max_keys": 43
+    }
+   },
+   "lucia_shard": {
+    "p30": {
+     "err": 0.069,
+     "bone": "pinky_3.l",
+     "t": 0.717,
+     "max_keys": 60
+    },
+    "p60_opt": {
+     "err": 0.014,
+     "bone": "middle_3.l",
+     "t": 0.75,
+     "max_keys": 115
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.l",
+     "t": 1.3,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.17,
+     "bone": "handslot.r",
+     "t": 2.0,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.1708,
+     "bone": "handslot.r",
+     "t": 0.517,
+     "max_keys": 115
+    }
+   },
+   "lucia_standup": {
+    "p30": {
+     "err": 0.01,
+     "bone": "knee_h.r",
+     "t": 0.45,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "index_2.l",
+     "t": 0.267,
+     "max_keys": 59
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.3,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.3,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0041,
+     "bone": "index_2.l",
+     "t": 0.267,
+     "max_keys": 59
+    }
+   },
+   "lucia_starfall": {
+    "p30": {
+     "err": 0.1543,
+     "bone": "middle_3.l",
+     "t": 0.817,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0173,
+     "bone": "index_2.r",
+     "t": 0.9,
+     "max_keys": 123
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.383,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.383,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0173,
+     "bone": "index_2.r",
+     "t": 0.9,
+     "max_keys": 123
+    }
+   },
+   "lucia_supernova": {
+    "p30": {
+     "err": 0.0308,
+     "bone": "middle_3.l",
+     "t": 0.983,
+     "max_keys": 70
+    },
+    "p60_opt": {
+     "err": 0.0083,
+     "bone": "middle_3.l",
+     "t": 1.617,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 1.4,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 1.4,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0083,
+     "bone": "middle_3.l",
+     "t": 1.617,
+     "max_keys": 127
+    }
+   },
+   "lucia_walk": {
+    "p30": {
+     "err": 0.0108,
+     "bone": "middle_3.l",
+     "t": 1.05,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0035,
+     "bone": "index_2.l",
+     "t": 0.3,
+     "max_keys": 65
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.8,
+     "max_keys": 66
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.8,
+     "max_keys": 66
+    },
+    "rt60_opt": {
+     "err": 0.0035,
+     "bone": "index_2.l",
+     "t": 0.3,
+     "max_keys": 65
+    }
+   }
+  },
+  "malakar": {
+   "malakar_block": {
+    "p30": {
+     "err": 0.4594,
+     "bone": "pinky_1.l",
+     "t": 0.05,
+     "max_keys": 19
+    },
+    "p60_opt": {
+     "err": 0.0031,
+     "bone": "spring_chain_l_3",
+     "t": 0.183,
+     "max_keys": 37
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.15,
+     "max_keys": 37
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_2.r",
+     "t": 0.15,
+     "max_keys": 37
+    },
+    "rt60_opt": {
+     "err": 0.0031,
+     "bone": "spring_chain_l_3",
+     "t": 0.183,
+     "max_keys": 37
+    }
+   },
+   "malakar_brace": {
+    "p30": {
+     "err": 0.0306,
+     "bone": "elbow_h.l",
+     "t": 0.35,
+     "max_keys": 31
+    },
+    "p60_opt": {
+     "err": 0.0032,
+     "bone": "spring_chain_l_3",
+     "t": 0.733,
+     "max_keys": 58
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.383,
+     "max_keys": 61
+    },
+    "rt60": {
+     "err": 0.0806,
+     "bone": "kilt_r_lo",
+     "t": 0.083,
+     "max_keys": 61
+    },
+    "rt60_opt": {
+     "err": 0.0809,
+     "bone": "kilt_r_lo",
+     "t": 0.25,
+     "max_keys": 58
+    }
+   },
+   "malakar_chains": {
+    "p30": {
+     "err": 0.0577,
+     "bone": "toes.l",
+     "t": 0.5,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0416,
+     "bone": "kilt_r_lo",
+     "t": 1.017,
+     "max_keys": 92
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "upperarm_tw.l",
+     "t": 0.833,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.r",
+     "t": 1.517,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0416,
+     "bone": "kilt_r_lo",
+     "t": 1.017,
+     "max_keys": 92
+    }
+   },
+   "malakar_charge": {
+    "p30": {
+     "err": 0.0567,
+     "bone": "elbow_h.l",
+     "t": 0.35,
+     "max_keys": 21
+    },
+    "p60_opt": {
+     "err": 0.008,
+     "bone": "kilt_r_lo",
+     "t": 0.233,
+     "max_keys": 40
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.1,
+     "max_keys": 40
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.l",
+     "t": 0.1,
+     "max_keys": 40
+    },
+    "rt60_opt": {
+     "err": 0.008,
+     "bone": "kilt_r_lo",
+     "t": 0.233,
+     "max_keys": 40
+    }
+   },
+   "malakar_chop": {
+    "p30": {
+     "err": 0.2594,
+     "bone": "elbow_h.l",
+     "t": 0.25,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "toes.l",
+     "t": 0.083,
+     "max_keys": 143
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 1.35,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0007,
+     "bone": "kilt_b_lo",
+     "t": 1.467,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0042,
+     "bone": "toes.l",
+     "t": 0.083,
+     "max_keys": 143
+    }
+   },
+   "malakar_death": {
+    "p30": {
+     "err": 0.1713,
+     "bone": "toes.r",
+     "t": 1.15,
+     "max_keys": 89
+    },
+    "p60_opt": {
+     "err": 0.0095,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 169
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 0.317,
+     "max_keys": 187
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "elbow_h.r",
+     "t": 0.317,
+     "max_keys": 187
+    },
+    "rt60_opt": {
+     "err": 0.0095,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 169
+    }
+   },
+   "malakar_execute": {
+    "p30": {
+     "err": 0.1842,
+     "bone": "elbow_h.l",
+     "t": 2.283,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0318,
+     "bone": "kilt_r_lo",
+     "t": 0.583,
+     "max_keys": 155
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.167,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 1.817,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 1.2836,
+     "bone": "handslot.r",
+     "t": 1.633,
+     "max_keys": 155
+    }
+   },
+   "malakar_hit": {
+    "p30": {
+     "err": 0.0269,
+     "bone": "spring_chain_r_1",
+     "t": 0.017,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0019,
+     "bone": "toes.l",
+     "t": 0.167,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_chain_r_2",
+     "t": 0.333,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 1.2821,
+     "bone": "handslot.r",
+     "t": 0.15,
+     "max_keys": 28
+    }
+   },
+   "malakar_idle": {
+    "p30": {
+     "err": 0.004,
+     "bone": "middle_2.l",
+     "t": 3.883,
+     "max_keys": 97
+    },
+    "p60_opt": {
+     "err": 0.0033,
+     "bone": "middle_2.l",
+     "t": 3.967,
+     "max_keys": 126
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.r",
+     "t": 4.65,
+     "max_keys": 301
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.95,
+     "max_keys": 301
+    },
+    "rt60_opt": {
+     "err": 1.2822,
+     "bone": "handslot.r",
+     "t": 3.967,
+     "max_keys": 126
+    }
+   },
+   "malakar_lash": {
+    "p30": {
+     "err": 0.0614,
+     "bone": "kilt_l_lo",
+     "t": 0.3,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0614,
+     "bone": "kilt_l_lo",
+     "t": 0.3,
+     "max_keys": 87
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_chain_l_2",
+     "t": 1.067,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 1.133,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 1.2824,
+     "bone": "handslot.r",
+     "t": 1.0,
+     "max_keys": 87
+    }
+   },
+   "malakar_march": {
+    "p30": {
+     "err": 0.3545,
+     "bone": "index_3.l",
+     "t": 0.1,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0091,
+     "bone": "index_2.l",
+     "t": 0.05,
+     "max_keys": 106
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.967,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 1.583,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 1.2826,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 106
+    }
+   },
+   "malakar_roar": {
+    "p30": {
+     "err": 0.0234,
+     "bone": "spring_chain_r_3",
+     "t": 0.017,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "pinky_2.l",
+     "t": 1.017,
+     "max_keys": 141
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_1.l",
+     "t": 0.567,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 1.333,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 1.2824,
+     "bone": "handslot.r",
+     "t": 0.083,
+     "max_keys": 141
+    }
+   },
+   "malakar_run": {
+    "p30": {
+     "err": 0.216,
+     "bone": "middle_2.l",
+     "t": 0.667,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "pit.l",
+     "t": 0.633,
+     "max_keys": 45
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 0.317,
+     "max_keys": 45
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.217,
+     "max_keys": 45
+    },
+    "rt60_opt": {
+     "err": 1.2822,
+     "bone": "handslot.r",
+     "t": 0.2,
+     "max_keys": 45
+    }
+   },
+   "malakar_shackle": {
+    "p30": {
+     "err": 0.0747,
+     "bone": "kilt_l_lo",
+     "t": 0.283,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "index_3.l",
+     "t": 1.133,
+     "max_keys": 105
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.r",
+     "t": 0.0,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 1.2822,
+     "bone": "handslot.r",
+     "t": 0.85,
+     "max_keys": 105
+    }
+   },
+   "malakar_sweep": {
+    "p30": {
+     "err": 0.235,
+     "bone": "index_2.r",
+     "t": 0.817,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.1612,
+     "bone": "pinky_2.r",
+     "t": 1.633,
+     "max_keys": 120
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.167,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 1.282,
+     "bone": "handslot.r",
+     "t": 1.75,
+     "max_keys": 120
+    }
+   },
+   "malakar_walk": {
+    "p30": {
+     "err": 0.0252,
+     "bone": "kilt_r_lo",
+     "t": 0.95,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0137,
+     "bone": "toes.l",
+     "t": 0.35,
+     "max_keys": 94
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "spring_chain_l_2",
+     "t": 1.183,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 1.2817,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 1.282,
+     "bone": "handslot.r",
+     "t": 0.4,
+     "max_keys": 94
+    }
+   }
+  },
+  "olivier": {
+   "olivier_audit": {
+    "p30": {
+     "err": 0.0219,
+     "bone": "wing_hand.l",
+     "t": 0.883,
+     "max_keys": 52
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "wing_hand.r",
+     "t": 1.65,
+     "max_keys": 94
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 1.033,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.r",
+     "t": 1.183,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "wing_hand.r",
+     "t": 1.65,
+     "max_keys": 94
+    }
+   },
+   "olivier_bankrupt": {
+    "p30": {
+     "err": 0.0036,
+     "bone": "ring_2.r",
+     "t": 2.483,
+     "max_keys": 126
+    },
+    "p60_opt": {
+     "err": 0.0053,
+     "bone": "ring_2.r",
+     "t": 2.517,
+     "max_keys": 219
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.r",
+     "t": 1.983,
+     "max_keys": 265
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 3.85,
+     "max_keys": 265
+    },
+    "rt60_opt": {
+     "err": 0.0053,
+     "bone": "ring_2.r",
+     "t": 2.517,
+     "max_keys": 219
+    }
+   },
+   "olivier_coins": {
+    "p30": {
+     "err": 0.0135,
+     "bone": "knee_h.r",
+     "t": 1.683,
+     "max_keys": 52
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "pinky_1.l",
+     "t": 1.15,
+     "max_keys": 96
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.75,
+     "max_keys": 103
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.75,
+     "max_keys": 103
+    },
+    "rt60_opt": {
+     "err": 0.0022,
+     "bone": "pinky_1.l",
+     "t": 1.15,
+     "max_keys": 96
+    }
+   },
+   "olivier_death": {
+    "p30": {
+     "err": 0.0473,
+     "bone": "handslot.l",
+     "t": 2.2,
+     "max_keys": 88
+    },
+    "p60_opt": {
+     "err": 0.0243,
+     "bone": "handslot.l",
+     "t": 1.45,
+     "max_keys": 167
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.65,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.65,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.0243,
+     "bone": "handslot.l",
+     "t": 1.45,
+     "max_keys": 167
+    }
+   },
+   "olivier_foreclose": {
+    "p30": {
+     "err": 0.0127,
+     "bone": "middle_2.r",
+     "t": 0.483,
+     "max_keys": 67
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "index_1.l",
+     "t": 1.117,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.05,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0096,
+     "bone": "pinky_2.l",
+     "t": 0.483,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.011,
+     "bone": "pinky_2.l",
+     "t": 0.4,
+     "max_keys": 127
+    }
+   },
+   "olivier_garnish": {
+    "p30": {
+     "err": 0.0329,
+     "bone": "wing_hand.l",
+     "t": 0.617,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.006,
+     "bone": "middle_2.r",
+     "t": 1.05,
+     "max_keys": 102
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.133,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0096,
+     "bone": "pinky_2.l",
+     "t": 0.883,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.011,
+     "bone": "pinky_2.l",
+     "t": 1.2,
+     "max_keys": 102
+    }
+   },
+   "olivier_glide": {
+    "p30": {
+     "err": 0.0057,
+     "bone": "wing_low_hand.r",
+     "t": 0.217,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.004,
+     "bone": "middle_2.r",
+     "t": 0.667,
+     "max_keys": 65
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "forearm_tw.l",
+     "t": 0.667,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0096,
+     "bone": "pinky_2.l",
+     "t": 1.033,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0113,
+     "bone": "pinky_2.l",
+     "t": 0.55,
+     "max_keys": 65
+    }
+   },
+   "olivier_hit": {
+    "p30": {
+     "err": 0.0114,
+     "bone": "ring_2.r",
+     "t": 0.117,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0021,
+     "bone": "ring_1.r",
+     "t": 0.15,
+     "max_keys": 30
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "hand.r",
+     "t": 0.017,
+     "max_keys": 31
+    },
+    "rt60": {
+     "err": 0.0096,
+     "bone": "pinky_2.l",
+     "t": 0.233,
+     "max_keys": 31
+    },
+    "rt60_opt": {
+     "err": 0.0097,
+     "bone": "pinky_2.l",
+     "t": 0.467,
+     "max_keys": 30
+    }
+   },
+   "olivier_hook": {
+    "p30": {
+     "err": 0.0329,
+     "bone": "wing_hand.l",
+     "t": 0.617,
+     "max_keys": 55
+    },
+    "p60_opt": {
+     "err": 0.0028,
+     "bone": "index_1.l",
+     "t": 0.217,
+     "max_keys": 107
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 0.133,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0096,
+     "bone": "pinky_2.l",
+     "t": 0.883,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0103,
+     "bone": "pinky_2.l",
+     "t": 0.4,
+     "max_keys": 107
+    }
+   },
+   "olivier_idle": {
+    "p30": {
+     "err": 0.0024,
+     "bone": "pinky_1.l",
+     "t": 0.533,
+     "max_keys": 82
+    },
+    "p60_opt": {
+     "err": 0.0022,
+     "bone": "toes.l",
+     "t": 1.5,
+     "max_keys": 121
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 2.633,
+     "max_keys": 216
+    },
+    "rt60": {
+     "err": 0.0188,
+     "bone": "wing_low_hand.r",
+     "t": 2.767,
+     "max_keys": 216
+    },
+    "rt60_opt": {
+     "err": 0.0199,
+     "bone": "wing_low_hand.r",
+     "t": 2.567,
+     "max_keys": 121
+    }
+   },
+   "olivier_interest": {
+    "p30": {
+     "err": 0.0609,
+     "bone": "index_1.l",
+     "t": 0.55,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "handslot.r",
+     "t": 1.45,
+     "max_keys": 139
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.l",
+     "t": 0.0,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.r",
+     "t": 1.2,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "handslot.r",
+     "t": 1.45,
+     "max_keys": 139
+    }
+   },
+   "olivier_judgement": {
+    "p30": {
+     "err": 0.0036,
+     "bone": "index_1.r",
+     "t": 2.15,
+     "max_keys": 94
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "index_1.r",
+     "t": 1.45,
+     "max_keys": 172
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 0.717,
+     "max_keys": 193
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "knee_h.r",
+     "t": 0.717,
+     "max_keys": 193
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "index_1.r",
+     "t": 1.45,
+     "max_keys": 172
+    }
+   },
+   "olivier_ledger": {
+    "p30": {
+     "err": 0.1098,
+     "bone": "handslot.l",
+     "t": 2.45,
+     "max_keys": 79
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "index_2.l",
+     "t": 1.483,
+     "max_keys": 154
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.267,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0022,
+     "bone": "wing_low_hand.r",
+     "t": 1.55,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0042,
+     "bone": "index_2.l",
+     "t": 1.483,
+     "max_keys": 154
+    }
+   },
+   "olivier_phase": {
+    "p30": {
+     "err": 0.0166,
+     "bone": "spring_hair_b_1",
+     "t": 0.883,
+     "max_keys": 69
+    },
+    "p60_opt": {
+     "err": 0.0056,
+     "bone": "ring_2.r",
+     "t": 1.7,
+     "max_keys": 132
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.583,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.583,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0056,
+     "bone": "ring_2.r",
+     "t": 1.7,
+     "max_keys": 132
+    }
+   },
+   "olivier_slam": {
+    "p30": {
+     "err": 0.0831,
+     "bone": "index_1.l",
+     "t": 1.717,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0249,
+     "bone": "handslot.l",
+     "t": 1.483,
+     "max_keys": 118
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 1.217,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 1.217,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0249,
+     "bone": "handslot.l",
+     "t": 1.483,
+     "max_keys": 118
+    }
+   },
+   "olivier_stagger": {
+    "p30": {
+     "err": 0.0093,
+     "bone": "knee_h.r",
+     "t": 0.017,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.002,
+     "bone": "pinky_1.r",
+     "t": 0.15,
+     "max_keys": 92
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.467,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.r",
+     "t": 0.467,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.002,
+     "bone": "pinky_1.r",
+     "t": 0.15,
+     "max_keys": 92
+    }
+   },
+   "olivier_sweep": {
+    "p30": {
+     "err": 0.0289,
+     "bone": "handslot.r",
+     "t": 0.417,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "ring_3.r",
+     "t": 0.7,
+     "max_keys": 118
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 1.617,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.r",
+     "t": 1.617,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "ring_3.r",
+     "t": 0.7,
+     "max_keys": 118
+    }
+   },
+   "olivier_tithe": {
+    "p30": {
+     "err": 0.0343,
+     "bone": "handslot.l",
+     "t": 1.183,
+     "max_keys": 51
+    },
+    "p60_opt": {
+     "err": 0.0041,
+     "bone": "handslot.l",
+     "t": 0.333,
+     "max_keys": 88
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.017,
+     "max_keys": 109
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_3.l",
+     "t": 0.017,
+     "max_keys": 109
+    },
+    "rt60_opt": {
+     "err": 0.0041,
+     "bone": "handslot.l",
+     "t": 0.333,
+     "max_keys": 88
+    }
+   },
+   "olivier_toll": {
+    "p30": {
+     "err": 0.0071,
+     "bone": "middle_2.r",
+     "t": 0.45,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "middle_1.l",
+     "t": 0.267,
+     "max_keys": 70
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.4,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 0.4,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 0.0024,
+     "bone": "middle_1.l",
+     "t": 0.267,
+     "max_keys": 70
+    }
+   },
+   "olivier_turn": {
+    "p30": {
+     "err": 0.0026,
+     "bone": "ring_2.r",
+     "t": 0.15,
+     "max_keys": 28
+    },
+    "p60_opt": {
+     "err": 0.0027,
+     "bone": "middle_2.r",
+     "t": 0.517,
+     "max_keys": 49
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "upperarm_tw.l",
+     "t": 0.4,
+     "max_keys": 55
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "upperarm_tw.l",
+     "t": 0.4,
+     "max_keys": 55
+    },
+    "rt60_opt": {
+     "err": 0.0027,
+     "bone": "middle_2.r",
+     "t": 0.517,
+     "max_keys": 49
+    }
+   },
+   "olivier_twinpans": {
+    "p30": {
+     "err": 0.0331,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 73
+    },
+    "p60_opt": {
+     "err": 0.0036,
+     "bone": "handslot.r",
+     "t": 1.167,
+     "max_keys": 141
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 1.567,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.r",
+     "t": 1.567,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0036,
+     "bone": "handslot.r",
+     "t": 1.167,
+     "max_keys": 141
+    }
+   },
+   "olivier_walk": {
+    "p30": {
+     "err": 0.0038,
+     "bone": "knee_h.r",
+     "t": 0.183,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0024,
+     "bone": "middle_2.r",
+     "t": 0.4,
+     "max_keys": 85
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.r",
+     "t": 0.9,
+     "max_keys": 90
+    },
+    "rt60": {
+     "err": 0.0192,
+     "bone": "wing_low_hand.r",
+     "t": 0.483,
+     "max_keys": 90
+    },
+    "rt60_opt": {
+     "err": 0.0204,
+     "bone": "wing_low_hand.r",
+     "t": 0.4,
+     "max_keys": 85
+    }
+   },
+   "olivier_wings": {
+    "p30": {
+     "err": 0.0331,
+     "bone": "knee_h.l",
+     "t": 1.55,
+     "max_keys": 102
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "elbow_h.l",
+     "t": 1.383,
+     "max_keys": 198
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_1.r",
+     "t": 0.2,
+     "max_keys": 205
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_2.r",
+     "t": 2.367,
+     "max_keys": 205
+    },
+    "rt60_opt": {
+     "err": 0.0029,
+     "bone": "elbow_h.l",
+     "t": 1.383,
+     "max_keys": 198
+    }
+   }
+  },
+  "ravus": {
+   "ravus_count": {
+    "p30": {
+     "err": 0.0299,
+     "bone": "middle_3.l",
+     "t": 0.65,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.023,
+     "bone": "toes.r",
+     "t": 1.133,
+     "max_keys": 94
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.583,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_2.l",
+     "t": 0.583,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.023,
+     "bone": "toes.r",
+     "t": 1.133,
+     "max_keys": 94
+    }
+   },
+   "ravus_cuts": {
+    "p30": {
+     "err": 0.097,
+     "bone": "elbow_h.r",
+     "t": 0.65,
+     "max_keys": 49
+    },
+    "p60_opt": {
+     "err": 0.0039,
+     "bone": "middle_3.l",
+     "t": 0.7,
+     "max_keys": 96
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "ring_2.l",
+     "t": 0.517,
+     "max_keys": 97
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "ring_2.l",
+     "t": 0.517,
+     "max_keys": 97
+    },
+    "rt60_opt": {
+     "err": 0.0039,
+     "bone": "middle_3.l",
+     "t": 0.7,
+     "max_keys": 96
+    }
+   },
+   "ravus_dash": {
+    "p30": {
+     "err": 0.0016,
+     "bone": "middle_3.l",
+     "t": 0.167,
+     "max_keys": 16
+    },
+    "p60_opt": {
+     "err": 0.0026,
+     "bone": "middle_3.l",
+     "t": 0.117,
+     "max_keys": 29
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.05,
+     "max_keys": 31
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "lowerarm.l",
+     "t": 0.017,
+     "max_keys": 31
+    },
+    "rt60_opt": {
+     "err": 0.0026,
+     "bone": "middle_3.l",
+     "t": 0.117,
+     "max_keys": 29
+    }
+   },
+   "ravus_dash_recover": {
+    "p30": {
+     "err": 0.0186,
+     "bone": "knee_h.l",
+     "t": 0.15,
+     "max_keys": 11
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "toes.r",
+     "t": 0.2,
+     "max_keys": 21
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.0,
+     "max_keys": 21
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_3.l",
+     "t": 0.0,
+     "max_keys": 21
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "toes.r",
+     "t": 0.2,
+     "max_keys": 21
+    }
+   },
+   "ravus_dash_wind": {
+    "p30": {
+     "err": 0.0596,
+     "bone": "middle_3.l",
+     "t": 0.05,
+     "max_keys": 9
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "elbow_h.r",
+     "t": 0.2,
+     "max_keys": 16
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.117,
+     "max_keys": 16
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 0.117,
+     "max_keys": 16
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "elbow_h.r",
+     "t": 0.2,
+     "max_keys": 16
+    }
+   },
+   "ravus_death": {
+    "p30": {
+     "err": 0.0975,
+     "bone": "handslot.r",
+     "t": 0.383,
+     "max_keys": 69
+    },
+    "p60_opt": {
+     "err": 0.0231,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 126
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 145
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 0.233,
+     "max_keys": 145
+    },
+    "rt60_opt": {
+     "err": 0.0231,
+     "bone": "handslot.r",
+     "t": 0.433,
+     "max_keys": 126
+    }
+   },
+   "ravus_gallows": {
+    "p30": {
+     "err": 0.0717,
+     "bone": "toes.r",
+     "t": 1.2,
+     "max_keys": 78
+    },
+    "p60_opt": {
+     "err": 0.0049,
+     "bone": "pinky_1.r",
+     "t": 1.933,
+     "max_keys": 152
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 1.05,
+     "max_keys": 157
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_1.l",
+     "t": 1.05,
+     "max_keys": 157
+    },
+    "rt60_opt": {
+     "err": 0.0049,
+     "bone": "pinky_1.r",
+     "t": 1.933,
+     "max_keys": 152
+    }
+   },
+   "ravus_hit": {
+    "p30": {
+     "err": 0.011,
+     "bone": "middle_3.l",
+     "t": 0.117,
+     "max_keys": 15
+    },
+    "p60_opt": {
+     "err": 0.0016,
+     "bone": "toes.r",
+     "t": 0.067,
+     "max_keys": 28
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "deltoid.r",
+     "t": 0.117,
+     "max_keys": 28
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "deltoid.r",
+     "t": 0.117,
+     "max_keys": 28
+    },
+    "rt60_opt": {
+     "err": 0.0016,
+     "bone": "toes.r",
+     "t": 0.067,
+     "max_keys": 28
+    }
+   },
+   "ravus_idle": {
+    "p30": {
+     "err": 0.003,
+     "bone": "middle_3.l",
+     "t": 1.967,
+     "max_keys": 82
+    },
+    "p60_opt": {
+     "err": 0.0032,
+     "bone": "middle_3.l",
+     "t": 1.917,
+     "max_keys": 135
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 2.017,
+     "max_keys": 181
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_3.l",
+     "t": 2.017,
+     "max_keys": 181
+    },
+    "rt60_opt": {
+     "err": 0.0032,
+     "bone": "middle_3.l",
+     "t": 1.917,
+     "max_keys": 135
+    }
+   },
+   "ravus_mist": {
+    "p30": {
+     "err": 0.0379,
+     "bone": "toes.r",
+     "t": 0.833,
+     "max_keys": 37
+    },
+    "p60_opt": {
+     "err": 0.0378,
+     "bone": "toes.r",
+     "t": 0.833,
+     "max_keys": 72
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "handslot.r",
+     "t": 1.083,
+     "max_keys": 73
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 0.817,
+     "max_keys": 73
+    },
+    "rt60_opt": {
+     "err": 0.0378,
+     "bone": "toes.r",
+     "t": 0.833,
+     "max_keys": 72
+    }
+   },
+   "ravus_nooses": {
+    "p30": {
+     "err": 0.0489,
+     "bone": "middle_2.l",
+     "t": 0.917,
+     "max_keys": 65
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "middle_2.l",
+     "t": 0.633,
+     "max_keys": 118
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.8,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "pinky_3.l",
+     "t": 0.8,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0042,
+     "bone": "middle_2.l",
+     "t": 0.633,
+     "max_keys": 118
+    }
+   },
+   "ravus_phase": {
+    "p30": {
+     "err": 0.0365,
+     "bone": "middle_3.l",
+     "t": 0.817,
+     "max_keys": 61
+    },
+    "p60_opt": {
+     "err": 0.0262,
+     "bone": "toes.r",
+     "t": 1.417,
+     "max_keys": 113
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 1.533,
+     "max_keys": 121
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 1.533,
+     "max_keys": 121
+    },
+    "rt60_opt": {
+     "err": 0.0262,
+     "bone": "toes.r",
+     "t": 1.417,
+     "max_keys": 113
+    }
+   },
+   "ravus_roar": {
+    "p30": {
+     "err": 0.0325,
+     "bone": "knee_h.r",
+     "t": 1.617,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0037,
+     "bone": "index_2.r",
+     "t": 1.2,
+     "max_keys": 125
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.083,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "thumb_1.l",
+     "t": 0.083,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0037,
+     "bone": "index_2.r",
+     "t": 1.2,
+     "max_keys": 125
+    }
+   },
+   "ravus_run": {
+    "p30": {
+     "err": 0.0312,
+     "bone": "middle_3.l",
+     "t": 0.617,
+     "max_keys": 23
+    },
+    "p60_opt": {
+     "err": 0.0019,
+     "bone": "index_1.l",
+     "t": 0.583,
+     "max_keys": 44
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.633,
+     "max_keys": 44
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.r",
+     "t": 0.633,
+     "max_keys": 44
+    },
+    "rt60_opt": {
+     "err": 0.0019,
+     "bone": "index_1.l",
+     "t": 0.583,
+     "max_keys": 44
+    }
+   },
+   "ravus_wail": {
+    "p30": {
+     "err": 0.0481,
+     "bone": "middle_3.l",
+     "t": 0.917,
+     "max_keys": 66
+    },
+    "p60_opt": {
+     "err": 0.0042,
+     "bone": "index_2.r",
+     "t": 1.283,
+     "max_keys": 127
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.917,
+     "max_keys": 133
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_3.l",
+     "t": 0.917,
+     "max_keys": 133
+    },
+    "rt60_opt": {
+     "err": 0.0042,
+     "bone": "index_2.r",
+     "t": 1.283,
+     "max_keys": 127
+    }
+   },
+   "ravus_walk": {
+    "p30": {
+     "err": 0.03,
+     "bone": "toes.l",
+     "t": 0.067,
+     "max_keys": 34
+    },
+    "p60_opt": {
+     "err": 0.0052,
+     "bone": "index_2.l",
+     "t": 0.317,
+     "max_keys": 67
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 0.2,
+     "max_keys": 67
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "index_1.l",
+     "t": 0.2,
+     "max_keys": 67
+    },
+    "rt60_opt": {
+     "err": 0.0052,
+     "bone": "index_2.l",
+     "t": 0.317,
+     "max_keys": 67
+    }
+   },
+   "ravus_wanted": {
+    "p30": {
+     "err": 0.0275,
+     "bone": "pinky_3.r",
+     "t": 0.617,
+     "max_keys": 46
+    },
+    "p60_opt": {
+     "err": 0.0029,
+     "bone": "pinky_3.r",
+     "t": 0.783,
+     "max_keys": 90
+    },
+    "p60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 1.083,
+     "max_keys": 91
+    },
+    "rt60": {
+     "err": 0.0,
+     "bone": "middle_2.l",
+     "t": 1.083,
+     "max_keys": 91
+    },
+    "rt60_opt": {
+     "err": 0.0029,
+     "bone": "pinky_3.r",
+     "t": 0.783,
+     "max_keys": 90
+    }
+   }
+  }
+ }
+}
