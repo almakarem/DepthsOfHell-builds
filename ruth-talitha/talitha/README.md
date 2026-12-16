@@ -1,6 +1,6 @@
 # Talitha (T): review package
 
-- Branch: `tripo-chars-talitha`. Rig b21, clips c13 (commit c5364abc), shipped to `assets/characters/npc/talitha/`:
+- Branch: `tripo-chars-talitha`. Rig b21, clips c14 (commit aba9f97f; c14 = c13 with the hug re-keyed), shipped to `assets/characters/npc/talitha/`:
   - `talitha.glb`: the body, no animations;
   - `talitha_clips.glb`: clips named `talitha_<name>`.
 - own_scale is 0.5319, so she stands 1.25 m tall in game.
@@ -67,7 +67,7 @@
 - **Final check (Fable) fixes in c13:**
   - Run read as a walk with frozen arms: duty 0.34 (a flight phase), stride 0.64 U, knees up, bob 0.045. The arms are driven by swing angle (about 23 degrees behind her side to 43 in front, elbow 70 to 94) because the old hand targets were pushed forward by the shoulder-back cap and the swing flattened out.
   - Walk arms swing from the shoulder the same way (gentler: elbow 12 to 34).
-  - Hug: arms forward and up, hands closed round the partner. Final pose at game scale: hands 0.89-0.91 m above the floor (Ruth's hips joint is at 0.83 m, her spine at 1.00 m, so the hands sit at her waist), 0.22 m in front of Talitha's chest, 0.27-0.29 m apart; her head (0.96 m) comes to Ruth's waist. Best staging: centres 0.28 m apart.
+  - Hug (c14, commit aba9f97f): arms forward and up, hands closed round the partner. It was re-keyed to Ruth's pair staging (tripo-chars-ruth 7713b486: Talitha's root 0.22 m in front of Ruth's, facing her): each hand 5 cm further forward, 4 cm in and 8 cm up, so they clasp behind Ruth's back. Final pose at game scale: hands 0.97-0.99 m above the floor (Ruth's waist is 0.95-1.0 m), 0.28 m in front of Talitha's chest, 0.17-0.18 m apart. Her head (0.96 m) comes to Ruth's waist. Gate B: clean, wrist flex 23.9, side 18.3.
   - Draw: hand at face height and above, strokes about 3x larger, the left arm reached out.
   - Talk_a: gestures raised to chest height.
   - Scared vs Plead: scared leans back with both palms out; plead leans in, hands clasped under her chin.
