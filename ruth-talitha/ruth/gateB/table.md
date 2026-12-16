@@ -1,4 +1,4 @@
-Gate B on k13 (shipped), every 60 fps frame.
+Gate B on k14 (shipped), every 60 fps frame.
 
 | clip | frames | past caps | roll-rule fails | hand snaps | wrist max flex / side / roll | max foot slide cm/frame | ground speed (rig u/s) |
 |---|---|---|---|---|---|---|---|
@@ -7,8 +7,9 @@ Gate B on k13 (shipped), every 60 fps frame.
 | Cradle | 241 | 0 | 0 | 0 | 3.6 / 8.8 / 4.3 | 0.00 | - |
 | Cross | 361 | 0 | 0 | 0 | 9.1 / 13.0 / 8.5 | 0.00 | - |
 | Cry | 241 | 0 | 0 | 0 | 11.0 / 18.1 / 1.8 | 0.00 | - |
+| Embrace | 241 | 0 | 0 | 0 | 2.4 / 16.5 / 2.7 | 0.00 | - |
 | Hold | 301 | 0 | 0 | 0 | 8.3 / 10.6 / 1.4 | 0.00 | - |
-| Hug | 241 | 0 | 0 | 0 | 2.6 / 13.6 / 8.4 | 0.00 | - |
+| Hug | 241 | 0 | 0 | 0 | 19.4 / 22.6 / 17.0 | 0.00 | - |
 | Idle | 361 | 0 | 0 | 0 | 6.1 / 8.9 / 1.4 | 0.00 | - |
 | Idle_A | 205 | 0 | 0 | 0 | 8.3 / 21.0 / 10.7 | 0.00 | - |
 | Idle_B | 241 | 0 | 0 | 0 | 6.0 / 7.3 / 4.2 | 0.00 | - |

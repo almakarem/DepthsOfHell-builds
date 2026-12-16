@@ -1,4 +1,21 @@
-# Ruth (character R): review package, 2026-12-16 (worker chars_r), round 2 (k13)
+# Ruth (character R): review package, 2026-12-16 (worker chars_r), round 3 (k14)
+
+## Round 3: the hugs staged with their partners (k14, game branch tripo-chars-ruth 7713b486)
+
+- **ruth_hug, re-keyed onto Talitha.** The old hug held the arms at Ruth's ribs. Staged with Talitha's shipped body (origin/tripo-chars-talitha c5364abc, own_scale 0.5319, talitha_hug), Ruth's hands landed on the child's head. Now she bends over the child (lean 22, a little knee give). Her arms go round Talitha's shoulders, the hands crossed on her shoulder blades, her cheek bowed onto the child's head. Staging: Talitha's root **0.22 m** in front of Ruth's, the two facing.
+- **ruth_embrace (new loop, 4 s), for Ajvar.** Ajvar (the hero model, assets/characters/ajvar/ajvar.glb at 1.15, about 2 m) is too tall for the child hug. Ruth stands into him, her arms round his middle under his arms, her hands on his back, her cheek on his chest. Staging: Ajvar's root **0.36 m** in front of Ruth's, facing her, Ajvar on his Idle.
+- **Contact (Blender, `tools/character_fit/pair_frames.py`, game metres):**
+  - Ruth's fingertips are on Talitha's back at her shoulder-blade height, within 2 cm.
+  - Talitha's hands are at Ruth's flanks, 1-7 cm short of her back, at 0.84-0.89 m. Ruth's waist is 0.95-1.0 m.
+  - Ruth's hands are on Ajvar's back corners.
+- **Godot (roster):** `showcase/ingame_pair_hug_y*.jpg` and `ingame_ajvar_y*.jpg`, each at y0 and +/-35. Files ending `_x3` are 3x crops; files ending `_full` are the frame.
+- **Blender stills:** `showcase/blender_pair_hug.jpg`, `blender_pair_ajvar.jpg` (gface, gfl, gfr, gback, side at frames 40/120/200).
+- **Showcase:** `showcase/ruth_showcase.mp4` (100 s, 1280x720, 30 fps). It shows every ruth_* clip at the game camera, zoom 8, titled, about 4 s each; walk and run travel. Then the Talitha hug (y0, -35) and the Ajvar embrace (y0, 35). `showcase/ruth_showcase_sheet.jpg` is its contact sheet.
+- **Checks:**
+  - Gate B on k14 (`gateB/gateb_k14.json`, `table.md`): all zero.
+  - Embrace: shoulder raise 71 at most; the sleeve shows through the cape shoulder in close-up (the known minor).
+  - Probe k14: every clip within 0.92 cm / 1.0 deg, except turn's toe (unchanged).
+  - Godot logs: 0 errors.
 
 ## Round 2: fixes for the final-check FAIL (k13 shipped)
 
