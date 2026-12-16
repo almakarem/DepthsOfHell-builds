@@ -1,0 +1,225 @@
+{
+ "rest_diff_godot": 0.000395646811852521,
+ "clips": {
+  "ruth_argue": {
+   "samples": 5,
+   "max_head_cm": [
+    0.14,
+    "toes.r@2.00"
+   ],
+   "max_seg_deg": [
+    0.26,
+    "hand.l>handslot.l@2.00"
+   ]
+  },
+  "ruth_comfort": {
+   "samples": 5,
+   "max_head_cm": [
+    0.09,
+    "handslot.r@1.00"
+   ],
+   "max_seg_deg": [
+    0.17,
+    "hand.r>handslot.r@1.00"
+   ]
+  },
+  "ruth_cradle": {
+   "samples": 5,
+   "max_head_cm": [
+    0.13,
+    "handslot.r@1.00"
+   ],
+   "max_seg_deg": [
+    0.28,
+    "hand.l>handslot.l@1.00"
+   ]
+  },
+  "ruth_cross": {
+   "samples": 5,
+   "max_head_cm": [
+    0.21,
+    "lowerarm.l@1.50"
+   ],
+   "max_seg_deg": [
+    0.36,
+    "hand.l>handslot.l@1.50"
+   ]
+  },
+  "ruth_cry": {
+   "samples": 5,
+   "max_head_cm": [
+    0.1,
+    "lowerarm.r@3.00"
+   ],
+   "max_seg_deg": [
+    0.23,
+    "upperarm.r>lowerarm.r@3.00"
+   ]
+  },
+  "ruth_embrace": {
+   "samples": 5,
+   "max_head_cm": [
+    0.2,
+    "handslot.r@3.00"
+   ],
+   "max_seg_deg": [
+    0.18,
+    "hand.l>handslot.l@3.00"
+   ]
+  },
+  "ruth_hold": {
+   "samples": 5,
+   "max_head_cm": [
+    0.27,
+    "handslot.l@3.75"
+   ],
+   "max_seg_deg": [
+    0.25,
+    "lowerarm.l>hand.l@3.75"
+   ]
+  },
+  "ruth_hug": {
+   "samples": 5,
+   "max_head_cm": [
+    0.11,
+    "handslot.r@1.00"
+   ],
+   "max_seg_deg": [
+    0.17,
+    "cloak.l>spring_cape_l_3@3.00"
+   ]
+  },
+  "ruth_idle": {
+   "samples": 5,
+   "max_head_cm": [
+    0.24,
+    "toes.l@4.50"
+   ],
+   "max_seg_deg": [
+    0.3,
+    "foot.l>toes.l@4.50"
+   ]
+  },
+  "ruth_idle_a": {
+   "samples": 5,
+   "max_head_cm": [
+    0.22,
+    "handslot.r@1.69"
+   ],
+   "max_seg_deg": [
+    0.27,
+    "lowerarm.r>hand.r@1.69"
+   ]
+  },
+  "ruth_idle_b": {
+   "samples": 5,
+   "max_head_cm": [
+    0.38,
+    "handslot.l@2.00"
+   ],
+   "max_seg_deg": [
+    0.33,
+    "upperarm.l>lowerarm.l@2.00"
+   ]
+  },
+  "ruth_kneel": {
+   "samples": 5,
+   "max_head_cm": [
+    0.11,
+    "spring_cape_l_3@2.19"
+   ],
+   "max_seg_deg": [
+    0.14,
+    "cloak.l>spring_cape_l_3@2.19"
+   ]
+  },
+  "ruth_look": {
+   "samples": 5,
+   "max_head_cm": [
+    0.37,
+    "handslot.l@3.75"
+   ],
+   "max_seg_deg": [
+    0.35,
+    "lowerarm.r>hand.r@3.75"
+   ]
+  },
+  "ruth_ribbon": {
+   "samples": 5,
+   "max_head_cm": [
+    0.12,
+    "chest@3.75"
+   ],
+   "max_seg_deg": [
+    0.17,
+    "cloak.r>spring_cape_r_3@3.75"
+   ]
+  },
+  "ruth_run": {
+   "samples": 5,
+   "max_head_cm": [
+    0.66,
+    "handslot.l@0.53"
+   ],
+   "max_seg_deg": [
+    0.8,
+    "upperarm.l>lowerarm.l@0.53"
+   ]
+  },
+  "ruth_talk_a": {
+   "samples": 5,
+   "max_head_cm": [
+    0.34,
+    "toes.l@2.69"
+   ],
+   "max_seg_deg": [
+    0.35,
+    "lowerleg.l>foot.l@2.69"
+   ]
+  },
+  "ruth_talk_b": {
+   "samples": 5,
+   "max_head_cm": [
+    0.22,
+    "handslot.l@0.95"
+   ],
+   "max_seg_deg": [
+    0.37,
+    "lowerarm.r>hand.r@0.95"
+   ]
+  },
+  "ruth_tend": {
+   "samples": 5,
+   "max_head_cm": [
+    0.16,
+    "handslot.l@1.00"
+   ],
+   "max_seg_deg": [
+    0.25,
+    "lowerarm.l>hand.l@1.00"
+   ]
+  },
+  "ruth_turn": {
+   "samples": 5,
+   "max_head_cm": [
+    8.85,
+    "toes.r@1.25"
+   ],
+   "max_seg_deg": [
+    26.75,
+    "foot.r>toes.r@1.25"
+   ]
+  },
+  "ruth_walk": {
+   "samples": 5,
+   "max_head_cm": [
+    0.44,
+    "foot.r@0.58"
+   ],
+   "max_seg_deg": [
+    1.0,
+    "lowerleg.r>foot.r@0.58"
+   ]
+  }
+ }
+}

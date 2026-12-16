@@ -1,0 +1,40 @@
+diff --git a/scripts/story/memory_stage.gd b/scripts/story/memory_stage.gd
+index 2709177..d87d138 100644
+--- a/scripts/story/memory_stage.gd
++++ b/scripts/story/memory_stage.gd
+@@ -61,6 +61,7 @@ func _run() -> void:
+ 	_build_set()
+ 	p.global_position = AT + Vector3(0, 0.1, 7)
+ 	p.swing_pose.put_away()
++	Player.human_look(p.model)  # his earlier self: no horns
+ 	main.camera.snap_to_target()
+ 	main.screens.banner(String(mem.get("title", "A memory")), "A memory", 3.0)
+ 	Sfx.music("music_title", 1.5)
+@@ -237,6 +238,7 @@ func _leave() -> void:
+ 		n.process_mode = Node.PROCESS_MODE_INHERIT
+ 	main._apply_env(_env_before)
+ 	p.global_position = _back
++	Player.human_look(p.model, false)
+ 	if not replay:
+ 		p.stats.hp = maxf(p.stats.hp, p.stats.max_hp() * 0.5)
+ 	p.swing_pose.draw_weapon(0.3)
+diff --git a/scripts/story/prologue.gd b/scripts/story/prologue.gd
+index f95d91a..4f01acb 100644
+--- a/scripts/story/prologue.gd
++++ b/scripts/story/prologue.gd
+@@ -45,6 +45,7 @@ func _play_all() -> void:
+ 		n.process_mode = Node.PROCESS_MODE_DISABLED
+ 	_env_before = {"ambient": main._env_color, "ambient_energy": main.env.ambient_light_energy / (Lighting.ambient_scale * main._env_lift), "moon": main.moon.light_energy / Lighting.moon_scale, "cine_lift": main._env_lift_wanted}
+ 	p.swing_pose.put_away()
++	Player.human_look(p.model)  # before Hell: no horns
+ 	var shots: Array = Story.cfg("prologue").get("shots", [])
+ 	for shot in shots:
+ 		if _skip:
+@@ -58,6 +59,7 @@ func _play_all() -> void:
+ 		n.process_mode = Node.PROCESS_MODE_INHERIT
+ 	main._apply_env(_env_before)
+ 	p.global_position = _back
++	Player.human_look(p.model, false)
+ 	p.model.revive("Idle")
+ 	p.model.tint(Color.WHITE)
+ 	p.swing_pose.draw_weapon(0.3)

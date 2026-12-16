@@ -1,5 +1,26 @@
 # Ruth (character R): review package, 2026-12-16 (worker chars_r), round 3 (k14)
 
+## Round 4: Ajvar holds her back, human (k15 + AJ_Embrace, game branch tripo-chars-ruth 7b9a68b2)
+- New Ajvar story clip **AJ_Embrace** (4 s loop) in its own file, assets/characters/ajvar/ajvar_story.glb
+  (tools/character_fit/ajvar_story.py), loaded by HeroStoryClips from Player.dress. His combat clips in ajvar.glb
+  are untouched. His arms go over Ruth's and round her back, the right hand high and the left lower, and his
+  cheek is bowed onto her head. Staging: his root 0.36 m in front of hers, facing, both loops started together.
+- Gate B on AJ_Embrace (gateB/gateb_AJ_Embrace.json): wrist flex 19.8, side 20.5, roll 0. There are no hand
+  snaps, roll fails or flips. Feet slide 2.5 / 3.3 cm per loop, the same as his own AJ_Idle (2.3 / 3.1).
+- Contact (closeups/cu_AJ_Embrace_pair_*.jpg, depth list in cu_AJ_Embrace_pair_depth.txt): heads and hands are
+  clear. What still crosses is cloth bulk: his sleeves go into her shoulder cape, and her arms go into his coat
+  sides by up to 8 cm. It is not visible at the game camera.
+- ruth_embrace re-keyed for him (lean 3, arms lower and wider, hands on his flanks), so her head no longer goes
+  into his chest. Ruth's clips are k15; the other 19 are identical to k14 (gateB/gateb_k15.json, all zero).
+  The Godot probe gives ruth_embrace 0.2 cm / 0.18 deg (probe/probe_cmp_k15.json).
+- **Human look**: Player.human_look(model, on) swaps his colour map for ajvar_human_Color.png. In that map the
+  horn texels are cut with alpha scissor and their roots are painted the hair's black
+  (tools/character_fit/ajvar_human.py). See closeups/cu_ajvar_horned_head.jpg and cu_ajvar_human_head.jpg, and
+  showcase/ingame_hero_horned_vs_human_*.jpg. The prologue and memory scenes do not call it yet; the fix is in
+  showcase/story_human_look.diff.
+- In-game takes at y0 and ±35, with Ajvar human on AJ_Embrace: showcase/ingame_ajvar_*. The showcase mp4's last
+  three segments are these takes (106 s).
+
 ## Round 3: the hugs staged with their partners (k14, game branch tripo-chars-ruth 7713b486)
 
 - **ruth_hug, re-keyed onto Talitha.** The old hug held the arms at Ruth's ribs. Staged with Talitha's shipped body (origin/tripo-chars-talitha c5364abc, own_scale 0.5319, talitha_hug), Ruth's hands landed on the child's head. Now she bends over the child (lean 22, a little knee give). Her arms go round Talitha's shoulders, the hands crossed on her shoulder blades, her cheek bowed onto the child's head. Staging: Talitha's root **0.22 m** in front of Ruth's, the two facing.
