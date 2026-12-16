@@ -244,3 +244,67 @@ Full suite on the branch, compared with the 7e41a688 baseline (5138 ok / 26 know
     check reads 0.030 m a frame, inside its `< 0.03` limit. The leftover over the baseline's 0.023 is the clip's sharper lift
     at 0.18 s, which is the real 60 fps data.
   - In the game, this would have shown as Lazarus's axe sliding across the floor as he rises.
+
+## Follow-up (2026-12-16 evening): branch commit d9ffd831
+
+### `fps60_before_after.mp4` (for AMSA)
+Game camera (orthographic, pitch 38, zoom 8). Left: tripo-rigs 7e41a688, clips imported at 30 fps. Right: tripo-rigs-fps60 d9ffd831.
+Lazarus charge, then Cerberus death, each at full speed and then at half speed.
+At this camera the two look the same. Lazarus's front kilt is behind his shield, and Cerberus's paw snap at 0.80-0.90 s is too
+small to see at z8. The gain is in the data (the numbers above), not in anything you can see at the game zoom.
+
+### Optimizer middle road: tried, rejected, optimizer stays OFF
+Every clip of all 18 glbs was probed against Blender for each setting. "Clip data" is the imported .scn total.
+| setting (velocity/angular/precision) | clip data | worst error | clips over 0.01 (of 313) |
+|---|---|---|---|
+| off | 34.3 MB | 0.0072 | 0 |
+| 0.001/0.001/1 | 2.3 MB | 1.8648 | 313 |
+| 0.0005/0.0005/1 | 2.3 MB | 1.8705 | 313 |
+| 0.001/0.001/3 | 18.0 MB | 0.0922 | 32 |
+| 0.001/0.001/4 | 21.1 MB | 0.0918 | 30 |
+| 0.0005/0.0005/5 | 21.6 MB | 0.0614 | 25 |
+
+
+- Precision 1 rounds the keys away (about 1.9 rig units off).
+- With precision 3-5, tighter velocity and angular errors barely help. The same kilt, finger and toe errors (0.03-0.09) stay
+  whatever the tolerance. The optimizer drops the last held key before the kilt's 2-frame stride jumps, so the jump starts early.
+- No setting meets both conditions: <= 0.01 on every clip, and much smaller than 34.3 MB. So the branch keeps the optimizer
+  off (34.3 MB).
+- Per-glb worst errors for each setting are in `optimizer_table.md`.
+
+### Three authored pops eased in the clips
+These are glb edits made with `tools/probe/smooth_pops.py`. Only the named bones' keys inside the window move; every other key,
+bone and clip, and the glb's JSON, stay byte-identical. No rests changed. The edits must be re-applied if these clips are
+re-exported from Blender.
+
+Each entry: frames (60 fps), bones, then the clip's largest frame-to-frame step (rig units, relative to the hips), before -> after.
+- **lazarus_charge**
+  - Frames 9..14 and 27..32, the front kilt (kilt_f, kilt_fl and kilt_fr chains).
+  - Step 0.412 -> 0.210.
+  - All three front panels jump together in 2-frame stride bursts at 0.20 s and 0.50 s, so all three chains are eased.
+    Easing kilt_fr alone would tear the panels apart.
+- **lazarus_run**
+  - Frames 11..16 and 32..37, the front kilt as above.
+  - Step 0.322 -> 0.243.
+  - What is left (0.24 at 0.30 s, 0.23 at 0.65 s) is smaller kilt steps outside the bursts.
+- **lazarus_chained_cyclone**
+  - Frames 26..28 and 30..33, spring_chain_wr_1 (drives wr_2 and wr_3).
+  - Chain step 0.316 -> 0.194.
+  - Frame 27 was a lone off-path key, and the chain also jumped 78 deg after a 4-frame hold.
+  - The clip's max stays 0.310: the back kilt (kilt_b, kilt_bl, kilt_lb) has its own 2-frame burst at 0.45 s. That was not in
+    scope and is left as is.
+- **gideon_kneel**
+  - Frames 75..79, upperarm.l and hand.l.
+  - handslot.l step 0.208 -> 0.065; the clip's max step is 0.118 (right fingers, unchanged).
+  - The arm snapped 24 deg in one frame. handslot.l's own track was already smooth and is untouched, so the prop stays in the
+    hand. The hand moves at most 2.4 cm off its old path over 3 frames.
+
+Checks:
+- Feet, toes, hips, the right hand and the first and last frame of every clip (loop seams) are unchanged.
+- Only the listed clips changed.
+- The Godot import of the edited glbs matches the edited data to 0.0000. Every other clip in those glbs still matches Blender
+  to 0.000.
+- Gideon's cape springs and the death toes were left as they are.
+- Tests: guardian_clip_import, guardian_death_props, own_clips_only, vfx_lazarus, vfx_lazchained, vfx_gideon, gideon_kit,
+  gideon_r2_attacks, gideon_handoff, gideon_r2_looks and gideon_transition all pass (491 ok, 0 fail, 0 script errors). The import
+  setting did not change, so the full suite was not re-run.
