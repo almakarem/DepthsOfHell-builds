@@ -1,0 +1,2624 @@
+{
+	"_comment": "The story systems settled with AMSA on 2026-12-15 (Story Bible: sealed Guardian rooms, memory rooms, holy shards, keeper chains, the Merchant's quests, the growing Hall, the tally and the Prince's choice, the Hollow, Talitha, the endings flow, the prologue). Read by scripts/story/*.gd. Every number here is a first tuning pass, to be tested in play.",
+	"tally": {
+		"_comment": "Humanity vs Blood stays hidden. Endings read bands from the difference humanity - blood (and very_high_blood from blood itself).",
+		"high_humanity": 18,
+		"high_blood": -18,
+		"very_high_blood": 45,
+		"residents_leave_blood": 35,
+		"hall_mood_span": 30,
+		"needless_kill_blood": 1,
+		"guardian_spare_humanity": 3,
+		"guardian_finish_blood": 2,
+		"guardian_beg_chance": 0.5,
+		"guardian_beg_hp": 0.12
+	},
+	"princes": {
+		"_comment": "After each Prince: he kneels and offers his seat's gift. take = Blood + a permanent boon tied to his sin; let = Humanity. The seat's power flows into Ajvar either way.",
+		"behemoth": {
+			"name": "Behemoth",
+			"sin": "Gluttony of the Gate",
+			"kneel": "Take it, Twelfth. The kitchen fed you once. Let it feed you again.",
+			"gift": "The Cook's Appetite",
+			"boon": {
+				"heal_on_kill_pct": 3
+			},
+			"boon_text": "Every kill heals 3% of your health.",
+			"take_blood": 6,
+			"let_humanity": 5,
+			"let_line": "You leave the gift on his apron. He looks at you like you burned the bread."
+		},
+		"verrier": {
+			"name": "Verrier",
+			"sin": "Disobedience",
+			"kneel": "My seat bows. Its law is yours, Twelfth: no one commands you, not even pain.",
+			"gift": "Non Serviam's Law",
+			"boon": {
+				"damage_dealt_pct": 8,
+				"damage_taken_pct": -8
+			},
+			"boon_text": "+8% damage, and 8% less damage taken.",
+			"take_blood": 6,
+			"let_humanity": 5,
+			"let_line": "You walk past the law he offers. He laughs: 'Refusing. How very like me.'"
+		},
+		"luvart": {
+			"name": "Luvart",
+			"sin": "Gluttony",
+			"kneel": "Wear it. You wore a whole human life; wear my hunger too.",
+			"gift": "The Vessel's Hunger",
+			"boon": {
+				"lifesteal_pct": 2,
+				"max_hp_pct": 8
+			},
+			"boon_text": "Hits drink 2% of their damage back, and +8% health.",
+			"take_blood": 7,
+			"let_humanity": 6,
+			"let_line": "You let his hunger go. For a moment the chapel is quiet, like a house after a meal."
+		},
+		"olivier": {
+			"name": "Olivier",
+			"sin": "Greed",
+			"kneel": "Take the Ledger's interest. Everything owed to you, paid twice.",
+			"gift": "Compound Interest",
+			"boon": {
+				"crystal_pct": 25,
+				"damage_dealt_pct": 4
+			},
+			"boon_text": "+25% Soul Crystals and +4% damage.",
+			"take_blood": 7,
+			"let_humanity": 6,
+			"let_line": "You leave the Ledger shut. 'Then you owe nothing,' he says, and it sounds like a curse."
+		}
+	},
+	"guardian_mercy": {
+		"_comment": "Some Guardians beg for mercy at low health (beg chance per fight, seeded). Spare = Humanity and they may join the Hall as sparring partners; finish = Blood + extra loot.",
+		"lines": {
+			"default": "Wait... wait. Let me go. I was told to guard a door. I never asked to.",
+			"lilith": "Enough fire. Please. I have burned enough for one eternity.",
+			"lazarus": "Let me lie down. Just once. Let me stay down.",
+			"malakar": "Spare me, Twelfth, and I'll owe you a debt Hell can't collect.",
+			"isaac": "I only wanted the knife to stop. Please.",
+			"evelyn": "Let me go and I'll sing for you, not against you."
+		},
+		"spare_text": "Let them go",
+		"finish_text": "Finish it",
+		"extra_loot_rolls": 1
+	},
+	"seals": {
+		"_comment": "Every Guardian room on a story floor is sealed until the floor's task is done. Break the seal = that Guardian wakes with 3x health, berserk, and drops more loot. No seals in Infinite or rematches.",
+		"break_hp_mult": 3.0,
+		"break_extra_rolls": 2,
+		"floor_line": "The Guardian's door is sealed.",
+		"break_warning": "The seal breaks, and the Guardian wakes furious: three times its strength, berserk from the first blow. Its hoard is bigger too.",
+		"circle_styles": {
+			"1": "chains",
+			"2": "wax",
+			"3": "rune",
+			"4": "gold",
+			"5": "chains",
+			"6": "rune",
+			"7": "wax",
+			"8": "gold",
+			"9": "rune"
+		},
+		"tasks": {
+			"relic": {
+				"name": "Relic pieces",
+				"line": "Three pieces of a broken relic. Set them back.",
+				"tracker": "Relic pieces",
+				"count": 3,
+				"kind": "collect",
+				"icon": "relic"
+			},
+			"key_elite": {
+				"name": "Key elite",
+				"line": "One of them carries the key. It will run.",
+				"tracker": "Key",
+				"count": 1,
+				"kind": "kill_target",
+				"target": "elite",
+				"icon": "key"
+			},
+			"escort": {
+				"name": "Lost soul",
+				"line": "A lost soul wanders the halls. Bring it here alive.",
+				"tracker": "Lost soul",
+				"count": 1,
+				"kind": "escort",
+				"icon": "soul"
+			},
+			"offering": {
+				"name": "Offering",
+				"line": "Carry the offering to the altar. Hands full, blade down.",
+				"tracker": "Offering",
+				"count": 1,
+				"kind": "carry",
+				"icon": "urn"
+			},
+			"braziers": {
+				"name": "Braziers",
+				"line": "Light three fires before the first one dies.",
+				"riddle": "Three cold bowls in three rooms; they do not stay warm for long.",
+				"tracker": "Braziers",
+				"count": 3,
+				"kind": "timed_light",
+				"time": 45,
+				"icon": "brazier"
+			},
+			"levers": {
+				"name": "Levers",
+				"line": "Pull them in the order carved here.",
+				"riddle": "The left hand first, then the right: the door counts like a jailer.",
+				"tracker": "Levers",
+				"count": 2,
+				"kind": "ordered",
+				"icon": "lever"
+			},
+			"mirrors": {
+				"name": "Mirrors",
+				"line": "Turn the mirrors until the light reaches the door.",
+				"riddle": "Light walks in straight lines; teach it to turn.",
+				"tracker": "Mirrors",
+				"count": 3,
+				"kind": "rotate",
+				"icon": "mirror"
+			},
+			"plates": {
+				"name": "Pressure plates",
+				"line": "Hold the plates down. Stone or the dead will do.",
+				"riddle": "What is heavy and never moves on its own?",
+				"tracker": "Plates",
+				"count": 2,
+				"kind": "plates",
+				"icon": "plate"
+			},
+			"bells": {
+				"name": "Bell sequence",
+				"line": "Ring them as the door sings.",
+				"riddle": "Low, high, middle: the door hums it when you stand close.",
+				"tracker": "Bells",
+				"count": 3,
+				"kind": "ordered",
+				"icon": "bell"
+			},
+			"cleanse": {
+				"name": "Cleanse",
+				"line": "Empty the marked rooms of the damned.",
+				"tracker": "Rooms cleansed",
+				"count": 2,
+				"kind": "cleanse",
+				"icon": "skull"
+			},
+			"survive": {
+				"name": "Survive",
+				"line": "Stand in the circle until the ritual ends.",
+				"tracker": "Ritual",
+				"count": 1,
+				"kind": "survive",
+				"time": 50,
+				"icon": "circle"
+			},
+			"hunt": {
+				"name": "Hunt",
+				"line": "A named one hides on this floor. Bring its death here.",
+				"tracker": "Hunt",
+				"count": 1,
+				"kind": "kill_target",
+				"target": "named",
+				"icon": "eye"
+			},
+			"totems": {
+				"name": "Destroy",
+				"line": "Smash the cursed totems that keep spawning the damned.",
+				"tracker": "Totems",
+				"count": 4,
+				"kind": "destroy",
+				"icon": "totem"
+			},
+			"prisoner": {
+				"name": "Prisoner",
+				"line": "Find the cell key and free the soul behind the bars.",
+				"tracker": "Prisoner",
+				"count": 2,
+				"kind": "prisoner",
+				"icon": "cell",
+				"keeper": "kara"
+			},
+			"servant": {
+				"name": "Chained servant",
+				"line": "Break each chain that binds the servant to this door.",
+				"tracker": "Chains",
+				"count": 3,
+				"kind": "collect",
+				"icon": "chain",
+				"resident": "servant"
+			},
+			"unwept": {
+				"name": "Unwept token",
+				"line": "Find a faded soul nobody mourned. Bring its token.",
+				"tracker": "Token",
+				"count": 1,
+				"kind": "collect",
+				"icon": "tear",
+				"keeper": "nyx"
+			},
+			"blood": {
+				"name": "Blood seal",
+				"line": "Or pay in blood, here and now.",
+				"tracker": "Blood",
+				"count": 1,
+				"kind": "blood",
+				"hp_share": 0.35,
+				"blood": 3,
+				"icon": "drop"
+			},
+			"sin_trial": {
+				"name": "Sin trial",
+				"line": "Accept a curse until the Guardian is dead.",
+				"tracker": "Trial",
+				"count": 1,
+				"kind": "sin_trial",
+				"icon": "horns"
+			},
+			"timed": {
+				"name": "Timed run",
+				"line": "Touch the rune, then reach the door before it fades.",
+				"tracker": "Run",
+				"count": 1,
+				"kind": "timed_run",
+				"time": 40,
+				"icon": "hourglass"
+			},
+			"switch": {
+				"name": "Hidden switch",
+				"line": "Somewhere a stone is not a stone.",
+				"riddle": "Look for the one torch that has never been lit.",
+				"tracker": "Switch",
+				"count": 1,
+				"kind": "collect",
+				"hidden": true,
+				"icon": "hand"
+			}
+		},
+		"circle_bias": {
+			"_comment": "Tasks a circle prefers (still from the whole pool, so they rarely repeat): weight x3.",
+			"1": [
+				"relic",
+				"braziers",
+				"offering",
+				"cleanse"
+			],
+			"2": [
+				"levers",
+				"prisoner",
+				"bells",
+				"sin_trial"
+			],
+			"3": [
+				"unwept",
+				"survive",
+				"totems",
+				"mirrors"
+			],
+			"4": [
+				"key_elite",
+				"hunt",
+				"blood",
+				"plates"
+			],
+			"5": [
+				"escort",
+				"servant",
+				"switch",
+				"timed"
+			]
+		},
+		"sin_trials": [
+			{
+				"id": "no_heal",
+				"name": "No healing",
+				"text": "No potion, Font or gem heals you until the Guardian falls."
+			},
+			{
+				"id": "double_damage",
+				"name": "Double damage",
+				"text": "You take double damage until the Guardian falls."
+			}
+		]
+	},
+	"memories": {
+		"_comment": "One hidden memory room per circle, on a seeded floor of it. The wall looks like any other; a faint whisper close by is the only clue. Inside: a short playable flashback.",
+		"humanity": 6,
+		"whisper_range": 6.0,
+		"list": [
+			{
+				"circle": 1,
+				"id": "seat_routine",
+				"title": "The Same Day",
+				"page": "page_memory_1"
+			},
+			{
+				"circle": 2,
+				"id": "hinge_run",
+				"title": "Through My Own Door",
+				"page": "page_memory_2"
+			},
+			{
+				"circle": 3,
+				"id": "hiding_horns",
+				"title": "Hiding the Horns",
+				"page": "page_memory_3"
+			},
+			{
+				"circle": 4,
+				"id": "meeting_ruth",
+				"title": "Ruth",
+				"page": "page_memory_4"
+			},
+			{
+				"circle": 5,
+				"id": "talitha_birth",
+				"title": "Talitha",
+				"page": "page_memory_5"
+			},
+			{
+				"circle": 6,
+				"id": "papa_horns",
+				"title": "Papa with Horns",
+				"page": "page_memory_6"
+			},
+			{
+				"circle": 7,
+				"id": "ruth_side",
+				"title": "The Argument, from Her Side",
+				"page": "page_memory_7"
+			},
+			{
+				"circle": 8,
+				"id": "gideon_duel",
+				"title": "Two Weeks and Two Days",
+				"page": "page_memory_8"
+			},
+			{
+				"circle": 9,
+				"id": "hinge_last",
+				"title": "The Door, the Day I Died",
+				"page": "page_memory_9"
+			}
+		]
+	},
+	"pages": {
+		"_comment": "12 torn pages in Ajvar's own hand. Holding ANY 9 pieces together his true name.",
+		"needed_for_name": 9,
+		"all": [
+			"page_memory_1",
+			"page_memory_2",
+			"page_memory_3",
+			"page_memory_4",
+			"page_memory_5",
+			"page_memory_6",
+			"page_memory_7",
+			"page_memory_8",
+			"page_memory_9",
+			"page_kara",
+			"page_hollow",
+			"page_hinge"
+		],
+		"true_name": "Macronectes"
+	},
+	"shards": {
+		"_comment": "3 holy shards per circle (Circles 1-8), on seeded floors and spots. Only a small faint glint. 6 open Gideon's door; each past 6 cuts his Sickness down to half at 24.",
+		"per_circle": 3,
+		"circles": 8,
+		"needed": 6,
+		"total": 24,
+		"min_sickness_mult": 0.5,
+		"hide_kinds": [
+			"breakable",
+			"ledge",
+			"statue",
+			"elite",
+			"light_beam"
+		],
+		"door_floor_min": 1
+	},
+	"keepers": {
+		"_comment": "Five steps each, one active at a time, handed in at the Hall. Every finished step gives a little Humanity. Way Out needs all five chains finished.",
+		"step_humanity": 1,
+		"solomon": {
+			"name": "Solomon",
+			"station": "codex",
+			"steps": [
+				{
+					"kind": "kills",
+					"count": 100,
+					"text": "Slay 100 of one kind of the damned, for my research.",
+					"reward": {
+						"crystals": 150,
+						"codex": true
+					}
+				},
+				{
+					"kind": "kills",
+					"count": 250,
+					"text": "250 now. The numbers are beginning to mean something.",
+					"reward": {
+						"crystals": 300,
+						"type_damage_pct": 5
+					}
+				},
+				{
+					"kind": "kills",
+					"count": 400,
+					"text": "400. I think I am close to forgetting one of them.",
+					"reward": {
+						"crystals": 500,
+						"type_damage_pct": 5
+					}
+				},
+				{
+					"kind": "kills",
+					"count": 700,
+					"text": "700. Count them for me; I can't any more.",
+					"reward": {
+						"crystals": 800,
+						"type_damage_pct": 5
+					}
+				},
+				{
+					"kind": "kills",
+					"count": 1000,
+					"text": "A thousand, and then I may forget them all.",
+					"reward": {
+						"gem": "solomons_seal",
+						"story": "solomon_end"
+					}
+				}
+			]
+		},
+		"morgrim": {
+			"name": "Morgrim",
+			"station": "forge",
+			"steps": [
+				{
+					"kind": "forge",
+					"count": 3,
+					"text": "+3. Show me.",
+					"reward": {
+						"forge_tier": 1
+					}
+				},
+				{
+					"kind": "forge",
+					"count": 6,
+					"text": "+6. And bring what the Second Circle hides.",
+					"material": "chain_iron",
+					"reward": {
+						"forge_tier": 2
+					}
+				},
+				{
+					"kind": "forge",
+					"count": 9,
+					"text": "+9. The Third Circle's ice.",
+					"material": "sleet_glass",
+					"reward": {
+						"forge_tier": 3
+					}
+				},
+				{
+					"kind": "forge",
+					"count": 12,
+					"text": "+12. Gold that was never spent.",
+					"material": "miser_gold",
+					"reward": {
+						"forge_tier": 4
+					}
+				},
+				{
+					"kind": "forge",
+					"count": 15,
+					"text": "+15. Then I forge you one.",
+					"reward": {
+						"legendary": true,
+						"story": "morgrim_end"
+					}
+				}
+			]
+		},
+		"kara": {
+			"name": "Kara",
+			"station": "bank",
+			"steps": [
+				{
+					"kind": "donate",
+					"count": 500,
+					"text": "Donate 500 crystals. I need to work on something.",
+					"reward": {
+						"discount_pct": 5
+					}
+				},
+				{
+					"kind": "find",
+					"count": 1,
+					"item": "kara_comb",
+					"text": "They took my comb when they locked me up. It's somewhere in the Second Circle.",
+					"reward": {
+						"discount_pct": 5,
+						"back_room": 1
+					}
+				},
+				{
+					"kind": "prisoner",
+					"count": 1,
+					"text": "Free a prisoner from a cell like mine.",
+					"reward": {
+						"discount_pct": 5,
+						"back_room": 2
+					}
+				},
+				{
+					"kind": "donate",
+					"count": 2000,
+					"text": "2000 more. Don't ask what for.",
+					"reward": {
+						"back_room": 3
+					}
+				},
+				{
+					"kind": "find",
+					"count": 1,
+					"item": "kara_key",
+					"text": "The key to my old cell. It never left Hell.",
+					"reward": {
+						"back_room": 4,
+						"page": "page_kara",
+						"story": "kara_end"
+					}
+				}
+			]
+		},
+		"nyx": {
+			"name": "Nyx",
+			"station": "healing",
+			"steps": [
+				{
+					"kind": "unwept",
+					"count": 1,
+					"text": "Find one faded soul nobody wept for. Listen to it.",
+					"reward": {
+						"humanity": 2
+					}
+				},
+				{
+					"kind": "unwept",
+					"count": 5,
+					"text": "Five. I will weep for each of them.",
+					"reward": {
+						"revive_charm": 1
+					}
+				},
+				{
+					"kind": "unwept",
+					"count": 10,
+					"text": "Ten. There is a child's voice in the Third Circle I can't place.",
+					"reward": {
+						"humanity": 3,
+						"glimpse": 3
+					}
+				},
+				{
+					"kind": "unwept",
+					"count": 18,
+					"text": "Eighteen. My eyes are tired. Keep going.",
+					"reward": {
+						"revive_charm": 1
+					}
+				},
+				{
+					"kind": "unwept",
+					"count": 25,
+					"text": "Twenty-five, and then the first soul I ever wept for.",
+					"reward": {
+						"humanity": 4,
+						"story": "nyx_end"
+					}
+				}
+			]
+		},
+		"warden": {
+			"name": "The Warden",
+			"station": "warden",
+			"steps": [
+				{
+					"kind": "guardians",
+					"count": 5,
+					"text": "Beat five Guardians. Show me you can hold a door.",
+					"reward": {
+						"trophy": 1
+					}
+				},
+				{
+					"kind": "bosses",
+					"count": 2,
+					"text": "Two Princes. Then the Pit opens wider.",
+					"reward": {
+						"pit": 1
+					}
+				},
+				{
+					"kind": "rematches",
+					"count": 3,
+					"text": "Win three rematches.",
+					"reward": {
+						"trophy": 1,
+						"gideon_floor": true
+					}
+				},
+				{
+					"kind": "cursed",
+					"count": 2,
+					"text": "Two cursed rematches. Bleed for it.",
+					"reward": {
+						"pit": 2
+					}
+				},
+				{
+					"kind": "warden",
+					"count": 1,
+					"text": "And then me.",
+					"reward": {
+						"story": "warden_end"
+					}
+				}
+			]
+		}
+	},
+	"unwept": {
+		"_comment": "Faded grey souls crouched in dead ends. Hold interact to hear a last memory; it fades free and leaves a token for Nyx.",
+		"chance": 0.45,
+		"hold": 2.5,
+		"memories": [
+			"I baked bread every morning for forty years. Nobody came to the funeral.",
+			"I sang to my goats. They were the only ones who listened.",
+			"I kept the lighthouse. Ships passed. None of them knew my name.",
+			"My sister and I stopped speaking over a ring. I still have it.",
+			"I was a soldier. I don't remember the war, only the cold.",
+			"I swept the cathedral steps. God never looked down.",
+			"I died in the snow, waiting for a letter.",
+			"I counted coins for a lord. He never counted me.",
+			"I was nine. I was going to be a sailor."
+		]
+	},
+	"merchant": {
+		"_comment": "One quest per circle; a failed one comes back once in the next circle. Ledger pages: 7, bought with crystals; their chance grows each circle cleared, capped by quests done.",
+		"quests": [
+			{
+				"circle": 1,
+				"id": "kitchen_coin",
+				"text": "I dropped a coin in the Cook's kitchen. Old, worn, worth nothing. Fetch it?",
+				"kind": "fetch",
+				"item": "worn_coin",
+				"floor_sub": 5,
+				"done": "Ah. Worth nothing. Thank you.",
+				"humanity": 2
+			},
+			{
+				"circle": 2,
+				"id": "sealed_letter",
+				"text": "Carry this letter to a Guardian's door. Don't open it.",
+				"kind": "deliver",
+				"item": "sealed_letter",
+				"fail_blood": 3,
+				"done": "Unopened. Good. Some things should stay sealed until they're ready.",
+				"humanity": 2,
+				"open_hint": "'If the boy remembers, tell him the door was always his.'"
+			},
+			{
+				"circle": 3,
+				"id": "wooden_toy",
+				"text": "A child's wooden toy is lost somewhere in the rain. Find it.",
+				"kind": "fetch",
+				"item": "wooden_toy",
+				"done": "A little horse. Carved by someone who loved her. ...Him. Someone.",
+				"humanity": 2
+			},
+			{
+				"circle": 4,
+				"id": "buy_debt",
+				"text": "Buy back a soul's debt from the Counting House. Any soul.",
+				"kind": "fetch",
+				"item": "debt_note",
+				"cost": 400,
+				"done": "Paid in full. You don't know what that means to them.",
+				"humanity": 3
+			},
+			{
+				"circle": 5,
+				"id": "q5",
+				"text": "Bring me a feather from a fallen wing.",
+				"kind": "fetch",
+				"item": "fallen_feather",
+				"done": "Mm. I had wings like this once. Ahem. I mean I SOLD wings like this once.",
+				"humanity": 2
+			},
+			{
+				"circle": 6,
+				"id": "q6",
+				"text": "Light a candle in the wrathful dark. Leave it burning.",
+				"kind": "fetch",
+				"item": "candle_stub",
+				"done": "Still burning? Good.",
+				"humanity": 2
+			},
+			{
+				"circle": 7,
+				"id": "q7",
+				"text": "Find a promise someone broke. They write them down here.",
+				"kind": "fetch",
+				"item": "broken_promise",
+				"done": "I broke one too, once. To your... to someone.",
+				"humanity": 2
+			},
+			{
+				"circle": 8,
+				"id": "q8",
+				"text": "Bring me the last page of a liar's diary.",
+				"kind": "fetch",
+				"item": "liars_page",
+				"done": "Lies, all lies. Except this one line.",
+				"humanity": 2
+			},
+			{
+				"circle": 9,
+				"id": "q9",
+				"text": "Come back alive. That's the errand.",
+				"kind": "fetch",
+				"item": "none",
+				"done": "Well. Here you are.",
+				"humanity": 3
+			}
+		],
+		"ledger_pages": 7,
+		"ledger_price": 600,
+		"ledger_chance_per_circle": 0.18,
+		"ledger_humanity": 1,
+		"slip_after": 5,
+		"slip_line": "You'll find it below the third seat, my son. ...Ahem. Dust. Terrible dust down here.",
+		"ledger_text": [
+			"Trade notes. Candles, 4. Rope, 2. The boy came through the Gate again today. Sold him nothing.",
+			"He fights like his mother. Strange: I never met his mother. I meant: like A mother.",
+			"Gave him a discount. Don't know why. Bad for business.",
+			"He has my eyes. He doesn't know it yet.",
+			"He asked about the twelfth chair. I changed the subject to rope.",
+			"The girl draws me with wings. Children see true faces. I let her.",
+			"If he breaks the seat, someone must sit in it. I have sat in worse."
+		]
+	},
+	"residents": {
+		"_comment": "Souls Ajvar saves move into the Summoning Hall, each opening a wing with a service. Very high Blood: they leave, one by one.",
+		"madeleine": {
+			"name": "Sister Madeleine",
+			"service": "meal",
+			"text": "Eat before you go down. It's soup. It's always soup.",
+			"meal": {
+				"max_hp_pct": 10,
+				"floors": 1
+			}
+		},
+		"prisoner": {
+			"name": "The Freed Prisoner",
+			"service": "trainer",
+			"text": "I counted the bars for a century. I can count your mistakes too."
+		},
+		"lost_soul": {
+			"name": "The Mapmaker",
+			"service": "maps",
+			"text": "I know these halls. I walked them lost for long enough.",
+			"map_price": 120
+		},
+		"servant": {
+			"name": "The Porter",
+			"service": "stash",
+			"text": "No more chains. I'll carry your things instead.",
+			"stash_slots": 12
+		},
+		"guardians": {
+			"name": "Spared Guardians",
+			"service": "sparring",
+			"text": "You let us live. Practise on us, then."
+		},
+		"choir": {
+			"name": "The Unwept Choir",
+			"service": "blessing",
+			"text": "We sing for those about to face a Prince.",
+			"blessing": {
+				"damage_dealt_pct": 6,
+				"floors": 1
+			}
+		}
+	},
+	"hollow": {
+		"_comment": "From Circle 2: a chance on every floor, 5% rising 5% per floor without it, reset when it comes. Forms by times beaten.",
+		"from_floor": 6,
+		"chance_start": 0.05,
+		"chance_step": 0.05,
+		"forms": [
+			{
+				"min": 0,
+				"id": "smoke",
+				"name": "The Hollow",
+				"title": "smoke with eyes",
+				"hp_mult": 1.0,
+				"scale": 0.9
+			},
+			{
+				"min": 1,
+				"id": "beast",
+				"name": "The Hollow",
+				"title": "a shadow on all fours",
+				"hp_mult": 1.3,
+				"scale": 1.15
+			},
+			{
+				"min": 3,
+				"id": "humanoid",
+				"name": "The Hollow",
+				"title": "something almost a man",
+				"hp_mult": 1.6,
+				"scale": 1.0,
+				"page": "page_hollow"
+			},
+			{
+				"min": 5,
+				"id": "silhouette",
+				"name": "Twelfth",
+				"title": "your outline, your weapon",
+				"hp_mult": 2.0,
+				"scale": 1.0
+			},
+			{
+				"min": 7,
+				"id": "face",
+				"name": "Twelfth",
+				"title": "your face, horns out",
+				"hp_mult": 2.5,
+				"scale": 1.05
+			}
+		],
+		"hp_per_level": 90,
+		"damage_mult": 1.0,
+		"win_crystals": 200,
+		"line": "Can you stop being what you were made to be?",
+		"coop_hp_per_player": 0.6
+	},
+	"talitha": {
+		"_comment": "A secret thread. Glimpse 1 after a memory room (handprint or ribbon), 2 her voice with high Humanity, 3 across a chasm after Nyx's step 3, 4 the meeting in Circle 5 after Gressil (needs 1-3).",
+		"glimpse_1_chance": 0.6,
+		"glimpse_2_chance": 0.25,
+		"glimpse_2_humanity": 15,
+		"glimpse_3_floor_min": 12,
+		"meeting_circle": 5,
+		"visit_humanity": 1,
+		"floor_name": "The Refusing Halls",
+		"floor_sub": "Circle 6  ·  Hell does not want her here.",
+		"lines": {
+			"g1_handprint": "A small, bloody handprint on the wall. Too small for anyone who belongs here.",
+			"g1_ribbon": "A red ribbon, caught on a nail. You know this ribbon.",
+			"g2": "\"Papa?\"",
+			"g3": "Across the chasm, a girl in a torn dress. She sees you, and she runs.",
+			"meeting": "\"You took so long. Grandpa said you would come.\""
+		},
+		"floor_circle_min": 6,
+		"floor": {
+			"_comment": "Talitha's floor (scripts/story/talitha.gd). Fear 0-100: rise per damned that sees her (x chase_mult when it chases her, x(1 - d/see)), capped; fall when nothing does (+still, +hidden); Gideon calms and burns by closeness. Noise = how far the damned smell her. Pulse: stamina cost, fear spike, stronger with fear. Twist: a corridor ahead shuts (never the last way). *_at: how far along the way to the shop (0-1).",
+			"speed": 0.82,
+			"sneak_speed": 0.32,
+			"see": 9.0,
+			"spot": 4.5,
+			"rise": 4.5,
+			"chase_mult": 1.4,
+			"rise_cap": 18.0,
+			"idle_mult": 0.6,
+			"keep": 0.55,
+			"run_ground": 2.734,
+			"sneak_ground": 0.835,
+			"anim_max": 2.0,
+			"start_clear": 12.0,
+			"refuge_clear": 7.0,
+			"wake_clear": 11.0,
+			"wake_calm": 8.0,
+			"fall": 7.0,
+			"fall_still": 6.0,
+			"fall_hidden": 16.0,
+			"hurt_fear": 18.0,
+			"faint_hp": 0.12,
+			"noise_base": 2.0,
+			"noise_per_fear": 0.085,
+			"lose_after": 2.0,
+			"pulse_stamina": 30.0,
+			"pulse_cd": 1.4,
+			"pulse_fear": 10.0,
+			"pulse_radius": 3.0,
+			"pulse_radius_fear": 4.5,
+			"pulse_force": 10.0,
+			"pulse_force_fear": 18.0,
+			"twist_first": 20.0,
+			"twist_every": 24.0,
+			"twist_max": 2,
+			"hands_every": 9.0,
+			"hand_reach": 1.3,
+			"grab_time": 1.3,
+			"grab_fear": 12.0,
+			"hiding_at": [
+				0.12,
+				0.35,
+				0.58,
+				0.8
+			],
+			"handprint_at": 0.3,
+			"ribbon_at": 0.62,
+			"gideon_at": 0.5,
+			"gideon_find": 7.0,
+			"gideon_keep": 5.5,
+			"gideon_speed": 3.6,
+			"gideon_fend": 6.0,
+			"gideon_fend_every": 1.2,
+			"gideon_calm": 30.0,
+			"aura_radius": 4.5,
+			"aura_burn": 0.03,
+			"ambient": "#3a2430",
+			"ambient_energy": 0.42
+		},
+		"floor_lines": {
+			"start": "Talitha. No weapon, only fear. Keep away from them. (Attack: push them away. Hold heavy attack: sneak.)",
+			"objective": "Find the shop man. Stay hidden.",
+			"hide_title": "A lit niche",
+			"hidden": "Hidden. Her heart slows. She will wake here if she falls.",
+			"niche": "A lit niche. If she falls, she'll wake here.",
+			"handprint": "She steadies herself on the wall. Her hand comes away red, and leaves its mark.",
+			"ribbon": "Her ribbon catches on a nail. She leaves it. Papa will know it.",
+			"twist": "The way ahead grinds shut. Hell does not want her here.",
+			"grab": "A hand closes on her ankle!",
+			"aura": "His light is warm. It burns.",
+			"gideon_hint": "Near him her heart is quiet, but his light burns her. Choose how close.",
+			"gideon_stops": "\"Go on, child. I will not walk where that one trades.\"",
+			"pulse_tired": "She's too tired to push.",
+			"wake": "She wakes, shaking. Again."
+		},
+		"gideon_lines": [
+			{
+				"speaker": "gideon",
+				"name": "Ser Gideon Prise",
+				"text": "A child? Here? Who let you down into this pit, little one?"
+			},
+			{
+				"speaker": "talitha",
+				"name": "Talitha",
+				"text": "Nobody let me. I came for my papa. He's down here somewhere."
+			},
+			{
+				"speaker": "gideon",
+				"name": "Ser Gideon Prise",
+				"text": "Your papa. ...Then I will walk with you a while. Stay near me; they fear the light."
+			},
+			{
+				"speaker": "gideon",
+				"name": "Ser Gideon Prise",
+				"text": "But not too near, mm? It isn't kind to everything. And you are not all your mother's."
+			}
+		],
+		"unmask_lines": [
+			{
+				"speaker": "merchant",
+				"text": "A customer! A small one. What can the Merchant do for—"
+			},
+			{
+				"speaker": "talitha",
+				"name": "Talitha",
+				"text": "Why does the shop man have wings?"
+			},
+			{
+				"speaker": "merchant",
+				"text": "...Wings? Ha. There are no— ...You see them. Clever girl. Clever, clever girl."
+			},
+			{
+				"speaker": "talitha",
+				"name": "Talitha",
+				"text": "You smell like Papa. Like Papa's horns."
+			},
+			{
+				"speaker": "merchant",
+				"text": "Yes. I am his father. Don't tell him yet. He isn't ready. Come. You'll stay in the back, where it's warm."
+			}
+		]
+	},
+	"endings": {
+		"_comment": "Seven endings. Reached in the Hinge's sealed room after the King falls; only the qualified actions are shown.",
+		"order": [
+			"way_out",
+			"becoming_whole",
+			"fathers_debt",
+			"talithas_seat",
+			"throne",
+			"crown",
+			"gates_open"
+		],
+		"list": {
+			"way_out": {
+				"name": "The Way Out",
+				"kind": "good",
+				"action": "Speak your true name, and break the seat",
+				"riddle": "Every key, every keeper, every shard, and a name you never knew you had.",
+				"panels": [
+					"You say the name. Macronectes. The seat hears it, and cracks.",
+					"The twelfth seat breaks. Twelve can never be filled. Your demon half burns away like paper.",
+					"Kara opens the way out. The keepers follow you, one by one, into a grey morning.",
+					"Ruth is at her parents' door. Talitha runs ahead of you."
+				],
+				"epilogue_family": "A house with a red ribbon on the gate. Three people at one table.",
+				"epilogue_alone": "The burnt mansion. Ruth, alone, sweeping ash. She looks up at the road."
+			},
+			"becoming_whole": {
+				"name": "Becoming Whole",
+				"kind": "good",
+				"action": "Take the Hollow back",
+				"riddle": "Spare the knight. Face your shadow. Keep what you are.",
+				"panels": [
+					"The Hollow sits in your seat, wearing your outline. You don't burn it. You take it back.",
+					"Horns, memory, the long dull centuries and the short bright years: all yours.",
+					"The seat stays broken. You walk out both demon and man."
+				],
+				"epilogue_family": "Talitha draws you with horns. This time you let her.",
+				"epilogue_alone": "You walk the road home alone, horns and all."
+			},
+			"fathers_debt": {
+				"name": "The Father's Debt",
+				"kind": "good",
+				"action": "Lucifer steps forward",
+				"riddle": "Every errand the old man asked, every page of his book, and a child who saw through him.",
+				"panels": [
+					"The Merchant puts down his pack. He isn't stooped any more.",
+					"\"Someone has to sit there, son. Let it be someone who will never let the gates open.\"",
+					"Lucifer sits in the twelfth seat. The Hall's keepers walk out behind you."
+				],
+				"epilogue_family": "Three at one table, and a wooden horse on the windowsill.",
+				"epilogue_alone": "You walk out alone. Somewhere below, a shop sign flips to Closed."
+			},
+			"talithas_seat": {
+				"name": "Talitha's Seat",
+				"kind": "bittersweet",
+				"action": "Speak your true name, and break the seat",
+				"riddle": "Everything, except sending her home.",
+				"panels": [
+					"The seat breaks, but Hell demands a twelfth.",
+					"Talitha sits in the empty chair before you can stop her.",
+					"You walk out mortal, to Ruth, alone."
+				],
+				"epilogue_family": "Ruth holds the ribbon. You can't tell her.",
+				"epilogue_alone": "Ruth holds the ribbon. You can't tell her."
+			},
+			"throne": {
+				"name": "The Throne",
+				"kind": "bad",
+				"action": "Sit in the seat",
+				"riddle": "Take every gift you're offered.",
+				"panels": [
+					"You remember everything, and you sit.",
+					"Your horns return. The Hall's keepers kneel.",
+					"Up on earth, the Hollow walks out wearing your face."
+				],
+				"epilogue_family": "Ruth beside the throne, Talitha on the steps. A family that rules Hell.",
+				"epilogue_alone": "The Hall is empty. You don't notice."
+			},
+			"crown": {
+				"name": "The Crown",
+				"kind": "bad",
+				"action": "Take the King's crown",
+				"riddle": "Neither good nor bad. Only hungry.",
+				"panels": [
+					"The King falls. Hell needs a mind.",
+					"It grows one inside you.",
+					"The next soul to die hears a voice: \"Welcome back.\" It is yours."
+				],
+				"epilogue_family": "You never see them again.",
+				"epilogue_alone": "You never see them again."
+			},
+			"gates_open": {
+				"name": "The Gates Open",
+				"kind": "worst",
+				"action": "Sit in the seat",
+				"riddle": "Feed the Hollow until it wears your face. Then sit.",
+				"panels": [
+					"Twelve seats, full.",
+					"The gates open, and Hell pours out onto the earth.",
+					"Ruth looks up at a red sky."
+				],
+				"epilogue_family": "Ruth looks up at a red sky.",
+				"epilogue_alone": "Ruth looks up at a red sky."
+			}
+		},
+		"welcome_back": "Welcome back."
+	},
+	"ng_plus": {
+		"_comment": "New Game+ keeps level, gear, Codex and seen memories; resets the tally, story choices, quests and shards.",
+		"keeps": [
+			"memories_seen"
+		]
+	},
+	"page_texts": {
+		"_comment": "The 12 torn pages in Ajvar's own hand. Each memory page hides one piece of his true name (the 9 of 12 rule: Story.knows_true_name).",
+		"page_memory_1": {
+			"title": "Torn Page: The Same Day",
+			"text": "The door opens. A soul comes through. I read it, all of it, every small cruelty and every kindness, and I give it its room.\n\nThe door opens. A soul comes through.\n\nI have done this since before the first city. The ink on this page is mine, but older than me. The first letters of a name are scratched in the margin: MAC."
+		},
+		"page_memory_2": {
+			"title": "Torn Page: My Own Door",
+			"text": "Nobody guards the guard. That is the whole trick. I opened the door the way I opened it ten million times, and this time I walked through it myself.\n\nThe cold on the other side was the first new thing in a thousand years. In the margin: RO."
+		},
+		"page_memory_3": {
+			"title": "Torn Page: Hiding the Horns",
+			"text": "I filed them down with a mason's rasp and wore a hood for a decade. People thought I was a monk. A monk who could lift an ox.\n\nThe memories went easier than the horns. I just stopped reading them. In the margin: NEC."
+		},
+		"page_memory_4": {
+			"title": "Torn Page: Ruth",
+			"text": "She laughed at me in the market because I paid for bread with a coin three centuries out of date. Then she showed me how much bread costs now.\n\nI have read ten million souls. I could not read her. In the margin: TES."
+		},
+		"page_memory_5": {
+			"title": "Torn Page: Talitha",
+			"text": "Talitha. 'Little girl, get up.' It was Ruth's grandmother's word.\n\nShe was so small I was afraid to hold her. I have held the damned of every century. In the margin, small, like a child wrote it: the name is a bird."
+		},
+		"page_memory_6": {
+			"title": "Torn Page: Papa with Horns",
+			"text": "She drew me with horns. I never showed her. Children see true faces.\n\nI pinned the drawing above the door and told Ruth it was a goat. Ruth didn't laugh. In the margin: a petrel, wings spread."
+		},
+		"page_memory_7": {
+			"title": "Torn Page: The Argument",
+			"text": "'You always go. You never say where.' I thought she was angry about the duel. She was angry about the forty years.\n\nIn the margin, in a hand that isn't mine: he never told me his real name either."
+		},
+		"page_memory_8": {
+			"title": "Torn Page: Two Weeks and Two Days",
+			"text": "Every time his sword touched me the old part of me burned. I could have won on the first day if I had let the horns out. I didn't. I wanted to die as the man Ruth married.\n\nIn the margin: the giant petrel, scavenger of the sea, gatherer of the dying."
+		},
+		"page_memory_9": {
+			"title": "Torn Page: The Door, the Day I Died",
+			"text": "The door opened for me the way it opened for everyone. Nobody was there to read me, because the reader was me.\n\nSo I read myself. In the margin, the whole name at last, if you have the other pieces."
+		},
+		"page_kara": {
+			"title": "Torn Page: The Cell",
+			"text": "Kara let me out. She held the door when I walked through it, and they locked her in this room for it, for longer than I was gone.\n\nI owe her the way out. In the margin: -NECTES."
+		},
+		"page_hollow": {
+			"title": "Torn Page: The Thing in My Seat",
+			"text": "It wears my outline. It has my handwriting. This page fell out of it when I hit it, and the ink is still wet.\n\nIt wrote: I am what you left behind. In the margin: MACRO-."
+		},
+		"page_hinge": {
+			"title": "Torn Page: The First Page",
+			"text": "Before all the others. Before the boredom, before the door. I was made for one seat and given one name, and I hated both.\n\nMacronectes. Say it in the seat's room and the seat will hear it."
+		}
+	},
+	"memory_scenes": {
+		"_comment": "Each memory's set (props by DungeonBuilder piece name), its people (KayKit stand-ins until Ruth, Talitha and young Ajvar have models) and its beats in order: walk to an echo, its lines play; a beat with fight = a duel that is lost.",
+		"seat_routine": {
+			"floor": "#3a3230",
+			"props": [
+				{
+					"mesh": "pillar_decorated",
+					"at": [
+						-3,
+						-6
+					]
+				},
+				{
+					"mesh": "pillar_decorated",
+					"at": [
+						3,
+						-6
+					]
+				},
+				{
+					"mesh": "chair",
+					"at": [
+						0,
+						-7
+					],
+					"scale": 1.8,
+					"light": "#ff6040"
+				},
+				{
+					"mesh": "candle_triple",
+					"at": [
+						-2,
+						-5
+					]
+				},
+				{
+					"mesh": "candle_triple",
+					"at": [
+						2,
+						-5
+					]
+				}
+			],
+			"figures": [
+				{
+					"model": "Skeleton_Minion",
+					"name": "A soul",
+					"at": [
+						0,
+						-1
+					],
+					"tint": "#a0a0b0",
+					"scale": 1.0,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						0,
+						2
+					],
+					"act": "Open the door",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "The door opens. A soul comes through."
+						},
+						{
+							"speaker": "player",
+							"text": "I read it. Every small cruelty, every kindness. I give it its room."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-1
+					],
+					"act": "Read the soul",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "A baker. Forty years of bread. He shorted a widow twice."
+						},
+						{
+							"speaker": "player",
+							"text": "Two hundred years. Then Heaven. Next."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-5
+					],
+					"act": "Sit",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "The door opens. A soul comes through."
+						},
+						{
+							"speaker": "player",
+							"text": "The door opens. A soul comes through."
+						},
+						{
+							"speaker": "player",
+							"text": "...I have done this since before the first city."
+						}
+					]
+				}
+			]
+		},
+		"hinge_run": {
+			"floor": "#2a2a30",
+			"props": [
+				{
+					"mesh": "wall_arched",
+					"at": [
+						0,
+						-8
+					],
+					"light": "#c0d0ff"
+				},
+				{
+					"mesh": "pillar",
+					"at": [
+						-3,
+						-7
+					]
+				},
+				{
+					"mesh": "pillar",
+					"at": [
+						3,
+						-7
+					]
+				}
+			],
+			"figures": [
+				{
+					"model": "Rogue_Hooded",
+					"name": "Kara",
+					"at": [
+						-2.5,
+						-5
+					],
+					"tint": "#d07a3a",
+					"scale": 1.0,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						0,
+						1
+					],
+					"act": "Walk to the door",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "Nobody guards the guard."
+						}
+					]
+				},
+				{
+					"at": [
+						-1.5,
+						-4
+					],
+					"act": "Speak to Kara",
+					"lines": [
+						{
+							"speaker": "kara",
+							"text": "You know what they'll do to me."
+						},
+						{
+							"speaker": "player",
+							"text": "Come with me."
+						},
+						{
+							"speaker": "kara",
+							"text": "Someone has to hold it. Go, before I change my mind."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-7
+					],
+					"act": "Step through",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "The cold on the other side was the first new thing in a thousand years."
+						}
+					]
+				}
+			]
+		},
+		"hiding_horns": {
+			"floor": "#5a5040",
+			"props": [
+				{
+					"mesh": "table_medium",
+					"at": [
+						0,
+						-3
+					]
+				},
+				{
+					"mesh": "candle_lit",
+					"at": [
+						0,
+						-3
+					],
+					"light": "#ffb060"
+				},
+				{
+					"mesh": "barrel_small",
+					"at": [
+						3,
+						-4
+					]
+				},
+				{
+					"mesh": "shelves",
+					"at": [
+						-4,
+						-6
+					]
+				}
+			],
+			"figures": [],
+			"beats": [
+				{
+					"at": [
+						0,
+						1
+					],
+					"act": "Look in the water",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "Horns. Still there. The villagers will talk."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-2
+					],
+					"act": "Take the rasp",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "A mason's rasp. It takes all night. It hurts more than I thought anything could."
+						},
+						{
+							"speaker": "player",
+							"text": "A monk who can lift an ox. Let them think that."
+						}
+					]
+				}
+			]
+		},
+		"meeting_ruth": {
+			"floor": "#6a5a48",
+			"props": [
+				{
+					"mesh": "table_long",
+					"at": [
+						-2,
+						-3
+					]
+				},
+				{
+					"mesh": "box_stacked",
+					"at": [
+						3,
+						-4
+					]
+				},
+				{
+					"mesh": "plate_food_A",
+					"at": [
+						-2,
+						-3
+					]
+				},
+				{
+					"mesh": "keg",
+					"at": [
+						4,
+						-1
+					]
+				}
+			],
+			"figures": [
+				{
+					"model": "Mage",
+					"clip": "tend",
+					"name": "Ruth",
+					"at": [
+						-1,
+						-5
+					],
+					"tint": "#c8a888",
+					"scale": 1.0,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						-1,
+						-1
+					],
+					"act": "Buy bread",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "One loaf."
+						},
+						{
+							"speaker": "ruth",
+							"text": "\"That coin is three hundred years old. Where did you get it?\""
+						},
+						{
+							"speaker": "player",
+							"text": "...My grandfather."
+						}
+					]
+				},
+				{
+					"at": [
+						-1,
+						-4
+					],
+					"act": "Speak to her",
+					"lines": [
+						{
+							"speaker": "ruth",
+							"text": "\"Bread is two coppers now. Here. I'll show you.\""
+						},
+						{
+							"speaker": "player",
+							"text": "I have read ten million souls. I could not read her."
+						}
+					]
+				}
+			]
+		},
+		"talitha_birth": {
+			"floor": "#5a4a40",
+			"props": [
+				{
+					"mesh": "candle_triple",
+					"at": [
+						-2,
+						-4
+					],
+					"light": "#ffc080"
+				},
+				{
+					"mesh": "candle_triple",
+					"at": [
+						2,
+						-4
+					],
+					"light": "#ffc080"
+				},
+				{
+					"mesh": "trunk_medium_A",
+					"at": [
+						0,
+						-6
+					]
+				}
+			],
+			"figures": [
+				{
+					"model": "Mage",
+					"clip": "cradle",
+					"name": "Ruth",
+					"at": [
+						0,
+						-4
+					],
+					"tint": "#c8a888",
+					"scale": 1.0,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						0,
+						0
+					],
+					"act": "Wait",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "Nine hours. I have waited centuries without noticing. Nine hours nearly killed me."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-3
+					],
+					"act": "Hold her",
+					"lines": [
+						{
+							"speaker": "ruth",
+							"text": "\"Talitha. My grandmother's word. 'Little girl, get up.'\""
+						},
+						{
+							"speaker": "player",
+							"text": "She is so small. I have held the damned of every century."
+						}
+					]
+				}
+			]
+		},
+		"papa_horns": {
+			"floor": "#605040",
+			"props": [
+				{
+					"mesh": "table_medium",
+					"at": [
+						0,
+						-3
+					]
+				},
+				{
+					"mesh": "chair",
+					"at": [
+						1,
+						-3
+					]
+				},
+				{
+					"mesh": "candle_lit",
+					"at": [
+						0,
+						-3
+					],
+					"light": "#ffb060"
+				}
+			],
+			"figures": [
+				{
+					"model": "Rogue_Hooded",
+					"clip": "draw",
+					"name": "Talitha",
+					"at": [
+						1.2,
+						-3
+					],
+					"tint": "#e0c8b8",
+					"scale": 0.62,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						0,
+						-1
+					],
+					"act": "Look at her drawing",
+					"lines": [
+						{
+							"speaker": "talitha",
+							"text": "\"It's you, Papa!\""
+						},
+						{
+							"speaker": "player",
+							"text": "...Why does it have horns?"
+						},
+						{
+							"speaker": "talitha",
+							"text": "\"Because you do, silly. Under your hood.\""
+						}
+					]
+				},
+				{
+					"at": [
+						-2,
+						-4
+					],
+					"act": "Pin it up",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "Children see true faces. I pinned it above the door and told Ruth it was a goat."
+						}
+					]
+				}
+			]
+		},
+		"ruth_side": {
+			"floor": "#584838",
+			"props": [
+				{
+					"mesh": "table_long",
+					"at": [
+						0,
+						-4
+					]
+				},
+				{
+					"mesh": "candle_lit",
+					"at": [
+						0,
+						-4
+					],
+					"light": "#ffb060"
+				},
+				{
+					"mesh": "chair",
+					"at": [
+						-2,
+						-4
+					]
+				}
+			],
+			"figures": [
+				{
+					"model": "Mage",
+					"clip": "cross",
+					"name": "Ruth",
+					"at": [
+						-2,
+						-4
+					],
+					"tint": "#c8a888",
+					"scale": 1.0,
+					"rot": 0
+				},
+				{
+					"model": "Rogue_Hooded",
+					"clip": "plead",
+					"name": "Talitha",
+					"at": [
+						2,
+						-5
+					],
+					"tint": "#e0c8b8",
+					"scale": 0.62,
+					"rot": 0
+				}
+			],
+			"beats": [
+				{
+					"at": [
+						0,
+						-1
+					],
+					"act": "Listen",
+					"lines": [
+						{
+							"speaker": "ruth",
+							"text": "\"You always go. You never say where.\""
+						},
+						{
+							"speaker": "ruth",
+							"text": "\"Forty years, and I still don't know your real name.\""
+						}
+					]
+				},
+				{
+					"at": [
+						1.5,
+						-3.5
+					],
+					"act": "Kneel to Talitha",
+					"lines": [
+						{
+							"speaker": "talitha",
+							"text": "\"Papa, don't go. Please don't go.\""
+						},
+						{
+							"speaker": "player",
+							"text": "I'll be back by supper."
+						}
+					]
+				}
+			]
+		},
+		"gideon_duel": {
+			"floor": "#4a4a42",
+			"props": [
+				{
+					"mesh": "banner_thin_red",
+					"at": [
+						-5,
+						-7
+					]
+				},
+				{
+					"mesh": "banner_thin_red",
+					"at": [
+						5,
+						-7
+					]
+				},
+				{
+					"mesh": "sword_shield_broken",
+					"at": [
+						-3,
+						2
+					]
+				}
+			],
+			"figures": [],
+			"beats": [
+				{
+					"at": [
+						0,
+						2
+					],
+					"act": "Face him",
+					"lines": [
+						{
+							"speaker": "gideon",
+							"text": "\"Two weeks and two days. Yield, and I'll make it quick.\""
+						},
+						{
+							"speaker": "player",
+							"text": "Every time his sword touches me, the old part of me burns."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-1
+					],
+					"act": "Fight",
+					"fight": "knight",
+					"seconds": 25,
+					"lines": []
+				},
+				{
+					"at": [
+						0,
+						-3
+					],
+					"act": "Fall",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "I could have won on the first day if I let the horns out."
+						},
+						{
+							"speaker": "player",
+							"text": "I wanted to die as the man Ruth married."
+						}
+					]
+				}
+			]
+		},
+		"hinge_last": {
+			"floor": "#2a2a30",
+			"props": [
+				{
+					"mesh": "wall_arched",
+					"at": [
+						0,
+						-8
+					],
+					"light": "#ff4030"
+				},
+				{
+					"mesh": "chair",
+					"at": [
+						0,
+						-6
+					],
+					"scale": 1.8
+				}
+			],
+			"figures": [],
+			"beats": [
+				{
+					"at": [
+						0,
+						0
+					],
+					"act": "Walk to the door",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "The door opened for me the way it opens for everyone."
+						}
+					]
+				},
+				{
+					"at": [
+						0,
+						-5
+					],
+					"act": "Look at the seat",
+					"lines": [
+						{
+							"speaker": "player",
+							"text": "Nobody was there to read me. The reader was me."
+						},
+						{
+							"speaker": "hinge",
+							"text": "\"Welcome back.\""
+						}
+					]
+				}
+			]
+		}
+	},
+	"keeper_stories": {
+		"solomon_end": [
+			{
+				"speaker": "solomon",
+				"text": "A thousand. And I remember... none of them. Thank you."
+			},
+			{
+				"speaker": "solomon",
+				"text": "I was a king once, did you know? I asked for wisdom. Wisdom is the one thing you can never put down."
+			}
+		],
+		"morgrim_end": [
+			{
+				"speaker": "morgrim",
+				"text": "..."
+			},
+			{
+				"speaker": "morgrim",
+				"text": "Forged from every circle. It is the only thing I have made in a thousand years that I didn't want to break."
+			}
+		],
+		"kara_end": [
+			{
+				"speaker": "kara",
+				"text": "My old cell. You've seen it now."
+			},
+			{
+				"speaker": "kara",
+				"text": "I let you out, Twelfth. They made me sit in here for longer than you were gone. When you go again... take me with you."
+			}
+		],
+		"nyx_end": [
+			{
+				"speaker": "nyx",
+				"text": "Twenty-five. And the first one... the first soul I ever wept for."
+			},
+			{
+				"speaker": "nyx",
+				"text": "It was my own. Nobody else did."
+			}
+		],
+		"warden_end": [
+			{
+				"speaker": "warden",
+				"text": "You beat me. Hm. I knew a knight who fought like you once. We travelled together. He walked away from a family."
+			},
+			{
+				"speaker": "warden",
+				"text": "...I don't remember his name. I don't remember mine."
+			}
+		]
+	},
+	"prologue": {
+		"_comment": "The prologue cutscene (Story Bible: morning at home, Talitha begs, the argument with Ruth, he leaves, the duel with Gideon he loses, his death, the Hinge door, 'Welcome back' in Lucifer's real voice). Ruth, Talitha and Gideon are KayKit stand-ins. Steps: lines, move (ajvar or a figure id, to, time, clip), anim (who, clip), flash (colour, shake, sound), sink (seconds), zoom, wait.",
+		"shots": [
+			{
+				"title": "Earth",
+				"sub": "Before",
+				"floor": "#5a4a3a",
+				"ambient": "#8a7258",
+				"ambient_energy": 0.9,
+				"embers": "#ffd8a0",
+				"zoom": 11,
+				"props": [
+					{
+						"mesh": "table_medium",
+						"at": [
+							0,
+							-2
+						]
+					},
+					{
+						"mesh": "chair",
+						"at": [
+							-1.5,
+							-2
+						],
+						"rot": 90
+					},
+					{
+						"mesh": "chair",
+						"at": [
+							1.5,
+							-2
+						],
+						"rot": -90
+					},
+					{
+						"mesh": "plate_food_A",
+						"at": [
+							0,
+							-2
+						]
+					},
+					{
+						"mesh": "candle_lit",
+						"at": [
+							0.6,
+							-2.2
+						],
+						"light": "#ffc080"
+					},
+					{
+						"mesh": "shelves",
+						"at": [
+							-4,
+							-6
+						]
+					},
+					{
+						"mesh": "barrel_small",
+						"at": [
+							4,
+							-5
+						]
+					},
+					{
+						"mesh": "wall_arched",
+						"at": [
+							0,
+							7
+						]
+					},
+					{
+						"mesh": "banner_thin_red",
+						"at": [
+							-3,
+							-7
+						]
+					}
+				],
+				"figures": [
+					{
+						"id": "ruth",
+						"model": "Rogue_Hooded",
+						"name": "Ruth",
+						"tint": "#c8a8a0",
+						"scale": 0.95,
+						"at": [
+							1.5,
+							-2
+						],
+						"rot": -90
+					},
+					{
+						"id": "talitha",
+						"model": "Rogue_Hooded",
+						"name": "Talitha",
+						"tint": "#e8c8c0",
+						"scale": 0.6,
+						"at": [
+							-1.5,
+							-2
+						],
+						"rot": 90
+					}
+				],
+				"ajvar": [
+					0,
+					3
+				],
+				"ajvar_rot": 180,
+				"steps": [
+					{
+						"lines": [
+							{
+								"speaker": "narrator",
+								"name": "",
+								"text": "Before Hell. A house at the edge of a quiet estate, and the strongest man who ever lived, eating breakfast."
+							}
+						],
+						"wait": 0.6
+					},
+					{
+						"move": "ajvar",
+						"to": [
+							0,
+							-0.6
+						],
+						"time": 2.2
+					},
+					{
+						"lines": [
+							{
+								"speaker": "talitha",
+								"text": "Papa. Don't go today."
+							},
+							{
+								"speaker": "player",
+								"text": "It's one fight, little one. Two weeks of travel, one fight, and home."
+							},
+							{
+								"speaker": "talitha",
+								"text": "You always say one fight."
+							}
+						]
+					},
+					{
+						"anim": "talitha",
+						"clip": "plead"
+					},
+					{
+						"move": "talitha",
+						"to": [
+							-0.7,
+							-0.9
+						],
+						"time": 0.9,
+						"clip": "Running_A"
+					},
+					{
+						"lines": [
+							{
+								"speaker": "talitha",
+								"text": "I drew you a picture. So you remember to come back."
+							},
+							{
+								"speaker": "player",
+								"text": "...You drew me with horns."
+							},
+							{
+								"speaker": "talitha",
+								"text": "That's how you look when you're asleep."
+							}
+						],
+						"wait": 1.0
+					}
+				]
+			},
+			{
+				"floor": "#5a4a3a",
+				"ambient": "#7a6050",
+				"ambient_energy": 0.8,
+				"zoom": 10,
+				"props": [
+					{
+						"mesh": "table_medium",
+						"at": [
+							0,
+							-2
+						]
+					},
+					{
+						"mesh": "chair",
+						"at": [
+							-1.5,
+							-2
+						],
+						"rot": 90
+					},
+					{
+						"mesh": "chair",
+						"at": [
+							1.5,
+							-2
+						],
+						"rot": -90
+					},
+					{
+						"mesh": "plate_food_A",
+						"at": [
+							0,
+							-2
+						]
+					},
+					{
+						"mesh": "candle_lit",
+						"at": [
+							0.6,
+							-2.2
+						],
+						"light": "#ffc080"
+					},
+					{
+						"mesh": "shelves",
+						"at": [
+							-4,
+							-6
+						]
+					},
+					{
+						"mesh": "barrel_small",
+						"at": [
+							4,
+							-5
+						]
+					},
+					{
+						"mesh": "wall_arched",
+						"at": [
+							0,
+							7
+						]
+					},
+					{
+						"mesh": "banner_thin_red",
+						"at": [
+							-3,
+							-7
+						]
+					}
+				],
+				"figures": [
+					{
+						"id": "ruth",
+						"model": "Rogue_Hooded",
+						"name": "Ruth",
+						"tint": "#c8a8a0",
+						"scale": 0.95,
+						"at": [
+							2,
+							1
+						],
+						"rot": 180
+					},
+					{
+						"id": "talitha",
+						"model": "Rogue_Hooded",
+						"name": "Talitha",
+						"tint": "#e8c8c0",
+						"scale": 0.6,
+						"at": [
+							-3,
+							-4
+						],
+						"rot": 45
+					}
+				],
+				"ajvar": [
+					0,
+					0
+				],
+				"ajvar_rot": 0,
+				"look": [
+					1,
+					0
+				],
+				"steps": [
+					{
+						"lines": [
+							{
+								"speaker": "ruth",
+								"text": "You promised. Last time, you promised."
+							},
+							{
+								"speaker": "player",
+								"text": "He challenged me in front of the whole court, Ruth. If I don't go, they come here."
+							},
+							{
+								"speaker": "ruth",
+								"text": "Then let them come! I'd rather have you here and fighting at our door than gone two weeks to prove a point."
+							}
+						]
+					},
+					{
+						"anim": "ruth",
+						"clip": "argue"
+					},
+					{
+						"move": "ruth",
+						"to": [
+							1,
+							0.6
+						],
+						"time": 1.0
+					},
+					{
+						"lines": [
+							{
+								"speaker": "player",
+								"text": "It isn't a point. It's him. Gideon Prise. They say he can't be beaten."
+							},
+							{
+								"speaker": "ruth",
+								"text": "They said that about you."
+							},
+							{
+								"speaker": "ruth",
+								"text": "...Go, then. Come back. Don't make me tell her you didn't."
+							}
+						],
+						"wait": 0.8
+					}
+				]
+			},
+			{
+				"floor": "#4a5a3a",
+				"ambient": "#90a070",
+				"ambient_energy": 0.95,
+				"zoom": 14,
+				"props": [
+					{
+						"mesh": "wall_arched",
+						"at": [
+							0,
+							-6
+						]
+					},
+					{
+						"mesh": "barrel_small",
+						"at": [
+							3,
+							-5
+						]
+					},
+					{
+						"mesh": "keg",
+						"at": [
+							-3,
+							-5
+						]
+					}
+				],
+				"figures": [
+					{
+						"id": "ruth",
+						"model": "Rogue_Hooded",
+						"name": "Ruth",
+						"tint": "#c8a8a0",
+						"scale": 0.95,
+						"at": [
+							-1,
+							-5
+						]
+					},
+					{
+						"id": "talitha",
+						"model": "Rogue_Hooded",
+						"name": "Talitha",
+						"tint": "#e8c8c0",
+						"scale": 0.6,
+						"at": [
+							1,
+							-5
+						]
+					}
+				],
+				"ajvar": [
+					0,
+					-3.5
+				],
+				"ajvar_rot": 0,
+				"steps": [
+					{
+						"lines": [
+							{
+								"speaker": "talitha",
+								"text": "Papa! Wait!"
+							}
+						]
+					},
+					{
+						"move": "talitha",
+						"to": [
+							0.4,
+							-4.0
+						],
+						"time": 0.8,
+						"clip": "Running_A"
+					},
+					{
+						"lines": [
+							{
+								"speaker": "talitha",
+								"text": "Take it. The picture. Keep it on you."
+							},
+							{
+								"speaker": "player",
+								"text": "Always."
+							}
+						]
+					},
+					{
+						"anim": "talitha",
+						"clip": "hug"
+					},
+					{
+						"move": "ajvar",
+						"to": [
+							0,
+							6
+						],
+						"time": 4.0
+					},
+					{
+						"lines": [
+							{
+								"speaker": "narrator",
+								"name": "",
+								"text": "He did not look back. He never did. It was the last time they saw him."
+							}
+						],
+						"wait": 1.0
+					}
+				]
+			},
+			{
+				"title": "The Field of Two Weeks",
+				"sub": "",
+				"floor": "#3a3a2a",
+				"ambient": "#9a9070",
+				"ambient_energy": 0.85,
+				"embers": "#ffe8a0",
+				"zoom": 12,
+				"props": [
+					{
+						"mesh": "sword_shield_broken",
+						"at": [
+							-4,
+							-2
+						]
+					},
+					{
+						"mesh": "sword_shield_broken",
+						"at": [
+							3,
+							2
+						]
+					},
+					{
+						"mesh": "banner_thin_red",
+						"at": [
+							-6,
+							-6
+						]
+					}
+				],
+				"figures": [
+					{
+						"id": "gideon",
+						"model": "Knight",
+						"name": "Ser Gideon Prise",
+						"tint": "#e8d8a8",
+						"scale": 1.15,
+						"at": [
+							0,
+							-3
+						],
+						"rot": 0
+					}
+				],
+				"ajvar": [
+					0,
+					3
+				],
+				"ajvar_rot": 180,
+				"steps": [
+					{
+						"lines": [
+							{
+								"speaker": "narrator",
+								"name": "",
+								"text": "Two weeks and two days they fought. Neither gave ground. Then, on the sixteenth morning, the knight's light grew."
+							},
+							{
+								"speaker": "gideon",
+								"text": "Something in you is not right, Ajvar. I can feel it from here. My light makes you sick."
+							},
+							{
+								"speaker": "player",
+								"text": "Then put it out, and fight me fair."
+							}
+						]
+					},
+					{
+						"move": "ajvar",
+						"to": [
+							0,
+							-1.2
+						],
+						"time": 0.5,
+						"clip": "Running_A"
+					},
+					{
+						"anim": "ajvar",
+						"clip": "1H_Melee_Attack_Chop",
+						"flash": "#ffe8b0",
+						"shake": 0.4,
+						"sound": "hit_heavy"
+					},
+					{
+						"anim": "gideon",
+						"clip": "1H_Melee_Attack_Slice_Diagonal",
+						"flash": "#fff4d0",
+						"shake": 0.5,
+						"sound": "hit_heavy",
+						"wait": 0.6
+					},
+					{
+						"anim": "ajvar",
+						"clip": "Hit_A",
+						"flash": "#fff8e0",
+						"shake": 0.6,
+						"wait": 0.8
+					},
+					{
+						"lines": [
+							{
+								"speaker": "gideon",
+								"text": "Yield. Please. I don't want this."
+							},
+							{
+								"speaker": "player",
+								"text": "...Tell them I was coming home."
+							}
+						]
+					},
+					{
+						"anim": "ajvar",
+						"clip": "Death_A",
+						"flash": "#ffffff",
+						"shake": 0.8,
+						"wait": 2.4
+					},
+					{
+						"lines": [
+							{
+								"speaker": "narrator",
+								"name": "",
+								"text": "On death's door the questions came, one after another. What lies after death? Where will I go? Heaven?"
+							}
+						],
+						"zoom": 8
+					}
+				]
+			},
+			{
+				"title": "",
+				"floor": "#100808",
+				"ambient": "#401818",
+				"ambient_energy": 0.35,
+				"embers": "#ff5030",
+				"zoom": 9,
+				"props": [
+					{
+						"mesh": "wall_arched",
+						"at": [
+							0,
+							-3
+						],
+						"scale": 1.6,
+						"light": "#ff4020"
+					},
+					{
+						"mesh": "pillar_decorated",
+						"at": [
+							-3,
+							-3
+						]
+					},
+					{
+						"mesh": "pillar_decorated",
+						"at": [
+							3,
+							-3
+						]
+					}
+				],
+				"figures": [],
+				"ajvar": [
+					0,
+					1.5
+				],
+				"ajvar_rot": 180,
+				"steps": [
+					{
+						"lines": [
+							{
+								"speaker": "hinge",
+								"text": "A soul. Read it."
+							},
+							{
+								"speaker": "hinge",
+								"text": "...No. Not this one. This one is ours."
+							}
+						],
+						"wait": 0.5
+					},
+					{
+						"sink": 3.0,
+						"flash": "#ff3010",
+						"shake": 0.7,
+						"sound": "void_cast"
+					},
+					{
+						"lines": [
+							{
+								"speaker": "narrator",
+								"name": "",
+								"text": "H e l l . . . ?"
+							}
+						],
+						"wait": 0.8
+					}
+				]
+			}
+		]
+	}
+}
