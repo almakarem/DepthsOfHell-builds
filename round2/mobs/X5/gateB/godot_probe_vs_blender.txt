@@ -1,0 +1,7 @@
+PROBE Behead  max pos 0.002 m (handslot.r f60)  max angle 0.2 deg (lowerarm.l f24)
+PROBE Death   max pos 0.003 m (hand.l f84)  max angle 0.2 deg (lowerarm.l f132)
+PROBE Hit     max pos 0.001 m (hand.l f18)  max angle 0.1 deg (lowerarm.l f18)
+PROBE Idle    max pos 0.004 m (hand.l f138)  max angle 0.3 deg (lowerarm.l f138)
+PROBE Run     max pos 0.001 m (handslot.r f24)  max angle 0.2 deg (hand.r f24)
+PROBE Sweep   max pos 0.006 m (handslot.r f144)  max angle 0.6 deg (handslot.r f144)
+PROBE Walk    max pos 0.002 m (hand.l f24)  max angle 0.2 deg (lowerarm.r f66)
