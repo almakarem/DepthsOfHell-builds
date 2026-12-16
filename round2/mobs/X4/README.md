@@ -83,3 +83,22 @@ behind), Walk/Run/Hit, and Idle beside the hero. In that last shot the dead glut
 Death clip is unchanged, so ingame/glutton_death_z12.jpg from round 1 still stands.
 Accepted minors as before, plus: the Maul blow frame's forward fold is foreshortened from the game camera (the fold
 reads in the follow-through frames 0.46-0.6).
+
+## Round 3: Maul re-key (branch tripo-mobs-x4 aa45c7af; folder round3/)
+- The blow frame (0.42 = 0.75 s) is keyed on the folded pose itself: hips bowed 40-43 deg (hip_pitch, which is not
+  lagged), spine/chest lean 30-38, head nodded 36 deg, right hand low across his front toward his left, left arm flung
+  out. The fold is keyed 0.035 s ahead of the blow as well, so the lagged chest and head are down on the blow frame:
+  the hips-to-head line is pitched ~31 deg at frame 45 (it was ~18 in round 2).
+- Windup unchanged in kind: the trunk arched back from the hips, arms at the 90 deg shoulder cap, hands at head height
+  (cap kept at 90).
+- Snap eased: the downswing starts at 0.3 with a mid key at 0.35, and the palms turn down during it. The hand snap peak
+  falls from 57 to 35 deg/frame; 18 frames are over 15, most of them 15-18.
+- Gate B (round3/gate_b_summary.txt): every clip 0 past cap, 0 roll fails or flips, 0 wrist over 40. Maul elbow max
+  117.5. Foot slide 0 in Maul. Other clips unchanged from round 2.
+- Silhouettes: round3/blender_sil_idle_belly042_maul042.jpg (Blender, game camera); in game
+  round3/ingame_z8_sbs_2x_idle_belly042_maul042.jpg (three gluttons in one launch, 2x crop), plus the full frames at
+  z8 and z12. In game at z8 Maul 0.42 shows the top of his head (bowed) with one arm out, Belly 0.42 is low and wide,
+  and Idle is upright.
+- Godot (one glock hold): import, tests ALL TESTS PASSED (284 ok), probe and takes: SCRIPT ERROR 0, Parse Error 0,
+  "couldn't resolve track" 0. Probe vs Blender Maul worst 0.038 ru (was 0.115 in round 2: the eased downswing).
+- Light: these takes use the game's own light (no guardian_look --light). No take in rounds 1-3 passed --light.
