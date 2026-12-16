@@ -1,0 +1,234 @@
+{
+ "Idle": {
+  "frames": 240,
+  "measured": 240,
+  "teeth_max": 151,
+  "strain_max": 1.8,
+  "lid_in_mm_max": 9.4,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [],
+  "chain_depth_max": 0.0,
+  "floor_cage_min": 0.1404,
+  "floor_chain_min": -0.0809,
+  "speed_spikes": [
+   [
+    "eye",
+    69,
+    4.83
+   ],
+   [
+    "lid_l",
+    172,
+    9.49
+   ],
+   [
+    "lid_u",
+    172,
+    14.39
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": 0.16,
+  "chains_move_deg": 9.5
+ },
+ "Drift": {
+  "frames": 120,
+  "measured": 120,
+  "teeth_max": 0,
+  "strain_max": 1.245,
+  "lid_in_mm_max": 0.0,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [],
+  "chain_depth_max": 0.0,
+  "floor_cage_min": 0.1225,
+  "floor_chain_min": -0.1091,
+  "speed_spikes": [],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": 1.27,
+  "chains_move_deg": 37.8
+ },
+ "Edict": {
+  "frames": 121,
+  "measured": 121,
+  "teeth_max": 28,
+  "strain_max": 1.322,
+  "lid_in_mm_max": 0.0,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [],
+  "chain_depth_max": 0.0,
+  "floor_cage_min": 0.0783,
+  "floor_chain_min": -0.0754,
+  "speed_spikes": [
+   [
+    "lid_l",
+    50,
+    3.42
+   ],
+   [
+    "lid_u",
+    49,
+    5.89
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": null,
+  "chains_move_deg": 269.1
+ },
+ "Stare": {
+  "frames": 94,
+  "measured": 94,
+  "teeth_max": 44,
+  "strain_max": 1.479,
+  "lid_in_mm_max": 3.8,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [],
+  "chain_depth_max": 0.0,
+  "floor_cage_min": 0.112,
+  "floor_chain_min": -0.1135,
+  "speed_spikes": [
+   [
+    "hips",
+    45,
+    5.15
+   ],
+   [
+    "chest",
+    45,
+    5.74
+   ],
+   [
+    "head",
+    45,
+    5.32
+   ],
+   [
+    "eye",
+    45,
+    5.11
+   ],
+   [
+    "lid_l",
+    45,
+    11.25
+   ],
+   [
+    "lid_u",
+    45,
+    4.74
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": null,
+  "chains_move_deg": 264.0
+ },
+ "Hit": {
+  "frames": 52,
+  "measured": 52,
+  "teeth_max": 153,
+  "strain_max": 1.802,
+  "lid_in_mm_max": 9.5,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [],
+  "chain_depth_max": 0.0,
+  "floor_cage_min": 0.1585,
+  "floor_chain_min": -0.0461,
+  "speed_spikes": [
+   [
+    "hips",
+    2,
+    6.4
+   ],
+   [
+    "chest",
+    2,
+    6.82
+   ],
+   [
+    "head",
+    2,
+    7.08
+   ],
+   [
+    "eye",
+    1,
+    9.9
+   ],
+   [
+    "lid_l",
+    1,
+    20.93
+   ],
+   [
+    "lid_u",
+    1,
+    17.0
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": null,
+  "chains_move_deg": 263.4
+ },
+ "Death": {
+  "frames": 181,
+  "measured": 181,
+  "teeth_max": 152,
+  "strain_max": 1.808,
+  "lid_in_mm_max": 9.6,
+  "cage_hit_frames": [],
+  "cage_depth_max": 0.0,
+  "chain_hit_frames": [
+   71,
+   72,
+   73
+  ],
+  "chain_depth_max": 0.0084,
+  "floor_cage_min": 0.0003,
+  "floor_chain_min": 0.0037,
+  "speed_spikes": [
+   [
+    "hips",
+    3,
+    3.47
+   ],
+   [
+    "chest",
+    3,
+    3.78
+   ],
+   [
+    "head",
+    3,
+    3.78
+   ],
+   [
+    "eye",
+    2,
+    6.16
+   ],
+   [
+    "lid_l",
+    1,
+    14.99
+   ],
+   [
+    "lid_u",
+    1,
+    15.77
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_deg": null,
+  "chains_move_deg": 272.1
+ }
+}
