@@ -62,7 +62,14 @@ Result: knight PASS and soldier PASS, with 0 failing frame-views. The raw JSON i
 - Not touched this round, already in the shipped clips by gate_b_mob's count: knight Bash has 2 roll flips and 16 hand snaps on the shield hand, and knight Slash has 8 hand snaps.
 
 ## Godot (4.7.2), one glock hold
-(pending: queued for a glock slot; import, probe, tests and the z8 takes come in the next push)
+Branch at f220f468, with the clip .import files at animation/fps=60. One hold, run by hold.sh: import, probe, tests, then 4 takes. Every step ended rc 0, with **0 SCRIPT ERROR / Parse Error** and **0 "couldn't resolve track"** in every log.
+- Import: clean.
+- **Tests** `--only=guardian_tripo,mob_models,own_clips_only,second_circle_mobs,first_circle`: **ALL TESTS PASSED** (298 ok, 0 FAIL).
+- **Probe** (tools/probe/mob_probe.tscn, the mob built as Enemy builds it, every 2nd frame; hips, head, hands and both slots plus their +0.5 m axis points, compared with tools/probe/mob_probe_blender.py). Full numbers are in tables/probe_game_vs_blender.txt.
+  - Clip lengths match the bake in every clip (Thrust 1.100 s, Hit 0.500 s, 60 fps).
+  - Pose error is at most 0.79 cm (soldier Thrust) and 0.11 cm (knight Hit), and under 0.7 cm in every other clip.
+  - The one exception is Death's hand slots (111 cm from f20). There the bake lets go of the props, and the game drops them through DroppedProps, since own clips keep no slot translation. Leaving the slots out, Death is at most 0.38 cm. This is the shipped Death, unchanged this round.
+- **Takes**: guardian_look, floor 3, zoom 8, `--solo`, Mob look New, game light only (no `--light`). From the left: soldier, soldier turned 45, knight, knight turned 45. Each pose is held at 20 / 35 / 50 % of Thrust (soldiers) and Hit (knights), plus idle: Thrust f13/f23/f33 and Hit f6/f10/f15, which covers the frames that used to fail (Thrust f8-12, Hit f6-16). Every take has a full frame and a 2x crop, clear of the minimap. In each one the haft and the blade stay beside the helms.
 
 ## Images
 - closeups/soldier_thrust_{before,after}.jpg: Thrust f4, 8, 12, 16 and 24 from the front, front-left, front-right and game cameras, head-framed.
