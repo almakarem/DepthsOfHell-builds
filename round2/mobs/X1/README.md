@@ -121,3 +121,57 @@ Game-code changes (minimal, tested in `tests/run_tests.gd`):
   - 72 bowl faces eased up out of the floor.
 - See-through at zoom 8: no back faces. The only green specks are the ring/flesh seam at floor level, which the
   opaque floor covers.
+
+## Round 2 (manager review): back view, spawn, launch
+
+### 1. The back of the hood read as buttocks
+From behind, the raw hood showed two round lobes split by a vertical crease, 2-4 cm deep, with the paint putting
+two dark-red ovals on the lobes. Fixed in `rig_x1.py` mesh prep:
+- **Crease relaxed out.** Welded Laplacian smoothing of the outer shell along the back centre line (40 iterations,
+  mostly sideways, at most 2.6 cm). The lobes now run together into one mound.
+- **Shallow folds.** Horizontal folds of 3 mm were added down the back to carry on the hood's wrinkles from higher up.
+- **Repaint.** The back's lower window was repainted:
+  - a blur of the region's own texels (masked, so no other UV island bleeds in);
+  - pulled 60 % toward one shared flesh tone, since the two lobes are separate UV islands;
+  - shaded with the same horizontal folds.
+
+  The dark ovals are gone. Close up, faint texture seams remain at the smoothed region.
+
+Images:
+- `back_fix/back_before_after.jpg` and `back_fix/back_closeup_before_after.jpg` (r4 against r7);
+- `gateB/gateB_back_all.jpg`: the game camera from behind, every clip, 10 frames each.
+
+Gate B numbers are unchanged, and the audit still loses 0 faces: the 183 smoothed back faces are listed as
+`back_smoothed`. Triangles: 12,614.
+
+### 2. Spawn under a table
+- **Real spawns.** They go through `Enemy.spawn` → `navigator.free_spot`, the prop-clear rule every mob uses. Its
+  clearance was 0.5 × scale + 0.1 = 0.7 m, narrower than the Maw's 0.8 m stone ring.
+  - mobs.json maw gains `"body_radius": 0.8`.
+  - `Enemy.spawn` uses `body_radius` when a mob has one; every other mob is unchanged.
+  - Test: a Maw put on a table spawns with its whole ring clear of it.
+- **The earlier shot.** The under-table Maw came from the `guardian_look` shot scenario, which places mobs in a row
+  without the rule. Its new `--clear` flag applies the same `free_spot`, and the re-shot takes use it.
+
+### 3. Launch
+A blow carrying `info.body` (a boss's body blow) always launched, and the launch's throw would hop the root, which is
+the stone ring.
+- `maw.gd` drops `body` from the blow before `Enemy.on_hit`.
+- `maw.gd` overrides `_launch` to do nothing.
+- Test: a body blow never launches, shoves or hops a Maw.
+
+### In game (round 2, floor 12, refectory, `--clear` spawns)
+- `ingame/z8_front_two_gaping.png`: two Maws mid-attack (Swallow, Snap), both clear of the tables.
+- `ingame/z8_back_view_hero_far_side.png`: two Maws behind the hero, seen from their backs at the game camera. Each
+  reads as one fleshy mound in its stone ring, with no cleft.
+
+### Tests (round 2)
+`--only=guardian_tripo,mob_models,own_clips_only,third_circle_mobs`. The new tests:
+- a Maw put on a table spawns with its whole ring clear of it;
+- a body blow never launches a Maw, shoves it or hops its ring.
+
+Script errors: 0. Unresolved tracks: 0. Probe: 13 bones, rest pose off by 0.0 degrees, 7 clips.
+
+### Import
+`assets/characters/mobs/x1/x1_clips.glb.import` is now tracked with `animation/fps=60`; it was 30. The tests above ran
+on the 30 fps import. The keys are authored at 60, so the change only makes Godot's resample finer.

@@ -5,9 +5,8 @@
   "stretch_p999_max": 1.371,
   "teeth_max": 1,
   "strain_max": 1.416,
-  "tongue_in_max": 85,
+  "tongue_in_max": 83,
   "tongue_in_frames": [
-   65,
    67,
    68,
    69,
@@ -26,7 +25,8 @@
    82,
    83,
    84,
-   85
+   85,
+   86
   ],
   "bite_in_max": 12,
   "ring_move_max": 0.0,
@@ -44,7 +44,7 @@
   "stretch_p999_max": 4.374,
   "teeth_max": 96,
   "strain_max": 2.255,
-  "tongue_in_max": 161,
+  "tongue_in_max": 158,
   "tongue_in_frames": [
    21,
    22,
@@ -67,7 +67,7 @@
    39,
    40
   ],
-  "bite_in_max": 381,
+  "bite_in_max": 378,
   "ring_move_max": 0.0,
   "flesh_low_min": 0.0589,
   "tongue_low_min": 0.069,
@@ -111,10 +111,10 @@
  "Snap": {
   "frames": 73,
   "measured": 73,
-  "stretch_p999_max": 4.343,
+  "stretch_p999_max": 4.337,
   "teeth_max": 116,
   "strain_max": 1.993,
-  "tongue_in_max": 119,
+  "tongue_in_max": 116,
   "tongue_in_frames": [
    12,
    13,
@@ -171,7 +171,7 @@
  "Chew": {
   "frames": 181,
   "measured": 181,
-  "stretch_p999_max": 4.419,
+  "stretch_p999_max": 4.417,
   "teeth_max": 140,
   "strain_max": 1.807,
   "tongue_in_max": 54,
@@ -197,7 +197,7 @@
    19,
    20
   ],
-  "bite_in_max": 315,
+  "bite_in_max": 318,
   "ring_move_max": 0.0,
   "flesh_low_min": 0.062,
   "tongue_low_min": 0.0706,
@@ -210,10 +210,10 @@
  "Spit": {
   "frames": 61,
   "measured": 61,
-  "stretch_p999_max": 4.276,
+  "stretch_p999_max": 4.272,
   "teeth_max": 99,
   "strain_max": 2.283,
-  "tongue_in_max": 94,
+  "tongue_in_max": 95,
   "tongue_in_frames": [
    1,
    2,
@@ -236,7 +236,7 @@
    19,
    20
   ],
-  "bite_in_max": 370,
+  "bite_in_max": 368,
   "ring_move_max": 0.0,
   "flesh_low_min": 0.0589,
   "tongue_low_min": 0.0673,
@@ -268,7 +268,7 @@
   "stretch_p999_max": 3.2,
   "teeth_max": 63,
   "strain_max": 1.452,
-  "tongue_in_max": 119,
+  "tongue_in_max": 117,
   "tongue_in_frames": [
    2,
    3,
@@ -340,7 +340,7 @@
  "Death": {
   "frames": 181,
   "measured": 181,
-  "stretch_p999_max": 4.651,
+  "stretch_p999_max": 4.649,
   "teeth_max": 108,
   "strain_max": 2.524,
   "tongue_in_max": 96,
@@ -366,7 +366,7 @@
    40,
    41
   ],
-  "bite_in_max": 384,
+  "bite_in_max": 380,
   "ring_move_max": 0.0,
   "flesh_low_min": -0.4111,
   "tongue_low_min": -0.3979,
