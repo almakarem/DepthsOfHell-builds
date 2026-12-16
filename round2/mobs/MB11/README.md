@@ -75,3 +75,4 @@ Main shot mode with Mob look New:
 
 She wears MB11 at 1.75 m with no tint. The idle hovers with her wings up. The dive cocks her wings up, stoops, and lands her on the target. The rake reads as a short downward claw at the player's side, but at z8 she is mostly behind the player model (game spacing, not the clip).
 - Not self-lit: mb11_tripo.glb has one material (mob_mb11) with no emissiveFactor, no emissiveTexture and no KHR_materials_emissive_strength (no extensionsUsed). mb11_clips.glb has no materials.
+- Tests (`--only=guardian_tripo,mob_models,own_clips_only,second_circle_mobs`, branch at 7ea412ac): ALL TESTS PASSED, with 0 "couldn't resolve track" lines and 0 SCRIPT ERROR.
