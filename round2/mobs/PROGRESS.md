@@ -7,8 +7,8 @@ Game branch `tripo-mobs` in DepthsOfHell. A model is merged only after the coord
 | MB3 | Madeleine (nun) | passed, merged | 7f207396 (round 3) | MB3/ |
 | MB4 | soldier, knight | passed, merged; face-occlusion fix round open (spear shaft) | in 689c4f69 | MB4/ |
 | MB5 | Fallen Reaver | passed (skin was the review key light), merged | 689c4f69 | MB5/ |
-| MB6 | tormentor, huntsman, oathbreaker | passed, merged; prop variants in progress | 1f75d85c era | MB6/ |
-| MB7 | lost_soul, gloom, rain_wraith | passed, merged; lost_soul held opaque under ghost alpha | in 2cc13dbb | MB7/ |
+| MB6 | tormentor, huntsman, oathbreaker | passed, merged; prop variants in progress | 47fc2f5c | MB6/ |
+| MB7 | lost_soul, gloom, rain_wraith | passed, merged; lost_soul held opaque under ghost alpha | 8d276da7 | MB7/ |
 | MB8 | (see MB8/) | passed, merged | in 2cc13dbb | MB8/ |
 | MB9 | larder_rat | passed, merged | 86441ce2 | MB9/ |
 | MB10 | imp | passed, merged | 25e2f595 | MB10/ |
