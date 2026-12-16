@@ -39,6 +39,7 @@
   - `knees.jpg`: the kneel, crouch and get-up knees.
   - `audit/`: the mesh audit (handoff/tools/mesh_audit) on b21 and the shipped clips.
   - `review_flag_*` / `review_fix_*`: the independent reviewer's main flag (b20) and its fix (b21).
+- `showcase/`: `talitha_showcase.mp4` (1:52, 960x720, 60 fps): all 25 c15 clips at the game camera (zoom 8, 2x crop), titled, about 4 s each, one-shots played once and held; walk (0.464 m/s), run (2.734 m/s) and sneak (0.835 m/s) travel to and fro across the floor; it ends with the hug with Ruth (her shipped body, origin/tripo-chars-ruth) from the side and at 3/4. `talitha_showcase_sheet.jpg`: the middle frame of every part. Made with the roster `--npc-seq` showcase (as on tripo-chars-ruth, added to tripo-chars-talitha 195f34ed).
 - `ingame/`: Godot roster takes of the shipped c13 clips (run 4). The c12 takes are in `ingame/old/`.
   - Command: `--scenario=roster --mobs=npc:talitha --own-scale=0.5319 --npc-anim=talitha_<clip> --zoom=12|8`.
   - All 25 clips at zoom 8 (death is the faint), plus idle, walk, talk_a and run at zoom 12.
