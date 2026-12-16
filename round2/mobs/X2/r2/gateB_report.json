@@ -1,0 +1,877 @@
+{
+ "Idle": {
+  "frames": 240,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   -17.41
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 48,
+  "tongue_in_open_frames": [
+   89,
+   90,
+   91,
+   92,
+   102
+  ],
+  "stretch_p999_open_max": 3.483,
+  "stretch_worst": [
+   102,
+   -20.53,
+   3.746,
+   [
+    -0.233,
+    -0.013,
+    0.444
+   ]
+  ],
+  "teeth_open_max": 360,
+  "low_body_min": 0.0165,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.3826,
+  "under_floor_frames": [],
+  "knee_bend_max": 75.5,
+  "thigh_swing_max": 19.9,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.0,
+   "fr": 0.0,
+   "bl": 0.0,
+   "br": 0.0
+  },
+  "foot_slide_worst_at": {
+   "fl": 239,
+   "fr": 239,
+   "bl": 239,
+   "br": 239
+  },
+  "contact_frames": {
+   "fl": 239,
+   "fr": 239,
+   "bl": 239,
+   "br": 239
+  },
+  "fast_moves": [],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": 0.41
+ },
+ "Walk": {
+  "frames": 48,
+  "ground_mps": 0.7,
+  "lid_deg": [
+   -28.4,
+   -27.8
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 0,
+  "tongue_in_open_frames": [],
+  "stretch_p999_open_max": 1.0,
+  "stretch_worst": [
+   6,
+   -28.18,
+   36.111,
+   [
+    0.233,
+    -0.013,
+    0.435
+   ]
+  ],
+  "teeth_open_max": 0,
+  "low_body_min": 0.0144,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.3834,
+  "under_floor_frames": [],
+  "knee_bend_max": 119.2,
+  "thigh_swing_max": 37.6,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.04,
+   "fr": 0.04,
+   "bl": 0.052,
+   "br": 0.052
+  },
+  "foot_slide_worst_at": {
+   "fl": 41,
+   "fr": 46,
+   "bl": 36,
+   "br": 42
+  },
+  "contact_frames": {
+   "fl": 24,
+   "fr": 23,
+   "bl": 23,
+   "br": 24
+  },
+  "fast_moves": [
+   [
+    "shin.fl",
+    12,
+    43.98
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": 1.0
+ },
+ "Run": {
+  "frames": 60,
+  "ground_mps": 3.9,
+  "lid_deg": [
+   -28.4,
+   13.97
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 40,
+  "tongue_in_open_frames": [],
+  "stretch_p999_open_max": 3.197,
+  "stretch_worst": [
+   37,
+   -19.19,
+   3.415,
+   [
+    0.233,
+    -0.013,
+    0.435
+   ]
+  ],
+  "teeth_open_max": 273,
+  "low_body_min": 0.007,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.3682,
+  "under_floor_frames": [],
+  "knee_bend_max": 103.0,
+  "thigh_swing_max": 39.8,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.0,
+   "fr": 0.0,
+   "bl": 0.163,
+   "br": 0.132
+  },
+  "foot_slide_worst_at": {
+   "fl": null,
+   "fr": null,
+   "bl": 2,
+   "br": 32
+  },
+  "contact_frames": {
+   "fl": 0,
+   "fr": 0,
+   "bl": 2,
+   "br": 2
+  },
+  "fast_moves": [
+   [
+    "thigh.bl",
+    1,
+    57.71
+   ],
+   [
+    "shin.bl",
+    1,
+    88.44
+   ],
+   [
+    "thigh.br",
+    1,
+    57.39
+   ],
+   [
+    "shin.br",
+    1,
+    89.05
+   ],
+   [
+    "thigh.fl",
+    1,
+    49.18
+   ],
+   [
+    "shin.fl",
+    1,
+    77.5
+   ],
+   [
+    "thigh.fr",
+    1,
+    49.09
+   ],
+   [
+    "shin.fr",
+    1,
+    77.43
+   ],
+   [
+    "tongue_1",
+    7,
+    11.6
+   ],
+   [
+    "tongue_2",
+    7,
+    9.46
+   ],
+   [
+    "tongue_3",
+    15,
+    8.98
+   ],
+   [
+    "tongue_4",
+    8,
+    12.9
+   ],
+   [
+    "tongue_5",
+    7,
+    19.73
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": 1.0
+ },
+ "Pounce": {
+  "frames": 169,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   40.0
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 47,
+  "tongue_in_open_frames": [
+   68
+  ],
+  "stretch_p999_open_max": 3.569,
+  "stretch_worst": [
+   68,
+   -20.78,
+   4.03,
+   [
+    0.283,
+    -0.198,
+    0.093
+   ]
+  ],
+  "teeth_open_max": 382,
+  "low_body_min": 0.0049,
+  "low_foot_min": -0.0021,
+  "low_tongue_min": 0.3693,
+  "under_floor_frames": [],
+  "knee_bend_max": 101.2,
+  "thigh_swing_max": 50.3,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.24,
+   "fr": 0.24,
+   "bl": 0.19,
+   "br": 0.19
+  },
+  "foot_slide_worst_at": {
+   "fl": 71,
+   "fr": 71,
+   "bl": 71,
+   "br": 71
+  },
+  "contact_frames": {
+   "fl": 124,
+   "fr": 127,
+   "bl": 123,
+   "br": 120
+  },
+  "fast_moves": [
+   [
+    "lid",
+    70,
+    14.47
+   ],
+   [
+    "thigh.bl",
+    27,
+    18.37
+   ],
+   [
+    "shin.bl",
+    24,
+    40.72
+   ],
+   [
+    "foot.bl",
+    101,
+    6.29
+   ],
+   [
+    "thigh.br",
+    31,
+    18.25
+   ],
+   [
+    "shin.br",
+    24,
+    40.9
+   ],
+   [
+    "foot.br",
+    101,
+    6.29
+   ],
+   [
+    "thigh.fl",
+    37,
+    20.95
+   ],
+   [
+    "shin.fl",
+    27,
+    32.81
+   ],
+   [
+    "foot.fl",
+    101,
+    6.29
+   ],
+   [
+    "thigh.fr",
+    27,
+    21.09
+   ],
+   [
+    "shin.fr",
+    27,
+    32.96
+   ],
+   [
+    "foot.fr",
+    101,
+    6.29
+   ],
+   [
+    "tongue_1",
+    69,
+    13.82
+   ],
+   [
+    "tongue_2",
+    70,
+    12.01
+   ],
+   [
+    "tongue_3",
+    70,
+    12.42
+   ],
+   [
+    "tongue_4",
+    70,
+    15.57
+   ],
+   [
+    "tongue_5",
+    69,
+    23.57
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": null
+ },
+ "Snap": {
+  "frames": 61,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   40.0
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 32,
+  "tongue_in_open_frames": [],
+  "stretch_p999_open_max": 3.924,
+  "stretch_worst": [
+   15,
+   38.51,
+   4.235,
+   [
+    -0.302,
+    0.291,
+    0.021
+   ]
+  ],
+  "teeth_open_max": 257,
+  "low_body_min": 0.0046,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.3422,
+  "under_floor_frames": [],
+  "knee_bend_max": 100.6,
+  "thigh_swing_max": 48.7,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.222,
+   "fr": 0.214,
+   "bl": 0.206,
+   "br": 0.288
+  },
+  "foot_slide_worst_at": {
+   "fl": 35,
+   "fr": 35,
+   "bl": 40,
+   "br": 40
+  },
+  "contact_frames": {
+   "fl": 41,
+   "fr": 41,
+   "bl": 46,
+   "br": 43
+  },
+  "fast_moves": [
+   [
+    "lid",
+    7,
+    37.49
+   ],
+   [
+    "thigh.bl",
+    16,
+    11.78
+   ],
+   [
+    "shin.bl",
+    19,
+    19.53
+   ],
+   [
+    "thigh.br",
+    16,
+    12.81
+   ],
+   [
+    "shin.br",
+    17,
+    18.9
+   ],
+   [
+    "thigh.fl",
+    4,
+    13.52
+   ],
+   [
+    "shin.fl",
+    4,
+    26.32
+   ],
+   [
+    "thigh.fr",
+    4,
+    13.49
+   ],
+   [
+    "shin.fr",
+    3,
+    27.37
+   ],
+   [
+    "tongue_1",
+    12,
+    25.8
+   ],
+   [
+    "tongue_2",
+    19,
+    21.34
+   ],
+   [
+    "tongue_3",
+    19,
+    12.76
+   ],
+   [
+    "tongue_4",
+    19,
+    6.85
+   ],
+   [
+    "tongue_5",
+    6,
+    24.73
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": null
+ },
+ "Hit": {
+  "frames": 37,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   -8.41
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 33,
+  "tongue_in_open_frames": [],
+  "stretch_p999_open_max": 3.496,
+  "stretch_worst": [
+   4,
+   -11.4,
+   5.655,
+   [
+    0.279,
+    0.238,
+    0.094
+   ]
+  ],
+  "teeth_open_max": 257,
+  "low_body_min": 0.0033,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.3841,
+  "under_floor_frames": [],
+  "knee_bend_max": 112.1,
+  "thigh_swing_max": 29.7,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.285,
+   "fr": 0.163,
+   "bl": 0.0,
+   "br": 0.0
+  },
+  "foot_slide_worst_at": {
+   "fl": 15,
+   "fr": 16,
+   "bl": 36,
+   "br": 36
+  },
+  "contact_frames": {
+   "fl": 24,
+   "fr": 22,
+   "bl": 36,
+   "br": 36
+  },
+  "fast_moves": [
+   [
+    "lid",
+    2,
+    11.12
+   ],
+   [
+    "thigh.bl",
+    2,
+    7.95
+   ],
+   [
+    "shin.bl",
+    1,
+    21.7
+   ],
+   [
+    "thigh.br",
+    2,
+    8.15
+   ],
+   [
+    "shin.br",
+    2,
+    7.4
+   ],
+   [
+    "thigh.fl",
+    2,
+    11.94
+   ],
+   [
+    "shin.fl",
+    1,
+    21.07
+   ],
+   [
+    "thigh.fr",
+    1,
+    14.24
+   ],
+   [
+    "shin.fr",
+    1,
+    30.57
+   ],
+   [
+    "tongue_1",
+    2,
+    9.01
+   ],
+   [
+    "tongue_2",
+    3,
+    6.84
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": null
+ },
+ "Death": {
+  "frames": 157,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   39.98
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 91,
+  "tongue_in_open_frames": [
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96
+  ],
+  "stretch_p999_open_max": 4.734,
+  "stretch_worst": [
+   64,
+   20.0,
+   6.345,
+   [
+    -0.385,
+    0.245,
+    0.031
+   ]
+  ],
+  "teeth_open_max": 255,
+  "low_body_min": -0.0004,
+  "low_foot_min": -0.0016,
+  "low_tongue_min": 0.1451,
+  "under_floor_frames": [],
+  "knee_bend_max": 105.6,
+  "thigh_swing_max": 26.6,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.253,
+   "fr": 0.051,
+   "bl": 0.054,
+   "br": 0.051
+  },
+  "foot_slide_worst_at": {
+   "fl": 62,
+   "fr": 31,
+   "bl": 39,
+   "br": 30
+  },
+  "contact_frames": {
+   "fl": 124,
+   "fr": 23,
+   "bl": 122,
+   "br": 30
+  },
+  "fast_moves": [
+   [
+    "lid",
+    1,
+    18.08
+   ],
+   [
+    "thigh.br",
+    45,
+    7.38
+   ],
+   [
+    "shin.br",
+    29,
+    10.79
+   ],
+   [
+    "thigh.fl",
+    3,
+    10.52
+   ],
+   [
+    "shin.fl",
+    2,
+    18.84
+   ],
+   [
+    "thigh.fr",
+    3,
+    10.5
+   ],
+   [
+    "shin.fr",
+    2,
+    18.83
+   ],
+   [
+    "tongue_1",
+    2,
+    14.19
+   ],
+   [
+    "tongue_2",
+    2,
+    9.36
+   ],
+   [
+    "tongue_3",
+    18,
+    9.16
+   ],
+   [
+    "tongue_4",
+    19,
+    10.69
+   ],
+   [
+    "tongue_5",
+    22,
+    10.76
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": null
+ },
+ "Wake": {
+  "frames": 61,
+  "ground_mps": 0.0,
+  "lid_deg": [
+   -28.4,
+   40.0
+  ],
+  "lid_below_rim_max": 0.0,
+  "tongue_out_when_shut_max": 0,
+  "tongue_out_when_shut_frames": [],
+  "tongue_in_open_max": 22,
+  "tongue_in_open_frames": [],
+  "stretch_p999_open_max": 2.942,
+  "stretch_worst": [
+   23,
+   28.05,
+   4.74,
+   [
+    0.37,
+    -0.196,
+    0.022
+   ]
+  ],
+  "teeth_open_max": 195,
+  "low_body_min": 0.0101,
+  "low_foot_min": -0.0,
+  "low_tongue_min": 0.2932,
+  "under_floor_frames": [],
+  "knee_bend_max": 98.2,
+  "thigh_swing_max": 29.7,
+  "caps_broken_frames": [],
+  "foot_slide_cm_per_frame": {
+   "fl": 0.272,
+   "fr": 0.05,
+   "bl": 0.05,
+   "br": 0.01
+  },
+  "foot_slide_worst_at": {
+   "fl": 20,
+   "fr": 21,
+   "bl": 21,
+   "br": 22
+  },
+  "contact_frames": {
+   "fl": 46,
+   "fr": 46,
+   "bl": 44,
+   "br": 44
+  },
+  "fast_moves": [
+   [
+    "lid",
+    7,
+    17.65
+   ],
+   [
+    "thigh.bl",
+    5,
+    15.68
+   ],
+   [
+    "shin.bl",
+    4,
+    29.86
+   ],
+   [
+    "thigh.br",
+    5,
+    12.15
+   ],
+   [
+    "shin.br",
+    5,
+    24.6
+   ],
+   [
+    "thigh.fl",
+    5,
+    19.44
+   ],
+   [
+    "shin.fl",
+    5,
+    36.49
+   ],
+   [
+    "thigh.fr",
+    6,
+    21.67
+   ],
+   [
+    "shin.fr",
+    2,
+    40.69
+   ],
+   [
+    "tongue_1",
+    8,
+    20.16
+   ],
+   [
+    "tongue_2",
+    8,
+    17.67
+   ],
+   [
+    "tongue_3",
+    8,
+    22.4
+   ],
+   [
+    "tongue_4",
+    8,
+    32.89
+   ],
+   [
+    "tongue_5",
+    8,
+    46.53
+   ]
+  ],
+  "frozen_windows": [],
+  "frozen_count": 0,
+  "loop_seam_ratio": null
+ }
+}
