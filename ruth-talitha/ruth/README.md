@@ -1,4 +1,15 @@
-# Ruth (character R): review package, 2026-12-16 (worker chars_r)
+# Ruth (character R): review package, 2026-12-16 (worker chars_r), round 2 (k13)
+
+## Round 2: fixes for the final-check FAIL (k13 shipped)
+
+- **Cross / argue (folded arms)**: the forearms now lie folded against the lower ribs, each hand tucked round the other upper arm, fingers curled (the left hand under the right elbow). Gate A for the deeper fold was proven on its own gate B (arm_across up to 26, cap 28). Evidence: `closeups/cu_Cross.jpg`, `cu_Argue.jpg`, `ingame/take_cross_z8_y0.jpg`, `take_cross_z8_y45.jpg` (3/4).
+- **Kneel**: she now sits back onto her heels (hips 0.40 back), knees narrower (0.75), shins turned in under the skirt, and the cloak's back swing capped at 4 deg. Settled pose at the game camera and both 3/4 views shows no leg outside the skirt (`closeups/cu_Kneel_knees.jpg` gface/gfl/gfr, frames 120 and 264; `ingame/take_kneel_z8_y-45.jpg`, `_y45_r2`, `_z12_y45_r2`, `_z12_y-45_r2`). Caps: knee 160, hip_forward 70.
+- **Takes showing idle (root cause)**: `Npc._process` played the `<id>_idle_*` fidgets whenever the model was not busy, whatever loop was set, so every story loop (and the take's --npc-anim) dropped to standing + Idle_A after 3-13 s. Fixed in `scripts/world/npc.gd`: fidgets only while the base loop is the stance idle. Walk/run were also on the spot (treadmill clips): the roster now has `--npc-move=<m/s>` (walks her to and fro) and `--npc-yaw=<deg>` (3/4 views). All takes retaken on k13; no take shows a fidget (`ingame/take_<clip>_z<zoom>_y<yaw>.jpg`).
+- **Hold vs comfort**: hold = right arm low and out to her side, hand closed round a small hand, head turned down to the child, joined hands swinging (5 s). Comfort = a child in front of her: right hand strokes its head at her lower-chest height, one slow 2.6 s stroke from brow to crown and a lifted return, the left hand on its shoulder, bowed over it (4 s). `closeups/cu_Hold.jpg`, `cu_Comfort.jpg`, `ingame/take_hold_z8_y0.jpg`, `take_comfort_z8_y0.jpg`, `take_comfort_z8_y-45.jpg`.
+- **Idle_A elbow tear (minor)**: the braid touch sits lower on the braid (elbow bend now 98 at most); the tear is gone at the game views (`closeups/cu_elbows_l.jpg` row 2). Cry sleeve/cape and the green flecks were not cheap: still minors.
+- Gate B on k13 (`gateB/gateb_k13.json`, `table.md`): 0 past caps, 0 roll-rule fails, 0 flips, 0 hand snaps; wrists inside 40/25/30. Probe (`probe/probe_cmp_k13.json`): every clip within 0.9 cm / 1.0 deg except ruth_turn's toe (as before).
+
+The text below is round 1 (k12); where it differs, round 2 above wins.
 
 Game repo: branch `tripo-chars-ruth`, see "Commits" below. Shipped files: `assets/characters/npc/ruth/ruth.glb` (body b8) and `ruth_clips.glb` (clips k12, 19 clips, 60 fps).
 Roster hook: `--scenario=roster --mobs=npc:ruth --own-scale=0.7234 --npc-anim=ruth_<clip> --zoom=8|12`.
