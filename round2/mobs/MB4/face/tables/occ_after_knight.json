@@ -1,0 +1,134 @@
+{
+ "gid": "knight",
+ "limit": 0.15,
+ "step": 2,
+ "clips": {
+  "Bash": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.2,
+    "frame": 12
+   },
+   "game": {
+    "worst_pct": 5.7,
+    "frame": 18
+   }
+  },
+  "Death": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 1.9,
+    "frame": 124
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 1.6,
+    "frame": 90
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Slash": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 13.6,
+    "frame": 26
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": []
+}

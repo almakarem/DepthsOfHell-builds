@@ -1,0 +1,153 @@
+{
+ "gid": "soldier",
+ "limit": 0.15,
+ "step": 2,
+ "clips": {
+  "Death": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 8.7,
+    "frame": 120
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 2.8,
+    "frame": 96
+   }
+  },
+  "Hit": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 14.4,
+    "frame": 6
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Idle": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Run": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  },
+  "Shove": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 3.8,
+    "frame": 38
+   }
+  },
+  "Thrust": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 16.7,
+    "frame": 12
+   },
+   "game": {
+    "worst_pct": 1.2,
+    "frame": 28
+   }
+  },
+  "Walk": {
+   "front": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fleft": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "fright": {
+    "worst_pct": 0.0,
+    "frame": 0
+   },
+   "game": {
+    "worst_pct": 0.0,
+    "frame": 0
+   }
+  }
+ },
+ "fails": [
+  [
+   "Thrust",
+   "fright",
+   8,
+   16.2
+  ],
+  [
+   "Thrust",
+   "fright",
+   10,
+   15.1
+  ],
+  [
+   "Thrust",
+   "fright",
+   12,
+   16.7
+  ]
+ ]
+}
