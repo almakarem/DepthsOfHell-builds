@@ -1,0 +1,22 @@
+MATDUMP reaver look_tint=
+MATDUMP   mob_mb5[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb5_tripo_mob_mb5_Color.jpg rough=0.80 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   mob_mb5[1] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb5_tripo_malakar_hands.png rough=0.75 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mb5_axe2h[0] StandardMaterial3D overlay=false albedo=(0.5564, 0.4492, 0.3492, 1.0) tex=- rough=0.85 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mb5_axe2h[1] StandardMaterial3D overlay=false albedo=(0.4366, 0.3318, 0.2478, 1.0) tex=- rough=0.85 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mb5_axe2h[2] StandardMaterial3D overlay=false albedo=(0.6652, 0.65, 0.6343, 1.0) tex=- rough=0.45 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mb5_axe2h[3] StandardMaterial3D overlay=false albedo=(0.8095, 0.7977, 0.7797, 1.0) tex=- rough=0.35 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP knight look_tint=
+MATDUMP   mob_mb4[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb4_tripo_mob_mb4_Color.jpg rough=0.80 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   mob_mb4[1] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb4_tripo_malakar_hands.png rough=0.75 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mob_mb4_sword[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mob_mb4_sword_mob_mb4_sword_color.jpg rough=1.00 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   mob_mb4_shield[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mob_mb4_shield_mob_mb4_shield_color.jpg rough=0.60 metal=0.40 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP gorger look_tint=
+MATDUMP   gorger[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=gorger_tripo_gorger_Color.jpg rough=0.80 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   gorger[1] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=gorger_tripo_malakar_hands.png rough=0.75 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   gorger_cleaver[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=gorger_cleaver_gorger_cleaver_color.jpg rough=0.55 metal=0.45 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   gorger_meat[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=gorger_meat_gorger_meat_color.jpg rough=1.00 metal=1.00 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP soldier look_tint=
+MATDUMP   mob_mb4[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb4_tripo_mob_mb4_Color.jpg rough=0.80 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   mob_mb4[1] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mb4_tripo_malakar_hands.png rough=0.75 metal=0.00 spec=0.50 emis=false rim=false shading=1 normal=false cull=2 vcol=false next=false
+MATDUMP   mob_mb4_spear[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mob_mb4_spear_mob_mb4_spear_color.jpg rough=1.00 metal=0.50 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false
+MATDUMP   mob_mb4_tower[0] StandardMaterial3D overlay=false albedo=(1.0, 1.0, 1.0, 1.0) tex=mob_mb4_tower_mob_mb4_tower_color.jpg rough=0.60 metal=0.40 spec=0.50 emis=false rim=false shading=1 normal=true cull=2 vcol=false next=false

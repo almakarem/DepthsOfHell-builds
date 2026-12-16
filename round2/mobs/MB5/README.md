@@ -77,3 +77,25 @@ gaps); boot-top open tears are in the raw model.
 - The rush: entry maps Idle_Combat -> own/Brace (the windup) and Running_A -> own/Rush (the dash). With the new
   "attacks" key, `"attacks": {"rush": {"anim": "own/Rush", "keep": true}}` would also work.
 - Entry scale 0.777 accounts for mobs.json scale 1.15 (2.35 units -> 2.1 m in game).
+
+## Skin round (2026-12-16): "his bare skin reads washed out, almost white-pink" (`skin/`)
+Cause: the review takes' key light, not the body. Every c23 take was shot with guardian_look `--light=1.5`. That adds a
+white OmniLight (energy 1.5, range 9, shadows) riding on each mob, 3.2 m up and 2.2 m toward the camera. On his large
+area of bare, mid-tan skin it blows out to near white: his chest measures RGB 248/243/246 with it and 122/66/135 without.
+- Albedo: the shipped `mob_mb5_Color` equals the raw Tripo colour map pixel for pixel (mean 111.6/88.2/72.2 in both; skin
+  mean 146/112/93, a mid tan). The skin_rule (`bright_warm`) only selects skin vertices; it recolours nothing.
+  No double sRGB. The Godot import params are the same as MB4's.
+- Runtime materials (`skin/mat_dump.txt`, new `tools/probe/mat_dump.tscn`, built by Enemy.create under Mob look New):
+  the Reaver, the MB4 knight/soldier and the Gorger all have StandardMaterial3D with albedo colour white x the
+  texture, roughness 0.80, metallic 0, specular 0.5, normal map on, no emission, no rim, no overlay/next pass, no
+  look tint.
+- `skin/before_after_z8_crop2x.jpg` (+ `_full`): Reaver, hero, MB4 knight and Gorger in one launch at z8. BEFORE uses
+  `--light=1.5`: the Reaver, the knight's steel and the Gorger all wash out together. AFTER uses the game's own
+  light only: his skin reads tanned, in line with the Gorger's and the hero's.
+- Fix: no body or material change (darkening it would make him too dark in the game). Shoot review takes without
+  `--light`, or with it at 0.5 or less. The in-game look was never self-lit.
+- Other skin-heavy bodies (their branches' glbs vs raw): X4 Glutton, X5 Executor and MB10 Imp all ship the raw
+  albedo unchanged (X4 mean 121/102/90, X5 69/55/47, MB10 125/86/80, identical to raw), with the same material
+  (rough 0.8, metal 0, no emission). None is affected at the source. X4's in-game takes look pale the same way
+  (its albedo is the lightest, skin p90 ~189); X5 shows a key-light pool on the floor; MB10 looks normal
+  (`skin/other_bodies_takes.jpg`).
