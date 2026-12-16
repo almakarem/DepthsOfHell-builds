@@ -2,6 +2,8 @@
 
 **r2 (re-shoot):** 1920x1080 frames (checked before encoding), every mob at zoom 5 with the camera centred on it and following it through walks, runs, dashes, leaps and dives; pairs stand closer. Each video opens with the scale shot(s) at the game's zoom 8 beside the hero Ajvar, then one short pass of a pair at the game's view (zoom 8, captioned "At the game's view": idle, walk, run, first attack). Walk speeds are each mob's own (r1 floored them at 0.3 m/s, so the Imp and the Gloom slid). Olivier's scale shot is on plain floor (r1 had it on the rune circle). The r1 set is kept in handoff/mob_showcase/r1/.
 
+**r2b:** Olivier's adds re-shot on clear floor: the r2 take had a deco bone pile (skulls, a pumpkin-head, a chest) in the lower right of every zoom-5 shot; the new take hides set dressing near the spot for the shot only (`--hide_deco=10`). C1-C3 are unchanged from r2. The four `_1080.mp4` copies are also in handoff/mob_showcase/FINAL/.
+
 **Open wiring item:** the Debt Collector's `own/SackSwing` clip is shown (captioned "not played in the game yet") but no game script plays it; olivier_pusher.gd needs a move that uses it.
 
 Four in-game takes, 60 fps, under each floor's own lamps (no review key light). Shot with main.gd `--scenario=mob_showcase` (branch tripo-mobs-showcase), Godot --write-movie --fixed-fps 60, encoded H.264 yuv420p. Each mob: idle, walk, run (if it has one), each attack through the fight's own _begin_attack (its game rate, telegraph, dash/leap/dive), a heavy hit (HitReact) and its death (a killing blow). A caption names the mob (name and id), the step, and in [brackets] the clip the AnimationPlayer is playing at that frame. Pairs (a+b) play side by side to keep the Third Circle reel short.
@@ -301,8 +303,8 @@ Four in-game takes, 60 fps, under each floor's own lamps (no review key light). 
 
 ## Olivier's adds: `olivier_adds.mp4`
 
-- Floor: index 1 (1-2): Olivier has no floor yet, so his adds are shot on the First Circle floor the O-M takes used (an unseen Olivier test spawn is their master). Duration 0:46.73. `olivier_adds_1080.mp4`: 1920x1080, 45 MB. `olivier_adds_small.mp4`: 1280x720, 7 MB. The full-quality 1920x1080 copy (75 MB) is in handoff/mob_showcase only (over 50 MB).
-- Scale shot (zoom 6, his 1.2 m adds) on plain floor: Ajvar beside Beggar Soul, Waster, Miser, Debt Collector. Game-view pass (zoom 8): beggar + waster. Then each at zoom 5. Their own moves are played as their scripts play them (Plead + IdlePlead, Fling, Push, Grab); the Collector's SackSwing is shown too (captioned) though no game script plays it yet. A deco bone pile sits in the lower-right foreground of the zoom-5 shots (no mob is hidden by it).
+- Floor: index 1 (1-2): Olivier has no floor yet, so his adds are shot on the First Circle floor the O-M takes used (an unseen Olivier test spawn is their master). Duration 0:46.73. `olivier_adds_1080.mp4`: 1920x1080, 45 MB. `olivier_adds_small.mp4`: 1280x720, 6 MB. The full-quality 1920x1080 copy (59 MB) is in handoff/mob_showcase only (over 50 MB).
+- Scale shot (zoom 6, his 1.2 m adds) on plain floor: Ajvar beside Beggar Soul, Waster, Miser, Debt Collector. Game-view pass (zoom 8): beggar + waster. Then each at zoom 5. Their own moves are played as their scripts play them (Plead + IdlePlead, Fling, Push, Grab); the Collector's SackSwing is shown too (captioned) though no game script plays it yet. Re-shot (r2b) on clear floor with the shot-only `--hide_deco=10`: set dressing (deco props, breakables, chests) within 10 m of the spot is hidden for the take, so no props are in the zoom-5 frames.
 - Contact sheet: `olivier_adds_contact.jpg` (one frame per step).
 
 | time | mob | step | clip |
