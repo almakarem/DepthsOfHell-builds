@@ -80,7 +80,7 @@
   - Walk read as hands on hips (c13/c14 elbows flared): the upper arms now hang near her sides with the elbow pointing back, only the forearm angled out past the skirt; swing about 17 degrees back to 19 forward of her side. Talk_a (f163) and Idle_B elbows kept in the same way; run fists kept off her midline.
   - Sneak: 0.56 s cycle, stride 0.36 U, duty 0.58, lean 20, crouch drop 0.12 (from 0.20: in the deeper crouch the knee caps shortened the longer steps frame by frame and the feet slid). Stance speed is steady through the stance (1.57 u/s); the gate B spread (0.89 / 0.76) is the toe-off frames.
   - Run left at 2.734 m/s: a longer stride (3.4 m/s) made the landing and toe-off slip 3-4 cm, so it was not cheap.
-  - `run_z8` dropped out of the run at 3.9 s because the NPC's idle fidgets (idle_a/b/c) cut in; the roster now clears them when `--npc-anim` is given. Re-taken in run 6 with walk, run, sneak, talk_a (open spot) and idle_b.
+  - `run_z8` dropped out of the run at 3.9 s because the NPC's idle fidgets (idle_a/b/c) cut in; the roster now clears them when `--npc-anim` is given. Re-taken in run 6 with walk, run, sneak, talk_a (open spot) and idle_b; talk_a_z12 re-taken again (run 7) in an open spot. Draw was not moved to a wall (optional, not done). Import and all run 6 + run 7 take logs: SCRIPT ERROR / Parse Error / "couldn't resolve track" = 0.
 
 ## Known minors
 - The dress hem dips 3-4 cm into the floor while she kneels (Kneel, Pickup).
