@@ -6,3 +6,4 @@ Close-up renders of the six Tripo Guardian bodies (raw, before rigging), 4 sides
 - Waster: waster_before_top_retexture_bottom.jpg (top row is the first texture, bottom row the Tripo retexture), waster_face_before.png, waster_face_retexture.png, and tallyman_face_for_comparison.png (a clean face from the same batch).
 - weapons_rebuilt_front.jpg: the 8 weapons rebuilt in Blender to concept-art/circle4/weapons_sheet (abacus staff, quill, hook, strongbox, sack, scroll, mace, kite shield).
 - waster_remake.jpg, waster_face_remake.png: the full Tripo remake (same 4 views, 40k): the face is clean. This is the body that gets rigged.
+- weapons_detailed_*.jpg and weapon_*_close.jpg: the 8 weapons rebuilt in detail with the Guardian weapon kit (bevelled parts, baked PBR, verdigris in the hollows, relief crown and coin stacks), Cycles renders of the baked GLBs (front, three-quarter, side). Replaces weapons_rebuilt_front.jpg.
