@@ -146,3 +146,36 @@ Tests were re-run in one glock hold:
 - 0 SCRIPT ERROR or Parse Error;
 - 0 "couldn't resolve track";
 - no blend-shape-count drop.
+
+## Tweak 2: dried-mud band under the tide line (coordinator option b)
+
+This adds a band of dried mud just under the lost_soul's 3-1 tide line, lighter and yellower than the wet mud below it. The aim is for value contrast to carry the mud where the mire light eats the hue.
+- **Colour:** `#9e8a5e`, about 0.50 value with the texel's own shading kept at a quarter.
+- **Cap:** luma 0.48, under the shroud's own mean of 0.51, so it never reads pale or lit.
+- **Shape:** soft and ragged. Its bottom edge and its strength both follow noise, about 6 to 13 % of the figure's height under the line.
+- **Unchanged from eed87a82:** the wet mud, the dark scum line and the skin.
+
+`lostsoul_31_mudband.jpg` shows it at z8 in the 3-1 mire room under the floor light only: today, eed87a82, then the band, with front and back rows. The full frames are `ingame/var_band_31m_z8*.jpg` and `ingame/var_tw_31m_z8_back.jpg`.
+
+The luma is the mean over the figure's own pixels against the empty floor (`gates/lostsoul_31_mudband_luma.json`):
+- **under-waist:** 45 to 60 % down the figure on screen;
+- **hem:** 70 to 95 % down.
+
+| view | still | body | under-waist | hem |
+|---|---|---|---|---|
+| front | today | 0.215 | 0.208 | 0.174 |
+| front | eed87a82 | 0.204 | 0.122 | 0.173 |
+| front | with the band | 0.205 | 0.172 | 0.177 |
+| back | today | 0.206 | 0.229 | 0.174 |
+| back | eed87a82 | 0.198 | 0.166 | 0.176 |
+| back | with the band | 0.196 | 0.158 | 0.174 |
+
+- **Front:** the band lifts the under-waist zone by 41 % over eed87a82. It reads as a lighter, browner zone under the dark scum line.
+- **Back:** the zone is level (-5 %). The back of the shroud under the line takes less of the band, and the rain streaks also fall in that crop.
+- **Body luma** against today: -5 % front and -5 % back, inside the 10 % target. Texture luma is -4 %.
+
+Tests were re-run in one glock hold:
+- ALL TESTS PASSED;
+- 0 SCRIPT ERROR or Parse Error;
+- 0 "couldn't resolve track";
+- no blend-shape-count drop.
