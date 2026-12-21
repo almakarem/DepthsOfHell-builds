@@ -1,0 +1,38 @@
+Tallyman: abacus frame over his head at the game camera (pitch 38), every 60 fps frame, camera yaw every 15 deg about him
+(yaw 0 = in front of him, -90 = at his right side, +90 = his left, 180 = behind). Per yaw: worst share of head vertices hidden / frames over 2%.
+Bake k15 (round D) vs k17 (round E). Only yaws with any cover are listed; every other yaw is 0.00/0.
+'front/side' counts frames whose worst yaw lies in -105..+105 (the frames where his face can be seen).
+
+idle    k15  frames over 2%:   0 of 192 (front/side:   0) | 
+idle    k17  frames over 2%:   0 of 192 (front/side:   0) | 
+
+walk    k15  frames over 2%:   0 of  78 (front/side:   0) | 
+walk    k17  frames over 2%:   0 of  78 (front/side:   0) | 
+
+run     k15  frames over 2%:   0 of  48 (front/side:   0) | 
+run     k17  frames over 2%:   0 of  48 (front/side:   0) | 
+
+hit     k15  frames over 2%:  11 of  28 (front/side:   9) | -120.0:0.59/9 -105.0:0.94/11 -90.0:0.62/9 -75.0:0.08/3
+hit     k17  frames over 2%:  11 of  28 (front/side:   9) | -120.0:0.59/9 -105.0:0.94/11 -90.0:0.62/9 -75.0:0.08/3
+
+roar    k15  frames over 2%:   6 of 133 (front/side:   0) | -150.0:0.09/6 -75.0:0.01/0
+roar    k17  frames over 2%:   6 of 133 (front/side:   0) | -150.0:0.09/6 -75.0:0.01/0
+
+sweep   k15  frames over 2%:  21 of 115 (front/side:  21) | -105.0:0.76/6 -90.0:0.70/6 -75.0:0.79/14 -60.0:0.41/8
+sweep   k17  frames over 2%:  20 of 115 (front/side:   8) | -165.0:0.16/2 -150.0:1.00/8 -135.0:0.32/11 -120.0:0.03/2 -105.0:0.76/6 -90.0:0.70/5 -75.0:0.08/3 -60.0:0.01/0
+
+beads   k15  frames over 2%:  26 of 103 (front/side:  11) | -150.0:0.02/1 -135.0:0.97/14 -120.0:0.78/14 -105.0:0.20/9 -90.0:0.03/2 -75.0:0.77/7 -60.0:0.38/7
+beads   k17  frames over 2%:  25 of 103 (front/side:   1) | -165.0:0.18/2 -150.0:0.98/7 -135.0:0.97/22 -120.0:0.78/16 -105.0:0.20/9 -90.0:0.02/1
+
+ink     k15  frames over 2%:   0 of 127 (front/side:   0) | -45.0:0.01/0
+ink     k17  frames over 2%:   0 of 127 (front/side:   0) | -45.0:0.01/0
+
+stamp   k15  frames over 2%:  41 of 157 (front/side:  41) | -105.0:0.01/0 -90.0:0.82/19 -75.0:0.76/38 -60.0:0.52/12 -45.0:0.01/0
+stamp   k17  frames over 2%:  35 of 157 (front/side:   8) | -165.0:0.12/3 -150.0:1.00/10 -135.0:0.34/15 -120.0:0.87/20 -105.0:0.80/17 -90.0:0.14/5 -75.0:0.54/2 -60.0:0.01/0
+
+settle  k15  frames over 2%: 141 of 199 (front/side:  87) | -165.0:0.39/40 -150.0:0.99/53 -135.0:0.82/41 -120.0:0.80/9 -105.0:0.91/38 -90.0:0.99/78 -75.0:0.75/21 -60.0:0.44/8
+settle  k17  frames over 2%: 144 of 199 (front/side:  78) | -165.0:0.39/42 -150.0:0.99/59 -135.0:0.82/51 -120.0:0.80/11 -105.0:0.91/38 -90.0:0.99/80 -75.0:0.28/12 -60.0:0.02/0
+
+death   k15  frames over 2%:  14 of 145 (front/side:  12) | -120.0:0.81/10 -105.0:1.00/11 -90.0:0.93/12 -75.0:0.75/3 -60.0:0.01/0
+death   k17  frames over 2%:  14 of 145 (front/side:  12) | -120.0:0.81/10 -105.0:1.00/11 -90.0:0.93/12 -75.0:0.75/3 -60.0:0.01/0
+
