@@ -126,3 +126,23 @@ Texture-level body luma, base Color vs variant over the mesh texels (`gates/pain
   - `fv_rigid_gate`: `RG_WHERE`.
   - `face_occlusion`: `OCC_FACE` / `OCC_FACE_TOP`.
   - `variant_props`: `HOOD_RGB`, `HOOD_BACK`, `HOOD_GRAIN`, `HOOD_STREAK` and `HOOD_ROUGH`.
+
+## Tweak: lost_soul mud warmer (coordinator review)
+
+At z8 the 3-1 mire read only as "darker". The mud colour went from `#776c5a` to `#7a6a54`, a warmer umber: HSV saturation 0.24 to 0.31 at the same value (`tint()` keeps each texel's own luma). The skin olive is unchanged, and the texture luma is still -4% against today.
+
+`lostsoul_31_mud_tweak.jpg` shows it at z8 in the 3-1 mire room under the floor light: today, the variant before the tweak, and after. The full frame is `ingame/var_tw_31m_z8.jpg`.
+
+| still | body luma at z8 |
+|---|---|
+| today | 0.215 |
+| before the tweak | 0.203 |
+| after the tweak | 0.204 |
+
+**Honest note:** under this room's violet and warm light, the shift shows only as a slightly warmer brown on the lower shroud. The mire half's screen saturation is about 0.61 in all three stills, because the light dominates it.
+
+Tests were re-run in one glock hold:
+- ALL TESTS PASSED;
+- 0 SCRIPT ERROR or Parse Error;
+- 0 "couldn't resolve track";
+- no blend-shape-count drop.
