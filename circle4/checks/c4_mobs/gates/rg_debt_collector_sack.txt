@@ -1,0 +1,25 @@
+01:03:21 | INFO: Data are loaded, start creating Blender stuff
+01:03:21 | INFO: Blender create Mesh node mob_om1
+01:03:21 | INFO: glTF import finished in 0.10s
+01:03:22 | INFO: Data are loaded, start creating Blender stuff
+01:03:22 | INFO: glTF import finished in 0.19s
+01:03:22 | INFO: Data are loaded, start creating Blender stuff
+01:03:22 | INFO: Blender create Mesh node om1_sack
+01:03:22 | INFO: glTF import finished in 0.02s
+01:03:22 | INFO: Data are loaded, start creating Blender stuff
+01:03:22 | INFO: Blender create Mesh node om1_c4_hook
+01:03:22 | INFO: glTF import finished in 0.00s
+RG Death      cross body 1001@22 {'hand.l': 919, 'wrist.l': 82} | props 0@-1  | inside 0.0296@16 | clear 0.0000@0
+RG Grab       cross body 1037@30 {'hand.l': 908, 'wrist.l': 91, 'spring_tail_c_5': 23, 'forearm_tw.l': 15} | props 0@-1  | inside 0.0298@36 | clear 0.0000@0
+RG Hit        cross body 979@0 {'hand.l': 858, 'wrist.l': 108, 'forearm_tw.l': 13} | props 0@-1  | inside 0.0297@26 | clear 0.0000@0
+RG Idle       cross body 990@148 {'hand.l': 867, 'wrist.l': 108, 'forearm_tw.l': 15} | props 0@-1  | inside 0.0300@40 | clear 0.0000@0
+RG IdleFree   cross body 1490@86 {'hand.l': 1072, 'hips': 319, 'wrist.l': 59, 'upperleg.l': 40} | props 0@-1  | inside 0.0297@0 | clear 0.0000@0
+RG Push       cross body 1500@96 {'hand.l': 1072, 'hips': 322, 'wrist.l': 59, 'upperleg.l': 47} | props 0@-1  | inside 0.0289@0 | clear 0.0000@0
+RG Run        cross body 1016@10 {'hand.l': 906, 'wrist.l': 94, 'forearm_tw.l': 16} | props 0@-1  | inside 0.0299@14 | clear 0.0000@2
+RG SackSwing  cross body 1345@12 {'hand.l': 1235, 'wrist.l': 98, 'forearm_tw.l': 12} | props 0@-1  | inside 0.0299@22 | clear 0.0000@0
+RG Walk       cross body 999@50 {'hand.l': 891, 'wrist.l': 92, 'forearm_tw.l': 16} | props 0@-1  | inside 0.0300@42 | clear 0.0000@4
+RG WalkFree   cross body 1724@58 {'hand.l': 1073, 'hips': 386, 'upperleg.l': 188, 'wrist.l': 54} | props 0@-1  | inside 0.0291@50 | clear 0.0000@0
+RGATE done debt_collector - c4_coin_sack worst cross 1724
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

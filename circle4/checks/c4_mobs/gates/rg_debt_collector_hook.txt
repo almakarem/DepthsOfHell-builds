@@ -1,0 +1,25 @@
+01:03:52 | INFO: Data are loaded, start creating Blender stuff
+01:03:52 | INFO: Blender create Mesh node mob_om1
+01:03:52 | INFO: glTF import finished in 0.11s
+01:03:52 | INFO: Data are loaded, start creating Blender stuff
+01:03:53 | INFO: glTF import finished in 0.19s
+01:03:53 | INFO: Data are loaded, start creating Blender stuff
+01:03:53 | INFO: Blender create Mesh node om1_sack
+01:03:53 | INFO: glTF import finished in 0.02s
+01:03:53 | INFO: Data are loaded, start creating Blender stuff
+01:03:53 | INFO: Blender create Mesh node om1_c4_hook
+01:03:53 | INFO: glTF import finished in 0.00s
+RG Death      cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@144
+RG Grab       cross body 61@12 {'hand.r': 41, 'hips': 20} | props 0@-1  | inside 0.0149@0 | clear 0.0009@60
+RG Hit        cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@30
+RG Idle       cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@192
+RG IdleFree   cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@192
+RG Push       cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@96
+RG Run        cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@37
+RG SackSwing  cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@90
+RG Walk       cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@66
+RG WalkFree   cross body 41@0 {'hand.r': 41} | props 0@-1  | inside 0.0149@0 | clear 0.0009@66
+RGATE done debt_collector - om1_c4_hook worst cross 61
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
