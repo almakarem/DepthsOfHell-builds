@@ -1,0 +1,47 @@
+19:24:46 | INFO: Data are loaded, start creating Blender stuff
+19:24:46 | INFO: Blender create Mesh node gideon_hoh
+19:24:48 | INFO: glTF import finished in 2.22s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: glTF import finished in 0.57s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: Blender create Mesh node gideon_hoh_hammer
+19:24:49 | INFO: glTF import finished in 0.03s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: Blender create Mesh node gideon_hoh_sword
+19:24:49 | INFO: glTF import finished in 0.02s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: Blender create Mesh node gideon_hoh_spear
+19:24:49 | INFO: glTF import finished in 0.02s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: Blender create Mesh node gideon_hoh_shield
+19:24:49 | INFO: glTF import finished in 0.05s
+19:24:49 | INFO: Data are loaded, start creating Blender stuff
+19:24:49 | INFO: Blender create Mesh node halo
+19:24:49 | INFO: glTF import finished in 0.03s
+head verts {'gideon_hoh': 2123}
+leg verts {'gideon_hoh': 17691}
+CLEAR gideon_hoh_catch shield>halo 0.850 m @f12 shield>head 0.464 m @f12 shield>legs 0.097 m @f20
+CLEAR gideon_hoh_combo shield>halo 0.753 m @f124 shield>head 0.499 m @f90 shield>legs 0.027 m @f116
+CLEAR gideon_hoh_death shield>halo 0.502 m @f70 shield>head 0.509 m @f12 shield>legs 0.149 m @f20
+CLEAR gideon_hoh_empty shield>halo 1.250 m @f20 shield>head 0.943 m @f40 shield>legs 0.241 m @f122
+CLEAR gideon_hoh_groundstorm shield>halo 0.591 m @f150 shield>head 0.214 m @f48 shield>legs 0.167 m @f180
+CLEAR gideon_hoh_heaven shield>halo 0.508 m @f146 shield>head 0.106 m @f144 shield>legs 0.107 m @f206
+CLEAR gideon_hoh_hit shield>halo 0.806 m @f10 shield>head 0.529 m @f0 shield>legs 0.217 m @f0
+CLEAR gideon_hoh_idle shield>halo 0.979 m @f148 shield>head 0.572 m @f70 shield>legs 0.402 m @f190
+CLEAR gideon_hoh_javelin shield>halo 0.821 m @f108 shield>head 0.449 m @f96 shield>legs 0.139 m @f94
+CLEAR gideon_hoh_lunge shield>halo 0.752 m @f64 shield>head 0.470 m @f34 shield>legs 0.116 m @f92
+CLEAR gideon_hoh_parry shield>halo 0.868 m @f56 shield>head 0.438 m @f54 shield>legs 0.298 m @f46
+CLEAR gideon_hoh_prayer shield>halo 0.882 m @f44 shield>head 0.415 m @f44 shield>legs 0.084 m @f258
+CLEAR gideon_hoh_rain shield>halo 0.451 m @f42 shield>head 0.269 m @f40 shield>legs 0.099 m @f26
+CLEAR gideon_hoh_rapture shield>halo 0.766 m @f206 shield>head 0.483 m @f226 shield>legs 0.225 m @f0
+CLEAR gideon_hoh_run shield>halo 0.652 m @f0 shield>head 0.304 m @f0 shield>legs 0.089 m @f38
+CLEAR gideon_hoh_shieldthrow shield>halo 0.208 m @f32 shield>head 0.175 m @f40 shield>legs 0.308 m @f12
+CLEAR gideon_hoh_stagger shield>halo 0.706 m @f50 shield>head 0.437 m @f42 shield>legs 0.030 m @f46
+CLEAR gideon_hoh_swordcombo shield>halo 0.748 m @f130 shield>head 0.498 m @f32 shield>legs 0.090 m @f150
+CLEAR gideon_hoh_throw shield>halo 0.814 m @f92 shield>head 0.577 m @f0 shield>legs 0.120 m @f94
+CLEAR gideon_hoh_thunderstep shield>halo 0.713 m @f38 shield>head 0.336 m @f38 shield>legs 0.070 m @f34
+CLEAR gideon_hoh_walk shield>halo 0.778 m @f2 shield>head 0.400 m @f2 shield>legs 0.154 m @f58
+CLEAR_MIN 0.027 m (rule >= 0.08)
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
