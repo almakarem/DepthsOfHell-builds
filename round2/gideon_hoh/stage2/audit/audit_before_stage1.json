@@ -1,0 +1,358 @@
+{
+ "gid": "gideon_hoh",
+ "raw": "front_Armored_knight_with_a_sun_emblem_Tripo_P2_Game_Ready_82d08ece.glb",
+ "game_scale": 1.05,
+ "materials": [
+  [
+   "gideon_hoh",
+   false
+  ],
+  [
+   "malakar_hands",
+   false
+  ]
+ ],
+ "height_glb": 2.28,
+ "raw_tris": 31774,
+ "cur_tris": 73672,
+ "cur_hand_tris": 13192,
+ "align_mean_mm": 3.06,
+ "align_rot_k": 3,
+ "raw_removed_total_cm2": 3640.5,
+ "arms": {
+  "L": {
+   "upperarm_cm2": 64.7,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 286.8,
+   "hand_cm2": 1253.6,
+   "above_wrist_cm2": 351.5,
+   "above_wrist_reach_cm": 38.9,
+   "islands_above_wrist": [
+    {
+     "island_cm2": 15373.4,
+     "removed_above_wrist_cm2": 220.1,
+     "removed_total_cm2": 452.6,
+     "removed_frac": 0.03,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 35.6,
+     "centre": [
+      0.436,
+      0.029,
+      1.317
+     ]
+    },
+    {
+     "island_cm2": 729.8,
+     "removed_above_wrist_cm2": 89.9,
+     "removed_total_cm2": 89.9,
+     "removed_frac": 0.12,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 30.5,
+     "centre": [
+      0.367,
+      -0.028,
+      1.406
+     ]
+    },
+    {
+     "island_cm2": 977.8,
+     "removed_above_wrist_cm2": 41.5,
+     "removed_total_cm2": 41.5,
+     "removed_frac": 0.04,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 38.9,
+     "centre": [
+      0.394,
+      0.126,
+      1.422
+     ]
+    }
+   ],
+   "island_losses_ge5cm2": 3,
+   "hand_island_above_wrist_cm2": 0,
+   "noncc0_past_wrist_cm2": 21.2,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  },
+  "R": {
+   "upperarm_cm2": 35.7,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 271.3,
+   "hand_cm2": 1241.4,
+   "above_wrist_cm2": 307.0,
+   "above_wrist_reach_cm": 40.1,
+   "islands_above_wrist": [
+    {
+     "island_cm2": 15373.4,
+     "removed_above_wrist_cm2": 232.5,
+     "removed_total_cm2": 452.6,
+     "removed_frac": 0.03,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 40.1,
+     "centre": [
+      -0.437,
+      0.029,
+      1.322
+     ]
+    },
+    {
+     "island_cm2": 730.8,
+     "removed_above_wrist_cm2": 65.0,
+     "removed_total_cm2": 65.0,
+     "removed_frac": 0.09,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 30.6,
+     "centre": [
+      -0.366,
+      -0.024,
+      1.406
+     ]
+    },
+    {
+     "island_cm2": 978.3,
+     "removed_above_wrist_cm2": 9.5,
+     "removed_total_cm2": 9.5,
+     "removed_frac": 0.01,
+     "reaches_hand": false,
+     "reach_above_wrist_cm": 39.0,
+     "centre": [
+      -0.433,
+      0.174,
+      1.468
+     ]
+    }
+   ],
+   "island_losses_ge5cm2": 3,
+   "hand_island_above_wrist_cm2": 0,
+   "noncc0_past_wrist_cm2": 21.2,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  }
+ },
+ "contact_zone_removed": {
+  "L": {
+   "cm2": 0.0,
+   "where": null
+  },
+  "R": {
+   "cm2": 0.0,
+   "where": null
+  }
+ },
+ "other_removed_clusters": [
+  [
+   93.2,
+   [
+    0.0,
+    -0.05,
+    2.2
+   ]
+  ],
+  [
+   59.0,
+   [
+    -0.25,
+    -0.15,
+    0.88
+   ]
+  ],
+  [
+   52.0,
+   [
+    -0.04,
+    0.2,
+    0.86
+   ]
+  ],
+  [
+   45.4,
+   [
+    0.2,
+    -0.17,
+    0.85
+   ]
+  ],
+  [
+   39.8,
+   [
+    0.13,
+    -0.04,
+    2.15
+   ]
+  ],
+  [
+   38.2,
+   [
+    0.28,
+    -0.13,
+    0.93
+   ]
+  ]
+ ],
+ "clips": [
+  "gideon_hoh_catch",
+  "gideon_hoh_combo",
+  "gideon_hoh_death",
+  "gideon_hoh_empty",
+  "gideon_hoh_groundstorm",
+  "gideon_hoh_heaven",
+  "gideon_hoh_hit",
+  "gideon_hoh_idle",
+  "gideon_hoh_javelin",
+  "gideon_hoh_lunge",
+  "gideon_hoh_parry",
+  "gideon_hoh_prayer",
+  "gideon_hoh_rain",
+  "gideon_hoh_rapture",
+  "gideon_hoh_run",
+  "gideon_hoh_shieldthrow",
+  "gideon_hoh_stagger",
+  "gideon_hoh_swordcombo",
+  "gideon_hoh_throw",
+  "gideon_hoh_thunderstep",
+  "gideon_hoh_walk"
+ ],
+ "pick": {
+  "clip": "gideon_hoh_heaven",
+  "frame": 59,
+  "side": "r",
+  "raise_deg": 135.8,
+  "elbow_deg": 25.3
+ },
+ "test_pose_l": [
+  140.0,
+  107.2
+ ],
+ "test_pose_r": [
+  140.0,
+  107.2
+ ],
+ "coverage": {
+  "test140_l": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 16
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 22
+    },
+    {
+     "t": 0.7,
+     "all_pct": 90.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 88.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 5
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ]
+  },
+  "test140_r": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 16
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 21
+    },
+    {
+     "t": 0.7,
+     "all_pct": 94.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 88.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 6
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ]
+  },
+  "clip_r": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 2
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    },
+    {
+     "t": 0.7,
+     "all_pct": 90.0,
+     "body_side_pct": 72.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 90.0,
+     "body_side_pct": 74.0,
+     "first_hit_facing_axis": 2
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ]
+  }
+ }
+}

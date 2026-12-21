@@ -1,0 +1,27 @@
+Gate A, intersecting triangle pairs (BVH overlap) per pose; pairs that never intersect: pauldron.r>head, fist.l>torso, fist.r>torso, fist.l>legs, fist.r>legs, fist.l>head, fist.r>head, hammer>head, hammer>pauldron.r, shield>head, shield>fore.l, fore.l>shield, shield>pauldron.l
+pose | pauldron.l>head | pauldron.l>torso | pauldron.r>torso | upper.l>torso | upper.r>torso | fore.l>torso | fore.r>torso | upper.l>pauldron.l | upper.r>pauldron.r | hammer>torso | shield>torso | shield>legs
+abd_abd0 | 0 | 56 | 150 | 272 | 159 | 345 | 344 | 0 | 0 | 95 | 145 | 1004
+abd_abd40 | 0 | 40 | 213 | 42 | 97 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+abd_abd80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+abd_abd120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+abd_abd140 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+abd_abd160 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+flex_flex20 | 0 | 123 | 149 | 235 | 241 | 46 | 46 | 0 | 0 | 0 | 0 | 0
+flex_flex6000:09.016 | 0 | 102 | 52 | 0 | 0 | 0 | 0 | 4 | 10 | 0 | 0 | 0
+flex_flex100 | 0 | 63 | 85 | 0 | 0 | 0 | 0 | 98 | 18 | 0 | 0 | 0
+flex_flex140 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0
+flex_flex160 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 8 | 0 | 0 | 0
+back_back15 | 0 | 60 | 108 | 269 | 225 | 63 | 69 | 0 | 0 | 0 | 0 | 0
+back_back30 | 0 | 70 | 109 | 228 | 218 | 89 | 178 | 0 | 7 | 0 | 0 | 0
+elbow_abd25_elbow0 | 0 | 34 | 190 | 244 | 103 | 3 | 3 | 0 | 0 | 0 | 0 | 0
+elbow_abd25_elbow45 | 0 | 34 | 190 | 242 | 103 | 0 | 2 | 0 | 0 | 0 | 0 | 0
+elbow_abd25_elbow90 | 0 | 34 | 190 | 230 | 91 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+elbow_abd25_elbow130 | 0 | 34 | 190 | 225 | 94 | 10 | 2 | 0 | 0 | 0 | 0 | 0
+roll_abd25_elbow80_roll-80 | 0 | 34 | 190 | 230 | 92 | 12 | 0 | 0 | 0 | 0 | 226 | 251
+roll_abd25_elbow80_roll-40 | 0 | 34 | 190 | 230 | 92 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+roll_abd25_elbow80_roll40 | 0 | 34 | 190 | 230 | 92 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+roll_abd25_elbow80_roll80 | 0 | 34 | 190 | 230 | 92 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+wflex_abd25_elbow60_wflex-35 | 0 | 34 | 190 | 236 | 99 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+wflex_abd25_elbow60_wflex35 | 0 | 34 | 190 | 236 | 99 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+wdev_abd25_elbow60_wdev-25 | 0 | 34 | 190 | 236 | 99 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+wdev_abd25_elbow60_wdev25 | 0 | 34 | 190 | 236 | 99 | 0 | 0 | 0 | 0 | 0 | 0 | 0
