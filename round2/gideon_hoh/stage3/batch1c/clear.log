@@ -1,0 +1,29 @@
+01:49:41 | INFO: Data are loaded, start creating Blender stuff
+01:49:41 | INFO: Blender create Mesh node gideon_hoh
+01:49:43 | INFO: glTF import finished in 1.84s
+01:49:43 | INFO: Data are loaded, start creating Blender stuff
+01:49:43 | INFO: glTF import finished in 0.54s
+01:49:43 | INFO: Data are loaded, start creating Blender stuff
+01:49:43 | INFO: Blender create Mesh node gideon_hoh_hammer
+01:49:44 | INFO: glTF import finished in 0.03s
+01:49:44 | INFO: Data are loaded, start creating Blender stuff
+01:49:44 | INFO: Blender create Mesh node gideon_hoh_sword
+01:49:44 | INFO: glTF import finished in 0.02s
+01:49:44 | INFO: Data are loaded, start creating Blender stuff
+01:49:44 | INFO: Blender create Mesh node gideon_hoh_spear
+01:49:44 | INFO: glTF import finished in 0.02s
+01:49:44 | INFO: Data are loaded, start creating Blender stuff
+01:49:44 | INFO: Blender create Mesh node gideon_hoh_shield
+01:49:44 | INFO: glTF import finished in 0.04s
+01:49:44 | INFO: Data are loaded, start creating Blender stuff
+01:49:44 | INFO: Blender create Mesh node halo
+01:49:44 | INFO: glTF import finished in 0.03s
+head verts {'gideon_hoh': 2123}
+CLEAR gideon_hoh_javelin shield>halo 0.821 m @f108 shield>head 0.449 m @f96 spear>halo 0.772 m @f97 spear>head 0.513 m @f97
+CLEAR gideon_hoh_shieldthrow hammer>halo 0.164 m @f0 hammer>head 0.136 m @f4 hammer>shield 0.603 m @f8 shield>halo 0.205 m @f32 shield>head 0.170 m @f39
+CLEAR gideon_hoh_swordcombo shield>halo 0.748 m @f129 shield>head 0.494 m @f23 sword>halo 0.533 m @f82 sword>head 0.184 m @f82
+CLEAR gideon_hoh_throw hammer>halo 0.120 m @f45 hammer>head 0.118 m @f44 hammer>shield 0.351 m @f68 shield>halo 0.668 m @f56 shield>head 0.475 m @f82
+CLEAR_MIN 0.118 m (rule >= 0.08)
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
