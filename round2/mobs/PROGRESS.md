@@ -35,10 +35,16 @@ tripo-mobs pushed at 7b435b01 (2026-12-16): full wave test ALL PASSED, 519 ok, 0
 tripo-mobs pushed at 1d39e072 (2026-12-16): heights 836e5195, X2 04a799da, MB4 snaps fe393b46, X7 1d39e072. Last run ALL PASSED, 437 ok, 0 errors, 0 track warnings.
 All 34 regular mobs in mobs.json have a New body under Mob look; none is left on classic. Olivier's adds: beggar and waster on O-M2, collector and miser on O-M1.
 
+Since then (2026-12-16..21), all passed by the coordinator:
+- Larder Rat arrive/eat fix fa909003; MB6 shared textures 846aa270; polish merge 3189f0a5 (MB10 tail, ghost shadows/lift, X6 classic hood, X8 Rise plug); X8 probe and X4 clean shot (e0dd22d).
+- Olivier P2 hitch: MobModels.warm() for his adds 4da3b8a3. Game-wide warm-up 65562117: each floor loads every mob it can spawn (tables, room events, ability summons, Guardian/boss adds) under the fade.
+- tripo-rigs fast-forwarded (AMSA's merge card): 4da3b8a3, then 65562117.
+- Floor variants wiring 6455716c ("floors" block keyed c<N>/<circle>-<floor>, paint, held_tint, held_add); share_tex for MB7/MB2 481b6247 (-19.8 MB); mob_tex_shared guard fad2574a.
+- C2 floor variants 7299ab3f (floor_variants/c2/, lineup r2): skel_warrior/skel_rogue slate bone + collar, knight ink tabard, cultist ink robe + scroll, drowned lost_soul 2-3, soldier court and 2-5 verdict tabards; MB1/MB4 textures shared. tripo-rigs d63ee2e7 (AMSA's C2 card), with the olivier_collateral test holding the Collectors still during the coin-mint wait.
+- C3 floor variants (floor_variants/c3/): tormentor 3-1 mud + rigid oilcloth hood, lost_soul 3-1 mire mud + dried band. Merged into tripo-mobs; tripo-rigs = tripo-mobs = 1fbd6f0c (AMSA's C3 card; gate run 1241 ok, 3 two-tree flakes). The floor-variant batch is complete.
+
 Open:
-- Larder Rat circled loot lying by a prop, so it never ate it (the test failed once, t27). Fix in larder_rat.gd: straight arrive inside 2 m, eat on a pass within reach, stretch after 1.5 s. Test runs x3 under way.
-- MB6 shared textures (in progress).
-- X8 Godot bone probe re-run.
-- X4 clean z8 shot clear of the minimap.
-- Polish: MB10 tail ring, ghost darkening, X6 classic hood, X8 Rise dark square.
-- Floor variants.
+- Optional: Infinite threaded segment prefetch (segments build and spawn on one frame; Guardian adds and lair bosses are already warmed).
+- Collector SackSwing clip unwired (olivier_pusher.gd needs a move).
+- rain_wraith dark on floor 8 (accepted).
+- Known two-tree flakes: Abbess water crook (0.058 m), "the vaults stand apart", olivier_worth gold-half/plate checks.
