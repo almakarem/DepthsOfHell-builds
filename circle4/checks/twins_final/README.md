@@ -19,7 +19,7 @@ Order of play (fight time; mp4 time = fight time):
 - He leans well back on the chain, and the sack is swung round behind his back (left arm behind, low).
 - Silhouette IoU, tug wind-up against the hit recoil: 0.839 at k10, now no longer in the most-alike list. The top pair is now roar:windup~hit:held at 0.837.
 - 0 past-cap frames; no limb fails; foot slide 0.
-- Head-sack distance is 9 m in the sense that the head is never near the sack. Body-sack is at least 20 cm.
+- The sack never comes within 0.5 m of his head (none within the probe reach). Body-sack is at least 20 cm.
 - Max step 1.8 deg; loop seam 1.0 deg.
 
 ## Waster death sack (k12)
