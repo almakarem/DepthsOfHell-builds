@@ -64,3 +64,14 @@ Branch `tripo-rigs-usury`, commits 6c6f6c9e (round C) and 5b0931be (showcase sta
 | Seams | run 6.3 degrees (foot.r), walk 2.5, idle 0.6 |
 | Hold curves | max step 0.2 degrees/frame |
 | Dropped scroll | 0.004 m off the floor |
+
+## Tests
+
+- Full suite on 6c6f6c9e: about 52 failing checks.
+  - The serial gate, license, crash reports, slams, launcher and coop/net checks fail the same way in the coordinator's own full logs. Run in isolation, the hero motion, room events, sins offer, olivier kit fx and slams groups pass.
+- The full run also found a real regression of mine from gate B.
+  - In `enemy.gd`, the springs-tune block had swallowed the stock-idle `anim.stop()` of every other Tripo Guardian.
+  - That broke the vfx checks for Lilith, Lazarus, the Abbess and the Bell Ringer.
+  - Fixed in commit "enemy.gd: the stock idle stopped again".
+- After the fix, every group passes: vfx lilith, lazarus, abbess and bellringer, all her groups, fourth_circle_guardians and mobs, guardian_sounds, pan_springs and fourth_circle_coop. That is 824 ok, ALL TESTS PASSED.
+- Her behaviour is unchanged by the fix: she has a tune, so her idle was always stopped. This take stands.
