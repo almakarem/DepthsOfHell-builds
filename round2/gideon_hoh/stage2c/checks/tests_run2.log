@@ -1,0 +1,489 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+vfx gideon
+  ok   Gideon: his 11 effects are built and listed in the manifest
+  ok   Gideon: the test spawn def loads him (data/test_mobs/gideon.json)
+  ok   Gideon: every move has his own look (["gideon_oath", "gideon_dawnarc", "gideon_consecrate", "gideon_lance", "gideon_charge", "gideon_lastrites", "gideon_parry", "gideon_judgement"])
+  ok   Gideon: his warnings are warm dark patches (alpha <= 0.45, not bright)
+WARNING: 'res://assets/props/lamps/lamp_cage.gltf': In external resource #0, invalid UID: 'uid://dqb4hldrc6hfn' - using text path instead: 'res://assets/props/lamps/textures/iron_dark.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] scene (res://scripts/world/wall_lamp.gd:28)
+       [1] place (res://scripts/world/wall_lamp.gd:69)
+       [2] place_for (res://scripts/world/wall_lamp.gd:56)
+       [3] _add_torch (res://scripts/world/dungeon_builder.gd:661)
+       [4] build (res://scripts/world/dungeon_builder.gd:233)
+       [5] _load_floor (res://scripts/main.gd:777)
+       [6] _begin_run (res://scripts/main.gd:527)
+       [7] _ready (res://scripts/main.gd:320)
+       [8] _main (res://tests/run_tests.gd:145)
+       [9] _test_vfx_gideon (res://tests/run_tests.gd:26963)
+       [10] _run (res://tests/run_tests.gd:71)
+WARNING: 'res://assets/props/lamps/lamp_bowl.gltf': In external resource #0, invalid UID: 'uid://dqb4hldrc6hfn' - using text path instead: 'res://assets/props/lamps/textures/iron_dark.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] scene (res://scripts/world/wall_lamp.gd:28)
+       [1] place (res://scripts/world/wall_lamp.gd:69)
+       [2] place_for (res://scripts/world/wall_lamp.gd:56)
+       [3] _add_torch (res://scripts/world/dungeon_builder.gd:661)
+       [4] build (res://scripts/world/dungeon_builder.gd:233)
+       [5] _load_floor (res://scripts/main.gd:777)
+       [6] _begin_run (res://scripts/main.gd:527)
+       [7] _ready (res://scripts/main.gd:320)
+       [8] _main (res://tests/run_tests.gd:145)
+       [9] _test_vfx_gideon (res://tests/run_tests.gd:26963)
+       [10] _run (res://tests/run_tests.gd:71)
+WARNING: 'res://assets/props/lamps/lamp_skull.gltf': In external resource #0, invalid UID: 'uid://dqb4hldrc6hfn' - using text path instead: 'res://assets/props/lamps/textures/iron_dark.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] scene (res://scripts/world/wall_lamp.gd:28)
+       [1] place (res://scripts/world/wall_lamp.gd:69)
+       [2] place_for (res://scripts/world/wall_lamp.gd:56)
+       [3] _add_torch (res://scripts/world/dungeon_builder.gd:661)
+       [4] build (res://scripts/world/dungeon_builder.gd:233)
+       [5] _load_floor (res://scripts/main.gd:777)
+       [6] _begin_run (res://scripts/main.gd:527)
+       [7] _ready (res://scripts/main.gd:320)
+       [8] _main (res://tests/run_tests.gd:145)
+       [9] _test_vfx_gideon (res://tests/run_tests.gd:26963)
+       [10] _run (res://tests/run_tests.gd:71)
+WARNING: 'res://assets/props/lamps/lamp_cage_dead.gltf': In external resource #0, invalid UID: 'uid://dqb4hldrc6hfn' - using text path instead: 'res://assets/props/lamps/textures/iron_dark.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] scene (res://scripts/world/wall_lamp.gd:28)
+       [1] place (res://scripts/world/wall_lamp.gd:69)
+       [2] place_for (res://scripts/world/wall_lamp.gd:56)
+       [3] _add_torch (res://scripts/world/dungeon_builder.gd:661)
+       [4] build (res://scripts/world/dungeon_builder.gd:233)
+       [5] _load_floor (res://scripts/main.gd:777)
+       [6] _begin_run (res://scripts/main.gd:527)
+       [7] _ready (res://scripts/main.gd:320)
+       [8] _main (res://tests/run_tests.gd:145)
+       [9] _test_vfx_gideon (res://tests/run_tests.gd:26963)
+       [10] _run (res://tests/run_tests.gd:71)
+WARNING: 'res://assets/props/lamps/lamp_vault.gltf': In external resource #0, invalid UID: 'uid://dqb4hldrc6hfn' - using text path instead: 'res://assets/props/lamps/textures/iron_dark.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] scene (res://scripts/world/wall_lamp.gd:28)
+       [1] place (res://scripts/world/wall_lamp.gd:69)
+       [2] place_for (res://scripts/world/wall_lamp.gd:56)
+       [3] _add_torch (res://scripts/world/dungeon_builder.gd:661)
+       [4] _build_vault (res://scripts/world/dungeon_builder.gd:614)
+       [5] build (res://scripts/world/dungeon_builder.gd:243)
+       [6] _load_floor (res://scripts/main.gd:777)
+       [7] _begin_run (res://scripts/main.gd:527)
+       [8] _ready (res://scripts/main.gd:320)
+       [9] _main (res://tests/run_tests.gd:145)
+       [10] _test_vfx_gideon (res://tests/run_tests.gd:26963)
+       [11] _run (res://tests/run_tests.gd:71)
+  ok   Gideon: he spawns as Gideon and every move plays his own clip
+  ok   Gideon elbow rule: 29 clips x 2 arms, every frame: flex>110 roll<=60, flex>60 on the hinge (<=45), no flip >15/frame (bad {  }; first )
+  ok   Gideon: his sword's point is found up the blade from his hand (1.57 m)
+  ok   Gideon: his shield's face is on his shield (0.34 m)
+WARNING: 'res://effects/VFX_Gideon_Shield_Flare.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Shield_Flare.efkefc': In external resource #2, invalid UID: 'uid://7d4ecwfd2582' - using text path instead: 'res://effects/resources/T_NoiseTile01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Shield_Flare.efkefc': In external resource #3, invalid UID: 'uid://chkaqgvgnshy1' - using text path instead: 'res://effects/resources/T_Shard01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Shield_Flare.efkefc': In external resource #6, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Thrust.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Thrust.efkefc': In external resource #2, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] _test_vfx_gideon (res://tests/run_tests.gd:26991)
+       [4] _frames (res://tests/run_tests.gd:95)
+  ok   Gideon: his shield flare and thrust face his aim within 3 deg at 0/90/180/270 ([])
+  ok   Gideon: the lance's spear starts at his sword's point (0.00 m)
+  ok   Gideon: the lance is a round tapered spear (41 rings, 0 not round, butt 0.06 m -> leaf head 0.34 m at 77%, 3.4 m long, 0 steps)
+  ok   Gideon: the spear leaves a short fading trail behind it
+  ok   Gideon: the spear flies along his thrust
+  ok   Gideon: no ring or outline layer in any of his effects ([])
+  ok   Gideon: no near-white in his light (max channel >= 0.85 needs saturation >= 0.45; 56 colours from 12 recipes: [])
+WARNING: 'res://effects/VFX_Gideon_Consecrate.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] consecrate (res://scripts/combat/gideon_fx.gd:397)
+       [4] _test_vfx_gideon (res://tests/run_tests.gd:27108)
+       [5] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Consecrate.efkefc': In external resource #2, invalid UID: 'uid://7d4ecwfd2582' - using text path instead: 'res://effects/resources/T_NoiseTile01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] consecrate (res://scripts/combat/gideon_fx.gd:397)
+       [4] _test_vfx_gideon (res://tests/run_tests.gd:27108)
+       [5] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Consecrate.efkefc': In external resource #3, invalid UID: 'uid://chkaqgvgnshy1' - using text path instead: 'res://effects/resources/T_Shard01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] consecrate (res://scripts/combat/gideon_fx.gd:397)
+       [4] _test_vfx_gideon (res://tests/run_tests.gd:27108)
+       [5] _frames (res://tests/run_tests.gd:95)
+WARNING: 'res://effects/VFX_Gideon_Consecrate.efkefc': In external resource #6, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] consecrate (res://scripts/combat/gideon_fx.gd:397)
+       [4] _test_vfx_gideon (res://tests/run_tests.gd:27108)
+       [5] _frames (res://tests/run_tests.gd:95)
+  ok   Gideon: Consecrate's hallowed ground is deep amber (753309, v 0.46), soft to its edge (rim_soft 0.65, band 0.00), broken by cracks (f28f24)
+  ok   Gideon: his steel is laid over the plate only (base material the same: true; texels left as they were: 11/11, failing []; plate texels steeled 6/6; no emission)
+  ok   Gideon: his steel is silver, not gunmetal (metallic 0.12, tint (0.86, 0.95, 0.86))
+  ok   Gideon: the shield flare starts at his shield's face
+  ok   Gideon: the thrust starts at his sword's point
+WARNING: 'res://effects/VFX_Gideon_Lance_Impact.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:432)
+WARNING: 'res://effects/VFX_Gideon_Lance_Impact.efkefc': In external resource #2, invalid UID: 'uid://7d4ecwfd2582' - using text path instead: 'res://effects/resources/T_NoiseTile01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:432)
+WARNING: 'res://effects/VFX_Gideon_Lance_Impact.efkefc': In external resource #5, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:432)
+  ok   Gideon: his floor light stops at the walls (0 vertices past a wall, 0 too far)
+  ok   Gideon: his columns stay under the wall tops (top 3.02 m)
+WARNING: 'res://effects/VFX_Gideon_Gather.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:206)
+WARNING: 'res://effects/VFX_Gideon_Gather.efkefc': In external resource #3, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:206)
+WARNING: 'res://effects/VFX_Gideon_Hit.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] lands (res://scripts/combat/gideon_fx.gd:748)
+       [4] _own_hit (res://scripts/enemies/gideon.gd:408)
+       [5] _strike (res://scripts/enemies/enemy.gd:1118)
+       [6] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [7] _strike (res://scripts/enemies/first_guardian.gd:233)
+       [8] _strike (res://scripts/enemies/gideon.gd:397)
+       [9] _update_windup (res://scripts/enemies/enemy.gd:1103)
+       [10] _update_windup (res://scripts/enemies/gideon.gd:224)
+       [11] _physics_process (res://scripts/enemies/enemy.gd:541)
+       [12] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [13] _physics_process (res://scripts/enemies/first_guardian.gd:1323)
+       [14] _physics_process (res://scripts/enemies/gideon.gd:1235)
+WARNING: 'res://effects/VFX_Gideon_Hit.efkefc': In external resource #3, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] _play (res://scripts/combat/gideon_fx.gd:185)
+       [3] lands (res://scripts/combat/gideon_fx.gd:748)
+       [4] _own_hit (res://scripts/enemies/gideon.gd:408)
+       [5] _strike (res://scripts/enemies/enemy.gd:1118)
+       [6] _strike (res://scripts/enemies/second_guardian.gd:40)
+       [7] _strike (res://scripts/enemies/first_guardian.gd:233)
+       [8] _strike (res://scripts/enemies/gideon.gd:397)
+       [9] _update_windup (res://scripts/enemies/enemy.gd:1103)
+       [10] _update_windup (res://scripts/enemies/gideon.gd:224)
+       [11] _physics_process (res://scripts/enemies/enemy.gd:541)
+       [12] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [13] _physics_process (res://scripts/enemies/first_guardian.gd:1323)
+       [14] _physics_process (res://scripts/enemies/gideon.gd:1235)
+  gideon gideon_oath: state chase, hp 612.0, seen 4
+  gideon gideon_oath cape in the real move: worst 25 deg at frame 197 (speed 2.7 m/s, turning 60 deg/s)
+  ok   Gideon: gideon_oath: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  gideon oath playback (clip s : speed_scale) 1.36-2.15: 1.378:1.70x 1.403:1.90x 1.441:1.90x 1.467:1.90x 1.494:1.90x 1.533:1.90x 1.559:1.90x 1.598:1.90x 1.625:1.90x 1.651:1.90x 1.678:1.30x 1.696:1.30x 1.723:1.30x 1.749:1.90x 1.788:1.90x 1.814:1.90x 1.841:1.90x 1.880:1.90x 1.906:1.90x 1.923:0.83x 1.943:1.39x 1.962:1.44x 1.993:1.49x 2.012:1.39x 2.043:1.48x 2.061:1.27x 2.081:1.00x 2.095:1.00x 2.109:1.00x 2.130:1.00x 2.143:1.00x | top speed_scale 1.90x, top clip-pos rate 1.90x (pos step / wall-clock step; > speed_scale = frame lag, not playback)
+  ok   Gideon: the oath's sword turn is seen whole in game (k28c: 12 frames over clip 1.92-2.15, clip 1.36-2.15 never above 1.90x: top 1.90x) and its blows still land on time (frame, clip s: [[46, 0.78], [72, 1.378], [98, 2.081]]; due at [0.78, 1.21, 1.64] s)
+  ok   Gideon: his cape chains are damped and carried (k27: 2 of 2 at drag 0.80, carry 0.75)
+  ok   Gideon: his cape springs give way in a quick turn (k27: 1.00 at 30 deg/s, 0.15 at 400 deg/s)
+  ok   Gideon: each of the oath's 3 blows draws its own blade trail (path lengths [9.46, 8.41, 6.54] m)
+  gideon gideon_dawnarc: state chase, hp 612.0, seen 2
+  gideon gideon_dawnarc cape in the real move: worst 26 deg at frame 225 (speed 2.7 m/s, turning 61 deg/s)
+  ok   Gideon: gideon_dawnarc: his cape springs are back on by its end (lowest influence 0.28, at the end 1.00)
+  ok   Gideon: Dawn Arc's light follows his blade from low to high (69 samples, 4.17 -> 5.07 m, span 3.20 m)
+  ok   Gideon: Dawn Arc's ribbon is one smooth rising curve (worst turn 2.5 deg at 23% of 107 drawn segments over 5.2 m, raw blade path 31.2 deg; drop after its top 0.00 m)
+  ok   Gideon: Dawn Arc's ribbon is gone 0.19 s after his blow (swing end + 0.14 s; at most + 0.2 s)
+  ok   Gideon: Dawn Arc's wave travels along the floor toward the hero (ran 4.57 m, direction dot 1.00)
+  gideon gideon_consecrate: state chase, hp 612.0, seen 2
+  gideon gideon_consecrate cape in the real move: worst 68 deg at frame 66 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_consecrate: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  gideon gideon_lance: state chase, hp 612.0, seen 2
+  gideon gideon_lance cape in the real move: worst 31 deg at frame 72 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_lance: his cape springs are back on by its end (lowest influence 0.28, at the end 1.00)
+  ok   Gideon: a real Lance of Light throws his spear of light
+  ok   Gideon: the lance's spear is gone in a blink, by the hero's recovery (spear 13 frames, its floor light 25 frames; last seen 13 frames after he began to recover)
+WARNING: 'res://effects/VFX_Gideon_Column.efkefc': In external resource #0, invalid UID: 'uid://jykhfp41qvv6' - using text path instead: 'res://effects/resources/T_Flare01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:615)
+WARNING: 'res://effects/VFX_Gideon_Column.efkefc': In external resource #4, invalid UID: 'uid://7d4ecwfd2582' - using text path instead: 'res://effects/resources/T_NoiseTile01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] <anonymous lambda> (res://scripts/combat/gideon_fx.gd:615)
+  gideon gideon_judgement: state chase, hp 612.0, seen 7
+  gideon gideon_judgement cape in the real move: worst 59 deg at frame 110 (speed 0.0 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_judgement: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  gideon gideon_lastrites: state chase, hp 612.0, seen 5
+  gideon gideon_lastrites cape in the real move: worst 26 deg at frame 61 (speed 2.5 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_lastrites: his cape springs ease off for the keyed drape (lowest influence 0.00, at the end 1.00)
+  ok   Gideon: Last Rites' bash bursts at his shield (0.22 m from its face)
+  ok   Gideon: Last Rites' thrust lights the blade to the hero (its end 0.00 m from his chest)
+WARNING: 'res://effects/VFX_Gideon_Charge_Ward.efkefc': In external resource #2, invalid UID: 'uid://3xgr8vjqgml' - using text path instead: 'res://effects/resources/T_Spark01.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/vfx/vfx.gd:240)
+       [1] play (res://scripts/vfx/vfx.gd:83)
+       [2] charge_start (res://scripts/combat/gideon_fx.gd:692)
+       [3] _strike (res://scripts/enemies/gideon.gd:387)
+       [4] _update_windup (res://scripts/enemies/enemy.gd:1103)
+       [5] _update_windup (res://scripts/enemies/gideon.gd:224)
+       [6] _physics_process (res://scripts/enemies/enemy.gd:541)
+       [7] _physics_process (res://scripts/enemies/miniboss.gd:105)
+       [8] _physics_process (res://scripts/enemies/first_guardian.gd:1323)
+       [9] _physics_process (res://scripts/enemies/gideon.gd:1235)
+  gideon gideon_charge: state chase, hp 612.0, seen 3
+  gideon gideon_charge cape in the real move: worst 35 deg at frame 62 (speed 19.4 m/s, turning 0 deg/s)
+  ok   Gideon: gideon_charge: his cape springs are back on by its end (lowest influence 0.49, at the end 1.00)
+  ok   Gideon: the charge's shield burst plays on the frame he meets the hero, at his shield (hit frame 1709, flare +0, burst +1 frames, 0.06 m from the shield face)
+  gideon charge run: hero (98.95094, 0.0, 75.34737), him (105.9509, 0.0, 75.34737), aim (-1.0, 0.0, 0.0), states ["windup", "active", "recover", "chase"], top speed 19.4 m/s, nearest 2.16 m
+  ok   Gideon: his charge stops on the hero, never runs through (furthest -2.16 m past where the hero stood when hit, to the end of his recovery)
+  ok   Gideon: each move plays its effects once per event ([])
+  ok   Gideon: no ring mesh in his light in any move (0)
+  ok   Gideon: his warnings are cut at the walls (FloorClip; missing [])
+  ok   Gideon: each blow lands on his clip's own hit ([])
+  ok   Gideon: his effects add no light, and he never glows ([])
+  gideon cape clip gideon_lastrites first frames: [18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0]
+  gideon cape clip gideon_consecrate first frames: [22.0, 22.0, 22.0, 21.0, 21.0, 21.0, 21.0, 20.0]
+  gideon cape clip gideon_judgement first frames: [67.0, 64.0, 60.0, 57.0, 55.0, 52.0, 50.0, 48.0]
+  gideon cape stock gideon_lastrites first frames: [57.0, 55.0, 53.0, 51.0, 49.0, 47.0, 45.0, 43.0]
+  gideon cape stock gideon_consecrate first frames: [22.0, 22.0, 22.0, 21.0, 21.0, 21.0, 21.0, 20.0]
+  gideon cape stock gideon_judgement first frames: [67.0, 64.0, 60.0, 57.0, 55.0, 52.0, 50.0, 48.0]
+  gideon cape worst angle from hanging: { "clip lastrites": 26.0, "clip consecrate": 68.0, "clip judgement": 59.0, "stock lastrites": 26.0, "stock consecrate": 68.0, "stock judgement": 59.0 } (at s: { "clip lastrites": 2.95, "clip consecrate": 2.72, "clip judgement": 4.55, "stock lastrites": 2.97, "stock consecrate": 2.72, "stock judgement": 4.57 })
+  ok   Gideon: his cape springs never throw the cape past its clip's own drape (worst bone within 25 deg of the clip's own and under 70 deg: { "clip lastrites": 26.0, "clip consecrate": 68.0, "clip judgement": 59.0, "stock lastrites": 26.0, "stock consecrate": 68.0, "stock judgement": 59.0 })
+gideon kit
+  ok   Gideon kit: the test def loads
+  ok   Gideon kit: three phases (Duel, Consecration, Judgement)
+  ok   Gideon kit: he starts in phase 1, normal mode
+  ok   Gideon kit: phase_for maps health to Duel / Consecration / Judgement
+  ok   Gideon kit: the Duel rotation is the bible's duel moves (["gideon_oath", "gideon_charge", "gideon_dawnarc", "gideon_parry", "gideon_lastrites", "gideon_shieldwall", "gideon_riposte_stance", "gideon_sweep", "gideon_thrust"])
+  ok   Gideon kit: a move switched off for a mode (Vigil, cursed altar) is never in that rotation
+  ok   Gideon kit: the cursed altar tables differ per phase
+  ok   Gideon kit: mechanics switch per phase (front shield on, Final Judgement only in P3)
+  ok   Gideon kit: the great shield turns 60 % of a blow from the front, none from behind (0.40 / 1.00)
+  ok   Gideon kit: the front block leaves his def as it was
+  ok   Gideon Sickness: stacks build near him (x1.5 cursed, slower with shards/Humanity), cap at max, drain away; at 10 stacks he takes 0.70 of your damage and you get 0.50 of your healing
+  ok   Gideon Sickness in game: near him 0.25 stacks (healing x0.99, his damage taken x0.99), backing off drains it to 0.00
+  ok   Gideon holy ground: on it your Sins go silent (lv 0), the Curse cuts your damage (x0.89, off it x1.12), it burns (hp 85 -> 84); it ends after its linger
+  ok   Gideon holy ground: he takes less damage standing on it (x0.85 vs x1.00)
+  ok   Gideon horns: the P2 prompt offers out (1/LB) or in (2/RB); out = x1.2 damage, Blood +1, Sickness x1.5; the timeout holds them in (x0.85, Humanity +1)
+  ok   Gideon Final Judgement: the planted shield's shadow wedge is the only safe ground; he makes no attack while he counts; in the shadow you live
+  ok   Gideon kit: every body flash goes through his own flash (CharacterModel.own_flash)
+  ok   Gideon kit: a stock white hit flash shows tarnished bronze ((0.3, 0.19, 0.08, 1.0))
+  ok   Gideon kit: a pale status flash shows tarnished bronze too ((0.3, 0.19, 0.08, 1.0))
+  ok   Gideon kit: a light hit on him shows his own tarnished look: no light, no pale starburst/ring (lights 42 -> 42, pale 51 -> 51)
+  ok   Gideon kit: a heavy hit on him shows his own tarnished look: no light, no pale starburst/ring (lights 42 -> 42, pale 51 -> 51)
+  ok   Gideon kit: a CRIT hit on him shows his own tarnished look: no light, no pale starburst/ring (lights 42 -> 42, pale 51 -> 51)
+  ok   Gideon kit: his poise break shows no white flash and no pale ring (flash (0.3, 0.19, 0.08, 1.0), pale meshes 0, 39 nodes before)
+  ok   Gideon kit: under 66 % he enters Consecration with its moves (["gideon_oath", "gideon_charge", "gideon_dawnarc", "gideon_parry", "gideon_consecrate", "gideon_lance", "gideon_shieldwall", "gideon_riposte_stance", "gideon_risingdawn", "gideon_leap", "gideon_sweep", "gideon_thrust", "gideon_sunbrand", "gideon_vigil"])
+  ok   Gideon kit: under 33 % he enters Judgement (["gideon_oath", "gideon_charge", "gideon_dawnarc", "gideon_consecrate", "gideon_lance", "gideon_lastrites", "gideon_judgement", "gideon_shieldwall", "gideon_risingdawn", "gideon_leap", "gideon_sweep", "gideon_thrust", "gideon_sunbrand", "gideon_vigil"])
+  ok   Gideon: the Oath's held rate is frame-rate independent (60/30 fps, 100 ms hitch: top 1.90x <= 1.9x, third blow within 0.006 s of its frac)
+  ok   Gideon r2 voice: the 11 new shout keys are in his def with 3 voiced takes each (missing: [])
+  ok   Gideon r2 voice: Final Judgement counts Eight..One, one number per second, every number voiced (and the prayer line is in)
+  ok   Gideon holy ground: the stone round the blade cracks into a disc of 19 broken plates (molten gaps + charred plate tops)
+  ok   Gideon holy ground: no white or pale light in it (max luminance 0.45)
+  ok   Gideon holy ground: the plates are heaved up in relief (0.172 m, at most 0.20)
+  ok   Gideon holy ground (it5): stone plates with thickness, heaved and tilted 5-15 deg (11 heaved, top tilt 13 deg)
+  ok   Gideon holy ground: lights nothing (no Light3D)
+  ok   Gideon holy ground: cracked ground round the blade, not radial seams or lightning (19 plates, 3 within 1 m of the blade, cracks 0.019 (hairline far out) .. 0.35 m (wide at the blade))
+gideon r2 attacks
+  ok   Gideon r2 attacks: the test def loads
+  ok   Gideon r2 attacks: Shield Wall, Riposte Stance and Rising Dawn have their own look and dark warm warnings
+  ok   Gideon r2 attacks: the 5 new clips are in his clips ([])
+  ok   Gideon r2 attacks: the data switches place them per phase and mode (wall P1-3, stance P1-2 / cursed P1-3, Rising Dawn P2-3 / cursed P1-3)
+  ok   Gideon r2 attacks: switching a move off takes it out of the rotation
+  ok   Gideon Shield Wall: he holds the wall (front blows x0.15, the ward on the shield)
+  ok   Gideon Shield Wall: the wall ends in its shield bash (hero 140 -> 110)
+  ok   Gideon Riposte Stance: struck in the stance he counters with gideon_riposte2 (hero 140 -> 87, clip gideon_riposte2)
+  ok   Gideon Rising Dawn: pillars rise one after another (2 then 6 of 6, cut at walls)
+  ok   Gideon Rising Dawn: the spires are lit holy-ground stone (no emission) with amber seams in their own pass, and none stands through a body (0 near, 0 stepped aside or skipped)
+  ok   Gideon r2 attacks: Leap (P2-3, cursed P1-3) and Sweep (P1-3) are built and switched on
+  ok   Gideon Pilgrim's Leap: he leaps 5.0 m onto the hero and slams (hero 140 -> 104)
+  ok   Gideon Penitent Sweep: the turn catches the hero beside him (140 -> 112) and the ribbon follows the blade
+  ok   Gideon r2 attacks: Thrust (P1-3), Sun Brand (P2-3, cursed P1-3) and Vigil (P2-3, not cursed) are built and switched on
+  ok   Gideon Martyr's Thrust: his own lunge clip runs on through the dash (active, gideon_thrust)
+  ok   Gideon s13 looks: Judgement columns drawn from their far side, FJ count lower (3.1 m), Sickness waves dark and dense
+  ok   Gideon Martyr's Thrust: the lunge carries him 4.1 m, the wake lies along it (1), the hero is struck (140 -> 106)
+  ok   Gideon Sun Brand: 4 broad light blades run out along the cross (cut at walls), the hero on the line is struck (140 -> 106)
+  ok   Gideon Sun Brand: the rays stand up as ridges of flame tongues (35)
+  ok   Gideon Sun Brand: the flame ridges are old gold / amber with dark char edges (35 of 35; gold lum 0.45, char lum 0.076)
+  ok   Gideon Vigil: he kneels in his vigil (vespers, gideon_vigil) and heals (306 -> 312)
+  ok   Gideon Riposte Stance: the dare's glint runs along his blade (no light)
+  ok   Gideon Vigil: his Sickness rolls out from him in waves (1)
+  ok   Gideon r2 attacks: nothing lights his body (no Light3D on him)
+gideon handoff
+  ok   Gideon handoff: both forms' test defs load
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   Gideon handoff: the prayer is on, his bar is up and a hero death is watched once the fight is on
+  ok   Gideon handoff: fight 1's bar is a plain red bar named 'Gideon  ·  The Sun Knight' (no hint of a second bar)
+  ok   Gideon handoff: at 0 HP he does not die (no defeated: no key, no chest); he kneels, the Hand of Heaven waits unseen
+  ok   Gideon handoff: the parked Hand of Heaven is spawned as it is (its own def and moves)
+  ok   Gideon handoff: he says his prayer before the lightning
+  ok   Gideon handoff: the lightning falls (1 gold bolt nodes)
+  ok   Gideon handoff: the Hand of Heaven stands where he knelt; the bar reads 'Gideon, Hand of Heaven'
+  ok   Gideon handoff: the bar is GOLD ((0.8, 0.56, 0.16, 1.0)), not pale
+  ok   Gideon handoff: the gold bar refills (69 -> 768 of 768)
+  ok   Gideon handoff: the floor's Guardian is now the Hand of Heaven (its defeat drops the key)
+  ok   Gideon handoff: a white hit flash on the Hand of Heaven shows tarnished bronze ((0.3, 0.19, 0.08, 1.0))
+  ok   Gideon handoff: a hero death in fight 2 restarts fight 1 from the start (a fresh Gideon at full health, phase 1)
+  ok   Gideon handoff: a hero death in fight 1 restarts fight 1 too
+gideon r2 looks
+  ok   Gideon r2 looks: the test def loads
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   Gideon Final Judgement: he DRIVES the shield into the floor himself (his plant clip; it stays on his arm until it lands) and kneels right behind it (1.07 m)
+  ok   Gideon Final Judgement: his real shield stands planted upright at the shadow's origin, rim in the stone (box [P: (110.733, -0.057947, 75.40568), S: (0.410759, 2.132576, 1.434555)]), the one on his arm hidden
+  ok   Gideon Final Judgement: the sky darkens while he counts (exposure 0.75 -> 0.51)
+  ok   Gideon Final Judgement: he kneels behind his planted shield for the count, held still (no re-plant; gideon_fj_plant), the field starts to glow, the count floats clear of his head
+  ok   Gideon Final Judgement (staging): the hero walks to stand beside the shadow on the lit floor, outside it and in view (2.44 m from the shield)
+  ok   Gideon Final Judgement: 8 tall soft amber-gold god rays from above during the count (in the shadow 0, tall/capless 8)
+  FAIL Gideon Final Judgement: the rays light the floor they touch (a lit pool + a real downward light, 3 of 8 lit)
+  ok   Gideon Final Judgement: the rays sweep slowly (moved true), no light on him or the hero (0 near a body lit), no emission on any character (0), nothing parented to a body
+  ok   Gideon Final Judgement (staging): the hero then steps into the shadow before 0
+  ok   Gideon Final Judgement: at 0 the whole field floods with light and heat shimmer (all but the shadow)
+  ok   Gideon Final Judgement: at 0 scorch spreads over every tile outside the shadow only (carved with the shadow's own shape)
+  ok   Gideon Final Judgement: the wash is strong for ~0.5 s (heat 1.00)
+  ok   Gideon Final Judgement: as the light falls (the whole field floods amber) he stays knelt behind his planted shield, the shadow still on the floor
+  ok   Gideon Final Judgement: at 0 the sun falls over the field (the rays flare and go), the shield goes back on his arm, the hero in the shadow lives
+  ok   Gideon Final Judgement: the wash lifts after the fall (exposure 0.75)
+  ok   Gideon horns: let out, two dark horns ride the hero's head (0.56 m tall; on head, 1 found, dark true)
+  ok   Gideon horns: held in, only short dark stubs show (0.27 m vs 0.56 m)
+  ok   Gideon horns: gone when the fight is
+  ok   Gideon leap: a dark landing mark grows under where he lands while he flies (scale 0.79 mid-flight, brightest 0.26), gone after
+  ok   Gideon P2 entry: a big body beat (his Consecrate plunge) and the stone round him breaks into heaved plates (20)
+  ok   Gideon P2 entry: his own dark phase change (grit + ink cracks: 1), no red flush over him (false), no ring (0), no light (0)
+  ok   Gideon horns: the first time, the P2 entry asks
+  ok   Gideon fight: his blows wash no red tint over the hero (the stock hurt flash is off while he fights)
+  ok   Gideon P3 entry: the same dark phase change, no flush, no ring
+  ok   Gideon Final Judgement: the safe ground is a soft tapering shadow of deep ink (lum 0.015), no outline, over the floor marks
+  ok   Gideon Final Judgement: the falling light is soft capless amber-gold shafts (8 of 8)
+  ok   Gideon horns: after a restart the choice stands (out), no prompt, the tally counted once (Blood 1)
+  ok   Gideon strike: a critical blow + a poise break show tarnished bronze ((0.3, 0.19, 0.08, 1.0)), no light, no ring (0)
+  ok   Gideon fight: the hero's own hurt flash is back once he is gone
+gideon transition
+  ok   Gideon transition: both forms' test defs load
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   Gideon transition: fight 1 is lightning-free before it (0 lightning nodes)
+  ok   Gideon transition: his fake death starts the grand transition
+  ok   Gideon transition: kneel+dark -> prayer -> strikes -> big bolt -> shockwave -> reveal -> rise -> hammer -> up, in order ({ "dark": 0.09179, "line": 0.70290111111111, "strike": 1.366347, "big": 4.40058699999995, "wave": 4.51092299999996, "reveal": 4.51092299999996, "rise": 5.11786788888887, "hammer": 6.55903500000002, "up": 6.94545322222226 })
+  ok   Gideon transition: the whole beat lasts 6.95 s (5-7.5), the storm builds 3.03 s before the big bolt
+  ok   Gideon transition: 11 bolts strike round the arena; electricity crawls over the floor and walls (up to 17 arcs at once)
+  ok   Gideon transition: the hammer never shows bare: hidden from the reveal until the hand bolt (37 samples hidden; bare at []), then only with its electricity on it (12 samples charged, 0 bare)
+  ok   Gideon transition: the hand bolt that spawns the hammer is thick (r 0.10) and deep gold, never white
+  ok   Gideon transition: the crawl climbs 10 far wall faces
+  ok   Gideon transition: rain falls during it
+  ok   Gideon transition: the room darkens (0.30 of 0.75) and flashes as world light (1.11)
+  ok   Gideon transition: the big bolt's flash is warm amber-gold and short, never blowing the floor out pale (exposure peak 0.89 of 0.75, 0.05 s over x1.1; light (1.0, 0.58, 0.18, 1.0) x3.6, gone in 0.22 s)
+  ok   Gideon transition: lights capped (6 at most), arc sets pooled (5 at most)
+  ok   Gideon transition: the hero is safe all through (hp 140 -> 140, invulnerable, no light of ours on him)
+  ok   Gideon transition: the shockwave knocks the hero back (2.2 -> 3.75 m)
+  ok   Gideon transition: the gold bar fills while he rises (102 -> 768 of 768), then he fights
+  ok   Gideon transition: nothing glows on a character (no emission, no light, no arcs parented to one): ''
+  ok   Gideon transition: his body is out of our lights' reach (CHAR_LAYER)
+  ok   Gideon transition: the hammer spawned into his hand covered in arcs (hand, 22 arcs), sparks and a floor light
+  ok   Gideon transition: the hammer is dark gold-trimmed steel, never white-hot: no emission, paint darkened, no light of ours on it (1 meshes; '')
+  ok   Gideon transition: the hammer crackles with thick arcs (22 at once, core r 0.034 m, glow x1.9) and a shell past its head (5 shell arcs), not a ball of them
+  ok   Gideon transition: the hammer's head and haft show: its crawl outlines the head's edges (18 of 18 points on an edge), the haft's arcs run 0.088 m beside it
+  ok   Gideon transition: its arcs crawl (re-jagged) and leap to the floor (13 jumps)
+  ok   Gideon HoH: the hammer's floor jumps keep their landing as an offset from him, so it rides with him (a fixed landing trailed back across his body when he ran): 0 of 1 fixed
+  ok   Gideon transition: the hammer's floor jumps are one pooled arc set (1 sets for 13 jumps)
+  ok   Gideon transition: the arcs are 3D tubes (a core and a soft shell), not cards
+  ok   Gideon transition: the arcs stay on it thrown (flying, 22) and stuck at the end of its line (flying, head 1.44 m from it)
+  ok   Gideon transition: back with him, charged whenever it shows in his hand (hand, in hand true)
+  ok   Gideon transition: the holy aura is round him (motes, 6 shafts, ground halo, a lamp that leaves him out)
+  ok   Gideon transition: a cracked glow round his halo behind his head
+  ok   Gideon transition: 6 soft gold columns fall from above round him and follow him (0.00 m off his feet after a move), the one over him dimmed
+  ok   Gideon transition: dense rising motes (140), a strong warm floor halo (alpha 0.80, r 2.4 m, lamp 2.2 leaving him out)
+  ok   Gideon transition: arcs crackle round him now and then (5)
+  ok   Gideon transition: still nothing glows on him or the hero in the fight
+  ok   Gideon transition: the room's light is back (0.75 of 0.75)
+gideon hoh loco
+  ok   HoH loco: his test def loads
+  ok   HoH loco: idle 3.6 s, walk 1.1 s, run 0.683 s loop, imported at 60 fps, each ending on its first pose ([])
+  ok   HoH loco: the arms swing (upper-arm arc vs the chest: walk >= 10 deg, run >= 18 and wider than the walk: { "walk.l": 28.9, "walk.r": 39.0, "run.l": 42.1, "run.r": 55.3 })
+  ok   HoH loco: his body says how fast his walk and run cover ground ({ "walk": 1.25, "run": 3.4 })
+  ok   HoH loco: chasing at 5.83 m/s he runs at x1.02, his feet covering 5.83 m/s
+  ok   HoH loco: circling at 2.63 m/s he walks at x1.25, his feet covering 2.63 m/s
+  ok   HoH loco: the staged walk plays at x0.76 for 1.60 m/s
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 1
