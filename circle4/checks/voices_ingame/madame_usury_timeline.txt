@@ -1,0 +1,34 @@
+Madame Usury (4-4), floor 21, seed 7: her own voice (stand-in body, no clip efforts yet). Struck while she offers the Loan: refused
+
+flags: --path --fixed-fps --resolution -- --scenario=guardian_fight --mob=madame_usury --floor=21 --seed=7 --zoom=8 --hide_hero=all --no_loot --full_volume --bar=1 --moves=hit,idle,interest_bolts,idle,foreclose,idle,ledger_swipe,hit --chase=1 --circle=0.5 --idle_s=5 --after=9
+
+MOVES (game time, from the fight log)
+    1.52  hit
+    3.13  idle
+    8.75  interest_bolts
+   10.15  idle
+   15.77  foreclose
+   21.78  idle
+   27.40  ledger_swipe
+   28.48  hit
+   31.10  death
+
+HEARD IN THE TAKE'S AUDIO (matched-filter search for each recorded file;
+score 0-1: a voice line 0.7-1.0; an effort under foley 0.3-0.5; under 0.3 a guess)
+    0.31  0.94  voice_madame_usury_bark.mp3
+    1.08  0.39  vox_madame_usury_breath_2.wav
+    4.50  0.46  vox_madame_usury_grunt_3.wav
+    6.16  0.98  voice_madame_usury_shout_loan_offer_0.mp3
+    6.28  0.41  vox_madame_usury_breath_2.wav
+    8.45  0.34  vox_madame_usury_grunt_3.wav
+    8.97  0.83  voice_madame_usury_shout_loan_refused_0.mp3
+    9.41  0.30  vox_madame_usury_hurt_2.wav
+   15.47  0.37  vox_madame_usury_grunt_3.wav
+   27.70  0.89  voice_madame_usury_shout_ledger_swipe_0.mp3
+   27.72  0.41  vox_madame_usury_breath_2.wav
+   29.63  0.36  vox_madame_usury_grunt_3.wav
+   31.41  0.89  voice_madame_usury_shout_death_0.mp3
+   31.98  0.51  vox_madame_usury_breath_1.wav
+   33.85  0.48  vox_madame_usury_breath_1.wav
+   35.72  0.41  voice_madame_usury_shout_loan_offer_0.mp3
+   35.82  0.66  vox_madame_usury_breath_2.wav

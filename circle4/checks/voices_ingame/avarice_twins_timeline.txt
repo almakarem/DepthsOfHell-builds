@@ -1,0 +1,33 @@
+Avarice Twins (4-2: the Miser, the Waster), floor 19, seed 7: their own voices
+
+flags: --path --fixed-fps --resolution -- --scenario=guardian_fight --mob=avarice_twins --floor=19 --seed=7 --zoom=8 --hide_hero=all --no_loot --full_volume --bar=1 --moves=twin_hook,w:gold_hurl,idle,down:w,idle,idle,hit,twin_rake,idle,down:w --pair=1 --revive=5.5 --chase=4 --circle=3 --idle_s=2.5 --after=8
+
+MOVES (game time, from the fight log)
+    7.27  twin_hook
+    9.22  gold_hurl
+   10.62  idle
+   13.13  down:w
+   15.65  idle
+   18.17  idle
+   20.68  hit
+   22.90  twin_rake
+   23.78  idle
+   26.30  down:w
+   29.82  death
+
+HEARD IN THE TAKE'S AUDIO (matched-filter search for each recorded file;
+score 0-1: a voice line 0.7-1.0; an effort under foley 0.3-0.5; under 0.3 a guess)
+    0.31  0.79  voice_avarice_twins_bark.mp3
+    8.74  0.55  vox_avarice_twins_hook_1.wav
+    9.53  0.70  voice_avarice_waster_shout_gold_hurl_0.mp3
+   13.44  0.62  voice_avarice_waster_shout_down_0.mp3
+   13.59  0.41  vox_avarice_waster_death_1.wav
+   14.30  0.44  vox_avarice_twins_roar_2.wav
+   16.32  0.94  voice_avarice_twins_shout_enrage_1.mp3
+   18.96  0.96  voice_avarice_waster_shout_revive_0.mp3
+   21.04  0.36  vox_avarice_twins_hurt_1.wav
+   26.61  0.80  voice_avarice_waster_shout_down_0.mp3
+   26.76  0.52  vox_avarice_waster_death_2.wav
+   30.13  0.82  voice_avarice_twins_shout_death_0.mp3
+   30.30  0.33  vox_avarice_twins_death_2.wav
+   33.59  1.00  voice_avarice_waster_shout_death_0.mp3

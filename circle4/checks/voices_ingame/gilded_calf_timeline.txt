@@ -1,0 +1,30 @@
+Golden Calf (4-3), floor 20, seed 7: his own beast sounds (no words)
+
+flags: --path --fixed-fps --resolution -- --scenario=guardian_fight --mob=gilded_calf --floor=20 --seed=7 --zoom=8 --hide_hero=all --no_loot --full_volume --bar=1 --moves=calf_gore,gilded_stomp,idol_charge,worship,hp=0.45,idol_rampage,hit --chase=3 --circle=2 --after=5
+
+MOVES (game time, from the fight log)
+    5.63  calf_gore
+    7.53  gilded_stomp
+    9.93  idol_charge
+   11.67  worship
+   17.68  hp=0.45
+   21.50  idol_rampage
+   22.98  hit
+   25.60  death
+
+HEARD IN THE TAKE'S AUDIO (matched-filter search for each recorded file;
+score 0-1: a voice line 0.7-1.0; an effort under foley 0.3-0.5; under 0.3 a guess)
+    0.76  0.36  vox_gilded_calf_roar_1.wav
+    1.52  0.43  vox_gilded_calf_stun_2.wav
+   11.46  0.40  vox_gilded_calf_stun_1.wav
+   12.35  0.55  vox_gilded_calf_roar_2.wav
+   13.53  0.64  vox_gilded_calf_stun_2.wav
+   14.84  0.47  vox_gilded_calf_pain_1.wav
+   15.53  0.43  vox_gilded_calf_charge_huff_3.wav
+   16.23  0.35  vox_gilded_calf_launch_1.wav
+   17.17  0.32  vox_gilded_calf_charge_huff_4.wav
+   18.01  0.73  vox_gilded_calf_roar_phase.wav
+   19.28  0.43  vox_gilded_calf_stun_2.wav
+   19.92  0.32  vox_gilded_calf_charge_huff_3.wav
+   24.17  0.57  vox_gilded_calf_huff_1.wav
+   26.03  0.47  vox_gilded_calf_death_2.wav

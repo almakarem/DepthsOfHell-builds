@@ -1,0 +1,28 @@
+Gilt Knight (4-5), floor 22, seed 7: his own voice (stand-in body, no clip efforts yet). He opens with his remembered-death taunt in place of his bark (this PC's profile has deaths to him)
+
+flags: --path --fixed-fps --resolution -- --scenario=guardian_fight --mob=gilt_knight --floor=22 --seed=7 --zoom=8 --hide_hero=all --no_loot --full_volume --bar=1 --moves=ol_crystals=3000,hit,idle,mace_combo,shield_bash,melt_down,hit --chase=3 --circle=2 --idle_s=2.5 --after=5
+
+MOVES (game time, from the fight log)
+    4.30  ol_crystals=3000
+    4.30  hit
+    5.92  idle
+    9.03  mace_combo
+   12.12  shield_bash
+   14.02  melt_down
+   16.40  hit
+   19.02  death
+
+HEARD IN THE TAKE'S AUDIO (matched-filter search for each recorded file;
+score 0-1: a voice line 0.7-1.0; an effort under foley 0.3-0.5; under 0.3 a guess)
+    0.31  0.96  voice_death_gilt_knight_back.mp3
+    1.56  0.39  vox_gilt_knight_grunt_2.wav
+    3.31  0.32  vox_gilt_knight_grunt_2.wav
+    4.39  0.34  vox_gilt_knight_grunt_2.wav
+    5.07  0.31  vox_gilt_knight_heavy_2.wav
+    5.60  0.94  voice_gilt_knight_shout_weight_of_gold_1.mp3
+    9.34  0.82  voice_gilt_knight_shout_mace_combo_0.mp3
+   17.58  0.32  vox_gilt_knight_grunt_2.wav
+   18.64  0.34  vox_gilt_knight_grunt_2.wav
+   19.32  0.93  voice_gilt_knight_shout_death_0.mp3
+   19.50  0.47  vox_gilt_knight_last_breath.wav
+   21.00  0.43  vox_gilt_knight_breath_2.wav

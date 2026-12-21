@@ -1,0 +1,21 @@
+Tallyman (4-1), floor 18, seed 7: his own voice
+
+flags: --path --fixed-fps --resolution -- --scenario=guardian_fight --mob=tallyman --floor=18 --seed=7 --zoom=8 --hide_hero=all --no_loot --full_volume --bar=1 --moves=tally_sweep,audit_stamp,settle_up,hit --chase=3 --circle=3 --after=5
+
+MOVES (game time, from the fight log)
+    6.63  tally_sweep
+    8.83  audit_stamp
+   11.33  settle_up
+   13.93  hit
+   16.55  death
+
+HEARD IN THE TAKE'S AUDIO (matched-filter search for each recorded file;
+score 0-1: a voice line 0.7-1.0; an effort under foley 0.3-0.5; under 0.3 a guess)
+    0.31  0.90  voice_tallyman_bark.mp3
+    0.98  0.26  vox_tallyman_grunt_1.wav
+    6.94  0.78  voice_tallyman_shout_tally_sweep_0.mp3
+    9.14  0.96  voice_tallyman_shout_audit_stamp_0.mp3
+   11.56  0.28  vox_tallyman_heavy_3.wav
+   11.64  0.70  voice_tallyman_shout_settle_up_2.mp3
+   16.86  0.85  voice_tallyman_shout_death_0.mp3
+   17.09  0.38  vox_tallyman_death_1.wav
