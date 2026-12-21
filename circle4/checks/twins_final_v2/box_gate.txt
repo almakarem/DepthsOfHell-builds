@@ -1,0 +1,58 @@
+# Miser box gate (Blender, every frame of every clip; m3 = the installed clips)
+# before (round 1 clips; measured with the first version of this gate, its end rule then compared to the idle hold, not the clip start: compare the low/tipped spans)
+BOXEND death    145 fr | last15: centre off idle max 1.017 m, tilt max 97 deg, lowest 0.00 m | ok
+BOXCARRY death    centre min 0.18 m (f29), lowest 0.00 m, tilt max 97 (f61) | 130 frames low/tipped [[15, 144]]
+BOXEND hit       31 fr | last15: centre off idle max 0.222 m, tilt max 25 deg, lowest 0.82 m | FAIL
+BOXCARRY hit      centre min 1.14 m (f7), lowest 0.81 m, tilt max 23 (f16) | 0 frames low/tipped []
+BOXEND hoard    301 fr | last15: centre off idle max 1.109 m, tilt max 105 deg, lowest 1.93 m | FAIL
+BOXCARRY hoard    centre min 1.06 m (f18), lowest 0.71 m, tilt max 107 (f240) | 292 frames low/tipped [[9, 300]]
+BOXEND hook     109 fr | last15: centre off idle max 0.115 m, tilt max 27 deg, lowest 0.87 m | FAIL
+BOXCARRY hook     centre min 1.09 m (f43), lowest 0.73 m, tilt max 50 (f49) | 10 frames low/tipped [[42, 46], [68, 72]]
+BOXEND hurl     115 fr | last15: centre off idle max 0.098 m, tilt max 12 deg, lowest 0.84 m | ok
+BOXCARRY hurl     centre min 1.05 m (f18), lowest 0.69 m, tilt max 73 (f38) | 59 frames low/tipped [[9, 40], [47, 73]]
+BOXEND idle     192 fr | last15: centre off idle max 0.025 m, tilt max 4 deg, lowest 0.83 m | ok
+BOXCARRY idle     centre min 1.17 m (f163), lowest 0.82 m, tilt max 20 (f42) | 0 frames low/tipped []
+BOXEND rake      91 fr | last15: centre off idle max 0.035 m, tilt max 17 deg, lowest 0.81 m | ok
+BOXCARRY rake     centre min 1.15 m (f73), lowest 0.80 m, tilt max 62 (f48) | 11 frames low/tipped [[43, 53]]
+BOXEND roar     133 fr | last15: centre off idle max 0.024 m, tilt max 13 deg, lowest 0.82 m | ok
+BOXCARRY roar     centre min 1.17 m (f126), lowest 0.82 m, tilt max 51 (f93) | 0 frames low/tipped []
+BOXEND run       48 fr | last15: centre off idle max 0.062 m, tilt max 2 deg, lowest 1.01 m | ok
+BOXCARRY run      centre min 1.26 m (f0), lowest 1.00 m, tilt max 24 (f16) | 0 frames low/tipped []
+BOXEND slam     127 fr | last15: centre off idle max 0.048 m, tilt max 9 deg, lowest 0.80 m | ok
+BOXCARRY slam     centre min 1.00 m (f55), lowest 0.65 m, tilt max 135 (f37) | 85 frames low/tipped [[15, 47], [51, 102]]
+BOXEND spill    145 fr | last15: centre off idle max 0.013 m, tilt max 11 deg, lowest 0.84 m | ok
+BOXCARRY spill    centre min 1.18 m (f144), lowest 0.84 m, tilt max 81 (f46) | 22 frames low/tipped [[31, 52]]
+BOXEND tug       96 fr | last15: centre off idle max 0.078 m, tilt max 10 deg, lowest 1.08 m | ok
+BOXCARRY tug      centre min 1.32 m (f76), lowest 1.07 m, tilt max 49 (f27) | 0 frames low/tipped []
+BOXEND walk      78 fr | last15: centre off idle max 0.026 m, tilt max 2 deg, lowest 0.78 m | ok
+BOXCARRY walk     centre min 1.13 m (f77), lowest 0.78 m, tilt max 9 (f72) | 0 frames low/tipped []
+
+# after (round 2, m3; LOW_OK slam:45-72 = the strike):
+KNEE 0.690 m
+BOXREF idle centre 1.227 m, lowest 0.906, turn off its first frame 6.4 deg; knee 0.75 m
+BOXEND death    145 fr | last15: centre below its start max 1.017 m, tilt max 97 deg, lowest 0.00 m | ok
+BOXCARRY death    centre min 0.18 m (f29), lowest 0.00 m, tilt max 97 (f61) | 130 frames low/tipped [[15, 144]]
+BOXEND hit       31 fr | last15: centre below its start max 0.027 m, tilt max 24 deg, lowest 0.81 m | ok
+BOXCARRY hit      centre min 1.14 m (f7), lowest 0.81 m, tilt max 29 (f14) | 0 frames low/tipped []
+BOXEND hoard    301 fr | last15: centre below its start max -0.817 m, tilt max 56 deg, lowest 1.71 m | FAIL
+BOXCARRY hoard    centre min 1.19 m (f0), lowest 0.86 m, tilt max 57 (f74) | 0 frames low/tipped []
+BOXEND hook     109 fr | last15: centre below its start max -0.008 m, tilt max 27 deg, lowest 0.87 m | ok
+BOXCARRY hook     centre min 1.14 m (f71), lowest 0.78 m, tilt max 33 (f50) | 0 frames low/tipped []
+BOXEND hurl     115 fr | last15: centre below its start max 0.018 m, tilt max 2 deg, lowest 0.83 m | ok
+BOXCARRY hurl     centre min 1.11 m (f17), lowest 0.77 m, tilt max 68 (f52) | 0 frames low/tipped []
+BOXEND idle     192 fr | last15: centre below its start max 0.025 m, tilt max 4 deg, lowest 0.83 m | ok
+BOXCARRY idle     centre min 1.17 m (f163), lowest 0.82 m, tilt max 20 (f42) | 0 frames low/tipped []
+BOXEND rake      91 fr | last15: centre below its start max 0.035 m, tilt max 17 deg, lowest 0.81 m | ok
+BOXCARRY rake     centre min 1.15 m (f72), lowest 0.80 m, tilt max 50 (f47) | 0 frames low/tipped []
+BOXEND roar     133 fr | last15: centre below its start max 0.024 m, tilt max 13 deg, lowest 0.82 m | ok
+BOXCARRY roar     centre min 1.17 m (f126), lowest 0.82 m, tilt max 51 (f93) | 0 frames low/tipped []
+BOXEND run       48 fr | last15: centre below its start max -0.010 m, tilt max 2 deg, lowest 1.01 m | ok
+BOXCARRY run      centre min 1.26 m (f0), lowest 1.00 m, tilt max 24 (f16) | 0 frames low/tipped []
+BOXEND slam     127 fr | last15: centre below its start max 0.012 m, tilt max 3 deg, lowest 0.84 m | ok
+BOXCARRY slam     centre min 1.00 m (f55), lowest 0.65 m, tilt max 135 (f37) | 0 frames low/tipped []
+BOXEND spill    145 fr | last15: centre below its start max 0.013 m, tilt max 11 deg, lowest 0.84 m | ok
+BOXCARRY spill    centre min 1.18 m (f144), lowest 0.84 m, tilt max 81 (f46) | 0 frames low/tipped []
+BOXEND tug       96 fr | last15: centre below its start max 0.078 m, tilt max 10 deg, lowest 1.08 m | ok
+BOXCARRY tug      centre min 1.32 m (f76), lowest 1.07 m, tilt max 49 (f27) | 0 frames low/tipped []
+BOXEND walk      78 fr | last15: centre below its start max 0.001 m, tilt max 2 deg, lowest 0.78 m | ok
+BOXCARRY walk     centre min 1.13 m (f77), lowest 0.78 m, tilt max 9 (f72) | 0 frames low/tipped []
