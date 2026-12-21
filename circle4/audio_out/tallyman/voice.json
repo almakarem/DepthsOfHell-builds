@@ -1,31 +1,13 @@
 {
  "id": "tallyman",
- "voice_id": "j3N8hQtC1m0M4N48pRxO",
+ "voice_id": "7MJdWDLiuzwKtCfqpcHt",
  "name": "DoH Tallyman",
- "description": "A gaunt, stooped clerk in his late fifties: thin, dry and reedy, a little nasal, with crisp consonants and the odd ink-stained lisp on the \"s\". Educated, old-fashioned English clerk's diction, flat and precise. He speaks at an even, metronomic pace, as if reading entries into a ledger. He never shouts until the bill comes due. Cold, polite and pedantic, and he is counting you the whole time.",
+ "description": "A cold, precise English accountant in his fifties with a calm, smooth, low baritone voice. Quiet menace, measured and unhurried, every word clipped and exact, like a judge reading a sentence. Clear diction, not nasal.",
  "voice_fx": {
   "pitch": 1.0,
   "formant": "preserved",
   "chain": ""
  },
- "previews": [
-  {
-   "i": 0,
-   "generated_voice_id": "awVWXx1n7uJl9JmA1r5J",
-   "f0": 156.7
-  },
-  {
-   "i": 1,
-   "generated_voice_id": "j3N8hQtC1m0M4N48pRxO",
-   "f0": 140.9
-  },
-  {
-   "i": 2,
-   "generated_voice_id": "fq3TLy0LSkIxGKjs8szv",
-   "f0": 182.2
-  }
- ],
- "picked_preview": 1,
- "f0_target": 125,
- "pick_rule": "preview whose median pitch is closest to f0_target; others kept in raw/previews/"
+ "picked": "option A, chosen by AMSA 2026-12-21 (calm cold baritone)",
+ "replaces": "j3N8hQtC1m0M4N48pRxO"
 }
