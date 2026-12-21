@@ -1,0 +1,38 @@
+Tallyman: abacus frame over his head at the game camera (pitch 38), every 60 fps frame, camera yaw every 15 deg about him
+(yaw 0 = in front of him, -90 = at his right side, 180 = behind). Cell: worst share of head vertices hidden / frames over 2%.
+Bake k14 (before round D) vs k15 (round D). The gate rule for idle, walk and run: 0 frames over 2% at every yaw.
+
+idle    k14  frames over 2% at any yaw: 192 of 192 | -75.0:0.71/192 -60.0:0.71/192
+idle    k15  frames over 2% at any yaw:   0 of 192 | 
+
+walk    k14  frames over 2% at any yaw:  78 of  78 | -75.0:0.52/78 -60.0:0.99/78
+walk    k15  frames over 2% at any yaw:   0 of  78 | 
+
+run     k14  frames over 2% at any yaw:  48 of  48 | -75.0:0.41/48 -60.0:0.98/48 -45.0:0.01/0
+run     k15  frames over 2% at any yaw:   0 of  48 | 
+
+hit     k14  frames over 2% at any yaw:  16 of  28 | -105.0:0.43/5 -90.0:0.89/12 -75.0:0.94/10 -60.0:0.53/5
+hit     k15  frames over 2% at any yaw:  11 of  28 | -120.0:0.59/9 -105.0:0.94/11 -90.0:0.62/9 -75.0:0.08/3
+
+roar    k14  frames over 2% at any yaw:  86 of 133 | -105.0:0.73/17 -90.0:0.96/36 -75.0:0.96/58 -60.0:0.67/45
+roar    k15  frames over 2% at any yaw:   6 of 133 | -150.0:0.09/6 -75.0:0.01/0
+
+sweep   k14  frames over 2% at any yaw:  25 of 115 | -105.0:0.21/1 -90.0:0.51/8 -75.0:0.94/20 -60.0:0.58/11
+sweep   k15  frames over 2% at any yaw:  21 of 115 | -105.0:0.76/6 -90.0:0.70/6 -75.0:0.79/14 -60.0:0.41/8
+
+beads   k14  frames over 2% at any yaw:  35 of 103 | -120.0:0.70/11 -105.0:0.99/12 -90.0:0.98/15 -75.0:0.98/19 -60.0:0.53/10
+beads   k15  frames over 2% at any yaw:  26 of 103 | -150.0:0.02/1 -135.0:0.97/14 -120.0:0.78/14 -105.0:0.20/9 -90.0:0.03/2 -75.0:0.77/7 -60.0:0.38/7
+
+ink     k14  frames over 2% at any yaw: 127 of 127 | -90.0:0.40/34 -75.0:0.94/127 -60.0:0.88/108
+ink     k15  frames over 2% at any yaw:   0 of 127 | -45.0:0.01/0
+
+stamp   k14  frames over 2% at any yaw:  51 of 157 | -90.0:0.66/19 -75.0:0.95/46 -60.0:0.66/18 -45.0:0.01/0
+stamp   k15  frames over 2% at any yaw:  41 of 157 | -105.0:0.01/0 -90.0:0.82/19 -75.0:0.76/38 -60.0:0.52/12 -45.0:0.01/0
+
+settle  k14  frames over 2% at any yaw: 165 of 199 | -165.0:0.28/24 -150.0:0.99/41 -135.0:0.82/30 -120.0:0.80/20 -105.0:0.91/45 -90.0:0.99/96 -75.0:0.87/42 -60.0:0.60/26
+settle  k15  frames over 2% at any yaw: 141 of 199 | -165.0:0.39/40 -150.0:0.99/53 -135.0:0.82/41 -120.0:0.80/9 -105.0:0.91/38 -90.0:0.99/78 -75.0:0.75/21 -60.0:0.44/8
+
+death   k14  frames over 2% at any yaw:  18 of 145 | -90.0:0.26/5 -75.0:1.00/17 -60.0:0.52/10
+death   k15  frames over 2% at any yaw:  14 of 145 | -120.0:0.81/10 -105.0:1.00/11 -90.0:0.93/12 -75.0:0.75/3 -60.0:0.01/0
+
+Only the yaws with any cover are listed; every other yaw is 0.00/0.
