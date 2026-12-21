@@ -1,0 +1,22 @@
+CLEAR gideon_hoh_catch hammer>halo 0.821 m @f50 hammer>head 0.609 m @f63 hammer>shield 0.665 m @f25 shield>halo 0.838 m @f12 shield>head 0.464 m @f13
+CLEAR gideon_hoh_combo hammer>halo 0.469 m @f85 hammer>head 0.166 m @f85 hammer>shield 0.593 m @f100 shield>halo 0.728 m @f123 shield>head 0.499 m @f90
+CLEAR gideon_hoh_death hammer>halo 0.377 m @f72 hammer>head 0.600 m @f125 hammer>shield 0.730 m @f0 shield>halo 0.509 m @f69 shield>head 0.509 m @f12
+CLEAR gideon_hoh_empty hammer>halo 1.222 m @f20 hammer>head 0.943 m @f125 hammer>shield 1.001 m @f120 shield>halo 1.224 m @f108 shield>head 0.943 m @f40
+CLEAR gideon_hoh_groundstorm hammer>halo 0.621 m @f48 hammer>head 0.171 m @f48 hammer>shield 0.003 m @f42 shield>halo 0.579 m @f150 shield>head 0.214 m @f48
+CLEAR gideon_hoh_heaven shield>halo 0.503 m @f146 shield>head 0.106 m @f144 sword>halo 0.433 m @f138 sword>head 0.123 m @f38
+CLEAR gideon_hoh_hit hammer>halo 0.857 m @f10 hammer>head 0.623 m @f0 hammer>shield 0.730 m @f0 shield>halo 0.798 m @f10 shield>head 0.529 m @f0
+CLEAR gideon_hoh_idle hammer>halo 0.154 m @f41 hammer>head 0.174 m @f171 hammer>shield 0.616 m @f87 shield>halo 0.970 m @f149 shield>head 0.572 m @f69
+CLEAR gideon_hoh_javelin shield>halo 0.722 m @f88 shield>head 0.467 m @f89 spear>halo 0.236 m @f47 spear>head 0.307 m @f48
+CLEAR gideon_hoh_lunge shield>halo 0.739 m @f65 shield>head 0.461 m @f35 spear>halo 0.725 m @f38 spear>head 0.547 m @f45
+CLEAR gideon_hoh_parry hammer>halo 0.988 m @f35 hammer>head 0.642 m @f35 hammer>shield 0.489 m @f20 shield>halo 0.864 m @f53 shield>head 0.438 m @f53
+CLEAR gideon_hoh_prayer hammer>halo 0.866 m @f45 hammer>head 0.413 m @f45 hammer>shield 0.107 m @f45 shield>halo 0.868 m @f45 shield>head 0.415 m @f45
+CLEAR gideon_hoh_rain hammer>halo 0.529 m @f40 hammer>head 0.364 m @f37 hammer>shield 0.524 m @f25 shield>halo 0.447 m @f42 shield>head 0.268 m @f40
+CLEAR gideon_hoh_rapture hammer>halo 0.499 m @f45 hammer>head 0.285 m @f45 hammer>shield 0.730 m @f240 shield>halo 0.757 m @f207 shield>head 0.483 m @f227
+CLEAR gideon_hoh_run hammer>halo 0.106 m @f26 hammer>head 0.219 m @f32 hammer>shield 0.597 m @f5 shield>halo 0.638 m @f0 shield>head 0.304 m @f0
+CLEAR gideon_hoh_shieldthrow hammer>halo 0.590 m @f83 hammer>head 0.159 m @f83 hammer>shield 0.266 m @f98 shield>halo 0.345 m @f32 shield>head 0.252 m @f40
+CLEAR gideon_hoh_stagger hammer>halo 0.710 m @f45 hammer>head 0.447 m @f43 hammer>shield 0.682 m @f43 shield>halo 0.693 m @f52 shield>head 0.437 m @f43
+CLEAR gideon_hoh_swordcombo shield>halo 0.664 m @f118 shield>head 0.415 m @f105 sword>halo 0.491 m @f82 sword>head 0.167 m @f82
+CLEAR gideon_hoh_throw hammer>halo 0.297 m @f50 hammer>head 0.298 m @f38 hammer>shield 0.478 m @f70 shield>halo 0.716 m @f93 shield>head 0.465 m @f95
+CLEAR gideon_hoh_thunderstep hammer>halo 0.498 m @f37 hammer>head 0.286 m @f15 hammer>shield 0.497 m @f37 shield>halo 0.701 m @f37 shield>head 0.327 m @f37
+CLEAR gideon_hoh_walk hammer>halo 0.091 m @f48 hammer>head 0.206 m @f55 hammer>shield 0.598 m @f60 shield>halo 0.765 m @f2 shield>head 0.400 m @f2
+CLEAR_MIN 0.091 m (rule >= 0.08)
