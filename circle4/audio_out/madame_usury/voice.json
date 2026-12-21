@@ -1,0 +1,31 @@
+{
+ "id": "madame_usury",
+ "voice_id": "sIm4iPIYUuTgP0v8jOzZ",
+ "name": "DoH Madame Usury",
+ "description": "An elegant woman in her early fifties: a low, velvety alto, smooth and a little smoky, with a cold edge under the warmth. Refined old-money English and immaculate diction, and she says \"darling\" like a signature. She is slow, purring and amused, never in a hurry, because time is what she charges for. Polite, patient and quite merciless.",
+ "voice_fx": {
+  "pitch": 1.0,
+  "formant": "preserved",
+  "chain": ""
+ },
+ "previews": [
+  {
+   "i": 0,
+   "generated_voice_id": "pXfWaqgSmkrnRcsAOgxU",
+   "f0": 146.5
+  },
+  {
+   "i": 1,
+   "generated_voice_id": "sIm4iPIYUuTgP0v8jOzZ",
+   "f0": 154.2
+  },
+  {
+   "i": 2,
+   "generated_voice_id": "gjoHMVdaFKmzhZKKOUqe",
+   "f0": 144.1
+  }
+ ],
+ "picked_preview": 1,
+ "f0_target": 175,
+ "pick_rule": "preview whose median pitch is closest to f0_target; others kept in raw/previews/"
+}

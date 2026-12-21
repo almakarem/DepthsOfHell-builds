@@ -1,0 +1,32 @@
+{
+ "id": "avarice_waster",
+ "voice_id": "D3FErS5pe4daksdYDSpu",
+ "name": "DoH Waster",
+ "description": "Deep, booming, chesty low baritone voice, big and resonant, low pitch. A huge, flushed man in his fifties, the Miser's twin: a loud, fruity, wet baritone that cracks up into giddy giggles, short of breath under his own weight. Bawdy, swaggering tavern English. He talks fast and generously, half-laughing, like a drunk lord throwing coins to a crowd. Reckless, jolly and cruel without noticing, and he wheezes between phrases.",
+ "voice_fx": {
+  "pitch": 0.8,
+  "formant": "preserved",
+  "chain": ""
+ },
+ "previews": [
+  {
+   "i": 0,
+   "generated_voice_id": "WsVdkURtusZb9kHQNEmV",
+   "f0": 277.4
+  },
+  {
+   "i": 1,
+   "generated_voice_id": "PA0vbjSM7vHgIuuYQIb8",
+   "f0": 205.1
+  },
+  {
+   "i": 2,
+   "generated_voice_id": "SwMwdyv613br3TPEqSQp",
+   "f0": 218.9
+  }
+ ],
+ "picked_preview": "redo1_preview_1",
+ "f0_target": 100,
+ "pick_rule": "first design came out too high (190-300 Hz lines); redesigned with 'deep booming baritone' and took the lowest preview. Still high after redesign (lines ~220-290 Hz), so voice_fx pitch 0.8 with formant preserved puts him below the Miser.",
+ "replaced_voice_id": "PA0vbjSM7vHgIuuYQIb8"
+}

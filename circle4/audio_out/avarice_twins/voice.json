@@ -1,0 +1,31 @@
+{
+ "id": "avarice_twins",
+ "voice_id": "ecOLrS7PYyQ5g4KbrbXE",
+ "name": "DoH Miser",
+ "description": "A starved, hunched old man of about seventy: a thin, wheezy, high rasp with hissing sibilants and a wet click in the throat. Gutter-English vowels, mean and grasping. He mutters fast, rises to a shrill squeal when anything he owns is touched, and clutches each word like a coin. Suspicious, possessive and whining. He sounds like the same blood as his brother, but starved where his brother is fat.",
+ "voice_fx": {
+  "pitch": 1.0,
+  "formant": "preserved",
+  "chain": ""
+ },
+ "previews": [
+  {
+   "i": 0,
+   "generated_voice_id": "btMXuE9KuQdbbYKbfnmh",
+   "f0": 234.6
+  },
+  {
+   "i": 1,
+   "generated_voice_id": "NAjYqnYKppDN8HQG4Gp0",
+   "f0": 242.3
+  },
+  {
+   "i": 2,
+   "generated_voice_id": "ecOLrS7PYyQ5g4KbrbXE",
+   "f0": 156.4
+  }
+ ],
+ "picked_preview": 2,
+ "f0_target": 150,
+ "pick_rule": "preview whose median pitch is closest to f0_target; others kept in raw/previews/"
+}

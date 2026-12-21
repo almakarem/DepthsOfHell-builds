@@ -1,0 +1,31 @@
+{
+ "id": "gilt_knight",
+ "voice_id": "GCbQHMNzfZq89C7hmKQf",
+ "name": "DoH Gilt Knight",
+ "description": "A huge knight of about fifty: a deep, resonant bass-baritone, heard from inside a closed great helm. Formal, courtly English with the cadence of a sworn paladin. He speaks slowly and with great weight, each phrase set down like a stack of coin. Courteous, solemn and pitiless. He believes he does you a kindness by taking your gold, and your life with it.",
+ "voice_fx": {
+  "pitch": 1.0,
+  "formant": "preserved",
+  "chain": "aecho=0.9:0.9:8|14:0.45|0.3"
+ },
+ "previews": [
+  {
+   "i": 0,
+   "generated_voice_id": "1ioQd2kpQK7UUvKOfO2U",
+   "f0": 94.7
+  },
+  {
+   "i": 1,
+   "generated_voice_id": "GCbQHMNzfZq89C7hmKQf",
+   "f0": 85.3
+  },
+  {
+   "i": 2,
+   "generated_voice_id": "gfCTz5SJYIsL6Py5BcQO",
+   "f0": 84.2
+  }
+ ],
+ "picked_preview": 1,
+ "f0_target": 85,
+ "pick_rule": "preview whose median pitch is closest to f0_target; others kept in raw/previews/"
+}
