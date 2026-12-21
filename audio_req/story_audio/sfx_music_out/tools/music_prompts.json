@@ -1,0 +1,55 @@
+{
+ "_comment": "Music loops for the work built after Circle 3 (2026-12-16). tools/gen_music.py makes each with the ElevenLabs music API (45 s; the endings piece 60 s, not a loop); the PC then makes the seamless crossfade loops like the November tracks (assets/audio/music_<id>.ogg, Vorbis q6, 1.5 s crossfade, -18 dBFS RMS).",
+ "tracks": [
+  {
+   "id": "music_circle_4",
+   "seconds": 45,
+   "prompt": "Dark fantasy dungeon exploration music, 80 BPM, D minor. Low cello ostinato, muted brass, gold coins clinking used as rhythm, a distant counting-house bell, glinting harpsichord. Opulent but rotten, cold gold, quiet tension. Instrumental, no vocals, steady level, built to loop seamlessly."
+  },
+  {
+   "id": "music_olivier_1",
+   "seconds": 45,
+   "prompt": "Dark fantasy boss battle, 100 BPM, C minor. A measured march: staccato strings ticking like a ledger, harpsichord, a low humming male choir, brass stabs on the downbeat. Formal, cold, menacing. Instrumental, no lyrics, steady intensity, built to loop seamlessly."
+  },
+  {
+   "id": "music_olivier_2",
+   "seconds": 45,
+   "prompt": "Dark fantasy boss battle, 112 BPM, C minor, the same ledger march theme heavier: full brass, timpani, coin-shaker percussion, choir chanting Latin syllables, rising string runs. Pressure building. Instrumental, built to loop seamlessly."
+  },
+  {
+   "id": "music_olivier_3",
+   "seconds": 45,
+   "prompt": "Dark orchestral battle music, 124 BPM, C minor. Frantic strings, distorted low brass, a detuned harpsichord, metallic percussion hits, an urgent shouting choir. Chaotic, collapsing, desperate. Instrumental, relentless, built to loop seamlessly."
+  },
+  {
+   "id": "music_gideon_1",
+   "seconds": 45,
+   "prompt": "Epic holy knight duel, 104 BPM, D major turning to D minor. Solemn male choir, church organ, war drums, trumpets. Noble and sorrowful: the enemy is a righteous man. Instrumental with wordless choir, built to loop seamlessly."
+  },
+  {
+   "id": "music_gideon_hoh_1",
+   "seconds": 45,
+   "prompt": "Overwhelming divine battle, 120 BPM. Rolling thunder, a huge wordless choir, cathedral organ, pounding taiko and timpani, soaring brass, an electric shimmer. Terrifying holy power. Instrumental, built to loop seamlessly."
+  },
+  {
+   "id": "music_whole_knight_1",
+   "seconds": 45,
+   "prompt": "Tragic twilight duel, 110 BPM. Half the ensemble holy (choir, organ, bells) and half infernal (growling low strings, distorted drums), trading phrases and then merging. Grand and mournful. Instrumental with wordless choir, built to loop seamlessly."
+  },
+  {
+   "id": "music_talitha",
+   "seconds": 45,
+   "prompt": "Fragile, tense ambient music, 70 BPM. A slow music box melody, a soft heartbeat-like kick, thin high strings, a faint distant wordless choir, an occasional low rumble. Someone small and alone in a dark place. Instrumental, quiet, built to loop seamlessly."
+  },
+  {
+   "id": "music_memory",
+   "seconds": 45,
+   "prompt": "Warm, wistful memory music, 72 BPM, A major. Solo piano, soft strings, a little fingerpicked acoustic guitar, faint tape hiss. Home, love and regret. Instrumental, gentle, built to loop seamlessly."
+  },
+  {
+   "id": "music_endings",
+   "seconds": 60,
+   "prompt": "Slow bittersweet cinematic finale, 64 BPM. Starts with solo piano, strings rise to a full but quiet orchestra, then fade to piano again. Works for both sad and hopeful endings. Instrumental, a complete piece with a soft ending."
+  }
+ ]
+}
