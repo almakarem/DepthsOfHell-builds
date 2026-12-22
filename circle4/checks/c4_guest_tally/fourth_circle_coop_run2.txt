@@ -1,0 +1,28 @@
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   the party goes down to 4-2 together
+  ok   Bob's hero stands on the host's floor (Bob = peer 1847393529; seats ["Hostia=1", "Bob=1847393529", "-"]; heroes here [1847393529])
+  ok   the party's tally is the host's save's, not what was left in memory (Humanity 0, Blood 0)
+  ok   a change on the host reaches Bob (host Humanity 3, Blood 0; last: +3 humanity (test_host_mercy); Bob Humanity 3, Blood 0; last: +3 humanity (test_host_mercy))
+  ok   a guest just in gets the tally so far (host Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); Bob Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob))
+  ok   Bob's own PC can't add to it: the host's counts (host Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); Bob Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob))
+  ok   Bob sees two Beggar Souls
+  ok   Bob strikes a Beggar Soul down: Blood on the host's tally (2 -> 3)
+  ok   and the same on Bob's screen, counted once (host Humanity 3, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed); Bob Humanity 3, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed))
+  ok   one left be: Humanity on the host's tally
+  ok   and on Bob's (host Humanity 4, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared); Bob Humanity 4, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared))
+  ok   a burning stall burns a guest standing in it (530 -> 527)
+  ok   interest on a guest: a blow on him hurts more (384, plain 256)
+  ok   the host sees the crystals a guest carries: the Weight of Gold counts them (+45%)
+  ok   Bob sees her
+  ok   Bob stands on her seal and signs; the host doesn't (taken, 1 borrowers)
+  ok   the host's blow draws nothing on Bob's Loan (72 dealt)
+  ok   Bob's blow lands on her
+  ok   Bob's blow is the Loan's: +40% (101 vs 72)
+  ok   she collects twice his draw off Bob's health (58, owed 58)
+  ok   and nothing off the host's
+  ok   a guest shows the host's tally in the game, and has its own back after (Humanity 2, Blood 0; last: +2 humanity (own run))
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
