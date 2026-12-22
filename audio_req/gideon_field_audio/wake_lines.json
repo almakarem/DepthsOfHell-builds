@@ -1,0 +1,29 @@
+{
+ "_comment": "King's wake lines after dying in Gideon's fight (Field of Two Weeks). Same shape as story.json after_death / voice_script entries; pattern like death_wake_behemoth_0/1/2 (_2 uses {count}, recorded as 'So many times'). No name spoken (co-op safe). Voice king PzbOnG7KhDcFjF26UQHP, eleven_v3, default settings (as the other King takes), tags [dry]/[mocking]/[dry, amused] not spoken (STT-checked).",
+ "lines": [
+  {
+   "id": "death_wake_gideon_0",
+   "voice": "king",
+   "text": "Killed by the same old knight, twice now. Once up there, once down here. Heaven must be so proud of him.",
+   "say": "Killed by the same old knight, twice now. Once up there, once down here. Heaven must be so proud of him.",
+   "source": "after_death",
+   "recorded": true
+  },
+  {
+   "id": "death_wake_gideon_1",
+   "voice": "king",
+   "text": "Heaven sent its knight into my house to kill my guest. How rude. His door is still open... return the favour.",
+   "say": "Heaven sent its knight into my house to kill my guest. How rude. His door is still open... return the favour.",
+   "source": "after_death",
+   "recorded": true
+  },
+  {
+   "id": "death_wake_gideon_2",
+   "voice": "king",
+   "text": "{count} times on that grey field. The old man must think Heaven is finally smiling on him.",
+   "say": "So many times on that grey field. The old man must think Heaven is finally smiling on him.",
+   "source": "after_death",
+   "recorded": true
+  }
+ ]
+}

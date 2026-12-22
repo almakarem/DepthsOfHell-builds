@@ -1,0 +1,18 @@
+{
+ "_comment": "ElevenLabs sound-generation (eleven_text_to_sound_v2, loop=true for beds, 30 s) used for the Field of Two Weeks ambience. Mixed, crossfade-looped (2 s equal-power) and levelled in the cloud.",
+ "amb_field_wind": {
+  "layers": [
+   "Low steady wind blowing across an empty open battlefield of long dry grass, soft rustling grass, an occasional hollow distant gust, bleak and still, no birds, no insects, no voices, no music, seamless ambience",
+   "Light wind sighing over open grassland, dry grass swaying and rustling softly, distant hollow airy gusts, desolate, no birds, no insects, no music"
+  ],
+  "mix": "low gusty wind -23 LUFS + grass rustle -24 LUFS, highpass 30 Hz, loop 28.0 s, final -24 LUFS"
+ },
+ "amb_field_rain": {
+  "layers": [
+   "Steady heavy rain falling on open grassland, raindrops pattering on dented metal armour and shields, soft drips, distant low rolling thunder now and then, no voices, no music, seamless ambience (two takes layered: main + second take 8 dB under)",
+   "Distant low rolling thunder far away over open plains, deep soft rumble that slowly fades out, no rain, no crack (one roll baked in at ~7 s, -29 LUFS, 0.8 s fade in)"
+  ],
+  "mix": "loop 28.0 s, final -23 LUFS"
+ },
+ "amb_field_thunder_1/2": "Distant thunder one-shots (8 s, -24 LUFS) for optional random play over the rain loop."
+}
