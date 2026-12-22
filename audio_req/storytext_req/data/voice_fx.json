@@ -1,0 +1,218 @@
+{
+ "_comment": "How each Guardian's lines are reshaped from their shared voice (tools/voice/process_voices.py, ffmpeg): pitch = rubberband pitch scale (formant 'shifted' moves the voice's body with it: bigger/older below 1), then an ffmpeg filter chain. Raw takes stay in tools/voice/raw/.",
+ "voices": {
+  "lazarus": {
+   "pitch": 0.86,
+   "formant": "shifted",
+   "chain": "highpass=f=90,lowpass=f=6500,aecho=0.7:0.45:55|110:0.3|0.18"
+  },
+  "lazarus_chained": {
+   "pitch": 0.86,
+   "formant": "shifted",
+   "chain": "highpass=f=90,lowpass=f=6500,aecho=0.7:0.5:70|140:0.35|0.2"
+  },
+  "malakar": {
+   "pitch": 0.78,
+   "formant": "shifted",
+   "chain": "lowpass=f=3400,equalizer=f=180:t=q:w=1:g=4,aecho=0.6:0.4:40|90:0.25|0.15"
+  },
+  "isaac": {
+   "pitch": 0.97,
+   "formant": "preserved",
+   "chain": "aecho=0.8:0.7:180|360:0.3|0.2"
+  },
+  "cerberus": {
+   "pitch": 0.72,
+   "formant": "shifted",
+   "chain": "chorus=0.6:0.9:25|40:0.5|0.4:0.3|0.4:2|1.5,acrusher=bits=10:mode=log:aa=1:mix=0.25,lowpass=f=5000"
+  },
+  "gorger": {
+   "pitch": 0.8,
+   "formant": "shifted",
+   "chain": "flanger=delay=2:depth=3:speed=5.5:width=60,lowpass=f=4500,aecho=0.6:0.35:50:0.2"
+  },
+  "inquisitor": {
+   "_comment": "(package) the same cast voice as the Gorger (guardian_male), made his own: a touch higher (1.04, formant kept), drier and colder (low end cut at 170 Hz, the boom at 320 Hz taken down, a hard edge at 3.2 kHz) in a stone court (four low, sparse early reflections 61-223 ms), where the Gorger is pitched down to 0.8 with a shifted formant, flanged, low-passed at 4.5 kHz with a slap echo.",
+   "pitch": 1.04,
+   "formant": "preserved",
+   "chain": "highpass=f=170,equalizer=f=320:t=q:w=1:g=-4,equalizer=f=3200:t=q:w=1.2:g=3,aecho=0.85:0.5:61|97|149|223:0.16|0.12|0.08|0.05"
+  },
+  "lilith": {
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "aecho=0.7:0.35:45:0.2"
+  },
+  "evelyn": {
+   "pitch": 0.93,
+   "formant": "preserved",
+   "chain": "aecho=0.7:0.5:7|14:0.35|0.25,aecho=0.7:0.4:90:0.2"
+  },
+  "evelyn_judged": {
+   "pitch": 0.9,
+   "formant": "preserved",
+   "chain": "aecho=0.7:0.5:7|14:0.4|0.3,aecho=0.8:0.5:140:0.25"
+  },
+  "aria": {
+   "pitch": 1.04,
+   "formant": "preserved",
+   "chain": "chorus=0.6:0.8:40:0.3:0.25:2,aecho=0.8:0.6:120|240:0.25|0.15"
+  },
+  "lucia": {
+   "pitch": 1.02,
+   "formant": "preserved",
+   "chain": "chorus=0.6:0.8:30|45:0.3|0.25:0.3|0.4:1|1.3,aecho=0.8:0.75:220|440:0.3|0.2"
+  },
+  "abbess": {
+   "pitch": 0.88,
+   "formant": "shifted",
+   "chain": "highpass=f=100,vibrato=f=4.5:d=0.12,lowpass=f=4200,aecho=0.8:0.85:300|600:0.32|0.2"
+  },
+  "ravus": {
+   "pitch": 0.82,
+   "formant": "shifted",
+   "chain": "highpass=f=180,tremolo=f=7:d=0.25,aecho=0.8:0.8:200|400|600:0.35|0.25|0.15"
+  },
+  "bell_ringer": {
+   "pitch": 1.08,
+   "formant": "preserved",
+   "chain": "aecho=0.8:0.8:250|500|750:0.35|0.25|0.18"
+  },
+  "gideon": {
+   "pitch": 0.94,
+   "formant": "shifted",
+   "chain": "highpass=f=80,lowpass=f=9000,aecho=0.8:0.8:90|180:0.22|0.12"
+  },
+  "gideon_hoh": {
+   "pitch": 0.93,
+   "formant": "shifted",
+   "chain": "highpass=f=80,lowpass=f=9000,aecho=0.8:0.8:110|220:0.26|0.14"
+  },
+  "olivier": {
+   "pitch": 0.97,
+   "formant": "shifted",
+   "chain": "highpass=f=90,lowpass=f=9500,aecho=0.8:0.7:60|140:0.16|0.08"
+  },
+  "talitha": {
+   "_comment": "AMSA's designed Talitha voice, lifted ~2 semitones with a smaller body so she reads younger; dry.",
+   "pitch": 1.12,
+   "formant": "shifted",
+   "chain": "highpass=f=120"
+  },
+  "hollow": {
+   "_comment": "Ajvar's own voice, lower and hollow, as if from inside smoke.",
+   "pitch": 0.84,
+   "formant": "shifted",
+   "chain": "highpass=f=80,lowpass=f=5200,aecho=0.7:0.6:90|180:0.35|0.22"
+  },
+  "tallyman": {
+   "_comment": "(c4 voices) his own designed voice (DoH Tallyman): no reshaping, loudness only.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": ""
+  },
+  "avarice_twins": {
+   "_comment": "(c4 voices) the Miser's own designed voice (DoH Miser): no reshaping, loudness only.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": ""
+  },
+  "avarice_waster": {
+   "_comment": "(c4 voices) the Waster's own designed voice (DoH Waster) came out high (lines ~220-290 Hz): pitched down to 0.8 with the formant kept, so he sits below his brother.",
+   "pitch": 0.8,
+   "formant": "preserved",
+   "chain": ""
+  },
+  "gilded_calf": {
+   "pitch": 0.7,
+   "formant": "shifted",
+   "chain": "chorus=0.6:0.9:30|45:0.4|0.35:0.25|0.3:1.5|1.1,lowpass=f=4200,aecho=0.8:0.8:160|320:0.35|0.2"
+  },
+  "madame_usury": {
+   "_comment": "(c4 voices) her own designed voice (DoH Madame Usury): no reshaping, loudness only.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": ""
+  },
+  "gilt_knight": {
+   "_comment": "(c4 voices) his own designed voice (DoH Gilt Knight), only the helm kept: the short metallic echo inside the closed great helm.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "aecho=0.9:0.9:8|14:0.45|0.3"
+  },
+  "mercy_guardian": {
+   "pitch": 0.9,
+   "formant": "shifted",
+   "chain": "highpass=f=90,lowpass=f=7000,aecho=0.8:0.6:60|120:0.2|0.12"
+  },
+  "resident_guardians": {
+   "pitch": 0.9,
+   "formant": "shifted",
+   "chain": "highpass=f=90,lowpass=f=7000,aecho=0.8:0.6:60|120:0.2|0.12"
+  },
+  "resident_choir": {
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "chorus=0.6:0.9:25|40|55:0.4|0.32|0.28:0.25|0.3|0.35:1.2|0.9|1.5,aecho=0.8:0.85:200|400:0.35|0.2"
+  },
+  "unwept_0": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_1": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_2": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_3": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_4": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_5": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_6": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_7": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "unwept_8": {
+   "_comment": "A faded soul: thin, far, a little reverb.",
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=200,lowpass=f=6000,aecho=0.8:0.85:120|260:0.3|0.18"
+  },
+  "hinge": {
+   "_comment": "The Hinge, Hell's door and soul-reader: a premade deep voice made vast and slow, a doorway's long stone echo.",
+   "pitch": 0.86,
+   "formant": "shifted",
+   "chain": "highpass=f=60,lowpass=f=6000,aecho=0.8:0.88:180|370|560:0.4|0.28|0.18"
+  }
+ }
+}
