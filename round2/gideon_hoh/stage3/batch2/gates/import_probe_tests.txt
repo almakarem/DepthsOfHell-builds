@@ -1,0 +1,10 @@
+import errors 0
+RESTS_DIFFER 0 []
+PROBE_CMP gideon_hoh_javelin 99 samples: max pos 0.00 cm, max +Y 0.30 deg
+PROBE_CMP gideon_hoh_combo 99 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP gideon_hoh_thunderstep 99 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP PASS
+script errors: 0
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
+FIN_B2_END
