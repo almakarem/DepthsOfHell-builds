@@ -1,0 +1,3836 @@
+{
+ "meta": {
+  "gid": "malakar",
+  "layout": {
+   "l": "sibling",
+   "r": "sibling"
+  },
+  "twist_bone": {
+   "l": "forearm_tw.l",
+   "r": "forearm_tw.r"
+  },
+  "idle_wrap_base": {
+   "l": 0.741046838483644,
+   "r": 14.341039168733246
+  },
+  "bend_ref": {
+   "l": [
+    -0.52,
+    0.854
+   ],
+   "r": [
+    -0.002,
+    1.0
+   ]
+  },
+  "rules": {
+   "elbow": "flex>110: wrapb<=60, |lowerarm own twist|<=60, band step<=15/frame (elbow_gate); flex>60: |az|<=90 (not inverted), az step<=30/frame (no pop); |az|>45 counted (k19 info)",
+   "wrist": "held hand: |joint vs twist bone|<=30, |total|<=85, |flex|<=40, |dev|<=25",
+   "snaps": "hand vs lowerarm turn <=15/frame outside [hit-0.30,hit+0.12], <=30 inside, never >45"
+  },
+  "held": [
+   [
+    "malakar_axe.glb",
+    "handslot.r"
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "clip": "malakar_block",
+   "arm": "l",
+   "frames": 37,
+   "held": [
+    "2H(other hand's prop)"
+   ],
+   "held_frames": 13,
+   "twohand_frames": 13,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 44.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 31,
+     "t": 0.517
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 50.7,
+     "f": 3,
+     "t": 0.05
+    },
+    "wrap_max": {
+     "v": 51.4,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "wrist": {
+    "fail_frames": 10,
+    "fail_any_frames": 22,
+    "exempt_frames": 0,
+    "joint_frames": 9,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 2,
+    "joint": {
+     "v": 71.9,
+     "f": 3,
+     "t": 0.05
+    },
+    "total": {
+     "v": 71.8,
+     "f": 3,
+     "t": 0.05
+    },
+    "wflex": {
+     "v": 16.8,
+     "f": 12,
+     "t": 0.2
+    },
+    "wdev": {
+     "v": 30.0,
+     "f": 8,
+     "t": 0.133
+    },
+    "total_held": {
+     "v": 71.8,
+     "f": 3,
+     "t": 0.05
+    },
+    "joint_held": {
+     "v": 71.9,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 55.5,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 10,
+    "over_in": 0,
+    "over_out": 10,
+    "over45": 2,
+    "windows": [],
+    "worst_out": {
+     "v": 55.5,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_block",
+   "arm": "r",
+   "frames": 37,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 37,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 3,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 2.6,
+     "f": 35,
+     "t": 0.583
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 35,
+     "t": 0.583
+    },
+    "step_hi": {
+     "v": 0.6,
+     "f": 35,
+     "t": 0.583
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 7.0,
+     "f": 33,
+     "t": 0.55
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 6.9,
+     "f": 33,
+     "t": 0.55
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 31,
+     "t": 0.517
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 18.5,
+     "f": 12,
+     "t": 0.2
+    },
+    "wrap_max": {
+     "v": 32.8,
+     "f": 12,
+     "t": 0.2
+    }
+   },
+   "wrist": {
+    "fail_frames": 22,
+    "fail_any_frames": 22,
+    "exempt_frames": 0,
+    "joint_frames": 10,
+    "total_frames": 0,
+    "flex_frames": 6,
+    "dev_frames": 12,
+    "joint": {
+     "v": 46.2,
+     "f": 12,
+     "t": 0.2
+    },
+    "total": {
+     "v": 46.2,
+     "f": 12,
+     "t": 0.2
+    },
+    "wflex": {
+     "v": 42.0,
+     "f": 12,
+     "t": 0.2
+    },
+    "wdev": {
+     "v": 32.6,
+     "f": 30,
+     "t": 0.5
+    },
+    "total_held": {
+     "v": 46.2,
+     "f": 12,
+     "t": 0.2
+    },
+    "joint_held": {
+     "v": 46.2,
+     "f": 12,
+     "t": 0.2
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 23.4,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 1,
+    "over_in": 0,
+    "over_out": 1,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 23.4,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_brace",
+   "arm": "l",
+   "frames": 61,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 27.0,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 41,
+     "t": 0.683
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 25.2,
+     "f": 6,
+     "t": 0.1
+    },
+    "wrap_max": {
+     "v": 25.9,
+     "f": 6,
+     "t": 0.1
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 61,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 36.3,
+     "f": 6,
+     "t": 0.1
+    },
+    "total": {
+     "v": 36.0,
+     "f": 36,
+     "t": 0.6
+    },
+    "wflex": {
+     "v": 11.9,
+     "f": 2,
+     "t": 0.033
+    },
+    "wdev": {
+     "v": 5.6,
+     "f": 55,
+     "t": 0.917
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 7.6,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 7.6,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_brace",
+   "arm": "r",
+   "frames": 61,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 61,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 5.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 11,
+     "t": 0.183
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 12.4,
+     "f": 15,
+     "t": 0.25
+    },
+    "wrap_max": {
+     "v": 26.8,
+     "f": 15,
+     "t": 0.25
+    }
+   },
+   "wrist": {
+    "fail_frames": 61,
+    "fail_any_frames": 61,
+    "exempt_frames": 0,
+    "joint_frames": 61,
+    "total_frames": 0,
+    "flex_frames": 18,
+    "dev_frames": 0,
+    "joint": {
+     "v": 37.7,
+     "f": 12,
+     "t": 0.2
+    },
+    "total": {
+     "v": 37.7,
+     "f": 12,
+     "t": 0.2
+    },
+    "wflex": {
+     "v": 41.0,
+     "f": 15,
+     "t": 0.25
+    },
+    "wdev": {
+     "v": 17.4,
+     "f": 48,
+     "t": 0.8
+    },
+    "total_held": {
+     "v": 37.7,
+     "f": 12,
+     "t": 0.2
+    },
+    "joint_held": {
+     "v": 37.7,
+     "f": 12,
+     "t": 0.2
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.4,
+     "f": 22,
+     "t": 0.367
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 1.4,
+     "f": 22,
+     "t": 0.367
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_chains",
+   "arm": "l",
+   "frames": 97,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 5.4,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 19,
+     "t": 0.317
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.7,
+     "f": 44,
+     "t": 0.733
+    },
+    "wrap_max": {
+     "v": 0.7,
+     "f": 6,
+     "t": 0.1
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 1.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "total": {
+     "v": 1.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "wflex": {
+     "v": 15.5,
+     "f": 4,
+     "t": 0.067
+    },
+    "wdev": {
+     "v": 9.6,
+     "f": 7,
+     "t": 0.117
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 0.5,
+     "f": 17,
+     "t": 0.283
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 0.5,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_chains",
+   "arm": "r",
+   "frames": 97,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 122.1,
+   "hi_frames": 97,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 5.1,
+     "f": 30,
+     "t": 0.5
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 21,
+     "t": 0.35
+    },
+    "step_hi": {
+     "v": 19.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 3.9,
+     "f": 48,
+     "t": 0.8
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 4.0,
+     "f": 48,
+     "t": 0.8
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 21,
+     "t": 0.35
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 5.1,
+     "f": 30,
+     "t": 0.5
+    },
+    "wrap_max": {
+     "v": 19.5,
+     "f": 30,
+     "t": 0.5
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 27.4,
+     "f": 30,
+     "t": 0.5
+    },
+    "total": {
+     "v": 27.4,
+     "f": 30,
+     "t": 0.5
+    },
+    "wflex": {
+     "v": 17.6,
+     "f": 30,
+     "t": 0.5
+    },
+    "wdev": {
+     "v": 14.2,
+     "f": 70,
+     "t": 1.167
+    },
+    "total_held": {
+     "v": 27.4,
+     "f": 30,
+     "t": 0.5
+    },
+    "joint_held": {
+     "v": 27.4,
+     "f": 30,
+     "t": 0.5
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 2.3,
+     "f": 38,
+     "t": 0.633
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 2.0,
+     "f": 58,
+     "t": 0.967
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_charge",
+   "arm": "l",
+   "frames": 40,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 40.3,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 10,
+     "t": 0.167
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 36.0,
+     "f": 25,
+     "t": 0.417
+    },
+    "wrap_max": {
+     "v": 36.8,
+     "f": 25,
+     "t": 0.417
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 40,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 51.4,
+     "f": 25,
+     "t": 0.417
+    },
+    "total": {
+     "v": 51.8,
+     "f": 25,
+     "t": 0.417
+    },
+    "wflex": {
+     "v": 12.0,
+     "f": 32,
+     "t": 0.533
+    },
+    "wdev": {
+     "v": 8.7,
+     "f": 31,
+     "t": 0.517
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 18.2,
+     "f": 22,
+     "t": 0.367
+    },
+    "over_frames": 2,
+    "over_in": 0,
+    "over_out": 2,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 18.2,
+     "f": 22,
+     "t": 0.367
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_charge",
+   "arm": "r",
+   "frames": 40,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 40,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 5.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 16.0,
+     "f": 21,
+     "t": 0.35
+    },
+    "wrap_max": {
+     "v": 30.4,
+     "f": 21,
+     "t": 0.35
+    }
+   },
+   "wrist": {
+    "fail_frames": 40,
+    "fail_any_frames": 40,
+    "exempt_frames": 0,
+    "joint_frames": 40,
+    "total_frames": 0,
+    "flex_frames": 10,
+    "dev_frames": 0,
+    "joint": {
+     "v": 42.7,
+     "f": 21,
+     "t": 0.35
+    },
+    "total": {
+     "v": 42.7,
+     "f": 35,
+     "t": 0.583
+    },
+    "wflex": {
+     "v": 40.9,
+     "f": 5,
+     "t": 0.083
+    },
+    "wdev": {
+     "v": 17.6,
+     "f": 29,
+     "t": 0.483
+    },
+    "total_held": {
+     "v": 42.7,
+     "f": 35,
+     "t": 0.583
+    },
+    "joint_held": {
+     "v": 42.7,
+     "f": 21,
+     "t": 0.35
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 3.6,
+     "f": 22,
+     "t": 0.367
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 3.6,
+     "f": 22,
+     "t": 0.367
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_chop",
+   "arm": "l",
+   "frames": 145,
+   "held": [
+    "2H(other hand's prop)"
+   ],
+   "held_frames": 82,
+   "twohand_frames": 82,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 57.4,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 124,
+     "t": 2.067
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 38.6,
+     "f": 7,
+     "t": 0.117
+    },
+    "wrap_max": {
+     "v": 39.4,
+     "f": 7,
+     "t": 0.117
+    }
+   },
+   "wrist": {
+    "fail_frames": 69,
+    "fail_any_frames": 115,
+    "exempt_frames": 0,
+    "joint_frames": 62,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 33,
+    "joint": {
+     "v": 55.1,
+     "f": 7,
+     "t": 0.117
+    },
+    "total": {
+     "v": 55.0,
+     "f": 7,
+     "t": 0.117
+    },
+    "wflex": {
+     "v": 27.5,
+     "f": 15,
+     "t": 0.25
+    },
+    "wdev": {
+     "v": 32.6,
+     "f": 11,
+     "t": 0.183
+    },
+    "total_held": {
+     "v": 55.0,
+     "f": 7,
+     "t": 0.117
+    },
+    "joint_held": {
+     "v": 55.1,
+     "f": 7,
+     "t": 0.117
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 47.5,
+     "f": 15,
+     "t": 0.25
+    },
+    "over_frames": 9,
+    "over_in": 0,
+    "over_out": 9,
+    "over45": 1,
+    "windows": [
+     [
+      0.7,
+      1.12
+     ]
+    ],
+    "worst_out": {
+     "v": 47.5,
+     "f": 15,
+     "t": 0.25
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_chop",
+   "arm": "r",
+   "frames": 145,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 145,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 5,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 2.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 144,
+     "t": 2.4
+    },
+    "step_hi": {
+     "v": 0.3,
+     "f": 2,
+     "t": 0.033
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 23,
+    "az60": {
+     "v": 70.3,
+     "f": 40,
+     "t": 0.667
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 70.2,
+     "f": 40,
+     "t": 0.667
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 18.0,
+     "f": 62,
+     "t": 1.033
+    },
+    "wrap_max": {
+     "v": 32.3,
+     "f": 62,
+     "t": 1.033
+    }
+   },
+   "wrist": {
+    "fail_frames": 79,
+    "fail_any_frames": 79,
+    "exempt_frames": 0,
+    "joint_frames": 51,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 68,
+    "joint": {
+     "v": 45.4,
+     "f": 62,
+     "t": 1.033
+    },
+    "total": {
+     "v": 45.4,
+     "f": 62,
+     "t": 1.033
+    },
+    "wflex": {
+     "v": 33.2,
+     "f": 114,
+     "t": 1.9
+    },
+    "wdev": {
+     "v": 32.6,
+     "f": 131,
+     "t": 2.183
+    },
+    "total_held": {
+     "v": 45.4,
+     "f": 62,
+     "t": 1.033
+    },
+    "joint_held": {
+     "v": 45.4,
+     "f": 62,
+     "t": 1.033
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 23.4,
+     "f": 118,
+     "t": 1.967
+    },
+    "over_frames": 4,
+    "over_in": 0,
+    "over_out": 4,
+    "over45": 0,
+    "windows": [
+     [
+      0.7,
+      1.12
+     ]
+    ],
+    "worst_out": {
+     "v": 23.4,
+     "f": 118,
+     "t": 1.967
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_death",
+   "arm": "l",
+   "frames": 187,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 131.1,
+   "hi_frames": 67,
+   "elbow": {
+    "fail_frames": 10,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 10,
+    "wrapb_hi": {
+     "v": 34.9,
+     "f": 152,
+     "t": 2.533
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 164,
+     "t": 2.733
+    },
+    "step_hi": {
+     "v": 30.1,
+     "f": 165,
+     "t": 2.75
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 44,
+    "az60": {
+     "v": 59.8,
+     "f": 177,
+     "t": 2.95
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 66.3,
+     "f": 120,
+     "t": 2.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 164,
+     "t": 2.733
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 34.9,
+     "f": 152,
+     "t": 2.533
+    },
+    "wrap_max": {
+     "v": 35.6,
+     "f": 152,
+     "t": 2.533
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 45,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 49.9,
+     "f": 152,
+     "t": 2.533
+    },
+    "total": {
+     "v": 47.2,
+     "f": 146,
+     "t": 2.433
+    },
+    "wflex": {
+     "v": 22.7,
+     "f": 112,
+     "t": 1.867
+    },
+    "wdev": {
+     "v": 66.7,
+     "f": 111,
+     "t": 1.85
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 12.8,
+     "f": 115,
+     "t": 1.917
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 12.8,
+     "f": 115,
+     "t": 1.917
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_death",
+   "arm": "r",
+   "frames": 187,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 38,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 131.1,
+   "hi_frames": 67,
+   "elbow": {
+    "fail_frames": 10,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 10,
+    "wrapb_hi": {
+     "v": 21.1,
+     "f": 152,
+     "t": 2.533
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 156,
+     "t": 2.6
+    },
+    "step_hi": {
+     "v": 30.1,
+     "f": 165,
+     "t": 2.75
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 44,
+    "az60": {
+     "v": 59.8,
+     "f": 177,
+     "t": 2.95
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 59.9,
+     "f": 177,
+     "t": 2.95
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 156,
+     "t": 2.6
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 21.1,
+     "f": 152,
+     "t": 2.533
+    },
+    "wrap_max": {
+     "v": 35.4,
+     "f": 152,
+     "t": 2.533
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 46,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 49.9,
+     "f": 152,
+     "t": 2.533
+    },
+    "total": {
+     "v": 47.2,
+     "f": 146,
+     "t": 2.433
+    },
+    "wflex": {
+     "v": 23.3,
+     "f": 112,
+     "t": 1.867
+    },
+    "wdev": {
+     "v": 67.5,
+     "f": 111,
+     "t": 1.85
+    },
+    "total_held": {
+     "v": 23.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 23.8,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 12.9,
+     "f": 115,
+     "t": 1.917
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 12.9,
+     "f": 115,
+     "t": 1.917
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_execute",
+   "arm": "l",
+   "frames": 157,
+   "held": [
+    "2H(other hand's prop)"
+   ],
+   "held_frames": 75,
+   "twohand_frames": 75,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 49.7,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 51,
+     "t": 0.85
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 35.3,
+     "f": 145,
+     "t": 2.417
+    },
+    "wrap_max": {
+     "v": 36.1,
+     "f": 145,
+     "t": 2.417
+    }
+   },
+   "wrist": {
+    "fail_frames": 68,
+    "fail_any_frames": 129,
+    "exempt_frames": 0,
+    "joint_frames": 62,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 34,
+    "joint": {
+     "v": 50.4,
+     "f": 145,
+     "t": 2.417
+    },
+    "total": {
+     "v": 50.4,
+     "f": 145,
+     "t": 2.417
+    },
+    "wflex": {
+     "v": 18.7,
+     "f": 17,
+     "t": 0.283
+    },
+    "wdev": {
+     "v": 32.6,
+     "f": 13,
+     "t": 0.217
+    },
+    "total_held": {
+     "v": 50.4,
+     "f": 145,
+     "t": 2.417
+    },
+    "joint_held": {
+     "v": 50.4,
+     "f": 145,
+     "t": 2.417
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 36.9,
+     "f": 137,
+     "t": 2.283
+    },
+    "over_frames": 8,
+    "over_in": 0,
+    "over_out": 8,
+    "over45": 0,
+    "windows": [
+     [
+      0.8,
+      1.22
+     ]
+    ],
+    "worst_out": {
+     "v": 36.9,
+     "f": 137,
+     "t": 2.283
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_execute",
+   "arm": "r",
+   "frames": 157,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 157,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 4,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 2.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 156,
+     "t": 2.6
+    },
+    "step_hi": {
+     "v": 0.2,
+     "f": 2,
+     "t": 0.033
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 25,
+    "az60": {
+     "v": 72.8,
+     "f": 49,
+     "t": 0.817
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 72.8,
+     "f": 49,
+     "t": 0.817
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 156,
+     "t": 2.6
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 18.2,
+     "f": 67,
+     "t": 1.117
+    },
+    "wrap_max": {
+     "v": 32.5,
+     "f": 67,
+     "t": 1.117
+    }
+   },
+   "wrist": {
+    "fail_frames": 89,
+    "fail_any_frames": 89,
+    "exempt_frames": 0,
+    "joint_frames": 62,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 79,
+    "joint": {
+     "v": 45.8,
+     "f": 67,
+     "t": 1.117
+    },
+    "total": {
+     "v": 45.8,
+     "f": 67,
+     "t": 1.117
+    },
+    "wflex": {
+     "v": 33.1,
+     "f": 130,
+     "t": 2.167
+    },
+    "wdev": {
+     "v": 32.4,
+     "f": 144,
+     "t": 2.4
+    },
+    "total_held": {
+     "v": 45.8,
+     "f": 67,
+     "t": 1.117
+    },
+    "joint_held": {
+     "v": 45.8,
+     "f": 67,
+     "t": 1.117
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 24.2,
+     "f": 133,
+     "t": 2.217
+    },
+    "over_frames": 3,
+    "over_in": 0,
+    "over_out": 3,
+    "over45": 0,
+    "windows": [
+     [
+      0.8,
+      1.22
+     ]
+    ],
+    "worst_out": {
+     "v": 24.2,
+     "f": 133,
+     "t": 2.217
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_hit",
+   "arm": "l",
+   "frames": 28,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 5.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.7,
+     "f": 3,
+     "t": 0.05
+    },
+    "wrap_max": {
+     "v": 1.3,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 1.8,
+     "f": 8,
+     "t": 0.133
+    },
+    "total": {
+     "v": 1.8,
+     "f": 8,
+     "t": 0.133
+    },
+    "wflex": {
+     "v": 15.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 13.4,
+     "f": 8,
+     "t": 0.133
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 4.0,
+     "f": 4,
+     "t": 0.067
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 4.0,
+     "f": 4,
+     "t": 0.067
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_hit",
+   "arm": "r",
+   "frames": 28,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 28,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 28,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 12.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 9,
+     "t": 0.15
+    },
+    "step_hi": {
+     "v": 19.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 7.3,
+     "f": 8,
+     "t": 0.133
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 7.2,
+     "f": 8,
+     "t": 0.133
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 12.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "wrap_max": {
+     "v": 26.9,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "wrist": {
+    "fail_frames": 16,
+    "fail_any_frames": 16,
+    "exempt_frames": 0,
+    "joint_frames": 16,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 37.9,
+     "f": 8,
+     "t": 0.133
+    },
+    "total": {
+     "v": 37.9,
+     "f": 8,
+     "t": 0.133
+    },
+    "wflex": {
+     "v": 18.6,
+     "f": 8,
+     "t": 0.133
+    },
+    "wdev": {
+     "v": 12.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 37.9,
+     "f": 8,
+     "t": 0.133
+    },
+    "joint_held": {
+     "v": 37.9,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 2.5,
+     "f": 4,
+     "t": 0.067
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 2.5,
+     "f": 4,
+     "t": 0.067
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_idle",
+   "arm": "l",
+   "frames": 301,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 5.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 117,
+     "t": 1.95
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.2,
+     "f": 47,
+     "t": 0.783
+    },
+    "wrap_max": {
+     "v": 0.7,
+     "f": 268,
+     "t": 4.467
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 1.0,
+     "f": 268,
+     "t": 4.467
+    },
+    "total": {
+     "v": 1.0,
+     "f": 268,
+     "t": 4.467
+    },
+    "wflex": {
+     "v": 17.2,
+     "f": 78,
+     "t": 1.3
+    },
+    "wdev": {
+     "v": 9.6,
+     "f": 269,
+     "t": 4.483
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 0.1,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.1,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_idle",
+   "arm": "r",
+   "frames": 301,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 301,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.4,
+   "hi_frames": 301,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 1.0,
+     "f": 185,
+     "t": 3.083
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 27,
+     "t": 0.45
+    },
+    "step_hi": {
+     "v": 0.2,
+     "f": 172,
+     "t": 2.867
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 1.3,
+     "f": 195,
+     "t": 3.25
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 1.3,
+     "f": 195,
+     "t": 3.25
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 1.0,
+     "f": 185,
+     "t": 3.083
+    },
+    "wrap_max": {
+     "v": 14.3,
+     "f": 42,
+     "t": 0.7
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 5.0,
+     "f": 38,
+     "t": 0.633
+    },
+    "total": {
+     "v": 25.2,
+     "f": 40,
+     "t": 0.667
+    },
+    "wflex": {
+     "v": 17.2,
+     "f": 37,
+     "t": 0.617
+    },
+    "wdev": {
+     "v": 13.0,
+     "f": 184,
+     "t": 3.067
+    },
+    "total_held": {
+     "v": 25.2,
+     "f": 40,
+     "t": 0.667
+    },
+    "joint_held": {
+     "v": 5.0,
+     "f": 38,
+     "t": 0.633
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.2,
+     "f": 172,
+     "t": 2.867
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.2,
+     "f": 172,
+     "t": 2.867
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_lash",
+   "arm": "l",
+   "frames": 91,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 5.6,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 19,
+     "t": 0.317
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.7,
+     "f": 25,
+     "t": 0.417
+    },
+    "wrap_max": {
+     "v": 0.7,
+     "f": 5,
+     "t": 0.083
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 1.0,
+     "f": 5,
+     "t": 0.083
+    },
+    "total": {
+     "v": 1.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "wflex": {
+     "v": 15.5,
+     "f": 5,
+     "t": 0.083
+    },
+    "wdev": {
+     "v": 9.6,
+     "f": 6,
+     "t": 0.1
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 0.6,
+     "f": 17,
+     "t": 0.283
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.333,
+      0.753
+     ]
+    ],
+    "worst_out": {
+     "v": 0.6,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_lash",
+   "arm": "r",
+   "frames": 91,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 91,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 121.3,
+   "hi_frames": 91,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 4.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 71,
+     "t": 1.183
+    },
+    "step_hi": {
+     "v": 19.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 3.0,
+     "f": 59,
+     "t": 0.983
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 2.9,
+     "f": 59,
+     "t": 0.983
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 71,
+     "t": 1.183
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 4.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "wrap_max": {
+     "v": 19.1,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 26.9,
+     "f": 27,
+     "t": 0.45
+    },
+    "total": {
+     "v": 26.9,
+     "f": 27,
+     "t": 0.45
+    },
+    "wflex": {
+     "v": 17.5,
+     "f": 27,
+     "t": 0.45
+    },
+    "wdev": {
+     "v": 14.0,
+     "f": 40,
+     "t": 0.667
+    },
+    "total_held": {
+     "v": 26.9,
+     "f": 27,
+     "t": 0.45
+    },
+    "joint_held": {
+     "v": 26.9,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.8,
+     "f": 36,
+     "t": 0.6
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.333,
+      0.753
+     ]
+    ],
+    "worst_out": {
+     "v": 0.3,
+     "f": 46,
+     "t": 0.767
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_march",
+   "arm": "l",
+   "frames": 109,
+   "held": [
+    "2H(other hand's prop)"
+   ],
+   "held_frames": 39,
+   "twohand_frames": 39,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 40.2,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 57.9,
+     "f": 55,
+     "t": 0.917
+    },
+    "wrap_max": {
+     "v": 58.7,
+     "f": 55,
+     "t": 0.917
+    }
+   },
+   "wrist": {
+    "fail_frames": 15,
+    "fail_any_frames": 47,
+    "exempt_frames": 0,
+    "joint_frames": 15,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 15,
+    "joint": {
+     "v": 82.2,
+     "f": 55,
+     "t": 0.917
+    },
+    "total": {
+     "v": 82.0,
+     "f": 55,
+     "t": 0.917
+    },
+    "wflex": {
+     "v": 40.7,
+     "f": 22,
+     "t": 0.367
+    },
+    "wdev": {
+     "v": 31.9,
+     "f": 45,
+     "t": 0.75
+    },
+    "total_held": {
+     "v": 82.0,
+     "f": 55,
+     "t": 0.917
+    },
+    "joint_held": {
+     "v": 82.2,
+     "f": 55,
+     "t": 0.917
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 39.4,
+     "f": 53,
+     "t": 0.883
+    },
+    "over_frames": 2,
+    "over_in": 1,
+    "over_out": 1,
+    "over45": 0,
+    "windows": [
+     [
+      0.6,
+      1.02
+     ]
+    ],
+    "worst_out": {
+     "v": 19.0,
+     "f": 7,
+     "t": 0.117
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_march",
+   "arm": "r",
+   "frames": 109,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 109,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 93.2,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 25,
+    "az60": {
+     "v": 60.2,
+     "f": 49,
+     "t": 0.817
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 60.1,
+     "f": 49,
+     "t": 0.817
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 31,
+     "t": 0.517
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 38.3,
+     "f": 55,
+     "t": 0.917
+    },
+    "wrap_max": {
+     "v": 52.6,
+     "f": 55,
+     "t": 0.917
+    }
+   },
+   "wrist": {
+    "fail_frames": 79,
+    "fail_any_frames": 79,
+    "exempt_frames": 0,
+    "joint_frames": 32,
+    "total_frames": 0,
+    "flex_frames": 7,
+    "dev_frames": 61,
+    "joint": {
+     "v": 74.0,
+     "f": 55,
+     "t": 0.917
+    },
+    "total": {
+     "v": 74.0,
+     "f": 55,
+     "t": 0.917
+    },
+    "wflex": {
+     "v": 40.9,
+     "f": 12,
+     "t": 0.2
+    },
+    "wdev": {
+     "v": 29.6,
+     "f": 89,
+     "t": 1.483
+    },
+    "total_held": {
+     "v": 74.0,
+     "f": 55,
+     "t": 0.917
+    },
+    "joint_held": {
+     "v": 74.0,
+     "f": 55,
+     "t": 0.917
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 27.5,
+     "f": 53,
+     "t": 0.883
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.6,
+      1.02
+     ]
+    ],
+    "worst_out": {
+     "v": 13.3,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_roar",
+   "arm": "l",
+   "frames": 145,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 85.3,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 78,
+    "az60": {
+     "v": 57.7,
+     "f": 104,
+     "t": 1.733
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 26.3,
+     "f": 104,
+     "t": 1.733
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 109,
+     "t": 1.817
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 4.5,
+     "f": 106,
+     "t": 1.767
+    },
+    "wrap_max": {
+     "v": 5.3,
+     "f": 106,
+     "t": 1.767
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 7.4,
+     "f": 106,
+     "t": 1.767
+    },
+    "total": {
+     "v": 7.4,
+     "f": 106,
+     "t": 1.767
+    },
+    "wflex": {
+     "v": 15.5,
+     "f": 6,
+     "t": 0.1
+    },
+    "wdev": {
+     "v": 9.6,
+     "f": 7,
+     "t": 0.117
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 0.5,
+     "f": 35,
+     "t": 0.583
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.5,
+     "f": 35,
+     "t": 0.583
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_roar",
+   "arm": "r",
+   "frames": 145,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 145,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 30,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 27.3,
+     "f": 129,
+     "t": 2.15
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 134,
+     "t": 2.233
+    },
+    "step_hi": {
+     "v": 19.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 80,
+    "az60": {
+     "v": 59.2,
+     "f": 101,
+     "t": 1.683
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 59.3,
+     "f": 101,
+     "t": 1.683
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 51,
+     "t": 0.85
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 37.1,
+     "f": 120,
+     "t": 2.0
+    },
+    "wrap_max": {
+     "v": 51.4,
+     "f": 120,
+     "t": 2.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 137,
+    "fail_any_frames": 137,
+    "exempt_frames": 0,
+    "joint_frames": 137,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 109,
+    "joint": {
+     "v": 72.3,
+     "f": 120,
+     "t": 2.0
+    },
+    "total": {
+     "v": 72.3,
+     "f": 120,
+     "t": 2.0
+    },
+    "wflex": {
+     "v": 19.7,
+     "f": 37,
+     "t": 0.617
+    },
+    "wdev": {
+     "v": 33.8,
+     "f": 115,
+     "t": 1.917
+    },
+    "total_held": {
+     "v": 72.3,
+     "f": 120,
+     "t": 2.0
+    },
+    "joint_held": {
+     "v": 72.3,
+     "f": 120,
+     "t": 2.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 4.2,
+     "f": 10,
+     "t": 0.167
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 4.2,
+     "f": 10,
+     "t": 0.167
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_run",
+   "arm": "l",
+   "frames": 45,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 41.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 23,
+     "t": 0.383
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 33.3,
+     "f": 29,
+     "t": 0.483
+    },
+    "wrap_max": {
+     "v": 34.1,
+     "f": 29,
+     "t": 0.483
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 42,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 47.6,
+     "f": 29,
+     "t": 0.483
+    },
+    "total": {
+     "v": 50.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "wflex": {
+     "v": 13.9,
+     "f": 42,
+     "t": 0.7
+    },
+    "wdev": {
+     "v": 10.3,
+     "f": 38,
+     "t": 0.633
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 14.9,
+     "f": 38,
+     "t": 0.633
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 14.9,
+     "f": 38,
+     "t": 0.633
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_run",
+   "arm": "r",
+   "frames": 45,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 45,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 5.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 1,
+     "t": 0.017
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 14.9,
+     "f": 28,
+     "t": 0.467
+    },
+    "wrap_max": {
+     "v": 29.3,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "wrist": {
+    "fail_frames": 45,
+    "fail_any_frames": 45,
+    "exempt_frames": 0,
+    "joint_frames": 42,
+    "total_frames": 0,
+    "flex_frames": 41,
+    "dev_frames": 0,
+    "joint": {
+     "v": 40.9,
+     "f": 28,
+     "t": 0.467
+    },
+    "total": {
+     "v": 40.9,
+     "f": 28,
+     "t": 0.467
+    },
+    "wflex": {
+     "v": 41.4,
+     "f": 1,
+     "t": 0.017
+    },
+    "wdev": {
+     "v": 16.4,
+     "f": 1,
+     "t": 0.017
+    },
+    "total_held": {
+     "v": 40.9,
+     "f": 28,
+     "t": 0.467
+    },
+    "joint_held": {
+     "v": 40.9,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 2.9,
+     "f": 39,
+     "t": 0.65
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 2.9,
+     "f": 39,
+     "t": 0.65
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_shackle",
+   "arm": "l",
+   "frames": 109,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 5.2,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.7,
+     "f": 66,
+     "t": 1.1
+    },
+    "wrap_max": {
+     "v": 0.7,
+     "f": 2,
+     "t": 0.033
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 1.0,
+     "f": 2,
+     "t": 0.033
+    },
+    "total": {
+     "v": 1.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "wflex": {
+     "v": 15.5,
+     "f": 4,
+     "t": 0.067
+    },
+    "wdev": {
+     "v": 9.6,
+     "f": 6,
+     "t": 0.1
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 0.6,
+     "f": 108,
+     "t": 1.8
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.45,
+      0.87
+     ]
+    ],
+    "worst_out": {
+     "v": 0.6,
+     "f": 108,
+     "t": 1.8
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_shackle",
+   "arm": "r",
+   "frames": 109,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 109,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 121.8,
+   "hi_frames": 109,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 8.7,
+     "f": 84,
+     "t": 1.4
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 22,
+     "t": 0.367
+    },
+    "step_hi": {
+     "v": 19.5,
+     "f": 1,
+     "t": 0.017
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 4.6,
+     "f": 85,
+     "t": 1.417
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 4.5,
+     "f": 85,
+     "t": 1.417
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 22,
+     "t": 0.367
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 8.7,
+     "f": 84,
+     "t": 1.4
+    },
+    "wrap_max": {
+     "v": 23.0,
+     "f": 84,
+     "t": 1.4
+    }
+   },
+   "wrist": {
+    "fail_frames": 36,
+    "fail_any_frames": 36,
+    "exempt_frames": 0,
+    "joint_frames": 36,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 32.4,
+     "f": 84,
+     "t": 1.4
+    },
+    "total": {
+     "v": 32.4,
+     "f": 84,
+     "t": 1.4
+    },
+    "wflex": {
+     "v": 18.3,
+     "f": 84,
+     "t": 1.4
+    },
+    "wdev": {
+     "v": 13.3,
+     "f": 64,
+     "t": 1.067
+    },
+    "total_held": {
+     "v": 32.4,
+     "f": 84,
+     "t": 1.4
+    },
+    "joint_held": {
+     "v": 32.4,
+     "f": 84,
+     "t": 1.4
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 2.8,
+     "f": 41,
+     "t": 0.683
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.45,
+      0.87
+     ]
+    ],
+    "worst_out": {
+     "v": 2.2,
+     "f": 64,
+     "t": 1.067
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_sweep",
+   "arm": "l",
+   "frames": 121,
+   "held": [
+    "2H(other hand's prop)"
+   ],
+   "held_frames": 51,
+   "twohand_frames": 51,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 75.8,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 36,
+    "az60": {
+     "v": 83.0,
+     "f": 44,
+     "t": 0.733
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 114.3,
+     "f": 44,
+     "t": 0.733
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 16,
+     "t": 0.267
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 82.1,
+     "f": 48,
+     "t": 0.8
+    },
+    "wrap_max": {
+     "v": 82.8,
+     "f": 48,
+     "t": 0.8
+    }
+   },
+   "wrist": {
+    "fail_frames": 14,
+    "fail_any_frames": 66,
+    "exempt_frames": 0,
+    "joint_frames": 12,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 3,
+    "joint": {
+     "v": 115.7,
+     "f": 48,
+     "t": 0.8
+    },
+    "total": {
+     "v": 115.7,
+     "f": 48,
+     "t": 0.8
+    },
+    "wflex": {
+     "v": 16.2,
+     "f": 4,
+     "t": 0.067
+    },
+    "wdev": {
+     "v": 32.7,
+     "f": 16,
+     "t": 0.267
+    },
+    "total_held": {
+     "v": 45.9,
+     "f": 98,
+     "t": 1.633
+    },
+    "joint_held": {
+     "v": 45.9,
+     "f": 98,
+     "t": 1.633
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 56.1,
+     "f": 50,
+     "t": 0.833
+    },
+    "over_frames": 1,
+    "over_in": 1,
+    "over_out": 0,
+    "over45": 1,
+    "windows": [
+     [
+      0.533,
+      0.953
+     ]
+    ],
+    "worst_out": {
+     "v": 9.8,
+     "f": 7,
+     "t": 0.117
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_sweep",
+   "arm": "r",
+   "frames": 121,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 121,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 120.3,
+   "hi_frames": 6,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 4.8,
+     "f": 1,
+     "t": 0.017
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 117,
+     "t": 1.95
+    },
+    "step_hi": {
+     "v": 4.3,
+     "f": 2,
+     "t": 0.033
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 9.0,
+     "f": 108,
+     "t": 1.8
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 8.9,
+     "f": 108,
+     "t": 1.8
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 99,
+     "t": 1.65
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 59.3,
+     "f": 48,
+     "t": 0.8
+    },
+    "wrap_max": {
+     "v": 73.7,
+     "f": 48,
+     "t": 0.8
+    }
+   },
+   "wrist": {
+    "fail_frames": 95,
+    "fail_any_frames": 95,
+    "exempt_frames": 0,
+    "joint_frames": 50,
+    "total_frames": 38,
+    "flex_frames": 0,
+    "dev_frames": 45,
+    "joint": {
+     "v": 103.6,
+     "f": 48,
+     "t": 0.8
+    },
+    "total": {
+     "v": 103.6,
+     "f": 48,
+     "t": 0.8
+    },
+    "wflex": {
+     "v": 25.4,
+     "f": 98,
+     "t": 1.633
+    },
+    "wdev": {
+     "v": 32.6,
+     "f": 100,
+     "t": 1.667
+    },
+    "total_held": {
+     "v": 103.6,
+     "f": 48,
+     "t": 0.8
+    },
+    "joint_held": {
+     "v": 103.6,
+     "f": 48,
+     "t": 0.8
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 34.6,
+     "f": 50,
+     "t": 0.833
+    },
+    "over_frames": 1,
+    "over_in": 1,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.533,
+      0.953
+     ]
+    ],
+    "worst_out": {
+     "v": 9.3,
+     "f": 98,
+     "t": 1.633
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "malakar_walk",
+   "arm": "l",
+   "frames": 97,
+   "held": [],
+   "held_frames": 0,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 0.7,
+   "flex_max": 40.4,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 43,
+     "t": 0.717
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 2.5,
+     "f": 19,
+     "t": 0.317
+    },
+    "wrap_max": {
+     "v": 3.3,
+     "f": 19,
+     "t": 0.317
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 23,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 4.5,
+     "f": 19,
+     "t": 0.317
+    },
+    "total": {
+     "v": 4.9,
+     "f": 14,
+     "t": 0.233
+    },
+    "wflex": {
+     "v": 7.4,
+     "f": 74,
+     "t": 1.233
+    },
+    "wdev": {
+     "v": 28.7,
+     "f": 13,
+     "t": 0.217
+    },
+    "total_held": null,
+    "joint_held": null
+   },
+   "snaps": {
+    "max": {
+     "v": 2.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 2.0,
+     "f": 6,
+     "t": 0.1
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  },
+  {
+   "clip": "malakar_walk",
+   "arm": "r",
+   "frames": 97,
+   "held": [
+    "malakar_axe"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 14.3,
+   "flex_max": 123.9,
+   "hi_frames": 97,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 2.4,
+     "f": 22,
+     "t": 0.367
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 38,
+     "t": 0.633
+    },
+    "step_hi": {
+     "v": 0.4,
+     "f": 32,
+     "t": 0.533
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 2.9,
+     "f": 78,
+     "t": 1.3
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 2.8,
+     "f": 78,
+     "t": 1.3
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 38,
+     "t": 0.633
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 2.4,
+     "f": 22,
+     "t": 0.367
+    },
+    "wrap_max": {
+     "v": 13.7,
+     "f": 41,
+     "t": 0.683
+    }
+   },
+   "wrist": {
+    "fail_frames": 0,
+    "fail_any_frames": 0,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 3.5,
+     "f": 40,
+     "t": 0.667
+    },
+    "total": {
+     "v": 22.8,
+     "f": 41,
+     "t": 0.683
+    },
+    "wflex": {
+     "v": 16.8,
+     "f": 89,
+     "t": 1.483
+    },
+    "wdev": {
+     "v": 14.3,
+     "f": 65,
+     "t": 1.083
+    },
+    "total_held": {
+     "v": 22.8,
+     "f": 41,
+     "t": 0.683
+    },
+    "joint_held": {
+     "v": 3.5,
+     "f": 40,
+     "t": 0.667
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.4,
+     "f": 32,
+     "t": 0.533
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.4,
+     "f": 32,
+     "t": 0.533
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": true,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": true
+  }
+ ]
+}

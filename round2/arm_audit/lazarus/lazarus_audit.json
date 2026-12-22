@@ -1,0 +1,4628 @@
+{
+ "meta": {
+  "gid": "lazarus",
+  "layout": {
+   "l": "chain",
+   "r": "chain"
+  },
+  "twist_bone": {
+   "l": "forearm_tw.l",
+   "r": "forearm_tw.r"
+  },
+  "idle_wrap_base": {
+   "l": 83.10345585346165,
+   "r": 15.075809178767551
+  },
+  "bend_ref": {
+   "l": [
+    0.859,
+    0.512
+   ],
+   "r": [
+    -0.217,
+    0.976
+   ]
+  },
+  "rules": {
+   "elbow": "flex>110: wrapb<=60, |lowerarm own twist|<=60, band step<=15/frame (elbow_gate); flex>60: |az|<=90 (not inverted), az step<=30/frame (no pop); |az|>45 counted (k19 info)",
+   "wrist": "held hand: |joint vs twist bone|<=30, |total|<=85, |flex|<=40, |dev|<=25",
+   "snaps": "hand vs lowerarm turn <=15/frame outside [hit-0.30,hit+0.12], <=30 inside, never >45"
+  },
+  "held": [
+   [
+    "lazarus_axe.glb",
+    "handslot.r"
+   ],
+   [
+    "lazarus_shield.glb",
+    "handslot.l"
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "clip": "lazarus_block",
+   "arm": "l",
+   "frames": 37,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 37,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 37,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 8.1,
+     "f": 14,
+     "t": 0.233
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 29,
+     "t": 0.483
+    },
+    "step_hi": {
+     "v": 0.2,
+     "f": 5,
+     "t": 0.083
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 37,
+    "az60": {
+     "v": 78.7,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 19.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 29,
+     "t": 0.483
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 8.1,
+     "f": 14,
+     "t": 0.233
+    },
+    "wrap_max": {
+     "v": 78.7,
+     "f": 36,
+     "t": 0.6
+    }
+   },
+   "wrist": {
+    "fail_frames": 37,
+    "fail_any_frames": 37,
+    "exempt_frames": 0,
+    "joint_frames": 37,
+    "total_frames": 37,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 136.4,
+     "f": 36,
+     "t": 0.6
+    },
+    "wflex": {
+     "v": 7.2,
+     "f": 15,
+     "t": 0.25
+    },
+    "wdev": {
+     "v": 10.9,
+     "f": 10,
+     "t": 0.167
+    },
+    "total_held": {
+     "v": 136.4,
+     "f": 36,
+     "t": 0.6
+    },
+    "joint_held": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.3,
+     "f": 5,
+     "t": 0.083
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.3,
+     "f": 5,
+     "t": 0.083
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_block",
+   "arm": "r",
+   "frames": 37,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 37,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 77.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 27.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.2,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 6.6,
+     "f": 13,
+     "t": 0.217
+    },
+    "wrap_max": {
+     "v": 21.7,
+     "f": 13,
+     "t": 0.217
+    }
+   },
+   "wrist": {
+    "fail_frames": 37,
+    "fail_any_frames": 37,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 37,
+    "joint": {
+     "v": 17.2,
+     "f": 14,
+     "t": 0.233
+    },
+    "total": {
+     "v": 41.6,
+     "f": 12,
+     "t": 0.2
+    },
+    "wflex": {
+     "v": 6.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 41.6,
+     "f": 12,
+     "t": 0.2
+    },
+    "joint_held": {
+     "v": 17.2,
+     "f": 14,
+     "t": 0.233
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.7,
+     "f": 5,
+     "t": 0.083
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 1.7,
+     "f": 5,
+     "t": 0.083
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_brace",
+   "arm": "l",
+   "frames": 61,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 61,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 113.7,
+   "hi_frames": 61,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 10.2,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "step_hi": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 61,
+    "az60": {
+     "v": 62.3,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 3.1,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 10.2,
+     "f": 0,
+     "t": 0.0
+    },
+    "wrap_max": {
+     "v": 72.9,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 61,
+    "fail_any_frames": 61,
+    "exempt_frames": 0,
+    "joint_frames": 61,
+    "total_frames": 61,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 46.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 132.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 7.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 11.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 132.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 46.9,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_brace",
+   "arm": "r",
+   "frames": 61,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 61,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 75.5,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 11.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 0.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 5.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "wrap_max": {
+     "v": 20.9,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 61,
+    "fail_any_frames": 61,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 61,
+    "joint": {
+     "v": 15.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 41.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 1.3,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 33.1,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 41.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 15.9,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_burrow",
+   "arm": "l",
+   "frames": 85,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 85,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 8,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 8.8,
+     "f": 7,
+     "t": 0.117
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 3,
+     "t": 0.05
+    },
+    "step_hi": {
+     "v": 0.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 20,
+    "az60": {
+     "v": 78.7,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 19.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 26.5,
+     "f": 25,
+     "t": 0.417
+    },
+    "wrap_max": {
+     "v": 78.7,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 85,
+    "fail_any_frames": 85,
+    "exempt_frames": 0,
+    "joint_frames": 20,
+    "total_frames": 85,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 136.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 11.9,
+     "f": 47,
+     "t": 0.783
+    },
+    "wdev": {
+     "v": 11.5,
+     "f": 25,
+     "t": 0.417
+    },
+    "total_held": {
+     "v": 136.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.6,
+     "f": 18,
+     "t": 0.3
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.6,
+     "f": 18,
+     "t": 0.3
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_burrow",
+   "arm": "r",
+   "frames": 85,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 85,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 77.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 27.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.2,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 54,
+     "t": 0.9
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 6.9,
+     "f": 47,
+     "t": 0.783
+    },
+    "wrap_max": {
+     "v": 22.0,
+     "f": 47,
+     "t": 0.783
+    }
+   },
+   "wrist": {
+    "fail_frames": 79,
+    "fail_any_frames": 79,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 79,
+    "joint": {
+     "v": 15.7,
+     "f": 47,
+     "t": 0.783
+    },
+    "total": {
+     "v": 45.1,
+     "f": 47,
+     "t": 0.783
+    },
+    "wflex": {
+     "v": 16.8,
+     "f": 47,
+     "t": 0.783
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 45.1,
+     "f": 47,
+     "t": 0.783
+    },
+    "joint_held": {
+     "v": 15.7,
+     "f": 47,
+     "t": 0.783
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.8,
+     "f": 18,
+     "t": 0.3
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.8,
+     "f": 18,
+     "t": 0.3
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_charge",
+   "arm": "l",
+   "frames": 37,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 37,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 115.5,
+   "hi_frames": 37,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 2.3,
+     "f": 9,
+     "t": 0.15
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 21,
+     "t": 0.35
+    },
+    "step_hi": {
+     "v": 0.0,
+     "f": 17,
+     "t": 0.283
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 37,
+    "az60": {
+     "v": 55.6,
+     "f": 9,
+     "t": 0.15
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 5.3,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 21,
+     "t": 0.35
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 2.3,
+     "f": 9,
+     "t": 0.15
+    },
+    "wrap_max": {
+     "v": 85.4,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "wrist": {
+    "fail_frames": 37,
+    "fail_any_frames": 37,
+    "exempt_frames": 0,
+    "joint_frames": 37,
+    "total_frames": 37,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 67.3,
+     "f": 9,
+     "t": 0.15
+    },
+    "total": {
+     "v": 140.6,
+     "f": 9,
+     "t": 0.15
+    },
+    "wflex": {
+     "v": 5.8,
+     "f": 25,
+     "t": 0.417
+    },
+    "wdev": {
+     "v": 10.2,
+     "f": 27,
+     "t": 0.45
+    },
+    "total_held": {
+     "v": 140.6,
+     "f": 9,
+     "t": 0.15
+    },
+    "joint_held": {
+     "v": 67.3,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.1,
+     "f": 17,
+     "t": 0.283
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.1,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_charge",
+   "arm": "r",
+   "frames": 37,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 37,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 59.1,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": null,
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": null,
+    "elbow_any": {
+     "v": 0.0,
+     "f": 26,
+     "t": 0.433
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 7.1,
+     "f": 9,
+     "t": 0.15
+    },
+    "wrap_max": {
+     "v": 22.2,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "wrist": {
+    "fail_frames": 37,
+    "fail_any_frames": 37,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 37,
+    "joint": {
+     "v": 16.5,
+     "f": 9,
+     "t": 0.15
+    },
+    "total": {
+     "v": 44.3,
+     "f": 9,
+     "t": 0.15
+    },
+    "wflex": {
+     "v": 3.8,
+     "f": 9,
+     "t": 0.15
+    },
+    "wdev": {
+     "v": 33.2,
+     "f": 27,
+     "t": 0.45
+    },
+    "total_held": {
+     "v": 44.3,
+     "f": 9,
+     "t": 0.15
+    },
+    "joint_held": {
+     "v": 16.5,
+     "f": 9,
+     "t": 0.15
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.5,
+     "f": 2,
+     "t": 0.033
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.5,
+     "f": 2,
+     "t": 0.033
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_chop",
+   "arm": "l",
+   "frames": 97,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 21,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 11.8,
+     "f": 88,
+     "t": 1.467
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 5,
+     "t": 0.083
+    },
+    "step_hi": {
+     "v": 1.1,
+     "f": 88,
+     "t": 1.467
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 59,
+    "az60": {
+     "v": 78.7,
+     "f": 96,
+     "t": 1.6
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 19.5,
+     "f": 96,
+     "t": 1.6
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 5,
+     "t": 0.083
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 31.8,
+     "f": 74,
+     "t": 1.233
+    },
+    "wrap_max": {
+     "v": 108.7,
+     "f": 34,
+     "t": 0.567
+    }
+   },
+   "wrist": {
+    "fail_frames": 97,
+    "fail_any_frames": 97,
+    "exempt_frames": 0,
+    "joint_frames": 56,
+    "total_frames": 97,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 103.9,
+     "f": 34,
+     "t": 0.567
+    },
+    "total": {
+     "v": 156.2,
+     "f": 34,
+     "t": 0.567
+    },
+    "wflex": {
+     "v": 14.5,
+     "f": 48,
+     "t": 0.8
+    },
+    "wdev": {
+     "v": 10.7,
+     "f": 84,
+     "t": 1.4
+    },
+    "total_held": {
+     "v": 156.2,
+     "f": 34,
+     "t": 0.567
+    },
+    "joint_held": {
+     "v": 103.9,
+     "f": 34,
+     "t": 0.567
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 19.8,
+     "f": 39,
+     "t": 0.65
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 1.4,
+     "f": 77,
+     "t": 1.283
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_chop",
+   "arm": "r",
+   "frames": 97,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 137.1,
+   "hi_frames": 14,
+   "elbow": {
+    "fail_frames": 15,
+    "wrap_frames": 14,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 106.3,
+     "f": 33,
+     "t": 0.55
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 35,
+     "t": 0.583
+    },
+    "step_hi": {
+     "v": 35.6,
+     "f": 38,
+     "t": 0.633
+    },
+    "hand_snaps": true,
+    "inv_frames": 18,
+    "inv_worst": {
+     "v": 125.6,
+     "f": 33,
+     "t": 0.55
+    },
+    "azoff_frames": 25,
+    "az60": {
+     "v": 125.6,
+     "f": 33,
+     "t": 0.55
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 138.1,
+     "f": 33,
+     "t": 0.55
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 35,
+     "t": 0.583
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 106.3,
+     "f": 33,
+     "t": 0.55
+    },
+    "wrap_max": {
+     "v": 121.4,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "wrist": {
+    "fail_frames": 66,
+    "fail_any_frames": 66,
+    "exempt_frames": 0,
+    "joint_frames": 29,
+    "total_frames": 16,
+    "flex_frames": 0,
+    "dev_frames": 38,
+    "joint": {
+     "v": 146.2,
+     "f": 33,
+     "t": 0.55
+    },
+    "total": {
+     "v": 134.5,
+     "f": 33,
+     "t": 0.55
+    },
+    "wflex": {
+     "v": 16.3,
+     "f": 19,
+     "t": 0.317
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 134.5,
+     "f": 33,
+     "t": 0.55
+    },
+    "joint_held": {
+     "v": 146.2,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 44.3,
+     "f": 39,
+     "t": 0.65
+    },
+    "over_frames": 2,
+    "over_in": 2,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 6.6,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": false,
+    "inv": false
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_death",
+   "arm": "l",
+   "frames": 133,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 17,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 132.8,
+   "hi_frames": 40,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 5.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 26,
+     "t": 0.433
+    },
+    "step_hi": {
+     "v": 0.9,
+     "f": 40,
+     "t": 0.667
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 51,
+    "az60": {
+     "v": 81.0,
+     "f": 27,
+     "t": 0.45
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 21.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 26,
+     "t": 0.433
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 42.3,
+     "f": 90,
+     "t": 1.5
+    },
+    "wrap_max": {
+     "v": 107.3,
+     "f": 62,
+     "t": 1.033
+    }
+   },
+   "wrist": {
+    "fail_frames": 17,
+    "fail_any_frames": 92,
+    "exempt_frames": 0,
+    "joint_frames": 17,
+    "total_frames": 17,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 101.8,
+     "f": 62,
+     "t": 1.033
+    },
+    "total": {
+     "v": 155.4,
+     "f": 60,
+     "t": 1.0
+    },
+    "wflex": {
+     "v": 17.4,
+     "f": 111,
+     "t": 1.85
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 27,
+     "t": 0.45
+    },
+    "total_held": {
+     "v": 136.4,
+     "f": 4,
+     "t": 0.067
+    },
+    "joint_held": {
+     "v": 56.4,
+     "f": 2,
+     "t": 0.033
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 3.3,
+     "f": 84,
+     "t": 1.4
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 3.3,
+     "f": 84,
+     "t": 1.4
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_death",
+   "arm": "r",
+   "frames": 133,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 17,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 81.3,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 28.5,
+     "f": 42,
+     "t": 0.7
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 16.0,
+     "f": 42,
+     "t": 0.7
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 29,
+     "t": 0.483
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 15.1,
+     "f": 132,
+     "t": 2.2
+    },
+    "wrap_max": {
+     "v": 15.8,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "wrist": {
+    "fail_frames": 17,
+    "fail_any_frames": 43,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 17,
+    "joint": {
+     "v": 12.1,
+     "f": 27,
+     "t": 0.45
+    },
+    "total": {
+     "v": 31.0,
+     "f": 27,
+     "t": 0.45
+    },
+    "wflex": {
+     "v": 9.0,
+     "f": 61,
+     "t": 1.017
+    },
+    "wdev": {
+     "v": 34.2,
+     "f": 27,
+     "t": 0.45
+    },
+    "total_held": {
+     "v": 29.6,
+     "f": 16,
+     "t": 0.267
+    },
+    "joint_held": {
+     "v": 11.5,
+     "f": 16,
+     "t": 0.267
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.4,
+     "f": 49,
+     "t": 0.817
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 1.4,
+     "f": 49,
+     "t": 0.817
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_emerge",
+   "arm": "l",
+   "frames": 85,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 85,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 133.0,
+   "hi_frames": 39,
+   "elbow": {
+    "fail_frames": 5,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 5,
+    "wrapb_hi": {
+     "v": 48.7,
+     "f": 47,
+     "t": 0.783
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 74,
+     "t": 1.233
+    },
+    "step_hi": {
+     "v": 23.0,
+     "f": 72,
+     "t": 1.2
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 43,
+    "az60": {
+     "v": 78.7,
+     "f": 84,
+     "t": 1.4
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 136.8,
+     "f": 59,
+     "t": 0.983
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 74,
+     "t": 1.233
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 63.1,
+     "f": 67,
+     "t": 1.117
+    },
+    "wrap_max": {
+     "v": 105.1,
+     "f": 77,
+     "t": 1.283
+    }
+   },
+   "wrist": {
+    "fail_frames": 79,
+    "fail_any_frames": 79,
+    "exempt_frames": 0,
+    "joint_frames": 51,
+    "total_frames": 41,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 95.8,
+     "f": 76,
+     "t": 1.267
+    },
+    "total": {
+     "v": 158.1,
+     "f": 77,
+     "t": 1.283
+    },
+    "wflex": {
+     "v": 13.4,
+     "f": 29,
+     "t": 0.483
+    },
+    "wdev": {
+     "v": 12.8,
+     "f": 17,
+     "t": 0.283
+    },
+    "total_held": {
+     "v": 158.1,
+     "f": 77,
+     "t": 1.283
+    },
+    "joint_held": {
+     "v": 95.8,
+     "f": 76,
+     "t": 1.267
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 24.3,
+     "f": 71,
+     "t": 1.183
+    },
+    "over_frames": 14,
+    "over_in": 0,
+    "over_out": 14,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 24.3,
+     "f": 71,
+     "t": 1.183
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_emerge",
+   "arm": "r",
+   "frames": 85,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 85,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 114.4,
+   "hi_frames": 12,
+   "elbow": {
+    "fail_frames": 2,
+    "wrap_frames": 2,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 66.3,
+     "f": 42,
+     "t": 0.7
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 38,
+     "t": 0.633
+    },
+    "step_hi": {
+     "v": 9.4,
+     "f": 72,
+     "t": 1.2
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 29,
+    "az60": {
+     "v": 63.1,
+     "f": 58,
+     "t": 0.967
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 75.6,
+     "f": 58,
+     "t": 0.967
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 38,
+     "t": 0.633
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 97.6,
+     "f": 58,
+     "t": 0.967
+    },
+    "wrap_max": {
+     "v": 112.7,
+     "f": 58,
+     "t": 0.967
+    }
+   },
+   "wrist": {
+    "fail_frames": 71,
+    "fail_any_frames": 71,
+    "exempt_frames": 0,
+    "joint_frames": 42,
+    "total_frames": 37,
+    "flex_frames": 0,
+    "dev_frames": 58,
+    "joint": {
+     "v": 132.6,
+     "f": 58,
+     "t": 0.967
+    },
+    "total": {
+     "v": 130.9,
+     "f": 59,
+     "t": 0.983
+    },
+    "wflex": {
+     "v": 26.1,
+     "f": 38,
+     "t": 0.633
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 84,
+     "t": 1.4
+    },
+    "total_held": {
+     "v": 130.9,
+     "f": 59,
+     "t": 0.983
+    },
+    "joint_held": {
+     "v": 132.6,
+     "f": 58,
+     "t": 0.967
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 10.5,
+     "f": 31,
+     "t": 0.517
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 10.5,
+     "f": 31,
+     "t": 0.517
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_graves",
+   "arm": "l",
+   "frames": 121,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 121,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 133.0,
+   "hi_frames": 69,
+   "elbow": {
+    "fail_frames": 1,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 1,
+    "wrapb_hi": {
+     "v": 52.1,
+     "f": 51,
+     "t": 0.85
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 105,
+     "t": 1.75
+    },
+    "step_hi": {
+     "v": 15.9,
+     "f": 103,
+     "t": 1.717
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 87,
+    "az60": {
+     "v": 78.7,
+     "f": 120,
+     "t": 2.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 137.3,
+     "f": 76,
+     "t": 1.267
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 105,
+     "t": 1.75
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 62.1,
+     "f": 96,
+     "t": 1.6
+    },
+    "wrap_max": {
+     "v": 105.2,
+     "f": 109,
+     "t": 1.817
+    }
+   },
+   "wrist": {
+    "fail_frames": 95,
+    "fail_any_frames": 95,
+    "exempt_frames": 0,
+    "joint_frames": 83,
+    "total_frames": 46,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 95.7,
+     "f": 109,
+     "t": 1.817
+    },
+    "total": {
+     "v": 157.9,
+     "f": 110,
+     "t": 1.833
+    },
+    "wflex": {
+     "v": 13.9,
+     "f": 41,
+     "t": 0.683
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 3,
+     "t": 0.05
+    },
+    "total_held": {
+     "v": 157.9,
+     "f": 110,
+     "t": 1.833
+    },
+    "joint_held": {
+     "v": 95.7,
+     "f": 109,
+     "t": 1.817
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 23.3,
+     "f": 48,
+     "t": 0.8
+    },
+    "over_frames": 5,
+    "over_in": 0,
+    "over_out": 5,
+    "over45": 0,
+    "windows": [
+     [
+      0.533,
+      0.953
+     ]
+    ],
+    "worst_out": {
+     "v": 17.2,
+     "f": 101,
+     "t": 1.683
+    }
+   },
+   "pass": {
+    "elbow": false,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_graves",
+   "arm": "r",
+   "frames": 121,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 121,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 114.0,
+   "hi_frames": 6,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 24.6,
+     "f": 104,
+     "t": 1.733
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 106,
+     "t": 1.767
+    },
+    "step_hi": {
+     "v": 5.8,
+     "f": 104,
+     "t": 1.733
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 46,
+    "az60": {
+     "v": 50.9,
+     "f": 77,
+     "t": 1.283
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 63.4,
+     "f": 77,
+     "t": 1.283
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 106,
+     "t": 1.767
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 85.7,
+     "f": 78,
+     "t": 1.3
+    },
+    "wrap_max": {
+     "v": 100.8,
+     "f": 78,
+     "t": 1.3
+    }
+   },
+   "wrist": {
+    "fail_frames": 106,
+    "fail_any_frames": 106,
+    "exempt_frames": 0,
+    "joint_frames": 94,
+    "total_frames": 77,
+    "flex_frames": 0,
+    "dev_frames": 60,
+    "joint": {
+     "v": 113.9,
+     "f": 78,
+     "t": 1.3
+    },
+    "total": {
+     "v": 125.4,
+     "f": 79,
+     "t": 1.317
+    },
+    "wflex": {
+     "v": 15.4,
+     "f": 71,
+     "t": 1.183
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 125.4,
+     "f": 79,
+     "t": 1.317
+    },
+    "joint_held": {
+     "v": 113.9,
+     "f": 78,
+     "t": 1.3
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 6.8,
+     "f": 102,
+     "t": 1.7
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.533,
+      0.953
+     ]
+    ],
+    "worst_out": {
+     "v": 6.8,
+     "f": 102,
+     "t": 1.7
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_guard",
+   "arm": "l",
+   "frames": 97,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 117.2,
+   "hi_frames": 97,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 3.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "step_hi": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 97,
+    "az60": {
+     "v": 63.1,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 3.9,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 3.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "wrap_max": {
+     "v": 79.5,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 97,
+    "fail_any_frames": 97,
+    "exempt_frames": 0,
+    "joint_frames": 97,
+    "total_frames": 97,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 57.7,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 137.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 6.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 137.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 57.7,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_guard",
+   "arm": "r",
+   "frames": 97,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 74.7,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 7.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 5.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 6.1,
+     "f": 0,
+     "t": 0.0
+    },
+    "wrap_max": {
+     "v": 21.1,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 97,
+    "fail_any_frames": 97,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 97,
+    "joint": {
+     "v": 16.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 40.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 4.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 32.3,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 40.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 16.6,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_hit",
+   "arm": "l",
+   "frames": 28,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 28,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 28,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 19.1,
+     "f": 8,
+     "t": 0.133
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 15,
+     "t": 0.25
+    },
+    "step_hi": {
+     "v": 2.4,
+     "f": 4,
+     "t": 0.067
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 28,
+    "az60": {
+     "v": 78.7,
+     "f": 27,
+     "t": 0.45
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 19.5,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 15,
+     "t": 0.25
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 19.1,
+     "f": 8,
+     "t": 0.133
+    },
+    "wrap_max": {
+     "v": 102.2,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "wrist": {
+    "fail_frames": 28,
+    "fail_any_frames": 28,
+    "exempt_frames": 0,
+    "joint_frames": 28,
+    "total_frames": 28,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 94.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "total": {
+     "v": 150.7,
+     "f": 8,
+     "t": 0.133
+    },
+    "wflex": {
+     "v": 6.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 150.7,
+     "f": 8,
+     "t": 0.133
+    },
+    "joint_held": {
+     "v": 94.5,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 2.5,
+     "f": 4,
+     "t": 0.067
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 2.5,
+     "f": 4,
+     "t": 0.067
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_hit",
+   "arm": "r",
+   "frames": 28,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 28,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 77.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 27.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.2,
+     "f": 27,
+     "t": 0.45
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 7,
+     "t": 0.117
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 1.7,
+     "f": 8,
+     "t": 0.133
+    },
+    "wrap_max": {
+     "v": 16.8,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "wrist": {
+    "fail_frames": 28,
+    "fail_any_frames": 28,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 28,
+    "joint": {
+     "v": 13.9,
+     "f": 8,
+     "t": 0.133
+    },
+    "total": {
+     "v": 30.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "wflex": {
+     "v": 6.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "total_held": {
+     "v": 30.5,
+     "f": 8,
+     "t": 0.133
+    },
+    "joint_held": {
+     "v": 13.9,
+     "f": 8,
+     "t": 0.133
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.3,
+     "f": 4,
+     "t": 0.067
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 1.3,
+     "f": 4,
+     "t": 0.067
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_idle",
+   "arm": "l",
+   "frames": 193,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 193,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 130.9,
+   "hi_frames": 193,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 8.7,
+     "f": 168,
+     "t": 2.8
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 22,
+     "t": 0.367
+    },
+    "step_hi": {
+     "v": 0.2,
+     "f": 139,
+     "t": 2.317
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 193,
+    "az60": {
+     "v": 81.0,
+     "f": 72,
+     "t": 1.2
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 21.8,
+     "f": 72,
+     "t": 1.2
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 22,
+     "t": 0.367
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 8.7,
+     "f": 168,
+     "t": 2.8
+    },
+    "wrap_max": {
+     "v": 83.1,
+     "f": 24,
+     "t": 0.4
+    }
+   },
+   "wrist": {
+    "fail_frames": 193,
+    "fail_any_frames": 193,
+    "exempt_frames": 0,
+    "joint_frames": 193,
+    "total_frames": 193,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 63.5,
+     "f": 24,
+     "t": 0.4
+    },
+    "total": {
+     "v": 139.1,
+     "f": 24,
+     "t": 0.4
+    },
+    "wflex": {
+     "v": 7.4,
+     "f": 168,
+     "t": 2.8
+    },
+    "wdev": {
+     "v": 10.9,
+     "f": 168,
+     "t": 2.8
+    },
+    "total_held": {
+     "v": 139.1,
+     "f": 24,
+     "t": 0.4
+    },
+    "joint_held": {
+     "v": 63.5,
+     "f": 24,
+     "t": 0.4
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.2,
+     "f": 139,
+     "t": 2.317
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.2,
+     "f": 139,
+     "t": 2.317
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_idle",
+   "arm": "r",
+   "frames": 193,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 193,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 77.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 27.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.2,
+     "f": 0,
+     "t": 0.0
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wrap_max": {
+     "v": 15.1,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 193,
+    "fail_any_frames": 193,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 193,
+    "joint": {
+     "v": 11.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 29.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "wflex": {
+     "v": 6.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 29.6,
+     "f": 0,
+     "t": 0.0
+    },
+    "joint_held": {
+     "v": 11.5,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_rise",
+   "arm": "l",
+   "frames": 157,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 157,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 130.0,
+   "hi_frames": 58,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 20.5,
+     "f": 99,
+     "t": 1.65
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 119,
+     "t": 1.983
+    },
+    "step_hi": {
+     "v": 0.7,
+     "f": 104,
+     "t": 1.733
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 67,
+    "az60": {
+     "v": 81.2,
+     "f": 135,
+     "t": 2.25
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 22.6,
+     "f": 65,
+     "t": 1.083
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 119,
+     "t": 1.983
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 56.0,
+     "f": 61,
+     "t": 1.017
+    },
+    "wrap_max": {
+     "v": 119.6,
+     "f": 73,
+     "t": 1.217
+    }
+   },
+   "wrist": {
+    "fail_frames": 131,
+    "fail_any_frames": 131,
+    "exempt_frames": 0,
+    "joint_frames": 128,
+    "total_frames": 94,
+    "flex_frames": 33,
+    "dev_frames": 0,
+    "joint": {
+     "v": 121.4,
+     "f": 73,
+     "t": 1.217
+    },
+    "total": {
+     "v": 163.0,
+     "f": 73,
+     "t": 1.217
+    },
+    "wflex": {
+     "v": 52.1,
+     "f": 50,
+     "t": 0.833
+    },
+    "wdev": {
+     "v": 12.2,
+     "f": 64,
+     "t": 1.067
+    },
+    "total_held": {
+     "v": 163.0,
+     "f": 73,
+     "t": 1.217
+    },
+    "joint_held": {
+     "v": 121.4,
+     "f": 73,
+     "t": 1.217
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 14.1,
+     "f": 64,
+     "t": 1.067
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 14.1,
+     "f": 64,
+     "t": 1.067
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_rise",
+   "arm": "r",
+   "frames": 157,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 157,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 82.3,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 28.2,
+     "f": 135,
+     "t": 2.25
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.7,
+     "f": 135,
+     "t": 2.25
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 124,
+     "t": 2.067
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 96.9,
+     "f": 74,
+     "t": 1.233
+    },
+    "wrap_max": {
+     "v": 112.0,
+     "f": 74,
+     "t": 1.233
+    }
+   },
+   "wrist": {
+    "fail_frames": 133,
+    "fail_any_frames": 133,
+    "exempt_frames": 0,
+    "joint_frames": 93,
+    "total_frames": 79,
+    "flex_frames": 0,
+    "dev_frames": 59,
+    "joint": {
+     "v": 131.1,
+     "f": 73,
+     "t": 1.217
+    },
+    "total": {
+     "v": 150.9,
+     "f": 47,
+     "t": 0.783
+    },
+    "wflex": {
+     "v": 11.0,
+     "f": 52,
+     "t": 0.867
+    },
+    "wdev": {
+     "v": 35.7,
+     "f": 135,
+     "t": 2.25
+    },
+    "total_held": {
+     "v": 150.9,
+     "f": 47,
+     "t": 0.783
+    },
+    "joint_held": {
+     "v": 131.1,
+     "f": 73,
+     "t": 1.217
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 4.4,
+     "f": 24,
+     "t": 0.4
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 4.4,
+     "f": 24,
+     "t": 0.4
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_roar",
+   "arm": "l",
+   "frames": 133,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 133,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 19,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 23.9,
+     "f": 9,
+     "t": 0.15
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 6,
+     "t": 0.1
+    },
+    "step_hi": {
+     "v": 3.5,
+     "f": 10,
+     "t": 0.167
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 35,
+    "az60": {
+     "v": 78.7,
+     "f": 132,
+     "t": 2.2
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 46.8,
+     "f": 37,
+     "t": 0.617
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 6,
+     "t": 0.1
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 40.7,
+     "f": 20,
+     "t": 0.333
+    },
+    "wrap_max": {
+     "v": 78.7,
+     "f": 132,
+     "t": 2.2
+    }
+   },
+   "wrist": {
+    "fail_frames": 44,
+    "fail_any_frames": 44,
+    "exempt_frames": 0,
+    "joint_frames": 24,
+    "total_frames": 44,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    },
+    "total": {
+     "v": 136.4,
+     "f": 132,
+     "t": 2.2
+    },
+    "wflex": {
+     "v": 12.8,
+     "f": 27,
+     "t": 0.45
+    },
+    "wdev": {
+     "v": 10.7,
+     "f": 7,
+     "t": 0.117
+    },
+    "total_held": {
+     "v": 136.4,
+     "f": 132,
+     "t": 2.2
+    },
+    "joint_held": {
+     "v": 56.4,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 3.7,
+     "f": 13,
+     "t": 0.217
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 3.7,
+     "f": 13,
+     "t": 0.217
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_roar",
+   "arm": "r",
+   "frames": 133,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 133,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 77.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 32.8,
+     "f": 28,
+     "t": 0.467
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 45.3,
+     "f": 28,
+     "t": 0.467
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 26,
+     "t": 0.433
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 27.0,
+     "f": 28,
+     "t": 0.467
+    },
+    "wrap_max": {
+     "v": 42.1,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "wrist": {
+    "fail_frames": 29,
+    "fail_any_frames": 29,
+    "exempt_frames": 0,
+    "joint_frames": 10,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 19,
+    "joint": {
+     "v": 31.9,
+     "f": 28,
+     "t": 0.467
+    },
+    "total": {
+     "v": 80.6,
+     "f": 28,
+     "t": 0.467
+    },
+    "wflex": {
+     "v": 22.0,
+     "f": 93,
+     "t": 1.55
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 132,
+     "t": 2.2
+    },
+    "total_held": {
+     "v": 80.6,
+     "f": 28,
+     "t": 0.467
+    },
+    "joint_held": {
+     "v": 31.9,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 3.4,
+     "f": 13,
+     "t": 0.217
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 3.4,
+     "f": 13,
+     "t": 0.217
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_roots",
+   "arm": "l",
+   "frames": 97,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 134.1,
+   "hi_frames": 44,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 26.6,
+     "f": 29,
+     "t": 0.483
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 18,
+     "t": 0.3
+    },
+    "step_hi": {
+     "v": 1.4,
+     "f": 38,
+     "t": 0.633
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 52,
+    "az60": {
+     "v": 78.7,
+     "f": 96,
+     "t": 1.6
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 19.5,
+     "f": 96,
+     "t": 1.6
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 18,
+     "t": 0.3
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 35.2,
+     "f": 60,
+     "t": 1.0
+    },
+    "wrap_max": {
+     "v": 118.3,
+     "f": 60,
+     "t": 1.0
+    }
+   },
+   "wrist": {
+    "fail_frames": 97,
+    "fail_any_frames": 97,
+    "exempt_frames": 0,
+    "joint_frames": 97,
+    "total_frames": 97,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 120.6,
+     "f": 60,
+     "t": 1.0
+    },
+    "total": {
+     "v": 160.4,
+     "f": 60,
+     "t": 1.0
+    },
+    "wflex": {
+     "v": 6.8,
+     "f": 96,
+     "t": 1.6
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 0,
+     "t": 0.0
+    },
+    "total_held": {
+     "v": 160.4,
+     "f": 60,
+     "t": 1.0
+    },
+    "joint_held": {
+     "v": 120.6,
+     "f": 60,
+     "t": 1.0
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.6,
+     "f": 39,
+     "t": 0.65
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 1.2,
+     "f": 85,
+     "t": 1.417
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_roots",
+   "arm": "r",
+   "frames": 97,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 97,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 120.9,
+   "hi_frames": 10,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 36.7,
+     "f": 33,
+     "t": 0.55
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 27,
+     "t": 0.45
+    },
+    "step_hi": {
+     "v": 7.2,
+     "f": 37,
+     "t": 0.617
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 27.8,
+     "f": 0,
+     "t": 0.0
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 33.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 27,
+     "t": 0.45
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 36.7,
+     "f": 33,
+     "t": 0.55
+    },
+    "wrap_max": {
+     "v": 51.8,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "wrist": {
+    "fail_frames": 81,
+    "fail_any_frames": 81,
+    "exempt_frames": 0,
+    "joint_frames": 18,
+    "total_frames": 10,
+    "flex_frames": 0,
+    "dev_frames": 65,
+    "joint": {
+     "v": 40.1,
+     "f": 33,
+     "t": 0.55
+    },
+    "total": {
+     "v": 93.9,
+     "f": 33,
+     "t": 0.55
+    },
+    "wflex": {
+     "v": 32.4,
+     "f": 33,
+     "t": 0.55
+    },
+    "wdev": {
+     "v": 37.3,
+     "f": 50,
+     "t": 0.833
+    },
+    "total_held": {
+     "v": 93.9,
+     "f": 33,
+     "t": 0.55
+    },
+    "joint_held": {
+     "v": 40.1,
+     "f": 33,
+     "t": 0.55
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 31.8,
+     "f": 39,
+     "t": 0.65
+    },
+    "over_frames": 1,
+    "over_in": 1,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.367,
+      0.787
+     ]
+    ],
+    "worst_out": {
+     "v": 3.9,
+     "f": 15,
+     "t": 0.25
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_run",
+   "arm": "l",
+   "frames": 44,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 44,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 129.6,
+   "hi_frames": 44,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 11.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 41,
+     "t": 0.683
+    },
+    "step_hi": {
+     "v": 0.3,
+     "f": 43,
+     "t": 0.717
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 44,
+    "az60": {
+     "v": 80.4,
+     "f": 32,
+     "t": 0.533
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 21.2,
+     "f": 32,
+     "t": 0.533
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 41,
+     "t": 0.683
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 11.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "wrap_max": {
+     "v": 77.2,
+     "f": 11,
+     "t": 0.183
+    }
+   },
+   "wrist": {
+    "fail_frames": 44,
+    "fail_any_frames": 44,
+    "exempt_frames": 0,
+    "joint_frames": 44,
+    "total_frames": 44,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 53.9,
+     "f": 11,
+     "t": 0.183
+    },
+    "total": {
+     "v": 135.5,
+     "f": 11,
+     "t": 0.183
+    },
+    "wflex": {
+     "v": 7.8,
+     "f": 32,
+     "t": 0.533
+    },
+    "wdev": {
+     "v": 10.9,
+     "f": 32,
+     "t": 0.533
+    },
+    "total_held": {
+     "v": 135.5,
+     "f": 11,
+     "t": 0.183
+    },
+    "joint_held": {
+     "v": 53.9,
+     "f": 11,
+     "t": 0.183
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.3,
+     "f": 43,
+     "t": 0.717
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.3,
+     "f": 43,
+     "t": 0.717
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_run",
+   "arm": "r",
+   "frames": 44,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 44,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 81.0,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 41.0,
+     "f": 11,
+     "t": 0.183
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 28.4,
+     "f": 11,
+     "t": 0.183
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 35,
+     "t": 0.583
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.7,
+     "f": 32,
+     "t": 0.533
+    },
+    "wrap_max": {
+     "v": 14.7,
+     "f": 12,
+     "t": 0.2
+    }
+   },
+   "wrist": {
+    "fail_frames": 44,
+    "fail_any_frames": 44,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 44,
+    "joint": {
+     "v": 11.4,
+     "f": 11,
+     "t": 0.183
+    },
+    "total": {
+     "v": 28.8,
+     "f": 41,
+     "t": 0.683
+    },
+    "wflex": {
+     "v": 7.4,
+     "f": 32,
+     "t": 0.533
+    },
+    "wdev": {
+     "v": 32.7,
+     "f": 15,
+     "t": 0.25
+    },
+    "total_held": {
+     "v": 28.8,
+     "f": 41,
+     "t": 0.683
+    },
+    "joint_held": {
+     "v": 11.4,
+     "f": 11,
+     "t": 0.183
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 16,
+     "t": 0.267
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 16,
+     "t": 0.267
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_toss",
+   "arm": "l",
+   "frames": 91,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 91,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 128.2,
+   "hi_frames": 24,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 11.8,
+     "f": 9,
+     "t": 0.15
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    },
+    "step_hi": {
+     "v": 1.3,
+     "f": 7,
+     "t": 0.117
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 41,
+    "az60": {
+     "v": 79.0,
+     "f": 5,
+     "t": 0.083
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 35.1,
+     "f": 49,
+     "t": 0.817
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 0,
+     "t": 0.0
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 42.3,
+     "f": 49,
+     "t": 0.817
+    },
+    "wrap_max": {
+     "v": 125.4,
+     "f": 49,
+     "t": 0.817
+    }
+   },
+   "wrist": {
+    "fail_frames": 91,
+    "fail_any_frames": 91,
+    "exempt_frames": 0,
+    "joint_frames": 91,
+    "total_frames": 91,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 132.0,
+     "f": 49,
+     "t": 0.817
+    },
+    "total": {
+     "v": 165.0,
+     "f": 49,
+     "t": 0.817
+    },
+    "wflex": {
+     "v": 6.8,
+     "f": 90,
+     "t": 1.5
+    },
+    "wdev": {
+     "v": 10.5,
+     "f": 90,
+     "t": 1.5
+    },
+    "total_held": {
+     "v": 165.0,
+     "f": 49,
+     "t": 0.817
+    },
+    "joint_held": {
+     "v": 132.0,
+     "f": 49,
+     "t": 0.817
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.5,
+     "f": 15,
+     "t": 0.25
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.333,
+      0.753
+     ]
+    ],
+    "worst_out": {
+     "v": 1.5,
+     "f": 15,
+     "t": 0.25
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_toss",
+   "arm": "r",
+   "frames": 91,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 91,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 81.9,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 28.1,
+     "f": 6,
+     "t": 0.1
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.6,
+     "f": 6,
+     "t": 0.1
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 4,
+     "t": 0.067
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 103.5,
+     "f": 28,
+     "t": 0.467
+    },
+    "wrap_max": {
+     "v": 118.6,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "wrist": {
+    "fail_frames": 59,
+    "fail_any_frames": 59,
+    "exempt_frames": 0,
+    "joint_frames": 22,
+    "total_frames": 15,
+    "flex_frames": 0,
+    "dev_frames": 46,
+    "joint": {
+     "v": 142.5,
+     "f": 28,
+     "t": 0.467
+    },
+    "total": {
+     "v": 132.0,
+     "f": 28,
+     "t": 0.467
+    },
+    "wflex": {
+     "v": 13.2,
+     "f": 16,
+     "t": 0.267
+    },
+    "wdev": {
+     "v": 35.9,
+     "f": 6,
+     "t": 0.1
+    },
+    "total_held": {
+     "v": 132.0,
+     "f": 28,
+     "t": 0.467
+    },
+    "joint_held": {
+     "v": 142.5,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 36.2,
+     "f": 36,
+     "t": 0.6
+    },
+    "over_frames": 2,
+    "over_in": 2,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [
+     [
+      0.333,
+      0.753
+     ]
+    ],
+    "worst_out": {
+     "v": 14.2,
+     "f": 16,
+     "t": 0.267
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": false,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_walk",
+   "arm": "l",
+   "frames": 67,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 67,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 129.6,
+   "hi_frames": 67,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 5.9,
+     "f": 50,
+     "t": 0.833
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 10,
+     "t": 0.167
+    },
+    "step_hi": {
+     "v": 0.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 67,
+    "az60": {
+     "v": 79.2,
+     "f": 49,
+     "t": 0.817
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 20.0,
+     "f": 49,
+     "t": 0.817
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 10,
+     "t": 0.167
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 5.9,
+     "f": 50,
+     "t": 0.833
+    },
+    "wrap_max": {
+     "v": 82.0,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "wrist": {
+    "fail_frames": 67,
+    "fail_any_frames": 67,
+    "exempt_frames": 0,
+    "joint_frames": 67,
+    "total_frames": 67,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 61.7,
+     "f": 17,
+     "t": 0.283
+    },
+    "total": {
+     "v": 138.4,
+     "f": 17,
+     "t": 0.283
+    },
+    "wflex": {
+     "v": 7.0,
+     "f": 50,
+     "t": 0.833
+    },
+    "wdev": {
+     "v": 10.7,
+     "f": 49,
+     "t": 0.817
+    },
+    "total_held": {
+     "v": 138.4,
+     "f": 17,
+     "t": 0.283
+    },
+    "joint_held": {
+     "v": 61.7,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.1,
+     "f": 32,
+     "t": 0.533
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_walk",
+   "arm": "r",
+   "frames": 67,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 67,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 79.0,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 30.2,
+     "f": 17,
+     "t": 0.283
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 17.6,
+     "f": 17,
+     "t": 0.283
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 28,
+     "t": 0.467
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 0.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "wrap_max": {
+     "v": 15.2,
+     "f": 32,
+     "t": 0.533
+    }
+   },
+   "wrist": {
+    "fail_frames": 67,
+    "fail_any_frames": 67,
+    "exempt_frames": 0,
+    "joint_frames": 0,
+    "total_frames": 0,
+    "flex_frames": 0,
+    "dev_frames": 67,
+    "joint": {
+     "v": 11.6,
+     "f": 17,
+     "t": 0.283
+    },
+    "total": {
+     "v": 29.8,
+     "f": 49,
+     "t": 0.817
+    },
+    "wflex": {
+     "v": 6.0,
+     "f": 49,
+     "t": 0.817
+    },
+    "wdev": {
+     "v": 32.8,
+     "f": 16,
+     "t": 0.267
+    },
+    "total_held": {
+     "v": 29.8,
+     "f": 49,
+     "t": 0.817
+    },
+    "joint_held": {
+     "v": 11.6,
+     "f": 17,
+     "t": 0.283
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 0.0,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 0.0,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_whirl",
+   "arm": "l",
+   "frames": 55,
+   "held": [
+    "lazarus_shield"
+   ],
+   "held_frames": 55,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.l",
+   "base": 83.1,
+   "flex_max": 130.1,
+   "hi_frames": 55,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": {
+     "v": 28.0,
+     "f": 32,
+     "t": 0.533
+    },
+    "elbow_hi": {
+     "v": 0.0,
+     "f": 18,
+     "t": 0.3
+    },
+    "step_hi": {
+     "v": 1.0,
+     "f": 20,
+     "t": 0.333
+    },
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 46,
+    "az60": {
+     "v": 55.0,
+     "f": 14,
+     "t": 0.233
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 15.0,
+     "f": 42,
+     "t": 0.7
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 18,
+     "t": 0.3
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 28.0,
+     "f": 32,
+     "t": 0.533
+    },
+    "wrap_max": {
+     "v": 111.1,
+     "f": 32,
+     "t": 0.533
+    }
+   },
+   "wrist": {
+    "fail_frames": 55,
+    "fail_any_frames": 55,
+    "exempt_frames": 0,
+    "joint_frames": 55,
+    "total_frames": 55,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 109.1,
+     "f": 32,
+     "t": 0.533
+    },
+    "total": {
+     "v": 156.0,
+     "f": 32,
+     "t": 0.533
+    },
+    "wflex": {
+     "v": 5.7,
+     "f": 7,
+     "t": 0.117
+    },
+    "wdev": {
+     "v": 10.2,
+     "f": 3,
+     "t": 0.05
+    },
+    "total_held": {
+     "v": 156.0,
+     "f": 32,
+     "t": 0.533
+    },
+    "joint_held": {
+     "v": 109.1,
+     "f": 32,
+     "t": 0.533
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 1.0,
+     "f": 20,
+     "t": 0.333
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 1.0,
+     "f": 20,
+     "t": 0.333
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  },
+  {
+   "clip": "lazarus_whirl",
+   "arm": "r",
+   "frames": 55,
+   "held": [
+    "lazarus_axe"
+   ],
+   "held_frames": 55,
+   "twohand_frames": 0,
+   "twist_bone": "forearm_tw.r",
+   "base": 15.1,
+   "flex_max": 78.5,
+   "hi_frames": 0,
+   "elbow": {
+    "fail_frames": 0,
+    "wrap_frames": 0,
+    "twist_frames": 0,
+    "flip_frames": 0,
+    "wrapb_hi": null,
+    "elbow_hi": null,
+    "step_hi": null,
+    "hand_snaps": false,
+    "inv_frames": 0,
+    "inv_worst": null,
+    "azoff_frames": 0,
+    "az60": {
+     "v": 28.4,
+     "f": 48,
+     "t": 0.8
+    },
+    "pop_frames": 0,
+    "pop_worst": null,
+    "bend_dev_max60": {
+     "v": 20.4,
+     "f": 24,
+     "t": 0.4
+    },
+    "elbow_any": {
+     "v": 0.0,
+     "f": 44,
+     "t": 0.733
+    }
+   },
+   "wrap": {
+    "wrapb_max": {
+     "v": 66.7,
+     "f": 14,
+     "t": 0.233
+    },
+    "wrap_max": {
+     "v": 81.8,
+     "f": 14,
+     "t": 0.233
+    }
+   },
+   "wrist": {
+    "fail_frames": 35,
+    "fail_any_frames": 35,
+    "exempt_frames": 0,
+    "joint_frames": 35,
+    "total_frames": 29,
+    "flex_frames": 0,
+    "dev_frames": 0,
+    "joint": {
+     "v": 87.8,
+     "f": 14,
+     "t": 0.233
+    },
+    "total": {
+     "v": 110.4,
+     "f": 14,
+     "t": 0.233
+    },
+    "wflex": {
+     "v": 17.3,
+     "f": 52,
+     "t": 0.867
+    },
+    "wdev": {
+     "v": 23.7,
+     "f": 23,
+     "t": 0.383
+    },
+    "total_held": {
+     "v": 110.4,
+     "f": 14,
+     "t": 0.233
+    },
+    "joint_held": {
+     "v": 87.8,
+     "f": 14,
+     "t": 0.233
+    }
+   },
+   "snaps": {
+    "max": {
+     "v": 6.6,
+     "f": 3,
+     "t": 0.05
+    },
+    "over_frames": 0,
+    "over_in": 0,
+    "over_out": 0,
+    "over45": 0,
+    "windows": [],
+    "worst_out": {
+     "v": 6.6,
+     "f": 3,
+     "t": 0.05
+    }
+   },
+   "pass": {
+    "elbow": true,
+    "wrist": false,
+    "snaps": true,
+    "inv": true
+   },
+   "PASS": false
+  }
+ ]
+}
