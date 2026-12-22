@@ -1,6 +1,6 @@
 # Circle 4 (Greed) mob variants
 
-DoH branch `c4-mobs` 6799ad7a (contains circle-four 4d24dcba). No Tripo calls: every variant is a recolour of an
+DoH branch `c4-mobs` ada517cb (contains circle-four 4d24dcba). No Tripo calls: every variant is a recolour of an
 existing rigged Tripo mob body plus fitted Blender props, the C2/C3 floor-variant method. Each keeps its base's clips.
 
 | C4 id | base body | look |
@@ -19,12 +19,13 @@ existing rigged Tripo mob body plus fitted Blender props, the C2/C3 floor-varian
 - `c4_lineup_z8.jpg`: all of them at zoom 8, idle and attack.
 - `c4_before_after_z8.jpg`, `c4_before_after_attack_z8.jpg`: the current stand-ins (Mob look Classic) beside the variants.
 - `c4_closeups_z4.jpg`: each variant at zoom 4, idle / attack / death. The mimic's death falls out of its crop.
+- `c4_miser_grip_before_after.jpg`: the miser's sack grip, before (1.9 cm off his hand) and after (2 mm), Idle front, Idle game camera, Chop front (Blender, neutral light).
 - `c4_blender_base_vs_variant.jpg`: Blender look renders, base body vs variant, neutral and C4-like light.
 
 ## Prop gate (fv_rigid_gate, every clip, every 2nd frame; `gates/`)
 Worst crossings of the posed prop with the body:
 - coin_hound collar 0
-- miser sack 2 (2H Chop, one frame)
+- miser sack 2 (2H Chop, one frame); after the grip fix (pos x 0.15 -> 0.125, `gates/rg_miser_sack_v2.txt`): still 2, clearance to the hand 1.9 cm -> 2 mm in every clip
 - ledger_imp ledger 44 (grip)
 - waster sack 116 (his own fingers: grip)
 - usurer ledger 205 (thumb on CastRaise, as the shipped cultist's book)
@@ -42,3 +43,8 @@ Under Mob look Classic, `MobModels.entry` returned the entry with its "tripo" Di
 - beggar_soul raised a bool() SCRIPT ERROR.
 
 The classic entry now leaves the sub-entry out.
+
+## Miser grip fix (ada517cb)
+Tests after the fix, groups mob_ and fourth_circle: 1 fail, "hoarded, the Waster shelters 3.73 m behind his brother".
+That is the Avarice Twins guardian, not a C4 mob, and it passed on the same base in run 2 (1.81 m). Re-run alone,
+fourth_circle_guardians: ALL TESTS PASSED. Both known coop flakes passed.

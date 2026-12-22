@@ -1,0 +1,23 @@
+03:04:35 | INFO: Data are loaded, start creating Blender stuff
+03:04:36 | INFO: Blender create Mesh node mob_mb2
+03:04:36 | INFO: glTF import finished in 0.20s
+03:04:36 | INFO: Data are loaded, start creating Blender stuff
+03:04:36 | INFO: glTF import finished in 0.46s
+03:04:36 | INFO: Data are loaded, start creating Blender stuff
+03:04:36 | INFO: Blender create Mesh node om1_sack
+03:04:36 | INFO: glTF import finished in 0.03s
+RG CastLong   cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@144
+RG CastRaise  cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@84
+RG CastShoot  cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@66
+RG CenserSwing cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@72
+RG Chop       cross body 2@50 {'upperleg.r': 2} | props 0@-1  | inside 0.0300@52 | clear 0.0020@60
+RG Death      cross body 0@-1 {} | props 0@-1  | inside 0.0175@10 | clear 0.0020@144
+RG Hit        cross body 0@-1 {} | props 0@-1  | inside 0.0175@2 | clear 0.0020@30
+RG Idle       cross body 0@-1 {} | props 0@-1  | inside 0.0175@6 | clear 0.0020@192
+RG Run        cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@48
+RG Stab       cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@54
+RG Walk       cross body 0@-1 {} | props 0@-1  | inside 0.0175@0 | clear 0.0020@78
+RGATE done zz_miserfinal - c4_coin_sack.glb worst cross 2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
