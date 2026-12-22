@@ -1,0 +1,240 @@
+{
+ "_comment": "After-fight talk for Ser Gideon Prise (Depths of Hell), spoken after the Hand of Heaven bar empties, before the Spare/Finish choice. Same voice and settings as audio_req/gideon_voice.json (George, eleven_v3, no voice_settings, mp3_44100_128); apply voice_fx voices.gideon (fight-1 voice, not the exalted hoh chain: the light has left him). Two takes per line (_t0/_t1); the picked take is listed under 'picked' after the check. Source: Claude Doc story bible, 'What Gideon tells Ajvar' and 'Talitha in Hell, and Ruth at home'. Text final-checked by Fable 2026-12-22 (7 fixes applied). spare_go ends without the name: STT heard 'Ajvar' as 'Adjuvar', and co-op players pick their own names.",
+ "voice": "gideon",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "voice_name": "George (ElevenLabs premade)",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "output_format": "mp3_44100_128",
+ "items": [
+  {
+   "key": "talk_open",
+   "base": "voice_gideon_talk_open",
+   "take": 0,
+   "kind": "line",
+   "text": "[spent, quiet] Two weeks and two days it took me, the first time. Heaven gave me more... and still you stand.",
+   "file": "voice_gideon_talk_open_t0.mp3",
+   "used_by": "After his fight-2 death line ('Why... have you let go of my hand?'), kneeling in the rain, the light gone. Always plays."
+  },
+  {
+   "key": "talk_open",
+   "base": "voice_gideon_talk_open",
+   "take": 1,
+   "kind": "line",
+   "text": "[spent, quiet] Two weeks and two days it took me, the first time. Heaven gave me more... and still you stand.",
+   "file": "voice_gideon_talk_open_t1.mp3",
+   "used_by": "After his fight-2 death line ('Why... have you let go of my hand?'), kneeling in the rain, the light gone. Always plays."
+  },
+  {
+   "key": "talk_house",
+   "base": "voice_gideon_talk_house",
+   "take": 0,
+   "kind": "line",
+   "text": "[quiet, heavy] I guarded your house for a year. I owed you that much. Then I stopped.",
+   "file": "voice_gideon_talk_house_t0.mp3",
+   "used_by": "Bible line (AMSA-approved). Always plays, then the choice: Spare him / Finish it."
+  },
+  {
+   "key": "talk_house",
+   "base": "voice_gideon_talk_house",
+   "take": 1,
+   "kind": "line",
+   "text": "[quiet, heavy] I guarded your house for a year. I owed you that much. Then I stopped.",
+   "file": "voice_gideon_talk_house_t1.mp3",
+   "used_by": "Bible line (AMSA-approved). Always plays, then the choice: Spare him / Finish it."
+  },
+  {
+   "key": "spare_thieves",
+   "base": "voice_gideon_spare_thieves",
+   "take": 0,
+   "kind": "line",
+   "text": "[ashamed, slow] Thieves came, night after night, for your gold. I turned them away, one after another.",
+   "file": "voice_gideon_spare_thieves_t0.mp3",
+   "used_by": "Spare branch 1/5 (the thieves)."
+  },
+  {
+   "key": "spare_thieves",
+   "base": "voice_gideon_spare_thieves",
+   "take": 1,
+   "kind": "line",
+   "text": "[ashamed, slow] Thieves came, night after night, for your gold. I turned them away, one after another.",
+   "file": "voice_gideon_spare_thieves_t1.mp3",
+   "used_by": "Spare branch 1/5 (the thieves)."
+  },
+  {
+   "key": "spare_tired",
+   "base": "voice_gideon_spare_tired",
+   "take": 0,
+   "kind": "line",
+   "text": "[ashamed] But I was old, and tired. I told myself a widow and a child were no oath of mine. So I walked away.",
+   "file": "voice_gideon_spare_tired_t0.mp3",
+   "used_by": "Spare branch 2/5 (how tired he grew)."
+  },
+  {
+   "key": "spare_tired",
+   "base": "voice_gideon_spare_tired",
+   "take": 1,
+   "kind": "line",
+   "text": "[ashamed] But I was old, and tired. I told myself a widow and a child were no oath of mine. So I walked away.",
+   "file": "voice_gideon_spare_tired_t1.mp3",
+   "used_by": "Spare branch 2/5 (how tired he grew)."
+  },
+  {
+   "key": "spare_fire",
+   "base": "voice_gideon_spare_fire",
+   "take": 0,
+   "kind": "line",
+   "text": "[grieving] Soon after, the house burned. It was a trap. A noble's men set the fire and waited on the road. They took your wife alive.",
+   "file": "voice_gideon_spare_fire_t0.mp3",
+   "used_by": "Spare branch 3/5 (the fire, Ruth)."
+  },
+  {
+   "key": "spare_fire",
+   "base": "voice_gideon_spare_fire",
+   "take": 1,
+   "kind": "line",
+   "text": "[grieving] Soon after, the house burned. It was a trap. A noble's men set the fire and waited on the road. They took your wife alive.",
+   "file": "voice_gideon_spare_fire_t1.mp3",
+   "used_by": "Spare branch 3/5 (the fire, Ruth)."
+  },
+  {
+   "key": "spare_girl",
+   "base": "voice_gideon_spare_girl",
+   "take": 0,
+   "kind": "line",
+   "text": "[quiet, guilty] The girl was never found. I heard of it too late... and I did nothing.",
+   "file": "voice_gideon_spare_girl_t0.mp3",
+   "used_by": "Spare branch 4/5, default (Talitha's floor NOT played)."
+  },
+  {
+   "key": "spare_girl",
+   "base": "voice_gideon_spare_girl",
+   "take": 1,
+   "kind": "line",
+   "text": "[quiet, guilty] The girl was never found. I heard of it too late... and I did nothing.",
+   "file": "voice_gideon_spare_girl_t1.mp3",
+   "used_by": "Spare branch 4/5, default (Talitha's floor NOT played)."
+  },
+  {
+   "key": "spare_girl_found",
+   "base": "voice_gideon_spare_girl_found",
+   "take": 0,
+   "kind": "line",
+   "text": "[quiet, wondering] No one on earth found her. I found her here... alive. My light burns her, and still she was not afraid of me.",
+   "file": "voice_gideon_spare_girl_found_t0.mp3",
+   "used_by": "Spare branch 4/5, variant: replaces spare_girl when Talitha's floor has been played (Gideon met and protected her there)."
+  },
+  {
+   "key": "spare_girl_found",
+   "base": "voice_gideon_spare_girl_found",
+   "take": 1,
+   "kind": "line",
+   "text": "[quiet, wondering] No one on earth found her. I found her here... alive. My light burns her, and still she was not afraid of me.",
+   "file": "voice_gideon_spare_girl_found_t1.mp3",
+   "used_by": "Spare branch 4/5, variant: replaces spare_girl when Talitha's floor has been played (Gideon met and protected her there)."
+  },
+  {
+   "key": "spare_go",
+   "base": "voice_gideon_spare_go",
+   "take": 0,
+   "kind": "line",
+   "text": "[resolved, quiet] There is a part of me I left down here. I will go into the dark and face it. Do for them what I did not.",
+   "file": "voice_gideon_spare_go_t0.mp3",
+   "used_by": "Spare branch 5/5. He rises and walks into the fog (to the Pit, his shadow, the Warden). Sets gideon_spared."
+  },
+  {
+   "key": "spare_go",
+   "base": "voice_gideon_spare_go",
+   "take": 1,
+   "kind": "line",
+   "text": "[resolved, quiet] There is a part of me I left down here. I will go into the dark and face it. Do for them what I did not.",
+   "file": "voice_gideon_spare_go_t1.mp3",
+   "used_by": "Spare branch 5/5. He rises and walks into the fog (to the Pit, his shadow, the Warden). Sets gideon_spared."
+  },
+  {
+   "key": "finish",
+   "base": "voice_gideon_finish",
+   "take": 0,
+   "kind": "line",
+   "text": "[dying whisper] The house burned... the girl...",
+   "file": "voice_gideon_finish_t0.mp3",
+   "used_by": "Finish branch, his last words (bible line, AMSA-approved). Sets gideon_finished."
+  },
+  {
+   "key": "finish",
+   "base": "voice_gideon_finish",
+   "take": 1,
+   "kind": "line",
+   "text": "[dying whisper] The house burned... the girl...",
+   "file": "voice_gideon_finish_t1.mp3",
+   "used_by": "Finish branch, his last words (bible line, AMSA-approved). Sets gideon_finished."
+  }
+ ],
+ "picked": {
+  "talk_open": {
+   "take": 0,
+   "file": "voice_gideon_talk_open.mp3",
+   "game_path": "assets/audio/voice_gideon_talk_open.mp3",
+   "text": "[spent, quiet] Two weeks and two days it took me, the first time. Heaven gave me more... and still you stand.",
+   "used_by": "After his fight-2 death line ('Why... have you let go of my hand?'), kneeling in the rain, the light gone. Always plays."
+  },
+  "talk_house": {
+   "take": 0,
+   "file": "voice_gideon_talk_house.mp3",
+   "game_path": "assets/audio/voice_gideon_talk_house.mp3",
+   "text": "[quiet, heavy] I guarded your house for a year. I owed you that much. Then I stopped.",
+   "used_by": "Bible line (AMSA-approved). Always plays, then the choice: Spare him / Finish it."
+  },
+  "spare_thieves": {
+   "take": 0,
+   "file": "voice_gideon_spare_thieves.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_thieves.mp3",
+   "text": "[ashamed, slow] Thieves came, night after night, for your gold. I turned them away, one after another.",
+   "used_by": "Spare branch 1/5 (the thieves)."
+  },
+  "spare_tired": {
+   "take": 1,
+   "file": "voice_gideon_spare_tired.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_tired.mp3",
+   "text": "[ashamed] But I was old, and tired. I told myself a widow and a child were no oath of mine. So I walked away.",
+   "used_by": "Spare branch 2/5 (how tired he grew)."
+  },
+  "spare_fire": {
+   "take": 1,
+   "file": "voice_gideon_spare_fire.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_fire.mp3",
+   "text": "[grieving] Soon after, the house burned. It was a trap. A noble's men set the fire and waited on the road. They took your wife alive.",
+   "used_by": "Spare branch 3/5 (the fire, Ruth)."
+  },
+  "spare_girl": {
+   "take": 0,
+   "file": "voice_gideon_spare_girl.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_girl.mp3",
+   "text": "[quiet, guilty] The girl was never found. I heard of it too late... and I did nothing.",
+   "used_by": "Spare branch 4/5, default (Talitha's floor NOT played)."
+  },
+  "spare_girl_found": {
+   "take": 0,
+   "file": "voice_gideon_spare_girl_found.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_girl_found.mp3",
+   "text": "[quiet, wondering] No one on earth found her. I found her here... alive. My light burns her, and still she was not afraid of me.",
+   "used_by": "Spare branch 4/5, variant: replaces spare_girl when Talitha's floor has been played (Gideon met and protected her there)."
+  },
+  "spare_go": {
+   "take": 0,
+   "file": "voice_gideon_spare_go.mp3",
+   "game_path": "assets/audio/voice_gideon_spare_go.mp3",
+   "text": "[resolved, quiet] There is a part of me I left down here. I will go into the dark and face it. Do for them what I did not.",
+   "used_by": "Spare branch 5/5. He rises and walks into the fog (to the Pit, his shadow, the Warden). Sets gideon_spared."
+  },
+  "finish": {
+   "take": 1,
+   "file": "voice_gideon_finish.mp3",
+   "game_path": "assets/audio/voice_gideon_finish.mp3",
+   "text": "[dying whisper] The house burned... the girl...",
+   "used_by": "Finish branch, his last words (bible line, AMSA-approved). Sets gideon_finished."
+  }
+ },
+ "picked_note": "Picked by transcript check (every take transcribes word for word, no tag read aloud; stt_check.json), even loudness (about -20 LUFS) and pacing: the slower, graver take with the clearer pause at each ellipsis. The other take is kept as _t0/_t1 for a swap.",
+ "order": "HoH death line -> talk_open -> talk_house -> choice [Spare him | Finish it]. Spare: spare_thieves, spare_tired, spare_fire, spare_girl (or spare_girl_found if Talitha's floor was played), spare_go. Finish: finish."
+}
