@@ -1,0 +1,39 @@
+== lazarus_chained  ref chest  sides ['l', 'r']  held {'r': ['lazarus_axe.glb'], 'l': ['lazarus_shield.glb']}
+lazarus_chained_block          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.9@f5   fore   4.7@f5   hand   4.3@f5   prop   3.0@f5   pole   5.0@f5   az   1.4@f5  
+lazarus_chained_block          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.5@f5   fore   2.5@f5   hand   2.1@f5   prop   1.7@f5   pole   3.7@f5   az   3.6@f5  
+lazarus_chained_brace          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f0   fore   0.0@f0   hand   0.0@f0   prop   0.0@f0   pole   0.0@f52  az   0.0@f29 
+lazarus_chained_brace          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f0   fore   0.0@f0   hand   0.0@f0   prop   0.0@f0   pole   0.0@f42  az   0.0@f38 
+lazarus_chained_brand          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.7@f55  fore   4.2@f55  hand   4.5@f55  prop   4.3@f55  pole   3.5@f55  az   2.0@f21 
+lazarus_chained_brand          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.6@f55  fore  18.8@f55  hand  30.1@f55  prop  19.0@f21  pole  10.5@f54  az   4.8@f7  
+lazarus_chained_cross          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.4@f42  fore  24.3@f42  hand  37.8@f42  prop  36.3@f42  pole  12.0@f41  az  11.8@f18 
+lazarus_chained_cross          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.7@f42  fore  34.9@f42  hand  36.9@f42  prop  35.5@f42  pole  21.0@f42  az  16.3@f17 
+lazarus_chained_cyclone        l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.2@f2   fore   1.2@f2   hand   1.7@f53  prop   1.2@f52  pole   1.3@f2   az   0.8@f53 
+lazarus_chained_cyclone        r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  15.7@f7   fore  13.8@f7   hand  11.4@f7   prop   8.8@f2   pole   9.5@f2   az   9.1@f2  
+lazarus_chained_death          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.5@f74  fore   6.7@f74  hand   7.3@f74  prop   7.2@f74  pole   6.1@f74  az   1.3@f46 
+lazarus_chained_death          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.0@f72  fore   8.6@f72  hand   9.2@f72  prop  11.8@f13  pole   5.9@f75  az   0.3@f82 
+lazarus_chained_emerge         l held  | flag   9  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 2 | upper   9.5@f71  fore  30.0@f71  hand  50.0@f71  prop  48.0@f71  pole  15.7@f72  az  24.6@f71 
+      f31-33 (3 flagged, 0>45)  jump f31 t0.517 hand   36.5  SWING   rev None  spike 1.2 path 102 net 101 out flex 82 | upper 9@31 fore 24@31 hand 36@31 prop 36@31 pole 13@31 az 4@33
+      f68-73 (6 flagged, 2>45)  jump f71 t1.183 hand   50.0  SWING   rev None  spike 1.3 path 252 net 122 out flex 93 | upper 10@71 fore 30@71 hand 50@71 prop 48@71 pole 16@72 az 25@71
+lazarus_chained_emerge         r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.0@f71  fore  20.9@f31  hand  14.0@f31  prop  12.3@f30  pole  11.9@f31  az   7.1@f81 
+lazarus_chained_hit            l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.5@f4   fore   2.2@f4   hand   2.9@f4   prop   2.6@f4   pole   2.1@f4   az   1.2@f4  
+lazarus_chained_hit            r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.5@f4   fore   3.6@f4   hand   2.9@f4   prop   2.8@f4   pole   5.2@f4   az   4.7@f4  
+lazarus_chained_idle           l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.2@f152 fore   0.4@f122 hand   0.3@f35  prop   0.2@f44  pole   0.1@f82  az   0.3@f35 
+lazarus_chained_idle           r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f0   fore   0.0@f0   hand   0.0@f0   prop   0.0@f0   pole   0.0@f19  az   0.0@f110
+lazarus_chained_rise           l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.8@f14  fore   4.1@f15  hand   7.5@f41  prop   6.5@f42  pole   3.1@f13  az   1.7@f116
+lazarus_chained_rise           r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.2@f8   fore   6.3@f8   hand  12.2@f96  prop  12.0@f97  pole   4.9@f8   az   1.7@f96 
+lazarus_chained_roar           l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.2@f18  fore   7.9@f110 hand  10.0@f20  prop   9.1@f18  pole   4.5@f18  az   3.3@f20 
+lazarus_chained_roar           r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.1@f37  fore   6.7@f19  hand   4.3@f16  prop   3.7@f70  pole   6.8@f16  az   6.3@f17 
+lazarus_chained_run            l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.3@f43  fore   0.5@f43  hand   0.3@f43  prop   0.3@f43  pole   0.2@f43  az   0.2@f43 
+lazarus_chained_run            r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.6@f43  fore   1.5@f43  hand   1.5@f43  prop   1.5@f43  pole   1.7@f4   az   1.6@f4  
+lazarus_chained_sealbreak      l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.4@f56  fore   8.8@f119 hand  11.9@f118 prop  11.8@f118 pole   7.0@f120 az   5.1@f118
+lazarus_chained_sealbreak      r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  10.3@f56  fore  14.1@f56  hand   9.1@f54  prop   7.3@f55  pole   3.7@f138 az   4.7@f55 
+lazarus_chained_strangle       l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.3@f60  fore   5.7@f60  hand   9.2@f60  prop   8.3@f61  pole   5.3@f61  az   3.0@f49 
+lazarus_chained_strangle       r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  15.2@f48  fore  11.4@f49  hand  10.0@f50  prop   9.3@f49  pole   6.6@f47  az   4.2@f59 
+lazarus_chained_sweep          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.9@f14  fore   2.9@f46  hand   3.4@f46  prop   2.4@f46  pole   2.1@f46  az   0.7@f55 
+lazarus_chained_sweep          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.6@f46  fore   4.8@f46  hand   5.8@f46  prop   4.6@f47  pole   3.9@f43  az   0.9@f43 
+lazarus_chained_tripwire       l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.4@f44  fore   2.7@f14  hand   3.0@f44  prop   2.6@f13  pole   2.4@f14  az   1.8@f44 
+lazarus_chained_tripwire       r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.4@f44  fore  10.0@f44  hand  21.5@f44  prop  15.7@f45  pole   1.0@f85  az   0.7@f15 
+lazarus_chained_under          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.4@f18  fore   3.9@f18  hand   3.7@f18  prop   3.6@f19  pole   1.7@f18  az   0.7@f23 
+lazarus_chained_under          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.4@f18  fore   1.0@f18  hand   1.1@f20  prop   0.7@f23  pole   0.9@f21  az   0.7@f21 
+lazarus_chained_walk           l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.2@f2   fore   0.3@f2   hand   0.2@f59  prop   0.2@f32  pole   0.1@f59  az   0.1@f2  
+lazarus_chained_walk           r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.3@f29  fore   0.6@f29  hand   0.6@f2   prop   0.6@f2   pole   0.6@f28  az   0.5@f28 

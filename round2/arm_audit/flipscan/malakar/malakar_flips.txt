@@ -1,0 +1,41 @@
+== malakar  ref chest  sides ['l', 'r']  held {'r': ['malakar_axe.glb']}
+malakar_block                  l empty | flag   3  FLIP 0 CHATTER 0 SNAP 1 HOLD 1 SWING 0 | upper  44.5@f3   fore  45.2@f3   hand  65.9@f3   pole  15.6@f9   az   8.9@f11 
+      f3-3 (1 flagged, 1>45)  jump f3 t0.050 hand   65.9  SNAP    rev None  spike 4.8 path 66 net 66 out flex 5 | upper 44@3 fore 45@3 hand 66@3 pole 0@3 az 0@3
+      f7-8 (2 flagged, 0>45)  jump f8 t0.133 fore   44.9  HOLD    rev 11  spike 5.0 path 86 net 85 out flex 42 | upper 25@8 fore 45@8 hand 18@7 pole 0@7 az 0@7
+malakar_block                  r held  | flag   2  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  22.2@f4   fore  36.0@f4   hand  30.4@f3   prop  25.8@f4   pole  12.0@f32  az  14.9@f3  
+      f3-4 (2 flagged, 0>45)  jump f4 t0.067 fore   36.0  SNAP    rev None  spike 3.2 path 68 net 61 out flex 5 | upper 22@4 fore 36@4 hand 30@3 prop 26@4 pole 9@3 az 15@3
+malakar_brace                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.2@f3   fore   7.6@f3   hand   2.1@f36  pole   0.0@f0   az   0.0@f0  
+malakar_brace                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.3@f1   fore   1.4@f22  hand   0.0@f1   prop   0.0@f1   pole   0.0@f0   az   0.0@f0  
+malakar_chains                 l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.1@f38  fore  11.9@f38  hand  11.9@f38  pole   0.0@f0   az   0.0@f0  
+malakar_chains                 r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.3@f38  fore   3.4@f39  hand   4.8@f38  prop   4.4@f38  pole   1.8@f38  az   1.5@f39 
+malakar_charge                 l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.4@f22  fore  18.3@f22  hand   1.7@f35  pole   6.4@f2   az   5.8@f2  
+malakar_charge                 r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.1@f22  fore   3.3@f22  hand   1.8@f35  prop   1.6@f35  pole   0.0@f0   az   0.0@f0  
+malakar_chop                   l empty | flag   5  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 1 | upper  39.4@f14  fore  50.1@f15  hand  30.4@f14  pole 126.9@f15  az 124.7@f15 
+      f14-15 (2 flagged, 2>45)  jump f15 t0.250 fore   50.1  FLIP    rev 1  spike 4.5 path 98 net 54 IN flex 50 | upper 39@14 fore 50@15 hand 30@14 pole 127@15 az 125@15
+      f121-123 (3 flagged, 0>45)  jump f122 t2.033 fore   37.3  SWING   rev None  spike 2.5 path 104 net 42 out flex 46 | upper 28@122 fore 37@122 hand 7@121 pole 96@122 az 93@122
+malakar_chop                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  19.3@f114 fore  26.8@f57  hand  27.4@f59  prop  22.2@f57  pole  15.5@f7   az  14.5@f7  
+malakar_death                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.3@f115 fore  18.7@f139 hand  23.0@f139 pole  10.5@f141 az  12.1@f139
+malakar_death                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.4@f115 fore  25.7@f6   hand  28.4@f6   prop  25.4@f7   pole  12.7@f6   az  11.9@f139
+malakar_execute                l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  33.0@f137 fore  43.1@f137 hand  20.1@f64  pole 119.2@f137 az 117.5@f137
+malakar_execute                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  18.7@f129 fore  24.9@f23  hand  26.3@f64  prop  19.9@f64  pole  10.6@f130 az  10.1@f146
+malakar_hit                    l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.4@f4   fore   1.4@f4   hand   5.3@f4   pole   0.0@f0   az   0.0@f0  
+malakar_hit                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.0@f4   fore   1.8@f4   hand   3.9@f4   prop   3.9@f4   pole   1.6@f4   az   1.2@f4  
+malakar_idle                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f148 fore   0.0@f8   hand   0.1@f162 pole   0.0@f0   az   0.0@f0  
+malakar_idle                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f172 fore   0.1@f172 hand   0.1@f172 prop   0.1@f172 pole   0.1@f172 az   0.0@f171
+malakar_lash                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.9@f36  fore  17.9@f36  hand  17.9@f36  pole   0.0@f0   az   0.0@f0  
+malakar_lash                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.7@f36  fore   1.8@f36  hand   2.9@f36  prop   2.4@f36  pole   1.7@f36  az   0.3@f36 
+malakar_march                  l empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  16.8@f5   fore  27.2@f7   hand  49.4@f53  pole  10.2@f6   az   9.8@f6  
+      f53-53 (1 flagged, 1>45)  jump f53 t0.883 hand   49.4  SNAP    rev None  spike 3.0 path 49 net 49 IN flex 5 | upper 17@53 fore 15@53 hand 49@53 pole 0@53 az 0@53
+malakar_march                  r held  | flag   2  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  30.0@f53  fore  64.3@f53  hand  69.4@f53  prop  60.8@f53  pole  21.4@f52  az   6.0@f52 
+      f52-53 (2 flagged, 2>45)  jump f53 t0.883 hand   69.4  SNAP    rev None  spike 7.9 path 119 net 119 IN flex 5 | upper 30@53 fore 64@53 hand 69@53 prop 61@53 pole 21@52 az 6@52
+malakar_roar                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.1@f31  fore  10.1@f33  hand  10.3@f33  pole   4.5@f34  az   2.1@f33 
+malakar_roar                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.1@f27  fore   5.4@f28  hand   8.3@f28  prop   3.9@f9   pole   1.6@f25  az   2.8@f29 
+malakar_run                    l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.9@f38  fore  15.4@f38  hand   1.6@f4   pole   2.7@f34  az   2.0@f34 
+malakar_run                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.6@f37  fore   3.6@f39  hand   1.5@f37  prop   1.3@f37  pole   0.0@f0   az   0.0@f0  
+malakar_shackle                l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  20.8@f43  fore  21.0@f43  hand  21.0@f43  pole   0.0@f0   az   0.0@f0  
+malakar_shackle                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.0@f64  fore   2.6@f44  hand   4.4@f43  prop   4.4@f43  pole   1.0@f43  az   1.8@f44 
+malakar_sweep                  l empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  21.4@f50  fore  17.4@f53  hand  64.0@f50  pole  11.9@f52  az  11.9@f52 
+      f50-50 (1 flagged, 1>45)  jump f50 t0.833 hand   64.0  SNAP    rev None  spike 5.5 path 64 net 64 IN flex 38 | upper 21@50 fore 17@50 hand 64@50 pole 0@50 az 0@50
+malakar_sweep                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  21.3@f50  fore  21.3@f50  hand  37.4@f50  prop  36.5@f50  pole   5.0@f6   az   2.9@f102
+malakar_walk                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.1@f11  fore   3.7@f4   hand   2.5@f4   pole   1.9@f4   az   0.3@f70 
+malakar_walk                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.3@f17  fore   0.7@f35  hand   0.6@f14  prop   0.6@f62  pole   0.4@f62  az   0.3@f35 

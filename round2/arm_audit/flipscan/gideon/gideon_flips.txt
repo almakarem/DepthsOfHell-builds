@@ -1,0 +1,63 @@
+== gideon  ref chest  sides ['l', 'r']  held {'r': ['gideon_sword.glb'], 'l': ['gideon_shield.glb']}
+gideon_block                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f28  fore   0.9@f7   hand   0.4@f33  prop   0.4@f33  pole   0.6@f34  az   0.6@f6  
+gideon_block                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.6@f14  fore   3.6@f17  hand   3.7@f14  prop   3.3@f14  pole   4.1@f17  az   0.0@f14 
+gideon_charge                  l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f33  fore   2.0@f33  hand   0.0@f31  prop   0.0@f31  pole   0.8@f14  az   0.6@f14 
+gideon_charge                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f37  fore   0.0@f37  hand   0.0@f37  prop   0.0@f37  pole   0.1@f37  az   0.0@f37 
+gideon_charge_hit              l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.4@f31  fore   4.6@f46  hand   1.7@f11  prop   1.6@f11  pole   6.2@f15  az   6.3@f15 
+gideon_charge_hit              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.3@f10  fore   5.4@f10  hand   5.8@f32  prop   4.6@f10  pole   5.2@f10  az   0.0@f62 
+gideon_consecrate              l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  20.5@f32  fore  19.8@f33  hand  25.8@f33  prop   2.4@f19  pole  17.5@f34  az   2.1@f9  
+gideon_consecrate              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  10.0@f132 fore   9.5@f132 hand   9.9@f132 prop   8.5@f131 pole   8.5@f24  az   0.0@f56 
+gideon_dawnarc                 l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.1@f43  fore   3.1@f52  hand   1.8@f56  prop   1.7@f56  pole   2.5@f56  az   2.0@f56 
+gideon_dawnarc                 r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  17.6@f57  fore  14.4@f52  hand  14.4@f52  prop  14.2@f57  pole  16.1@f57  az   0.0@f45 
+gideon_fj_plant                l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.6@f24  fore  14.0@f26  hand  10.0@f26  prop   9.6@f27  pole   7.0@f25  az   0.0@f25 
+gideon_fj_plant                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.4@f31  fore   3.2@f31  hand   4.8@f30  prop   3.7@f31  pole   2.6@f31  az   0.0@f44 
+gideon_hit                     l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.6@f5   fore   2.3@f5   hand   1.7@f5   prop   1.6@f5   pole   0.9@f4   az   0.2@f30 
+gideon_hit                     r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.2@f6   fore   3.5@f4   hand   3.1@f3   prop   3.1@f3   pole   1.4@f7   az   0.0@f4  
+gideon_idle                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f102 fore   0.1@f192 hand   0.0@f179 prop   0.0@f179 pole   0.1@f1   az   0.1@f192
+gideon_idle                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f192 fore   0.0@f1   hand   0.0@f1   prop   0.0@f186 pole   0.0@f192 az   0.0@f1  
+gideon_judgement               l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.4@f46  fore   6.3@f46  hand   3.7@f51  prop   3.7@f51  pole   6.0@f52  az   8.6@f52 
+gideon_judgement               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.0@f60  fore   6.0@f60  hand   3.4@f10  prop   1.5@f3   pole   5.8@f60  az   0.0@f29 
+gideon_kneel                   l held  | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  33.3@f51  fore  33.5@f51  hand  30.9@f51  prop  28.6@f51  pole  13.2@f60  az  30.7@f51 
+      f51-51 (1 flagged, 0>45)  jump f51 t0.850 fore   33.5  SNAP    rev None  spike 3.2 path 34 net 34 out flex 50 | upper 33@51 fore 34@51 hand 31@51 prop 29@51 pole 4@51 az 31@51
+gideon_kneel                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  17.2@f60  fore  17.3@f60  hand  13.2@f69  prop  11.0@f60  pole  17.2@f60  az   0.0@f76 
+gideon_lance                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.1@f64  fore   5.0@f62  hand   4.9@f60  prop   4.7@f60  pole   5.1@f63  az   4.3@f64 
+gideon_lance                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  15.9@f72  fore  15.9@f72  hand  16.1@f72  prop  15.9@f72  pole  15.5@f72  az   0.0@f10 
+gideon_lastrites               l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.6@f14  fore  11.0@f26  hand   7.1@f128 prop   7.1@f128 pole   5.6@f8   az   5.5@f30 
+gideon_lastrites               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.4@f87  fore   9.9@f114 hand   6.3@f86  prop   5.5@f112 pole   9.5@f114 az   0.0@f90 
+gideon_leap                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  10.1@f38  fore  18.0@f38  hand  17.0@f38  prop  16.2@f38  pole   5.5@f16  az   2.2@f107
+gideon_leap                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  24.1@f10  fore  23.7@f10  hand  26.3@f8   prop  20.5@f8   pole  23.1@f10  az   0.0@f45 
+gideon_oath                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.3@f119 fore   9.2@f120 hand   5.9@f94  prop   3.0@f117 pole   6.2@f74  az   5.7@f119
+gideon_oath                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  39.8@f45  fore  27.0@f73  hand  28.6@f100 prop  26.6@f100 pole  21.5@f100 az   0.1@f73 
+gideon_parry                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.8@f9   fore  10.2@f9   hand   8.8@f9   prop   3.8@f6   pole  11.8@f6   az   5.5@f13 
+gideon_parry                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.3@f15  fore  12.3@f15  hand  12.1@f15  prop  12.0@f15  pole  12.8@f15  az   0.0@f9  
+gideon_riposte                 l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.3@f36  fore   2.9@f36  hand   2.4@f6   prop   1.2@f10  pole   3.8@f37  az   2.2@f38 
+gideon_riposte                 r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  30.7@f13  fore  27.2@f13  hand  32.1@f13  prop  29.2@f13  pole  28.7@f13  az   0.0@f12 
+gideon_riposte2                l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.4@f27  fore   4.5@f27  hand   2.7@f20  prop   1.9@f5   pole   4.3@f27  az   0.0@f10 
+gideon_riposte2                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  33.1@f2   fore  35.7@f2   hand  27.6@f2   prop  16.9@f14  pole  32.4@f2   az   0.0@f2  
+gideon_riposte_stance          l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f73  fore   0.1@f73  hand   0.1@f72  prop   0.1@f25  pole   0.0@f0   az   0.0@f0  
+gideon_riposte_stance          r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.5@f40  fore  14.8@f40  hand  13.8@f40  prop  13.6@f40  pole  12.5@f33  az   0.0@f51 
+gideon_risingdawn              l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  17.2@f79  fore  17.2@f79  hand  16.5@f56  prop  15.5@f56  pole  13.1@f24  az   2.2@f119
+gideon_risingdawn              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  10.9@f54  fore   9.0@f51  hand   9.1@f15  prop   9.0@f15  pole   7.9@f8   az   0.0@f57 
+gideon_run                     l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f39  fore   2.0@f16  hand   0.1@f22  prop   0.1@f22  pole   0.8@f16  az   0.7@f16 
+gideon_run                     r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.8@f6   fore   2.7@f6   hand   2.2@f6   prop   1.9@f6   pole   2.8@f6   az   0.0@f6  
+gideon_shieldwall              l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f18  fore   0.0@f54  hand   0.0@f54  prop   0.0@f54  pole   0.0@f18  az   0.0@f18 
+gideon_shieldwall              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f59  fore   0.6@f59  hand   0.5@f59  prop   0.5@f59  pole   0.1@f59  az   0.0@f59 
+gideon_shieldwall_bash         l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.8@f25  fore   3.8@f25  hand   3.7@f25  prop   3.7@f25  pole   3.4@f24  az   0.0@f54 
+gideon_shieldwall_bash         r held  | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  33.3@f60  fore  33.1@f60  hand  25.6@f60  prop  21.2@f60  pole  32.1@f60  az   0.0@f28 
+      f60-60 (1 flagged, 0>45)  jump f60 t1.000 upper  33.3  SNAP    rev None  spike 3.2 path 33 net 33 out flex 124 | upper 33@60 fore 33@60 hand 26@60 prop 21@60 pole 32@60 az 0@60
+gideon_stagger                 l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.0@f7   fore   8.1@f5   hand   7.3@f7   prop   5.6@f14  pole   5.0@f5   az   3.5@f27 
+gideon_stagger                 r held  | flag   1  FLIP 0 CHATTER 0 SNAP 0 HOLD 1 SWING 0 | upper  46.1@f48  fore  46.1@f48  hand  43.5@f48  prop  42.5@f48  pole  11.3@f64  az   0.0@f43 
+      f48-48 (1 flagged, 1>45)  jump f48 t0.800 upper  46.1  HOLD    rev 4  spike 5.4 path 46 net 46 out flex 18 | upper 46@48 fore 46@48 hand 44@48 prop 42@48 pole 0@48 az 0@48
+gideon_sunbrand                l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.0@f111 fore   6.1@f111 hand   3.6@f112 prop   2.6@f105 pole   4.8@f112 az   2.2@f8  
+gideon_sunbrand                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.6@f24  fore   9.6@f24  hand   9.7@f24  prop   7.9@f14  pole   8.5@f24  az   0.0@f126
+gideon_sweep                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.9@f16  fore   1.9@f16  hand   1.9@f16  prop   1.7@f16  pole   1.9@f16  az   2.2@f101
+gideon_sweep                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  32.6@f30  fore  33.3@f30  hand  29.3@f30  prop  29.1@f30  pole  32.2@f30  az   0.0@f46 
+gideon_thrust                  l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.5@f23  fore   9.2@f23  hand   8.4@f24  prop   5.6@f46  pole   7.3@f23  az   2.2@f113
+gideon_thrust                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  40.0@f46  fore  39.7@f46  hand  34.0@f46  prop  33.7@f46  pole  39.6@f46  az   0.0@f53 
+gideon_turn                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f1   fore   0.2@f1   hand   0.0@f29  prop   0.0@f29  pole   0.3@f54  az   0.3@f54 
+gideon_turn                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f29  fore   0.1@f29  hand   0.1@f2   prop   0.1@f53  pole   0.1@f29  az   0.0@f1  
+gideon_vigil                   l held  | flag   2  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 1 | upper  23.1@f42  fore  22.7@f43  hand  31.9@f43  prop  13.1@f193 pole  15.3@f43  az   2.2@f215
+      f42-43 (2 flagged, 0>45)  jump f43 t0.717 hand   31.9  SWING   rev None  spike 1.4 path 63 net 62 out flex 124 | upper 23@42 fore 23@43 hand 32@43 prop 1@42 pole 15@43 az 0@43
+gideon_vigil                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.3@f193 fore  12.3@f193 hand  12.5@f193 prop   9.6@f192 pole  10.5@f193 az   0.0@f27 
+gideon_walk                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.2@f38  fore   0.7@f38  hand   0.0@f2   prop   0.0@f2   pole   0.4@f3   az   0.3@f3  
+gideon_walk                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f39  fore   0.1@f39  hand   0.1@f70  prop   0.1@f70  pole   0.1@f39  az   0.0@f1  

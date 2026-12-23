@@ -1,0 +1,35 @@
+== bell_ringer  ref chest  sides ['l', 'r']  held {'r': ['bell_ringer_bell.glb']}
+bell_ringer_choir              l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   8.5@f48  fore   8.8@f13  hand   9.0@f13  pole   5.5@f43  az   3.2@f11 
+bell_ringer_choir              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.4@f48  fore   7.5@f48  hand   8.7@f71  prop   7.6@f48  pole   5.1@f100 az   3.3@f100
+bell_ringer_climb              l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.3@f88  fore   7.6@f16  hand   7.8@f16  pole   4.6@f86  az   2.2@f12 
+bell_ringer_climb              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.6@f54  fore   2.6@f54  hand   2.6@f54  prop   1.8@f54  pole   2.1@f54  az   0.7@f55 
+bell_ringer_death              l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.0@f99  fore   4.6@f99  hand   5.6@f99  pole   0.8@f27  az   0.5@f27 
+bell_ringer_death              r held  | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper   4.0@f99  fore   5.1@f27  hand   5.6@f99  prop  50.0@f5   pole   2.4@f27  az   0.3@f30 
+      f5-5 (1 flagged, 1>45)  jump f5 t0.083 prop   50.0  SNAP    rev None  spike 50.0 path 50 net 50 IN flex 86 | upper 0@5 fore 0@5 hand 0@5 prop 50@5 pole 0@5 az 0@5
+bell_ringer_drop               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  17.9@f32  fore  25.2@f43  hand  25.2@f43  pole  10.3@f43  az   2.6@f36 
+bell_ringer_drop               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  24.8@f43  fore  21.1@f43  hand  21.7@f43  prop  19.8@f43  pole  11.4@f28  az   5.3@f28 
+bell_ringer_hit                l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.8@f2   fore  18.4@f2   hand  18.9@f2   pole   3.4@f1   az   7.3@f2  
+bell_ringer_hit                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.9@f2   fore  31.8@f2   hand  31.8@f2   prop  12.4@f2   pole  18.2@f2   az   2.2@f2  
+bell_ringer_idle               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f144 fore   0.1@f92  hand   0.2@f92  pole   0.0@f153 az   0.0@f57 
+bell_ringer_idle               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f175 fore   0.1@f175 hand   0.1@f175 prop   0.2@f6   pole   0.1@f175 az   0.0@f85 
+bell_ringer_knell              l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.2@f48  fore  12.1@f48  hand  14.0@f48  pole   6.7@f97  az   2.8@f12 
+bell_ringer_knell              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.3@f97  fore  12.6@f97  hand  13.1@f97  prop   7.6@f97  pole   3.9@f117 az   1.7@f117
+bell_ringer_lash               l empty | flag   1  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 1 | upper   4.7@f32  fore  45.5@f32  hand  45.8@f32  pole  26.8@f54  az  26.6@f54 
+      f32-32 (1 flagged, 1>45)  jump f32 t0.533 hand   45.8  SWING   rev None  spike 2.0 path 46 net 46 IN flex 82 | upper 5@32 fore 46@32 hand 46@32 pole 24@32 az 13@32
+bell_ringer_lash               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  24.0@f32  fore  19.6@f32  hand  19.7@f32  prop  16.5@f32  pole   6.9@f50  az   1.3@f50 
+bell_ringer_roar               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   8.9@f44  fore  11.9@f45  hand  12.1@f45  pole   7.7@f44  az   1.2@f16 
+bell_ringer_roar               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.5@f42  fore   5.4@f41  hand   5.0@f41  prop   2.6@f39  pole   5.3@f43  az   3.8@f43 
+bell_ringer_run                l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.9@f27  fore  14.9@f30  hand  14.9@f30  pole   5.7@f27  az   0.9@f20 
+bell_ringer_run                r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.1@f50  fore   1.1@f50  hand   1.1@f50  prop   2.2@f39  pole   1.1@f50  az   0.3@f24 
+bell_ringer_slam               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.3@f39  fore  14.2@f39  hand  14.2@f39  pole   4.4@f11  az   0.4@f92 
+bell_ringer_slam               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   8.1@f9   fore   2.8@f44  hand   2.2@f44  prop   5.1@f39  pole   4.8@f9   az   2.5@f9  
+bell_ringer_spin               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f0   fore   0.0@f0   hand   0.0@f0   pole   0.0@f31  az   0.0@f37 
+bell_ringer_spin               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.0@f0   fore   0.0@f0   hand   0.0@f0   prop   0.0@f0   pole   0.0@f0   az   0.0@f0  
+bell_ringer_swing              l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.8@f67  fore   6.9@f39  hand   7.4@f39  pole   3.8@f39  az   5.1@f39 
+bell_ringer_swing              r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.5@f43  fore  17.3@f43  hand  17.3@f43  prop  15.9@f43  pole   2.8@f9   az   0.2@f102
+bell_ringer_toll               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.3@f60  fore  13.1@f64  hand  13.1@f64  pole   4.7@f30  az   2.1@f84 
+bell_ringer_toll               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   8.4@f33  fore   8.6@f33  hand   8.1@f72  prop   4.3@f33  pole   5.4@f72  az   0.5@f72 
+bell_ringer_trap               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.2@f39  fore  12.7@f95  hand  12.8@f95  pole   7.5@f56  az   3.2@f108
+bell_ringer_trap               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.9@f83  fore  11.6@f61  hand  11.4@f61  prop  10.8@f56  pole   2.5@f9   az   0.9@f88 
+bell_ringer_walk               l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.0@f42  fore   2.9@f28  hand   2.9@f28  pole   1.4@f28  az   0.2@f17 
+bell_ringer_walk               r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f16  fore   0.4@f43  hand   0.4@f43  prop   1.1@f39  pole   0.4@f19  az   0.1@f42 

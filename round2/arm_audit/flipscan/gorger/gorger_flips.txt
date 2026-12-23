@@ -1,0 +1,41 @@
+== gorger  ref chest  sides ['l', 'r']  held {'r': ['gorger_cleaver.glb'], 'l': ['gorger_meat.glb']}
+gorger_belly                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.8@f58  fore  17.2@f58  hand  29.9@f6   prop  29.9@f6   pole  14.6@f57  az   7.2@f57 
+gorger_belly                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.0@f58  fore  21.0@f58  hand  23.3@f58  prop  16.2@f58  pole  22.2@f58  az  13.4@f58 
+gorger_brace                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f37  fore   0.4@f5   hand   0.4@f5   prop   0.4@f5   pole   0.4@f41  az   0.3@f8  
+gorger_brace                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.4@f34  fore   0.3@f39  hand   0.3@f39  prop   0.2@f39  pole   0.3@f34  az   0.2@f34 
+gorger_charge                  l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.8@f13  fore   4.3@f40  hand   4.3@f40  prop   3.9@f40  pole   3.3@f40  az   2.7@f19 
+gorger_charge                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.9@f38  fore   0.9@f38  hand   0.9@f38  prop   0.9@f38  pole   0.9@f14  az   0.7@f11 
+gorger_chop                    l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.3@f54  fore  14.5@f54  hand  30.4@f6   prop  30.3@f6   pole   4.7@f54  az   2.3@f47 
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   30.4  FLIP    rev 1  spike 30.4 path 30 net 30 out flex 69 | upper 1@6 fore 1@6 hand 30@6 prop 30@6 pole 0@6 az 1@6
+gorger_chop                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.0@f54  fore  22.6@f54  hand  35.4@f54  prop  30.0@f54  pole  12.8@f53  az   5.1@f53 
+gorger_club                    l held  | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  16.9@f46  fore  28.6@f46  hand  30.1@f7   prop  30.1@f7   pole  10.7@f45  az  15.7@f46 
+      f7-7 (1 flagged, 0>45)  jump f7 t0.117 hand   30.1  SNAP    rev None  spike 14.5 path 30 net 30 out flex 70 | upper 2@7 fore 2@7 hand 30@7 prop 30@7 pole 2@7 az 1@7
+gorger_club                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  15.4@f49  fore  26.2@f49  hand  27.9@f49  prop  21.9@f46  pole  16.0@f48  az   8.4@f47 
+gorger_death                   l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.3@f24  fore   7.4@f24  hand   5.7@f24  prop   7.3@f21  pole   3.6@f23  az   0.7@f24 
+gorger_death                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.2@f84  fore   8.1@f24  hand   6.5@f24  prop   7.1@f19  pole   4.5@f24  az   0.9@f24 
+gorger_devour                  l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.4@f82  fore   5.5@f82  hand  30.1@f6   prop  30.1@f6   pole  10.6@f82  az   3.1@f175
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   30.1  FLIP    rev 1  spike 30.1 path 30 net 30 out flex 70 | upper 0@6 fore 0@6 hand 30@6 prop 30@6 pole 0@6 az 0@6
+gorger_devour                  r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.6@f82  fore   9.7@f82  hand   5.4@f82  prop   4.5@f171 pole   5.0@f83  az   3.6@f83 
+gorger_feast                   l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.4@f280 fore   5.1@f228 hand  30.1@f6   prop  30.1@f6   pole   3.7@f227 az   1.5@f298
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   30.1  FLIP    rev 1  spike 30.1 path 30 net 30 out flex 70 | upper 1@6 fore 1@6 hand 30@6 prop 30@6 pole 1@6 az 0@6
+gorger_feast                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.1@f248 fore   2.4@f248 hand   2.9@f294 prop   2.9@f294 pole   2.0@f248 az   1.2@f248
+gorger_forks                   l held  | flag   3  FLIP 0 CHATTER 0 SNAP 2 HOLD 0 SWING 0 | upper  17.5@f91  fore  56.2@f91  hand  58.0@f91  prop  50.5@f91  pole  27.7@f91  az  16.4@f91 
+      f7-7 (1 flagged, 0>45)  jump f7 t0.117 hand   33.3  SNAP    rev None  spike 4.1 path 33 net 33 out flex 76 | upper 4@7 fore 8@7 hand 33@7 prop 33@7 pole 6@7 az 0@7
+      f91-92 (2 flagged, 2>45)  jump f91 t1.517 hand   58.0  SNAP    rev None  spike 4.9 path 106 net 106 IN flex 46 | upper 18@91 fore 56@91 hand 58@91 prop 50@91 pole 28@91 az 16@91
+gorger_forks                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.6@f91  fore  19.0@f91  hand  43.5@f91  prop  43.5@f91  pole   6.8@f5   az   2.3@f92 
+gorger_hit                     l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   4.4@f2   fore  14.8@f2   hand  17.6@f2   prop  12.9@f2   pole  16.1@f2   az  15.1@f3  
+gorger_hit                     r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.8@f2   fore  22.0@f2   hand  23.4@f2   prop  17.9@f2   pole  17.1@f2   az   5.6@f3  
+gorger_idle                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.7@f83  fore   1.5@f32  hand   1.5@f32  prop   1.5@f32  pole   1.2@f31  az   0.4@f90 
+gorger_idle                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.1@f98  fore   0.3@f46  hand   0.3@f46  prop   0.3@f100 pole   0.2@f207 az   0.1@f206
+gorger_rats                    l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.5@f94  fore  19.1@f94  hand  31.3@f6   prop  31.1@f6   pole  14.1@f94  az   4.4@f13 
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   31.3  FLIP    rev 1  spike 31.3 path 31 net 31 out flex 69 | upper 1@6 fore 2@6 hand 31@6 prop 31@6 pole 1@6 az 2@6
+gorger_rats                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.2@f127 fore  25.8@f97  hand  29.3@f96  prop  22.9@f96  pole  18.7@f97  az  22.7@f96 
+gorger_retch                   l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   3.1@f81  fore   4.1@f82  hand  30.2@f6   prop  30.1@f6   pole   3.8@f82  az   2.2@f43 
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   30.2  FLIP    rev 1  spike 20.4 path 30 net 30 out flex 70 | upper 2@6 fore 2@6 hand 30@6 prop 30@6 pole 2@6 az 1@6
+gorger_retch                   r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.7@f79  fore   4.5@f70  hand   4.5@f70  prop   4.5@f70  pole   4.0@f70  az   2.3@f79 
+gorger_roar                    l held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.7@f133 fore   3.3@f124 hand  30.4@f6   prop  30.4@f6   pole   2.9@f134 az   2.7@f135
+      f6-6 (1 flagged, 0>45)  jump f6 t0.100 hand   30.4  FLIP    rev 1  spike 30.4 path 30 net 30 out flex 70 | upper 1@6 fore 1@6 hand 30@6 prop 30@6 pole 1@6 az 1@6
+gorger_roar                    r held  | flag   1  FLIP 1 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.4@f131 fore   3.9@f131 hand  31.0@f1   prop  30.9@f1   pole   2.6@f130 az   2.9@f131
+      f1-1 (1 flagged, 0>45)  jump f1 t0.017 hand   31.0  FLIP    rev 1  spike 12.4 path 31 net 31 out flex 70 | upper 1@1 fore 2@1 hand 31@1 prop 31@1 pole 1@1 az 1@1
+gorger_walk                    l held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.9@f83  fore   2.3@f76  hand   2.3@f76  prop   2.2@f76  pole   2.0@f74  az   1.7@f74 
+gorger_walk                    r held  | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.6@f27  fore   1.1@f27  hand   1.1@f27  prop   1.1@f27  pole   0.9@f22  az   0.4@f21 
