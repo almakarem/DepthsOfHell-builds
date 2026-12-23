@@ -31,4 +31,6 @@ The two takes drift apart a little (sound picks use the same dice), so he does n
 - Blender gates on the changed clips: within the joint caps, the props pass through nothing, foot slide under 1 cm.
   Every other clip of both is byte-identical to what shipped.
 - Godot (D: worktree, branch c4-polish): fourth_circle way, mobs, bodies, hazards, guardians, voices, extras
-  and olivier_floor gave 292 ok, 0 failed, and no script errors. The guardian groups are still to report.
+  and olivier_floor gave 292 ok, 0 failed, and no script errors. The guardian groups (own_clips_only, guardian_clips, joint_lock,
+  clip_events, guardian_tripo, held_stow, guardian_death_props, mob_models, skinning, sound) gave 722 ok, 0 failed and no
+  script errors. Still owed: fourth_circle_coop, which waits for the co-op window.
