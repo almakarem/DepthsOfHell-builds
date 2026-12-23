@@ -1,0 +1,77 @@
+{
+ "_comment": "Gideon (Hand of Heaven) shouts for the two wipes, made in the cloud 2026-12-23 for the gideon-fight branch. Same voice and settings as audio_req/gideon_hoh_voice (mccams): George JBFqnCBsd6RMkjVDRZzb, eleven_v3, no voice_settings, mp3_44100_128. Raw takes: apply voices.gideon_hoh voice_fx on import (process_voices.py), as for his other shouts. Three lines per key, so Sfx.say_any can pick among _0.._2 or you keep one. Every pick and alt transcribes word for word with no tags spoken (stt_check.json).",
+ "voice": "gideon_hoh",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v3",
+ "voice_settings": null,
+ "output_format": "mp3_44100_128",
+ "wiring": "mobs.json minibosses.gideon_hoh.shouts.gideon_hoh_storm = the three storm texts; .gideon_hoh_answer = the three answer texts; files voice_gideon_hoh_shout_storm_0..2 / voice_gideon_hoh_shout_answer_0..2, no gaps.",
+ "items": [
+  {
+   "key": "gideon_hoh_storm",
+   "base": "voice_gideon_hoh_shout_storm",
+   "kind": "shout",
+   "text": "[wrathful] Pull them from the earth, if you can!",
+   "file": "assets/audio/voice_gideon_hoh_shout_storm_0.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_storm_0_alt.mp3",
+   "speech_s": 1.64,
+   "stt": "Pull them from the earth if you can.",
+   "used_by": "gideon_hoh_storm: Ground the Storm wipe (~60%), as he drives hammer, spear and sword into the ground at three far points. Warns and challenges."
+  },
+  {
+   "key": "gideon_hoh_storm",
+   "base": "voice_gideon_hoh_shout_storm",
+   "kind": "shout",
+   "text": "[exalted, thundering] Draw them out, or burn!",
+   "file": "assets/audio/voice_gideon_hoh_shout_storm_1.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_storm_1_alt.mp3",
+   "speech_s": 1.84,
+   "stt": "Draw them out or burn.",
+   "used_by": "gideon_hoh_storm: Ground the Storm wipe (~60%), as he drives hammer, spear and sword into the ground at three far points. Warns and challenges."
+  },
+  {
+   "key": "gideon_hoh_storm",
+   "base": "voice_gideon_hoh_shout_storm",
+   "kind": "shout",
+   "text": "[wrathful] Heaven's arms are planted. Uproot them!",
+   "file": "assets/audio/voice_gideon_hoh_shout_storm_2.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_storm_2_alt.mp3",
+   "speech_s": 2.52,
+   "stt": "Heaven's arms are planted. Uproot them.",
+   "used_by": "gideon_hoh_storm: Ground the Storm wipe (~60%), as he drives hammer, spear and sword into the ground at three far points. Warns and challenges."
+  },
+  {
+   "key": "gideon_hoh_answer",
+   "base": "voice_gideon_hoh_shout_answer",
+   "kind": "shout",
+   "text": "[calm, final] Heaven has answered. Amen.",
+   "file": "assets/audio/voice_gideon_hoh_shout_answer_0.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_answer_0_alt.mp3",
+   "speech_s": 2.26,
+   "stt": "Heaven has answered. Amen.",
+   "used_by": "gideon_hoh_answer: the Unbroken Prayer completes and Heaven answers, killing the whole party. Calm and final."
+  },
+  {
+   "key": "gideon_hoh_answer",
+   "base": "voice_gideon_hoh_shout_answer",
+   "kind": "shout",
+   "text": "[quiet, certain] It is finished. Go to your judgement.",
+   "file": "assets/audio/voice_gideon_hoh_shout_answer_1.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_answer_1_alt.mp3",
+   "speech_s": 2.32,
+   "stt": "It is finished. Go to your judgment.",
+   "used_by": "gideon_hoh_answer: the Unbroken Prayer completes and Heaven answers, killing the whole party. Calm and final."
+  },
+  {
+   "key": "gideon_hoh_answer",
+   "base": "voice_gideon_hoh_shout_answer",
+   "kind": "shout",
+   "text": "[calm, final] Your will be done, Lord.",
+   "file": "assets/audio/voice_gideon_hoh_shout_answer_2.mp3",
+   "alt": "takes/voice_gideon_hoh_shout_answer_2_alt.mp3",
+   "speech_s": 1.44,
+   "stt": "Your will be done, Lord.",
+   "used_by": "gideon_hoh_answer: the Unbroken Prayer completes and Heaven answers, killing the whole party. Calm and final."
+  }
+ ]
+}
