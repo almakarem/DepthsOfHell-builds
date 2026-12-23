@@ -1,0 +1,30 @@
+== inquisitor  sides ['l', 'r']  held {'r': ['inquisitor_brand.glb'], 'l': ['inquisitor_shackle.glb']}  idle wrap base {'l': 4.4, 'r': 24.5}  clip/rig rest diffs 0
+clip                         a  flex n110 |  wrap  w110  flip   own  cap  inv | joint total wflex  wdev  nWf |  snap   nO   nI  n45 | verdict
+inquisitor_brand             l    43    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     5    0    0    0 | PASS
+inquisitor_brand             r    74    0 |    41   -25     0     0    0    0 |    18    97    25    36   51 |    17    0    0    0 | WRIST 51f
+inquisitor_chains            l   120   27 |    12    12     2     0  124   17 |     0    21    20    10    0 |     5    0    0    0 | CAP 27/17
+inquisitor_chains            r   123   90 |    40    40     6     0  138   97 |    45    70     4    38   93 |    10    0    0    0 | CAP 90/97 WRIST 93f
+inquisitor_confess           l    77    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     5    0    0    0 | PASS
+inquisitor_confess           r    46    0 |    23   -25     0     0    0    0 |    12    69    10    34   53 |    37    0    2    0 | WRIST 53f SNAP
+inquisitor_death             l    45    0 |     4    -4     0     0    0    0 |     2     5    21    18    0 |     2    0    0    0 | PASS
+inquisitor_death             r    31    0 |     1   -25     0     0    0    0 |    12    42     0    34    9 |     4    0    0    0 | WRIST 9f
+inquisitor_heat              l    43    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     5    0    0    0 | PASS
+inquisitor_heat              r    41    0 |    36   -25     0     0    0    0 |    12    86    10    34   25 |     5    0    0    0 | WRIST 25f
+inquisitor_hit               l    58    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     0    0    0    0 | PASS
+inquisitor_hit               r    30    0 |    -0   -25     0     0    0    0 |    12    42     1    35   31 |     5    0    0    0 | WRIST 31f
+inquisitor_idle              l    49    0 |     0    -4     0     0    0    0 |     0     5    20    10    0 |     0    0    0    0 | PASS
+inquisitor_idle              r    32    0 |     0   -25     0     0    0    0 |    12    42     0    34  192 |     0    0    0    0 | WRIST 192f
+inquisitor_pyre              l    73    0 |     4    -4     0     0    0    0 |     0    10    20    10    0 |     5    0    0    0 | PASS
+inquisitor_pyre              r    84    0 |    31   -25     0     0    0    0 |    16    83    37    44   78 |    20    2    0    0 | WRIST 78f SNAP
+inquisitor_roar              l    43    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     5    0    0    0 | PASS
+inquisitor_roar              r    41    0 |    40   -25     0     0    0    0 |    28   107    42    41  130 |    30    2    0    0 | WRIST 130f SNAP
+inquisitor_run               l    68    0 |    -1    -4     0     0    0    0 |     0     5    20    10    0 |     1    0    0    0 | PASS
+inquisitor_run               r    42    0 |     0   -25     0     0    0    0 |    12    42     3    35   48 |     0    0    0    0 | WRIST 48f
+inquisitor_shackle           l    57    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     1    0    0    0 | PASS
+inquisitor_shackle           r    40    0 |     0   -25     0     0    0    0 |    13    43     9    37   90 |     8    0    0    0 | WRIST 90f
+inquisitor_splash            l    54    0 |    -0    -4     0     0    0    0 |     0     5    20    10    0 |     5    0    0    0 | PASS
+inquisitor_splash            r    67    0 |     5   -25     0     0    0    0 |    16    42    27    35   42 |     9    0    0    0 | WRIST 42f
+inquisitor_verdict           l    81    0 |     1    -4     0     0    0    0 |     0     6    20    10    0 |     5    0    0    0 | PASS
+inquisitor_verdict           r    30    0 |    40   -25     0     0    0    0 |    52   131     9    39  139 |    20    1    0    0 | WRIST 139f SNAP
+inquisitor_walk              l    54    0 |     0    -4     0     0    0    0 |     0     6    20    10    0 |     1    0    0    0 | PASS
+inquisitor_walk              r    32    0 |    -0   -25     0     0    0    0 |    12    42     0    33   84 |     0    0    0    0 | WRIST 84f
