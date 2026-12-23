@@ -1,6 +1,6 @@
 # Gideon fight: W3 drops (Dawnbreaker + Sun Sigil)
 
-Branch `gideon-fight-drops` @ e96c4cce (DepthsOfHell). Each take has a short mp4 and gif, four full-size frames, and full-size `_keyNN` frames at the moments that matter. Captures: floor 12, seed 52, game camera (38°, zoom 8) plus close takes. Frames are full size. Clips are 30 fps (every 2nd frame at 60).
+Branch `gideon-fight-drops` @ e96c4cce (DepthsOfHell); the drop glory fix is cf500d09. Each take has a short mp4 and gif, four full-size frames, and full-size `_keyNN` frames at the moments that matter. Captures: floor 12, seed 52, game camera (38°, zoom 8) plus close takes. Frames are full size. Clips are 30 fps (every 2nd frame at 60).
 
 ## What is here
 | take | what |
@@ -109,6 +109,7 @@ Limits: flex ≤40, radial/ulnar ≤25, roll ≤30, total ≤85, no snap >15°/f
 
 ## Accepted minors
 - **Pommel touches the hip.** During the cut the sword's pommel end passes 1.3–2.6 cm into the hip/belt for 6 frames (0.08–0.13 s and 0.35–0.37 s of the 1.0 s cut). It is 30 cm behind the hand, inside the body's silhouette at the game camera, and the coordinator accepted it as a minor.
+- **Three rings in `drop_floor/` and `drop_close/`: fixed after these takes, in cf500d09.** The drop makes only two pickups, Dawnbreaker and the Sun Sigil. The take logs list exactly those two on every frame. There is no stock enemy loot here, since nothing dies in this take. The extra ring is the drop's own gold `drop_glory` (a column, an expanding shockwave and sparks): it was drawn at the requested spot, but `Pickup.spawn` scatters each item by up to 0.8 m. So around the sword, the gold shockwave stood off its stock legendary ring (the persistent ring and beam every legendary has), and the gem's gold was off the gem. The gold is now drawn on the landed pickup, so it is concentric with the legendary ring and its column merges with the beam. The two drop takes will be re-taken after the co-op window.
 - **Where the drop lands.** The sword lands at `at + (-1.4, 0, 0.9)` and the gem at `at + (1.4, 0, 0.9)`. A hero standing within about 1.2 m of either takes it at once, as with any loot. The story passes Gideon's knelt spot.
 - **The white-gold ring and starburst on the struck foe** (the Dawn Arc cut, the riposte) are the stock heavy-blow and crit look (ElementHit). Every heavy blow and crit in the game has them; they are not part of these pieces. The struck foe's pale tint is the stock stun look.
 - **Gem window and cooldown scale with the gem.** The window grows +0.04 s a gem level, and the cooldown takes the game's usual cooldown cuts (gem level, cooldown stats), as every gear skill does.
