@@ -1,10 +1,10 @@
 # Inquisitor arm fix (round 2), 2026-12-23
 
-Branch `arm-fix-inquisitor` (from tripo-rigs ec8a6c43), commit f601cd62. **Nothing is merged.**
+Branch `arm-fix-inquisitor` (from tripo-rigs ec8a6c43), commits f601cd62, 7a40df4f, d0d56e9f, 4251fc82 (tip 4251fc82). **Nothing is merged.**
 Changed: `assets/characters/guardians/inquisitor/inquisitor_clips.glb`. Tools: `tools/character_fit/inquisitor_armfix/`. `run.sh` rebuilds the clips from ec8a6c43; a rerun matched the shipped file exactly (chdiff: no changed nodes).
 
 ## What was fixed
-Only arm bones were changed: upperarm / lowerarm / wrist / hand / handslot .r, forearm_tw.r, and the helpers upperarm_tw / elbow_h / deltoid. chains L also changed the .l arm bones, except the hand. Rests, nodes and skins are byte-identical. All 14 clip lengths and event times are unchanged.
+Only arm bones were changed: upperarm / lowerarm / wrist / hand / handslot .r, forearm_tw.r, and the helpers upperarm_tw / elbow_h / deltoid. chains L also changed the .l upper arm, lowerarm, wrist and helpers, plus handslot.l on f69–f71 (fix 5); hand.l is unchanged. Rests, nodes and skins are byte-identical. All 14 clip lengths and event times are unchanged.
 
 1. **Brand grip (every R clip).** One regrip: the hand is turned 14° about the palm normal and handslot.r is counter-rotated, so the iron keeps its exact world rotation.
    - Idle wrist deviation went from 34 to 20.
@@ -18,6 +18,9 @@ Only arm bones were changed: upperarm / lowerarm / wrist / hand / handslot .r, f
    - The iron's rotation stays exact. It moves up to 6.8 cm over those frames; main accepted this.
    - chains L: upper-arm roll only, CAP 124 → 54. The shackle fist is unchanged (0.000 mm).
 4. **roar f1 source bug, fixed.** The source had a one-frame 30° wrist.r key pop at f1: only wrist.r popped, and it flicked the iron head 37 cm for one frame. It was removed by slerping the hand between its neighbours. This is the only frame where the iron's world rotation differs from the source (motion.txt: roar ironR 30.00, which is the pop itself).
+5. **chains L shackle flick, source, fixed (the §22 world-turn gate's SPIKE).** At f69 the source's per-frame handslot.l keys flick the shackle's line 21° out and bring it back within 3 frames (33° out at f70, within 7.6° again by f72).
+   - The shackle's rotation in the chest frame is now slerped from f68 to f72, and handslot.l is re-solved under the unchanged hand (`wspike.py`).
+   - Only handslot.l rotation changed, on f69–f71 (up to 30.7°). The shackle's world position is unchanged (0.000 mm).
 
 ## Gates, every frame, before → after
 
@@ -50,15 +53,58 @@ The A table lists the R arm of every clip plus chains L. Columns:
 
 The B rows all PASS after. B elbow az > 90 at flex > 60 (the second inverted-elbow definition): chains R went from 100 frames to 0 and chains L from 36 to 0. Both definitions now pass. The "az45" counts that remain are B's info rule, not a failure: chains R 100, chains L 44, pyre R 62.
 
-### World-space check vs the chest (`tables/world_flips.txt`)
-The check compares upper arm, forearm, hand and prop against the chest on every frame and flags any one-frame step over 45°.
-- **After: 0 frames over 45° in any clip or segment.**
-- Largest step after: confess f59, hand 40.6 / prop 41.4. The source has the same step (41.4).
-- roar's worst hand step went from 30.0 at f2 to 13.6. The f1 pop is gone.
-- Shackle fist + hand.l world travel, after vs before: 0.000 mm in every clip.
+### §22 world-turn gate, exact rule (`tables/world_turn_before.txt`, `world_turn_after.txt`, `wturn_iq.py`)
+The gate is a copy of armfix_gideon_hoh's `b2/wturn.py`, with the same maths. It measures the upper arm, forearm, hand and prop line (handslot +Y), each against the chest, on every 60 fps frame.
+- OVER: more than 45° in one frame.
+- FAST: more than 30° in one frame outside the strike windows (hit −0.2/+0.1 s, whoosh ±0.1 s).
+- SPIKE: a step over 20° that comes back within 1–3 frames to within half of that turn.
+
+**Strike windows: the shackle clip's `chain` event counts as one (coordinator, 2026-12-23).** In the shackle clip the `chain` event at 1.417 s is the shackle yank's action beat, so the gate gives it ±0.1 s like a whoosh (f79–f91). This is the `BEAT` entry in `wturn_iq.py`.
+- The yank there turns the shackle's line up to 37.8°/frame (f85; the upper arm 29.3°). That is under the 45° cap and does not reverse.
+- The source has the same turns: this arm was not changed (0 tracks).
+- See `inquisitor_shackle_l_f080_090_strip.jpg`, every frame f80–f90.
+
+The table gives the largest per-frame turn of each segment, before → after.
+
+| clip | arm | upper arm | forearm | hand | prop line | OVER / FAST / SPIKE | verdict |
+|---|---|---|---|---|---|---|---|
+| brand | L | 11.1 | 11.1 | 11.1 | 10.4 | 0/0/0 | PASS |
+| brand | R | 5.1 → 6.8 | 5.2 → 5.1 | 12.6 | 12.5 | 0/0/0 | PASS |
+| chains | L | 12.1 → 12.0 | 22.6 → 21.3 | 21.8 | 21.0 → 19.2 | 0/0/1 → 0/0/0 | FAIL  frames f69* → PASS |
+| chains | R | 1.3 → 8.1 | 16.5 → 17.7 | 22.0 → 19.5 | 17.8 | 0/0/0 | PASS |
+| confess | L | 10.0 | 11.5 | 11.4 | 7.2 | 0/0/0 | PASS |
+| confess | R | 13.5 → 19.3 | 23.0 → 24.2 | 41.4 → 40.6 | 39.1 | 0/0/0 | PASS |
+| death | L | 3.4 | 2.3 | 3.3 | 8.1 | 0/0/0 | PASS |
+| death | R | 5.8 | 4.0 | 4.3 | 7.4 | 0/0/0 | PASS |
+| heat | L | 4.4 | 2.9 | 5.4 | 5.4 | 0/0/0 | PASS |
+| heat | R | 3.5 | 3.0 | 4.8 → 4.7 | 2.7 | 0/0/0 | PASS |
+| hit | L | 5.6 | 6.2 | 6.4 | 5.6 | 0/0/0 | PASS |
+| hit | R | 0.8 | 4.2 | 6.0 | 6.0 | 0/0/0 | PASS |
+| idle | L | 0.2 | 0.2 | 0.2 | 0.2 | 0/0/0 | PASS |
+| idle | R | 0.0 | 0.1 | 0.0 → 0.1 | 0.0 → 0.1 | 0/0/0 | PASS |
+| pyre | L | 28.2 | 25.7 | 25.7 | 30.7 | 0/0/0 | PASS |
+| pyre | R | 22.7 → 21.0 | 24.8 → 22.9 | 28.2 → 24.8 | 21.6 | 0/0/0 | PASS |
+| roar | L | 5.9 | 8.0 | 7.9 | 7.5 | 0/0/0 | PASS |
+| roar | R | 3.5 → 4.7 | 7.0 → 7.6 | 30.0 → 13.6 | 27.0 → 11.1 | 0/1/1 → 0/0/0 | FAIL  frames f1* f2 → PASS |
+| run | L | 6.5 | 12.9 | 12.8 | 11.7 | 0/0/0 | PASS |
+| run | R | 1.1 | 1.1 | 1.0 → 1.2 | 1.0 | 0/0/0 | PASS |
+| shackle | L | 29.3 | 19.7 | 19.6 | 37.8 | 0/0/0 | PASS |
+| shackle | R | 4.5 | 3.6 | 8.4 → 8.2 | 5.7 | 0/0/0 | PASS |
+| splash | L | 1.6 | 2.1 | 5.8 | 5.7 | 0/0/0 | PASS |
+| splash | R | 5.6 | 13.5 | 20.8 → 18.5 | 20.6 | 0/0/0 | PASS |
+| verdict | L | 12.5 | 12.4 | 12.5 | 15.0 | 0/0/0 | PASS |
+| verdict | R | 8.3 → 12.2 | 8.5 → 11.7 | 22.0 → 21.3 | 21.9 | 0/0/0 | PASS |
+| walk | L | 3.3 | 4.6 | 4.5 | 4.0 | 0/0/0 | PASS |
+| walk | R | 0.1 | 0.4 | 0.4 | 0.3 | 0/0/0 | PASS |
+
+**WORLD PASS after, on every clip and both arms.**
+- roar R fails before (the f1 pop) and passes after.
+- chains L fails before (the shackle flick, fix 5 above) and passes after.
+
+Also from `tables/world_flips.txt` (the earlier >45° check): 0 frames after. Shackle fist + hand.l world position, after vs before: 0.000 mm in every clip.
 
 ### What moved in the world (`tables/motion.txt`)
-Shoulder, elbow and wrist positions are unchanged (0.00 mm in every clip). The iron's world rotation is unchanged everywhere except roar f1 (see 4.). The iron's world translation changed by at most:
+Shoulder, elbow and wrist positions are unchanged (0.00 mm in every clip). The iron's world rotation is unchanged everywhere except roar f1 (see 4.). The shackle's world rotation is unchanged except chains f69–f71 (see 5.; motion.txt chains L 30.67), and its position is unchanged everywhere. The iron's world translation changed by at most:
 
 | clip | iron moved (max) |
 |---|---|
@@ -120,6 +166,10 @@ Head + hat silhouette (the wide brim), crossing frames that changed:
 - verdict brand/head:game2d: 16 → 28 (worst gap -0.202 → -0.207 m)
 - walk brand/head:fl: 44 → 41 (worst gap -0.046 → -0.039 m)
 
+**Shackle vs the face, unchanged.** The source's shackle crossings are the same before and after: chains fr 1 / front 3 frames (f46–f57), pyre front 7, game 1, game az0 8.
+
+**Re-checked after fix 5.** The chains face and clearance gate was re-run on the final clips (`tables/face_clear_after_chains_final.log`). Every view and both clearances came out identical: shackle min 31.3 cm (f47), brand 55.7 cm, 0 frames under 8 cm.
+
 **The fix adds no face crossings.** Every face-only count is the same or lower. The crossings that remain come from the source's authored paths: the brand passes over the face from fl / front in many clips, and splash also crosses at game az0 (28 → 27 frames).
 
 **The fix adds no clearance failures.** No frame is under 8 cm, before or after. The closest point is the shackle at 10.4 cm in pyre, which is unchanged. The brand's closest is 17.8 cm in splash.
@@ -129,7 +179,9 @@ Head + hat silhouette (the wide brim), crossing frames that changed:
 - The other changes are ±1 frame (chains game2d 0 → 1 at −1 mm).
 
 ## In-game probe
-PROBE_PENDING
+**probe_cmp PASS**, twice: with the game layers on, and bare. The run was a Godot 4.7.2 import of the branch, then `probe_iq.tscn` played every clip at 60 fps in game. `probe_cmp_iq.py` compared every arm bone and both prop mounts against Blender FK of the shipped glb (`tables/probe_cmp_layers_on.txt`, `probe_cmp_bare.txt`). The limit is 1 cm / 1°.
+- All 14 clips match to 0.000 cm / ≤ 0.041°, bones and props.
+- The one exception is walk's last frame (f83): 0.365 cm / 0.78° on lowerarm.l. That is the loop wrap to f0, and it is on an arm the fix did not change.
 
 ## Self-review (§13) and independent reviewer
 **Self-review findings, all fixed before the review:**
@@ -168,5 +220,7 @@ PROBE_PENDING
 - `inquisitor_<clip>_r_strip.jpg`: before above after, the same 6 frames. Rows: a close-up from the game camera direction with bones and elbow arrows, then the game camera at az0 and az45. Strips exist for verdict, roar, brand, chains_r, chains_l, confess, pyre, splash and heat, plus `inquisitor_regrip_r_strip.jpg` (idle, walk, run, hit, shackle and death at one frame each).
 - `inquisitor_<clip>_r_before_after.gif`: the movie, before | after, at the game camera (game pixel density) and a close-up following the R forearm.
 - `worst_total/`: full-size forearm and wrist sheets at each clip's worst-TOTAL frame, before and after (both the before-worst and the after-worst frame).
+- `inquisitor_chains_l_spike_strip.jpg`: chains L f66 and f68–f72, before above after: the shackle flick (fix 5).
+- `inquisitor_shackle_l_f080_090_strip.jpg`: shackle L, every frame f80–f90 (the yank at the `chain` beat; this arm is unchanged).
 - `inquisitor_chains_r_elbow_gamepx.jpg` and `inquisitor_chains_r_elbow_helper_test.jpg`: the chains R elbow check described above.
-- `tables/`: A and B audits before and after, elbow_gate, world flips, motion, channels changed, and the face / clearance logs.
+- `tables/`: A and B audits before and after, elbow_gate, the §22 world-turn gate before and after, world flips, motion, channels changed, and the face / clearance logs.

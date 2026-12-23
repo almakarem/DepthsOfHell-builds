@@ -1,6 +1,6 @@
 nodes equal: True  skins equal: True
 inquisitor_brand     len 1.8000 -> 1.8000  deltoid.r:r elbow_h.r:r forearm_tw.r:r(2->109 keys) hand.r:r handslot.r:r(2->109 keys) lowerarm.r:r upperarm.r:r upperarm_tw.r:r wrist.r:r
-inquisitor_chains    len 2.2000 -> 2.2000  deltoid.l:r deltoid.r:r elbow_h.l:r elbow_h.r:r forearm_tw.r:r(2->133 keys) hand.r:r handslot.r:r(2->133 keys) lowerarm.l:r lowerarm.r:r upperarm.l:r upperarm.r:r upperarm_tw.l:r upperarm_tw.r:r wrist.l:r wrist.r:r
+inquisitor_chains    len 2.2000 -> 2.2000  deltoid.l:r deltoid.r:r elbow_h.l:r elbow_h.r:r forearm_tw.r:r(2->133 keys) hand.r:r handslot.l:r handslot.r:r(2->133 keys) lowerarm.l:r lowerarm.r:r upperarm.l:r upperarm.r:r upperarm_tw.l:r upperarm_tw.r:r wrist.l:r wrist.r:r
 inquisitor_confess   len 2.6000 -> 2.6000  deltoid.r:r elbow_h.r:r forearm_tw.r:r(2->157 keys) hand.r:r handslot.r:r(2->157 keys) lowerarm.r:r upperarm.r:r upperarm_tw.r:r wrist.r:r
 inquisitor_death     len 2.4000 -> 2.4000  forearm_tw.r:r(2->145 keys) hand.r:r handslot.r:r handslot.r:t wrist.r:r
 inquisitor_heat      len 2.2000 -> 2.2000  deltoid.r:r elbow_h.r:r forearm_tw.r:r(2->133 keys) hand.r:r handslot.r:r(2->133 keys) lowerarm.r:r upperarm.r:r upperarm_tw.r:r wrist.r:r
@@ -13,4 +13,4 @@ inquisitor_shackle   len 1.8000 -> 1.8000  forearm_tw.r:r(2->109 keys) hand.r:r 
 inquisitor_splash    len 2.0000 -> 2.0000  forearm_tw.r:r(2->121 keys) hand.r:r handslot.r:r(2->121 keys) wrist.r:r
 inquisitor_verdict   len 2.6000 -> 2.6000  deltoid.r:r elbow_h.r:r forearm_tw.r:r(2->157 keys) hand.r:r handslot.r:r(2->157 keys) lowerarm.r:r upperarm.r:r upperarm_tw.r:r wrist.r:r
 inquisitor_walk      len 1.3833 -> 1.3833  forearm_tw.r:r(2->84 keys) hand.r:r handslot.r:r(2->84 keys) wrist.r:r(2->84 keys)
-ALL changed nodes: ['deltoid.l', 'deltoid.r', 'elbow_h.l', 'elbow_h.r', 'forearm_tw.r', 'hand.r', 'handslot.r', 'lowerarm.l', 'lowerarm.r', 'upperarm.l', 'upperarm.r', 'upperarm_tw.l', 'upperarm_tw.r', 'wrist.l', 'wrist.r']
+ALL changed nodes: ['deltoid.l', 'deltoid.r', 'elbow_h.l', 'elbow_h.r', 'forearm_tw.r', 'hand.r', 'handslot.l', 'handslot.r', 'lowerarm.l', 'lowerarm.r', 'upperarm.l', 'upperarm.r', 'upperarm_tw.l', 'upperarm_tw.r', 'wrist.l', 'wrist.r']

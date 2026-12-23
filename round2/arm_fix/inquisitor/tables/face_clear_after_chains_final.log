@@ -1,0 +1,26 @@
+07:54:35 | INFO: Data are loaded, start creating Blender stuff
+07:54:35 | INFO: Blender create Mesh node inquisitor
+07:54:35 | INFO: glTF import finished in 0.29s
+07:54:35 | INFO: Data are loaded, start creating Blender stuff
+07:54:36 | INFO: glTF import finished in 0.56s
+07:54:36 | INFO: Data are loaded, start creating Blender stuff
+07:54:36 | INFO: Blender create Mesh node inquisitor_brand
+07:54:36 | INFO: glTF import finished in 0.01s
+07:54:36 | INFO: Data are loaded, start creating Blender stuff
+07:54:36 | INFO: Blender create Mesh node inquisitor_shackle
+07:54:36 | INFO: glTF import finished in 0.03s
+HEADV {'inquisitor': 7651} FACEV {'inquisitor': 1746}
+VISOR inquisitor_chains brand face:fl gap -0.054 (f116, 5 crossing frames)
+VISOR inquisitor_chains brand head:fl gap -0.081 (f114, 9 crossing frames)
+VISOR inquisitor_chains brand head:game2d gap -0.001 (f39, 1 crossing frames)
+VISOR inquisitor_chains shackle face:fr gap -0.039 (f57, 1 crossing frames)
+VISOR inquisitor_chains shackle face:front gap -0.079 (f46, 3 crossing frames)
+VISOR inquisitor_chains shackle head:fr gap -0.039 (f57, 1 crossing frames)
+VISOR inquisitor_chains shackle head:front gap -0.146 (f47, 5 crossing frames)
+CLEAR inquisitor_chains brand min 0.557 m (f103), frames < 8 cm: 0
+CLEAR inquisitor_chains shackle min 0.313 m (f47), frames < 8 cm: 0
+CLIP inquisitor_chains
+VISOR_MIN -0.146 m  CLEAR_MIN 0.313 m
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
