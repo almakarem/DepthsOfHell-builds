@@ -1,0 +1,36 @@
+== evelyn_judged  sides ['l', 'r']  held {'r': ['evelyn_sword.glb'], 'l': ['evelyn_judged_shield.glb']}  idle wrap base {'l': 4.7, 'r': 8.1}  clip/rig rest diffs 0
+clip                         a  flex n110 |  wrap  w110  flip   own  cap  inv | joint total wflex  wdev  nWf |  snap   nO   nI  n45 | verdict
+evelyn_judged_block          l   103    0 |     2    -5     0     0    0    0 |     3    21    13     1    0 |     1    0    0    0 | PASS
+evelyn_judged_block          r   106    0 |     1    -8     0     0    0    0 |     4    24    12    19    0 |     2    0    0    0 | PASS
+evelyn_judged_bound          l   134   57 |     2     2     8     0   60    0 |     4    22    11     2    0 |     8    0    0    0 | CAP 1/0
+evelyn_judged_bound          r   114   16 |    27    27     8     0   84   34 |    30   108    10    15   25 |    14    0    0    0 | CAP 16/34 WRIST 25f
+evelyn_judged_brace          l   105    0 |     1    -5     0     0    0    0 |     3    20    12     2    0 |     0    0    0    0 | PASS
+evelyn_judged_brace          r    63    0 |     2    -8     0     0    0    0 |     3    26     9     6    0 |     0    0    0    0 | PASS
+evelyn_judged_crownbash      l   132   40 |     8     8    11     0   88    0 |     8    45    14     2    0 |    11    0    0    0 | CAP 23/0
+evelyn_judged_crownbash      r    96    0 |     2    -8     0     0    0    0 |     5    28    10    10    0 |     1    0    0    0 | PASS
+evelyn_judged_death          l   107    0 |    -0    -5     0     0    0    0 |     2    15    12     1    0 |     2    0    0    0 | PASS
+evelyn_judged_death          r    71    0 |    -0    -8     0     0    0    0 |     3    20    10    10    0 |     3    0    0    0 | PASS
+evelyn_judged_hit            l   105    0 |     0    -5     0     0    0    0 |     2    16    11     1    0 |     0    0    0    0 | PASS
+evelyn_judged_hit            r    96    0 |     4    -8     0     0    0    0 |     5    33    25    14    0 |     3    0    0    0 | PASS
+evelyn_judged_idle           l   104    0 |     0    -5     0     0    0    0 |     3    16    11     1    0 |     0    0    0    0 | PASS
+evelyn_judged_idle           r    73    0 |     0    -8     0     0    0    0 |     3    21    12    13    0 |     0    0    0    0 | PASS
+evelyn_judged_listen         l   109    0 |    -0    -5     0     0    0    0 |     2    14    11     1    0 |     0    0    0    0 | PASS
+evelyn_judged_listen         r    69    0 |    18    -8     0     0    0    0 |    11    71    10    10    0 |     5    0    0    0 | PASS
+evelyn_judged_lunge          l   133   55 |     1     1     6     0   71    0 |     4    19    11     2    0 |     6    0    0    0 | CAP 11/0
+evelyn_judged_lunge          r    84    0 |    -0    -8     0     0    0   34 |     3    20    10    14    0 |     4    0    0    0 | CAP 0/34
+evelyn_judged_roar           l   123  105 |     3     3     2     0   66    0 |     4    25    11     1    0 |     2    0    0    0 | CAP 5/0
+evelyn_judged_roar           r   137   33 |    27    27     5     0   40    0 |    29   109    12    13   30 |     5    0    0    0 | WRIST 30f
+evelyn_judged_run            l   112   27 |     2     1     1     0   72    0 |     4    23    11     2    0 |     2    0    0    0 | CAP 27/0
+evelyn_judged_run            r    85    0 |     2    -8     0     0    0    0 |     4    27     5     3    0 |     2    0    0    0 | PASS
+evelyn_judged_rush           l   118   37 |    -3    -3     0     0   71    0 |     1     6    12     2    0 |     0    0    0    0 | CAP 37/0
+evelyn_judged_rush           r    87    0 |     2    -8     0     0    0    0 |     4    28     1     0    0 |     0    0    0    0 | PASS
+evelyn_judged_scales         l   132  125 |    -0    -1     1     0   77    0 |     3    14    11     1    0 |     1    0    0    0 | CAP 125/0
+evelyn_judged_scales         r   115   29 |    27    27     5     0  116    0 |    15    95    10    10   31 |    25    0    0    0 | CAP 29/0 WRIST 31f
+evelyn_judged_sealslam       l   134   48 |     9     9     7     0   70    0 |     8    47    15     2    0 |     7    0    0    0 | CAP 6/0
+evelyn_judged_sealslam       r    89    0 |    21    -8     0     0    0   20 |    13    79    10    10    0 |     5    0    0    0 | CAP 0/20
+evelyn_judged_twohand        l   131   46 |     3    -1     5     0   68    0 |     4    27    13     3    0 |     5    0    0    0 | CAP 2/0
+evelyn_judged_twohand        r   150   53 |    26    26    14     0  173   83 |    32   109    11    13   21 |    33    2    1    0 | CAP 47/83 WRIST 21f SNAP
+evelyn_judged_verdict        l   132   65 |    -0    -0     5     0   61    0 |     3    15    11     1    0 |     5    0    0    0 | CAP 1/0
+evelyn_judged_verdict        r   139   98 |    26    26    12     0  150   65 |    38   116    11    11   75 |    50    0    2    1 | CAP 57/65 WRIST 75f SNAP
+evelyn_judged_walk           l   111    8 |    -0    -3     1     0   72    0 |     2    15    11     1    0 |     2    0    0    0 | CAP 8/0
+evelyn_judged_walk           r    71    0 |    -0    -8     0     0    0    0 |     3    21    12    13    0 |     0    0    0    0 | PASS
