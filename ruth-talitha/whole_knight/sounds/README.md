@@ -9,12 +9,14 @@
   - Twelve marked moments, each with a caption: intro bark, a parried blow, the three notches, the split, chain hook and lance, trophies, Judgement of the Pit, Fallen Oath, Last Light, and the hero's death with the aggro line.
   - New in take3: each notch is crossed by the take's blow itself (74%, 49%, 24%), so his roar and the banner come first and the special is named after them, as in play. The ending holds a second longer after the aggro line.
   - Re-cut after Fable round 3: the parried-bash moment ran 1.3 s into notch 1's footage, so notch 1 played twice. Each moment now ends where the next one starts (the parried bash is 2.0 s), and no stretch of the take appears twice.
-- `whole_knight_engage.mp4` (9.4 s): the engage alone. His own roar, then his bark under his boss bar, heard to the end (-1.8 dBTP).
-- `whole_knight_notches.mp4` (25.2 s): the three notches back to back. Each one: his roar and its banner as the bar crosses the tick, then the special named (Dawn and Dusk, Eclipse, Storm Chain) (-2.0 dBTP).
+  - This video is still take3 (wk-sounds 4ec5df57): its HUD has the meters' old place, and "Hold, chain!" is at its old level. The two clips below are new and show both fixes.
+- `whole_knight_engage.mp4` (9.4 s): the engage alone, re-recorded as eng3 on wk-sounds feb2d138. His own roar, then his bark under his boss bar, heard to the end (-1.8 dBTP, -13.4 LUFS). The Twilight meters now sit above the Curse row, clear of the bark.
+- `whole_knight_notches.mp4` (25.1 s): the three notches back to back, re-recorded as nt3 on wk-sounds feb2d138. Each one: his roar and its banner as the bar crosses the tick, then the special named (Dawn and Dusk, Eclipse, Storm Chain) (-1.8 dBTP, -17.1 LUFS).
+  - "Hold, chain!" is 4 dB louder here. Measured against nt2 over the same 1.6 s, the line went from about 4 dB under the special's own chains to level with them, and it reads clearly over them.
 - `contact_sheet.jpg`: one frame from each moment of the fight video.
-- `whole_knight_hud.png`: the HUD at the game camera, 100% text. The Pit's tagline now wraps onto two lines left of the boss bar (it ran under the bar before). An idle meter (Burden here) is dimmed to 0.6 (was 0.35).
+- `whole_knight_hud.png`: the HUD at the game camera, 100% text. The Pit's tagline now wraps onto two lines left of the boss bar (it ran under the bar before). An idle meter (Burden here) is dimmed to 0.6 (was 0.35). Taken before 43ae1ea4, so the meters are in their old place, under the Curse box.
 - `whole_knight_hud_other.png`: the same HUD rule on another boss (Luvart, the chapel screenshot scenario). The chapel's objective wraps left of his bar, clear of his own rows under it. (This scenario skips the walk-in, so it shows the chapel's first line, not the in-fight "Free Sister Madeleine..." line. That one wraps the same way.)
-- `whole_knight_hud_bark.png`: an open point. While his bark subtitle is up (engage, restart), it covers the Twilight meters. See Open questions.
+- `whole_knight_hud_bark.png`: his bark up at engage (eng3, 7 s). The Twilight meters now sit above the Curse row, so the bark no longer covers them, and their labels and bars carry a heavy dark outline. An idle meter on the gold floor now reads clearly.
 
 ## What is new (assets/audio)
 | Sound | Takes | Plays when | Made from |
@@ -35,11 +37,12 @@
 "Whole chain" means two throats from one take. The main voice is pitched 0.85 with a helm ring and a 23 ms slap. Under it runs the same take pitched 0.8 and filtered dark (the Pit half). The level matches the other guardians (loudnorm -19 LUFS, -2 dBTP).
 
 ## Branch and tests
-Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2), 21df78b6 (final-check fixes), 4bef8412 (his own engage roar; set-piece sounds stop on restart), 7a535913 (take: notch blows that land; --part=notch), a56e4835 + 4ec5df57 (HUD: the tagline wraps clear of the boss bar; idle meters 0.6), ca18960f (take: the engage and notch parts wait out his bark).
+Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2), 21df78b6 (final-check fixes), 4bef8412 (his own engage roar; set-piece sounds stop on restart), 7a535913 (take: notch blows that land; --part=notch), a56e4835 + 4ec5df57 (HUD: the tagline wraps clear of the boss bar; idle meters 0.6), ca18960f (take: the engage and notch parts wait out his bark), 43ae1ea4 (the Twilight meters above the Curse row, with a heavy dark outline), feb2d138 ("Hold, chain!" +4 dB).
 - On 8a4dcc90: wk_ tests (including the new wk_sounds group) 97 ok, 0 fail; story_ tests 226 ok, 0 fail.
 - Final run on 6132be70, wk_ and story_ together: 340 ok, 0 fail.
 - On 21df78b6: wk_ 97 ok, 0 fail.
 - On 4ec5df57: wk_ 102 ok, 0 fail (including the new checks: his own roar on engage, the restart stopping set-piece sounds, the tagline clear of the bar, an idle meter at 0.6).
+- On feb2d138: wk_ 104 ok, 0 fail. New checks: the meters sit above the Curse row and clear of a 900 px bark, and carry the outline. The louder "Hold, chain!" stays within its loudness band and doesn't clip.
 
 ## Final-check fixes (21df78b6), measured on take2 against take1
 - His bark and his aggro line now start 1.8 s after his engage roar, so the roar no longer buries the words. His engage roar is also 1.5 dB lower (-3.5 dB).
@@ -56,7 +59,9 @@ Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8
 
 ## Open questions
 - The stand-in Warden uses his voice pitched 0.82, because the Warden fight is on hold. The Warden's own line ("The Pit keeps what it holds.") is not recorded and not used.
-- The bark subtitle sits under the boss bar at the same height as the Twilight meters, and is wide enough to cover them while it is up (a few seconds at engage and after a restart). The wrapped tagline moved the meters fully into its band; before, it covered the bottom of the Burden meter. Possible fixes: the bark keeps clear of the HUD's top-left column (a small DialogBox change, game-wide), or the meters sit above the Curse box (Whole Knight only). Not changed yet.
-- An idle meter at 0.6 reads well on the darker floor but stays faint on the bright gold floor (Burden's dark red most). A heavier outline on the meter labels, like the objective line's on wk-pit-art, would help.
-- Both are now fixed on wk-sounds 43ae1ea4 (the meters above the Curse row, a heavy dark outline on their labels and bars), to be shown on the next still.
-- "Hold, chain!" (Storm Chain) sat level with the special's own chains. It is +4 dB on wk-sounds feb2d138, to be heard on the next clip. The videos here still have the old level.
+
+## Fixed since the last post
+- The bark subtitle used to cover the Twilight meters while it was up. The meters now sit above the Curse row (Whole Knight only, wk-sounds 43ae1ea4). See whole_knight_hud_bark.png and the engage clip.
+- An idle meter was faint on the bright gold floor. The meters' labels and bars now carry a heavy dark outline (43ae1ea4).
+- "Hold, chain!" (Storm Chain) sat level with the special's own chains. It is now +4 dB through a per-line gain in the voice chain (feb2d138). Hear it in the notch clip.
+  - The 36-card reel still plays the line at its old level.
