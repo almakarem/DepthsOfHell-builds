@@ -22,3 +22,8 @@ p9_labels run2 [22:15]: ok=43 fail=0 script_errors=0 ALL TESTS PASSED
 p10_portal run2 [22:20]: ok=28 fail=0 script_errors=0 ALL TESTS PASSED
 p12_still seed3 before [--no-stack=1, 22:30]: LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do
 p12_still seed3 after [22:33]: LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (the furthest moved 45 px, 4 lines)
+# Round 4 v2 (plate), 12-23/24
+p14_labels plate run1 [22:40]: ok=46 fail=2 (4-6 walk-on checked a frame too soon; test now waits for the take)
+p15_labels plate [00:09]: ok=47 fail=0 script_errors=0 ALL TESTS PASSED; walk-on takes 56 ms (4-6 and Behemoth)
+p16/p16b hiddesk seed3 before [00:26, 00:40]: rc=0, LABELS 8 on screen, 6 pairs overlap (stacking off)
+p17 hiddesk seed3 after_v2 [01:03]: rc=0, LABELS 8 on screen, 6 would, 0 do (furthest 52 px, 4 lines)

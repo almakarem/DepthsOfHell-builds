@@ -63,3 +63,20 @@ Round 4 files (round4/):
 Note: floor items and labels never take the mouse in this game (items are taken by walking onto them, or F for
 the nearest), so the "picks its own item" check walks onto the item whose label moved the most, and checks that
 very item is taken and its label goes with it.
+
+## Round 4, v2: a faint dark plate under every floor label (f6d6c7ae)
+
+The red "Cursed Wand" was hard to read over Olivier's red robe, even with its 3 px black outline. Every floor
+label (item names, their F prompts, the cursed altar's) now sits on one shared plate: near-black at 60%,
+3 px corners, 5 px on each side. Rarity colours are unchanged.
+- way_on_1080_s3_after_v2.png: seed 3 at 1920x1080 with the plate, taken through the hidden desktop (hiddesk).
+  8 labels, 0 overlap, the furthest moved 52 px, 4 lines. The before is way_on_1080_s3_before.png.
+- p15 (fourth_circle_labels + perf_ui): 47/0. Walking onto an item takes it within the helper's 3 physics
+  frames (56 ms with them; 4-6 Two-Handed Sword, Behemoth Chest Plate). The test now fails if a take comes later
+  than 0.5 s plus any of the item's drop delay still left. p14 run 1 (46/2) checked the label a frame too soon:
+  a label goes one frame after its item.
+- Hiddesk gives the same frames as a visible window (seed 3, --no-stack=1, round4/diff_*.png):
+  - windowed vs hiddesk: mean 2.69/255. Hiddesk vs hiddesk: mean 1.41. Most of both is the floor's blood
+    splats and cracks, which land somewhere new every run, plus flicker.
+  - On the pixels that stay put between runs: windowed vs hiddesk mean 0.49, max 14; hiddesk vs hiddesk mean
+    0.16, max 8. No shift between the takes.

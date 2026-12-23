@@ -1,0 +1,52 @@
+=== run_job p14_labels_v2 try 1 Wed Dec 23 22:40:05 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_labels,perf_ui']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+perf_ui
+  ok   a UIBox set to the colours it has doesn't redraw
+  ok   a new colour does
+  ok   lit buttons share one set of boxes per colour
+  ok   unlit, a button loses them (the other keeps its own)
+  ok   a dragged volume is heard at once, without saving or telling everyone
+  ok   set, it's announced, and saved a moment later
+  ok   and then it's on disk
+  ok   dragging the music slider changes the volume live, saving nothing
+  ok   letting it go saves it, once
+  ok   a step from the keys or a controller still sets it at once
+  ok   the cells drawn are the explored ones (the room the player stands in)
+  ok   walking about what's already explored doesn't redraw the cells
+  ok   exploring further draws them again, once
+  ok   faded numbers are put away, not freed
+  ok   the next pops reuse them, with their own text and colour
+  ok   a big number gets its own (bigger) label
+  ok   an error's numbers don't make it a new kind; where it happened does
+  ok   past 500 kinds, the rest are counted together
+  ok   a long step keeps 36000 frames one by one, and still counts every frame and hitch
+  ok   the profile waits half a minute before writing a change
+  ok   and writes it in one piece
+  ok   the crash watcher runs without the game's data, sounds or network and quits
+Fourth Circle: floor labels never overlap
+  ok   three names on one spot stack instead of sitting on each other (3 labels: 3 pairs would overlap, 0 do)
+  ok   the ones moved far have a line down to their own thing (2 lines, the furthest 30 px)
+  ok   each sits on the faint dark plate, so any colour reads over any floor
+  ok   the camera sliding along (as it follows the hero) lays nothing out again
+  ok   one moving off lays them out again: of the two left, one moved (1 runs)
+  ok   zooming out lays them out again, still apart
+  ok   their things gone, the labels and lines go too
+  ok   Olivier falls on 4-6: his drops and his altar are out
+  (his drops' ring: 8 drops, the closest two 1.37 m apart; ring_boss_drops is as on circle-four)
+  ok   after his fall no two floor labels on the screen overlap (7 labels: 1 pairs would have, 0 do; the furthest moved 10 px)
+  ok   each is still its own item's or the altar's, a line down to it if moved far (0 lines)
+  ok   the mouse goes through them as before (a click on one is a click on the floor)
+  ok   every one of them, the altar's too, sits on the dark plate
+  ok   zoomed out to the still's 24 too (7 labels: 1 pairs would have, 0 do)
+  ok   his drops have items to take (6)
+  FAIL walking onto the item whose label moved the most (Sword, 10 px) takes that very item, its label going with it
+  FAIL the labels left are each their own thing's, laid out again (7)
+  ok   Behemoth falls: his drops and his altar are out
+  ok   after Behemoth's fall no two floor labels on the screen overlap (7 labels: 7 pairs would have, 0 do; the furthest moved 50 px)
+  ok   some of his drops' labels moved, each with its line (3)
+  ok   walking onto the drop whose label moved the most (Sword, 50 px off its own spot) takes that very one, its label going with it
+  ok   the labels left are laid out again, still apart (2)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 2
