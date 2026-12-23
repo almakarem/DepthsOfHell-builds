@@ -1,0 +1,25 @@
+=== run_job p4_boss_altars try 1 Wed Dec 23 14:24:54 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=boss_altars']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Cursed boss altars
+  ok   Behemoth falls
+  ok   a cursed altar rises after Behemoth
+  ok   it is his altar, and solid
+  ok   it offers only the cursed rematch, or not now
+  ok   not now leaves it waiting
+  ok   the rematch raises a cursed Behemoth
+  ok   and the way on shuts again until he falls (AMSA 2026-11-30)
+  ok   with 1.8x the health, going berserk at 40%
+  ok   and the fight starts at once with his bar
+  ok   a spent altar offers nothing more
+  ok   the cursed Behemoth falls
+  ok   and the way on opens again
+  ok   and pays three cursed pieces
+  ok   a cursed altar rises after Verrier
+  ok   the rematch raises a cursed Verrier in the same court
+  ok   Edicts come faster, one more stacks, and the storm never stops (cap 4 was 3, phase 1, bolts 7.0, edicts 15.0)
+  ok   and he fights at once
+  ok   beating him always pays the Sceptre of Rule
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

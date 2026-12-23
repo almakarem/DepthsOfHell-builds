@@ -1,0 +1,296 @@
+=== run_job p2_fourth try 1 Wed Dec 23 12:31:55 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_way,fourth_circle_mobs,fourth_circle_bodies,fourth_circle_hazards,fourth_circle_guardians,fourth_circle_voices,fourth_circle_extras,fourth_circle_portal']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Fourth Circle: the way in and out
+  ok   floors 18 to 23 are 4-1 to 4-6, the last floor (4-1, 4-2, 4-3, 4-4, 4-5, 4-6)
+  ok   each of 4-1 to 4-5 has its line and its objective
+  ok   4-1 has the narrator's word on the way in
+  ok   4-6 is the circle's boss floor
+  ok   its Guardians in order: tallyman, avarice_twins, gilded_calf, madame_usury, gilt_knight
+  ok   25 layouts of 4-1 to 4-5 are whole, gilt, with their Guardians ()
+  ok   the Counting House arena: a boss hall, its own ground
+  ok   Luvart's way down leads to the Summoning Hall, its Gates to 4-1
+  ok   a save taken in the Hall goes on to 4-1
+  ok   the Gates lead down to 4-1, with the Tallyman
+  ok   4-5 loads
+  ok   4-5's stairs lead down to the Counting House
+Fourth Circle mobs
+  ok   gilded_skeleton has its numbers, a Codex page and a home in the Fourth Circle
+  ok   miser has its numbers, a Codex page and a home in the Fourth Circle
+  ok   waster has its numbers, a Codex page and a home in the Fourth Circle
+  ok   usurer has its numbers, a Codex page and a home in the Fourth Circle
+  ok   debt_collector has its numbers, a Codex page and a home in the Fourth Circle
+  ok   beggar_soul has its numbers, a Codex page and a home in the Fourth Circle
+  ok   coin_hound has its numbers, a Codex page and a home in the Fourth Circle
+  ok   ledger_imp has its numbers, a Codex page and a home in the Fourth Circle
+  ok   gold_mimic has its numbers, a Codex page and a home in the Fourth Circle
+  ok   every floor of 4-1 to 4-5 has its elite row
+  ok   a gilded_skeleton spawns, attacks (lunge) and hurts
+  ok   a miser spawns, attacks (roll) and hurts
+  ok   a waster spawns, attacks (fling) and hurts
+  ok   a usurer spawns, attacks (interest) and hurts
+  ok   a debt_collector spawns, attacks (garnish) and hurts
+  ok   a coin_hound spawns, attacks (lunge) and hurts
+  ok   a ledger_imp spawns, attacks (claw) and hurts
+  ok   a gold_mimic spawns, attacks (snap) and hurts
+  ok   a Gilded Skeleton's gold takes part of a blow and a plate comes off (4 -> 3, x0.50)
+  ok   stripped bare, it takes blows whole
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  ok   a Miser's rolling weight runs you down
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _until (res://tests/run_tests.gd:122)
+  ok   and smashes at a wall or when it is spent
+  ok   a Usurer's ink puts you in its debt: you take 10% more
+  ok   the debt compounds (0.10 -> 0.25)
+  ok   kill the Usurer and the debt is cleared
+  ok   a Ledger Imp steals 20 crystals
+  ok   caught and killed, it gives them back with interest (30)
+  ok   a Debt Collector seizes 10 crystals
+  ok   its hook drags you in
+  ok   a Gold Mimic stands as a money chest
+  ok   and springs when you come close
+  ok   a Coin Hound runs for the richest hero (alone: you)
+  ok   a Beggar Soul follows with its cup and never strikes
+  ok   struck down: crystals and Blood
+  ok   left be when you go: Humanity
+Fourth Circle: no stand-in bodies under Mob look New
+  ok   the Fourth Circle's floor tables and calls (gilded_skeleton, miser, coin_hound, beggar_soul, gold_mimic, lost_soul, ledger_imp, waster, debt_collector, usurer)
+  ok   every one has a Tripo body on every floor of 4-1 to 4-6 (stand-ins: )
+  ok   spawned on 4-1 to 4-6, each wears its Tripo body ()
+  ok   a Gold Mimic lies as the vaults' money chest (res://assets/props/fourth/money_chest.gltf)
+  ok   sprung, it wears its X2 Tripo body
+Fourth Circle hazards
+  ok   every fourth: prop has a scene (built or stand-in)
+  ok   coin drifts on every floor: { 18: 204, 19: 231, 20: 266, 21: 110, 22: 110 }
+  ok   weight ramps in the vaults ({ 18: 6, 19: 17, 20: 7, 21: 3, 22: 4 }), burning stalls in the market ({ 18: 8, 19: 0, 20: 34, 21: 18, 22: 11 })
+  ok   every 4-4 locks one prisoner for Kara (5 of 5)
+  ok   4-1's coin drifts are built (46 cells)
+  ok   wading in the coin slows you
+  ok   and its clink wakes the mobs near
+  ok   4-2 has weight ramps
+  ok   it rolls a weight down the room
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _until (res://tests/run_tests.gd:122)
+  ok   which smashes at the far wall
+  ok   4-3 has a burning stall
+  ok   and its fire burns you
+  ok   Kara's prisoner is locked up on 4-4 (FourthHazards.prisoner)
+Fourth Circle Guardians
+  ok   tallyman has a Codex page and 4-1 for its home
+  ok   tallyman's tally_sweep has its numbers
+  ok   tallyman's bead_shot has its numbers
+  ok   tallyman's ink_line has its numbers
+  ok   tallyman's audit_stamp has its numbers
+  ok   tallyman's settle_up has its numbers
+  ok   avarice_twins has a Codex page and 4-2 for its home
+  ok   avarice_twins's twin_hook has its numbers
+  ok   avarice_twins's twin_rake has its numbers
+  ok   avarice_twins's hoard_shield has its numbers
+  ok   avarice_twins's tug_of_war has its numbers
+  ok   gilded_calf has a Codex page and 4-3 for its home
+  ok   gilded_calf's idol_charge has its numbers
+  ok   gilded_calf's calf_gore has its numbers
+  ok   gilded_calf's gilded_stomp has its numbers
+  ok   gilded_calf's worship has its numbers
+  ok   gilded_calf's idol_rampage has its numbers
+  ok   madame_usury has a Codex page and 4-4 for its home
+  ok   madame_usury's interest_bolts has its numbers
+  ok   madame_usury's signed_contract has its numbers
+  ok   madame_usury's collection_hands has its numbers
+  ok   madame_usury's foreclose has its numbers
+  ok   madame_usury's ledger_swipe has its numbers
+  ok   gilt_knight has a Codex page and 4-5 for its home
+  ok   gilt_knight's mace_combo has its numbers
+  ok   gilt_knight's shield_bash has its numbers
+  ok   gilt_knight's gold_leaf has its numbers
+  ok   gilt_knight's melt_down has its numbers
+  ok   tallyman is a step above cerberus (12908 HP vs 6531, 107.4 damage vs 73.2)
+  ok   avarice_twins is a step above abbess (18628 HP vs 6610, 98.4 damage vs 71.7)
+  ok   gilded_calf is a step above gorger (17550 HP vs 8378, 122.4 damage vs 85.8)
+  ok   madame_usury is a step above inquisitor (16026 HP vs 8800, 119.7 damage vs 86.8)
+  ok   gilt_knight is a step above bell_ringer (22356 HP vs 10534, 131.0 damage vs 96.4)
+  ok   Olivier has his Codex page
+  ok   the tallyman_abacus is built
+  ok   the tallyman_quill is built
+  ok   the twins_hook is built
+  ok   the twins_box is built
+  ok   the twins_sack is built
+  ok   the usury_scroll is built
+  ok   the knight_mace is built
+  ok   the knight_shield is built
+  ok   tallyman guards 4-1 (12908 HP)
+  ok   tallyman fights with several moves (tally_sweep, ink_line, bead_shot, audit_stamp) and hurts
+  ok   ten quick blows (2.7 s) bring Settle Up at x2.2
+  ok   Settle Up comes next, wherever the hero stands
+  ok   ten slow blows (18 s) settle at only x1.0
+  ok   Settle Up lands round him and the tally starts over
+  ok   berserk, he counts only to 5
+  ok   the counter over his head shows the count (TALLY  1 / 5)
+  ok   tallyman falls and its cursed altar rises
+  ok   avarice_twins guards 4-2 (8709 HP)
+  ok   avarice_twins fights with several moves (twin_hook, twin_rake, hoard_shield, tug_of_war) and hurts
+  ok   the Miser brings the Waster
+  ok   hoarded, the Waster takes a quarter of a blow (25 of 100)
+  ok   hoarding, the Miser faces the hero with the box (0 deg off)
+  ok   hoarded, the Waster shelters 1.83 m behind his brother (behind 1.00), standing still in avarice_waster_idle
+  ok   strike the Miser and he drops the box
+  ok   Tug-of-War: the chain spun between them
+  ok   the chain cuts the hero standing in its way
+  ok   the Waster brought down only falls
+  ok   downed, he falls instead of roaring (avarice_waster_death)
+  ok   the Miser goes berserk and takes up his brother's moves
+  ok   the Miser's berserk flush is his lighter own (x0.95 red, x0.62 green; the stock is x0.62, x0.20)
+  ok   left standing too long, he gets back up at half health
+  ok   down again
+  ok   put by his brother's legs too, the Miser steps clear (1.53 m)
+  ok   the Miser never stands in his downed brother: put on him (0.00 m off his body), he steps out to 1.53 m
+  ok   avarice_twins falls and its cursed altar rises
+  ok   gilded_calf guards 4-3 (17550 HP)
+  ok   gilded_calf fights with several moves (idol_charge, calf_gore, gilded_stomp, worship) and hurts
+  ok   its charge sheds coins along its path (5 patches; charged 12.4 m)
+  ok   a hero wading through picks its gold up (1)
+  ok   Worship: 5 kneel and heal it (10530 to 11056)
+  ok   break them and the worship ends
+  ok   berserk: the charge that glances off the walls
+  ok   gilded_calf falls and its cursed altar rises
+  ok   madame_usury guards 4-4 (16026 HP)
+  ok   madame_usury fights with several moves (signed_contract, interest_bolts, collection_hands, foreclose) and hurts
+  ok   the Loan left unsigned is refused, and she fights harder
+  ok   she lays the Loan on the floor
+  ok   standing on the seal signs it
+  ok   the Loan: +40% on every blow (140)
+  ok   she collects twice the extra off the hero's health (80)
+  ok   an Interest Bolt bounces back bigger and harder
+  ok   Foreclose bites a hero outside the safe ground
+  ok   berserk: a second Loan, forced
+  ok   a Loan forced while one is owed: the old one is collected (80), a new one signed
+  ok   nothing of a held move is left hanging
+  ok   madame_usury falls and its cursed altar rises
+  ok   gilt_knight guards 4-5 (22356 HP)
+  ok   gilt_knight fights with several moves (shield_bash, melt_down, mace_combo) and hurts
+  ok   Weight of Gold: 3000 crystals and 5 Calf coins, +60% (131.0 to 209.7)
+  ok   spend them first and he is light again
+  ok   Melt Down leaves molten gold along its path (4)
+  ok   Gold Leaf gilds the floor (3 patches)
+  ok   berserk, his gilt cracks: blows land harder (130, was 100)
+  ok   gilt_knight falls and its cursed altar rises
+Fourth Circle Guardians: their own voices
+  ok   tallyman speaks in its own designed voice (7MJdWDLiuzwKtCfqpcHt)
+  ok   tallyman has its voice_fx entry (re-records come out as these did)
+  ok   tallyman: its bark and its after-death taunt are recorded
+  ok   tallyman: 7 shout keys, every line recorded (missing []), each a move or a moment (stray []), and a death line
+  ok   tallyman: its own wordless voice (kit voice; borrowed []; missing [])
+  ok   tallyman: its efforts can be recorded again (tools/voice/efforts.json)
+  ok   avarice_twins speaks in its own designed voice (ecOLrS7PYyQ5g4KbrbXE)
+  ok   avarice_twins has its voice_fx entry (re-records come out as these did)
+  ok   avarice_twins: its bark and its after-death taunt are recorded
+  ok   avarice_twins: 12 shout keys, every line recorded (missing []), each a move or a moment (stray []), and a death line
+  ok   avarice_twins: its own wordless voice (kit voice; borrowed []; missing [])
+  ok   avarice_twins: its efforts can be recorded again (tools/voice/efforts.json)
+  ok   avarice_waster speaks in its own designed voice (D3FErS5pe4daksdYDSpu)
+  ok   avarice_waster has its voice_fx entry (re-records come out as these did)
+  ok   avarice_waster: its bark and its after-death taunt are recorded
+  ok   avarice_waster: 10 shout keys, every line recorded (missing []), each a move or a moment (stray []), and a death line
+  ok   avarice_waster: its own wordless voice (kit voice; borrowed []; missing [])
+  ok   avarice_waster: its efforts can be recorded again (tools/voice/efforts.json)
+  ok   madame_usury speaks in its own designed voice (sIm4iPIYUuTgP0v8jOzZ)
+  ok   madame_usury has its voice_fx entry (re-records come out as these did)
+  ok   madame_usury: its bark and its after-death taunt are recorded
+  ok   madame_usury: 12 shout keys, every line recorded (missing []), each a move or a moment (stray []), and a death line
+  ok   madame_usury: its own wordless voice (kit voice; borrowed []; missing [])
+  ok   madame_usury: its efforts can be recorded again (tools/voice/efforts.json)
+  ok   gilt_knight speaks in its own designed voice (GCbQHMNzfZq89C7hmKQf)
+  ok   gilt_knight has its voice_fx entry (re-records come out as these did)
+  ok   gilt_knight: its bark and its after-death taunt are recorded
+  ok   gilt_knight: 7 shout keys, every line recorded (missing []), each a move or a moment (stray []), and a death line
+  ok   gilt_knight: its own wordless voice (kit voice; borrowed []; missing [])
+  ok   gilt_knight: its efforts can be recorded again (tools/voice/efforts.json)
+  ok   the Tallyman always says his line (Settle up.)
+  ok   the Golden Calf's one taunt stays on Guardian Spirit
+  ok   the Golden Calf: every vocal moment his own take, two breaths a stride in the charge ([])
+  ok   no other Guardian plays the Fourth Circle's takes or has their moments ([])
+  ok   the Tallyman names his move every time (shout_chance 1.0)
+  ok   tallyman dies with its last words
+  ok   the Miser brings the Waster
+  ok   the Miser does not call to his brother while his brother stands
+  ok   strike the Miser off his box: "No! My box!"
+  ok   the Waster brought down says so, and the Miser calls to him
+  ok   the Waster gets back up: "The books don't balance."
+  ok   both down: each says his dying line
+  ok   the Golden Calf opens the fight with his bellow
+  ok   his berserk: his cracked phase roar, in place of the roar clip's bellow
+  ok   and Worship's roar sounds again after it
+  ok   Idol Rampage off a wall: his furious snort
+  ok   gilded_calf dies with no words (a beast)
+  ok   she lays the Loan as the fight opens
+  ok   struck while she offers, it is refused
+  ok   "A loan, darling?" (after her bark)
+  ok   then, struck while she offered: "How rude."
+  ok   left unsigned: "No signature? How rude."
+  ok   signed: "Pleasure doing business."
+  ok   due: "Payment is due." (hero alive)
+  ok   forced: "Signed on your behalf." (and not "Pleasure doing business")
+  ok   madame_usury dies with its last words
+  ok   the Gilt Knight weighs your gold: "The weight of gold. I feel it on you."
+  ok   gilt_knight dies with its last words
+fourth_circle_extras
+  ok   Olivier's Balance is his own weapon: only he drops it
+  ok   it can be made, and its tooltip says who drops it
+  ok   Compound Interest is Olivier's boss gem
+  ok   a low drop rate (6%)
+  ok   never sold, never a random drop (leaks: [])
+  ok   his kill drops it now and then (242 in 4000)
+  ok   its tooltip lines
+  ok   the Balance: low on health against a fuller foe, its blows weigh 25% more
+  ok   ...not when you're the fuller one
+  ok   a real blow lands harder with the scales tipped (418 vs 335)
+  ok   Compound Interest: +3% every 4 s, compounding (3 steps, +9.3%)
+  ok   it goes into the blow's damage
+  ok   the HUD shows it
+  ok   a blow on you takes half of it back
+  ok   it stops at 8 steps (+27%)
+  ok   Compound Interest has its Codex verse
+  ok   beaten once, Olivier can be called back in the pit (["olivier"])
+  ok   lair: only in an Infinite run
+  ok   guardian: an unknown id is refused
+  ok   guardian madame_usury: to 4-4, standing at her door (To madame_usury (4-4).)
+  ok   his second rematch: +20% (32193, was 26827)
+Fourth Circle: the way on clear of Olivier's drops
+  ok   walking in starts him where he waits
+  ok   he falls 2.6 m from the hall's usual way-on spot (0.0, -9.0) and drops the key
+  ok   his altar rises
+  ok   (he fell by it: the usual spot has his key 0.1 m off, inside the portal's 1.8 m pull)
+  ok   stepping onto the key takes it and opens the way on
+  ok   it does not open on the hero who took the key (8.2 m off)
+  ok   it opens where it was set as he fell, (1.0, -1.0): off the usual spot, 10.7 m from where he fell
+  ok   its beam stands there
+  ok   every drop (5) lies 4 m and more from the way on (the nearest, his journal page, 9.5 m)
+  ok   and his altar (10.8 m)
+  ok   the way on is not on his great desk (22.0 m from its edge)
+  ok   it stands on open floor
+  ok   walking onto every drop (5) never steps into the way on
+  ok   his altar raises his cursed form, the way on shut till it falls
+SCRIPT ERROR: Invalid access to property or key 'gui_input' on a base object of type 'previously freed'.
+   at: Screens.show_journal (res://scripts/ui/screens.gd:816)
+   GDScript backtrace (most recent call first):
+       [0] show_journal (res://scripts/ui/screens.gd:816)
+  ok   beaten 0.0 m from the way on, he pays the Balance and the way on opens again
+  ok   his cursed drops (7) lie 4 m and more from the way on too (the nearest, necklace, 5.8 m)
+  ok   walking onto them (7) never steps into it
+  ok   stepping into the way on ends the circle (the end card)
+  ok   beaten far from it (21.1 m), the way on opens on the usual spot, as before
+  ok   loot lying on the way on's middle as it opens goes out past its pull and 1.5 m (3.6 m off, 3.3 m wanted)
+  ok   loot landing on its middle while it's open goes out too (3.6 m off)
+  ok   the way on looks only at the loot by it (2 of the floor's 8 pickups)
+  ok   walking onto both (2) never steps into the way on
+  ok   for a fall anywhere on the hall's floor (446 spots) the way on opens 10 m and more off it, off his desk, on open floor (0 not: )
+  ok   on Behemoth's floor too: loot lying in his portal and landing on its middle goes out (3.6, 3.6 m)
+  ok   and walking onto both there (2) never steps in
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

@@ -1,0 +1,33 @@
+=== run_job p8_portal try 1 Wed Dec 23 14:33:16 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_portal']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Fourth Circle: the way on clear of Olivier's drops
+  ok   walking in starts him where he waits
+  ok   he falls 2.7 m from the hall's usual way-on spot (0.0, -9.0) and drops the key
+  ok   his altar rises
+  ok   (he fell by it: the usual spot has his key 0.2 m off, inside the portal's 1.8 m pull)
+  ok   stepping onto the key takes it and opens the way on
+  ok   it does not open on the hero who took the key (8.3 m off)
+  ok   it opens where it was set as he fell, (1.0, -1.0): off the usual spot, 10.7 m from where he fell
+  ok   its beam stands there
+  ok   every drop (6) lies 4 m and more from the way on (the nearest, his journal page, 9.4 m)
+  ok   and his altar (10.8 m)
+  ok   the way on is not on his great desk (22.0 m from its edge)
+  ok   it stands on open floor
+  ok   walking onto every drop (6) never steps into the way on
+  ok   his altar raises his cursed form, the way on shut till it falls
+  ok   beaten 0.0 m from the way on, he pays the Balance and the way on opens again
+  ok   his cursed drops (7) lie 4 m and more from the way on too (the nearest, bracelet, 5.8 m)
+  ok   walking onto them (7) never steps into it
+  ok   stepping into the way on ends the circle (the end card)
+  ok   beaten far from it (21.1 m), the way on opens on the usual spot, as before
+  ok   loot lying on the way on's middle as it opens goes out past its pull and 1.5 m (3.6 m off, 3.3 m wanted)
+  ok   loot landing on its middle while it's open goes out too (3.6 m off)
+  ok   the way on looks only at the loot by it (2 of the floor's 9 pickups)
+  ok   walking onto both (2) never steps into the way on
+  ok   for a fall anywhere on the hall's floor (446 spots) the way on opens 10 m and more off it, off his desk, on open floor (0 not: )
+  ok   on Behemoth's floor too: loot lying in his portal and landing on its middle goes out (3.6, 3.6 m)
+  ok   and walking onto both there (2) never steps in
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

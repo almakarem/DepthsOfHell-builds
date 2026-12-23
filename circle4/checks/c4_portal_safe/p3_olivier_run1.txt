@@ -1,0 +1,469 @@
+=== run_job p3_olivier try 1 Wed Dec 23 14:16:17 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=olivier']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+vfx olivier
+  ok   Olivier: the test spawn def loads him (data/test_mobs/olivier.json)
+  ok   Olivier: every move has his own look (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_interest", "olivier_ledger", "olivier_tithe", "olivier_judgement"])
+  ok   Olivier: his warnings are dark brass patches (alpha <= 0.45, not bright)
+  ok   Olivier: he spawns as Olivier and every move (and his phase) plays his own clip
+  ok   Olivier: both pans are found on his Balance ([0.72196280956268, 0.69732588529587] m from his hand)
+  ok   Olivier: his ledger hand is found
+  ok   Olivier: his ink and his coin fan face his aim at 0/90/180/270 ([])
+  ok   Olivier: the coins start at the pan that casts
+  ok   Olivier: the tithe's ink lash starts at his quill hand
+  ok   Olivier: his pieces are orange-gold, brass or ink (hue 15-42 deg, saturated): none near white, pale, olive or cyan, none emissive, only the contact flash additive ([])
+  ok   Olivier: nothing of his rises past 2.8 m, under the wall tops ([])
+  ok   Olivier: his floor patches stop at the walls (0 vertices past a wall)
+  ok   Olivier: the Judgement's brass weight is seen at the hit (full size, 0.70 m tall, in the air) and lands on its circle (seen true, landed true)
+  ok   Olivier: the Tithe's ink lash reaches the hero (tip 0.00 m from his chest)
+ERROR: The object does not have any 'meta' values with the key 'tw'.
+   at: get_meta (core/object/object.cpp:1053)
+   GDScript backtrace (most recent call first):
+       [0] _test_vfx_olivier (res://tests/run_tests.gd:24643)
+  olivier tithe loot: 10/10 judged closer, time_scale 1.00
+  ok   Olivier: the Tithe pulls the hero's coins and a crystal back toward his pan (10/10 judged coins closer along their own flight, of 11)
+  ok   Olivier: the Tithe's gem lands in his live pan (he moved 0.6 m in its flight; it ends 0.001 m from the pan)
+  ok   Olivier: the cream is laid by his own per-texel mask on robe and wings only (base material the same: true; skin and trim texels not creamed: 8/8, failing []; robe/wing texels creamed 6/6; skin untouched by the trim gold: true; trim texels kept gold 3/4; no whole-body tint: true)
+  ok   Olivier: his face skin and hair are warmed by the mask's B (skin 4/4, hair 3/3) to a warm pale skin and silver-cream (red > green > blue, blue held down, never lavender; the cream muted, not near white: [])
+  ok   Olivier: his brass is tarnished brass, not lemon (body (0.62, 0.38, 0.11, 1.0), shaded side (0.19, 0.068, 0.018, 1.0))
+  ok   Olivier: his ink blots are wet translucent soft-edged ink (4 blots, 0 hard) gone within 0.35 s (0 left)
+  ok   Olivier: the Hook's contact is on the hero only (9 sparks on him, 0 floor-star pieces; hero 1.90 m from the pan at the blow; his target is the hero: true (Player:<CharacterBody3D#904862371037>); pan 2.68 m from him; 1 pan springs restarted; his model faced the hero (the AI had left it 77 deg round, what the old root look_at added))
+  ok   Olivier: the slam's flash core is gold, not near white (opaque gold, no additive blades summing to white: 0 hot of 10)
+  ok   Olivier: the Ledger flick's ink starts at his quill's nib and goes out to his right (0.75 m out), never across his head or face (21 points, bad [])
+  ok   Olivier: his ink lashes are translucent wet ink (alpha 0.42, lit glossy), not an opaque black ribbon
+  ok   Olivier: an impact is brass-lipped ink cracks (6, all soft: true, brass lips 6) and dust (16), no flat starburst (0 spike pieces)
+  ok   Olivier: every Judgement weight lands >= 1.2 m from him (24 circles with the hero at his side; too near: []) and its shaded side is warm copper-brown, not olive (mid (0.44, 0.2, 0.055, 1.0), dark (0.19, 0.068, 0.018, 1.0))
+  ok   Olivier: the Sweep's trail is a brass streak (s12: r2 a thick old-gold wake) (0.44 m tall incl. its rise), a darker edge, fading (fade 0.04 at 0.36 s)
+  ok   Olivier: his coins are tarnished brass like the weights (shaded, worn radial face, soft glint), no flat unshaded discs
+OLDEBT 1.5 +1.5 olivier_coins
+  olivier olivier_coins: state chase, fired { "gather": 1, "coins": 1, "lands": 1 }
+OLDEBT 11.5 +10.0 olivier_slam
+  olivier olivier_slam: state chase, fired { "gather": 1, "slam": 1, "lands": 1 }
+OLDEBT 16.9 +5.4 olivier_sweep
+OLDEBT 22.3 +5.4 olivier_sweep
+  olivier olivier_sweep: state chase, fired { "lands": 2, "sweep": 2 }
+  olivier olivier_interest: state chase, fired { "gather": 1, "land_interest": 4 }
+  olivier olivier_judgement: state chase, fired { "gather": 1, "land_judgement": 3 }
+OLDEBT 31.2 +8.9 olivier_ledger
+OLDEBT 40.1 +8.9 olivier_ledger
+OLDEBT 49.0 +8.9 olivier_ledger
+  olivier olivier_ledger: state chase, fired { "flick": 3, "lands": 3 }
+  olivier olivier_tithe: state chase, fired { "tithe": 1, "snap": 1 }
+  ok   Olivier: each move fires its looks once per event ([])
+  ok   Olivier: no flat translucent discs or decals in any move (fix round 1: [])
+  ok   Olivier: his warnings are cut at the walls (FloorClip; missing [])
+  ok   Olivier: each blow lands on his clip's own hit ([])
+  olivier swap: open false shut true anim olivier_tithe
+  ok   Olivier: his open and closed ledgers are each kept by a HeldStow (["res://assets/models/guardian_weapons/olivier_balance.glb olivier_balance2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2", "res://assets/models/guardian_weapons/olivier_ledger_open.glb olivier_ledger_open2", "res://assets/models/guardian_weapons/olivier_quill.glb olivier_quill2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2"])
+  ok   Olivier: the Tithe's open ledger swaps for the closed one as he snaps it shut (mob_models swap, HeldStow)
+  ok   Olivier: the Tithe's open and closed ledgers swap on the same frame, at the snap, the closed one folding out of the open one (0.6759 / 0.6759 / 0.6759, fold { "from": "olivier_ledger_open", "time": 0.25, "scale": 0.55 })
+  olivier flick end: tuck kept true, then in hand true
+  ok   Olivier: the Ledger flick keeps the ledger closed under his left arm (0.35 m from the shoulder), no open book (["res://assets/models/guardian_weapons/olivier_balance.glb olivier_balance2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2", "res://assets/models/guardian_weapons/olivier_ledger_open.glb olivier_ledger_open2", "res://assets/models/guardian_weapons/olivier_quill.glb olivier_quill2", "res://assets/models/guardian_weapons/olivier_ledger.glb olivier_ledger2"])
+  ok   Olivier: the Slam keeps the closed ledger on his left slot, tucked at his left side and hip (0.53 m from the shoulder, 1 closed books out)
+  ok   Olivier: his phase stamps once with his own look ({ "phase": 1 })
+  ok   Olivier: his effects add no light, and he never glows ([])
+olivier kit
+  ok   Olivier's test def loads
+  ok   he has 3 phases (Ledger, Weights, Bankrupt)
+  ok   every merged move has a kit row
+  ok   every kit row has phases 1-3 per mode, and every switched-on move is defined
+  ok   P1: his rotation is the kit's P1 list (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_ledger", "olivier_tithe", "olivier_twinpans", "olivier_foreclose"])
+  ok   P1: no Compound Interest, no Judgement
+  ok   his phase follows his health (66 % and 33 %)
+  ok   P2 at 66 %: enraged, Compound Interest joins (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_ledger", "olivier_tithe", "olivier_interest", "olivier_twinpans", "olivier_foreclose", "olivier_toll", "olivier_collateral", "olivier_garnish", "olivier_wings"])
+  ok   P3 at 33 %: Judgement joins (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_ledger", "olivier_tithe", "olivier_interest", "olivier_judgement", "olivier_twinpans", "olivier_foreclose", "olivier_toll", "olivier_collateral", "olivier_garnish", "olivier_wings", "olivier_audit", "olivier_bankrupt"])
+  ok   mechanics read from the kit (No Mercy is never on in the cursed rematch)
+  ok   cursed rematch P1: its own table (Interest from the start), the cursed form's extra move kept (["olivier_sweep", "olivier_slam", "olivier_hook", "olivier_coins", "olivier_ledger", "olivier_tithe", "olivier_interest", "olivier_twinpans", "olivier_foreclose", "olivier_toll", "olivier_collateral", "olivier_garnish", "olivier_wings", "curse_circles"])
+  ok   cursed rematch P2: Judgement joins, the extra move stays
+  ok   OLIVIER_KIT=0: the merged moves, no kit
+olivier kit fx
+  ok   a minted coin is a real 3D coin: a disc, a rolled rim and a raised boss
+  ok   it bounces on past where it first lands (2.10 m on) and rests on the floor
+  ok   it hops: it comes down and goes up again before resting (1 dips), never under the floor
+  ok   the coin sinks away and is freed
+  ok   a wax seal: wax and its squeezed lip, a gold rim and his Balance sigil, pressed down onto the floor (68 pieces)
+  ok   s12: the seal is a thick lit dark-oxblood wax lump with a raised rim (lump true), a lit tarnished-brass cross pressed in (7 pieces), no emission, cracked as it settles (56 crack pieces)
+  ok   the seal sinks away and is freed
+  ok   ruled ink lines stop at the walls (8 lines)
+  ok   the lines are opaque char-black ink with a dark lip and scorch, ruled and written in tarnished gold (612 gold strokes; no translucent sheet, nothing pale)
+  ok   a chain of 12 real torus links, each turned from the last, sagging in the middle
+  ok   P1: his halo is whole, above his head
+  ok   P2: the halo cracks
+  ok   P3: the halo is broken in two (one halo, the old ones gone)
+  ok   the Weighing Slam stamps a seal and rules lines; the Coin Spray throws minted coins ({ "seal": 1, "ruled": 1, "coin": 30 })
+  FAIL the Sweep leaves a solid wake with a verdigris tail and shakes off 5 minted coins
+  ok   each Ledger flick burns a ruled ink line along the floor from under the quill ({ "ruled": 1 }, from the nib [1.42, 2.21, 2.05, 0.62, 0.44])
+  ok   the Hook shoots a chain of 44 real links out of the pan (6.2 m)
+  ok   a miss: the chain drops slack onto the floor (tip y 0.07, 6.1 m out)
+  ok   and is reeled back and gone
+  ok   caught: the chain wraps the hero
+  ok   caught: the Hook drags the hero toward him (4.00 -> 1.49 m; state 0, hp 124)
+  ok   the Tithe pulls minted coins and a crystal back to his pan, a ruled line under the lash
+  ok   a Judgement weight (wax-seal underside) stamps a seal and rules lines where it lands
+  ok   Compound Interest pours minted coins and its weight stamps a seal
+  ok   a blow on the hero knocks minted coins off him and enters a small ink tick under him
+  ok   (round 2 pieces found: 263)
+  ok   round 2 pieces add no light and nothing glows or reads white ([])
+  ok   OLIVIER_R2FX=0: the round 1 look
+olivier debt
+  ok   the hero's account opens at 0 Debt, no coins at the ankles
+OLDEBT 5.4 +5.4 olivier_sweep
+  ok   a Sweep that lands writes 5.4 Debt (+4 and 5 % of its damage)
+OLDEBT 14.3 +8.9 olivier_ledger
+OLDEBT 24.3 +10.0 olivier_slam
+  ok   one minted coin circles the ankles per 10 Debt (24.3 Debt: 3 coins)
+  ok   the coins ring the hero's ankles
+  ok   50 damage dealt to him repays 5 Debt
+OLDEBT 100.0 +500.0 test
+  ok   a full account (100): Debt falls to 40 and the Foreclosure is due
+  ok   his next attack is forced (Foreclosure; the Slam until it is built), cooldown or not
+  ok   P1: no Interest
+  ok   P2: the Debt compounds x1.08 (40.0 -> 43.2)
+  ok   Compound Interest at 60 Debt: 6 circles, x1.6, and it collects half (Debt 30)
+  ok   (the shared ability def is left as it is)
+  ok   with ledger_debt off there is no Debt
+  ok   his account goes with him
+olivier vaults
+  ok   a Tithe that lands seizes 10 % of the carried crystals ({ "crystals": 20 }, 180 left)
+  ok   into a Tithe Vault
+  ok   the vault stands at the arena's edge (0.9 m from the wall, 4.9 m from him)
+  ok   the crystals fly into it (20 inside)
+  ok   the minimum is 5 (25 left)
+  ok   with no crystals it seizes one potion ({ "potion": ["hp_potion", "common"] })
+  ok   each seizure fills a vault (3 stand)
+  ok   the vaults stand apart
+  ok   past 3 the goods go into the oldest vault
+  ok   breaking a vault gives its crystals back (90 -> 120)
+  ok   the broken vault goes
+  ok   his fall returns what the vaults still hold (+5 crystals, the potion)
+olivier scales
+  ok   P1: no Scales
+  ok   P2: the Scales stand
+  ok   away from him (6.2 m), something the hero can use
+  ok   a brass Scales: two pans each on three real chains
+  ok   the hero carrying 300 crystals outweighs his hoard of 50: the beam tips to the hero's side (-21.4 deg)
+  ok   carrying 10: it tips to his (21.0 deg)
+  ok   a throw spends 10 % of the carried crystals, at least 10 (10)
+  ok   tipped toward his side, he staggers (meter full, the Scales rest 12 s; paid 0 cool 11.8 meter 0.0 state stagger heavier his)
+  ok   a tip halves his seized hoard
+  ok   resting, it can't be used
+  ok   the Scales go with him
+olivier worth
+  ok   carrying 300 crystals vs his hoard: the gold half is doomed
+  ok   the arena is split by a ruled line, gold leaf on the hero's half (23 plates)
+  ok   the hero on the gold half is struck (greed) (hero 3.7 -> 5.2 m off him, state 0, his state chase)
+  ok   weights fall on the doomed half
+  ok   carrying 0 crystals vs his hoard: the dark half is doomed
+  ok   the arena is split by a ruled line, gold leaf on the hero's half (14 plates)
+  ok   the hero on the gold half is safe (the dark half behind him is struck) (hero 3.5 -> 2.9 m off him, state 0, his state chase)
+  ok   weights fall on the doomed half
+olivier collectors
+  ok   P1: no collectors
+  ok   P2: 2 Debt Collectors rise (things the hero can kill; 2)
+  ok   a new vault calls one more (max 3 alive)
+  ok   a collector runs to the vault and empties it into its sack (["-1.0 m chase", "-1.0 m chase", "-1.0 m chase"])
+  ok   killing the carrier gives the goods back (180 -> 200)
+  ok   his fall clears them
+olivier mercy
+  ok   P1-2: no beggar souls
+  ok   P3: 3 beggar souls rise, things the hero can strike
+  ok   killing one: +25 crystals and +1 Blood (StoryTally)
+  ok   the 2 left standing at his fall walk away: +2 Humanity
+  ok   the tally logs why
+  ok   cursed rematch: No Mercy is off
+olivier weights
+  ok   P1: no weights
+  ok   P2: two brass weights, each with its pusher: a Miser and a Waster (2 weights, ["miser", "waster"])
+  ok   a weight is a real 3D brass drum with wax-seal faces, struck like a foe (28 pieces)
+  ok   a pusher sends its weight rolling at the hero
+  ok   a blow sends it rolling away from the hero (6.5 m/s, hero)
+  ok   rolled into him, it staggers him and takes 4% of his max HP (367 -> 343, state stagger)
+  ok   a weight a pusher sent hurts the hero it runs over (140 -> 96; it at 1.54 m from the hero, hero 0.73 m from where he stood)
+  ok   with its pusher gone, a weight lies
+  ok   after 10 s a new pusher comes for each
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  ok   his fall clears the weights and pushers
+olivier break
+  ok   he wears his halo
+  ok   full meter: he is broken (stagger)
+  ok   no flat body flash on him at all (an unshaded fill read as a lemon statue, a8): 0.00
+  ok   a shaded tarnished old-gold multiply on his body instead
+  ok   the same multiply on his robe and wing cream ([(0.74, 0.68, 0.6)])
+  ok   the multiply is about half strength, darker and desaturated ((0.74, 0.68, 0.6, 1.0))
+  ok   no pale ring, no white or pale-blue sparks or embers ([])
+  ok   an ink splash at his feet
+  ok   a burst of minted coins
+  ok   his halo flickers dim
+  ok   a wax seal stamped at his feet cracks through
+  ok   his halo stays dim while he is down
+  ok   he stands: his halo is back to its own brass
+  ok   another Guardian still flashes white when broken (stagger)
+  ok   and still gets the stock pale ring and sparks (["particles:(0.6, 0.85, 1.0, 1.0)", "ring:TorusMesh", "particles:(0.7, 0.85, 1.0, 1.0)"])
+olivier collateral
+  ok   Collateral: defined, reuses the Tithe clip, in P2-3 (normal) and P1-3 (cursed) when its row is on
+  ok   a Collateral blow lands
+  ok   the hit seizes the socketed gem into one Collateral coin
+  ok   it lands 5.5 m off the hero (4-6 m, less by a wall), the gem set in it
+  ok   a Debt Collector rises to go for it (2 -> 3)
+  ok   a big minted coin with the gem in its face over a dark brass ring (no pale ring)
+  ok   walked over: the gem is back in its socket
+  ok   a collector reaching it first takes the coin with the gem ([<RefCounted#-9223367550107115305>])
+  ok   the gem is gone while he carries it
+  ok   the collector killed: the gem comes back
+  ok   left lying past its time, he keeps the gem
+  ok   with no gem socketed it makes no coin
+  ok   his fall hands the kept gem back
+olivier toll
+  ok   Compounding Toll: defined, a self buff, P2-3 in the normal fight
+  ok   he starts the toll: one coin over his head
+  ok   a coin more every 2 s (3 ticks, 3 coins)
+  ok   the stack stands over his head and halo (0.96 m over the head, top at 4.57 m)
+  ok   minted coins, nothing pale or glowing
+  ok   his next blow deals +12% a tick (x1.36) and spends the toll
+  ok   with the toll up, the Coin Spray throws a coin row more a tick
+  ok   a hero's blow resets it: the stack spills off his head
+olivier twin pans
+  ok   Twin Pans: defined, three hits in one clip
+  ok   in his rotation P1-3, both modes
+  ok   his own clip olivier_twinpans (2.4 s) (true)
+  ok   the first pan's blow is turned to his left (22.0 deg)
+  ok   its warning is cut at the walls
+  ok   three blows land ([0, 1, 2])
+  ok   each on its own strike in the clip ([])
+  ok   a fresh warning cut at the walls before hits two and three (2)
+  ok   the third hit is the narrow forward-down drive (arc 34)
+  ok   hit three stamps two wax seals side by side
+  ok   tarnished gold, ink and wax: nothing pale or glowing
+  ok   a running toll boosts every hit (x1.24 on hit three)
+olivier foreclosure
+  ok   Foreclosure: defined, self-cast, three stamps
+  ok   in his rotation P1-3, both modes
+  ok   his own clip olivier_foreclose (2.2 s) (true)
+  ok   three stamps, each on its stamp in the clip ([0.5958447174454, 1.11125237533473, 1.62653014433737] [])
+  ok   two squares a stamp (6)
+  ok   on the floor grid
+  ok   none under him
+  ok   the first square by the hero
+  ok   a warning first: plate and seal (["warn", "warn", "warn", "warn", "warn", "warn"])
+  ok   tarnished brass, verdigris, wax and ink: nothing pale or glowing
+  ok   each square: four bevelled hammered plates of the Bankrupt floor (24 for 6)
+  ok   no raised border frame round the warning plate
+  ok   after the delay they crack into spikes (6)
+  ok   spikes hurt a hero standing on them (119)
+  ok   real 3D pikes, a heaved plate and a cracked rim
+  ok   7-9 pikes of varied height (0.69-1.33 m), each leaning (0.13-0.32 rad)
+  ok   lit tarnished brass, darker at foot and point, never lime or lemon, no emission ((0.5, 0.34, 0.13, 1.0))
+  ok   faceted: every face its own normal (135)
+  ok   the floor round it cracks: char cracks and heaved stone chips
+  ok   the spikes sink away after their time
+  ok   P3: the squares give way into pits (2)
+  ok   the pit's rim is broken into short old-gold chunks (50 for 2 pits), no lime border ([])
+  ok   the pits stay: the arena shrinks
+  ok   his fall clears them
+olivier garnishment
+  ok   Garnishment: defined, a line, drain ticks and a snap distance
+  ok   in his rotation P2-3 (normal), P1-3 (cursed)
+  ok   his own clip olivier_garnish (1.8 s) (true)
+  ok   the chains latch the hero in the line (latched)
+  ok   two chains of real 3D links (33) run from his two pans (true) to clamps on the hero's shoulders (true)
+  ok   tarnished brass links and clamps: nothing pale or glowing
+  ok   each tick drains crystals into his hoard (6 taken, hoard +6)
+  ok   he holds his haul pose (clip at 1.26 s) and stays put while they hold
+  ok   no crystals: it drains mana (38.9 -> 34.8)
+  ok   far enough away the chains snap (snapped at 7.3 m)
+  ok   the snapped halves fall to the floor (4 pieces, down: true)
+  ok   he lets go of the pose when they snap
+  ok   the snapped chains and clamps are gone in time
+  ok   after its time the clamps let go and the chains are reeled in
+  ok   a miss latches nothing
+  ok   his fall snaps the chains
+olivier audit
+  ok   Audit: defined, its own warning (no stock shape), a 4 s window, 8 ticks at most
+  ok   in his rotation P3 (normal), P2-3 (cursed)
+  ok   his own clip olivier_audit (1.8 s) (true)
+  ok   no ticks while the Audit is not in his rotation (P1)
+  ok   each blow leaves an ink tick on him where it struck: the side facing the hero, up his robe (2)
+  ok   the ticks are 3D char strokes with an umber lip, nothing pale (8 pieces)
+  ok   ticks older than the window fade off
+  ok   warning: the account filled to 3 ticks, a ledger rule from each to the hero (3 rules, aimed true)
+  ok   the rules are old-gold rails and umber ink: nothing pale
+  ok   the release: each tick becomes a blade (3), the ticks are spent
+  ok   the blades are 3D (24 pieces), nothing pale
+  ok   each blade is a long narrow blade (1.25 m) with a dark hilt end (true)
+  ok   its face a dull tarnished gold, no lemon ((0.6, 0.4, 0.23, 1.0))
+  ok   the blades fly at the hero's spot and cut him (3 hits)
+  ok   they fly on and stick in the floor
+  ok   then sink away
+  ok   the Hook's line warning: his own ledger rule (1), no stock red band (0)
+  ok   his fall clears the ticks
+olivier no glow
+  ok   his model answers every flash with his own look
+  ok   the stock white hit flash: no overlay fill on him (false, 0.00)
+  ok   a shaded multiply instead
+  ok   the multiply darkens toward tarnished old gold, never lighter ((0.8, 0.72, 0.62, 1.0))
+  ok   light blow: no white overlay on his body
+  ok   light blow: no light flash on him ([])
+  ok   light blow: no stock starburst, cloud or floor ring, nothing pale ([] [])
+  ok   light blow: his own minted coins knocked off him (2)
+  ok   heavy blow: no white overlay on his body
+  ok   heavy blow: no light flash on him ([])
+  ok   heavy blow: no stock starburst, cloud or floor ring, nothing pale ([] [])
+  ok   heavy blow: his own minted coins knocked off him (6)
+  ok   crit blow: no white overlay on his body
+  ok   crit blow: no light flash on him ([])
+  ok   crit blow: no stock starburst, cloud or floor ring, nothing pale ([] [])
+  ok   crit blow: his own minted coins knocked off him (6)
+  ok   a chill on him: no pale-blue overlay flash
+  ok   Broken: no white body flash (stagger)
+  ok   Broken: no light, no pale ring or sparks ([])
+  ok   Broken: his own ink splash and seal (the tarnished Break look)
+  ok   a crit on him while broken: still no overlay
+  ok   his death: dark brass sparks only, no light flash ([(0.4, 0.24, 0.08, 1.0)])
+  ok   thrown into a wall: no stock ring, no pale sparks, no light ([])
+  ok   his slam: brass dust and minted coins knocked loose
+  ok   the hero's plain swing ribbon in his fight: dark old gold, not pale steel ((0.42, 0.29, 0.12, 1.0))
+  ok   an element's ribbon in his fight: darkened toward old gold ((0.4564, 0.2478, 0.0784, 1.0))
+  ok   the hero's swing ribbon in his fight: mixed (dark), not added (1 trails)
+  ok   the hero's swing in his fight: its reach arc is dark and mixed, not added (1 arcs, added [])
+  ok   in his fight the hero's model answers its hurt flash with his look
+  ok   the hero's hurt look darkens, never lighter or red ((0.66, 0.58, 0.5, 1.0))
+  ok   his blow 1 on the hero: no red overlay fill on the hero (4.3, false)
+  ok   his blow 1 on the hero: a shaded darkening instead
+  ok   his blow 1 on the hero: no light, nothing pale ([])
+  ok   his blow 1 on the hero: brass dust and ash
+  ok   his blow 2 on the hero: no red overlay fill on the hero (4.3, false)
+  ok   his blow 2 on the hero: a shaded darkening instead
+  ok   his blow 2 on the hero: no light, nothing pale ([])
+  ok   his blow 2 on the hero: brass dust and ash
+  ok   the hero's own (charge) flash keeps the stock look
+  ok   when he leaves the hero's hurt flash is the stock one again
+  ok   and back while he fights
+  ok   olivier_beggar: its model answers every flash with its own shaded look
+  ok   olivier_beggar, light blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_collector: its model answers every flash with its own shaded look
+  ok   olivier_collector, light blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_collector, heavy blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_collector, crit blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_miser: its model answers every flash with its own shaded look
+  ok   olivier_miser, light blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_miser, heavy blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_weight, light blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_weight, heavy blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_weight, crit blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_weight, kill blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_vault, light blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_vault, heavy blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_vault, crit blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   olivier_vault, kill blow: no white overlay, no light, no stock starburst, cloud or floor ring, nothing pale ([])
+  ok   the adds fell to their killing blows
+  ok   an add thrown into a wall: no stock ring, nothing pale
+  ok   cursed form: the stock rules (tougher)
+  ok   cursed form: no emissive tint on him, a shaded darkening (0 glowing, 3 darkened)
+  ok   cursed form: a flash that was on him as he turned ends on the cursed look, not his old one (3 kept, 0 lost)
+  ok   cursed form: dark ash only, no magenta embers ([&"CursedAsh"])
+  ok   cursed form: the robe cream darkened for good ((0.62, 0.5, 0.46))
+  ok   cursed form: a hit flash never lightens the cream over its cursed tint (0.50 vs 0.62, 1 passes)
+olivier gilded wings
+  ok   Gilded Wings: defined (7 feathers over a 70 deg, 8 m cone)
+  ok   in his rotation P2-3 (normal), P1-3 (cursed)
+  ok   his own clip olivier_wings (3.4 s) (true)
+  ok   warning: the feather fan's cone (dark brass)
+  ok   the sweep sheds 7 feathers (7)
+  ok   each a 3D feather
+  ok   the feathers are 3D tarnished-gold vanes with a dark quill, nothing pale (33 pieces)
+  ok   they fan out over the cone (60 deg from the first to the last)
+  ok   he rises (3.0 m)
+  ok   aloft he takes no blows
+  ok   a circle is marked on the hero and follows him, then locks ((42.79515, 0.0, 105.5255) vs (42.67163, 0.0, 105.3275))
+  ok   he dives and lands
+  ok   back on the floor, open to blows again
+  ok   he lands on the marked spot (1.27 m from its centre)
+  ok   the feathers / dive cut the hero (99999 -> 83)
+  ok   the dive stamps a wax seal and a burst of ruled ink
+  ok   nothing pale on the landing
+  ok   the mark goes with the blow
+  ok   the clip cut short aloft: he drops back to the floor
+olivier bankrupt
+  ok   Bankrupt: defined (2.2x crush, every 28 s, first 6 s into the phase)
+  ok   in his rotation P3 (normal), P2-3 (cursed)
+  ok   switched on in his data
+  ok   his own clip olivier_bankrupt (4.4 s) (true)
+  ok   the Bankrupt and bankrupt_balanced shouts are recorded
+  ok   the first Bankrupt is due 6 s into P3 (6.0)
+  ok   when ready it goes before any other attack
+  ok   the Scales stand in the arena
+  ok   his side heavier: his half is doomed (his)
+  ok   the crush comes with the clip's second stamp (2.45 s on)
+  ok   the floor turns gold: 3D tiles, gold on the hero's half, dark brass on his (92 gold, 177 doomed)
+  ok   every tile on walkable floor (cut at the walls)
+  ok   a ruled line divides the floor: the hero on the safe half, he on the doomed one
+  ok   a giant brass weight hangs on chains over the doomed half (under 2.8 m)
+  ok   the weight hangs over open floor, clear of him and the hero (4.5 m)
+  ok   3D brass, chains, wax and ink: nothing pale, no light (37 parts)
+  ok   the tiles: tarnished gold, charred stone and dark seams (no pale)
+  ok   gold plates: lit metal with texture, normal and roughness map, old gold (never lemon); stone: lit, textured, not metal
+  ok   no glow on the tiles (the doomed stone's cracks dark oxblood, not lava)
+  ok   dark seams on both sides, the underlay on the floor top (lum 0.080, base 0.050)
+  ok   the crush lands on his half; the hero on the safe half is untouched (0 hits, hp 140 -> 140)
+  ok   the weight lands in wax seals and ruled ink
+  ok   the gold floor sinks away after the crush
+  ok   the hero on his half is crushed (140 -> 83)
+  ok   the hero heavier: everything doomed but a circle behind the Scales
+  ok   the safe circle has its old-gold rim
+  ok   outside the circle the hero is crushed (84 -> 27; crushed true balanced false hits 1 doomed_at true inv false t 2.45/2.45)
+  ok   80 crystals against his 50: the hero's side is heavier
+  ok   crystals thrown onto the Scales balance them (20 thrown)
+  ok   balanced: he staggers (stagger)
+  ok   no crush; the gold floor sinks away (hits 0, hp 29 -> 31, gone true)
+Olivier in the Counting House
+  ok   Olivier is in mobs.json, a circle boss, his test spawn file gone
+  ok   his abilities came with him
+  ok   his round-2 kit is all on: Foreclosure, Audit, Garnishment, Gilded Wings, Collateral, Compounding Toll, Twin Pans, Bankrupt
+  ok   the test spawn hook still finds him (true, he is real)
+  ok   his drops list: the Fifth Circle key, Olivier's Balance, Compound Interest
+  ok   Olivier's Balance is his own (boss_drop olivier) at the Sceptre of Rule's chance (0.35)
+  ok   only Olivier drops his Balance
+  ok   Compound Interest: boss_drop olivier, 6%, as low as any boss gem's (8%)
+  ok   in 3000 of his deaths it drops about that often (184)
+  ok   never a plain gem drop or a shop gem
+  ok   4-6 (index 23) is the Counting House, the last floor
+  ok   he waits at his desk, still
+  ok   at the far end of the hall (z -11.7)
+  ok   his hall is dressed (columns 6, scales 4), the middle left open (0 in the way)
+  ok   the floor's boss waits for the party
+  ok   his phases are heard (lines and music)
+  ok   on 4-6 he has 1.2x the Gilt Knight's HP on 4-5 (26827 vs 22356)
+  ok   and hits as a Circle 4 Guardian at home (128)
+  ok   only on 4-6: anywhere else he keeps his own numbers
+  ok   walking in: the gate falls and he starts
+  ok   the hall is sealed behind you
+  ok   his fight's music is his (olivier)
+  ok   his second phase turns the music with him
+  ok   he drops the key to the Fifth Circle
+  ok   his drops lie on a ring round where he fell, 1.5 m apart at least, the key nearest the hero (7; ring true, key first true; ["Fifth Circle Key 2.5", "2 2.2", "sword 1.9", "fire_spirit 1.6", "bulls_eye 2.2", "ingot_of_dis 1.9", "draught_of_lethe 1.6"])
+  ok   and his journal page
+  ok   a cursed altar rises where he fell
+  ok   beside where he fell (5.0 m off), off his body (3.4 m from its nearest bone) and clear of his drops
+  ok   his death's texts come one at a time: [["line", 0.014], ["banner", 3.19], ["curse", 8.591], ["altar", 11.945]]
+  ok   the Warden can call him back now
+  ok   the key opens the way down
+  ok   through it: the end card
+  ok   FOURTH CIRCLE CLEARED, next the Fifth Circle
+  ok   from the card to the Summoning Hall, the Gates at 1-1 again
+  ok   the run keeps 4-6 as its deepest floor (saved too)
+  ok   Replay reaches 4-6, the pit trains on 4-1 to 4-5
+  ok   Infinite starts matched to 4-6 (23)
+  ok   4-5's way down is his hall, not the end card
+  ok   his drops: the key and Olivier's Balance, legendary (olivier_balance, sword, sword, chestplate, ingot_of_dis, draught_of_lethe)
+  ok   Compound Interest is never in Solomon's shop or the Merchant's (floors 1-1 to 4-6)
+  ok   the altar raises his cursed form
+  ok   his turn to the cursed form eases over 0.8 s, an ink swirl round him (luminance 0.858 mid-way, 0.523 after)
+  ok   beating his cursed form pays Olivier's Balance (as Verrier's the Sceptre)
+  ok   the cursed form's drops lie on the ring too (4: ["2.5", "2.2", "1.9", "1.6"])
+  ok   cursed, his words first, the curse's line after ([["line", 0.011], ["broken", 3.067]])
+  ok   Infinite's lairs include his
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 1
+

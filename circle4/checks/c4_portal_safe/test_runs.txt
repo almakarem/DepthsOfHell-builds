@@ -1,0 +1,15 @@
+# Test runs on c4-portal-safe (p2 on 0b7c274c, the rest on 11de1d66) (ok / FAIL / SCRIPT ERROR+Parse Error), 2026-12-23
+# every launch through c4guard (BelowNormal, starts under 85% commit, killed at 92%); none was killed
+p1_import (--import): rc=0 script_errors=0, 67 "Unrecognized UID" import messages (texture/material uids not in this checkout cache)
+p2_fourth [fourth_circle_way, _mobs, _bodies, _hazards, _guardians, _voices, _extras, _portal, Wed Dec 23 12:31:55]: ok=270 fail=0 script_errors=1 ALL TESTS PASSED
+      SCRIPT ERROR screens.gd:816 (the test closed a journal page 3 frames after it opened; fixed in the test, 11de1d66; p8 reran the group: 0)
+p3_olivier [olivier (first run), Wed Dec 23 14:16:17]: ok=415 fail=1 script_errors=0 FAILED: 1
+      FAIL the Sweep leaves a solid wake with a verdigris tail and shakes off 5 minted coins
+p3_olivier [olivier (alone again), Wed Dec 23 14:47:43]: ok=414 fail=2 script_errors=0 FAILED: 2
+      FAIL his account goes with him
+      FAIL the arena is split by a ruled line, gold leaf on the hero's half (3 plates)
+p4_boss_altars [boss_altars, Wed Dec 23 14:24:54]: ok=20 fail=0 script_errors=0 ALL TESTS PASSED
+p5_luvart_flow [luvart_flow, Wed Dec 23 14:28:42]: ok=18 fail=0 script_errors=0 ALL TESTS PASSED
+p8_portal [fourth_circle_portal alone, on 11de1d66, Wed Dec 23 14:33:16]: ok=28 fail=0 script_errors=0 ALL TESTS PASSED
+p6_coop_portal [coop_portal (host + Bob, exclusive hold), Wed Dec 23 14:37:13]: ok=12 fail=0 script_errors=0 ALL TESTS PASSED
+p7_still [counting_way_on still (game camera), Wed Dec 23 14:44:04]: ok=0 fail=0 script_errors=0 (scenario, no checks)

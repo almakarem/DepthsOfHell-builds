@@ -1,0 +1,49 @@
+=== run_job p6_coop_portal try 1 Wed Dec 23 14:37:13 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=coop_portal']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+coop_portal
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:535)
+       [2] host (res://scripts/net/net.gd:296)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:16488)
+       [5] _idle (res://tests/run_tests.gd:111)
+ERROR: Couldn't open directory at path "E:/doh_work/c4_portal_safe/appdata/Godot/app_userdata/Depths of Hell/net_tests/xdg_c_bob/godot/app_userdata/Depths of Hell/saves".
+   at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _net_spawn (res://tests/run_tests.gd:16436)
+       [1] _coop_start (res://tests/run_tests.gd:16753)
+       [2] _net_host (res://tests/run_tests.gd:16493)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:428)
+       [4] host (res://scripts/net/net.gd:327)
+       [5] _register_relay (res://scripts/net/net.gd:542)
+       [6] register (res://scripts/net/relay_client.gd:98)
+       [7] wait_for (res://scripts/net/relay_client.gd:167)
+ERROR: Couldn't open directory at path "E:/doh_work/c4_portal_safe/appdata/Godot/app_userdata/Depths of Hell/net_tests/xdg_c_bob/godot/app_userdata/Depths of Hell".
+   at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _net_spawn (res://tests/run_tests.gd:16436)
+       [1] _coop_start (res://tests/run_tests.gd:16753)
+       [2] _net_host (res://tests/run_tests.gd:16493)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:428)
+       [4] host (res://scripts/net/net.gd:327)
+       [5] _register_relay (res://scripts/net/net.gd:542)
+       [6] register (res://scripts/net/relay_client.gd:98)
+       [7] wait_for (res://scripts/net/relay_client.gd:167)
+  (spawn gate passed for c_bob)
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   a clear spot for a portal, 12 m from both heroes
+  ok   a drop where the portal will open shows on Bob's floor
+  ok   the portal opens on it: the host moves it out past the pull and 1.5 m (3.6 m)
+  ok   Bob sees it moved where the host put it, within 0.1 m ((43.9512, 127.0856); it lay at (46.56033, 128.7239); host (43.9512, 127.0856))
+  ok   one landing on its middle while it's open goes out too (3.6 m)
+  ok   and Bob sees it where the host put it, within 0.1 m ((49.43209, 131.6542); host (49.43209, 131.6542))
+  ok   nobody stepped into the way on, and both still lie there
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
