@@ -13,3 +13,12 @@ p5_luvart_flow [luvart_flow, Wed Dec 23 14:28:42]: ok=18 fail=0 script_errors=0 
 p8_portal [fourth_circle_portal alone, on 11de1d66, Wed Dec 23 14:33:16]: ok=28 fail=0 script_errors=0 ALL TESTS PASSED
 p6_coop_portal [coop_portal (host + Bob, exclusive hold), Wed Dec 23 14:37:13]: ok=12 fail=0 script_errors=0 ALL TESTS PASSED
 p7_still [counting_way_on still (game camera), Wed Dec 23 14:44:04]: ok=0 fail=0 script_errors=0 (scenario, no checks)
+# Round 4 (floor labels), on c3ca7839's code (efd6d838 only changes the still scenario's key step)
+p9_labels run1 [fourth_circle_labels, perf_ui, 21:56]: ok=40 fail=0 script_errors=0 ALL TESTS PASSED
+p10_portal run1 [fourth_circle_portal, 22:00]: ok=27 fail=1 script_errors=0 FAILED: 1
+      FAIL his cursed drops (8) lie 4 m and more from the way on too (the nearest, hp_potion, 3.6 m)   (death drop moved out by keep-clear; test fixed)
+p11_still [counting_way_on, 1920x1080, random roll, 22:04]: rc=0 script_errors=0
+p9_labels run2 [22:15]: ok=43 fail=0 script_errors=0 ALL TESTS PASSED
+p10_portal run2 [22:20]: ok=28 fail=0 script_errors=0 ALL TESTS PASSED
+p12_still seed3 before [--no-stack=1, 22:30]: LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do
+p12_still seed3 after [22:33]: LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (the furthest moved 45 px, 4 lines)
