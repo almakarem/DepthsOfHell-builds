@@ -1,0 +1,13 @@
+== E:/armfix_work/lucia/wt/assets/characters/guardians/lucia/lucia_clips.glb
+skin: E:/armfix_work/lucia/wt/assets/characters/guardians/lucia/lucia_tripo.glb
+clip                       arm  flex  total  fore  wrist  wrap  base  elbow   flip  verdict (peaks at flex>110)
+lucia_dive                  l    118      9     0      9     8     0      0    1.2  ok
+lucia_dive                  r    117     95     0     73    63    50      0   12.6  ok
+lucia_feathers              r    121    128     0     80    70    50      0    5.5  ok
+lucia_kneel                 l    119      2     0      2     2     0      0    0.5  ok
+lucia_kneel                 r    110    134     0     76    67    50      0    1.0  ok
+lucia_shard                 r    119     92     0     76    67    50      0    0.4  ok
+lucia_standup               l    120      3     0      3     3     0      0    0.2  ok
+lucia_starfall              r    116     55     0     46    40    50      0    5.1  ok
+clips failing: 0 / 16
+elbow_gate: PASS
