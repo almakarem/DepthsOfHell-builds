@@ -3,11 +3,12 @@
 - `whole_knight_sounds_reel.mp4`: every new sound, one labelled card each with its waveform (36 cards, 1:46). Each card names the sound, its take and where it plays.
   - Each card's audio is padded or trimmed to that card's own frames, so there is no drift: video and audio are both exactly 106.400 s.
   - The trophy hum's loop cards fade out at the end.
-- `whole_knight_fight_sounds.mp4`: the wk_fight scenario recorded in game with the new audio (1:10, 1280x720, at the game camera). It is take3, recorded on wk-sounds 4ec5df57 (the full take is the same on ca18960f).
-  - The audio is the game's own mix with no music. The game's master limiter sits at -0.5 dBFS and the shared combat hits reach it, so the video's audio is a flat 1.5 dB lower: -1.8 dBTP, -16.5 LUFS.
-  - The audio is cut sample-exact from the take, so video and audio are both exactly 70.200 s.
+- `whole_knight_fight_sounds.mp4`: the wk_fight scenario recorded in game with the new audio (1:09, 1280x720, at the game camera). It is take3, recorded on wk-sounds 4ec5df57 (the full take is the same on ca18960f).
+  - The audio is the game's own mix with no music. The game's master limiter sits at -0.5 dBFS and the shared combat hits reach it, so the video's audio is a flat 1.5 dB lower: -1.6 dBTP, -16.5 LUFS.
+  - The audio is cut sample-exact from the take, so video and audio are both exactly 69.200 s.
   - Twelve marked moments, each with a caption: intro bark, a parried blow, the three notches, the split, chain hook and lance, trophies, Judgement of the Pit, Fallen Oath, Last Light, and the hero's death with the aggro line.
   - New in take3: each notch is crossed by the take's blow itself (74%, 49%, 24%), so his roar and the banner come first and the special is named after them, as in play. The ending holds a second longer after the aggro line.
+  - Re-cut after Fable round 3: the parried-bash moment ran 1.3 s into notch 1's footage, so notch 1 played twice. Each moment now ends where the next one starts (the parried bash is 2.0 s), and no stretch of the take appears twice.
 - `whole_knight_engage.mp4` (9.4 s): the engage alone. His own roar, then his bark under his boss bar, heard to the end (-1.8 dBTP).
 - `whole_knight_notches.mp4` (25.2 s): the three notches back to back. Each one: his roar and its banner as the bar crosses the tick, then the special named (Dawn and Dusk, Eclipse, Storm Chain) (-2.0 dBTP).
 - `contact_sheet.jpg`: one frame from each moment of the fight video.
@@ -57,3 +58,5 @@ Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8
 - The stand-in Warden uses his voice pitched 0.82, because the Warden fight is on hold. The Warden's own line ("The Pit keeps what it holds.") is not recorded and not used.
 - The bark subtitle sits under the boss bar at the same height as the Twilight meters, and is wide enough to cover them while it is up (a few seconds at engage and after a restart). The wrapped tagline moved the meters fully into its band; before, it covered the bottom of the Burden meter. Possible fixes: the bark keeps clear of the HUD's top-left column (a small DialogBox change, game-wide), or the meters sit above the Curse box (Whole Knight only). Not changed yet.
 - An idle meter at 0.6 reads well on the darker floor but stays faint on the bright gold floor (Burden's dark red most). A heavier outline on the meter labels, like the objective line's on wk-pit-art, would help.
+- Both are now fixed on wk-sounds 43ae1ea4 (the meters above the Curse row, a heavy dark outline on their labels and bars), to be shown on the next still.
+- "Hold, chain!" (Storm Chain) sat level with the special's own chains. It is +4 dB on wk-sounds feb2d138, to be heard on the next clip. The videos here still have the old level.
