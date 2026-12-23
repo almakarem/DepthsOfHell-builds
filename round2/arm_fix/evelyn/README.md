@@ -1,7 +1,13 @@
 # Evelyn arm fix: combo R, plus plant / wings / roar R (branch arm-fix-evelyn)
 
-All images are before | after, at the same frames. Each sheet shows the game camera (38 deg, z8), a fixed close-up, and the
-bend views. The clips are 30 fps "half" speed and 10 fps "slow". Before = ec8a6c43. After = the branch's evelyn_clips.glb.
+Branch arm-fix-evelyn at 8fbf16e8: the fix is commit 544f50b5, plus the probe's Godot uid. Nothing is merged.
+Before = ec8a6c43 (origin/tripo-rigs). After = the branch's assets/characters/guardians/evelyn/evelyn_clips.glb.
+
+All images are before | after at the same frames. Each sheet has:
+- two close-ups, one along the elbow's bend axis and one from the game camera's direction;
+- the game camera (38 deg, z8) at az 0 and at az 45.
+
+The GIFs show the game camera and a fixed close-up, at 30 fps ("half" speed) and 10 fps ("slow").
 
 ## What changed
 - **Only the right arm**: upperarm, lowerarm, wrist, hand, handslot and forearm_tw, plus the helpers (elbow_h, upperarm_tw,
@@ -29,6 +35,9 @@ bend views. The clips are 30 fps "half" speed and 10 fps "slow". Before = ec8a6c
   - combo at most 12 deg/frame (f79-81, the bash-to-coil), at most 43 deg off the authored grip;
   - plant, wings and roar at most 2.5-4 deg/frame, at most 20-33 deg off.
   - Per frame: raw/grip_in_fist_per_frame.txt.
+  - The hilt stays centred in the fist. The turn is about the slot's Y axis, and in this rig that is the handle's own centre
+    line (within 0.6 mm). The handle moves in the fist by at most 0.15 mm (combo f77, 43 deg). prop_gate grip offset is
+    0.039 m, as before. See raw/grip_centre.txt and the close-ups combo_bash_f075/f078.
 - **plant / wings / roar R**: the same solver with the sword exact, which takes wrist totals of 124/127/108 down to 82.
 - **leap R is NOT changed**. Its wind-up (f13-21) needs the shoulder back 32-40 (cap 30) or raise 139-142 with deviation
   26-27 for any arm that holds the authored sword. That makes it a sword change, not an arm-only fix.
@@ -44,6 +53,8 @@ bend views. The clips are 30 fps "half" speed and 10 fps "slow". Before = ec8a6c
 | elbow (a), arm_b: abs(az)>90 at flex>60 or az jump >30 | 18/32 clip-arms failing; combo R flip 16f + INV 71f, roar R INV 33f | 14/32; combo, plant, roar, wings R ok |
 | elbow (b), arm_audit: CAP >120 at flex>30 | combo R 179 (44f inverted), roar R 124 (13f) | combo 52, plant 35, roar 30, wings 41; 0 frames inverted |
 | elbow_gate | FAIL (combo R flip 53/frame) | PASS |
+| s22 world turn vs chest (upper arm, forearm, hand, prop line; 45/frame, 30 outside strike windows, spike) | combo R FAIL: hand 122, prop 102, forearm 94 at f49-50 (OVER 3, SPIKE 2: f49 f50 f51 f81) | combo R PASS (max upper 35 f81, fore 26, hand 38 f81, prop 33 f80, all in strike windows); plant, wings, roar R PASS; all 32 clip-arms PASS |
+| flipscan (changed clips) | combo R 3 flagged: f49-50 HOLD (hand 122), f81 SNAP (hand 47) | 0 flagged in combo, plant, wings, roar (both arms) |
 | wrist s19 (joint 30 / total 85 / flex 40 / dev 25) | combo 37/108/18/18, plant 43/124, wings 47/127, roar 31/108 | all <= 23/83/37/22 |
 | hand turn vs forearm (15 / 30 in strikes / 45) | combo 54, 2 frames >45 | combo 27, 0 frames over the limit |
 | sword turn per frame, combo | 125 | 47 (f81, authored bash-to-coil) |
@@ -56,7 +67,10 @@ bend views. The clips are 30 fps "half" speed and 10 fps "slow". Before = ec8a6c
 | prop_gate sword hides face (front) | 0.009 | 0.002 |
 | plant / wings / roar visor, clear, prop | - | identical to before (sword exact) |
 | trackdiff | - | OK: only R-arm channels in combo, plant, wings, roar; lengths equal |
-| probe_cmp (Godot vs numpy FK) | - | PROBE_PENDING |
+| probe_cmp (Godot 4.7.2 in-game probe vs numpy FK) | - | PASS: combo 0.08 cm / 0.10 deg, plant, wings, roar, idle 0.00; rests equal, lengths 2.0/1.8/1.8/2.2 s |
+
+Source-only fails in arms this fix does not touch: none in the s22 world-turn gate (all 32 clip-arms PASS before except combo R)
+or in flipscan (changed clips).
 
 Pre-existing and unchanged:
 - leap R (CAP 11/0, WRIST 62f, def (a) INV 15f);
@@ -66,7 +80,7 @@ Pre-existing and unchanged:
 
 ## Notes for the reviewer
 - combo f49-60: the fist travels 0.33 m instead of 2.14 m. The authored path swung the fist out and back through an inverted
-  elbow and a 2-frame flip. The new path goes straight from the cut's start pose to its end pose. Judge it in
+  elbow and a 2-frame flip. The new path takes a short, lifted, eased path from the cut's start pose to its end pose. Judge it in
   combo_cut_game_half.gif.
 - plant / wings / roar: the elbow sits 28-40 deg off the rest hinge (cap) at the wrist peaks, inside every gate. The wrist
   has to stay inside s19 while the sword is exact.
@@ -78,5 +92,5 @@ Pre-existing and unchanged:
 - combo_cut_f048/050/052/056/060.jpg, combo_cut_strip.jpg (f46-53), combo_cut_{game,close}_{half,slow}.gif: the cut.
 - combo_bash_f066/075/078/080/082.jpg, combo_lunge_f099.jpg: the bash, the bash-to-coil and the lunge.
 - plant_f038/045/079.jpg, wings_f033/045.jpg, roar_f038/062.jpg: item 2.
-- raw/: arm_audit, arm_b (def a), elbow_gate and Blender gates (visor, clear, prop_gate), before and after; trackdiff; the
-  combo sword/fist per frame; the grip per frame; probe_cmp.
+- raw/: arm_audit, arm_b (def a), elbow_gate, s22 world turn, flipscan and Blender gates (visor, clear, prop_gate), before
+  and after; trackdiff; the combo sword/fist per frame; the grip per frame; grip centre; probe_cmp.
