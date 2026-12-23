@@ -1,5 +1,7 @@
 # c4_polish (branch c4-polish of DepthsOfHell)
 
+**REJECTED by AMSA (2026-12-23): the Knight's new idle bends his mace arm wrongly, and Usury's raised scroll arm opens her armpit. Both changes are backed out on c4-polish (c64e9bee: the shipped clips are back; only the Circle 4 / Olivier music remains). A redo will go to circle4/checks/c4_polish_v2/. Keep these files only as a record of what was rejected.**
+
 Polish on Circle 4: Madame Usury's contract hold, the Gilt Knight's idle and his guard after the charge,
 and the Circle 4 music hooked up. Rendered at the game camera's angle (38 degrees down); "game zoom 8" tiles
 are at the game's own pixel size, enlarged.
