@@ -18,4 +18,17 @@ The timing (slam at 1.30 s) and her other clips did not change.
   the lunge into his idle. Now he lands the lunge low behind the board, rocks back up, swings the mace down
   by his side and up into his guard, takes a breath, and the idle carries on from there.
 
-In-game takes (before and after, same fight) are added below once the Godot runs finish.
+## In the game (game camera, 60 fps takes, same fight and seed before and after)
+The two takes drift apart a little (sound picks use the same dice), so he does not always face the same way.
+- `knight_charge_to_guard_ingame.jpg` and `_2.jpg`: both of his Melt Down charges, frames every 0.13 s.
+  Before, he stops dead and stands. After, the settle plays over the whole 0.9 s recovery and hands over to his walk.
+- `knight_idle_ingame.jpg`: 3 s of standing idle, frames every 0.31 s.
+- `usury_contract_ingame.jpg`: Signed Contract from the raise to the end of the bow, frames every 0.23 s.
+- Side-by-side clips, left before and right after, 60 fps: `knight_charge_settle_before_after.mp4`,
+  `knight_charge2_settle_before_after.mp4`, `knight_idle_before_after.mp4`, `usury_contract_before_after.mp4`.
+
+## Checks
+- Blender gates on the changed clips: within the joint caps, the props pass through nothing, foot slide under 1 cm.
+  Every other clip of both is byte-identical to what shipped.
+- Godot (D: worktree, branch c4-polish): fourth_circle way, mobs, bodies, hazards, guardians, voices, extras
+  and olivier_floor gave 292 ok, 0 failed, and no script errors. The guardian groups are still to report.
