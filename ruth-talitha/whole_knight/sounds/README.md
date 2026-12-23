@@ -1,8 +1,13 @@
 # Whole Knight: his own sounds (branch wk-sounds, DoH_wk_sound)
 
 - `whole_knight_sounds_reel.mp4`: every new sound, one labelled card each with its waveform (36 cards, 1:46). Each card names the sound, its take and where it plays.
-- `contact_sheet.jpg`: one frame from each moment of the fight video.
-- `whole_knight_fight_sounds.mp4`: the wk_fight scenario recorded in game with the new audio (1:04, 1280x720 at the game camera, the game's own mix with no music; take recorded 2026-12-23 on wk-sounds 8a4dcc90). Twelve marked moments, each with a caption: intro bark, a parried blow, the three notches, the split, chain hook and lance, trophies, Judgement of the Pit, Fallen Oath, Last Light, and the hero's death with the aggro line.
+  - Each card's audio is padded or trimmed to that card's own frames, so there is no drift: video and audio are both exactly 106.400 s.
+  - The trophy hum's loop cards fade out at the end.
+- `whole_knight_fight_sounds.mp4`: the wk_fight scenario recorded in game with the new audio (1:09, 1280x720, at the game camera). It is take2, recorded on wk-sounds 21df78b6.
+  - The audio is the game's own mix with no music. The game's master limiter sits at -0.5 dBFS and the shared combat hits reach it, so the video's audio is a flat 1.5 dB lower: -1.7 dBTP, -17.1 LUFS.
+  - The audio is cut sample-exact from the take, so video and audio are both exactly 69.200 s.
+  - Twelve marked moments, each with a caption: intro bark, a parried blow, the three notches, the split, chain hook and lance, trophies, Judgement of the Pit, Fallen Oath, Last Light, and the hero's death with the aggro line.
+- `contact_sheet.jpg`: frames from the fight video.
 
 ## What is new (assets/audio)
 | Sound | Takes | Plays when | Made from |
@@ -23,9 +28,17 @@
 "Whole chain" means two throats from one take. The main voice is pitched 0.85 with a helm ring and a 23 ms slap. Under it runs the same take pitched 0.8 and filtered dark (the Pit half). The level matches the other guardians (loudnorm -19 LUFS, -2 dBTP).
 
 ## Branch and tests
-Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2).
+Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2), 21df78b6 (final-check fixes).
 - On 8a4dcc90: wk_ tests (including the new wk_sounds group) 97 ok, 0 fail; story_ tests 226 ok, 0 fail.
 - Final run on 6132be70, wk_ and story_ together: 340 ok, 0 fail.
+- On 21df78b6: wk_ 97 ok, 0 fail.
+
+## Final-check fixes (21df78b6), measured on take2 against take1
+- His bark and his aggro line now start 1.8 s after his engage roar, so the roar no longer buries the words. His engage roar is also 1.5 dB lower (-3.5 dB).
+- wk_fallen_oath is 1.5 dB lower. In the first 2 s of the oath, RMS went from -17.3 to -18.7.
+- Last Light's floods are 1.5 dB louder, and they carry further (range 60). In the first 3 s, RMS went from -23.8 to -20.1 dBFS.
+- His voice carries further (range 60). The three notch moments now sit at -20.5, -19.8 and -17.9 dBFS RMS.
+- The take holds after the restart until his aggro line ends.
 
 ## Kept on purpose
 - Library impacts, hits and casts: impact_*, hit_*, ground_slam, wall_slam, fire_explode, break_metal, travel_holy, holy_cast, aura_soulfire.
