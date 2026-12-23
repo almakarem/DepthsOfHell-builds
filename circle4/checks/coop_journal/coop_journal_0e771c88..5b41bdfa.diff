@@ -1,0 +1,429 @@
+diff --git a/scripts/net/net_probe.gd b/scripts/net/net_probe.gd
+index 23d46096..48112dd8 100644
+--- a/scripts/net/net_probe.gd
++++ b/scripts/net/net_probe.gd
+@@ -30,6 +30,7 @@ var _born := 0.0
+ var _ended_at := -1.0
+ var _walked := false
+ var _playing_at := -1.0
++var codex_copies := 0  # torn pages whose close ran here (report)
+ 
+ 
+ func _ready() -> void:
+@@ -59,6 +60,9 @@ func _run() -> void:
+ 			main = scene
+ 			break
+ 		await get_tree().process_frame
++	main.hud._messages.child_entered_tree.connect(func(n: Node):
++		if n is Label and (n as Label).text == "The page is copied into the Codex.":
++			codex_copies += 1)
+ 	_make_hero()
+ 	if plan == "discover":
+ 		Net.find_lan()
+@@ -383,6 +387,14 @@ func report() -> Dictionary:
+ 		r.dialog = m.dialog._remote and m.dialog.is_open()
+ 		r.dialog_shown = m.dialog._remote
+ 		r.journal = m._journal_read
++		# The journal page on screen (its title), whether it can be closed yet,
++		# whether one is still busy, the pages waiting their turn, and the torn
++		# pages whose close ran ("copied into the Codex").
++		r.journal_title = journal_title(m)
++		r.journal_open = m.screens._journal_close.is_valid()
++		r.journal_busy = m.screens._journal_up
++		r.journal_queue = m.screens._journal_queue.size()
++		r.codex_copies = codex_copies
+ 		r.portal_open = m.builder._portal_open
+ 		r.gate_closed = m.builder._boss_gate_block != null and not m.builder._boss_gate_block.disabled
+ 		r.boss_bar = m.hud.boss != null and is_instance_valid(m.hud.boss) and m.hud._boss_box.visible
+@@ -437,6 +449,15 @@ func report() -> Dictionary:
+ 	return r
+ 
+ 
++## The title of the journal page on `m`'s screen ("" when none is up).
++static func journal_title(m: Main) -> String:
++	var l: Variant = m.screens._layer
++	if not is_instance_valid(l):
++		return ""
++	var t := (l as Control).find_child("JournalTitle", true, false) as Label
++	return t.text if t else ""
++
++
+ ## [co-op Infinite] The run as this PC sees it.
+ static func infinite_report(m: Main) -> Dictionary:
+ 	var inf := m.infinite
+diff --git a/scripts/ui/screens.gd b/scripts/ui/screens.gd
+index 78c83232..964d54b4 100644
+--- a/scripts/ui/screens.gd
++++ b/scripts/ui/screens.gd
+@@ -17,6 +17,14 @@ var _banner_curse: Label
+ var _banner_note: Label
+ var _layer: Control  # holds whichever full screen is up
+ var _journal_close: Callable
++## A journal page is up, opening, or running its close (show_journal).
++var _journal_up := false
++## [co-op] Pages that came while one was up (nothing pauses there: two
++## picked up together, or two heroes taking one each): [entry, on_close,
++## paused], each opened in turn once the one before is done.
++var _journal_queue: Array = []
++## The last page's own screen (show_journal).
++var _journal_layer: Control
+ var _prologue_skip: Callable
+ var _was_clicking := true
+ 
+@@ -725,7 +733,20 @@ func show_death(curse_lost: int, floor_name: String, on_rise: Callable, permadea
+ # --- Journal -----------------------------------------------------------------
+ 
+ func show_journal(entry: Dictionary, on_close: Callable) -> void:
++	# [co-op] A page while another is up waits its turn: opening it now would
++	# free the first one's screen while it opens and skip that one's close
++	# (Journal I's opens the way on).
++	if _journal_up:
++		_journal_queue.append([entry, on_close, get_tree().paused])
++		# The page that is up lost its screen to another after it opened (co-op:
++		# the party went down as it was read): it is done, so its close runs
++		# now and this one opens, without waiting for a press.
++		if _journal_close.is_valid() and not (is_instance_valid(_journal_layer) and _layer == _journal_layer):
++			_journal_close.call()
++		return
++	_journal_up = true
+ 	var layer := _new_layer(Color(0, 0, 0, 0.7))
++	_journal_layer = layer
+ 	var page := TextureRect.new()
+ 	# The painted page (1120x895, 1.25:1) at its own shape: a thorn border
+ 	# about 7% in, and a wax seal at the top right that the title stays clear of.
+@@ -742,6 +763,7 @@ func show_journal(entry: Dictionary, on_close: Callable) -> void:
+ 	page.pivot_offset = Vector2(pw, ph) / 2.0
+ 	layer.add_child(page)
+ 	var title := Label.new()
++	title.name = "JournalTitle"
+ 	title.text = entry.get("title", "Journal")
+ 	UITheme.font(title, 26, "font_size", 1.5)
+ 	title.add_theme_color_override("font_color", Color(0.3, 0.06, 0.04))
+@@ -809,16 +831,40 @@ func show_journal(entry: Dictionary, on_close: Callable) -> void:
+ 		closed[0] = true
+ 		_journal_close = Callable()
+ 		Sfx.stop_voice()
+-		Sfx.play("page_turn", -4.0)
+-		close_layer()
+-		on_close.call()
++		if is_instance_valid(layer) and _layer == layer:  # (a screen that took its place stays up)
++			Sfx.play("page_turn", -4.0)
++			close_layer()
++		await on_close.call()
++		_journal_done()
+ 	await get_tree().create_timer(0.6, true, false, true).timeout
++	# Another screen took this one's place while it opened (its layer is
++	# gone or going): the page's close still runs, never skipped.
++	if not is_instance_valid(layer) or layer.is_queued_for_deletion() or _layer != layer:
++		close.call()
++		return
+ 	layer.gui_input.connect(func(e):
+ 		if e is InputEventMouseButton and e.pressed:
+ 			close.call())
+ 	_journal_close = close
+ 
+ 
++## A page and its close are done: the next page that waited opens, as the
++## game was when it came (solo pauses), once a screen or story lines that
++## came up meanwhile have gone.
++func _journal_done() -> void:
++	if _journal_queue.is_empty():
++		_journal_up = false
++		return
++	var talk := get_node_or_null("../Dialog") as DialogBox
++	while _layer != null or (talk != null and talk.is_open()):
++		await get_tree().process_frame
++	var next: Array = _journal_queue.pop_front()
++	_journal_up = false
++	if bool(next[2]):
++		get_tree().paused = true
++	show_journal(next[0], next[1])
++
++
+ func _unhandled_input(event: InputEvent) -> void:
+ 	var press := event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept")
+ 	if _journal_close.is_valid() and press:
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 56c5ed49..ac158469 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -58,7 +58,7 @@ func _run() -> void:
+ 			"rifts_generator", "rift_sections", "wheel_of_fate", "rift_stage", "rift_portal", "behemoth_phases", "behemoth_moves", "behemoth_vfx", "behemoth_look", "behemoth_rig", "behemoth_pace", "behemoth_unstuck", "kaykit2", "dev_console", "ground", "walls", "props", "fire", "lamp_changes", "render_resolution", "graphics_option", "guardian_aftermath",
+ 			"guardian_trials", "options", "accessibility", "remapping", "attack_modes", "flash_safety",
+ 			"telegraph_patterns", "tester_build", "serial_numbers", "license_tokens", "serial_gate", "slams", "break_meter", "remains", "haptics", "clarity", "forge", "forge_ui",
+-			"hub", "keeper_idles", "hub_death", "stash", "stash_ui", "respec", "training_dummy", "deeds", "codex", "unlocked_gems", "weapon_variants", "room_events", "cosmetics", "hero_look", "sins", "sins_combat", "sins_offer", "death_talk",
++			"hub", "keeper_idles", "hub_death", "stash", "stash_ui", "respec", "training_dummy", "deeds", "codex", "journal_queue", "unlocked_gems", "weapon_variants", "room_events", "cosmetics", "hero_look", "sins", "sins_combat", "sins_offer", "death_talk",
+ 			"sound", "sound_story", "elites_plan", "elites_spawn", "elite_affixes", "elite_loot", "elites_codex",
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+ 			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_mobs", "updates", "launcher",
+@@ -67,7 +67,7 @@ func _run() -> void:
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "circle1_feedback", "stamina_casting", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
++			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+@@ -16561,6 +16561,13 @@ func _net_spawn(who: String, flags: Array) -> int:
+ 			if f.ends_with(".json") and (f.begins_with("slot_") or f == "autosave.json"):
+ 				DirAccess.remove_absolute(saves.path_join(f))
+ 	_net_tags[who] = "%s-%d" % [who, randi()]
++	# (c4 memory rule 12-23) C4_SPAWN_WAIT = a bash script that returns once memory is low
++	# enough (c4guard.sh c4_wait_stable): every game copy waits for it, one at a time. Unset: no wait.
++	var gate := OS.get_environment("C4_SPAWN_WAIT")
++	if gate != "":
++		var sh := OS.get_environment("C4_BASH")
++		OS.execute(sh if sh != "" else "bash", [gate])
++		print("  (spawn gate passed for %s)" % who)
+ 	var pid := NetProbe.spawn(flags + ["--net-report=" + report, "--net-quit-after=120", "--net-tag=" + String(_net_tags[who])], xdg)
+ 	_net_pids.append(pid)
+ 	return pid
+@@ -17679,6 +17686,10 @@ func _test_coop_bosses() -> void:
+ 		_probe(bob, {"c": "claim", "n": int(jr.get_meta("nid"))})
+ 	_check(await _until(func(): return main.screens._journal_close.is_valid(), 10.0), "Bob picks it up: the host reads it too")
+ 	main.screens._journal_close.call()
++	# His page opens a moment after the host's (his pick-up goes through the
++	# host) and can't be turned in its first 0.6 s: a turn that lands then is
++	# lost (12-21, 12-23). Turn it once his PC says it can be.
++	_check(await _net_until("c_bob", func(r): return r.get("journal_open", false), 10.0), "and on Bob's PC")
+ 	_probe(bob, {"c": "journal_close"})
+ 	await _coop_skip_story(main, bob)
+ 	_check(await _until(func(): return main.builder._portal_open, 10.0) and await _net_until("c_bob", func(r): return r.portal_open), "the portal to the Second Circle opens for both")
+@@ -17767,6 +17778,236 @@ func _test_coop_bosses() -> void:
+ 	_net_cleanup()
+ 
+ 
++# --- Journal pages that come together (2026-12-23) ---------------------------------
++# Nothing pauses in co-op and every PC opens every journal page: a page that
++# came within the first one's 0.6 s opening freed its screen (an error) and
++# the first one's close never ran (Journal I's opens the way on). Each page
++# now waits its turn (Screens.show_journal).
++
++## The script errors in the log at `path` so far (-1: no log there).
++func _log_errors(path: String) -> int:
++	if path == "" or not FileAccess.file_exists(path):
++		return -1
++	return FileAccess.get_file_as_string(path).count("SCRIPT ERROR")
++
++
++## This run's own log (Godot's file log).
++func _own_log() -> String:
++	return String(ProjectSettings.get_setting("debug/file_logging/log_path", "user://logs/godot.log"))
++
++
++## A game copy's own log, in its user folder under _net_dir (NetProbe.user_env).
++func _net_log(who: String) -> String:
++	var game := String(ProjectSettings.get_setting("application/config/name"))
++	for d in ["Godot", "godot"]:
++		var p := _net_dir().path_join("xdg_" + who).path_join(d).path_join("app_userdata").path_join(game).path_join("logs/godot.log")
++		if FileAccess.file_exists(p):
++			return p
++	return ""
++
++
++## Solo: a page pauses the game and its close runs, as it always did; pages
++## that come in one frame open in turn, each over the paused game; a page
++## whose screen another one takes while it opens still runs its close.
++func _test_journal_queue() -> void:
++	print("journal_queue")
++	var errs0 := _log_errors(_own_log())
++	var main := await _main(0)
++	await _frames(3)
++	var scr := main.screens
++	await _until(func(): return main._floor_ready and not scr.is_busy(), 10.0)
++	if main.dialog.is_open():
++		main.dialog._close()
++	get_tree().paused = false
++	var p := main.player
++	var copied := [0]
++	main.hud._messages.child_entered_tree.connect(func(n: Node):
++		if n is Label and (n as Label).text == "The page is copied into the Codex.":
++			copied[0] += 1)
++	var titles := {}
++	for id in ["page_1_2", "page_1_3", "page_1_4", "journal_1"]:
++		titles[id] = String(GameData.story.journals[id].title)
++	var opened := func() -> bool: return scr._journal_close.is_valid()
++
++	# One torn page, walked onto: as it always was.
++	Profile.data.codex.erase("journals")
++	var pk := Pickup.spawn_journal(main.entities, p.global_position, "page_1_2")
++	pk.global_position = p.global_position
++	_check(await _until(func(): return get_tree().paused and NetProbe.journal_title(main) == titles.page_1_2, 5.0), "solo: the hero on a torn page opens it over the paused game")
++	_check(Profile.knows("journals", "page_1_2") and scr._journal_queue.is_empty(), "it is noted in the Codex's Journal, nothing waits behind it")
++	_check(await _until(opened, 3.0), "it can be closed once it has opened")
++	scr._journal_close.call()
++	_check(not get_tree().paused and copied[0] == 1 and not scr._journal_up and not scr.is_busy(), "closed: the game runs again, the page is copied into the Codex")
++	await get_tree().create_timer(0.5).timeout
++
++	# Two pages in one frame: the first opens, the second waits its turn.
++	p.journal_found.emit("page_1_3")
++	p.journal_found.emit("page_1_4")
++	_check(get_tree().paused and NetProbe.journal_title(main) == titles.page_1_3 and scr._journal_queue.size() == 1, "two pages at once: the first opens over the paused game, the second waits")
++	await get_tree().create_timer(0.9, true, false, true).timeout
++	_check(NetProbe.journal_title(main) == titles.page_1_3 and is_instance_valid(scr._layer) and scr._journal_close.is_valid(), "past its 0.6 s opening the first is still up, its screen whole")
++	scr._journal_close.call()
++	_check(copied[0] == 2 and NetProbe.journal_title(main) == titles.page_1_4 and get_tree().paused and scr._journal_queue.is_empty(), "closed (copied into the Codex): the second opens, the game paused again")
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(copied[0] == 3 and not get_tree().paused and not scr._journal_up and Profile.knows("journals", "page_1_3") and Profile.knows("journals", "page_1_4"), "closed too: both copied into the Codex, in order, and the game runs again")
++	await get_tree().create_timer(0.5).timeout
++
++	# A screen that takes a page's place while it opens (a loading screen; in
++	# co-op the death screen): its close still runs, that screen stays up,
++	# and a page waiting behind it opens once that screen has gone.
++	var ran := []
++	scr.show_journal({"title": "Test page A", "text": "a"}, func(): ran.append("a"))
++	scr.show_journal({"title": "Test page B", "text": "b"}, func(): ran.append("b"))
++	await _idle(3)
++	scr.show_loading()
++	var other := scr._layer
++	await get_tree().create_timer(0.9, true, false, true).timeout
++	_check(ran == ["a"] and scr._layer == other and is_instance_valid(other) and scr._journal_queue.size() == 1, "a loading screen takes a page's place as it opens: the page's close runs, the loading screen stays, the next page waits (%s)" % [ran])
++	scr.close_layer()
++	_check(await _until(func(): return NetProbe.journal_title(main) == "Test page B", 3.0), "once that screen goes, the next page opens")
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(ran == ["a", "b"] and not scr._journal_up, "and closes in its turn (%s)" % [ran])
++	# A page's own screen closed by someone else as it opens.
++	scr.show_journal({"title": "Test page C", "text": "c"}, func(): ran.append("c"))
++	await _idle(3)
++	scr.close_layer()
++	await get_tree().create_timer(0.9, true, false, true).timeout
++	_check(ran == ["a", "b", "c"] and scr._layer == null and not scr._journal_up and not scr._journal_close.is_valid(), "a page's screen closed while it opens: its close still runs (%s)" % [ran])
++	await get_tree().create_timer(0.5).timeout
++	# A page whose screen another took after it opened (co-op: the party went
++	# down as it was read): the next page runs its close and opens at once.
++	scr.show_journal({"title": "Test page D", "text": "d"}, func(): ran.append("d"))
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr.show_loading()
++	await _idle(3)
++	scr.close_layer()
++	await _idle(3)
++	scr.show_journal({"title": "Test page E", "text": "e"}, func(): ran.append("e"))
++	_check(ran == ["a", "b", "c", "d"] and NetProbe.journal_title(main) == "Test page E" and scr._journal_queue.is_empty(), "a page whose screen went to another after it opened: the next page runs its close, then opens at once (%s)" % [ran])
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(ran == ["a", "b", "c", "d", "e"] and not scr._journal_up and scr._layer == null, "and closes in its turn (%s)" % [ran])
++	await get_tree().create_timer(0.5).timeout
++
++	# Journal I: its close plays the hero's lines, then the portal opens.
++	main.builder.exit_locked = true  # (the portal opens where the hero may stand)
++	p.journal_found.emit("journal_1")
++	_check(get_tree().paused and NetProbe.journal_title(main) == titles.journal_1, "Journal I opens over the paused game")
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(main._journal_read and main.dialog.is_open() and get_tree().paused and scr._journal_up and not main.builder._portal_open, "closed: the hero's lines after it play, the game still paused")
++	main.dialog._close()
++	_check(await _until(func(): return main.builder._portal_open and not get_tree().paused and not scr._journal_up, 3.0), "after them the portal opens and the game runs again")
++	await _close(main)
++	var errs := _log_errors(_own_log())
++	_check(errs0 >= 0 and errs == errs0, "no script errors on the way (%d; -1 = no log)" % (errs - errs0 if errs0 >= 0 else -1))
++
++
++## Co-op: two torn pages lying together, taken in one frame; then Journal I
++## taken by the host as Bob takes a torn page. On both PCs each page opens in
++## turn, every close runs in order (Journal I's: the portal), no errors.
++func _test_coop_journal() -> void:
++	print("coop_journal")
++	var errs0 := _log_errors(_own_log())
++	var main := await _coop_start([["Bob", 7]])
++	var w: CoopWorld = main.get_node("CoopWorld")
++	var bob := _coop_peer("Bob")
++	var scr := main.screens
++	await _until(func(): return not scr.is_busy() and not main.dialog.is_open(), 10.0)
++	if main.dialog.is_open():
++		await _coop_skip_story(main, bob)
++	var p := main.player
++	var floor0 := main.floor_index
++	var titles := {}
++	for id in ["page_1_1", "page_1_2", "page_1_3", "journal_1"]:
++		titles[id] = String(GameData.story.journals[id].title)
++	var copied := [0]
++	main.hud._messages.child_entered_tree.connect(func(n: Node):
++		if n is Label and (n as Label).text == "The page is copied into the Codex.":
++			copied[0] += 1)
++	var found := []  # [id, msec]: each page as this PC is handed it
++	p.journal_found.connect(func(id: String): found.append([id, Time.get_ticks_msec()]))
++	var opened := func() -> bool: return scr._journal_close.is_valid()
++	Profile.data.codex.erase("journals")
++
++	# Two torn pages lying together under the host's hero: taken in one frame.
++	var at := p.global_position
++	for id in ["page_1_1", "page_1_2"]:
++		var pk := Pickup.spawn_journal(main.entities, at, id)
++		pk.global_position = at
++	_check(await _until(func(): return found.size() >= 2, 10.0), "two torn pages lying together: the host's hero takes both (%s)" % [found.map(func(f): return f[0])])
++	var first := String(found[0][0]) if found.size() >= 2 else "page_1_1"
++	var second := String(found[1][0]) if found.size() >= 2 else "page_1_2"
++	var gap := absi(int(found[1][1]) - int(found[0][1])) if found.size() >= 2 else 9999
++	_check(gap <= 100, "within 0.1 s of each other (%d ms)" % gap)
++	_check(NetProbe.journal_title(main) == titles[first] and scr._journal_queue.size() == 1 and not get_tree().paused, "the first opens, the second waits its turn; nothing pauses")
++	await get_tree().create_timer(0.9).timeout
++	_check(NetProbe.journal_title(main) == titles[first] and is_instance_valid(scr._layer) and scr._journal_close.is_valid(), "past its 0.6 s opening the first is still up, its screen whole")
++	_check(await _net_until("c_bob", func(r): return String(r.get("journal_title", "")) == titles[first] and r.get("journal_open", false) and int(r.get("journal_queue", 0)) == 1, 15.0), "Bob's PC was handed both in one go: the first up, the second waiting")
++	scr._journal_close.call()
++	_check(copied[0] == 1 and NetProbe.journal_title(main) == titles[second] and scr._journal_queue.is_empty(), "the host closes the first (copied into the Codex): the second opens")
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(copied[0] == 2 and not scr._journal_up and Profile.knows("journals", first) and Profile.knows("journals", second), "closed too: both copied into the Codex, in order")
++	_probe(bob, {"c": "journal_close"})
++	_check(await _net_until("c_bob", func(r): return int(r.get("codex_copies", 0)) == 1 and String(r.get("journal_title", "")) == titles[second] and r.get("journal_open", false) and int(r.get("journal_queue", 1)) == 0, 15.0), "Bob closes his first (copied): his second opens")
++	_probe(bob, {"c": "journal_close"})
++	_check(await _net_until("c_bob", func(r): return int(r.get("codex_copies", 0)) == 2 and not r.get("journal_busy", true), 15.0), "and closes it: both copied on his PC too")
++
++	# Journal I and a torn page together: the host takes Journal I as Bob takes
++	# the page. Journal I's close (the hero's lines, then the portal) runs to
++	# its end first; the page opens after it.
++	var br: Dictionary = _net_report("c_bob")
++	var bpos: Array = br.get("pos", [at.x, at.z])
++	var spots := []
++	for off in [Vector3(8, 0, 0), Vector3(-8, 0, 0), Vector3(0, 0, 8), Vector3(0, 0, -8)]:
++		var s: Vector3 = at + off
++		if Vector2(s.x, s.z).distance_to(Vector2(float(bpos[0]), float(bpos[1]))) >= 4.0:
++			spots.append(s)
++	var jr := Pickup.spawn_journal(main.entities, spots[0], "journal_1")
++	var pg := Pickup.spawn_journal(main.entities, spots[1], "page_1_3")
++	jr.global_position = spots[0]
++	pg.global_position = spots[1]
++	_check(await _until(func(): return jr.has_meta("nid") and pg.has_meta("nid"), 5.0), "Journal I and a torn page lie on the floor, away from both heroes")
++	var jn := int(jr.get_meta("nid", 0))
++	var pn := int(pg.get_meta("nid", 0))
++	_check(await _net_until("c_bob", func(r):
++		var l: Array = (r.get("loot", []) as Array).map(func(x): return int(x))
++		return l.has(jn) and l.has(pn), 15.0), "on Bob's floor too")
++	found.clear()
++	w.loot.claim(jr)  # the host takes Journal I...
++	_probe(bob, {"c": "claim", "n": pn})  # ...as Bob takes the page
++	_check(await _until(func(): return found.size() >= 2, 10.0) and String(found[0][0]) == "journal_1" and String(found[1][0]) == "page_1_3", "the host takes Journal I as Bob takes the page: both read on the host's PC (%s)" % [found.map(func(f): return f[0])])
++	if found.size() >= 2:
++		print("  (Bob's page came %d ms after Journal I)" % (int(found[1][1]) - int(found[0][1])))
++	_check(NetProbe.journal_title(main) == titles.journal_1 and scr._journal_queue.size() == 1, "Journal I opens, the page waits its turn")
++	await get_tree().create_timer(0.9).timeout
++	_check(NetProbe.journal_title(main) == titles.journal_1 and is_instance_valid(scr._layer) and scr._journal_close.is_valid(), "past its opening Journal I is still up, whole")
++	_check(await _net_until("c_bob", func(r): return String(r.get("journal_title", "")) == titles.journal_1 and r.get("journal_open", false) and int(r.get("journal_queue", 0)) == 1, 15.0), "Bob reads Journal I, his page waiting behind it")
++	scr._journal_close.call()
++	_probe(bob, {"c": "journal_close"})
++	_check(main._journal_read and main.dialog.is_open() and scr._layer == null and scr._journal_queue.size() == 1 and not main.builder._portal_open, "the host closes it: the hero's lines play, the page still waits")
++	_check(await _coop_skip_story(main, bob), "both skip the lines")
++	_check(await _until(func(): return main.builder._portal_open, 10.0), "Journal I's close runs to its end: the portal opens")
++	_check(await _until(func(): return NetProbe.journal_title(main) == titles.page_1_3, 10.0), "then the page opens")
++	_check(await _until(opened, 3.0), "(it opens)")
++	scr._journal_close.call()
++	_check(copied[0] == 3 and not scr._journal_up and scr._journal_queue.is_empty() and Profile.knows("journals", "page_1_3"), "closed: copied into the Codex")
++	_check(await _net_until("c_bob", func(r): return r.get("journal", false) and r.get("portal_open", false) and String(r.get("journal_title", "")) == titles.page_1_3 and r.get("journal_open", false), 20.0), "on Bob's PC Journal I's close ran too (his portal is open), then his page opened")
++	_probe(bob, {"c": "journal_close"})
++	_check(await _net_until("c_bob", func(r): return int(r.get("codex_copies", 0)) == 3 and not r.get("journal_busy", true), 15.0), "Bob closes it: copied on his PC")
++	_check(main.floor_index == floor0 and main._floor_ready and not get_tree().paused, "(the party stayed on its floor, nothing paused)")
++	var bob_errs := _log_errors(_net_log("c_bob"))
++	var errs := _log_errors(_own_log())
++	_check(errs0 >= 0 and errs == errs0 and bob_errs == 0, "no script errors on either PC (host %d, Bob %d; -1 = no log)" % [errs - errs0 if errs0 >= 0 else -1, bob_errs])
++	Net.leave()
++	await get_tree().create_timer(2.0).timeout
++	await _close(main)
++	_net_cleanup()
++
++
+ # --- Co-op Infinite (AMSA 2026-11-17: "Infinite for 2-3 players") -----------------
+ # The host here and two copies (Bob and Cid), each with an Infinite character
+ # of their own, in one run: the same segments, clock and Threat, crumbling and

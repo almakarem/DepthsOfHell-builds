@@ -1,0 +1,44 @@
+=== run_job j9_journal_queue try 1 Thu Dec 24 00:29:08 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=journal_queue']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+journal_queue
+  ok   solo: the hero on a torn page opens it over the paused game
+  ok   it is noted in the Codex's Journal, nothing waits behind it
+  ok   it can be closed once it has opened
+  ok   closed: the game runs again, the page is copied into the Codex
+  ok   two pages at once: the first opens over the paused game, the second waits
+  ok   past its 0.6 s opening the first is still up, its screen whole
+  ok   closed (copied into the Codex): the second opens, the game paused again
+  ok   (it opens)
+  ok   closed too: both copied into the Codex, in order, and the game runs again
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   GDScript backtrace (most recent call first):
+       [0] show_journal (res://scripts/ui/screens.gd:843)
+  ok   a loading screen takes a page's place as it opens: the page's close runs, the loading screen stays, the next page waits (["a"])
+  ok   once that screen goes, the next page opens
+  ok   (it opens)
+  ok   and closes in its turn (["a", "b"])
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   GDScript backtrace (most recent call first):
+       [0] show_journal (res://scripts/ui/screens.gd:843)
+  ok   a page's screen closed while it opens: its close still runs (["a", "b", "c"])
+  ok   (it opens)
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   GDScript backtrace (most recent call first):
+       [0] show_journal (res://scripts/ui/screens.gd:745)
+       [1] _test_journal_queue (res://tests/run_tests.gd:17887)
+       [2] _idle (res://tests/run_tests.gd:112)
+  ok   a page whose screen went to another after it opened: the next page runs its close, then opens at once (["a", "b", "c", "d"])
+  ok   (it opens)
+  ok   and closes in its turn (["a", "b", "c", "d", "e"])
+  ok   Journal I opens over the paused game
+  ok   (it opens)
+  ok   closed: the hero's lines after it play, the game still paused
+  ok   after them the portal opens and the game runs again
+  ok   no script errors on the way (0; -1 = no log)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

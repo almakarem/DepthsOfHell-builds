@@ -1,0 +1,109 @@
+coop_bosses
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:535)
+       [2] host (res://scripts/net/net.gd:296)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:16389)
+       [5] _idle (res://tests/run_tests.gd:111)
+ERROR: Couldn't open directory at path "C:/Users/TheAMSA/AppData/Roaming/Godot/app_userdata/Depths of Hell/net_tests/xdg_c_bob/godot/app_userdata/Depths of Hell/saves".
+   at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _net_spawn (res://tests/run_tests.gd:16344)
+       [1] _coop_start (res://tests/run_tests.gd:16654)
+       [2] _net_host (res://tests/run_tests.gd:16394)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:428)
+       [4] host (res://scripts/net/net.gd:327)
+       [5] _register_relay (res://scripts/net/net.gd:542)
+       [6] register (res://scripts/net/relay_client.gd:98)
+       [7] wait_for (res://scripts/net/relay_client.gd:167)
+ERROR: Couldn't open directory at path "C:/Users/TheAMSA/AppData/Roaming/Godot/app_userdata/Depths of Hell/net_tests/xdg_c_bob/godot/app_userdata/Depths of Hell".
+   at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _net_spawn (res://tests/run_tests.gd:16344)
+       [1] _coop_start (res://tests/run_tests.gd:16654)
+       [2] _net_host (res://tests/run_tests.gd:16394)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:428)
+       [4] host (res://scripts/net/net.gd:327)
+       [5] _register_relay (res://scripts/net/net.gd:542)
+       [6] register (res://scripts/net/relay_client.gd:98)
+       [7] wait_for (res://scripts/net/relay_client.gd:167)
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   the party reaches Behemoth's floor together
+  ok   a two-player arena: x2.0
+  ok   Bob's Behemoth is the host's
+  ok   Bob steps in: the gate falls and Behemoth speaks
+  ok   the host is pulled in behind the gate
+  ok   the host's story lines show on Bob's screen
+  ok   nothing pauses
+  ok   both vote to skip: the lines end
+  ok   Behemoth wakes
+  ok   Bob sees his health bar, the gate shut behind him
+  ok   two heroes bring Behemoth down
+  ok   he falls on Bob's screen too
+  ok   his loot comes up for the vote
+  ok   on Bob's screen too (5 items)
+  ok   settled
+  ok   both wanted the first: rolled for (["vote 1 -> 1, rolls {\"1\":79,\"1949668369\":5}"])
+  ok   Bob takes the ones only he wanted
+  ok   his journal lies there
+  ok   Bob picks it up: the host reads it too
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+  FAIL the portal to the Second Circle opens for both
+  ok   the host steps in: Bob is asked
+  ok   he says yes: through the portal to the Summoning Hall (AMSA 2026-11-18)
+  ok   both of them
+  ok   the Hall's Gates take the party down into the Second Circle, at 2-1
+  ok   both of them
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_report (res://scripts/net/net_probe.gd:480)
+       [1] _net_report (res://tests/run_tests.gd:16354)
+       [2] <anonymous lambda> (res://tests/run_tests.gd:16361)
+       [3] _until (res://tests/run_tests.gd:122)
+  ok   the party reaches the Court of Edicts together
+  ok   Bob's Verrier is the host's
+  ok   Bob walks into the court while the host is still loading: his walk waits for the host's floor
+  ok   the host's floor is up: the gate falls and the court has words
+  ok   Bob's floor isn't up yet: the word waits for it
+  ok   once it is, Bob's gate falls too and he sees the words
+  ok   Bob turns the page for everyone
