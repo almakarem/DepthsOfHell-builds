@@ -1,0 +1,18 @@
+# Test runs on c4-guest-tally (ok / FAIL / SCRIPT ERROR+Parse Error)
+a_story_tally: ok=10 fail=0 script_errors=0 ALL TESTS PASSED
+a_olivier: ok=416 fail=0 script_errors=0 ALL TESTS PASSED
+c1_fourth_circle_coop: ok=6 fail=1 script_errors=0 FAILED: 1
+      FAIL Bob's hero stands on the host's floor
+c2_fourth_circle_coop: ok=27 fail=0 script_errors=0 ALL TESTS PASSED
+c3_fourth_circle: ok=245 fail=4 script_errors=0 FAILED: 4
+      FAIL 1 players join and are ready
+      FAIL Bob is playing
+      FAIL the party goes down to 4-2 together
+      FAIL Bob's hero stands on the host's floor (Bob = peer 0; seats ["Hostia=1", "-", "-"]; heroes here [])
+c4_fourth_circle: ok=245 fail=4 script_errors=0 FAILED: 4
+      FAIL 1 players join and are ready
+      FAIL Bob is playing
+      FAIL the party goes down to 4-2 together
+      FAIL Bob's hero stands on the host's floor (Bob = peer 0; seats ["Hostia=1", "-", "-"]; heroes here [])
+
+fourth_circle runs 3 and 4: every non-co-op check passed; in the co-op part Bob's copy reached the host after the test's 60 s join wait and was turned away (its report: "That game has already started."), so no tally check ran there.
