@@ -1,0 +1,35 @@
+start test 2026-12-24 05:11:28 rig md5 76d2eb2ecc7f clips md5 5dd79bb08705
+tk_import rc 0 76s
+import blend-shape errors: 0 (must be 0); errors: 0
+tk_test_after rc 0 94s
+tk_test_after_s rc 0 110s
+tk_test_before rc 0 135s
+test files 21
+done test 135s
+start before 2026-12-24 05:17:09 rig md5 76d2eb2ecc7f clips md5 5dd79bb08705
+tk_before_sr rc 127 238s
+tk_before_sl rc 0 268s
+tk_before_gif rc 127 346s
+before files 347 (expect strips (54+22)*3 + gifs 554*2 = 1336, + takes.jsonl)
+      2 SCRIPT ERROR: Parse Error: There is already a for loop iterator named "k" declared in this scope.
+done before 346s
+start before sr,sl,gif 2026-12-24 05:31:55 rig md5 76d2eb2ecc7f clips md5 5dd79bb08705
+tk_before_sr rc 0 121s
+tk_before_sl rc 0 151s
+tk_before_gif rc 0 406s
+before files 1272 (expect strips (54+22)*3 + gifs 554*2 = 1336, + takes.jsonl)
+done before sr,sl,gif 406s
+start after sr,sl,gif 2026-12-24 05:38:08 rig md5 76d2eb2ecc7f clips md5 5dd79bb08705
+tk_after_sr rc 0 81s
+tk_after_sl rc 0 109s
+tk_after_gif rc 0 356s
+after files 1272 (expect strips (54+22)*3 + gifs 554*2 = 1336, + takes.jsonl)
+done after sr,sl,gif 356s
+start strips sr,sl,gif 2026-12-24 05:46:04 rig md5 76d2eb2ecc7f clips md5 5dd79bb08705
+tk_before_s_sr rc 0 192s
+tk_before_s_sl rc 0 223s
+before_s files 229 (expect (54+22)*3 = 228, + takes.jsonl)
+tk_after_s_sr rc 0 275s
+tk_after_s_sl rc 0 305s
+after_s files 229 (expect (54+22)*3 = 228, + takes.jsonl)
+done strips sr,sl,gif 305s
