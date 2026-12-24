@@ -17,6 +17,7 @@ The Whole Knight's legendary drop as the hero's weapon: his flail in the right h
   - each light move, the guard held and blocked, the smash and the rush;
   - putting it away (shield on his back, flail at his right hip), walking and running stowed, and drawing from the hip;
   - the pair lying on the floor.
+- `put_away_draw_sheet.jpg`: the pack's put-away and draw at twice the size, every 4th frame at 60 fps. Put away, the ball hangs under the haft and never reaches his boots. Drawn, the flail waits in its slot while his hand closes on it, then rises with his fist, the ball below it.
 - `carry_guard_sheet.jpg`: idle, walk, the guard held, a blow blocked and his rest after the smash and after the Shield Rush, each from his front, front-left and front-right and from the game camera. The last row is the game camera with him facing it: idle, after the smash, after the rush, and walking.
 - `joint_sheet_01.jpg` to `joint_sheet_06.jpg`: the same pack stopped at each extreme (wind-up, blow and follow-through of every move, both ends of a stride, the draw's reach). Each extreme is shown from his front, front-left and front-right, and from the game camera.
 - `label_crowd.mp4`, `label_crowd_sheet.jpg` and `label_crowd_still.jpg`: a plain fight with a greatsword (not the Oath) through five bunched skeletons. Several damage numbers pop at once and stand apart instead of piling up. This change is game-wide.
@@ -54,7 +55,10 @@ The flail is Dusk and the shield is Dawn. A hit with one half marks the foe for 
 - In the hands, held up and ready, never trailing. At rest, walking and running his flail fist is up at his lower ribs (1.23 m), 0.3 m out to his right and a little forward. The haft is up about 56 degrees and out to his right, hardly forward, so it never points at the lens. The ball hangs live on its chain out beside his right hip (1.17 m up, 0.62 m out; knee 0.48 m). This is judged on screen at the game camera: facing it, or turned up to 50 degrees either way, the ball sits above his knee line (by at least 0.4 of his knee-to-feet span; the test checks it). Through a blow the arm is the move's own; it comes back up as soon as he is at rest.
 - The shield stays upright on the left hand, facing out at his side. It turns to face ahead when he guards, bashes or rushes.
 - The guard: his left forearm comes across and the shield is up in front of his chest and belly (its middle 1.25 m up, 0.5 m in front of him), feet planted and knees bent. Its face swings part way toward the camera and tips back, so its sun shows. At full a small glint shows on the sun; his body never flashes.
-- Put away: the shield on his back and the flail at his right hip. The draw reaches down to the hip, not over the shoulder. The chain keeps hanging as the flail changes hands (no frame with the ball thrown up to his fist); the test traces the ball through a put-away and a draw.
+- Put away: the shield on his back and the flail at his right hip. The draw reaches down to the hip, not over the shoulder.
+  - Putting it away and drawing it, his hand carries the flail the whole way between the carry and the hip. The haft leans up and out to his right and never stands straight up. The chain hangs straight down from the haft's head until the move ends, then swings freely again.
+  - So the ball stays between mid-shin and his fist: never down by his boots, never thrown up past his fist. The test traces the ball frame by frame through a put-away and a draw. Its lowest point is 0.65 m up (mid-shin is 0.31 m), and it stays at least 0.07 m below his fist. It never jumps as the flail changes hands.
+  - Drawn, the shield slides off his back into his left hand over several frames, easing in and out, rather than appearing at once.
 - On the floor the two lie together, the shield's sun face up.
 
 ## Known, not fixed
