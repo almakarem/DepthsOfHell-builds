@@ -1,0 +1,108 @@
+=== run_job j24_coop_play try 1 Thu Dec 24 16:15:37 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=coop_play']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+coop_play
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:547)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:16621)
+       [5] _idle (res://tests/run_tests.gd:112)
+  (spawn gate passed for c_bob)
+  (spawn gate passed for c_cid)
+  ok   2 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   Cid is playing
+  ok   a three-player floor is built for three: mobs x1.70, floor size x1.50
+  ok   bigger than the solo floor from the same seed (491 cells, 108 mobs; solo 329, 39)
+  ok   its mobs have x2.40 HP and deal x1.20 damage
+  ok   the host runs the floor's mobs (108)
+  ok   c_bob's screen shows the host's mobs (109), running none of its own
+  ok   they came in a few messages (109 mobs in 4)
+  ok   c_cid's screen shows the host's mobs (109), running none of its own
+  ok   they came in a few messages (109 mobs in 4)
+  ok   each where the host has it
+  ok   a mob out of every hero's reach to try it with
+  ok   the host has Bob's hero
+  ok   Bob counts as elsewhere, Cid as here
+  ok   with Bob elsewhere, a mob's move still reaches Cid
+  ok   and Bob is back here once he says where he is
+  ok   Bob's blow on his screen kills the mob on the host's
+  ok   the host sees Bob's killing blow land ({ "n": 1, "v": 970873, "c": false, "k": "", "s": "" })
+  ok   and so does Cid, its number and all ({ "c": false, "k": "", "n": 1.0, "s": "", "v": 970873.0 }; heard { "boss": 1.0, "e_die": 1.0, "e_fx": 1.0, "e_spawn": 109.0, "e_spawns": 4.0, "tele": 1.0 })
+  ok   the kill is Bob's, and the XP his (0 -> 36)
+  ok   and it dies on Cid's screen too
+  ok   a mob goes after Bob and its blows land on his hero (189.505233830846 HP left)
+  ok   its warnings (or shots) show on Bob's screen ({ "boss": 1.0, "e_die": 6.0, "e_fx": 1.0, "e_spawn": 109.0, "e_spawns": 8.0, "tele": 2.0 })
+  ok   a drop shows on c_bob's floor
+  ok   a drop shows on c_cid's floor
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _until (res://tests/run_tests.gd:123)
+  ok   both reach for it: it's gone from the host's floor
+  ok   exactly one of them got it (1), and it's off every floor
+  ok   the boss's 61 Soul Crystals are split: 21 each
+  ok   Bob and Cid get their share
+  ok   its two items come up for a vote on the host's screen
+  ok   and on c_bob's
+  ok   and on c_cid's
+  ok   hovering an item's name shows its full tooltip ([font_size=19][b][color=#bbbbbb]Ring of Fury[/color][/b][/fo)
+  ok   once everyone has picked the vote is settled
+  ok   its clock stops and goes
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] _until (res://tests/run_tests.gd:123)
+  ok   and the card closes a moment later
+  ok   two wanted the first: they rolled (["vote 1 -> 1092977275, rolls {\"1092977275\":28,\"486574356\":13}"])
+  ok   the winner has it, nobody else (1)
+  ok   the one nobody wanted lies on the floor for anyone
+  ok   Cid picks up the key: the host has it
+  ok   and Bob
+  ok   friendly fire off: Bob's blow passes the host by (ff 0, hp 170.0/170.0)
+  ok   friendly fire on: it hurts the host (147 / 170; 1 blows reached it; evasion 4.0%)
+  ok   and the host's swing hurts Bob (1 blows reached him)
+  ok   the portal won't open with the party spread out (Everyone must stand at the portal first (2/3).)
+  ok   with everyone at it, the host steps in: a vote
+  ok   Bob and Cid are asked on a pop-up
+  ok   Cid says no: nobody goes
+  ok   not even Bob, who said yes
+  ok   everyone says yes: the party goes through
+  ok   all of it
+  ok   the host at the stairs: the count shows (At the stairs: 1/3. Everyone stands here, then Hostia picks.)
+  ok   on Bob's screen too
+  ok   everyone there: the host is asked where to go
+  ok   Descend: the host's floor changes
+  ok   c_bob goes down with the party, to the same floor
+  ok   c_cid goes down with the party, to the same floor
+  ok   Cid falls: a spirit, watching a teammate (1.0)
+  ok   and switches to the other one
+  ok   mobs no longer see Cid
+  ok   a boss's loot would wait only on the living ([1, 1092977275])
+  ok   not out on the floor
+  ok   the party goes to the Summoning Hall
+  ok   Bob and Cid's spirit with it
+  ok   friendly fire on, but not in the Summoning Hall
+  ok   Bob pays Nyx: Cid is back
+  ok   for 45 Soul Crystals (Cid is level 3)
+  ok   with his own level and bag
+  ok   the Gates wait for everyone (Hostia is at the Gates: 1/3. The party goes down together: everyone stands there.)
+  ok   with everyone at them, the party goes down
+  ok   all of it
+  ok   Bob steps into a rift alone
+  ok   out of the others' sight, out of the mobs' reach
+  ok   a clock over it on the host's screen
+  ok   the clock runs out: the rift throws him out
+  ok   next to the others (1.8 m)
+  ok   the whole party falls: back to the Summoning Hall
+  ok   c_bob too, alive again
+  ok   c_cid too, alive again
+  ok   the host's save keeps its hero
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

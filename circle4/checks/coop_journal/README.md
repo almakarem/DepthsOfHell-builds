@@ -1,9 +1,14 @@
-# Co-op: journal pages wait their turn (coop_journal, 2026-12-24, updated for 4687e52c)
+# Co-op: journal pages wait their turn (coop_journal, 2026-12-24, updated for e9b1b521)
 
-Branch `coop-journal` (from release-dec22 0e771c88), now at 4687e52c, pushed and not merged. It merges only when AMSA
-taps. `coop_journal_0e771c88..4687e52c.diff` holds the whole change: scripts/ui/screens.gd, scripts/main.gd,
-scripts/net/net_probe.gd (test report fields only) and tests/run_tests.gd. It replaces the first pack's
-`coop_journal_0e771c88..5b41bdfa.diff`, which is kept as it was. The fixes since 5b41bdfa are under "Later fixes" below.
+Branch `coop-journal` (from release-dec22 0e771c88), now at e9b1b521, pushed and not merged. It merges only when AMSA
+taps. `coop_journal_0e771c88..e9b1b521.diff` holds the whole change at the branch head:
+- scripts/ui/screens.gd and scripts/main.gd;
+- scripts/net/net.gd, remote_hero.gd and coop_world.gd (the ENet fix, co-op only);
+- scripts/net/net_probe.gd (test probes and report fields only);
+- tests/run_tests.gd.
+
+The older diffs (..5b41bdfa, ..4687e52c) are kept as they were. The fixes since 5b41bdfa are under "Later fixes" and
+"The final check's four points" below.
 
 ## What was wrong
 
@@ -103,10 +108,71 @@ waiting behind it.
 - **The session ends under the host** (`Net.leave`). This is the same `Net.ended` a guest's own PC gets when its link
   drops. The effects run once each (still once 2 s later), and then Main goes back to the title.
 
-## Runs (Godot 4.7.2, headless, through c4guard; 0 SCRIPT ERROR / Parse Error in every log)
+## The final check's four points (3f51148e, 3a22b55b; tests 226220a8, 99238f9e, 60b351c7, e9b1b521)
+
+1. **A teammate's death.** Main hears only its own hero's death: `_on_player_died` is connected to this PC's
+   `player.died` alone (main.gd:283). A teammate's hero here is a puppet, and a puppet's `_die()` hands off to its owner
+   and returns before `died` (player.gd:2509). So no reset happens on the host when Bob dies. Test (coop_journal): Bob
+   dies with Journal I up and a page behind it on both PCs. On the host both stay up and close as usual, effects once
+   each.
+2. **A guest's Journal I.** A guest's own play of the hero's lines doesn't wait on the host: DialogBox.play's client
+   branch finishes at once (dialog_box.gd:209), and the host's lines show through play_remote. So a guest's close ends
+   within a frame and the cut-off can't come into it. No code change was needed. Test: Bob closes Journal I, then the
+   host keeps its page up JOURNAL_CLOSE_MAX + 1 s. Bob's portal opens at his own close, once; nothing is cut off on
+   either PC (no warning in either log). This is the same timing as release-dec22.
+3. **Pause (3f51148e).** A page that paused the game (solo: Main pauses as it opens) and is dropped never runs its
+   close, which would have unpaused. So `reset_journal` unpauses itself, except on teardown, where the pause belongs to
+   whoever tears down. This uses the same rule `_journal_done` uses to re-pause a waiting page: paused when it came.
+   - Mouse: no page sets `Input.mouse_mode` (only Pad does, by device). The page's only hold on the mouse is its
+     screen, which the drop closes.
+   - journal_queue drops a paused page with and without its effects. The game runs again, its close never ran, the
+     screen is freed and the mouse mode is unchanged. Solo can't reach this today; it's a guard.
+4. **Net.ended and a guest's own death (tests).**
+   - **Bob's hero dies** with both pages up on his PC. His PC runs their effects once each with no lines: his portal
+     opens and the page is copied.
+   - **Bob's link drops.** The probe calls `Net._on_server_disconnected()`, which is what a lost link runs. On his PC
+     Net.ended runs both pages' effects once each before the reload to the title. On the host his seat goes, nothing is
+     dropped, and both close as usual.
+   - **Bob's game is killed** (`--journal-drop=kill`, j18's case). On the host the same is checked: nothing is dropped
+     and both close as usual.
+   - `Screens.journal_effects_run` is static so the count survives the reload. NetProbe reports it as `journal_fx`,
+     together with `codex_copies`.
+
+**ENet's `!peers.has(p_id)` (3a22b55b).** When a guest's link goes, ENet forgets the peer and the seat is cleared.
+CoopWorld then frees the RemoteHero, but its `_process` still ran for the rest of that frame. There `_lead` asked
+`Net.one_way` about the gone peer, and `get_peer` threw (twice in j18). The fix:
+- `Net.linked(peer)`: this PC, a client still connected, or the host. `one_way`, `_route_of` and `kick` ask it before
+  `get_peer` or `rpc_id`. `send` and `_state_down` already went only to connected peers.
+- CoopWorld calls `RemoteHero.unlink()` as the seat goes, so nothing of it runs in that last frame.
+- `JOURNAL_LOG_ALLOWED` is empty again.
+
+**Test fixes on the way.**
+- j19: a Parse Error (`ran` declared twice).
+- j21: the pause case's lambda held the freed screen.
+- j22: `codex_copies` was missing from a report taken on the title.
+- j23: the floor's mobs killed the host during the 23 s wait for a killed guest's seat. His own death then dropped his
+  pages, which is correct, so he now has iframes after his revive.
+- j24: coop_play's host logged 2 `Lambda capture at index 0 was freed` lines, as j8 did on 5b41bdfa. Both came from
+  the test's own `_until` lambdas holding the reached-for pickup and the vote card as they were freed (backtrace
+  `_until`, run_tests.gd). e9b1b521 waits on them by instance id; j28 reruns coop_play on it. coop_play has no
+  ERROR-line check of its own; these counts are taken from its logs.
+
+## Runs (Godot 4.7.2, headless, through c4guard; 0 SCRIPT ERROR / Parse Error in every log unless the row says so)
 
 | Run | Commit | Result | Logs |
 |---|---|---|---|
+| j25 journal_queue (solo) | 60b351c7 | 75 / 0, 0 ERROR lines | logs/j25_journal_queue_75-0.log |
+| j26 coop_journal | 60b351c7 | 65 / 0, 0 ERROR lines on both PCs; Bob's link drops, his seat goes 0.6 s later | logs/j26_coop_journal_65-0_host.log, logs/j26_coop_journal_bob.log, logs/j26_c_bob_last_report.json |
+| j27 coop_journal --journal-drop=kill | 60b351c7 | 62 / 0, 0 ERROR lines on both PCs; Bob's game killed, his seat goes 18.2 s later | logs/j27_coop_journal_kill_62-0_host.log, logs/j27_coop_journal_kill_bob.log |
+| j28 coop_play (3 PCs) | e9b1b521 | pending (queued for the heavy slot; added when it is in) | - |
+| j24 coop_play (3 PCs) | 60b351c7 | 84 / 0; Bob 0 and Cid 0 ERROR lines, the host 2: the coop_play test's own lambdas (see the notes) | logs/j24_coop_play_84-0_host.log, logs/j24_coop_play_bob.log, logs/j24_coop_play_cid.log |
+| *Failed on the way, each fixed (see "Test fixes on the way"):* | | | |
+| j23 coop_journal --journal-drop=kill | 3a22b55b | 53 / 1, 1 SCRIPT ERROR (the host killed by mobs while waiting) | logs/j23_coop_journal_kill_53-1_host.log |
+| j22 coop_journal | 3a22b55b | 64 / 1, 0 ERROR lines on both PCs (a report field missing on the title) | logs/j22_coop_journal_64-1_host.log, logs/j22_coop_journal_bob.log |
+| j21 journal_queue | 3a22b55b | 74 / 1 (2 lambda lines from the new pause case) | logs/j21_journal_queue_74-1.log |
+| j19 journal_queue | 3f51148e | Parse Error (`ran` declared twice), no tests ran | - |
+| j18 coop_journal | 0bcc6df5 | 43 / 2: 721 SCRIPT ERRORs from a test typo (`titles.page_1_4`), and ENet's `peers.has` line twice (fixed in 3a22b55b) | logs/j18_coop_journal_43-2_host.log, logs/j18_coop_journal_bob.log |
+| *Before the final check:* | | | |
 | j13 journal_queue (solo) | 4687e52c | 69 ok / 0 fail, 0 ERROR lines | logs/j13_journal_queue_69-0.log |
 | j14 coop_journal | 4687e52c | 38 / 0, 0 ERROR lines on both PCs | logs/j14_coop_journal_38-0_host.log, logs/j14_coop_journal_bob.log |
 | j15 coop_bosses | 4687e52c | 48 / 0 (876 engine polygon lines, see the notes) | logs/j15_coop_bosses_48-0_host.log, logs/j15_coop_bosses_bob.log |
@@ -139,9 +205,11 @@ Notes on the logs:
   - wk_oath t4_test
 
   sanity_b has no rule on ERROR lines; only the two journal tests fail on them.
-- **Test-only commits.** 564e5bde, d514031b, 4687e52c and 0bcc6df5 change tests/run_tests.gd only. 6ee716f3 is the
-  last change to the game's scripts, so j13 to j17 all test the same game code. j18 adds the guest-drop case.
-- **ERROR lines.** journal_queue and coop_journal fail on any engine `ERROR:` line, and none is on the allowed list.
+- **Test-only commits.** 564e5bde, d514031b, 4687e52c, 0bcc6df5, 226220a8, 60b351c7 and e9b1b521 change
+  tests/run_tests.gd only (99238f9e: net_probe.gd's report only). The game's scripts changed in 6ee716f3 (j13 to j18
+  test that code), 3f51148e (the pause guard) and 3a22b55b (the ENet fix): j24 to j28 test the head's.
+- **ERROR lines.** journal_queue and coop_journal fail on any engine `ERROR:` line, and none is on the allowed list
+  (3f51148e allowed ENet's `peers.has` line for one commit; 3a22b55b fixed it and emptied the list again).
   The one it would have needed, j3's `Couldn't open directory ... xdg_c_bob/godot`, came from the test's own cleanup;
   395ff573 fixes the test instead.
 - **Engine error in coop_bosses.** The host's coop_bosses logs repeat an engine `ERROR: Invalid polygon data,

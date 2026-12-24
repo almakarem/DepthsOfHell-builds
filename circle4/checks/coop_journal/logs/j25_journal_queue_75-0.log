@@ -1,0 +1,88 @@
+=== run_job j25_journal_queue try 1 Thu Dec 24 14:27:28 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=journal_queue']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+journal_queue
+  ok   solo: the hero on a torn page opens it over the paused game
+  ok   it is noted in the Codex's Journal, nothing waits behind it
+  ok   it can be closed once it has opened
+  ok   closed: the game runs again, the page is copied into the Codex
+  ok   two pages at once: the first opens over the paused game, the second waits
+  ok   past its 0.6 s opening the first is still up, its screen whole
+  ok   closed (copied into the Codex): the second opens, the game paused again
+  ok   (it opens)
+  ok   closed too: both copied into the Codex, in order, and the game runs again
+  ok   a loading screen takes a page's place as it opens: the page's close runs, the loading screen stays, the next page waits (["a"])
+  ok   once that screen goes, the next page opens
+  ok   (it opens)
+  ok   and closes in its turn (["a", "b"])
+  ok   a page's screen closed while it opens: its close still runs (["a", "b", "c"])
+  ok   (it opens)
+  ok   a page whose screen went to another after it opened: the next page runs its close, then opens at once (["a", "b", "c", "d"])
+  ok   (it opens)
+  ok   and closes in its turn (["a", "b", "c", "d", "e"])
+  ok   (it opens)
+  ok   a close that hangs: the page behind it waits on it a while (4.0 s)
+WARNING: Screens: a journal page's close has run 5 s with nothing of it up and not ended; its effects are applied and the next page stops waiting for it
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _journal_watch (res://scripts/ui/screens.gd:959)
+  ok   after 5 s with nothing of it up the close is cut off: the next page opens (at 5.0 s)
+  ok   the cut-off page's effects were applied (["h"])
+  ok   with one warning
+  ok   the cut-off close ends at last: nothing changes, page I stays up, its effects ran once (["h", "h ends"], ["h"])
+  ok   (it opens)
+  ok   and closes in its turn (["h", "h ends", "i"])
+  ok   a page up, another waiting
+  ok   a new floor: the queue clears, no close of theirs runs, nor their effects
+  ok   the next floor's page opens at once
+  ok   (it opens)
+  ok   and closes; the dropped pages' closes never ran ([])
+  ok   a page up over the paused game
+  ok   dropped (its effects run): the game runs again; its close never ran (["effects"])
+  ok   its screen goes, nothing left to take the clicks; the mouse as it was
+  ok   a page up over the paused game
+  ok   dropped (with the floor): the game runs again; its close never ran ([])
+  ok   its screen goes, nothing left to take the clicks; the mouse as it was
+  ok   Journal I opens over the paused game
+  ok   (it opens)
+  ok   closed: the hero's lines after it play, the game still paused
+  ok   after them the portal opens and the game runs again
+  ok   (its effects ran once)
+  (measured: a torn page's close 4.3 ms; Journal I's after its lines 0.9 ms; JOURNAL_CLOSE_MAX 5 s)
+  ok   every real close ends at once past its lines, far inside the safety timeout
+  ok   read, then died: Behemoth waits on his floor
+  ok   read, then died: Behemoth falls and drops Journal I
+  ok   read, then died: Journal I opens as he takes it
+  ok   read, then died: read, its lines heard, the portal opens
+  ok   read, then died: the hero is dead
+  ok   read, then died: the portal open on his floor, Journal I read; effects once each (1)
+  ok   read, then died: he rises in the Summoning Hall
+  ok   read, then died: still once each; nothing of the pages left
+  ok   read, then died: back down to 1-6 by the circle
+  (read, then died, back on 1-6: { "Behemoth waits": true, "portal": false, "Journal I read": true, "beaten": true, "Journal I lying there": 0, "objective": "Something huge is cooking ahead." })
+  ok   died with Journal I waiting behind a torn page: Behemoth waits on his floor
+  ok   died with Journal I waiting behind a torn page: Behemoth falls and drops Journal I
+  ok   died with Journal I waiting behind a torn page: the portal not open yet
+  ok   died with Journal I waiting behind a torn page: the hero is dead
+  ok   died with Journal I waiting behind a torn page: the portal open on his floor, Journal I read and the page copied; effects once each (2)
+  ok   died with Journal I waiting behind a torn page: he rises in the Summoning Hall
+  ok   died with Journal I waiting behind a torn page: still once each; nothing of the pages left
+  ok   died with Journal I waiting behind a torn page: back down to 1-6 by the circle
+  (died with Journal I waiting behind a torn page, back on 1-6: { "Behemoth waits": true, "portal": false, "Journal I read": true, "beaten": true, "Journal I lying there": 0, "objective": "Something huge is cooking ahead." })
+  ok   died with Journal I up: Behemoth waits on his floor
+  ok   died with Journal I up: Behemoth falls and drops Journal I
+  ok   died with Journal I up: the portal not open yet
+  ok   died with Journal I up: the hero is dead
+  ok   died with Journal I up: the portal open on his floor, Journal I read; effects once each (1)
+  ok   died with Journal I up: he rises in the Summoning Hall
+  ok   died with Journal I up: still once each; nothing of the pages left
+  ok   died with Journal I up: back down to 1-6 by the circle
+  (died with Journal I up, back on 1-6: { "Behemoth waits": true, "portal": false, "Journal I read": true, "beaten": true, "Journal I lying there": 0, "objective": "Something huge is cooking ahead." })
+  ok   dying under the page leaves the rebuilt floor as a plain read-then-die does
+  ok   a page there opens at once
+  ok   (it opens)
+  ok   and closes
+  ok   no ERROR line of any kind in the log on the way (none)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
