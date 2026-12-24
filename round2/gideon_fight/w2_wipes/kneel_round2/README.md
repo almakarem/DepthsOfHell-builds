@@ -53,8 +53,8 @@
 
 ## Files
 
-- `kneel_close_ba.mp4` (in the next publish; the encode waits for the CPU slot): close, before | after, f90 to the end (the enter, the hold, the rise).
-- `kneel_game_ba.mp4` (in the next publish): game camera, before | after, f90 to the end.
+- `kneel_close_ba.mp4`: close, before | after, f90 to the end (the enter, the hold, the rise).
+- `kneel_game_ba.mp4`: game camera, before | after, f90 to the end.
 - `kneel_enter_close.png`: the enter, close, f150-198. Rows alternate before (k8) and after (k9e).
 - `kneel_enter_game.png`: the enter, game camera, f150-192.
 - `after_rise.png`: after the rise, game camera, f458-484.
