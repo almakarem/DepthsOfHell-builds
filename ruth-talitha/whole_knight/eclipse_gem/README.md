@@ -43,13 +43,22 @@ The cast was run in Godot on his real body: Player.dress, the weapon from the ga
   - r7: holding only the arms' aim through the crossfade let the hand's own rotation follow the idle under it, so the blade tipped about 25 degrees above level on the way.
 
   Now the whole arm (upper arm, forearm and hand), as drawn on the clip's last frame, holds for 0.18 s while the idle crossfades in under it. Then each bone turns straight to the idle's pose over 0.18 s, so the weapon goes the short way from its angle at the end of the fling to the idle's. A cast cut short eases out the same way, in 0.15 s. Two tests guard it. The hands may not go more than 2.5 cm past the idle's own carry on the way. The weapon hand's turn must stay within 8 degrees of that short way.
+- **The greatsword's hold and sink (round 3, after review of r8):** on the greatsword alone, the blade kept turning in his hand through the hold and then swung round behind his legs as the arms sank. The greatsword is the one setup with a two-handed grip, where his left hand takes the hilt. The game turned that grip back on the moment the cast released him, mid-clip, and its reach twisted the holding hand. Now the grip stays off while the fling has his arms and comes back once it has let go. His left hand then reaches up and takes the hilt over about 0.2 s, smoothly. The greatsword now holds still through the hold, like the other two, and the blade stays in front of him through the sink and into the idle. The sword-and-shield and Oath frames are pixel for pixel the same as before.
 - **The windup before it** is the stock gem windup, which every gem plays. It holds the greatsword upright just in front of his face, and the round shield in front of his face with the blade behind it. Both are close, with no clipping.
 
 ## Balance
 Against the other boss skill gems: Forced Ascension costs 26 mana on a 14 s cooldown and hits a 4.5 m ring for 180%. Great Seal costs 20 mana on a 10 s cooldown, for 160% and Condemned. Eclipse costs about the same (24 mana) but has a longer cooldown (18 s), and it is a support skill. It deals much less damage: over its 6 s an enemy spends about 3 s in each half. That is about 90% weapon damage drunk, 45% of it healed back, 3 s slowed, and 3 s at -25% damage dealt and +20% damage taken. Its reach is Ascension's (4.5 m). Its 6% lifesteal is Gluttony's. In the Pit it is the answer to the Twilight for 6 s of each 18. It is strong there by design, since it is that fight's own gem.
 
-## Tests (tests/eclipse_gem_tests.gd: wk_gem_drop, wk_gem_cast, wk_gem_pit, wk_gem_aura, wk_gem_end)
-Round 3, `--only=wk_gem_,boss_gems` (all five Eclipse groups and every boss gem's own tests; story-systems 2b0e1cd2 is merged in), on the branch head 22ac2c0c: 188 ok, 0 FAIL, ALL TESTS PASSED. Round 3's new checks in wk_gem_cast are listed below. Every capture in this pack comes from that same commit (take r8).
+## Tests (tests/eclipse_gem_tests.gd: wk_gem_drop, wk_gem_cast, wk_gem_fling, wk_gem_pit, wk_gem_aura, wk_gem_end)
+Round 3, `--only=wk_gem_,boss_gems,swing_poses,held_stow,player_attacks` (all six Eclipse groups, every boss gem's own tests, and the hero's weapon-pose, stow and attack tests, since the fix touches the shared swing pose; story-systems 2b0e1cd2 is merged in), on the branch head ec1c9526: 247 ok, 0 FAIL, ALL TESTS PASSED. Every capture in this pack comes from that same commit (take r9).
+
+New in wk_gem_fling, on each of the three gate setups:
+- The two-handed grip stays off while the fling has his arms: 0.07 at most on the greatsword (the first frame after the let-go, as the grip starts back), 0 on the others.
+- The weapon hand holds still through the hold, over 8-9 frames: it turns 3.7-4.2 degrees (the limit is 5), and a blade's tip moves 4 cm (the limit is 10). This is the same on all three.
+- On the greatsword, after the let-go his left hand takes the hilt again. The grip returns to 1.00. The left arm's biggest step in a frame is 1.6 cm, and its biggest change of step is 0.7 cm (the limit is 4 cm; a pop or snap would be tens).
+- A blade's tip stays in front of his hip plane from the fling through the let-go into the idle: at least 0.76 m in front on the greatsword and 0.68 m on the sword.
+
+Round 3's earlier checks in wk_gem_cast:
 - EclipsePose sits right after the hero's PoseLayer.
 - On the drawn body, the arms are flung out and down: 38 degrees under level, with the elbows bent 27 degrees.
 - The hold lasts 0.17 s, and then the arms sink toward the idle.
