@@ -1,25 +1,45 @@
 # Gideon fight: W3 drops (Dawnbreaker + Sun Sigil)
 
-Branch `gideon-fight-drops` @ **1da006b8** (DepthsOfHell): the four fixes of the coordinator's full-size check (1da006b8), below; the Sun Sigil's own stone (0f4f486e) and its drop's warmed landing rings (ed8d19b8); on the fix round (c6d23c26), on e96c4cce and the drop glory fix cf500d09. Each take has a short mp4 and gif, four full-size frames, and full-size `_keyNN` frames at the moments that matter. Captures: floor 12, seed 52, game camera (38°, zoom 8) plus close takes. Frames are full size. Clips are 30 fps (every 2nd frame at 60).
+Branch `gideon-fight-drops` @ **40307d01** (DepthsOfHell): the Fable check's fixes (40307d01), below; the four fixes of the coordinator's full-size check (1da006b8); the Sun Sigil's own stone (0f4f486e) and its drop's warmed landing rings (ed8d19b8); on the fix round (c6d23c26), on e96c4cce and the drop glory fix cf500d09. Each take has a short mp4 and gif, four full-size frames, and full-size `_keyNN` frames at the moments that matter. Captures: floor 12, seed 52, game camera (38°, zoom 8) plus close takes. Frames are full size. Clips are 30 fps (every 2nd frame at 60).
 
 ## What is here
 | take | what |
 |---|---|
-| `arc_game/` | Dawn Arc at the game camera, zoom 8. The charge: the blade gathers light (gold motes clinging along it, a gleam running hilt to point), one-handed. The cut (its gold ribbon only: no grey reach band), the crescent along the floor. The near foe is struck by the cut, the far ones by the crescent. |
+| `arc_game/` | Dawn Arc at the game camera, zoom 8. The charge: the blade gathers light (gold motes clinging along it, a gleam running hilt to point), one-handed. The cut: a gold ribbon trails the blade while it sweeps, only ahead of him, and is gone by the blow (no grey reach band). Then the crescent along the floor. The near foe is struck by the cut, the far ones by the crescent. |
 | `arc_close/` | The same at zoom 4.5: the blade's light up close, the hand-keyed one-handed cut (`Cast_Dawn_Arc_Loop` / `Cast_Dawn_Arc_Release`). |
-| `arc_side/` | **The crescent's proof:** a low, close side view (pitch -14°, ortho 4.5). The crescent is a 3D mesh skimming the floor (a wash 0.03 m over it and an upright lip along its arc), not a card facing the camera. (The bottom of the frame, past the floor's edge, is cropped off.) |
+| `arc_side/` | The ribbon from the side (f29-32), and **the crescent's proof:** a low, close side view (pitch -14°, ortho 4.5). The crescent is a 3D mesh skimming the floor (a wash 0.03 m over it and an upright lip along its arc), not a card facing the camera. (The bottom of the frame, past the floor's edge, is cropped off.) |
 | `sigil_game/` | Sun Sigil at the game camera. Raised from the weapon's button: gold ray blades burst out of the chest, then stand round him as a slowly turning wheel for the 1.2 s window and fold away at its end. Two blows are parried: a gold flare at each blow's contact point, the striker stunned (the stock pale stun tint). Then the riposte, a sure crit. The foes stand at the blade's reach. The gem sits on the hero's own greatsword here: it fits any weapon. |
 | `sigil_close/` | The same at zoom 4.2: the ray blades are 3D and depth-tested (his body hides those behind him), no glow or tint on the body. |
 | `drop_floor/` | `GideonDrops.drop(main, at)` at the game camera (zoom 8): Dawnbreaker (now x1.5, 1.35 m) and the Sun Sigil on the floor with their gold columns, which fade out below their tops and leave no pool. The gold shockwave of each is centred on its landed pickup (no third ring). |
 | `drop_close/` | The same at zoom 4: the sword lying flat in its legendary ring, the gold concentric with it (the gold sun stone is at the right edge; `drop_floor` shows both). |
-| `bag/` | Both in the bag (whole screen), then Dawnbreaker's tooltip (`bag_key06`), then the Sun Sigil's (`bag_key14`), then the Sigil set in the worn Dawnbreaker's first socket (`bag_key20`: its stone in the sword's socket on the doll and on the RMB Weapon button; its tooltip moved over the bag so the doll shows). Dawnbreaker is the tall orange-framed item at the bag's right edge, at the hero's item level (`GideonDrops.item_level`, as the real drop). **The Sun Sigil's icon is the gold 12-point sun stone** (its own, `gem_sun_sigil.png`) with the sun glyph in its corner, bag row 3, column 2 (about x 793-835, y 222-262 in the 1280x720 frame). Clip at 3 fps. |
-| `socket_game/` | The Sun Sigil's stone in Dawnbreaker's socket at the game camera (zoom 8): in the hero's hand (the gold sun at the guard), on a Dawnbreaker lying on the floor, and a loose Sigil turning on the floor beside it. |
+| `bag/` | Both in the bag (whole screen), then Dawnbreaker's tooltip (`bag_key06`: Sockets 3 of 3 max, three empty), then the Sun Sigil's (`bag_key14`), then the Sigil set in the worn Dawnbreaker's first socket (`bag_key20`: its stone in the sword's socket on the doll and on the RMB Weapon button; its tooltip moved over the bag so the doll shows). Dawnbreaker is the tall orange-framed item at the bag's right edge, at the hero's item level (`GideonDrops.item_level`, as the real drop). **The Sun Sigil's icon is the gold 12-point sun stone** (its own, `gem_sun_sigil.png`) with the sun glyph in its corner, bag row 3, column 2 (about x 793-835, y 222-262 in the 1280x720 frame). Clip at 3 fps. |
+| `socket_game/` | The Sun Sigil's stone in Dawnbreaker's socket at the game camera (zoom 8): in the hero's hand (the gold sun at the guard), on a Dawnbreaker lying on the floor socket face up (the stone shows at its guard), and a loose Sigil turning on the floor beside it. |
 | `socket_close/` | The same at zoom 3.5. |
 | `stone/` | The stone itself: its icon (`gem_sun_sigil.png`), the stock holy stone it replaces for this gem (`gem_holy.png`), and 720p crops of it on the floor and in the hand. |
 | `blender/` | The Blender strips of the three hero clips (front-right, front-left at 38°), the clips the game plays. |
 
+## The Fable check's fixes (40307d01)
+The Fable check came back FIX; the coordinator confirmed items 1-3 at full size. Re-taken here on 40307d01's code: `arc_game`, `arc_close`, `arc_side`, `drop_floor`, `drop_close`, `socket_close`, `socket_game` and `bag`. `sigil_game` and `sigil_close` are unchanged.
+1. **The Dawn Arc ribbon was detached.** The blade swept with no ribbon, then a still gold wedge appeared at the blow where the blade had been (low over his boots at z8; at shoulder height through his torso in `arc_side`).
+   - Cause: the old ribbon (Gideon's GideonTrail) was lit only at the blow, from the blade's path in the 0.3 s before it, and held after the blow.
+   - Fix: Dawn Arc has its own ribbon, `DawnArc.Ribbon` (GideonTrail and Gideon's fight are untouched). Every frame it samples the blade's outer half (mid-blade to 0.18 m past the point) and draws the last 0.16 s of it as a band. The band is amber to a gold core, soft at both edges and at both ends: it starts at the blade and thins away behind it.
+     - It is lit only where the point moves fast against the hero, so the held blade and his lunge draw nothing.
+     - It is lit only ahead of him along the cut's aim (from 0.35 m, full by 0.75 m) and never within 0.45-0.75 m of his axis. Where the blade sweeps low past his feet or behind him it draws nothing, so it never lies over his legs or body.
+     - It fades out over the 0.07 s before the blow and is gone at the blow. Then the crescent takes over.
+     - It is depth-tested and mixed, with no Light3D, never white.
+   - Tested: it lights on 30 frames from 0.31 s to 0.51 s, and the blow comes at 0.52 s. Its band is never nearer than 1.54 m to his axis and always at least 0.43 m ahead of him.
+   - In the takes: `arc_game` and `arc_close` f28-32 show it trailing the blade ahead of him, gone at f33, before the hit at f34 (`arc_game_key30`, `arc_close_key30`). In `arc_side` (f29-32, `arc_side_key30`/`key31`) it passes in front of his chest, as the blade itself does from that camera. It is depth-tested and 1.5 m or more from his axis, so it never goes through him: where it passes behind him, his body hides it.
+2. **The drop columns had hard straight card sides.** `sun_column` now fades its light to nothing toward both sides, as it does at the top: full in the middle 30%, nothing from 45% out, short of both edges. Tested.
+3. **The socketed Sun Sigil barely showed on the lying Dawnbreaker.**
+   - Cause: all three of its sockets are on its painted face. On the floor the thinnest side lies up, either way round, and that face lay down, so only a sliver of the stone showed under the guard.
+   - Fix: a model entry's `"floor"` may now say `"sockets_up": true`. A lying weapon is turned over when its first socket would face the floor. Dawnbreaker's entry says so. The stone now shows at the guard (`socket_close_key16`, `socket_game`).
+   - Tested: the socketed stone faces 0.96 up.
+- **(a) The warm light on the hero and the floor at the riposte (`sigil_game` f20-23) is not ours.** It is the stock crit light: `scripts/combat/combat.gd:193`, `if crit: Effects.light_flash(world, enemy.global_position, Color(1, 0.85, 0.5), 1.6, 4.0, 0.15)`, a 0.15 s warm OmniLight with a 4 m range at the struck foe, on every crit in the game. The riposte's own look (`BossGemFx.riposte`: sparks, a painted streak, the RIPOSTE text, hitstop) adds no light, and the Sun Sigil's chest flash has none either. It is on AMSA's list below.
+- **(b) The bag and the doll now agree on sockets.** `bag_key06` said "Sockets (2 of 3 max)" while the doll showed 3: the drop rolled a legendary's 2 or 3 sockets, and the capture forced 3 on the held one. `GideonDrops.dawnbreaker` now always makes its three (`GideonDrops.SOCKETS`: the guard's sun boss, the collar and the pommel, as its model has), empty, and the capture no longer forces a count.
+   - Tested: every roll of 12 drops gives 3 of 3, empty.
+
 ## Four fixes (1da006b8)
-The coordinator checked the drop, socket and bag takes at full size. Re-taken here: `drop_floor`, `drop_close`, `socket_close` and `bag` (on 1da006b8's code). The other takes are unchanged.
+The coordinator checked the drop, socket and bag takes at full size. Those takes were re-taken then; all of them are re-taken again above on 40307d01.
 1. **Dawnbreaker's floor model was half its in-hand size** (a thin needle at z8 that read as a dagger).
    - Cause: every weapon on the floor is fitted to 0.9 m long (`ItemLooks.place_on_floor`, FLOOR_SIZE). A stock greatsword's pickup is 0.90 m too, while in the hand Dawnbreaker is 1.95 m.
    - Fix: a model entry may now carry `"floor": {"scale": s}`, applied after that fit (`ItemLooks.floor_model`; pickup.gd is untouched). Dawnbreaker's is x1.5, as in the hand: **1.35 m**, half again a stock greatsword's pickup.
@@ -38,7 +58,7 @@ The coordinator checked the drop, socket and bag takes at full size. Re-taken he
 
 ## Fix round (85625da3 .. c6d23c26)
 
-**Which code each take ran on.** `drop_floor`, `drop_close`, `socket_close` and `bag` ran on 1da006b8's code (the four fixes). `socket_game` ran on 0f4f486e's code (the stone): its lying Dawnbreaker is the old floor size. `arc_game`, `arc_close`, `sigil_game` and `sigil_close` ran on c6d23c26's code (the stone changes nothing they show). `arc_side` ran on 266f8ef9 (12-23 midday): c6d23c26 changed only the charge motes' settings and the sigil foes' spot, so in `arc_side` the charge still shows the earlier, fainter motes; it is there to prove the crescent.
+**Which code each take ran on.** `arc_game`, `arc_close`, `arc_side`, `drop_floor`, `drop_close`, `socket_close`, `socket_game` and `bag` ran on 40307d01's code (the Fable check's fixes). `sigil_game` and `sigil_close` ran on c6d23c26's code; nothing since changes what they show.
 
 - **Dawn Arc charge:**
   - 40 gold motes, larger, along the whole blade, growing as the charge fills.
@@ -61,6 +81,9 @@ The coordinator checked the drop, socket and bag takes at full size. Re-taken he
 - White cubes off struck skeletons: the stock bone hit debris, scripts/combat/hit_fx.gd:65 `chips(parent, pos, dir, BONE, roundi(9 * k), 0.15)` (HitFx.impact, "bone"). The BoxMesh chips are in chips(), hit_fx.gd:96-100. Every weapon, every skeleton hit.
 - The stock grey reach band on other heavies (Effects.slash_arc: the cone heavies, the circle heavies' 359-degree band, and the 60-degree band in player.gd).
 - The stock white-gold hit ring and puff; the curse and level rings.
+- The stock crit light (`scripts/combat/combat.gd:193`): a warm OmniLight at every crit's foe that lights the hero and the floor for 0.15 s (seen at the Sun Sigil's riposte, `sigil_game` f20-23).
+- The stock legendary pickup beam (`Pickup._add_beam`, pickup.gd): a flat, narrow 6.5 m column over every legendary on the floor.
+- Every weapon on the floor is fitted to 0.9 m long (`ItemLooks.place_on_floor`: weapons get kind "armor", so FLOOR_SIZE applies, and WEAPON_FLOOR_SCALE 0.8 is never used). Dawnbreaker opts out with its own floor scale; other greatswords still lie at 0.9 m.
 - **The other boss gems' stones (an optional follow-up for AMSA; unchanged here).** All 11 other boss gems use their element's stock stone, so 8 of them are the same pale holy stone the Sun Sigil had: luvarts_tether, verriers_edict, non_serviam, great_seal, false_halo, vessels_vigil, forced_ascension, eclipse (holy); butchers_fork, horn_rush (physical); behemoths_gluttony (fire). Each could get its own stone the same way (a gems.json `look`, a model, an icon), one at a time.
 
 ## The Sun Sigil's own stone (0f4f486e)
