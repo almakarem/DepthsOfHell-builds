@@ -1,0 +1,38 @@
+clip               a | upper(fleg)  fore         paw          toes         | OVER FAST SPIKE | verdict
+cerberus_air       l |   1.5 @f1      0.8 @f1      0.8 @f1      0.8 @f1    |    0    0     0 | PASS
+cerberus_air       r |   1.6 @f23     0.8 @f23     0.8 @f23     0.8 @f23   |    0    0     0 | PASS
+cerberus_brace     l |   0.7 @f13     0.8 @f13     0.8 @f13     0.7 @f60   |    0    0     0 | PASS
+cerberus_brace     r |   0.7 @f43     0.8 @f43     0.8 @f43     0.6 @f1    |    0    0     0 | PASS
+cerberus_breath    l |   7.9 @f19     6.3 @f31     7.3 @f19     5.7 @f20   |    0    0     0 | PASS
+cerberus_breath    r |   2.7 @f28     2.3 @f37     2.3 @f37     3.1 @f38   |    0    0     0 | PASS
+cerberus_death     l |   9.6 @f64     9.6 @f64     9.6 @f64     9.6 @f64   |    0    0     0 | PASS
+cerberus_death     r |  71.4 @f51   143.5 @f51   146.7 @f51   148.3 @f51   |    2    2     0 | FAIL  frames f50 f51
+cerberus_hit       l |  12.9 @f3     16.0 @f15    10.5 @f14    19.3 @f17   |    0    0     0 | PASS
+cerberus_hit       r |   5.9 @f2      9.8 @f2     10.9 @f9      8.6 @f2    |    0    0     0 | PASS
+cerberus_howl      l |   2.3 @f47     4.1 @f45     4.1 @f45     2.1 @f45   |    0    0     0 | PASS
+cerberus_howl      r |   2.2 @f47     4.1 @f45     4.1 @f45     2.2 @f45   |    0    0     0 | PASS
+cerberus_idle      l |   0.2 @f180    0.1 @f39     0.1 @f36     0.3 @f180  |    0    0     0 | PASS
+cerberus_idle      r |   0.2 @f180    0.2 @f1      0.2 @f1      0.3 @f180  |    0    0     0 | PASS
+cerberus_land      l |   4.1 @f1     28.7 @f3     32.8 @f3     50.0 @f2    |    1    2     0 | FAIL  frames f2 f3
+cerberus_land      r |   4.2 @f1     28.7 @f3     32.9 @f3     50.0 @f2    |    1    2     0 | FAIL  frames f2 f3
+cerberus_lap       l |  21.5 @f7     50.5 @f24    33.5 @f24    33.5 @f24   |    1    1     1 | FAIL  frames f7* f24
+cerberus_lap       r |  16.2 @f9     37.5 @f25    53.2 @f25    53.2 @f25   |    1    1     0 | FAIL  frames f25
+cerberus_leap      l |  20.2 @f23    13.0 @f28    14.9 @f28    34.9 @f29   |    0    1     0 | FAIL  frames f29
+cerberus_leap      r |  20.3 @f23    13.0 @f28    14.9 @f28    34.8 @f29   |    0    1     0 | FAIL  frames f29
+cerberus_maul      l |  27.1 @f14    51.2 @f13    27.4 @f14    22.0 @f14   |    2    2     0 | FAIL  frames f13 f14
+cerberus_maul      r |   7.4 @f29    12.0 @f29    12.0 @f29     9.2 @f29   |    0    0     0 | PASS
+cerberus_pounce    l |  21.0 @f44    29.3 @f65    33.5 @f65    50.6 @f64   |    1    2     1 | FAIL  frames f45* f64 f65
+cerberus_pounce    r |  20.9 @f44    29.3 @f65    33.5 @f65    50.6 @f64   |    1    2     1 | FAIL  frames f45* f64 f65
+cerberus_roar      l |   9.8 @f69     9.3 @f69    11.2 @f61     7.0 @f62   |    0    0     0 | PASS
+cerberus_roar      r |  11.5 @f27     9.0 @f27    11.4 @f26     8.9 @f26   |    0    0     0 | PASS
+cerberus_run       l |  24.2 @f9     32.4 @f34    76.9 @f34    76.9 @f34   |    2    2     1 | FAIL  frames f34* f36
+cerberus_run       r |  14.6 @f12    25.2 @f36    65.7 @f5     65.7 @f5    |    2    3     0 | FAIL  frames f5 f11 f36
+cerberus_rush      l |  27.6 @f9     57.9 @f36    91.9 @f36    91.9 @f36   |    2    3     2 | FAIL  frames f9* f36* f38
+cerberus_rush      r |  13.4 @f12    34.0 @f38    61.4 @f5     61.4 @f5    |    2    3     0 | FAIL  frames f5 f11 f38
+cerberus_snap      l |   6.8 @f14     7.7 @f14     9.0 @f4      6.9 @f4    |    0    0     0 | PASS
+cerberus_snap      r |   5.2 @f19     4.6 @f20     4.6 @f20     2.5 @f21   |    0    0     0 | PASS
+cerberus_three     l |   6.6 @f6      6.2 @f15    10.2 @f6      8.0 @f6    |    0    0     0 | PASS
+cerberus_three     r |   1.9 @f17     2.1 @f7      2.1 @f7      1.3 @f7    |    0    0     0 | PASS
+cerberus_walk      l |   6.4 @f80     5.2 @f5      4.9 @f11     3.6 @f17   |    0    0     0 | PASS
+cerberus_walk      r |   6.6 @f37     4.6 @f46     3.7 @f59     2.9 @f38   |    0    0     0 | PASS
+WORLD FAIL (limits: 45/frame, 30 outside strike windows, spike > 20 reversing in 1-3 frames; toes gated)

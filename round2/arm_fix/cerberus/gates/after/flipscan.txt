@@ -1,0 +1,41 @@
+== cerberus  ref front  sides ['l', 'r']  held {}
+cerberus_air                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.6@f12  fore   0.8@f12  hand   0.8@f12  pole   1.0@f12  az   0.1@f12 
+cerberus_air                   r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.6@f23  fore   0.8@f23  hand   0.8@f23  pole   1.0@f23  az   0.1@f23 
+cerberus_brace                 l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.7@f13  fore   0.8@f13  hand   0.8@f13  pole   0.8@f13  az   0.0@f31 
+cerberus_brace                 r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.7@f43  fore   0.8@f43  hand   0.8@f43  pole   0.8@f43  az   0.0@f60 
+cerberus_breath                l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.9@f19  fore   6.3@f31  hand   7.3@f19  pole   2.9@f89  az   2.1@f19 
+cerberus_breath                r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.7@f28  fore   2.3@f37  hand   2.4@f37  pole   1.4@f38  az   0.5@f26 
+cerberus_death                 l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.6@f64  fore   9.6@f64  hand   9.6@f64  pole   9.6@f64  az   0.5@f37 
+cerberus_death                 r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.0@f41  fore  13.4@f42  hand  11.9@f42  pole  12.1@f42  az   0.6@f11 
+cerberus_hit                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  12.9@f3   fore  16.0@f15  hand  10.5@f14  pole  15.3@f15  az   0.9@f15 
+cerberus_hit                   r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.9@f2   fore   9.8@f2   hand   9.7@f23  pole   6.6@f2   az   0.6@f1  
+cerberus_howl                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.3@f47  fore   4.1@f45  hand   4.1@f45  pole   2.1@f45  az   0.8@f47 
+cerberus_howl                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   2.3@f47  fore   4.1@f45  hand   4.1@f45  pole   2.1@f45  az   0.8@f47 
+cerberus_idle                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.2@f180 fore   0.2@f38  hand   0.2@f38  pole   0.1@f40  az   0.0@f180
+cerberus_idle                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   0.2@f180 fore   0.2@f1   hand   0.2@f1   pole   0.1@f131 az   0.0@f1  
+cerberus_land                  l empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper   4.2@f1   fore  28.7@f3   hand  32.8@f3   pole  20.7@f3   az   1.5@f3  
+      f3-3 (1 flagged, 0>45)  jump f3 t0.050 hand   32.8  SNAP    rev None  spike 3.4 path 33 net 33 out flex 91 | upper 1@3 fore 29@3 hand 33@3 pole 21@3 az 2@3
+cerberus_land                  r empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper   4.2@f1   fore  28.7@f3   hand  32.9@f3   pole  20.7@f3   az   1.5@f3  
+      f3-3 (1 flagged, 0>45)  jump f3 t0.050 hand   32.9  SNAP    rev None  spike 3.4 path 33 net 33 out flex 91 | upper 1@3 fore 29@3 hand 33@3 pole 21@3 az 2@3
+cerberus_lap                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.6@f9   fore  27.7@f23  hand  18.3@f8   pole  20.8@f23  az   1.9@f21 
+cerberus_lap                   r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  16.2@f9   fore  21.7@f1   hand  19.3@f9   pole  18.9@f1   az   3.3@f15 
+cerberus_leap                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  20.2@f23  fore  13.0@f28  hand  14.9@f28  pole   6.5@f26  az   2.4@f28 
+cerberus_leap                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  20.3@f23  fore  13.0@f28  hand  14.9@f28  pole   6.4@f26  az   2.4@f28 
+cerberus_maul                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.2@f14  fore  27.2@f14  hand  13.8@f15  pole  23.2@f14  az   0.9@f12 
+cerberus_maul                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   7.4@f29  fore  12.0@f29  hand  12.0@f29  pole   6.0@f29  az   1.5@f29 
+cerberus_pounce                l empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  21.0@f44  fore  29.3@f65  hand  33.5@f65  pole  20.8@f65  az   2.2@f50 
+      f65-65 (1 flagged, 0>45)  jump f65 t1.083 hand   33.5  SNAP    rev None  spike 4.7 path 34 net 34 out flex 90 | upper 0@65 fore 29@65 hand 34@65 pole 21@65 az 2@65
+cerberus_pounce                r empty | flag   1  FLIP 0 CHATTER 0 SNAP 1 HOLD 0 SWING 0 | upper  20.9@f44  fore  29.3@f65  hand  33.5@f65  pole  20.8@f65  az   2.2@f50 
+      f65-65 (1 flagged, 0>45)  jump f65 t1.083 hand   33.5  SNAP    rev None  spike 4.7 path 34 net 34 out flex 90 | upper 0@65 fore 29@65 hand 34@65 pole 21@65 az 2@65
+cerberus_roar                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   9.8@f69  fore   9.3@f69  hand   8.8@f67  pole   3.3@f69  az   2.4@f61 
+cerberus_roar                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  11.5@f27  fore   9.0@f27  hand  11.4@f26  pole   3.0@f120 az   2.7@f27 
+cerberus_run                   l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  24.2@f9   fore  24.2@f9   hand  26.9@f9   pole  24.1@f9   az   2.0@f31 
+cerberus_run                   r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  14.6@f12  fore  25.2@f36  hand  21.3@f36  pole  20.5@f36  az   2.3@f21 
+cerberus_rush                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  19.2@f10  fore  24.6@f36  hand  16.8@f10  pole  18.6@f37  az   1.7@f33 
+cerberus_rush                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper  13.4@f12  fore  23.7@f38  hand  19.1@f38  pole  18.3@f38  az   2.4@f22 
+cerberus_snap                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.8@f14  fore   7.7@f14  hand   9.0@f4   pole   3.4@f13  az   1.2@f14 
+cerberus_snap                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   5.2@f19  fore   4.6@f20  hand   4.6@f20  pole   2.1@f22  az   0.8@f19 
+cerberus_three                 l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.6@f6   fore   6.2@f15  hand   9.8@f7   pole   2.4@f14  az   1.3@f16 
+cerberus_three                 r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   1.9@f17  fore   2.1@f7   hand   2.1@f7   pole   1.0@f7   az   0.5@f9  
+cerberus_walk                  l empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.4@f80  fore   5.2@f5   hand   4.9@f11  pole   4.7@f7   az   1.4@f80 
+cerberus_walk                  r empty | flag   0  FLIP 0 CHATTER 0 SNAP 0 HOLD 0 SWING 0 | upper   6.6@f37  fore   4.6@f46  hand   3.7@f59  pole   4.2@f48  az   1.4@f37 

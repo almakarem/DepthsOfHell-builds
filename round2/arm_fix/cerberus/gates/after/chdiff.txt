@@ -1,0 +1,20 @@
+nodes equal: True  skins equal: True
+cerberus_air         len 0.4000 -> 0.4000  -
+cerberus_brace       len 1.0000 -> 1.0000  -
+cerberus_breath      len 1.6000 -> 1.6000  -
+cerberus_death       len 2.4000 -> 2.4000  fleg.r:r fleg_fore.r:r fleg_paw.r:r fleg_toes.r:r
+cerberus_hit         len 0.6000 -> 0.6000  fleg_paw.r:r
+cerberus_howl        len 2.0000 -> 2.0000  -
+cerberus_idle        len 3.0000 -> 3.0000  -
+cerberus_land        len 0.7667 -> 0.7667  -
+cerberus_lap         len 0.4167 -> 0.4167  fleg.l:r fleg_fore.l:r fleg_fore.r:r fleg_paw.l:r fleg_paw.r:r fleg_toes.l:r fleg_toes.r:r
+cerberus_leap        len 0.5667 -> 0.5667  -
+cerberus_maul        len 1.3000 -> 1.3000  fleg.l:r fleg_fore.l:r fleg_paw.l:r fleg_toes.l:r
+cerberus_pounce      len 1.8000 -> 1.8000  -
+cerberus_roar        len 2.4000 -> 2.4000  fleg_paw.l:r
+cerberus_run         len 0.6000 -> 0.6000  fleg_fore.l:r fleg_paw.l:r fleg_paw.r:r fleg_toes.l:r fleg_toes.r:r
+cerberus_rush        len 0.6333 -> 0.6333  fleg.l:r fleg_fore.l:r fleg_fore.r:r fleg_paw.l:r fleg_paw.r:r fleg_toes.l:r fleg_toes.r:r
+cerberus_snap        len 1.1000 -> 1.1000  -
+cerberus_three       len 1.4000 -> 1.4000  fleg_paw.l:r
+cerberus_walk        len 1.4000 -> 1.4000  -
+ALL changed nodes: ['fleg.l', 'fleg.r', 'fleg_fore.l', 'fleg_fore.r', 'fleg_paw.l', 'fleg_paw.r', 'fleg_toes.l', 'fleg_toes.r']

@@ -1,0 +1,11 @@
+clips: base 18 new 18, same names/order: True
+CHANGED cerberus_death         4 channels: fleg.r/r, fleg_fore.r/r, fleg_paw.r/r, fleg_toes.r/r
+CHANGED cerberus_hit           1 channels: fleg_paw.r/r
+CHANGED cerberus_lap           7 channels: fleg.l/r, fleg_fore.l/r, fleg_fore.r/r, fleg_paw.l/r, fleg_paw.r/r, fleg_toes.l/r, fleg_toes.r/r
+CHANGED cerberus_maul          4 channels: fleg.l/r, fleg_fore.l/r, fleg_paw.l/r, fleg_toes.l/r
+CHANGED cerberus_roar          1 channels: fleg_paw.l/r
+CHANGED cerberus_run           5 channels: fleg_fore.l/r, fleg_paw.l/r, fleg_paw.r/r, fleg_toes.l/r, fleg_toes.r/r
+CHANGED cerberus_rush          7 channels: fleg.l/r, fleg_fore.l/r, fleg_fore.r/r, fleg_paw.l/r, fleg_paw.r/r, fleg_toes.l/r, fleg_toes.r/r
+CHANGED cerberus_three         1 channels: fleg_paw.l/r
+unchanged clips: cerberus_air, cerberus_brace, cerberus_breath, cerberus_howl, cerberus_idle, cerberus_land, cerberus_leap, cerberus_pounce, cerberus_snap, cerberus_walk
+TRACKDIFF OK (0 problems)
