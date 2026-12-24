@@ -1,0 +1,13 @@
+{
+  "_comment": "The Warden of the Pit: his wordless fight voice (efforts, no words), in his Hall voice. 3 takes per effort, named <id>_take1.mp3 .. _take3.mp3 in audio_req/warden_vox_out/. Each becomes the game's variants vox_warden_<kind>_1..3 (assets/audio, WAV), with his helm and Pit throat added in the game repo (data/voice_fx.json warden_fight). All of them heavy, low, slow, a big armoured man inside a closed helm; never screamed, never high, no words. Short and dry is best: no long breath or silence before or after.",
+  "voice": "warden",
+  "voice_id": "GVkKW1XtuRB4YQEQNCMX",
+  "model": "eleven_v3",
+  "efforts": [
+    {"id": "vox_warden_grunt", "takes": 3, "length_s": "0.4-0.8", "tag": "[grunts]", "text_hint": "Hhnngh!", "what": "effort on a heavy mace swing or slam: a short low push of breath from the chest"},
+    {"id": "vox_warden_hurt", "takes": 3, "length_s": "0.4-0.8", "tag": "[pained grunt]", "text_hint": "Ugh.", "what": "a heavy blow lands on him: short, low, more annoyed than hurt"},
+    {"id": "vox_warden_stagger", "takes": 2, "length_s": "0.8-1.2", "tag": "[strained groan]", "text_hint": "Nnnhh... hah.", "what": "his guard is broken and he reels: a strained groan, a breath as he catches himself"},
+    {"id": "vox_warden_roar", "takes": 2, "length_s": "1.5-2.5", "tag": "[roars]", "text_hint": "Rraaaahhh!", "what": "the Warden Unbound: his visor flares and he roars, deep and long, rising then cut off"},
+    {"id": "vox_warden_kneel", "takes": 2, "length_s": "1.2-2.0", "tag": "[exhausted exhale]", "text_hint": "Hhh... hhhaaah.", "what": "beaten, he goes down on one knee: a long heavy breath out, tired, not dying"}
+  ]
+}
