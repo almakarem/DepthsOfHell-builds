@@ -1,0 +1,8 @@
+ravus_run 40 left px 48 tris 40 dominant bones [('lowerleg.r', 46), ('upperleg.r', 17), ('pit.l', 9), ('wrist.l', 3)] box (475, 652, 383, 599)
+ravus_nooses 92 left px 40 tris 25 dominant bones [('lowerleg.l', 27), ('pit.l', 14), ('lowerleg.r', 11)] box (478, 656, 393, 617)
+ravus_mist 8 left px 43 tris 27 dominant bones [('lowerleg.l', 30), ('lowerleg.r', 15), ('upperleg.l', 6), ('pit.l', 6)] box (478, 677, 391, 616)
+ravus_phase 8 left px 34 tris 20 dominant bones [('lowerleg.l', 22), ('lowerleg.r', 8), ('pit.l', 8)] box (478, 651, 386, 626)
+ravus_walk 8 left px 44 tris 33 dominant bones [('lowerleg.r', 26), ('upperleg.r', 14), ('lowerleg.l', 11), ('pit.l', 9)] box (481, 648, 382, 626)
+ravus_wanted 36 left px 37 tris 27 dominant bones [('upperleg.r', 22), ('pit.l', 11), ('lowerleg.r', 10), ('lowerleg.l', 4)] box (453, 616, 402, 633)
+rc 0
+# two-cap rig, v3g clips, game camera (gF), SIDE=l, correctives on: dominant bones of the remaining see-through triangles (legs = under the coat hem; pit.l = shoulder seam)

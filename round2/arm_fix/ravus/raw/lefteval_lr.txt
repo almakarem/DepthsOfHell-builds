@@ -1,0 +1,17 @@
+== L, game camera, v3g clips
+PLUGEVAL L ravus_gallows        gF camfit 0.00px  see sum   1004 max   67 @f56  | left sum   343 max   19 @f32  | plug px max  101 | poke sum    5 max   2 @f96  | bg max  60 @f40  | thru max  12 @f64
+PLUGEVAL L ravus_cuts           gF camfit 0.00px  see sum    108 max   14 @f32  | left sum    89 max   11 @f32  | plug px max    7 | poke sum    0 max   0 @f0   | bg max   7 @f8   | thru max   3 @f44
+PLUGEVAL L ravus_mist           gF camfit 0.00px  see sum   4225 max  313 @f8   | left sum   423 max   40 @f8   | plug px max  276 | poke sum    4 max   1 @f12  | bg max   7 @f72  | thru max   0 @f0
+PLUGEVAL L ravus_count          gF camfit 0.00px  see sum   5191 max  325 @f8   | left sum   209 max   29 @f4   | plug px max  307 | poke sum    6 max   3 @f16  | bg max  10 @f12  | thru max  30 @f20
+PLUGEVAL L ravus_wail           gF camfit 0.00px  see sum    444 max   27 @f64  | left sum   193 max    9 @f24  | plug px max   59 | poke sum    1 max   1 @f44  | bg max  11 @f104 | thru max   0 @f0
+PLUGEVAL L ravus_roar           gF camfit 0.00px  see sum    367 max   27 @f76  | left sum   144 max    9 @f48  | plug px max   41 | poke sum    1 max   1 @f28  | bg max   9 @f92  | thru max   0 @f0
+PLUGEVAL L ravus_nooses         gF camfit 0.00px  see sum   5761 max  296 @f4   | left sum   681 max   47 @f92  | plug px max  273 | poke sum    5 max   1 @f20  | bg max   7 @f8   | thru max  22 @f16
+PLUGEVAL L ravus_phase          gF camfit 0.00px  see sum   6112 max  291 @f4   | left sum   493 max   39 @f8   | plug px max  267 | poke sum    1 max   1 @f100 | bg max   6 @f0   | thru max   0 @f0
+PLUGEVAL L ravus_wanted         gF camfit 0.00px  see sum    374 max   39 @f32  | left sum   321 max   36 @f36  | plug px max   10 | poke sum    0 max   0 @f0   | bg max   8 @f84  | thru max   0 @f0
+PLUGEVAL L ravus_idle           gF camfit 0.00px  see sum  12064 max  288 @f28  | left sum   545 max   15 @f16  | plug px max  279 | poke sum    0 max   0 @f0   | bg max   7 @f0   | thru max   0 @f0
+PLUGEVAL L ravus_walk           gF camfit 0.00px  see sum   3538 max  276 @f60  | left sum   323 max   39 @f8   | plug px max  252 | poke sum    0 max   0 @f0   | bg max   6 @f32  | thru max   0 @f0
+PLUGEVAL L ravus_run            gF camfit 0.00px  see sum   1916 max  254 @f40  | left sum   262 max   57 @f40  | plug px max  235 | poke sum    0 max   0 @f0   | bg max   4 @f16  | thru max   0 @f0
+PLUGEVAL L ravus_hit            gF camfit 0.00px  see sum   1672 max  276 @f0   | left sum   141 max   27 @f24  | plug px max  262 | poke sum    0 max   0 @f0   | bg max  11 @f8   | thru max   0 @f0
+PLUGEVAL L ravus_death          gF camfit 0.00px  see sum    156 max   10 @f40  | left sum   117 max   10 @f40  | plug px max   10 | poke sum    1 max   1 @f144 | bg max  10 @f52  | thru max   2 @f100
+PLUGEVAL L ravus_dash_wind      gF camfit 0.00px  see sum    739 max  240 @f0   | left sum    55 max   18 @f12  | plug px max  225 | poke sum    0 max   0 @f0   | bg max   3 @f4   | thru max   0 @f0
+PLUGEVAL L ravus_dash_recover   gF camfit 0.00px  see sum   1251 max  258 @f20  | left sum    98 max   26 @f20  | plug px max  237 | poke sum    1 max   1 @f12  | bg max   5 @f20  | thru max   0 @f0

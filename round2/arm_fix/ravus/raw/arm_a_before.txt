@@ -1,0 +1,36 @@
+== ravus  sides ['l', 'r']  held {'r': ['ravus_sabre.glb']}  idle wrap base {'l': 0.8, 'r': 27.8}  clip/rig rest diffs 0
+clip                         a  flex n110 |  wrap  w110  flip   own  cap  inv | joint total wflex  wdev  nWf |  snap   nO   nI  n45 | verdict
+ravus_count                  l    62    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_count                  r   116   10 |     9    -1     9     0   22    0 |    13    91     6    11   18 |    14    0    0    0 | WRIST 18f
+ravus_cuts                   l    41    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_cuts                   r   116    7 |    34    -0    13     0   26    2 |    69   147    17    14   39 |    88    3    4    2 | CAP 0/2 WRIST 39f SNAP
+ravus_dash                   l     5    0 |    -1    -1     0     0    0    0 |     0     0    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_dash                   r   107    0 |     3   -28     0     0    0    0 |    11    78     5     2    0 |     0    0    0    0 | PASS
+ravus_dash_recover           l    34    0 |    -0    -1     0     0    0    0 |     0     1    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_dash_recover           r   116   10 |     5    -0     2     0   22    0 |    12    82     5     2    0 |     3    0    0    0 | PASS
+ravus_dash_wind              l    26    0 |    -0    -1     0     0    0    0 |     0     1    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_dash_wind              r   121   14 |     3    -0     8     0   22    0 |    11    78     5     2    0 |     8    0    0    0 | PASS
+ravus_death                  l    43    0 |     1    -1     0     0    0    0 |     2     3    17    11    0 |     2    0    0    0 | (empty) PASS
+ravus_death                  r   121   19 |     0     0     2     0   22    0 |     9    66     4     1    0 |     4    0    0    0 | PASS
+ravus_gallows                l    41    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_gallows                r   116    8 |     9    -1     1     0   23   44 |    14    94    16     4   36 |    13    0    0    0 | CAP 0/44 WRIST 36f
+ravus_hit                    l    41    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_hit                    r   116   28 |    -1    -1     3     0   22    0 |     9    65     4     1    0 |     3    0    0    0 | PASS
+ravus_idle                   l    46    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_idle                   r   116  181 |     0     0     0     0   23    0 |     9    69     4     1    0 |     0    0    0    0 | PASS
+ravus_mist                   l    41    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_mist                   r   127   30 |     6    -1    10     0   36    0 |    13    86    12     9    2 |    21    2    0    0 | WRIST 2f SNAP
+ravus_nooses                 l    44    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_nooses                 r   119   35 |     9    -0     1     0   22    0 |    18    95    13     4   73 |     2    0    0    0 | WRIST 73f
+ravus_phase                  l    41    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_phase                  r   119   54 |     7    -1     8     0   22    0 |    12    86     5     4   13 |     8    0    0    0 | WRIST 13f
+ravus_roar                   l    72    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_roar                   r   117   39 |     9    -1     4     0   22    0 |    14    92     6     6   31 |     6    0    0    0 | WRIST 31f
+ravus_run                    l    30    0 |    -0    -1     0     0    0    0 |     0     1    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_run                    r   117   44 |     3     3     1     0   19    0 |    11    77     7     2    0 |     1    0    0    0 | PASS
+ravus_wail                   l    94    0 |     1    -1     0     0    0    0 |     0     3    16     6    0 |     2    0    0    0 | (empty) PASS
+ravus_wail                   r   120   55 |     9    -1     4     0   23    0 |    14    92     7     7   28 |    15    0    0    0 | WRIST 28f
+ravus_walk                   l    42    0 |     0    -1     0     0    0    0 |     0     2    16     6    0 |     0    0    0    0 | (empty) PASS
+ravus_walk                   r   115   67 |    -1    -1     1     0   19    0 |     9    67     5     1    0 |     1    0    0    0 | PASS
+ravus_wanted                 l   105    0 |     1    -1     0     0    0    0 |     0     3    16     6    0 |     1    0    0    0 | (empty) PASS
+ravus_wanted                 r   116   12 |    -1    -1     0     0   24    0 |     9    66     4     4    0 |     4    0    0    0 | PASS

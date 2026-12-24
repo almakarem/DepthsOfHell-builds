@@ -1,0 +1,69 @@
+ELBFIX ravus_gallows windows [(0.22, 1.42)] frames 86 (0.12-1.53)  phi -360..+0  dl +0..+360  | new az -27..+39  hum +1..+100  reach max 3.5
+ROLLT f36-54 (residual roll -27 spread)
+ELBFIX ravus_cuts windows [(0.52, 1.06)] frames 46 (0.42-1.17)  phi -91..+0  dl -31..+75  | new az -58..+81  hum -63..+63  reach max 1.0
+ELBFIX ravus_mist windows [(0.74, 0.88)] frames 22 (0.63-0.98)  phi +0..+0  dl +0..+46  | new az +14..+81  hum -1..+43  reach max 0.1
+MOVE 0.22-0.56:0.05,0,0:F,8:0.15,0.10: 35 frames, hand moved up to 0.050 m
+ELBFIX ravus_count side r MOVE only: 35 frames (0.08-0.65)
+MOVE 0.20-0.53:0.04,0,0:F,9:0.12,0.12: 34 frames, hand moved up to 0.040 m
+ELBFIX ravus_roar side r MOVE only: 34 frames (0.08-0.63)
+MOVE 0.55-0.77:0.03,0.03,0:F,6:0.15,0.15: 31 frames, hand moved up to 0.042 m
+ELBFIX ravus_wail side r MOVE only: 31 frames (0.42-0.92)
+MOVE 1.68-2.08:-0.24,-0.14,-0.04::0.15,0.15: 42 frames, hand moved up to 0.281 m
+ELBFIX ravus_gallows side l MOVE only: 42 frames (1.53-2.22)  hand kept local
+MOVE 0.41-0.80:-0.24,-0.14,-0.04::0.15,0.10: 38 frames, hand moved up to 0.281 m
+ELBFIX ravus_nooses side l MOVE only: 38 frames (0.27-0.88)  hand kept local
+FACEAWAY ravus_idle         gap -0.117 -> +0.035 (frames < 0: 181 -> 0) | tilted 181/181 frames f0-180, aF +10..+10 aR +20..+25 | carry el 65..67
+FACEAWAY ravus_walk         gap -0.061 -> +0.049 (frames < 0: 40 -> 0) | tilted 67/67 frames f0-66, aF +10..+10 aR +25..+25 | carry el 64..65
+   start/end tilt vs idle's: 5 / 5 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_run          gap -0.052 -> +0.033 (frames < 0: 22 -> 0) | tilted 44/44 frames f0-43, aF +5..+10 aR +30..+30 | carry el 62..67
+   start/end tilt vs idle's: 10 / 10 deg (carry similarity 0.33 / 0.33)
+FACEAWAY ravus_hit          gap -0.139 -> +0.032 (frames < 0: 21 -> 0) | tilted 28/28 frames f0-27, aF +10..+20 aR +20..+25 | carry el 63..67
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_dash         gap +0.119: clear, unchanged
+FACEAWAY ravus_dash_wind    gap -0.020 -> +0.039 (frames < 0: 1 -> 0) | tilted 16/16 frames f0-15, aF +15..+20 aR +0..+20 | carry el 60..61
+   start/end tilt vs idle's: 5 / 21 deg (carry similarity 1.00 / 0.25)
+FACEAWAY ravus_dash_recover gap -0.047 -> +0.036 (frames < 0: 4 -> 0) | tilted 21/21 frames f0-20, aF +0..+15 aR +5..+20 | carry el 55..66
+   start/end tilt vs idle's: 18 / 0 deg (carry similarity 0.25 / 1.00)
+FACEAWAY ravus_wanted       gap -0.097 -> +0.033 (frames < 0: 52 -> 0) | tilted 54/91 frames f0-90, aF +0..+20 aR +0..+20 | carry el 63..71
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_cuts         gap -0.081 -> +0.037 (frames < 0: 7 -> 0) | tilted 15/97 frames f0-96, aF +0..+15 aR +0..+20 | carry el 58..66
+   start/end tilt vs idle's: 0 / 7 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_count        gap -0.081 -> +0.037 (frames < 0: 7 -> 0) | tilted 51/97 frames f0-96, aF +0..+25 aR +0..+20 | carry el 58..66
+   start/end tilt vs idle's: 0 / 7 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_gallows      gap -0.081 -> +0.034 (frames < 0: 11 -> 0) | tilted 26/157 frames f0-156, aF +0..+15 aR +0..+20 | carry el 59..66
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_mist         gap -0.081 -> +0.037 (frames < 0: 4 -> 0) | tilted 22/73 frames f0-72, aF +0..+20 aR +0..+20 | carry el 58..66
+   start/end tilt vs idle's: 0 / 7 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_nooses       gap -0.103 -> +0.035 (frames < 0: 33 -> 0) | tilted 54/133 frames f0-132, aF +0..+15 aR +0..+20 | carry el 57..66
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_phase        gap -0.081 -> +0.034 (frames < 0: 5 -> 0) | tilted 53/121 frames f0-120, aF +0..+20 aR +0..+20 | carry el 50..63
+   start/end tilt vs idle's: 5 / 5 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_roar         gap -0.081 -> +0.032 (frames < 0: 10 -> 0) | tilted 27/133 frames f0-132, aF +0..+20 aR +0..+20 | carry el 54..66
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_wail         gap -0.114 -> +0.032 (frames < 0: 34 -> 0) | tilted 43/133 frames f0-132, aF +0..+20 aR +0..+20 | carry el 55..66
+   start/end tilt vs idle's: 0 / 0 deg (carry similarity 1.00 / 1.00)
+FACEAWAY ravus_death        gap -0.072 -> +0.032 (frames < 0: 7 -> 0) | tilted 16/145 frames f0-15, aF +0..+10 aR +0..+25 | carry el 16..70
+   start/end tilt vs idle's: 0 / 22 deg (carry similarity 1.00 / 0.00)
+REGRIP2 ravus_gallows  changed  90/157 frames | blade-line err max 18.6 mean 0.7 (>10: 3) | out-of-cap 85 -> 0 | turn max 15.5 -> 17.9 (over lim 0 -> 0) | psi -74..+82 fl 37 dv 23
+REGRIP2 ravus_idle     changed  18/181 frames | blade-line err max  1.7 mean 0.2 (>10: 0) | out-of-cap 18 -> 0 | turn max  5.0 ->  5.0 (over lim 0 -> 0) | psi +70..+77 fl 4 dv 23
+REGRIP2 ravus_walk     changed   0/67 frames | blade-line err max  0.0 mean 0.0 (>10: 0) | out-of-cap 0 -> 0 | turn max  1.2 ->  1.2 (over lim 0 -> 0) | psi +68..+77 fl 7 dv 23
+REGRIP2 ravus_run      changed   5/44 frames | blade-line err max  0.9 mean 0.1 (>10: 0) | out-of-cap 5 -> 0 | turn max  4.3 ->  4.0 (over lim 0 -> 0) | psi +73..+82 fl 14 dv 23
+REGRIP2 ravus_hit      changed  22/28 frames | blade-line err max  3.0 mean 1.1 (>10: 0) | out-of-cap 19 -> 0 | turn max  5.4 -> 13.2 (over lim 0 -> 0) | psi +69..+82 fl 23 dv 22
+REGRIP2 ravus_dash     changed   0/31 frames | blade-line err max  0.0 mean 0.0 (>10: 0) | out-of-cap 0 -> 0 | turn max  0.0 ->  0.0 (over lim 0 -> 0) | psi +77..+78 fl 5 dv 2
+REGRIP2 ravus_dash_wind changed   2/16 frames | blade-line err max  0.6 mean 0.1 (>10: 0) | out-of-cap 2 -> 0 | turn max 12.8 -> 12.8 (over lim 0 -> 0) | psi +50..+82 fl 17 dv 22
+REGRIP2 ravus_dash_recover changed   0/21 frames | blade-line err max  0.0 mean 0.0 (>10: 0) | out-of-cap 0 -> 0 | turn max  5.2 ->  5.2 (over lim 0 -> 0) | psi +72..+82 fl 6 dv 20
+REGRIP2 ravus_wanted   changed   0/91 frames | blade-line err max  0.0 mean 0.0 (>10: 0) | out-of-cap 0 -> 0 | turn max  7.7 ->  7.7 (over lim 0 -> 0) | psi +38..+80 fl 17 dv 21
+ROLLFIX ravus_cuts f36-54: roll path from the authored f36 to f54 (residual -27 deg spread)
+REGRIP2 ravus_cuts     changed  69/97 frames | blade-line err max 12.9 mean 1.0 (>10: 2) | out-of-cap 46 -> 0 | turn max 86.7 -> 28.1 (over lim 12 -> 0) | psi -82..+82 fl 37 dv 22
+REGRIP2 ravus_count    changed  22/97 frames | blade-line err max  1.0 mean 0.2 (>10: 0) | out-of-cap 22 -> 0 | turn max 13.3 -> 13.3 (over lim 0 -> 0) | psi -18..+82 fl 19 dv 20
+REGRIP2 ravus_mist     changed  15/73 frames | blade-line err max  0.8 mean 0.1 (>10: 0) | out-of-cap 7 -> 0 | turn max 21.1 -> 14.1 (over lim 4 -> 0) | psi -18..+82 fl 15 dv 19
+REGRIP2 ravus_nooses   changed  78/133 frames | blade-line err max  1.0 mean 0.3 (>10: 0) | out-of-cap 78 -> 0 | turn max  5.6 ->  6.2 (over lim 0 -> 0) | psi +74..+82 fl 19 dv 21
+REGRIP2 ravus_phase    changed  24/121 frames | blade-line err max  0.9 mean 0.1 (>10: 0) | out-of-cap 23 -> 0 | turn max 11.8 -> 11.8 (over lim 0 -> 0) | psi -17..+82 fl 14 dv 21
+REGRIP2 ravus_roar     changed  36/133 frames | blade-line err max  1.1 mean 0.1 (>10: 0) | out-of-cap 36 -> 0 | turn max  8.0 ->  8.0 (over lim 0 -> 0) | psi +14..+82 fl 17 dv 22
+REGRIP2 ravus_wail     changed  35/133 frames | blade-line err max  0.9 mean 0.1 (>10: 0) | out-of-cap 35 -> 0 | turn max 13.3 -> 13.3 (over lim 0 -> 0) | psi -2..+82 fl 17 dv 21
+REGRIP2 ravus_death    changed   0/145 frames | blade-line err max  0.0 mean 0.0 (>10: 0) | out-of-cap 0 -> 0 | turn max  5.0 ->  5.0 (over lim 0 -> 0) | psi -3..+74 fl 12 dv 23
+skin E:/armfix_work/ravus/wt/assets/characters/guardians/ravus/ravus_tripo.glb forearm_tw weights {'l': 275.1822173479013, 'r': 324.54961538361385}
+forearm_twist: arm r: forearm_tw takes 0.38 of the hand's roll, the wrist bone 0.77 (fitted to the skin)
+ft_r verify: hand world max delta 0.0001 mm / 0.0000 deg; 48 tracks changed, 0 outside arm roll; rig data identical: True
+changed: [('ravus_count', 'forearm_tw.r'), ('ravus_count', 'hand.r'), ('ravus_count', 'wrist.r'), ('ravus_cuts', 'forearm_tw.r'), ('ravus_cuts', 'hand.r'), ('ravus_cuts', 'wrist.r'), ('ravus_dash', 'forearm_tw.r'), ('ravus_dash', 'hand.r'), ('ravus_dash', 'wrist.r'), ('ravus_dash_recover', 'forearm_tw.r'), ('ravus_dash_recover', 'hand.r'), ('ravus_dash_recover', 'wrist.r'), ('ravus_dash_wind', 'forearm_tw.r'), ('ravus_dash_wind', 'hand.r'), ('ravus_dash_wind', 'wrist.r'), ('ravus_gallows', 'forearm_tw.r'), ('ravus_gallows', 'hand.r'), ('ravus_gallows', 'wrist.r'), ('ravus_hit', 'forearm_tw.r'), ('ravus_hit', 'hand.r'), ('ravus_hit', 'wrist.r'), ('ravus_idle', 'forearm_tw.r'), ('ravus_idle', 'hand.r'), ('ravus_idle', 'wrist.r'), ('ravus_mist', 'forearm_tw.r'), ('ravus_mist', 'hand.r'), ('ravus_mist', 'wrist.r'), ('ravus_nooses', 'forearm_tw.r'), ('ravus_nooses', 'hand.r'), ('ravus_nooses', 'wrist.r'), ('ravus_phase', 'forearm_tw.r'), ('ravus_phase', 'hand.r'), ('ravus_phase', 'wrist.r'), ('ravus_roar', 'forearm_tw.r'), ('ravus_roar', 'hand.r'), ('ravus_roar', 'wrist.r'), ('ravus_run', 'forearm_tw.r'), ('ravus_run', 'hand.r'), ('ravus_run', 'wrist.r'), ('ravus_wail', 'forearm_tw.r'), ('ravus_wail', 'hand.r'), ('ravus_wail', 'wrist.r'), ('ravus_walk', 'forearm_tw.r'), ('ravus_walk', 'hand.r'), ('ravus_walk', 'wrist.r'), ('ravus_wanted', 'forearm_tw.r'), ('ravus_wanted', 'hand.r'), ('ravus_wanted', 'wrist.r')]
+BUILD rc=0

@@ -1,0 +1,10 @@
+start 2026-12-23 10:46:10
+probe_batch_import rc 0 22s
+import blend-shape errors: 0 (must be 0)
+probe_batch_cu_before rc 0 48s
+probe_batch_cu_after rc 0 75s
+shots before 66 after 66 (66 each)
+in-game before/after pairs 66, pixel-identical 16 (gallows pairs must differ); most changed: [(14999, '08_ravus_gallows_lowerarm.r_-0.56_0.62_0.56_0.750.png'), (15765, '00_ravus_gallows_lowerarm.r_0_0.62_0.79_0.400.png'), (16044, '05_ravus_gallows_lowerarm.r_-0.56_0.62_0.56_0.600.png')]
+probe_batch_probe rc 0 90s
+SCRIPT ERROR/Parse Error: 0  PROBE lines: 1728
+done 90s

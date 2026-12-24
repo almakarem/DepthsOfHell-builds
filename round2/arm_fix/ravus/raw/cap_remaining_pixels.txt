@@ -1,0 +1,12 @@
+ravus_idle 20 left px 42 tris 24 dominant bones [('pit.r', 29)] box (181, 355, 251, 556)
+ravus_wanted 76 left px 33 tris 15 dominant bones [('pit.r', 16)] box (111, 344, 230, 509)
+ravus_mist 0 left px 39 tris 23 dominant bones [('pit.r', 25)] box (182, 356, 252, 556)
+ravus_roar 112 left px 54 tris 30 dominant bones [('pit.r', 42)] box (133, 360, 270, 654)
+ravus_death 12 left px 40 tris 25 dominant bones [('pit.r', 30)] box (183, 359, 252, 557)
+ravus_wail 0 left px 39 tris 23 dominant bones [('pit.r', 25)] box (182, 356, 252, 556)
+ravus_hit 8 left px 12 tris 3 dominant bones [('wrist.r', 4), ('pit.r', 3), ('forearm_tw.r', 2)] box (144, 325, 187, 487)
+ravus_gallows 80 left px 55 tris 32 dominant bones [('pit.r', 41)]
+ravus_gallows 36 left px 15 tris 5 dominant bones [('upperarm.r', 5), ('forearm_tw.r', 4), ('wrist.r', 2)]
+ravus_cuts 36 left px 61 tris 31 dominant bones [('pit.r', 40), ('forearm_tw.r', 3)]
+# capped rig, v3g clips, close-up (cuB) camera, correctives on. pit.r = the shoulder seam's ridge at the top of the
+# silhouette (2-4 px edge-on, identical in the source); gallows f36 = edge-on crease slivers; hit f8 = the cuff opening.

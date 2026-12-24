@@ -1,0 +1,45 @@
+== v3g clips
+PLUGEVAL ravus_gallows        cuB camfit 0.00px  see sum   6949 max  932 @f24  | left sum  1210 max   57 @f80  | plug px max 1767 | poke sum    1 max   1 @f16  | bg max 953 @f44  | thru max  16 @f64
+PLUGEVAL ravus_cuts           cuB camfit 0.00px  see sum   2827 max  691 @f36  | left sum   949 max   59 @f36  | plug px max 1116 | poke sum    1 max   1 @f56  | bg max 480 @f36  | thru max 352 @f40
+PLUGEVAL ravus_mist           cuB camfit 0.00px  see sum    370 max   42 @f0   | left sum   360 max   42 @f0   | plug px max   82 | poke sum    0 max   0 @f0   | bg max   9 @f56  | thru max  72 @f48
+PLUGEVAL ravus_count          cuB camfit 0.00px  see sum  62961 max 5054 @f80  | left sum     8 max    1 @f16  | plug px max 5054 | poke sum   29 max  11 @f76  | bg max   0 @f0   | thru max  27 @f88
+PLUGEVAL ravus_wail           cuB camfit 0.00px  see sum   4331 max  357 @f76  | left sum   935 max   42 @f0   | plug px max  448 | poke sum    0 max   0 @f0   | bg max 132 @f72  | thru max   0 @f0
+PLUGEVAL ravus_roar           cuB camfit 0.00px  see sum   2462 max  201 @f76  | left sum  1118 max   55 @f112 | plug px max  318 | poke sum    0 max   0 @f0   | bg max 151 @f68  | thru max   0 @f0
+PLUGEVAL ravus_nooses         cuB camfit 0.00px  see sum  83318 max 3105 @f100 | left sum    19 max    5 @f8   | plug px max 3177 | poke sum   99 max  18 @f16  | bg max 140 @f32  | thru max 348 @f52
+PLUGEVAL ravus_phase          cuB camfit 0.00px  see sum 116192 max 5036 @f104 | left sum    41 max    7 @f24  | plug px max 5035 | poke sum  153 max  14 @f40  | bg max  30 @f24  | thru max  28 @f0
+PLUGEVAL ravus_wanted         cuB camfit 0.00px  see sum    584 max   43 @f76  | left sum   584 max   43 @f76  | plug px max    5 | poke sum    0 max   0 @f0   | bg max   5 @f48  | thru max   0 @f0
+PLUGEVAL ravus_idle           cuB camfit 0.00px  see sum   1874 max   43 @f20  | left sum  1874 max   43 @f20  | plug px max    1 | poke sum    0 max   0 @f0   | bg max   1 @f4   | thru max   0 @f0
+PLUGEVAL ravus_walk           cuB camfit 0.00px  see sum  49588 max 3141 @f48  | left sum     9 max    2 @f60  | plug px max 3172 | poke sum  104 max  10 @f24  | bg max   0 @f0   | thru max  29 @f12
+PLUGEVAL ravus_run            cuB camfit 0.00px  see sum  22880 max 2565 @f28  | left sum     7 max    2 @f4   | plug px max 2570 | poke sum   65 max   9 @f16  | bg max   0 @f0   | thru max   0 @f0
+PLUGEVAL ravus_hit            cuB camfit 0.00px  see sum  18551 max 2884 @f4   | left sum    43 max   13 @f8   | plug px max 2921 | poke sum   99 max  22 @f20  | bg max   5 @f24  | thru max  28 @f0
+PLUGEVAL ravus_death          cuB camfit 0.00px  see sum   1020 max   79 @f104 | left sum   348 max   42 @f12  | plug px max   77 | poke sum    2 max   1 @f100 | bg max  11 @f12  | thru max   1 @f96
+PLUGEVAL ravus_dash_wind      cuB camfit 0.00px  see sum  14990 max 4408 @f8   | left sum    29 max   14 @f12  | plug px max 4431 | poke sum   26 max  10 @f4   | bg max  20 @f8   | thru max  12 @f0
+PLUGEVAL ravus_dash_recover   cuB camfit 0.00px  see sum  18342 max 3226 @f8   | left sum     1 max    1 @f20  | plug px max 3226 | poke sum   13 max   6 @f16  | bg max   0 @f0   | thru max  29 @f20
+== src clips
+PLUGEVAL ravus_gallows        cuB camfit 0.00px  see sum   1847 max   75 @f124 | left sum  1390 max   69 @f68  | plug px max  120 | poke sum    0 max   0 @f0   | bg max  79 @f116 | thru max   0 @f0
+PLUGEVAL ravus_cuts           cuB camfit 0.00px  see sum   1101 max   74 @f36  | left sum  1024 max   58 @f60  | plug px max  104 | poke sum    0 max   0 @f0   | bg max  89 @f28  | thru max   0 @f0
+PLUGEVAL ravus_mist           cuB camfit 0.00px  see sum    394 max   47 @f48  | left sum   394 max   47 @f48  | plug px max    4 | poke sum    0 max   0 @f0   | bg max   4 @f56  | thru max   0 @f0
+PLUGEVAL ravus_count          cuB camfit 0.00px  see sum  63676 max 5045 @f80  | left sum     7 max    2 @f72  | plug px max 5045 | poke sum  242 max  43 @f52  | bg max   4 @f96  | thru max  25 @f88
+PLUGEVAL ravus_wail           cuB camfit 0.00px  see sum   4354 max  365 @f76  | left sum   989 max   47 @f76  | plug px max  449 | poke sum    0 max   0 @f0   | bg max 137 @f64  | thru max   2 @f120
+PLUGEVAL ravus_roar           cuB camfit 0.00px  see sum   2444 max  196 @f72  | left sum  1138 max   55 @f112 | plug px max  315 | poke sum    0 max   0 @f0   | bg max 156 @f68  | thru max   0 @f0
+PLUGEVAL ravus_nooses         cuB camfit 0.00px  see sum  89067 max 3369 @f96  | left sum   142 max   32 @f8   | plug px max 3422 | poke sum  103 max  14 @f16  | bg max 145 @f36  | thru max 388 @f52
+PLUGEVAL ravus_phase          cuB camfit 0.00px  see sum 118781 max 5011 @f100 | left sum   232 max   33 @f8   | plug px max 5011 | poke sum  322 max  27 @f68  | bg max  32 @f24  | thru max  20 @f116
+PLUGEVAL ravus_wanted         cuB camfit 0.00px  see sum    576 max   43 @f84  | left sum   576 max   43 @f84  | plug px max   10 | poke sum    0 max   0 @f0   | bg max  10 @f80  | thru max   0 @f0
+PLUGEVAL ravus_idle           cuB camfit 0.00px  see sum   1870 max   43 @f20  | left sum  1870 max   43 @f20  | plug px max    9 | poke sum    0 max   0 @f0   | bg max   9 @f28  | thru max   0 @f0
+PLUGEVAL ravus_walk           cuB camfit 0.00px  see sum  52948 max 3350 @f48  | left sum     9 max    2 @f60  | plug px max 3381 | poke sum   78 max  10 @f0   | bg max   1 @f8   | thru max  25 @f52
+PLUGEVAL ravus_run            cuB camfit 0.00px  see sum  25136 max 2789 @f28  | left sum     7 max    2 @f4   | plug px max 2794 | poke sum   88 max  14 @f24  | bg max   0 @f0   | thru max   0 @f0
+PLUGEVAL ravus_hit            cuB camfit 0.00px  see sum  20359 max 3233 @f8   | left sum   130 max   28 @f20  | plug px max 3244 | poke sum   67 max  16 @f16  | bg max  18 @f20  | thru max  22 @f8
+Traceback (most recent call last):
+  File "E:\armfix_work\ravus\wt\tools\character_fit\ravus_armfix\plugeval.py", line 38, in <module>
+    C, err = fit(pj, cg, clip, view)
+             ~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\armfix_work\ravus\wt\tools\character_fit\ravus_armfix\camfit.py", line 16, in fit
+    _, _, Vt = np.linalg.svd(np.array(A)); C = Vt[-1].reshape(3, 4)
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\TheAMSA\Documents\Projects\doh-video-kit\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 1826, in svd
+    _assert_stacked_2d(a)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\TheAMSA\Documents\Projects\doh-video-kit\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 247, in _assert_stacked_2d
+    raise LinAlgError(f'{a.ndim}-dimensional array given. Array must be '
+                      'at least two-dimensional')
+numpy.linalg.LinAlgError: 1-dimensional array given. Array must be at least two-dimensional

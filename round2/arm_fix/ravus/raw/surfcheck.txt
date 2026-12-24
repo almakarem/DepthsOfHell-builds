@@ -1,0 +1,6 @@
+# E:/size_survey/bs surfcheck.gd (main's run, 11:27) on E:/armfix_work/ravus/wt = arm-fix-ravus 7b99add4 (both caps): every glTF primitive survives as a Godot surface (lessons 24)
+ok	ravus_2cap	assets/characters/guardians/ravus/ravus_tripo.glb	mesh0	prims=5 surfaces=5 blend_shapes=4
+SURFCHECK ravus_2cap fails=0 files=138
+# earlier run, 09:58, on 6a019b66 (right cap only):
+ok	ravus/wt	assets/characters/guardians/ravus/ravus_tripo.glb	mesh0	prims=4 surfaces=4 blend_shapes=4
+SURFCHECK ravus/wt fails=0 files=138
