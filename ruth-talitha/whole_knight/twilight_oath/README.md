@@ -12,12 +12,12 @@ The Whole Knight's legendary drop as the hero's weapon: his flail in the right h
   - the smash, the Shield Rush, then the combo again until the last of them falls;
   - he walks on with the flail up, puts the pair away (the shield slides onto his back) and walks on stowed.
 - `contact_sheet.jpg`: one frame per beat of that take.
-- `oath_pack.mp4` and `oath_pack_sheet.jpg`: the close-up pack at zoom 5 on a quiet floor:
-  - idle, walk and run;
+- `oath_pack.mp4` and `oath_pack_sheet.jpg`: the close-up pack at zoom 5 on a quiet floor, him three-quarters to the camera with his right side toward it:
+  - idle (the film starts once he has settled), walk and run;
   - each light move, the guard held and blocked, the smash and the rush;
   - putting it away (shield on his back, flail at his right hip), walking and running stowed, and drawing from the hip;
   - the pair lying on the floor.
-- `carry_guard_sheet.jpg`: idle, walk, the guard held and a blow blocked, each from his front, front-left and front-right and from the game camera.
+- `carry_guard_sheet.jpg`: idle, walk, the guard held, a blow blocked and his rest after the smash and after the Shield Rush, each from his front, front-left and front-right and from the game camera. The last row is the game camera with him facing it: idle, after the smash, after the rush, and walking.
 - `joint_sheet_01.jpg` to `joint_sheet_06.jpg`: the same pack stopped at each extreme (wind-up, blow and follow-through of every move, both ends of a stride, the draw's reach). Each extreme is shown from his front, front-left and front-right, and from the game camera.
 - `label_crowd.mp4`, `label_crowd_sheet.jpg` and `label_crowd_still.jpg`: a plain fight with a greatsword (not the Oath) through five bunched skeletons. Several damage numbers pop at once and stand apart instead of piling up. This change is game-wide.
 
@@ -51,10 +51,10 @@ The flail is Dusk and the shield is Dawn. A hit with one half marks the foe for 
 
 ## Looks
 
-- In the hands, held up and ready, never trailing. At rest, walking and running his flail fist is forward at his belt, the haft up about 33 degrees and forward. The ball hangs live on its chain a little over his knee (0.80 m; knee 0.48 m), never below mid-shin. Through a blow the arm is the move's own; it comes back up as soon as he is at rest.
+- In the hands, held up and ready, never trailing. At rest, walking and running his flail fist is up at his lower ribs (1.23 m), 0.3 m out to his right and a little forward. The haft is up about 56 degrees and out to his right, hardly forward, so it never points at the lens. The ball hangs live on its chain out beside his right hip (1.17 m up, 0.62 m out; knee 0.48 m). This is judged on screen at the game camera: facing it, or turned up to 50 degrees either way, the ball sits above his knee line (by at least 0.4 of his knee-to-feet span; the test checks it). Through a blow the arm is the move's own; it comes back up as soon as he is at rest.
 - The shield stays upright on the left hand, facing out at his side. It turns to face ahead when he guards, bashes or rushes.
 - The guard: his left forearm comes across and the shield is up in front of his chest and belly (its middle 1.25 m up, 0.5 m in front of him), feet planted and knees bent. Its face swings part way toward the camera and tips back, so its sun shows. At full a small glint shows on the sun; his body never flashes.
-- Put away: the shield on his back and the flail at his right hip. The draw reaches down to the hip, not over the shoulder.
+- Put away: the shield on his back and the flail at his right hip. The draw reaches down to the hip, not over the shoulder. The chain keeps hanging as the flail changes hands (no frame with the ball thrown up to his fist); the test traces the ball through a put-away and a draw.
 - On the floor the two lie together, the shield's sun face up.
 
 ## Known, not fixed
@@ -63,3 +63,4 @@ The flail is Dusk and the shield is Dawn. A hit with one half marks the foe for 
 - Damage numbers pushed down under the boss-bar band can still stack. This was so before this change.
 - The heavy's debris shows a few navy cubes. The last foe stands about 1.7 s after the killing smash, which is the stock death timing.
 - While the guard is held, a few small ember motes gather round the flail (the smash charging, as every heavy charge does).
+- Turned all at once (the pack's set-up snaps him 50 degrees in one frame before filming), the ball swings wide, down by his boots, for about a sixth of a second before it hangs again. In play he turns over several frames. The pack film starts after that set-up.
