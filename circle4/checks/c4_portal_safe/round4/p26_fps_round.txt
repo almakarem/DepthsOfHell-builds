@@ -1,0 +1,33 @@
+
+=== run_job p26_fps try 1 Thu Dec 24 05:43:39 2026: ['C:/Program Files/Git/bin/bash.exe', 'E:/doh_work/c4_portal_safe/fps_round.sh']
+RUN 1 r1_A 05:43:39 flags: --no-stack=1 --no-plate=1
+END 1 r1_A rc=0 05:44:35
+LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do (stacking off; the furthest moved 0 px, 0 lines)
+FPSPROBE stacking=false plates=false | frames: all mean 30.37 p99 31.14 max 31.65 ms (329) | still mean 30.41 p99 31.27 max 31.65 ms (164) | drifting mean 30.33 p99 31.03 max 31.05 ms (165) | labels: _process 64.4 us/frame, its floor-label part 19.3 us/frame, _draw 0.0 us/frame (0 draws in 329 frames), 0 lay-outs | render ms/frame: HUD cpu 0.713 gpu 0.326, 3D cpu 0.961 gpu 3.135 | draw calls 1527/frame | 8 floor labels, 0 lines
+FPSPROBE_WHY still: 0 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 0) | drifting: 0 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 0) | the view size now 24.0000 (target 24.00)
+   commit min max: 73 78 
+   others seen:      10 Godot_v4.7.2-stable_win64:DoH_work;     10 Godot_v4.7.2-stable_win64_console:DoH_work;
+RUN 2 r1_B 05:44:35 flags: --no-stack=0 --no-plate=1
+END 2 r1_B rc=0 05:45:32
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 45 px, 4 lines)
+  (WorldLabels: the view key changed: [24.26, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.24, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: the view key changed: [24.24, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: the view key changed: [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.2, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+FPSPROBE stacking=true plates=false | frames: all mean 30.41 p99 31.21 max 31.52 ms (328) | still mean 30.42 p99 31.28 max 31.52 ms (164) | drifting mean 30.39 p99 31.15 max 31.21 ms (164) | labels: _process 79.0 us/frame, its floor-label part 43.9 us/frame, _draw 3.3 us/frame (313 draws in 328 frames), 13 lay-outs | render ms/frame: HUD cpu 0.573 gpu 0.329, 3D cpu 0.781 gpu 3.069 | draw calls 1528/frame | 8 floor labels, 4 lines
+FPSPROBE_WHY still: 13 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 13) | drifting: 0 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 0) | the view size now 24.0000 (target 24.00)
+   commit min max: 73 78 
+   others seen:      10 Godot_v4.7.2-stable_win64:DoH_work;     10 Godot_v4.7.2-stable_win64_console:DoH_work;
+RUN 3 r1_C 05:45:32 flags: --no-stack=0 --no-plate=0
+END 3 r1_C rc=0 05:46:29
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 53 px, 4 lines)
+  (WorldLabels: the view key changed: [24.26, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.24, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: the view key changed: [24.24, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: the view key changed: [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.2, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+FPSPROBE stacking=true plates=true | frames: all mean 30.41 p99 31.22 max 31.40 ms (328) | still mean 30.38 p99 31.11 max 31.19 ms (164) | drifting mean 30.44 p99 31.35 max 31.40 ms (164) | labels: _process 86.3 us/frame, its floor-label part 48.1 us/frame, _draw 3.7 us/frame (314 draws in 328 frames), 13 lay-outs | render ms/frame: HUD cpu 0.633 gpu 0.331, 3D cpu 0.847 gpu 3.142 | draw calls 1544/frame | 8 floor labels, 4 lines
+FPSPROBE_WHY still: 13 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 13) | drifting: 0 lay-outs (on/off screen 0, size 0, a thing moved 0, zoom/view 0) | the view size now 24.0000 (target 24.00)
+   commit min max: 71 78 
+   others seen:       4 Godot_v4.7.2-stable_win64:;      4 Godot_v4.7.2-stable_win64:DoH_work;      4 Godot_v4.7.2-stable_win64_console:;      4 Godot_v4.7.2-stable_win64_console:DoH_work;
+RUN 4 after_v3_final 05:46:29
+END 4 after_v3_final rc=0 05:47:08
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+FPS_ROUND_DONE 2026-12-24 05:47:08

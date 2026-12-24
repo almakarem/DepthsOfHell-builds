@@ -1,0 +1,60 @@
+=== run_job p19_labels try 1 Thu Dec 24 02:58:25 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_c4portal', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_labels,perf_ui']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+perf_ui
+  ok   a UIBox set to the colours it has doesn't redraw
+  ok   a new colour does
+  ok   lit buttons share one set of boxes per colour
+  ok   unlit, a button loses them (the other keeps its own)
+  ok   a dragged volume is heard at once, without saving or telling everyone
+  ok   set, it's announced, and saved a moment later
+  ok   and then it's on disk
+  ok   dragging the music slider changes the volume live, saving nothing
+  ok   letting it go saves it, once
+  ok   a step from the keys or a controller still sets it at once
+  ok   the cells drawn are the explored ones (the room the player stands in)
+  ok   walking about what's already explored doesn't redraw the cells
+  ok   exploring further draws them again, once
+  ok   faded numbers are put away, not freed
+  ok   the next pops reuse them, with their own text and colour
+  ok   a big number gets its own (bigger) label
+  ok   an error's numbers don't make it a new kind; where it happened does
+  ok   past 500 kinds, the rest are counted together
+  ok   a long step keeps 36000 frames one by one, and still counts every frame and hitch
+  ok   the profile waits half a minute before writing a change
+  ok   and writes it in one piece
+  ok   the crash watcher runs without the game's data, sounds or network and quits
+Fourth Circle: floor labels never overlap
+  ok   three names on one spot stack instead of sitting on each other (3 labels: 3 pairs would overlap, 0 do)
+  ok   the ones moved far have a line down to their own thing (2 lines, the furthest 30 px)
+  ok   a line through a label is cut just where it runs behind it (0.40-0.60: 0.40-0.60), one past it isn't
+  FAIL their lines stop at the other labels and go on past them: no stretch of a line runs over another label (2 stretches drawn)
+  ok   each sits on the faint dark plate, so any colour reads over any floor
+  ok   the camera sliding along (as it follows the hero) lays nothing out again
+  ok   one moving off lays them out again: of the two left, one moved (1 runs)
+  ok   zooming out lays them out again, still apart
+  ok   their things gone, the labels and lines go too
+  ok   Olivier falls on 4-6: his drops and his altar are out
+  (his drops' ring: 7 drops, the closest two 1.54 m apart; ring_boss_drops is as on circle-four)
+  ok   after his fall no two floor labels on the screen overlap (7 labels: 1 pairs would have, 0 do; the furthest moved 6 px)
+  ok   each is still its own item's or the altar's, a line down to it if moved far (0 lines)
+  ok   no line runs over another label (0 lines, 0 stretches)
+  ok   the mouse goes through them as before (a click on one is a click on the floor)
+  ok   every one of them, the altar's too, sits on the dark plate
+  ok   zoomed out to the still's 24 too (7 labels: 1 pairs would have, 0 do)
+  ok   his drops have items to take (5)
+  (4-6 walk-on: Ice Spirit Gem (Lv 1) taken 46 ms, 2 physics ticks, after the hero was put on it; before: there, the hero 4.58 m off it; drop delay -7.97 s, 8.4 s old, monitoring true, manual false, 0 inside; room in the bag true; after: gone)
+  ok   the take comes at once, the hero standing on it (46 ms; 0 ms of its drop delay were left)
+  ok   walking onto the item whose label moved the most (Ice Spirit Gem (Lv 1), 6 px) takes that very item, its label going with it
+  ok   the labels left are each their own thing's, laid out again (6; 0 going, 0 pairs overlap, tied true)
+  ok   Behemoth falls: his drops and his altar are out
+  ok   after Behemoth's fall no line runs over another label: each stops at a plate and goes on past it (2 lines, 1 stretches)
+  ok   after Behemoth's fall no two floor labels on the screen overlap (6 labels: 2 pairs would have, 0 do; the furthest moved 19 px)
+  ok   some of his drops' labels moved, each with its line (2)
+  (Behemoth walk-on: Ingot of Dis taken 54 ms, 2 physics ticks, after the hero was put on it; before: there, the hero 9.43 m off it; drop delay -1.25 s, 1.6 s old, monitoring true, manual false, 0 inside; room in the bag true; after: gone)
+  ok   the take comes at once there too (54 ms; 0 ms of its drop delay were left)
+  ok   walking onto the drop whose label moved the most (Ingot of Dis, 19 px off its own spot) takes that very one, its label going with it
+  ok   the labels left are laid out again, still apart (2)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 1

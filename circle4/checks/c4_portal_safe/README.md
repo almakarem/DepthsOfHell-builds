@@ -80,3 +80,27 @@ label (item names, their F prompts, the cursed altar's) now sits on one shared p
     splats and cracks, which land somewhere new every run, plus flicker.
   - On the pixels that stay put between runs: windowed vs hiddesk mean 0.49, max 14; hiddesk vs hiddesk mean
     0.16, max 8. No shift between the takes.
+
+## Round 4, v3: leader lines under every plate, and the frame-time proof (d594f2a4)
+
+- Leader lines no longer cross any label's text. Each moved label's line is cut where it runs behind a floor
+  label's plate and carries on past it; that includes its own plate, for a label moved down onto its own item.
+  The dot at the item's end shows only when no label covers it. When the item itself lies under another label,
+  as Air Push Gem's does under Speed Booster Gem in the seed-3 scene, its line is hidden entirely.
+- way_on_1080_s3_after_v3.png: seed 3 at 1920x1080 through hiddesk, taken with d594f2a4. 8 labels, 0 overlap,
+  4 lines, none over text. round4/way_on_1080_s3_after_v3_p20.png is the same scene from the FPS batch,
+  before the size-dust fix; the labels sit in the same places.
+- fps_table.md: the frame-time proof. Frame time is identical with and without stacking and plates
+  (30.4 ms mean, about 31.2 p99). Stacking costs 0.02-0.09 ms a frame and plates nothing measurable.
+- It also found the labels laid out again on 2 frames in 3. The cause was float dust in label sizes; sizes are
+  now compared to the half pixel. The scene has 13 lay-outs in 10 s, all from the zoom easing home, and none
+  while the camera drifts.
+- Tests (fourth_circle_labels + perf_ui): p25 53/0. New checks:
+  - no stretch of a line over any label (unit case, 4-6, Behemoth);
+  - the cut maths;
+  - 0.00003 px of size dust lays nothing out, while a 4 px change does;
+  - on 4-6, standing still, no lay-out comes from a size change.
+- Earlier runs:
+  - p19 run 1 (50/1) caught a line over its own label.
+  - p23 (51/1) had a cap on all lay-outs; that was the wrong check, because the altar was still rising.
+- Walk-ons take their item in 2 physics ticks.

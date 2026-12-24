@@ -27,3 +27,11 @@ p14_labels plate run1 [22:40]: ok=46 fail=2 (4-6 walk-on checked a frame too soo
 p15_labels plate [00:09]: ok=47 fail=0 script_errors=0 ALL TESTS PASSED; walk-on takes 56 ms (4-6 and Behemoth)
 p16/p16b hiddesk seed3 before [00:26, 00:40]: rc=0, LABELS 8 on screen, 6 pairs overlap (stacking off)
 p17 hiddesk seed3 after_v2 [01:03]: rc=0, LABELS 8 on screen, 6 would, 0 do (furthest 52 px, 4 lines)
+# Round 4 v3 (leader lines + frame-time proof), 12-24
+p19_labels run1 [02:59]: ok=50 fail=1 (a line ran over its own label when moved down onto its own foot; cut there too now)
+p19_labels run2 [03:12]: ok=51 fail=0 script_errors=0 ALL TESTS PASSED (peak commit 89.3% PC-wide)
+p20_fps [03:25-03:33]: A B C x3 through hiddesk, one heavy hold, all rc=0: frame 30.4 ms mean in every config; ~200 lay-outs / 328 frames in B and C
+p21/p22 layout causes [03:50, 04:05]: size changes 311 of the still half's triggers = float dust in label sizes; 12 zoom easing
+p23_labels [04:40]: ok=51 fail=1 (the "<= 5 lay-outs in 60 frames" check: 34, all real moves - the altar rising; check replaced)
+p25_labels [05:11]: ok=53 fail=0 script_errors=0 ALL TESTS PASSED (peak commit 74.8%)
+p26_fps [05:43-05:47]: one A B C round + after_v3 through hiddesk, all rc=0: lay-outs A 0, B 13, C 13 (all zoom easing; 0 while drifting)

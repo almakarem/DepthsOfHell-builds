@@ -1,0 +1,25 @@
+=== run_job p22_diag try 1 Thu Dec 24 04:04:36 2026: ['C:/Program Files/Git/bin/bash.exe', 'C:/Users/TheAMSA/Documents/Projects/handoff/tools/hiddesk/hiddesk.sh', '-n', 'c4_portal_safe', '300', 'E:/doh_work/c4_portal_safe/runs/p22_diag.hd.log', 'C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--resolution', '1920x1080', '--path', 'E:/DoH_Projects/DoH_c4portal', '--', '--scenario=counting_way_on', '--loot-seed=3', '--no-stack=0', '--no-plate=0', '--fps-probe=10', '--shot=E:/doh_work/c4_portal_safe/fps/p22_diag.png', '--no-warmup']
+--- hiddesk log (p22_diag.hd.log, rc of the run 0) ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261114 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 9070 XT
+
+WAY_ON open=true at (1.0, -1.0), he fell at (0.0, -11.7), 10.7 m off; nearest drop 9.2 m, altar 10.2 m; hero 45.0 m
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+  (WorldLabels: 'Cursed Altar' size (83.0, 19.00002) -> (83.0, 19.00003), visible true, min (83.0, 19.0), frame 468)
+  (WorldLabels: the view key changed: [24.24, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: 'Cursed Altar' size (83.0, 19.00003) -> (83.0, 19.00005), visible true, min (83.0, 19.0), frame 469)
+  (WorldLabels: 'Speed Booster Gem (Lv 1)' size (160.0, 19.00003) -> (160.0, 19.00002), visible true, min (160.0, 19.0), frame 469)
+  (WorldLabels: '24 Soul Crystals' size (103.0, 19.00003) -> (103.0, 19.00002), visible true, min (103.0, 19.0), frame 469)
+  (WorldLabels: 'Cursed Altar' size (83.0, 19.00005) -> (83.0, 19.00006), visible true, min (83.0, 19.0), frame 470)
+  (WorldLabels: 'Speed Booster Gem (Lv 1)' size (160.0, 19.00002) -> (160.0, 19.0), visible true, min (160.0, 19.0), frame 470)
+  (WorldLabels: '24 Soul Crystals' size (103.0, 19.00002) -> (103.0, 19.0), visible true, min (103.0, 19.0), frame 470)
+  (WorldLabels: the view key changed: [24.22, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.2, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: 'Cursed Altar' size (83.0, 19.00006) -> (83.0, 19.00005), visible true, min (83.0, 19.0), frame 471)
+  (WorldLabels: 'Speed Booster Gem (Lv 1)' size (160.0, 19.0) -> (160.0, 19.00002), visible true, min (160.0, 19.0), frame 471)
+  (WorldLabels: '24 Soul Crystals' size (103.0, 19.0) -> (103.0, 19.00002), visible true, min (103.0, 19.0), frame 471)
+  (WorldLabels: the view key changed: [24.2, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)] -> [24.18, (1280.0, 720.0), 1, (0.56, 0.62, 0.56), (0.0, 0.0, 0.0)])
+  (WorldLabels: 'Cursed Altar' size (83.0, 19.00005) -> (83.0, 19.00003), visible true, min (83.0, 19.0), frame 472)
+  (WorldLabels: 'Speed Booster Gem (Lv 1)' size (160.0, 19.00002) -> (160.0, 19.0), visible true, min (160.0, 19.0), frame 472)
+FPSPROBE stacking=true plates=true | frames: all mean 30.48 p99 32.34 max 33.38 ms (328) | still mean 30.51 p99 32.95 max 33.38 ms (163) | drifting mean 30.45 p99 32.02 max 32.17 ms (165) | labels: _process 182.7 us/frame, its floor-label part 131.2 us/frame, _draw 4.7 us/frame (314 draws in 328 frames), 211 lay-outs | render ms/frame: HUD cpu 0.850 gpu 0.355, 3D cpu 1.147 gpu 1.891 | draw calls 1534/frame | 8 floor labels, 4 lines
+FPSPROBE_WHY still: 134 lay-outs (on/off screen 0, size 311, a thing moved 0, zoom/view 12) | drifting: 77 lay-outs (on/off screen 0, size 113, a thing moved 0, zoom/view 0) | the view size now 24.0000 (target 24.00)
+saved E:/doh_work/c4_portal_safe/fps/p22_diag.png

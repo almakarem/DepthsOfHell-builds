@@ -1,0 +1,60 @@
+
+=== run_job p20_fps try 1 Thu Dec 24 03:25:19 2026: ['C:/Program Files/Git/bin/bash.exe', 'E:/doh_work/c4_portal_safe/fps_batch.sh']
+RUN 1 r1_A 03:25:20 flags: --no-stack=1 --no-plate=1
+END 1 r1_A rc=0 03:26:21
+LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do (stacking off; the furthest moved 0 px, 0 lines)
+FPSPROBE stacking=false plates=false | frames: all mean 30.41 p99 31.32 max 31.53 ms (328) | still mean 30.42 p99 31.37 max 31.39 ms (164) | drifting mean 30.39 p99 31.32 max 31.53 ms (164) | labels: _process 56.1 us/frame, its floor-label part 15.7 us/frame, _draw 0.0 us/frame (0 draws in 328 frames), 0 lay-outs | render ms/frame: HUD cpu 0.682 gpu 0.305, 3D cpu 0.891 gpu 3.233 | draw calls 1523/frame | 8 floor labels, 0 lines
+   commit min max: 68 74 
+   others seen:      11 Godot_v4.7.2-stable_win64:--headless;     10 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 2 r1_B 03:26:21 flags: --no-stack=0 --no-plate=1
+END 2 r1_B rc=0 03:27:12
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 45 px, 4 lines)
+FPSPROBE stacking=true plates=false | frames: all mean 30.41 p99 31.19 max 31.38 ms (328) | still mean 30.42 p99 31.19 max 31.27 ms (164) | drifting mean 30.39 p99 31.20 max 31.38 ms (164) | labels: _process 127.8 us/frame, its floor-label part 89.1 us/frame, _draw 3.5 us/frame (315 draws in 328 frames), 198 lay-outs | render ms/frame: HUD cpu 0.699 gpu 0.315, 3D cpu 0.914 gpu 3.243 | draw calls 1529/frame | 8 floor labels, 4 lines
+   commit min max: 68 74 
+   others seen:       9 Godot_v4.7.2-stable_win64:--headless;      9 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 3 r1_C 03:27:12 flags: --no-stack=0 --no-plate=0
+END 3 r1_C rc=0 03:28:03
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+FPSPROBE stacking=true plates=true | frames: all mean 30.39 p99 31.11 max 31.46 ms (329) | still mean 30.40 p99 31.06 max 31.46 ms (164) | drifting mean 30.38 p99 31.19 max 31.35 ms (165) | labels: _process 147.9 us/frame, its floor-label part 102.3 us/frame, _draw 4.0 us/frame (315 draws in 329 frames), 227 lay-outs | render ms/frame: HUD cpu 0.807 gpu 0.333, 3D cpu 1.040 gpu 3.252 | draw calls 1541/frame | 8 floor labels, 4 lines
+   commit min max: 69 75 
+   others seen:       9 Godot_v4.7.2-stable_win64:--headless;      9 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 4 r2_A 03:28:04 flags: --no-stack=1 --no-plate=1
+END 4 r2_A rc=0 03:28:54
+LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do (stacking off; the furthest moved 0 px, 0 lines)
+FPSPROBE stacking=false plates=false | frames: all mean 30.40 p99 31.37 max 31.45 ms (328) | still mean 30.39 p99 31.44 max 31.45 ms (164) | drifting mean 30.41 p99 31.29 max 31.37 ms (164) | labels: _process 44.1 us/frame, its floor-label part 12.7 us/frame, _draw 0.0 us/frame (0 draws in 328 frames), 0 lay-outs | render ms/frame: HUD cpu 0.523 gpu 0.304, 3D cpu 0.751 gpu 3.243 | draw calls 1535/frame | 8 floor labels, 0 lines
+   commit min max: 70 75 
+   others seen:       6 Godot_v4.7.2-stable_win64:--headless;      6 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 5 r2_B 03:28:54 flags: --no-stack=0 --no-plate=1
+END 5 r2_B rc=0 03:29:45
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 45 px, 4 lines)
+FPSPROBE stacking=true plates=false | frames: all mean 30.40 p99 31.15 max 31.36 ms (328) | still mean 30.41 p99 31.16 max 31.18 ms (164) | drifting mean 30.40 p99 31.15 max 31.36 ms (164) | labels: _process 106.6 us/frame, its floor-label part 74.6 us/frame, _draw 3.2 us/frame (315 draws in 328 frames), 198 lay-outs | render ms/frame: HUD cpu 0.527 gpu 0.347, 3D cpu 0.738 gpu 2.411 | draw calls 1533/frame | 8 floor labels, 4 lines
+   commit min max: 69 77 
+   others seen:       9 Godot_v4.7.2-stable_win64:DoH_work;      9 Godot_v4.7.2-stable_win64_console:DoH_work;
+RUN 6 r2_C 03:29:45 flags: --no-stack=0 --no-plate=0
+END 6 r2_C rc=0 03:30:36
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+FPSPROBE stacking=true plates=true | frames: all mean 30.39 p99 31.15 max 31.30 ms (329) | still mean 30.37 p99 31.13 max 31.15 ms (164) | drifting mean 30.40 p99 31.16 max 31.30 ms (165) | labels: _process 111.0 us/frame, its floor-label part 76.7 us/frame, _draw 3.6 us/frame (315 draws in 329 frames), 204 lay-outs | render ms/frame: HUD cpu 0.537 gpu 0.297, 3D cpu 0.751 gpu 3.236 | draw calls 1532/frame | 8 floor labels, 4 lines
+   commit min max: 71 77 
+   others seen:       6 Godot_v4.7.2-stable_win64:DoH_work;      6 Godot_v4.7.2-stable_win64_console:DoH_work;
+RUN 7 r3_A 03:30:36 flags: --no-stack=1 --no-plate=1
+END 7 r3_A rc=0 03:31:26
+LABELS 8 on screen: 6 pairs would overlap standing alone, 6 do (stacking off; the furthest moved 0 px, 0 lines)
+FPSPROBE stacking=false plates=false | frames: all mean 30.41 p99 31.19 max 31.39 ms (328) | still mean 30.41 p99 31.14 max 31.25 ms (164) | drifting mean 30.41 p99 31.30 max 31.39 ms (164) | labels: _process 46.7 us/frame, its floor-label part 13.3 us/frame, _draw 0.0 us/frame (0 draws in 328 frames), 0 lay-outs | render ms/frame: HUD cpu 0.569 gpu 0.309, 3D cpu 0.792 gpu 3.257 | draw calls 1533/frame | 8 floor labels, 0 lines
+   commit min max: 67 74 
+   others seen:       7 Godot_v4.7.2-stable_win64:--headless;      7 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 8 r3_B 03:31:26 flags: --no-stack=0 --no-plate=1
+END 8 r3_B rc=0 03:32:20
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 45 px, 4 lines)
+FPSPROBE stacking=true plates=false | frames: all mean 30.44 p99 31.40 max 31.87 ms (328) | still mean 30.43 p99 31.40 max 31.87 ms (164) | drifting mean 30.44 p99 31.49 max 31.50 ms (164) | labels: _process 146.9 us/frame, its floor-label part 101.9 us/frame, _draw 4.5 us/frame (315 draws in 328 frames), 212 lay-outs | render ms/frame: HUD cpu 0.763 gpu 0.337, 3D cpu 1.008 gpu 2.963 | draw calls 1528/frame | 8 floor labels, 4 lines
+   commit min max: 69 77 
+   others seen:       8 Godot_v4.7.2-stable_win64:;      1 Godot_v4.7.2-stable_win64:--headless;      8 Godot_v4.7.2-stable_win64_console:;      1 Godot_v4.7.2-stable_win64_console:--headless;
+RUN 9 r3_C 03:32:20 flags: --no-stack=0 --no-plate=0
+END 9 r3_C rc=0 03:33:11
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+FPSPROBE stacking=true plates=true | frames: all mean 30.40 p99 31.32 max 31.47 ms (328) | still mean 30.38 p99 31.28 max 31.47 ms (164) | drifting mean 30.42 p99 31.36 max 31.47 ms (164) | labels: _process 128.3 us/frame, its floor-label part 89.0 us/frame, _draw 3.9 us/frame (314 draws in 328 frames), 218 lay-outs | render ms/frame: HUD cpu 0.636 gpu 0.306, 3D cpu 0.855 gpu 2.993 | draw calls 1540/frame | 8 floor labels, 4 lines
+   commit min max: 70 77 
+   others seen:       9 Godot_v4.7.2-stable_win64:;      9 Godot_v4.7.2-stable_win64_console:;
+RUN 10 after_v3 03:33:11
+END 10 after_v3 rc=0 03:33:50
+LABELS 8 on screen: 6 pairs would overlap standing alone, 0 do (stacking on; the furthest moved 52 px, 4 lines)
+FPS_BATCH_DONE 2026-12-24 03:33:50
