@@ -1,0 +1,55 @@
+=== run_job j14_coop_journal try 1 Thu Dec 24 04:53:51 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=coop_journal']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+coop_journal
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:546)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:16621)
+       [5] _idle (res://tests/run_tests.gd:112)
+  (spawn gate passed for c_bob)
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   two torn pages lying together: the host's hero takes both (["page_1_1", "page_1_2"])
+  ok   within 0.1 s of each other (0 ms)
+  ok   the first opens, the second waits its turn; nothing pauses
+  ok   past its 0.6 s opening the first is still up, its screen whole
+  ok   Bob's PC was handed both in one go: the first up, the second waiting
+  ok   the host closes the first (copied into the Codex): the second opens
+  ok   (it opens)
+  ok   closed too: both copied into the Codex, in order
+  ok   Bob closes his first (copied): his second opens
+  ok   and closes it: both copied on his PC too
+  ok   Journal I and a torn page lie on the floor, away from both heroes
+  ok   on Bob's floor too
+  ok   the host takes Journal I as Bob takes the page: both read on the host's PC (["journal_1", "page_1_3"])
+  (Bob's page came 11 ms after Journal I)
+  ok   Journal I opens, the page waits its turn
+  ok   past its opening Journal I is still up, whole
+  ok   Bob reads Journal I, his page waiting behind it
+  ok   the host closes it: the hero's lines play, the page still waits
+  ok   both skip the lines
+  ok   Journal I's close runs to its end: the portal opens
+  ok   then the page opens
+  (measured: the host's Journal I close ended 0.3 ms after its lines; JOURNAL_CLOSE_MAX 5 s)
+  ok   (it opens)
+  ok   closed: copied into the Codex
+  ok   on Bob's PC Journal I's close ran too (his portal is open), then his page opened
+  ok   Bob closes it: copied on his PC
+  ok   (the party stayed on its floor, nothing paused)
+  ok   Journal I up again, a torn page behind it
+  ok   the host's hero dies with them
+  ok   no lines, but the portal opens and the page is copied: once each (2)
+  ok   back on his feet: the portal still open on the party's floor, still once each
+  ok   Journal I up once more, a page behind it
+  ok   the session ends under this PC: the portal opens and the page is copied, once each (2)
+  ok   (still once each)
+  ok   no ERROR line of any kind in either PC's log (host 0, Bob 0)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

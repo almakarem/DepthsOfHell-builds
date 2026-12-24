@@ -1,0 +1,175 @@
+=== run_job j16_sanity_a try 1 Thu Dec 24 06:07:31 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=codex,room_events,hub_death,death_talk,mouse_clicks,pad_focus']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+pad focus
+  ok   the pause menu opens with the controller's focus on it (@Button@441)
+  ok   the pause menu: all 10 controls reachable with the d-pad
+  ok   the pause menu: no dead ends
+  ok   the pause menu: the d-pad moves the focus and keeps it there
+  ok   B closes the pause menu
+  ok   options: Sound & video opens with the controller's focus on it (@Button@2075)
+  ok   options: Sound & video: all 27 controls reachable with the d-pad
+  ok   options: Sound & video: no dead ends
+  ok   options: Sound & video: the d-pad moves the focus and keeps it there
+  ok   options: Feel opens with the controller's focus on it (@HSlider@2165)
+  ok   options: Feel: all 15 controls reachable with the d-pad
+  ok   options: Feel: no dead ends
+  ok   options: Feel: the d-pad moves the focus and keeps it there
+  ok   options: Accessibility opens with the controller's focus on it (@Button@2191)
+  ok   options: Accessibility: all 51 controls reachable with the d-pad
+  ok   options: Accessibility: no dead ends
+  ok   options: Accessibility: the d-pad moves the focus and keeps it there
+  ok   options: Loot & world opens with the controller's focus on it (@CheckButton@2264)
+  ok   options: Loot & world: all 15 controls reachable with the d-pad
+  ok   options: Loot & world: no dead ends
+  ok   options: Loot & world: the d-pad moves the focus and keeps it there
+  ok   options: Keyboard & mouse opens with the controller's focus on it (@Button@2285)
+  ok   options: Keyboard & mouse: all 58 controls reachable with the d-pad
+  ok   options: Keyboard & mouse: no dead ends
+  ok   options: Keyboard & mouse: the d-pad moves the focus and keeps it there
+  ok   options: Controller opens with the controller's focus on it (@Button@2412)
+  ok   options: Controller: all 60 controls reachable with the d-pad
+  ok   options: Controller: no dead ends
+  ok   options: Controller: the d-pad moves the focus and keeps it there
+  ok   RB turns the options pages, one by one
+  ok   B closes the options
+  ok   the inventory opens with the controller's focus on it (@Control@163)
+  ok   the inventory: all 13 controls reachable with the d-pad
+  ok   the inventory: no dead ends
+  ok   the inventory: the d-pad moves the focus and keeps it there
+  ok   B closes the inventory
+  ok   the forge opens with the controller's focus on it (@Control@163)
+  ok   the forge: all 20 controls reachable with the d-pad
+  ok   the forge: no dead ends
+  ok   the forge: the d-pad moves the focus and keeps it there
+  ok   RB turns the forge's tab
+  ok   B closes the forge
+  ok   the Codex opens with the controller's focus on it (@Button@2775)
+  ok   the Codex: all 57 controls reachable with the d-pad
+  ok   the Codex: no dead ends
+  ok   the Codex: the d-pad moves the focus and keeps it there
+  ok   B closes the Codex
+  ok   the co-op lobby opens with the controller's focus on it (@Button@2830)
+  ok   the co-op lobby: all 3 controls reachable with the d-pad
+  ok   the co-op lobby: no dead ends
+  ok   the co-op lobby: the d-pad moves the focus and keeps it there
+  ok   B closes the co-op lobby
+  ok   the title screen is the controller's screen
+  ok   the title screen opens with the controller's focus on it (@Button@2861)
+  ok   the title screen: all 12 controls reachable with the d-pad
+  ok   the title screen: no dead ends
+  ok   the title screen: the d-pad moves the focus and keeps it there
+mouse clicks
+  ok   the title has its Options button
+  ok   a mouse click on Options opens them (["down", "focus_exit", "pressed"] at [P: (559.7417, 862.9387), S: (160.5165, 38.12268)])
+  ok   and leaves no button focused
+death and the Hall
+  ok   death takes a fifth of the crystals you carry
+  ok   the death is remembered with its floor and killer (hazard)
+  ok   you wake in the Summoning Hall with the Curse gone
+  ok   carried crystals 500 -> 400; Kara's 300 untouched
+  ok   Nyx tops the flasks back up to 3 health and 2 mana
+  ok   common ones
+  ok   the circle and the Gates both lead back to 1-3
+  ok   holding Interact on the circle drops you back on 1-3
+  ok   1-1 starts with its gold chest
+  ok   going back down to 1-1 after a death doesn't bring the gold chest back
+Solomon's Codex
+  ok   an unmet mob is a blank page
+  ok   seeing an imp writes its name, not its page
+  ok   the Bestiary fills at the 1st, 10th and 30th kill ([1, 2, 3])
+  ok   a full page has the lore and the weak spot
+  ok   a Guardian page: seen, slain, cursed form beaten
+  ok   Behemoth's page needs 3 kills
+  ok   a gem page grows with its best level
+  ok   finding a cursed sword writes the sword, its curse and the gem inside
+  ok   a cursed relic: found, worn through a floor, worn at Curse 5
+  ok   a page that grew is marked new
+  ok   reading it clears the mark
+  ok   a new journal page counts once
+  ok   completion counts written tiers over all tiers (17 / 601)
+  ok   a done deed's page offers to switch its unlock out
+  ok   switching it out takes Grave Call out of the pools
+  ok   and back in
+  ok   Esc closes the book
+  ok   Floor 1-1 has a torn page
+  ok   the page drops once per visit
+  ok   the pause menu's Codex opens over the paused game
+  ok   closing it gives the game back
+room events
+  ok   no room events before any deed unlocks one
+  ok   unlocked, all five take mid-way rooms, never the start, arena or stairs (["black_mass", "risen_ossuary", "pilgrims_shade", "wandering_merchant", "blood_fountain"])
+  ok   Black Mass: three cultists chant around the altar
+  ok   walking in starts the 20 s chant
+  ok   silenced in time: a gold chest on the altar
+  ok   at 50% game speed the 20 s chant runs at half speed (0.50 s of it in 1.00 s)
+  ok   too slow: the chant ends and a rare answers it, Belchfire the Pitiless with ["hungering_pull"] and two minions
+  ok   Blood Fountain: an offering costs 15% HP and 1 Curse
+  ok   and gives something back
+  ok   three offerings and it runs dry
+  ok   Risen Ossuary: the chest wakes the dead (4 rise, the fallen first)
+  ok   Pilgrim's Shade: a lost soul waits to be heard
+  ok   it follows you to the stairs
+  ok   and its blessing heals you and lifts a Curse point (HP 140.0 / 140.0, Curse 2 -> 1)
+  ok   and it leaves the floor's torn page
+  ok   brought right to the stairs, it hands over the page as you go
+  ok   Wandering Merchant: three wares, one at half price
+  ok   all of them rare or better
+death talk
+  ok   213 death-aware lines, each with a known context, conditions and speaker, every blank filled []
+  ok   every mob, Guardian, Behemoth and the traps have their own line, and every Guardian a taunt []
+  ok   killers are named the way a sentence needs them
+  ok   and sorted into boss, Guardian, mob and trap
+  ok   a death is read back: killer, floor, and what it took (2 Sins, 1 of them Mortal, Lucifer's)
+  ok   the first death ever: the King of the Underworld has a few words
+  ok   the next one is about what killed you (a Damned Minion)
+  ok   with nothing new to say, the refrains take turns ["wake_any_1", "wake_any_2", "wake_any_3", "wake_any_4", "wake_any_5", "wake_any_1"]
+  ok   blanks are filled: "Back in the circle. A Damned Minion is still laughing."
+  ok   a Mortal Sin lost gets its own line, naming its Prince
+  ok   Kara knows what the dark took (◆ 30)
+  ok   and after that she has a refrain about it
+  ok   a different one when there was nothing to take
+  ok   a Guardian who never killed you has nothing to say
+  ok   Lazarus remembers killing you
+  ok   and after that falls back on an old threat
+  ok   three deaths to him: something crueller
+  ok   and he counts: "3 times I've killed you, Ajvar. Make this one interesting."
+  ok   Behemoth too: twice killed, twice remembered
+  ok   a rare that killed you is named: "Gristlejaw the Unshriven? I named that one myself, you know. I'm so proud."
+  ok   Solomon sends you to the Elites pages after a champion pack
+  ok   the death is read: an Imp on 1-2, ◆ 60 lost, a Mortal Sin (imp)
+  ok   the death screen names the Sins the Princes take back
+  ok   you wake in the Hall to the King of the Underworld: your first death
+  ok   Esc lets you up
+  ok   Kara's first words are about the ◆ 60 the dark took
+  ok   then her vault opens
+  ok   Morgrim has nothing new to say, so his refrain is the forge's greeting
+  ok   once each keeper has spoken, they go back to their usual greetings
+  ok   leaving the Hall: whoever didn't speak up has missed their chance
+  ok   back down on 1-2
+  ok   Lilith the Cursed remembers killing you: "The little moth flies back to the flame."
+elite affixes in the Codex
+  ok   the Codex has an Elites tab with a page per affix (12)
+  ok   an affix never met is a blank page
+  ok   meeting a pack with it writes its name, what it does and how to beat it
+  ok   three kills finish the page with its numbers
+  ok   every finished affix page has its numbers in words
+synergies in the Codex, and rare gem drops
+  ok   the Codex has a Synergies tab with a page per synergy (30)
+  ok   an unfound synergy is a blank page that hints at two gems
+  ok   once you've held Fireball, its blank pages name it
+  ok   the trio's blank page says three gems
+  ok   firing it writes its page, marked new
+  ok   the page has the recipe, mana, cooldown and the King's words
+  ok   Fireball's own page lists Steam Burst, and Hellmouth as not found yet
+  ok   Shadow Swap's page says it goes out with the dash
+  ok   rolling for a rare gem leaves the seeded loot stream as it was
+  ok   Doppelganger drops about once in 1,000 gem drops (19 in 20,000)
+  ok   all thirteen tabs fit on the screen (Memories and Endings joined them)
+story: death talk follows the story
+  ok   about forty story lines (40)
+  ok   more of them open as the story moves (4 -> 11)
+  ok   no line calls him HUMAN any more
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

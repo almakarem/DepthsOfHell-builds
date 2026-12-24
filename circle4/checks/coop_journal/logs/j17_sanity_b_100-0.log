@@ -1,0 +1,116 @@
+=== run_job j17_sanity_b try 1 Thu Dec 24 07:09:23 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_coopjournal', 'res://tests/run_tests.tscn', '--', '--only=story_journal,story_merchant,story_quest_talk,story_memories,story_hollow,story_prologue,story_mercy_death,story_hall']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+story: memory rooms
+  ok   the First Circle's memory room is on a generated floor of it (1)
+  ok   its floor has a memory room in the layout
+  ok   its wall is plain: no crack, no label
+  ok   behind it the memory's echo waits
+  ok   the flashback plays to its end and the memory is seen
+  ok   big Humanity and its torn page
+  ok   the Codex keeps it to replay
+  ok   the floor comes back after the memory
+  ok   Talitha's first glimpse may follow
+  ok   a seen memory's room never comes back
+  ok   memory seat_routine has its scene and its page
+  ok   memory hinge_run has its scene and its page
+  ok   memory hiding_horns has its scene and its page
+  ok   memory meeting_ruth has its scene and its page
+  ok   memory talitha_birth has its scene and its page
+  ok   memory papa_horns has its scene and its page
+  ok   memory ruth_side has its scene and its page
+  ok   memory gideon_duel has its scene and its page
+  ok   memory hinge_last has its scene and its page
+story: the Merchant's errands
+  ok   the Merchant gives the First Circle's errand
+  ok   handed in: done, a little Humanity
+  ok   a failed errand comes back once, a circle later
+  ok   after that it's lost
+  ok   no Ledger page past the errands done (1 done, 1 page held)
+  ok   the journal lists his errands
+story: quest talk before every request
+  ok   every keeper step and Merchant errand has its talk and quest card, every keeper some chatter ()
+  ok   the card: title, progress, reward, request 1 of 5 (◆ 150 Soul Crystals,  Solomon's notes in your Codex,  +1 Humanity | Solomon's request 1 of 5)
+  ok   after the talk: his questions, accept, not now (Why catalogue the damned?, What do you need from me?, I'll do it., Not now.)
+  ok   the opening talk was heard
+  ok   a question answered, the choice comes back
+  ok   not now: no request taken
+  ok   the quest card: objective, progress, reward; Accept or Not now (Accept, Not now)
+  ok   accepted: Solomon's request is in the journal
+  ok   the Merchant talks, then his errand is taken on Accept
+story: the quest journal
+  ok   a new story: no quests in the journal
+  ok   a taken keeper step is in the journal, under the Keepers
+  ok   its counter reads 34 / 100
+  ok   titled as its quest card, delivered to Solomon (Solomon's Catalogue)
+  ok   an item to find is a check box, empty
+  ok   an earlier step handed in shows as done
+  ok   found: ticked, and ready to deliver
+  ok   ready is not delivered: the step waits for the Deliver option
+  ok   the Merchant's errand: a check box
+  ok   the coin found: ready to deliver
+  ok   a finished errand left undelivered is never lost to age
+  ok   a failed errand shows under Done, failed
+  ok   collections: holy shards 3 / 24
+  ok   collections: torn pages 2 / 12
+  ok   collections: the Ledger and the memories too
+  ok   the Door of the Sun: shards 3 / 6
+  ok   the true name: pages counted
+  ok   new quests pin themselves to the tracker, up to three (keeper_solomon_0, keeper_kara_1, merchant_kitchen_coin)
+  ok   a fourth can't be pinned
+  ok   unpinning one makes room
+  ok   34 -> 39 of 100: no toast
+  ok   past 40: one toast
+  ok   100 reached: a ready-to-deliver toast
+  ok   (reset)
+  ok   the journal and what's pinned come back from the save
+  ok   over the heads: a gold ? for Nyx (ready), ! for Solomon (a request to take)
+  ok   talking to Nyx offers the Deliver option (Deliver: Someone Has to Listen, Not now)
+  ok   Not now: nothing is handed in just by talking
+  ok   Deliver: handed in, the reward paid
+  ok   and the journal moves it to Done
+  ok   the Merchant offers Deliver for his errand (Deliver: A Worn Coin, Not now)
+  ok   Not now: his errand stays active, ready
+  ok   Deliver: the errand is done
+  ok   the Journal key is bound (J)
+  ok   the journal opens over the paused game
+  ok   its page: the counter and who to deliver to
+  ok   the Collections page lists the shards
+  ok   closed: the game runs again
+  ok   the corner tracker shows the pinned quest
+story: the growing Hall
+  ok   Madeleine moves into the Hall
+  ok   the chained servant: the porter's stash
+  ok   very high Blood: a resident leaves (servant)
+  ok   the residents stand in the Hall
+story: a Guardian that begged dies for good
+  ok   Evelyn guards 1-5
+  ok   Evelyn can beg
+  ok   she begs: Let them go
+  ok   Let them go: she falls for good (hp -1, dead true) []
+  ok   Evelyn guards 1-5
+  ok   Evelyn can beg
+  ok   she begs: Finish it
+  ok   Finish it: she falls for good (hp -1, dead true) []
+story: the Hollow
+  ok   never in the First Circle
+  ok   it grows with every win (smoke, beast, humanoid, silhouette, face)
+  ok   it comes, and the room seals
+  ok   beaten: one win, one stat point
+  ok   the room opens
+story: the prologue cutscene
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+  ok   Ajvar is human in the prologue (no horns) and himself again after
+  ok   it plays through and hands the floor back
+  ok   his body comes back unturned, so he faces the way he walks ((0.0, 0.0, 0.0))
+  ok   once seen, it can be skipped
+  ok   home, the argument, the leaving, the duel, the Hinge door
+  ok   ruth appears already posed, never in the T-pose (ruth_idle, 1.03 rad off rest)
+  ok   talitha appears already posed, never in the T-pose (talitha_idle, 1.03 rad off rest)
+  ok   the Merchant too (merchant_idle)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
