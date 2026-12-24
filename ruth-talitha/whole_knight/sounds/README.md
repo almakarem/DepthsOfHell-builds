@@ -11,8 +11,9 @@
   - Re-cut after Fable round 3: the parried-bash moment ran 1.3 s into notch 1's footage, so notch 1 played twice. Each moment now ends where the next one starts (the parried bash is 2.0 s), and no stretch of the take appears twice.
   - This video is still take3 (wk-sounds 4ec5df57): its HUD has the meters' old place, and "Hold, chain!" is at its old level. The two clips below are new and show both fixes.
 - `whole_knight_engage.mp4` (9.4 s): the engage alone, re-recorded as eng3 on wk-sounds feb2d138. His own roar, then his bark under his boss bar, heard to the end (-1.8 dBTP, -13.4 LUFS). The Twilight meters now sit above the Curse row, clear of the bark.
-- `whole_knight_notches.mp4` (25.1 s): the three notches back to back, re-recorded as nt3 on wk-sounds feb2d138. Each one: his roar and its banner as the bar crosses the tick, then the special named (Dawn and Dusk, Eclipse, Storm Chain) (-1.8 dBTP, -17.1 LUFS).
-  - "Hold, chain!" is 4 dB louder here. Measured against nt2 over the same 1.6 s, the line went from about 4 dB under the special's own chains to level with them, and it reads clearly over them.
+- `whole_knight_notches.mp4` (25.0 s): the three notches back to back, re-recorded as nt4 on wk-sounds 986a0d41. Each one: his roar and its banner as the bar crosses the tick, then the special named. The names come at about 1.9 s (Dawn and Dusk), 9.4 s (Eclipse) and 15.3 s (Storm Chain). -1.9 dBTP, -17.1 LUFS.
+  - "Hold, chain!" is 4 dB louder (feb2d138).
+  - New in nt4: while he names a special, his set-piece and chain sounds duck about 5 dB, quickly in (50 ms) and gently out (250 ms) (b71bbe07).
 - `contact_sheet.jpg`: one frame from each moment of the fight video.
 - `whole_knight_hud.png`: the HUD at the game camera, 100% text. The Pit's tagline now wraps onto two lines left of the boss bar (it ran under the bar before). An idle meter (Burden here) is dimmed to 0.6 (was 0.35). Taken before 43ae1ea4, so the meters are in their old place, under the Curse box.
 - `whole_knight_hud_other.png`: the same HUD rule on another boss (Luvart, the chapel screenshot scenario). The chapel's objective wraps left of his bar, clear of his own rows under it. (This scenario skips the walk-in, so it shows the chapel's first line, not the in-fight "Free Sister Madeleine..." line. That one wraps the same way.)
@@ -37,11 +38,12 @@
 "Whole chain" means two throats from one take. The main voice is pitched 0.85 with a helm ring and a 23 ms slap. Under it runs the same take pitched 0.8 and filtered dark (the Pit half). The level matches the other guardians (loudnorm -19 LUFS, -2 dBTP).
 
 ## Branch and tests
-Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2), 21df78b6 (final-check fixes), 4bef8412 (his own engage roar; set-piece sounds stop on restart), 7a535913 (take: notch blows that land; --part=notch), a56e4835 + 4ec5df57 (HUD: the tagline wraps clear of the boss bar; idle meters 0.6), ca18960f (take: the engage and notch parts wait out his bark), 43ae1ea4 (the Twilight meters above the Curse row, with a heavy dark outline), feb2d138 ("Hold, chain!" +4 dB).
+Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8b (merge of story-systems 183fd1c7), 8a4dcc90 (import files), 6132be70 (merge of story-systems 2b0e1cd2), 21df78b6 (final-check fixes), 4bef8412 (his own engage roar; set-piece sounds stop on restart), 7a535913 (take: notch blows that land; --part=notch), a56e4835 + 4ec5df57 (HUD: the tagline wraps clear of the boss bar; idle meters 0.6), ca18960f (take: the engage and notch parts wait out his bark), 43ae1ea4 (the Twilight meters above the Curse row, with a heavy dark outline), feb2d138 ("Hold, chain!" +4 dB), b71bbe07 + d34fa9db (his set-piece and chain sounds on a BossSet bus, ducked about 5 dB while he names a special; BossSet made after the game's own buses).
 - On 8a4dcc90: wk_ tests (including the new wk_sounds group) 97 ok, 0 fail; story_ tests 226 ok, 0 fail.
 - Final run on 6132be70, wk_ and story_ together: 340 ok, 0 fail.
 - On 21df78b6: wk_ 97 ok, 0 fail.
 - On 4ec5df57: wk_ 102 ok, 0 fail (including the new checks: his own roar on engage, the restart stopping set-piece sounds, the tagline clear of the bar, an idle meter at 0.6).
+- On 986a0d41: wk_ plus sound, options, accessibility, fire, fire_rings and perf_ui, 307 ok, 0 fail. The new checks measure the duck on his Eclipse line: -4.7 dB 0.04 s after the line starts, held for the 1.4 s line, back 0.24 s after it ends. They also check which lines duck, that his voice and anyone else's sounds stay on their own bus, and that BossSet is the last bus.
 - On feb2d138: wk_ 104 ok, 0 fail. New checks: the meters sit above the Curse row and clear of a 900 px bark, and carry the outline. The louder "Hold, chain!" stays within its loudness band and doesn't clip.
 
 ## Final-check fixes (21df78b6), measured on take2 against take1
@@ -65,3 +67,4 @@ Branch wk-sounds: 2dd4ef9b (the sounds, wired), 42d20c07 (review fixes), b94e3c8
 - An idle meter was faint on the bright gold floor. The meters' labels and bars now carry a heavy dark outline (43ae1ea4).
 - "Hold, chain!" (Storm Chain) sat level with the special's own chains. It is now +4 dB through a per-line gain in the voice chain (feb2d138). Hear it in the notch clip.
   - The 36-card reel still plays the line at its old level.
+- The chains still covered the named shouts in the mix, though each line transcribes fine on its own. His set-piece and chain sounds (everything but his voice) now play on a new BossSet bus under World. It ducks about 5 dB while one of his three named shouts speaks (b71bbe07). Other bosses never use BossSet. This adds a bus to the shared layout. It is made last, so no other bus's index changes. Hear it in the notch clip.
