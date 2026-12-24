@@ -2,6 +2,12 @@
 
 Branch `gideon-fight-drops` @ **40307d01** (DepthsOfHell): the Fable check's fixes (40307d01), below; the four fixes of the coordinator's full-size check (1da006b8); the Sun Sigil's own stone (0f4f486e) and its drop's warmed landing rings (ed8d19b8); on the fix round (c6d23c26), on e96c4cce and the drop glory fix cf500d09. Each take has a short mp4 and gif, four full-size frames, and full-size `_keyNN` frames at the moments that matter. Captures: floor 12, seed 52, game camera (38°, zoom 8) plus close takes. Frames are full size. Clips are 30 fps (every 2nd frame at 60).
 
+## 2026-12-24: the Sun Sigil drops half the time (ea193c2a)
+AMSA chose 0.5. `gems.json` sun_sigil `drop_chance` 1.0 -> 0.5, as its own commit, **ea193c2a** on `gideon-fight-drops`. The drops tests check the tooltip and the rate: 51.2% of 3000 rolls.
+- **`bag/` is re-taken** on it, at the hero's item level, same as before. **`bag/bag_key14.png`** is the Sun Sigil's tooltip: "Boss gem · only Gideon leaves it **(50%**, after his fight, spared or finished)". `bag_key20.png` shows the same line with the Sigil in Dawnbreaker's socket. The key stills are now full-size PNGs, the frames as captured (1280x720); they replace the old `bag_key*.jpg`.
+- The drops are on **`tripo-rigs` at 33cf6637**, a fast-forward with AMSA's yes. That is the drops' 16 commits plus the chance commit. The drop-spot fix is not in it.
+- **The drop-spot fix** is **cc01d2c1** on `gideon-fight-drops`. The drops lie 1.5 m clear of his kneeling and lying body and his halo, off the laid arms and the hero, with no light over him at the game camera. W4 merges it and re-takes the story takes. **d87f35e0** makes the tests steady when the machine is busy.
+
 ## What is here
 | take | what |
 |---|---|
