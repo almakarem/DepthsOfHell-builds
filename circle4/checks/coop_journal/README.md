@@ -1,14 +1,15 @@
-# Co-op: journal pages wait their turn (coop_journal, 2026-12-24, updated for e9b1b521)
+# Co-op: journal pages wait their turn (coop_journal, 2026-12-24, updated for 28447470)
 
-Branch `coop-journal` (from release-dec22 0e771c88), now at e9b1b521, pushed and not merged. It merges only when AMSA
-taps. `coop_journal_0e771c88..e9b1b521.diff` holds the whole change at the branch head:
+Branch `coop-journal` (from release-dec22 0e771c88), now at 28447470, pushed and not merged into release-dec22: the
+next-build thread takes it into next-build itself (its 299e597d has the same code; next-build 761bbff7 is the build).
+`coop_journal_0e771c88..28447470.diff` holds the whole change at the branch head:
 - scripts/ui/screens.gd and scripts/main.gd;
 - scripts/net/net.gd, remote_hero.gd and coop_world.gd (the ENet fix, co-op only);
 - scripts/net/net_probe.gd (test probes and report fields only);
 - tests/run_tests.gd.
 
-The older diffs (..5b41bdfa, ..4687e52c) are kept as they were. The fixes since 5b41bdfa are under "Later fixes" and
-"The final check's four points" below.
+The older diffs (..5b41bdfa, ..4687e52c, ..e9b1b521) are kept as they were. The fixes since 5b41bdfa are under "Later fixes",
+"The final check's four points" and "The host's route labels" below.
 
 ## What was wrong
 
@@ -154,8 +155,25 @@ CoopWorld then frees the RemoteHero, but its `_process` still ran for the rest o
   pages, which is correct, so he now has iframes after his revive.
 - j24: coop_play's host logged 2 `Lambda capture at index 0 was freed` lines, as j8 did on 5b41bdfa. Both came from
   the test's own `_until` lambdas holding the reached-for pickup and the vote card as they were freed (backtrace
-  `_until`, run_tests.gd). e9b1b521 waits on them by instance id; j28 reruns coop_play on it. coop_play has no
-  ERROR-line check of its own; these counts are taken from its logs.
+  `_until`, run_tests.gd). e9b1b521 waits on them by instance id. coop_play has no ERROR-line check of its own;
+  these counts are taken from its logs.
+
+## The host's route labels (05b688d2; test b0301390, 28447470)
+
+- **The fault (from 3a22b55b).** `Net._route_of` runs only from `_on_auth`, SceneMultiplayer's auth callback, before
+  the host's `complete_auth`: the peer isn't admitted yet, so it isn't in `get_peers()`, and the `linked()` check
+  3a22b55b put there labelled every guest "lan", relayed and punched-through ones too. Only the host's lobby read it
+  (the "relayed" tag) and the roster. net_relay's real-relay asserts need a noray checkout, so no run here caught it.
+- **The fix (05b688d2).** `_route_of` reads ENet's peer again without `linked()`: the callback only runs for a peer
+  SceneMultiplayer still lists as authenticating, and one ENet drops leaves that list at once. `one_way`, `kick` and
+  `RemoteHero._lead` keep `linked()`.
+- **The test (b0301390; 28447470 renames its flag).** net_relay now starts with `_net_route_labels`, which needs no
+  relay server: two LAN guests, and as each hello arrives the test marks its ENet address as a relay port (Rue) or a
+  punched-through PC (Pip). The host must seat them "relay" and "direct", the lobby shows "relayed", and the host's log
+  gains no ERROR line. b0301390 didn't parse (its test relay's `open` flag clashed with `RelayClient.open()`);
+  28447470 names it `forced_open`.
+- **Runs.** The PC reruns (j29 net_relay, j30 coop_journal, j28 coop_play) were dropped before they started: the
+  next-build thread runs the whole rerun list in the cloud on its 299e597d, the same code, where it parsed and passed.
 
 ## Runs (Godot 4.7.2, headless, through c4guard; 0 SCRIPT ERROR / Parse Error in every log unless the row says so)
 
@@ -164,7 +182,7 @@ CoopWorld then frees the RemoteHero, but its `_process` still ran for the rest o
 | j25 journal_queue (solo) | 60b351c7 | 75 / 0, 0 ERROR lines | logs/j25_journal_queue_75-0.log |
 | j26 coop_journal | 60b351c7 | 65 / 0, 0 ERROR lines on both PCs; Bob's link drops, his seat goes 0.6 s later | logs/j26_coop_journal_65-0_host.log, logs/j26_coop_journal_bob.log, logs/j26_c_bob_last_report.json |
 | j27 coop_journal --journal-drop=kill | 60b351c7 | 62 / 0, 0 ERROR lines on both PCs; Bob's game killed, his seat goes 18.2 s later | logs/j27_coop_journal_kill_62-0_host.log, logs/j27_coop_journal_kill_bob.log |
-| j28 coop_play (3 PCs) | e9b1b521 | pending (queued for the heavy slot; added when it is in) | - |
+| j28 coop_play, j29 net_relay, j30 coop_journal | 28447470 | dropped here: run in the cloud by the next-build thread (see "The host's route labels") | - |
 | j24 coop_play (3 PCs) | 60b351c7 | 84 / 0; Bob 0 and Cid 0 ERROR lines, the host 2: the coop_play test's own lambdas (see the notes) | logs/j24_coop_play_84-0_host.log, logs/j24_coop_play_bob.log, logs/j24_coop_play_cid.log |
 | *Failed on the way, each fixed (see "Test fixes on the way"):* | | | |
 | j23 coop_journal --journal-drop=kill | 3a22b55b | 53 / 1, 1 SCRIPT ERROR (the host killed by mobs while waiting) | logs/j23_coop_journal_kill_53-1_host.log |
@@ -205,9 +223,10 @@ Notes on the logs:
   - wk_oath t4_test
 
   sanity_b has no rule on ERROR lines; only the two journal tests fail on them.
-- **Test-only commits.** 564e5bde, d514031b, 4687e52c, 0bcc6df5, 226220a8, 60b351c7 and e9b1b521 change
-  tests/run_tests.gd only (99238f9e: net_probe.gd's report only). The game's scripts changed in 6ee716f3 (j13 to j18
-  test that code), 3f51148e (the pause guard) and 3a22b55b (the ENet fix): j24 to j28 test the head's.
+- **Test-only commits.** 564e5bde, d514031b, 4687e52c, 0bcc6df5, 226220a8, 60b351c7, e9b1b521, b0301390 and 28447470
+  change tests/run_tests.gd only (99238f9e: net_probe.gd's report only). The game's scripts changed in 6ee716f3 (j13
+  to j18 test that code), 3f51148e (the pause guard), 3a22b55b (the ENet fix) and 05b688d2 (the route labels): j24 to
+  j27 test 60b351c7's, before 05b688d2.
 - **ERROR lines.** journal_queue and coop_journal fail on any engine `ERROR:` line, and none is on the allowed list
   (3f51148e allowed ENet's `peers.has` line for one commit; 3a22b55b fixed it and emptied the list again).
   The one it would have needed, j3's `Couldn't open directory ... xdg_c_bob/godot`, came from the test's own cleanup;
