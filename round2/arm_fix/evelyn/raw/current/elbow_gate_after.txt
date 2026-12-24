@@ -1,0 +1,16 @@
+== E:/armfix_work/evelyn/out/s8g.glb
+skin: E:/armfix_work/evelyn/wt/assets/characters/guardians/evelyn/evelyn_tripo.glb
+clip                       arm  flex  total  fore  wrist  wrap  base  elbow   flip  verdict (peaks at flex>110)
+evelyn_bash                 l    113      7     0      7     5    23      0    4.4  ok
+evelyn_combo                l    124     19     0     15    11    23      0    5.9  ok
+evelyn_combo                r    137     83    30     59    29    13      0    8.8  ok
+evelyn_leap                 l    119     12     0      9     7    23      0    8.5  ok
+evelyn_leap                 r    144    125     0     80    56    13      0    6.4  ok
+evelyn_plant                l    111      6     0      6     4    23      0    0.5  ok
+evelyn_plant                r    127     82    30     59    28    13      0    5.8  ok
+evelyn_roar                 l    113     32     0     28    21    23      0    1.8  ok
+evelyn_roar                 r    139     82    30     59    28    13      0    4.0  ok
+evelyn_wings                l    127     26     0     22    17    23      0    3.7  ok
+evelyn_wings                r    133     82    30     59    28    13      0    5.3  ok
+clips failing: 0 / 16
+elbow_gate: PASS

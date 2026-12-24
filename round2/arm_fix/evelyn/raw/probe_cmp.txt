@@ -1,16 +1,12 @@
-# Godot 4.7.2 in-game probe (tools/character_fit/evelyn_armfix/probe.tscn) on the branch's evelyn_clips.glb vs numpy FK of the same glb.
-# 12 bones (handslot.r/l, head, hips, feet, hand.r/l, lowerarm.r, upperarm.r, wrist.r, forearm_tw.r) x 21 times (0-2.0 s, dense around the f50 hit).
-import: E:/armfix_work/evelyn/jobs/imp_s8g.done script errors: 0
-probe lines: 1260
+PROBE_CMP evelyn_combo 264 samples: max pos 0.08 cm, max +Y 0.10 deg
+PROBE_CMP evelyn_plant 264 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP evelyn_wings 264 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP evelyn_roar 264 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP evelyn_idle 264 samples: max pos 0.00 cm, max +Y 0.00 deg
+PROBE_CMP PASS
 RESTS_DIFFER 0 []
 LENGTH evelyn_combo 2.0000 loop 0
 LENGTH evelyn_plant 1.8000 loop 0
 LENGTH evelyn_wings 1.8000 loop 0
 LENGTH evelyn_roar 2.2000 loop 0
 LENGTH evelyn_idle 3.0000 loop 1
-PROBE_CMP evelyn_combo 252 samples: max pos 0.08 cm, max +Y 0.10 deg
-PROBE_CMP evelyn_plant 252 samples: max pos 0.00 cm, max +Y 0.00 deg
-PROBE_CMP evelyn_wings 252 samples: max pos 0.00 cm, max +Y 0.00 deg
-PROBE_CMP evelyn_roar 252 samples: max pos 0.00 cm, max +Y 0.00 deg
-PROBE_CMP evelyn_idle 252 samples: max pos 0.00 cm, max +Y 0.00 deg
-PROBE_CMP PASS

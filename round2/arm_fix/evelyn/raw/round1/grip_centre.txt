@@ -1,0 +1,11 @@
+# Is the hilt still centred in the fist where the arm regrips (turns the fist round the grip)?
+# The regrip turns the hand about the slot's Y axis through the slot point. In Evelyn's rig the handle's centre line IS that axis:
+# sword verts in the slot frame, pommel to guard (y -0.142..+0.152 m, 2398 verts): XZ box centre within 0.6 mm of the slot Y axis
+# (principal axis 0.12 deg off slot Y). So the turn is about the handle's own centre line.
+# Measured per frame: the handle verts' centre in the hand frame, after vs before (the grip vs the authored one):
+evelyn_combo  max regrip 43 deg @f77: handle centre moved in the fist 0.15 mm there; max over the clip 0.15 mm @f77
+evelyn_plant  max regrip 33 deg @f45: handle centre moved in the fist 0.12 mm there; max over the clip 0.12 mm @f45
+evelyn_wings  max regrip 30 deg @f32: handle centre moved in the fist 0.11 mm there; max over the clip 0.11 mm @f32
+evelyn_roar   max regrip 20 deg @f60: handle centre moved in the fist 0.07 mm there; max over the clip 0.07 mm @f63
+# prop_gate "grip offset (axis to fist hollow)", max over the clip: before 0.039-0.040 m, after 0.039 m (combo, plant, wings, roar).
+# Close-ups at the largest regrip: combo_bash_f075.jpg / combo_bash_f078.jpg (42-43 deg): the hilt runs through the fist's centre.
