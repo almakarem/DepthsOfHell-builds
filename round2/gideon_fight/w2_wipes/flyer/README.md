@@ -51,7 +51,25 @@ gideon_hoh_thrown_props + gideon_hoh_jav + gideon_hoh_wipes: **166 ok, 0 FAIL, A
 
 ## Pictures
 
-- `release_throw.png`, `zoom_throw_g.png`: the hammer throw's release, close-up and game camera.
+- `release_throw.png`, `zoom_throw_g.png`: the hammer throw's release, close-up and game camera (re-taken with the tumble: see the update below).
 - `release_shieldthrow.png`, `zoom_shield_g.png`: the shield throw's release.
 - `jav225e_strip.png`: the javelin at aim 225 with this commit (game take f052-f060), close-up and game camera.
 - `release_javelin.png`: the earlier front-aim javelin release strip.
+
+## Update: the hammer tumbles (game commit `665f62d5`, on top of the kneel `464fe656`)
+
+- **Before:** frames f056-f060 showed it upright, head up, as it dropped past his belly and shin. It read as dropped, not thrown.
+- **Now:** it turns end over end from its release frame.
+  - It turns about UP x its flat line, so its head goes forward over the top, the way his arm swings.
+  - The release frame is still drawn exactly in his grip: jump 0.000 m.
+  - Its spin ramps from zero to the full 17.2 deg/frame over its first 5 frames: 3.4, 6.9, 10.3, 13.8, then 17.2.
+  - The shield and the javelin are unchanged.
+- **Test** (q5): the axis is UP x its line, at 1.00. It has turned 52 deg by f6, its head moving 0.22 -> 0.90 along its line. Full spin from f6.
+- **Its least 3D gap to his legs** during the flight (the 1.04 m above is the spear's):
+  - 2.009 m at f057, in the in-game take (his live legs, SHAFT lines);
+  - 2.033 m in the test (his legs frozen as at the release).
+  - The gap only grows after that: 2.51 m at f058, 3.00 m at f059.
+- **New pictures** (the take after the change, f055-f061):
+  - `release_throw.png`: close-up (top) and game camera (bottom).
+  - `zoom_throw_g.png`: the game camera, cropped wider, f056s-f062. The head comes forward from f059 and leads by f061.
+- 0 frames with the hammer both in his hand and flying.
