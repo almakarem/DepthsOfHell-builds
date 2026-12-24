@@ -1,7 +1,7 @@
 # Inquisitor arm fix (round 2), 2026-12-23
 
-Branch `arm-fix-inquisitor` (from tripo-rigs ec8a6c43), commits f601cd62, 7a40df4f, d0d56e9f, 4251fc82 (tip 4251fc82). **Nothing is merged.**
-Changed: `assets/characters/guardians/inquisitor/inquisitor_clips.glb`. Tools: `tools/character_fit/inquisitor_armfix/`. `run.sh` rebuilds the clips from ec8a6c43; a rerun matched the shipped file exactly (chdiff: no changed nodes).
+Branch `arm-fix-inquisitor` (from tripo-rigs ec8a6c43), commits f601cd62, 7a40df4f, d0d56e9f, 4251fc82 (arm fix), bdc48543, 9a3b4199 (sleeve fix; tip 9a3b4199). **Nothing is merged.**
+Changed: `assets/characters/guardians/inquisitor/inquisitor_clips.glb` (arm fix) and `inquisitor_tripo.glb` (sleeve fix, mesh only). Tools: `tools/character_fit/inquisitor_armfix/`. `run.sh` rebuilds the clips from ec8a6c43; a rerun matched the shipped file exactly (chdiff: no changed nodes).
 
 ## What was fixed
 Only arm bones were changed: upperarm / lowerarm / wrist / hand / handslot .r, forearm_tw.r, and the helpers upperarm_tw / elbow_h / deltoid. chains L also changed the .l upper arm, lowerarm, wrist and helpers, plus handslot.l on f69–f71 (fix 5); hand.l is unchanged. Rests, nodes and skins are byte-identical. All 14 clip lengths and event times are unchanged.
@@ -183,6 +183,95 @@ Head + hat silhouette (the wide brim), crossing frames that changed:
 - All 14 clips match to 0.000 cm / ≤ 0.041°, bones and props.
 - The one exception is walk's last frame (f83): 0.365 cm / 0.78° on lowerarm.l. That is the loop wrap to f0, and it is on an arm the fix did not change.
 
+## Sleeve inner edges: mesh fix (coordinator, 2026-12-23/24)
+Changed: `assets/characters/guardians/inquisitor/inquisitor_tripo.glb` (md5 76d2eb2e…). It is built by `iqsleeve_fix.py`, whose defaults rebuild the shipped file byte for byte. The clips are not part of this change: `inquisitor_clips.glb` is the arm-fix file above, unchanged.
+
+**Before**
+- The forearm cuff is a separate tube, 100 % forearm_tw. It is open at its elbow end: inside the red-trimmed rim there is only a short toothed lip, then the hollow tube.
+- At rest, the upper sleeve's torn end sits about 2 cm inside the cuff. When the elbow bends, it pulls out, so you see into the hollow cuff.
+- In Godot's double-sided shading, those faces seen from behind read as **dark spiky flaps**: the lip teeth, the torn end and the elbow-fold shards.
+  - Worst: chains R f20–36, plus verdict and brand at the cuff top.
+  - The L arm has the same build and showed it too (chains L f89/93, shackle, confess, idle), so both arms are fixed.
+
+**Fix** (both arms). It follows guardian_lessons §21: a glb edit that only **adds primitives** (2 → 10).
+- Rests and animation keys are untouched. Nodes, skins, IBMs, animations and primitives 0–1 are byte-identical, and the new data is appended. The tool asserts this and refuses an already-fixed rig.
+- Every added part uses his own cloth (material 0's textures and normal map).
+- Every added part carries the same 4 pose correctives as his mesh. Without them, Godot drops the surface (§24). The cloth would also float off the sleeve where the elbow corrective moves it (up to 77 mm on R, 107 mm on L).
+
+Four parts per arm:
+1. **Cap** (`cap.r/l`). A fan that closes the cuff's open top 1 mm inside its rim. It is skinned 100 % forearm_tw, like the cuff.
+2. **Inner sleeve** (`plug.r/l`). A closed tube under the elbow, from the upper arm into the cuff, at 0.8× the local sleeve radius. A bend then shows cloth instead of a hole, as on Gideon HoH.
+   - It is skinned from the sleeve and cuff around it, then smoothed over the tube. Unsmoothed, it stretched into thin spikes in chains' deep bend.
+   - **New in this build: fitted to the view.** In the first build (3i), the tube's end rings poked out between the torn upper-sleeve end and the cuff rim. That made a dark **collar** on idle R and **domes** on brand R at the game camera.
+   - Now, in every frame of every clip, each tube vertex is pulled in as far as needed to stay inside the arm's outline seen from the game camera. It is pulled in to half its offset at most.
+   - **chains is the exception.** There, the vertices that would be pulled in are the ones covering the source's shards in the cuff opening (all 16 are in view). So in chains the pull is given back through the tube's own elbow corrective, which only chains drives (R up to 0.77, L up to 0.69). Its delta carries the pull back at k = 1.296 (R) and 1.458 (L).
+   - `sleeve/inquisitor_sleeve_collar_domes.jpg` shows the result in Godot at idle R f60 and brand R f22/f30, as source | 3i | thin backing only | shipped. The collar and domes are gone.
+   - **Tried and dropped:** making the tube whole at ~85° instead (k 2.333).
+     - It removed 502 shard px over chains.
+     - But it added 6,918 px of tube outside the arm's outline at the game camera (up to 140 px a frame at f101–104).
+     - It bulged past the thin-backing-only build at chains f28.
+3. **Backing** (`twin_out/in.r/l`). This is Lucia's armpit backing, applied to the elbow-to-wrist sleeve and cuff (R 1,179 faces, L 1,328).
+   - Each face gets two one-sided twins: one outside with the same winding, and one 0.2 mm inside, flipped. From either side you meet a front-facing, lit copy of the same cloth.
+   - **The outer twin now sits 0.3 mm out (it was 1.5 mm).** At 1.5 mm it caused the sawtooth along the cuff edge, the specks and the V.
+   - Sliver quads bridge the sharp source folds, so no hairline cracks show the dark back face.
+   - The material, `inquisitor_sleeve_backing`, is a copy of material 0 with doubleSided off.
+
+**Gates (shipped file)**
+- **§24:**
+  - bsaudit ok: 10 primitives, 4 targets each.
+  - The Godot 4.7.2 import shows 0 `p_blend_shapes.size() != blend_shapes.size()` lines.
+  - surfcheck: 0 fails; primitives 10 = surfaces 10; blend shapes 4.
+- **Arm gates, re-run on the shipped rig:**
+  - A 28/28 PASS, 0 FAIL. B: 0/28 failing. elbow_gate PASS.
+  - The skin-band roll reads from the rig's weights, so the added cloth moves it by at most 1° (chains L wrap 20 → 21).
+- **probe_cmp PASS**, with layers on and bare (`tables/probe_cmp_sleeve_*.txt`).
+  - Every clip matches to 0.000 cm / ≤ 0.041°.
+  - The one exception is walk f83's loop wrap, as above.
+- **No new clipping through the arm or haft.** `propclear.py` checks the brand and the shackle against the added cloth on every frame: 0 new frames.
+- **Sleeve gate** (`sleevegate.py`, `tables/sleevegate_shipped.txt`). It is a numpy rasterizer using Godot's shading rules, with the correctives applied as `pose_correctives.gd` applies them. It covers all 14 clips, both arms and 4 views: 4,800 renders.
+  - **BF** counts back-face pixels of the sleeve shell, i.e. the dark flaps: **2,543,120 → 30,386 (1.2 %)**. 3i had 31,864.
+  - **POKE** counts added cloth outside the old outline: **28,482 px** (3i: 74,527).
+    - Outside chains R, no clip exceeds 1,783 px (brand R). In 3i the most was 8,375.
+- **Cuff-opening shards** (`shardgate.py` + `opening.py`; per frame in `tables/opening_perframe.tsv`).
+  - This counts the px where the shell's inside shows within the cap and tube footprint.
+  - chains R is counted every frame and chains L every 2nd frame, in three views; units are 2.1 mm raster px.
+
+| view | 3i | thin backing only | shipped |
+|---|---|---|---|
+| chains R, game camera | 17,947 | 19,983 | 20,480 |
+| chains R, 45° outer side | 15,005 | 16,132 | 16,113 |
+| chains R, 45° inner side | 10,850 | 12,819 | 13,212 |
+| chains L, game camera | 1,259 | 1,759 | 1,780 |
+
+- The +11 % from 3i to thin-backing-only is the backing change itself. 3i's 1.5 mm outer twin covered some torn-edge slivers as a side effect, and that same offset made the sawtooth.
+- The shipped build stays within 10 px of thin-backing-only on every frame except these:
+  - R game camera f10–17 and f108 (up to +38);
+  - R inner side f6–11 and f109–112 (up to +59);
+  - a few L inner-side frames (up to +21).
+
+**Residual, known (§23): chains R f6–17 and f108–112.**
+- Pale shards show in the cuff opening: 190–266 raster px a frame at the game camera in f10–17 and f108 (3i: 151–212). They also show from the inner side in f6–11 and f109–112.
+- They are the source's torn upper-sleeve ends. They now read as lit cloth, not the source's dark flaps.
+- `sleeve/inquisitor_sleeve_residual_chains_r_f9_f21.jpg` shows them before | after at 2×:
+  - f13 and f15 at the game camera;
+  - f9 at the inner side;
+  - f17 and f21 at the outer side.
+- Also present in the before shots, so they are his torn-edge geometry, not damage from this fix:
+  - the short teeth pointing up into the cuff in verdict's and brand's cuff-top views;
+  - the light star-shaped flaps under the L fold.
+
+**Mesh audit (`audit/`): PASS.**
+- How it was run: `handoff/tools/mesh_audit/audit.py`, a Blender render driving the correctives, against raw Tripo M14. It was run twice with the same clips and pose: once on the shipped rig and once on the source rig.
+- **No arm loses area.** Removed vs raw: 2,930 → 2,925 cm² in total. Forearm 155 → 152 cm² (L) and 174 → 172 cm² (R); the added cloth covers a little.
+  - The removal itself is the older cc0 hand swap ("hand-island part" in `summary.txt`), the same in both rigs.
+- **No new view into a shell.** Enclosed-background counts (magenta in `sheet.jpg`) are the same or lower:
+  - pit_low 20,894 → 20,843 and 21,070 → 21,020;
+  - test2_upper_in 119 → 4.
+  - The pit_low ones are the background between the raised arm and the torso, not holes.
+  - The dark gap at his face in `clip_fore_in` is the camera's near plane cutting the head at the audit's pick (pyre L, arm overhead at 140°). It is identical in the source rig (`clip_fore_in_source_vs_shipped.png`).
+- **From inside the forearm sleeve, the first surface now faces the viewer.** The audit's inward-facing first hits go from 0 to up to 48 of 48 rays. That is the inner backing working: a lit front face instead of a back face.
+- Files: `summary.txt`, `sheet.jpg` and `holes.json` (shipped); `*_source_rig.*` (source); `crops.jpg`; `audit.json`.
+
 ## Self-review (§13) and independent reviewer
 **Self-review findings, all fixed before the review:**
 - skip-unchanged used too coarse a threshold;
@@ -194,7 +283,8 @@ Head + hat silhouette (the wide brim), crossing frames that changed:
 - **chains R, elbow (should-fix or accept).** In the close-ups at f12–f104 (worst f20–f36), dark shards of the sleeve's torn inner edge show around the elbow. The source's inverted elbow hid them.
   - I checked by restoring each helper track to the source: upperarm_tw, elbow_h, forearm_tw and deltoid. The shards stay in every case (`inquisitor_chains_r_elbow_helper_test.jpg`). This is mesh: Tripo's flat sleeve triangles at a 123° bend.
   - It matches guardian_lessons §4 (the death sleeve shards): no change to elbow angle, forearm roll or twist hides these; only re-meshing or moving the whole arm would. Neither is in scope.
-  - At in-game pixels the elbow reads as a closed, rounded sleeve in both, with the cuff line intact (`inquisitor_chains_r_elbow_gamepx.jpg`, f20 / f28 / f36 at az0 and az45). **Left as is**, under the game-camera bar. A sleeve re-mesh (like gideon_mesh_fix/sleeve.py) is the follow-up if it should go in the close-ups too.
+  - At in-game pixels the elbow reads as a closed, rounded sleeve in both, with the cuff line intact (`inquisitor_chains_r_elbow_gamepx.jpg`, f20 / f28 / f36 at az0 and az45).
+  - **Now fixed in this round** by the sleeve mesh fix (see **Sleeve inner edges** above; one residual listed there): AMSA judges in close-up, so the known flaw does not ship.
 - **Minor, all within limits:**
   - chains R total now sits at −80 to −82 (it was −39 to −70; limit 85), with no cuff twist;
   - roar f98 wrist flex 35, pyre f134 flex 34 (limit 40);
@@ -217,10 +307,39 @@ Head + hat silhouette (the wide brim), crossing frames that changed:
   - the regrip reads better seated.
 
 ## Sheets
-- `inquisitor_<clip>_r_strip.jpg`: before above after, the same 6 frames. Rows: a close-up from the game camera direction with bones and elbow arrows, then the game camera at az0 and az45. Strips exist for verdict, roar, brand, chains_r, chains_l, confess, pyre, splash and heat, plus `inquisitor_regrip_r_strip.jpg` (idle, walk, run, hit, shackle and death at one frame each).
+What each sheet is made from (§25):
+- **In-game takes:** Godot 4.7.2 with the game's own shading and `pose_correctives.gd`.
+- **Blender renders driving the correctives:** `render_arm.py` / `iqclip.py` with `corr_hook.py`, which sets the 4 corr_* shape keys per frame as the game does.
+- **Arm-fix-round renders:** the elbow corrective is non-zero only in chains, and the shoulder-raise corrective only in pyre and verdict. Renders of the other clips are therefore exact without correctives, but they show the source mesh (before the sleeve fix).
+
+**Sleeve (in-game takes):**
+- `sleeve/inquisitor_sleeve_r.jpg` and `sleeve/inquisitor_sleeve_l.jpg`: before | after.
+  - Frames: chains f20/f28/f36 (R) and f89/f93 (L), plus chains' worst shard frames (R f9/13/15/17/21/47/56/110, L f72/80/94/102); verdict, brand, shackle, confess and idle.
+  - Views: the game camera, his 45° side, and into the cuff top.
+- `sleeve/closeups/`: all 53 shots as full-size 768 px before | after pairs. 41–52 are the chains worst frames of the shard count.
+- `sleeve/inquisitor_sleeve_collar_domes.jpg` and `sleeve/inquisitor_sleeve_residual_chains_r_f9_f21.jpg`: 2× crops from those takes (see above).
+
+**Arm strips and movies:**
+- `inquisitor_<clip>_r_strip.jpg`: before above after, the same 6 frames.
+  - Rows: a close-up from the game camera direction with bones and elbow arrows, then the game camera at az0 and az45.
+  - **verdict, chains_r, chains_l, pyre and `inquisitor_chains_l_spike_strip.jpg`:** Blender renders driving the correctives. Before = source rig and clips; after = the shipped rig (sleeve fix) and clips.
+  - **roar, brand, confess, splash, heat, `inquisitor_regrip_r_strip.jpg` (idle, walk, run, hit, shackle and death at one frame each) and `inquisitor_shackle_l_f080_090_strip.jpg`:** arm-fix-round renders.
 - `inquisitor_<clip>_r_before_after.gif`: the movie, before | after, at the game camera (game pixel density) and a close-up following the R forearm.
+  - All 8 are Blender renders driving the correctives, with the shipped rig in the after half.
 - `worst_total/`: full-size forearm and wrist sheets at each clip's worst-TOTAL frame, before and after (both the before-worst and the after-worst frame).
+  - The chains, pyre and verdict frames are Blender renders driving the correctives (shipped rig in "after").
+  - The rest are arm-fix-round renders.
 - `inquisitor_chains_l_spike_strip.jpg`: chains L f66 and f68–f72, before above after: the shackle flick (fix 5).
-- `inquisitor_shackle_l_f080_090_strip.jpg`: shackle L, every frame f80–f90 (the yank at the `chain` beat; this arm is unchanged).
-- `inquisitor_chains_r_elbow_gamepx.jpg` and `inquisitor_chains_r_elbow_helper_test.jpg`: the chains R elbow check described above.
-- `tables/`: A and B audits before and after, elbow_gate, the §22 world-turn gate before and after, world flips, motion, channels changed, and the face / clearance logs.
+- `inquisitor_shackle_l_f080_090_strip.jpg`: shackle L, every frame f80–f90. This is the yank at the `chain` beat; this arm is unchanged.
+
+**Other files:**
+- `inquisitor_chains_r_elbow_gamepx.jpg` and `inquisitor_chains_r_elbow_helper_test.jpg`: the reviewer's chains R elbow check described above.
+  - They were made **before** the sleeve fix and before §25 (no correctives), and they show the shards the fix removes.
+  - They are the record of that flag, not media to judge.
+- `audit/`: the mesh audit, shipped rig and source rig (summaries, sheets, hole counts, crops).
+- `tables/`, arm fix: A and B audits before and after, elbow_gate, the §22 world-turn gate before and after, world flips, motion, channels changed, and the face / clearance logs.
+- `tables/`, sleeve fix:
+  - `armA_sleeve.txt`, `armB_sleeve.txt` and `elbow_gate_sleeve.txt` (arm gates on the shipped rig);
+  - `probe_cmp_sleeve_*.txt`;
+  - `sleeve_godot_import.txt` (import, surfcheck, bsaudit);
+  - `sleevegate_shipped.txt`, `opening_perframe.tsv` and `propclear_shipped.txt`.

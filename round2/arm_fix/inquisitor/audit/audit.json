@@ -1,0 +1,346 @@
+{
+ "gid": "inquisitor",
+ "raw": "M14_front_Man_in_dark_worn_religious_attire_with_chains_Tripo_P2_Game_Ready_300e3a52.glb",
+ "game_scale": 0.9195,
+ "materials": [
+  [
+   "inquisitor",
+   false
+  ],
+  [
+   "malakar_hands",
+   false
+  ],
+  [
+   "inquisitor_sleeve_backing",
+   true
+  ]
+ ],
+ "height_glb": 2.349,
+ "raw_tris": 19705,
+ "cur_tris": 48585,
+ "cur_hand_tris": 13192,
+ "align_mean_mm": 3.17,
+ "align_rot_k": 3,
+ "raw_removed_total_cm2": 2924.7,
+ "arms": {
+  "L": {
+   "upperarm_cm2": 27.2,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 152.2,
+   "hand_cm2": 804.7,
+   "above_wrist_cm2": 179.5,
+   "above_wrist_reach_cm": 60.4,
+   "islands_above_wrist": [
+    {
+     "island_cm2": 47665.5,
+     "removed_above_wrist_cm2": 155.3,
+     "removed_total_cm2": 390.4,
+     "removed_frac": 0.01,
+     "reaches_hand": true,
+     "reach_above_wrist_cm": 60.4,
+     "centre": [
+      0.36,
+      0.067,
+      1.48
+     ]
+    },
+    {
+     "island_cm2": 996.6,
+     "removed_above_wrist_cm2": 24.2,
+     "removed_total_cm2": 828.9,
+     "removed_frac": 0.83,
+     "reaches_hand": true,
+     "reach_above_wrist_cm": 1.9,
+     "centre": [
+      0.518,
+      -0.016,
+      1.23
+     ]
+    }
+   ],
+   "island_losses_ge5cm2": 2,
+   "hand_island_above_wrist_cm2": 179.5,
+   "noncc0_past_wrist_cm2": 0.0,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  },
+  "R": {
+   "upperarm_cm2": 43.1,
+   "elbow_cm2": 0.0,
+   "forearm_cm2": 171.7,
+   "hand_cm2": 804.6,
+   "above_wrist_cm2": 214.8,
+   "above_wrist_reach_cm": 60.4,
+   "islands_above_wrist": [
+    {
+     "island_cm2": 47665.5,
+     "removed_above_wrist_cm2": 177.2,
+     "removed_total_cm2": 390.4,
+     "removed_frac": 0.01,
+     "reaches_hand": true,
+     "reach_above_wrist_cm": 60.4,
+     "centre": [
+      -0.309,
+      0.081,
+      1.552
+     ]
+    },
+    {
+     "island_cm2": 996.6,
+     "removed_above_wrist_cm2": 24.2,
+     "removed_total_cm2": 828.8,
+     "removed_frac": 0.83,
+     "reaches_hand": true,
+     "reach_above_wrist_cm": 1.9,
+     "centre": [
+      -0.518,
+      -0.016,
+      1.23
+     ]
+    },
+    {
+     "island_cm2": 1141.6,
+     "removed_above_wrist_cm2": 13.3,
+     "removed_total_cm2": 13.3,
+     "removed_frac": 0.01,
+     "reaches_hand": true,
+     "reach_above_wrist_cm": 13.1,
+     "centre": [
+      -0.521,
+      0.004,
+      1.367
+     ]
+    }
+   ],
+   "island_losses_ge5cm2": 3,
+   "hand_island_above_wrist_cm2": 214.7,
+   "noncc0_past_wrist_cm2": 0.0,
+   "old_shell_forearm_skinned_cm2": 0.0,
+   "old_shell_bones": []
+  }
+ },
+ "contact_zone_removed": {
+  "L": {
+   "cm2": 0.0,
+   "where": null
+  },
+  "R": {
+   "cm2": 2.3,
+   "where": [
+    -0.29,
+    0.02,
+    1.11
+   ]
+  }
+ },
+ "other_removed_clusters": [
+  [
+   203.6,
+   [
+    -0.18,
+    0.15,
+    0.15
+   ]
+  ],
+  [
+   130.8,
+   [
+    0.05,
+    -0.03,
+    0.73
+   ]
+  ],
+  [
+   88.3,
+   [
+    0.17,
+    0.16,
+    0.22
+   ]
+  ],
+  [
+   87.1,
+   [
+    -0.15,
+    0.05,
+    0.13
+   ]
+  ],
+  [
+   66.5,
+   [
+    0.02,
+    0.05,
+    0.53
+   ]
+  ],
+  [
+   59.6,
+   [
+    -0.24,
+    0.08,
+    0.75
+   ]
+  ]
+ ],
+ "clips": [
+  "inquisitor_brand",
+  "inquisitor_chains",
+  "inquisitor_confess",
+  "inquisitor_death",
+  "inquisitor_heat",
+  "inquisitor_hit",
+  "inquisitor_idle",
+  "inquisitor_pyre",
+  "inquisitor_roar",
+  "inquisitor_run",
+  "inquisitor_shackle",
+  "inquisitor_splash",
+  "inquisitor_verdict",
+  "inquisitor_walk"
+ ],
+ "pick": {
+  "clip": "inquisitor_pyre",
+  "frame": 31,
+  "side": "l",
+  "raise_deg": 139.6,
+  "elbow_deg": 5.1
+ },
+ "test_pose_l": [
+  140.0,
+  115.0
+ ],
+ "test_pose_r": [
+  140.0,
+  115.0
+ ],
+ "coverage": {
+  "test140_l": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 27.0,
+     "body_side_pct": 0.0,
+     "first_hit_facing_axis": 13
+    },
+    {
+     "t": 0.5,
+     "all_pct": 40.0,
+     "body_side_pct": 0.0,
+     "first_hit_facing_axis": 19
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 13
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 45
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 48
+    }
+   ]
+  },
+  "test140_r": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 27.0,
+     "body_side_pct": 0.0,
+     "first_hit_facing_axis": 13
+    },
+    {
+     "t": 0.5,
+     "all_pct": 42.0,
+     "body_side_pct": 0.0,
+     "first_hit_facing_axis": 20
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 27
+    },
+    {
+     "t": 0.5,
+     "all_pct": 94.0,
+     "body_side_pct": 84.0,
+     "first_hit_facing_axis": 41
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 48
+    }
+   ]
+  },
+  "clip_l": {
+   "upperarm": [
+    {
+     "t": 0.3,
+     "all_pct": 44.0,
+     "body_side_pct": 84.0,
+     "first_hit_facing_axis": 19
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 23
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 0
+    }
+   ],
+   "forearm": [
+    {
+     "t": 0.3,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 30
+    },
+    {
+     "t": 0.5,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 17
+    },
+    {
+     "t": 0.7,
+     "all_pct": 100.0,
+     "body_side_pct": 100.0,
+     "first_hit_facing_axis": 12
+    }
+   ]
+  }
+ }
+}

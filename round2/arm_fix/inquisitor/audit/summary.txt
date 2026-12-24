@@ -1,0 +1,14 @@
+===== audit_ship align 3.17 mm H 2.35 raw removed total 2925 cm2 cur tris 48585 cc0 tris 13192 mats [['inquisitor', False], ['malakar_hands', False], ['inquisitor_sleeve_backing', True]]
+  L up 27 elb 0 fore 152 hand 805 | above-wrist 180 cm2 reach 60 cm, isl>=5: 2, hand-island part 180 | non-cc0 past wrist 0, forearm-skinned shell 0 []
+     isl 47666 rm_above 155 rm_tot 390 frac 0.01 hand True reach 60 at [0.36, 0.067, 1.48]
+     isl 997 rm_above 24 rm_tot 829 frac 0.83 hand True reach 2 at [0.518, -0.016, 1.23]
+  R up 43 elb 0 fore 172 hand 805 | above-wrist 215 cm2 reach 60 cm, isl>=5: 3, hand-island part 215 | non-cc0 past wrist 0, forearm-skinned shell 0 []
+     isl 47666 rm_above 177 rm_tot 390 frac 0.01 hand True reach 60 at [-0.309, 0.081, 1.552]
+     isl 997 rm_above 24 rm_tot 829 frac 0.83 hand True reach 2 at [-0.518, -0.016, 1.23]
+     isl 1142 rm_above 13 rm_tot 13 frac 0.01 hand True reach 13 at [-0.521, 0.004, 1.367]
+  contact {'L': {'cm2': 0.0, 'where': None}, 'R': {'cm2': 2.3, 'where': [-0.29, 0.02, 1.11]}} other [[203.6, [-0.18, 0.15, 0.15]], [130.8, [0.05, -0.03, 0.73]], [88.3, [0.17, 0.16, 0.22]], [87.1, [-0.15, 0.05, 0.13]]]
+  pick {'clip': 'inquisitor_pyre', 'frame': 31, 'side': 'l', 'raise_deg': 139.6, 'elbow_deg': 5.1} test [140.0, 115.0] [140.0, 115.0]
+  cov test140_l upperarm:27|0|13/40|0|19/100|100|0 forearm:100|100|13/100|100|45/100|100|48
+  cov test140_r upperarm:27|0|13/42|0|20/100|100|0 forearm:100|100|27/94|84|41/100|100|48
+  cov clip_l upperarm:44|84|19/100|100|23/100|100|0 forearm:100|100|30/100|100|17/100|100|12
+  holes {'z8_facing': 26, 'z8_FL': 107, 'z8_FR': 70, 'clip_elbow_side': 0, 'clip_elbow': 0, 'clip_pit': 0, 'clip_pit_low': 2124, 'clip_fore_in': 0, 'clip_upper_in': 0, 'test_elbow': 0, 'test_pit': 0, 'test_pit_low': 20843, 'test_fore_in': 0, 'test_upper_in': 0, 'test2_elbow': 0, 'test2_pit': 0, 'test2_pit_low': 21020, 'test2_fore_in': 0, 'test2_upper_in': 4}

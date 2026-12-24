@@ -1,0 +1,17 @@
+start 2026-12-24 00:28:10 glb md5 76d2eb2ecc7f
+sh_import rc 0 43s
+import blend-shape errors: 0 (must be 0)
+sh_surf rc 0 63s
+surfcheck: ok inquisitor/wt assets/characters/guardians/inquisitor/inquisitor_tripo.glb mesh0 prims=10 surfaces=10 blend_shapes=4 | SURFCHECK inquisitor/wt fails=0 files=138
+sh_close_before rc 0 103s
+sh_close_after rc 0 146s
+shots before 53 after 53
+sh_probe0 rc 0 156s
+sh_probe1 rc 0 164s
+done 164s
+probe_cmp bare=0: PROBE_CMP PASS
+probe_cmp bare=1: PROBE_CMP PASS
+pairs 53
+
+bsaudit:
+ok	inquisitor/wt	assets\characters\guardians\inquisitor\inquisitor_tripo.glb	mesh0:inquisitor	prims=10 targets=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
