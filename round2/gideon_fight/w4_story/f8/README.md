@@ -39,6 +39,8 @@ The take only walks the hero and picks the menu options. The rest runs through t
 - He walks off armed, and the halo stays on the grass.
 - The stills: `rise_00`-`rise_04`, `still_arms_home_f1064`, `still_walkoff_f1200`.
 
+**Note for AMSA: the halo left on the grass is on purpose.** It is a story beat, not a leftover. Heaven has let go of his hand: spared, he takes up his own arms and walks into the dark without it. Finished, it lies by him.
+
 **The hero.**
 - He stands aside at a spot 0.8 m or more off the laid hammer, shield and halo, on screen and on the ground.
 - Here: 0.87 m (the hammer).
@@ -53,6 +55,8 @@ The take only walks the hero and picks the menu options. The rest runs through t
 - The returning arms' wake during the rise (`rise_02`, `rise_03`: thick orange streaks) is W2's to fix (the recall wake cut).
 - The loot beam's wide pale slab over him in the finish (`join_*`, `still_fallen`) is being fixed by W3 on gideon-fight-drops: the drops move 1.5 m or more clear of his body and the halo, with no beam over him at the game camera.
 
-A re-take of finish and spare follows once both changes are merged.
+The final finish and spare takes will be shot on gideon-fight-int once both changes and W3's sun stone (G11) are merged there. On the story branch the Sun Sigil still shows as the old pale grey pyramid.
+
+**The Dawnbreaker's Lv 40.** The take's hero is level 40 (gideon_fight_take.gd sets it). GideonDrops.item_level takes the higher of the floor's drop level and the hero's level, capped at 5 over the hero. The door floor is at most floor 17, so its drop level is at most 18 plus any Threat bonus, and the hero's 40 wins. The item is Lv 40: the hero's own level, 0 over.
 
 The sheets are full-size crops, nothing scaled down. Each row is the game view, then front-left, then front-right.
