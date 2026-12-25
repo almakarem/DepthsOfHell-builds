@@ -43,6 +43,7 @@ The whole takes are not frame-identical between runs (rain, timing), so OpenGL i
 | 03 (blue box, top left) | the lighter strip with the hard bottom edge, DX12 | **Floor lighting, not an effect.** It is floor 12's own lighting: there at f00 before the drop, and in BEFORE. It goes with R1. |
 | 04 | Dawnbreaker + Sun Sigil lying on the floor (close-up f42) | Fine. The models are unchanged. The stock legendary beam over the sword is routed (R2/R3). |
 | 05, 06 | Dawn Arc charge: blade gleam + glint motes (f17) | **Fixed.** The pale yellow puff is now the orange glow OpenGL shows (`tuning/glint_linear_close_f17.png`). |
+| 05, 06 | the loose round motes round the blade and legs (cream, about (236,212,186), on DX12 before and after) | **Stock, routed.** They are not the Dawn Arc glint: they are SwingPose's charge motes (scripts/player/swing_pose.gd `ChargeEnergy`, drawn with shaders/particle_add.gdshader), in world space, so they trail the swing and linger about 0.5 s after the release. On Forward+ they get the haze and their colour is not taken to linear (R4). No local override: the code stays at 05954e47, the DX12 candidate. |
 | 07, 08 | Dawn Arc sweep ribbon (f30) | **Fixed.** Cream became deep gold. |
 | 09 | Dawn Arc wave on the floor (f36) | **Fixed.** The crescent is amber. The white spiked ring and burst at the hit are stock hit FX and are white on OpenGL too. |
 | 10, 11 | Sun Sigil burst (f07 / f06) | **Fixed.** The blades are gold, not cream. |
