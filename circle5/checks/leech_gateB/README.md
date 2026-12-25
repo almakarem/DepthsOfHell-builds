@@ -117,13 +117,12 @@ Hard sink anywhere: none below -0.68 cm. Seam: last key vs first key.
   AnimationPlayer the way own_clips does it (rotation tracks, root position, no scale). Bone probe (lesson 20): 22
   probes, Godot's played pose vs the glb keys within 2.4 mm / 0.25 deg (Godot's import key optimiser).
 - Renderer for every image here: Godot (step pages, close-ups, attack silhouettes, ground-contact frames); the
-  silhouette fills are the exported clip's skinned triangles at the same camera. `lunge_final_numpy_preview.jpg` is my
-  numpy painter (see open faults).
+  silhouette fills are the exported clip's skinned triangles at the same camera.
 
 ## What I looked at myself, at full size
 
 attack_silhouettes; cu_Strike_windup; cu_Lunge_gather; cu_Coil_coiled (before the coil fix); cu_Death_curl;
-step_Strike_1; step_Death_1 and _2 (the whole death); step_Lunge_1 and step_Coil_1 after the review fixes; numpy
+step_Strike_1; step_Death_1 and _2 (the whole death); step_Lunge_1 (final key) and step_Coil_1 after the review fixes; numpy
 strips of every clip while keying (mouth paths and per-frame numbers for every clip). One independent Opus reviewer was
 given only the sheets and the numbers; it found no criticals; its should-fix flags (Lunge held straight after the
 thrust with no visible clamp; Coil tail disc lifting 5.5 cm and popping; Drain pulse too small at the game camera) were
@@ -132,10 +131,7 @@ the world vertical: tail band 5.45 -> 0.00 cm, slower curl/uncoil, 2.5 s; Drain 
 
 ## Open faults (known)
 
-1. **Lunge Godot pages are one key behind**: the front ride-high through the dash (sucker 0.25 -> 0.53 m up) went in
-   after Godot take g2; Godot grants are blocked right now, the re-render is queued. Its numbers in the tables are
-   from the committed glb; `lunge_final_numpy_preview.jpg` shows the committed key (numpy painter, not Godot).
-   The attack silhouette page's Lunge row shows the g2 render next to the committed key's silhouette.
+1. Lunge: the front ride-high through the dash (sucker 0.53 m up) is right in the numbers and in the Godot pages (take g2, re-rendered 17:40Z, probe 0.17 mm) but only lifts the head ~20 px at the game camera tile.
 2. Lunge's gather S reads as lumps along the fat body at the game camera; its read in game is the dash itself.
 3. Coil ends in a C like the death curl; only the upright body (vs the rolled pale belly) tells them apart.
 4. Drain pulse is ~14 cm of back heave: clear in close-ups, small at the game camera.
