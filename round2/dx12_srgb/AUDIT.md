@@ -16,7 +16,7 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 
 - Also made source_color on dx12-colours 10bea3b8 (unmerged): Lazarus's lazarus_fx.gd 622/623 and 766/767, shaders/court_seal.gdshader 13/14, shaders/defiance_rune.gdshader 18-20 (status column).
 
-- Fixed already: Gideon fight 1's wave, spear and Judgement column on branch gideon-fx-srgb (this round, not merged); Gideon HoH's RIBBON / CRACK on arm-fix-gideon_hoh 41ff902d (not merged). On next-build, shaders/lava.gdshader is rewritten with source_color and shaders/gideon_warn.gdshader is gone (the floor-warnings merge), so those rows are tripo-rigs only.
+- Fixed already: Gideon fight 1's gideon_fx.gd colours on branch gideon-fx-srgb (this round, not merged): the wave, spear and Judgement column, the light shapes and slabs, Sun Brand's flames, the Final Judgement's lit field, solid shafts, god rays and light pools (all but its heat layer, see its row); Gideon HoH's answering shafts (GideonHohReads.answer_shaft, its SHAFT colours, Vector3 -> Color: gideon-fight-wipes only, not on these branches) fixed on gideon-fight-wipes (W2); Gideon HoH's RIBBON / CRACK on arm-fix-gideon_hoh 41ff902d (not merged). On next-build, shaders/lava.gdshader is rewritten with source_color and shaders/gideon_warn.gdshader is gone (the floor-warnings merge), so those rows are tripo-rigs only.
 
 - Darks suffer most: a scorch body of 0.11 shows as 0.37 (28 -> 94 of 255), so every landing scorch reads as a grey-brown smudge on D3D12, not a burn.
 
@@ -53,16 +53,16 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 | scripts/combat/dawn_arc.gd:359 | `edge` | Dawn Arc gem: the blade ribbon (Ribbon) | both | default only | (255, 178, 61) | (255, 217, 133) | W3, in progress |
 | scripts/combat/evelyn_fx.gd:243 | `body` | Shared landing scorch (as above), its dark middle | both | Vector3 (evelyn_fx.gd 274), from each owner's SCORCH_BODY | (28, 13, 20) | (93, 65, 81) | taken: dx12-colours (10bea3b8, unmerged) |
 | scripts/combat/evelyn_fx.gd:242 | `rim` | Shared landing scorch (EvelynFx.scorch_mark): Evelyn, Evelyn the Judged, Cerberus, Gideon, Gideon HoH, Gorger, Lucia; each passes its own rim | both | Vector3 (evelyn_fx.gd 273), from each owner's SCORCH_RIM | (56, 31, 33) | (128, 97, 101) | taken: dx12-colours (10bea3b8, unmerged) |
-| scripts/combat/gideon_fx.gd:tr 1847 / nb 1844 | `amber` | Gideon: Final Judgement's lit field | both | default only | (242, 140, 33) | (249, 194, 101) | open |
-| scripts/combat/gideon_fx.gd:tr 1848 / nb 1845 | `deep` | Gideon: Final Judgement's lit field | both | default only | (178, 76, 13) | (217, 148, 65) | open |
-| scripts/combat/gideon_fx.gd:tr 2390 / nb 2387 | `amber` | Gideon: Final Judgement's heat haze tint | both | default only | (230, 115, 26) | (243, 177, 90) | open |
-| scripts/combat/gideon_fx.gd:tr 1951 / nb 1948 | `core` | Gideon: Final Judgement's solid shafts | both | Vector3 FJ_SOLID_CORE | (255, 184, 71) | (255, 220, 143) | open |
-| scripts/combat/gideon_fx.gd:tr 1952 / nb 1949 | `edge` | Gideon: Final Judgement's solid shafts (silhouette) | both | default only | (115, 43, 5) | (177, 114, 43) | open |
-| scripts/combat/gideon_fx.gd:tr 1950 / nb 1947 | `gold` | Gideon: Final Judgement's solid shafts (fj_solid, the default) | both | Vector3 FJ_SOLID_GOLD | (242, 143, 31) | (249, 196, 97) | open |
+| scripts/combat/gideon_fx.gd:tr 1847 / nb 1844 | `amber` | Gideon: Final Judgement's lit field | both | default only | (242, 140, 33) | (249, 194, 101) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:tr 1848 / nb 1845 | `deep` | Gideon: Final Judgement's lit field | both | default only | (178, 76, 13) | (217, 148, 65) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:tr 2390 / nb 2387 | `amber` | Gideon: Final Judgement's heat haze tint | both | default only | (230, 115, 26) | (243, 177, 90) | skipped on gideon-fx-srgb: the heat layer reads the screen texture and does its own pow 2.2, so a hint would convert twice; needs a renderer-aware fix (open) |
+| scripts/combat/gideon_fx.gd:tr 1951 / nb 1948 | `core` | Gideon: Final Judgement's solid shafts | both | Vector3 FJ_SOLID_CORE | (255, 184, 71) | (255, 220, 143) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:tr 1952 / nb 1949 | `edge` | Gideon: Final Judgement's solid shafts (silhouette) | both | default only | (115, 43, 5) | (177, 114, 43) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:tr 1950 / nb 1947 | `gold` | Gideon: Final Judgement's solid shafts (fj_solid, the default) | both | Vector3 FJ_SOLID_GOLD | (242, 143, 31) | (249, 196, 97) | fixed on gideon-fx-srgb |
 | scripts/combat/gideon_fx.gd:630 | `core` | Gideon: Final Judgement's falling column | both | default (judgement); Vector3 FJ_CORE (fj_shafts) | (255, 194, 102) | (255, 225, 168) | fixed on gideon-fx-srgb |
 | scripts/combat/gideon_fx.gd:629 | `gold` | Gideon: Final Judgement's falling column (fight 1 judgement; the FJ shafts too when GIDEON_FJ_SOLID=0) | both | default (judgement); Vector3 FJ_GOLD (fj_shafts) | (255, 189, 82) | (255, 222, 152) | fixed on gideon-fx-srgb |
-| scripts/combat/gideon_fx.gd:757 | `core` | Gideon: light shapes (lance link, shield burst, thrust light, Rising Dawn pillar, Sun Brand flames; the thrust wake and sun rays via light_slab) | both | default (light_shape); Vector3 BRAND_CORE (light_slab) | (255, 178, 66) | (255, 217, 138) | open |
-| scripts/combat/gideon_fx.gd:758 | `rim` | Gideon: light shapes (as above) | both | default (light_shape); Vector3 BRAND_RIM (light_slab) | (204, 92, 18) | (230, 160, 76) | open |
+| scripts/combat/gideon_fx.gd:757 | `core` | Gideon: light shapes (lance link, shield burst, thrust light, Rising Dawn pillar, Sun Brand flames; the thrust wake and sun rays via light_slab) | both | default (light_shape); Vector3 BRAND_CORE (light_slab) | (255, 178, 66) | (255, 217, 138) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:758 | `rim` | Gideon: light shapes (as above) | both | default (light_shape); Vector3 BRAND_RIM (light_slab) | (204, 92, 18) | (230, 160, 76) | fixed on gideon-fx-srgb |
 | scripts/combat/gideon_fx.gd:442 | `core` | Gideon: Lance of Light's spear | both | Vector3 LANCE_CORE | (255, 178, 66) | (255, 217, 138) | fixed on gideon-fx-srgb |
 | scripts/combat/gideon_fx.gd:443 | `rim` | Gideon: Lance of Light's spear | both | Vector3 LANCE_RIM | (209, 92, 15) | (233, 160, 71) | fixed on gideon-fx-srgb |
 | scripts/combat/gideon_fx.gd:292 | `amber` | Gideon: Dawn Arc's floor wave | both | default only | (199, 92, 18) | (228, 160, 76) | fixed on gideon-fx-srgb |
@@ -118,13 +118,15 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 
 ## Has source_color, but set from a Vector3 (conversion skipped: pale too)
 
+(Not on these branches, so not a row of its own: scripts/combat/gideon_hoh_reads.gd answer_shaft's `core` / `gold` on gideon-fight-wipes: fixed on gideon-fight-wipes (W2).)
+
 | file:line | uniform | owner | branch | set from | GL (0-255) | D3D12 (pale) | status |
 |---|---|---|---|---|---|---|---|
-| scripts/combat/gideon_fx.gd:tr 2069 / nb 2066 | `col` | Gideon: Final Judgement's light pools | both | Vector3 FJ_POOL_COL into a source_color uniform | (242, 140, 41) | (249, 194, 111) | open |
-| scripts/combat/gideon_fx.gd:tr 2046 / nb 2043 | `col` | Gideon: Final Judgement's god rays | both | Vector3 FJ_RAY_COL into a source_color uniform | (235, 133, 36) | (246, 189, 104) | open |
-| scripts/combat/gideon_fx.gd:1123 | `amber` | Gideon: Sun Brand's flames and char | both | Vector3 SB_AMBER into a source_color uniform | (122, 54, 11) | (183, 125, 62) | open |
-| scripts/combat/gideon_fx.gd:1124 | `chr` | Gideon: Sun Brand's char | both | Vector3 SB_CHAR into a source_color uniform | (33, 17, 8) | (101, 74, 52) | open |
-| scripts/combat/gideon_fx.gd:1122 | `gold` | Gideon: Sun Brand's flames and char | both | Vector3 SB_GOLD into a source_color uniform | (163, 107, 33) | (208, 172, 101) | open |
+| scripts/combat/gideon_fx.gd:tr 2069 / nb 2066 | `col` | Gideon: Final Judgement's light pools | both | Vector3 FJ_POOL_COL into a source_color uniform | (242, 140, 41) | (249, 194, 111) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:tr 2046 / nb 2043 | `col` | Gideon: Final Judgement's god rays | both | Vector3 FJ_RAY_COL into a source_color uniform | (235, 133, 36) | (246, 189, 104) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:1123 | `amber` | Gideon: Sun Brand's flames and char | both | Vector3 SB_AMBER into a source_color uniform | (122, 54, 11) | (183, 125, 62) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:1124 | `chr` | Gideon: Sun Brand's char | both | Vector3 SB_CHAR into a source_color uniform | (33, 17, 8) | (101, 74, 52) | fixed on gideon-fx-srgb |
+| scripts/combat/gideon_fx.gd:1122 | `gold` | Gideon: Sun Brand's flames and char | both | Vector3 SB_GOLD into a source_color uniform | (163, 107, 33) | (208, 172, 101) | fixed on gideon-fx-srgb |
 | scripts/combat/wk_fx.gd:829 | `edge_col` | Whole Knight: the light/dark flood's edge | next-build only | Vector3 literal into a source_color uniform | (255, 89, 26) | (255, 158, 90) | open |
 | shaders/flame.gdshader:13 | `color` | World / combat: FlameBody fires (torches, burning, the Pit's hell/holy fires) | both | Vector3 into a source_color uniform (flame_body.gd 58, pit_look.gd 809) | (255, 128, 38) | (255, 186, 108) | open |
 | shaders/fx_fireball.gdshader:8 | `color` | Hero skills (ElementFx.fire_core) | both | Vector3 into a source_color uniform (element_fx.gd 701) | (255, 115, 26) | (255, 177, 90) | open |
