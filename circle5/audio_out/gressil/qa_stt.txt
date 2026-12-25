@@ -1,0 +1,63 @@
+voice_gressil_bark	take 0	match 1.00	8.91s	want: [sweet, oily, amused] Clean? Here? Child, nothing down here has ever been clean.	heard: Clean? Here? Child, nothing down here has ever been clean.
+voice_gressil_intro_2	take 0	match 1.00	14.63s	want: [confiding, pleased] For now. I keep them so, for a while. Then I bless them, one by one, and they come out like me.	heard: For now, I keep them so for a while. Then I bless them one by one, and they come out like me.
+voice_gressil_intro_3	take 0	match 1.00	12.98s	want: [grand, then sour] Gressil. Third of the Thrones, once. Now I wash the Fifth Circle, and nothing comes out whiter.	heard: Gressil, third of the thrones once. Now I wash the fifth circle, and nothing comes out whiter.
+voice_gressil_intro_5	take 0	match 1.00	5.64s	want: [soft, cruel] Try. The water is all I have left to foul.	heard: Try. The water is all I have left to foul.
+voice_gressil_again	take 0	match 1.00	5.51s	want: [knowing] Back in my water? It remembers you.	heard: Back in my water, it remembers you.
+voice_gressil_rematch	take 0	match 1.00	7.50s	want: [mocking] Back to be washed again? The water is all mine now.	heard: Back to be washed again? The water is all mine now.
+voice_gressil_defeat_0	REDO (speech-to-speech)	match 1.00	5.9s	want: Scrub all you like. The child saw the horns.	heard: [laughs] Scrub all you like. The child saw the horns.  NOTE: Gressil's designed voice says 'horns' as 'hordes' in all 9 TTS tries, so this take is a dying read (Lucifer voice) changed into Gressil's voice with eleven_multilingual_sts_v2; pitch/timbre match his other lines (f0 ~113 Hz).
+voice_gressil_shout_aggro_0	take 0	match 1.00	3.81s	want: [sweet, oily] Come closer. Let me bless you.	heard: Come closer. Let me bless you.
+voice_gressil_shout_aggro_1	take 0	match 1.00	4.78s	want: [sweet, oily] You are filthy already. I only make it show.	heard: You are filthy already. I only make it show.
+voice_gressil_shout_aggro_2	take 0	match 1.00	4.31s	want: [sweet, oily] Kneel in it. Everyone does.	heard: Kneel in it. Everyone does.
+voice_gressil_shout_swing_0	take 0	match 1.00	1.83s	want: [light effort, sing-song] Be sprinkled.	heard: Be sprinkled.
+voice_gressil_shout_swing_1	take 0	match 0.40	2.25s	want: [light effort, sing-song] Asperges me.	heard: As purges me.
+voice_gressil_shout_swing_2	take 0	match 1.00	1.78s	want: [light effort, sing-song] Hold still.	heard: Hold still.
+voice_gressil_shout_spray_0	take 0	match 1.00	1.54s	want: [sweet, oily] A blessing.	heard: A blessing.
+voice_gressil_shout_spray_1	take 0	match 1.00	1.54s	want: [sweet, oily] Drink it in.	heard: Drink it in.
+voice_gressil_shout_spray_2	take 0	match 1.00	1.54s	want: [sweet, oily] Wear it.	heard: Wear it.
+voice_gressil_shout_tide_0	take 0	match 1.00	3.42s	want: [low, pleased] The mire comes for its own.	heard: The mire comes for its own.
+voice_gressil_shout_tide_1	take 1	match 1.00	2.64s	want: [low, pleased] Down, into the warm.	heard: Down into the warm.
+voice_gressil_shout_tide_2	REDO	match 1.00	2.9s	want: [low, pleased] Wade... then.	heard: Wade then.
+voice_gressil_shout_rush_0	take 0	match 1.00	4.02s	want: [shouting, roused] Brothers! There, the clean one!	heard: Brothers, there, the clean one.
+voice_gressil_shout_rush_1	take 0	match 1.00	2.38s	want: [shouting, roused] Hate him for me.	heard: Hate him for me.
+voice_gressil_shout_rush_2	take 0	match 1.00	2.74s	want: [shouting, roused] Go on. Tear.	heard: Go on, tear.
+voice_gressil_shout_drown_0	take 0	match 1.00	1.93s	want: [whispered, close] Under you go.	heard: Under you go.
+voice_gressil_shout_drown_1	take 0	match 1.00	1.44s	want: [whispered, close] Breathe it.	heard: Breathe it.
+voice_gressil_shout_drown_2	take 0	match 0.00	1.41s	want: [whispered, close] Baptised.	heard: Baptized.
+voice_gressil_shout_sprinkle_0	take 0	match 1.00	4.65s	want: [sing-song, effort] Once. Twice. Ever.	heard: Once, twice, ever.
+voice_gressil_shout_sprinkle_1	take 0	match 1.00	1.85s	want: [sing-song, effort] And again.	heard: And again.
+voice_gressil_shout_sprinkle_2	take 1	match 1.00	2.12s	want: [sing-song, effort] Asperges.	heard: Asperges.
+voice_gressil_shout_baptism_0	take 0	match 1.00	2.46s	want: [grand, priestly] Rain on them.	heard: Rain on them.
+voice_gressil_shout_baptism_1	take 0	match 1.00	2.35s	want: [grand, priestly] From above, the filth.	heard: From above the filth.
+voice_gressil_shout_baptism_2	take 0	match 1.00	3.11s	want: [grand, priestly] Every head anointed.	heard: Every head anointed.
+voice_gressil_shout_wings_0	take 0	match 1.00	2.69s	want: [bitter, proud] See what I wear now.	heard: See what I wear now.
+voice_gressil_shout_wings_1	take 0	match 1.00	3.66s	want: [bitter, proud] Feathers of Heaven. Look at them.	heard: Feathers of heaven. Look at them.
+voice_gressil_shout_wings_2	take 0	match 1.00	2.66s	want: [bitter, proud] Fall, as I fell.	heard: Fall as I fell.
+voice_gressil_shout_fouling_0	take 0	match 1.00	2.30s	want: [soft, satisfied] Nothing stays clean.	heard: Nothing stays clean.
+voice_gressil_shout_fouling_1	take 0	match 1.00	2.82s	want: [soft, satisfied] Let me bless the water.	heard: Let me bless the water.
+voice_gressil_shout_fouling_2	REDO	match ok	3.0s	want: [soft, satisfied] There... Like me.	heard: They're like me. (there/they're homophone; pause added)
+voice_gressil_shout_touch_0	take 0	match 1.00	2.74s	want: [soft, cruel] My hand on you.	heard: My hand on you.
+voice_gressil_shout_touch_1	take 0	match 1.00	4.47s	want: [soft, cruel] Touched. Unclean.	heard: Touched, unclean.
+voice_gressil_shout_touch_2	take 0	match 1.00	2.27s	want: [soft, cruel] There, more.	heard: There more.
+voice_gressil_shout_sink_0	take 0	match 1.00	2.61s	want: [low, sinking] I am the mire.	heard: I am the mire.
+voice_gressil_shout_sink_1	take 0	match 1.00	2.19s	want: [low, sinking] Find me, then.	heard: Find me then.
+voice_gressil_shout_sink_2	take 0	match 1.00	1.99s	want: [low, sinking] Down.	heard: Down.
+voice_gressil_shout_phase_0	take 0	match 1.00	4.68s	want: [enraged shout] Enough washing! Rage, all of you!	heard: Enough washing. Rage, all of you.
+voice_gressil_shout_phase_1	take 0	match 1.00	3.47s	want: [enraged shout] Wrath, my brothers! Wrath!	heard: Wrath, my brothers, wrath.
+voice_gressil_shout_phase_2	take 0	match 1.00	5.85s	want: [enraged shout] You splash my face? Then drown!	heard: You splash my face, then drown.
+voice_gressil_shout_phase3_0	take 0	match 1.00	5.22s	want: [screaming, raw] Look at me! LOOK! Nothing is clean!	heard: Look at me. Look! Nothing is clean.
+voice_gressil_shout_phase3_1	take 0	match 1.00	6.45s	want: [screaming, raw] The mask was a kindness. No more.	heard: The mask was a kindness. No more.
+voice_gressil_shout_phase3_2	take 0	match 1.00	5.59s	want: [screaming, raw] Not one spring. Not one.	heard: Not one spring, not one.
+voice_gressil_shout_mask_crack_0	take 0	match 1.00	2.09s	want: [pained, outraged] My face!	heard: My face.
+voice_gressil_shout_mask_crack_1	take 0	match 1.00	2.46s	want: [pained, outraged] You dare wash me?	heard: You dare wash me?
+voice_gressil_shout_mask_crack_2	take 0	match 1.00	4.13s	want: [pained, outraged] Clean water... it burns.	heard: Clean water. It burns.
+voice_gressil_shout_spring_fouled_0	take 0	match 1.00	2.14s	want: [quiet, satisfied] Another one gone.	heard: Another one gone.
+voice_gressil_shout_spring_fouled_1	take 0	match 1.00	3.84s	want: [quiet, satisfied] Black. As it should be.	heard: Black as it should be.
+voice_gressil_shout_spring_fouled_2	take 0	match 1.00	1.65s	want: [quiet, satisfied] Fouled.	heard: Fouled.
+voice_gressil_shout_spring_kept_0	take 0	match 1.00	3.79s	want: [dismissive] You keep it clean? For how long?	heard: You keep it clean? For how long?
+voice_gressil_shout_spring_kept_1	take 0	match 1.00	2.12s	want: [dismissive] Pointless.	heard: Pointless.
+voice_gressil_shout_spring_kept_2	take 0	match 1.00	1.75s	want: [dismissive] It will rot.	heard: It will rot.
+voice_gressil_shout_soul_pulled_0	take 0	match 1.00	3.68s	want: [contemptuous] You waste clean water on that?	heard: You waste clean water on that?
+voice_gressil_shout_soul_pulled_1	take 0	match 1.00	1.52s	want: [contemptuous] Sentiment.	heard: Sentiment.
+voice_gressil_shout_soul_pulled_2	take 0	match 1.00	3.37s	want: [contemptuous] He will sink again.	heard: He will sink again.
+voice_gressil_shout_brawler_hit_0	take 0	match 1.00	3.63s	want: [snarled] Fools! Not me!	heard: Fools, not me.
+voice_gressil_shout_brawler_hit_1	take 0	match 1.00	1.85s	want: [snarled] Off me, beasts!	heard: Off me, beasts.

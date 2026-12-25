@@ -1,0 +1,114 @@
+{
+ "gd_gressil_mask_crack": [
+  {
+   "k": 0,
+   "score": 5.1,
+   "len": 0.48,
+   "peak": 1.38,
+   "rms": -20.94,
+   "spread": 41.63,
+   "active": 0.67,
+   "seam": 47.74
+  },
+  {
+   "k": 1,
+   "score": 5.1,
+   "len": 0.48,
+   "peak": 1.46,
+   "rms": -23.93,
+   "spread": 30.06,
+   "active": 0.56,
+   "seam": 48.23
+  }
+ ],
+ "gd_gressil_mask_crack_picked": {
+  "take": 0,
+  "len": 0.33,
+  "rms": -22.6,
+  "peak": 0.95
+ },
+ "gd_gressil_mask_shatter": [
+  {
+   "k": 0,
+   "score": 0.0,
+   "len": 1.0,
+   "peak": 0.32,
+   "rms": -35.42,
+   "spread": 42.85,
+   "active": 0.74,
+   "seam": 38.63
+  },
+  {
+   "k": 1,
+   "score": 0.0,
+   "len": 1.0,
+   "peak": 0.87,
+   "rms": -30.72,
+   "spread": 44.7,
+   "active": 0.74,
+   "seam": 49.78
+  }
+ ],
+ "gd_gressil_mask_shatter_picked": {
+  "take": 0,
+  "len": 0.73,
+  "rms": -24.6,
+  "peak": 0.95
+ },
+ "gd_gressil_sink": [
+  {
+   "k": 0,
+   "score": 5.0,
+   "len": 1.2,
+   "peak": 1.1,
+   "rms": -11.82,
+   "spread": 44.11,
+   "active": 0.87,
+   "seam": 64.95
+  },
+  {
+   "k": 1,
+   "score": 5.0,
+   "len": 1.2,
+   "peak": 1.29,
+   "rms": -10.53,
+   "spread": 51.53,
+   "active": 0.78,
+   "seam": 63.36
+  }
+ ],
+ "gd_gressil_sink_picked": {
+  "take": 0,
+  "len": 1.02,
+  "rms": -18.0,
+  "peak": 0.5
+ },
+ "gd_gressil_feathers": [
+  {
+   "k": 0,
+   "score": 0.0,
+   "len": 0.8,
+   "peak": 0.05,
+   "rms": -50.53,
+   "spread": 25.84,
+   "active": 1.0,
+   "seam": 36.41
+  },
+  {
+   "k": 1,
+   "score": 0.0,
+   "len": 0.8,
+   "peak": 0.02,
+   "rms": -54.1,
+   "spread": 22.07,
+   "active": 1.0,
+   "seam": 29.11
+  }
+ ],
+ "gd_gressil_feathers_picked": {
+  "take": 0,
+  "len": 0.73,
+  "rms": -24.2,
+  "peak": 0.95
+ }
+}
