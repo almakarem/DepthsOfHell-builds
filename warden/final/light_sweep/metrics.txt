@@ -1,0 +1,35 @@
+== sw_cin  boxes {'@CharacterBody3D@2305': [562, 8, 1045, 449], 'Player': [513, 404, 836, 821]}  mask px {'@CharacterBody3D@2305': 24779, 'Player': 10965}  (masks at e=1.5, its floor off by 0.18)
+  e=0     frame   23.8 floor x1.000 p99 x1.000 | @CharacterBody3D@2305:  13.5 ring  32.9 weber -0.59 dark  91% | Player:  15.1 ring  23.0 weber -0.34 dark  89%
+  e=0.35  frame   24.1 floor x1.005 p99 x1.110 | @CharacterBody3D@2305:  15.9 ring  33.0 weber -0.52 dark  91% | Player:  17.7 ring  23.3 weber -0.24 dark  84%
+  e=0.6   frame   24.5 floor x1.020 p99 x1.261 | @CharacterBody3D@2305:  17.7 ring  33.1 weber -0.46 dark  91% | Player:  19.2 ring  23.5 weber -0.18 dark  79%
+  e=0.8   frame   24.8 floor x1.035 p99 x1.394 | @CharacterBody3D@2305:  18.0 ring  33.2 weber -0.46 dark  91% | Player:  17.9 ring  23.7 weber -0.24 dark  78%
+  e=1.1   frame   25.2 floor x1.052 p99 x1.518 | @CharacterBody3D@2305:  19.3 ring  33.3 weber -0.42 dark  91% | Player:  20.0 ring  23.8 weber -0.16 dark  73%
+  e=1.5   frame   25.6 floor x1.064 p99 x1.590 | @CharacterBody3D@2305:  21.1 ring  33.6 weber -0.37 dark  89% | Player:  21.2 ring  24.0 weber -0.11 dark  70%
+== sw_std  boxes {'@CharacterBody3D@2104': [567, 12, 1060, 451], 'Player': [496, 399, 821, 819]}  mask px {'@CharacterBody3D@2104': 29733, 'Player': 16660}  (masks at e=1.5, its floor off by 0.35)
+  e=0     frame   36.9 floor x1.000 p99 x1.000 | @CharacterBody3D@2104:  27.4 ring  49.6 weber -0.45 dark  86% | Player:  24.8 ring  34.5 weber -0.28 dark  82%
+  e=0.35  frame   37.2 floor x0.997 p99 x1.090 | @CharacterBody3D@2104:  31.0 ring  49.7 weber -0.38 dark  86% | Player:  27.3 ring  34.7 weber -0.21 dark  77%
+  e=0.6   frame   37.6 floor x1.001 p99 x1.182 | @CharacterBody3D@2104:  33.5 ring  49.7 weber -0.33 dark  85% | Player:  29.1 ring  34.9 weber -0.17 dark  74%
+  e=0.8   frame   38.0 floor x1.012 p99 x1.290 | @CharacterBody3D@2104:  35.2 ring  49.8 weber -0.29 dark  83% | Player:  29.9 ring  35.2 weber -0.15 dark  72%
+  e=1.1   frame   38.4 floor x1.025 p99 x1.409 | @CharacterBody3D@2104:  37.2 ring  50.0 weber -0.26 dark  82% | Player:  29.3 ring  35.5 weber -0.17 dark  72%
+  e=1.5   frame   39.0 floor x1.039 p99 x1.506 | @CharacterBody3D@2104:  39.5 ring  50.2 weber -0.21 dark  79% | Player:  31.2 ring  35.7 weber -0.13 dark  70%
+== sw_gl  boxes {'@CharacterBody3D@2198': [663, 18, 1176, 506], 'Player': [404, 355, 731, 780]}  mask px {'@CharacterBody3D@2198': 25568, 'Player': 17703}  (masks at e=1.5, its floor off by 0.42)
+  e=0     frame   21.9 floor x1.000 p99 x1.000 | @CharacterBody3D@2198:  11.6 ring  33.4 weber -0.65 dark  91% | Player:  12.5 ring  21.8 weber -0.42 dark  84%
+  e=0.35  frame   22.8 floor x1.066 p99 x1.387 | @CharacterBody3D@2198:  13.7 ring  33.9 weber -0.59 dark  90% | Player:  14.7 ring  21.9 weber -0.33 dark  82%
+  e=0.8   frame   23.1 floor x1.084 p99 x1.584 | @CharacterBody3D@2198:  16.2 ring  33.9 weber -0.52 dark  89% | Player:  16.5 ring  21.9 weber -0.25 dark  78%
+  e=1.5   frame   22.8 floor x1.068 p99 x1.670 | @CharacterBody3D@2198:  19.9 ring  33.5 weber -0.41 dark  87% | Player:  15.9 ring  21.6 weber -0.26 dark  77%
+== sw_wk_cin  boxes {'@CharacterBody3D@2114': [575, 170, 885, 472], '@CharacterBody3D@2096': [735, -213, 975, 142], 'Player': [708, 185, 926, 559]}  mask px {'@CharacterBody3D@2114': 24935, '@CharacterBody3D@2096': 29677, 'Player': 15402}  (masks at e=1.5, its floor off by 0.45)
+  e=0     frame   34.2 floor x1.000 p99 x1.000 | @CharacterBody3D@2114:  45.2 ring  33.4 weber +0.35 dark  57% | @CharacterBody3D@2096:  84.9 ring  76.3 weber +0.11 dark  40% | Player:  56.0 ring  35.7 weber +0.57 dark  43%
+  e=0.35  frame   34.2 floor x1.005 p99 x1.156 | @CharacterBody3D@2114:  45.8 ring  33.0 weber +0.39 dark  57% | @CharacterBody3D@2096:  85.7 ring  76.4 weber +0.12 dark  40% | Player:  57.0 ring  35.3 weber +0.61 dark  43%
+  e=0.6   frame   34.3 floor x1.009 p99 x1.279 | @CharacterBody3D@2114:  46.5 ring  32.8 weber +0.42 dark  57% | @CharacterBody3D@2096:  86.2 ring  76.6 weber +0.13 dark  40% | Player:  57.0 ring  35.4 weber +0.61 dark  43%
+  e=0.8   frame   34.5 floor x1.015 p99 x1.392 | @CharacterBody3D@2114:  46.8 ring  32.8 weber +0.43 dark  57% | @CharacterBody3D@2096:  86.6 ring  76.8 weber +0.13 dark  40% | Player:  56.3 ring  35.5 weber +0.59 dark  42%
+  e=1.1   frame   34.4 floor x1.008 p99 x1.412 | @CharacterBody3D@2114:  46.6 ring  33.0 weber +0.41 dark  57% | @CharacterBody3D@2096:  87.1 ring  77.1 weber +0.13 dark  41% | Player:  55.6 ring  35.7 weber +0.56 dark  42%
+  e=1.5   frame   34.5 floor x1.007 p99 x1.399 | @CharacterBody3D@2114:  46.4 ring  33.3 weber +0.39 dark  56% | @CharacterBody3D@2096:  87.8 ring  77.4 weber +0.13 dark  40% | Player:  55.4 ring  35.9 weber +0.55 dark  42%
+== sw_wk_std  boxes {'@CharacterBody3D@2175': [575, 170, 882, 473], '@CharacterBody3D@2157': [739, -273, 1079, 142], 'Player': [708, 185, 926, 559]}  mask px {'@CharacterBody3D@2175': 29864, '@CharacterBody3D@2157': 34170, 'Player': 19352}  (masks at e=1.5, its floor off by 0.61)
+  e=0     frame   51.5 floor x1.000 p99 x1.000 | @CharacterBody3D@2175:  62.3 ring  54.5 weber +0.14 dark  60% | @CharacterBody3D@2157: 124.6 ring  97.5 weber +0.28 dark  25% | Player:  78.3 ring  55.7 weber +0.41 dark  44%
+  e=0.35  frame   51.5 floor x1.001 p99 x1.126 | @CharacterBody3D@2175:  63.0 ring  54.4 weber +0.16 dark  60% | @CharacterBody3D@2157: 125.1 ring  97.4 weber +0.28 dark  24% | Player:  79.5 ring  55.5 weber +0.43 dark  43%
+  e=0.6   frame   51.6 floor x1.003 p99 x1.224 | @CharacterBody3D@2175:  64.1 ring  54.2 weber +0.18 dark  59% | @CharacterBody3D@2157: 125.3 ring  97.4 weber +0.29 dark  24% | Player:  80.2 ring  55.4 weber +0.45 dark  43%
+  e=0.8   frame   51.6 floor x1.005 p99 x1.285 | @CharacterBody3D@2175:  65.1 ring  54.0 weber +0.21 dark  59% | @CharacterBody3D@2157: 125.5 ring  97.4 weber +0.29 dark  24% | Player:  79.9 ring  55.5 weber +0.44 dark  43%
+  e=1.1   frame   51.8 floor x1.006 p99 x1.306 | @CharacterBody3D@2175:  65.4 ring  54.1 weber +0.21 dark  59% | @CharacterBody3D@2157: 125.8 ring  97.6 weber +0.29 dark  24% | Player:  79.2 ring  55.7 weber +0.42 dark  43%
+  e=1.5   frame   51.8 floor x1.003 p99 x1.351 | @CharacterBody3D@2175:  65.3 ring  54.5 weber +0.20 dark  59% | @CharacterBody3D@2157: 126.2 ring  97.8 weber +0.29 dark  24% | Player:  79.0 ring  56.0 weber +0.41 dark  43%
+== sw_wk_gl  boxes {'@CharacterBody3D@2287': [575, 170, 867, 475], '@CharacterBody3D@2269': [720, -223, 973, 142], 'Player': [708, 276, 926, 559]}  mask px {'@CharacterBody3D@2287': 37617, '@CharacterBody3D@2269': 32546, 'Player': 14924}  (masks at e=0, its floor off by 0.84)
+  e=0     frame   40.2 floor x1.000 p99 x1.000 | @CharacterBody3D@2287:  55.9 ring  47.4 weber +0.18 dark  53% | @CharacterBody3D@2269: 116.8 ring 101.1 weber +0.16 dark  32% | Player:  53.9 ring  36.0 weber +0.50 dark  54%
