@@ -1,8 +1,8 @@
 # Circle 5 floor look, round 2: 5-2 Brawling Flats, 5-4 Sullen Choir
 
 Round 2 fixes the five points from the round-1 review (round 1's pictures are in the folder above).
-"Before" is round 1's take r15, "after" is round 2's take r24. Both use the same cameras, floor, seed and hero spot,
-and each sheet sets them side by side. Game work: branch `c5-floor`, commit 9c65f0ba.
+"Before" is round 1's take r15, "after" is round 2's take r25. Both use the same cameras, floor, seed and hero spot,
+and each sheet sets them side by side. Game work: branch `c5-floor`, commit 9e58f2e4.
 
 ## Renderer (every take, round 1 and round 2, Circle 4 included)
 
@@ -24,7 +24,7 @@ and each sheet sets them side by side. Game work: branch `c5-floor`, commit 9c65
    - Every plank is its own box with UVs on its own strip of the atlas. The top shows face grain and the sides are wet side bands. The ends are end grain, and the stringers are beams.
    - Plank widths vary (15-26 cm) and so does their height (about 1 cm either way). Gaps vary from 1 to 3.5 cm. Each plank sags, twists, tips and skews a little. About 7% are missing and 5% are snapped half-planks. On the broken walk, the planks past the break have fallen in, tipped and drifted.
    - The atlas is painted, not tiled. It has six plank tones; grain, both straight and cathedral arcs; knots; a worn walking line; splits running in from the ends; dark wet ends and edges; a tide line; and olive algae at the ends. Iron nails sit over the stringers with rust bleeding from them, and some are gone, leaving a hole. There are mud smears on some planks. The normal map is painted from the same height.
-   - Rope is lashed round every post at deck level, and round some tall posts above it. Posts are tarred and slimed below the waterline. The jetty keeps its bollard, rope coil and lantern post.
+   - About half the posts stand tall over the deck, so the walk reads on stilts. Rope is lashed round the tall posts at the deck and above it. Posts are tarred and slimed below the waterline. The jetty keeps its bollard, rope coil and lantern post.
    - The atlas is saved at 128 px a metre. Prop textures are imported without mipmaps (see Open), and at 256 px the grain shimmered into a dotted pattern at the game camera.
 3. **Mud cracks.** `styx_mud` is repainted (`tools/floor_models/fifth_ground.py`).
    - Cracks are only on the dry crust plates. They keep well inside the crust and never reach the wet muck.
@@ -74,9 +74,8 @@ and each sheet sets them side by side. Game work: branch `c5-floor`, commit 9c65
 
 - **Textures load without mipmaps.** The new plank atlas and the ground textures (styx_mud included) are imported with `mipmaps/generate=false`, because no `.import` is committed for them. Fine detail in a 3D texture aliases at the game camera. That is why the atlas is saved at 128 px a metre, and it is likely part of why thin cracks broke into dashes. The fix is a `.import` with mipmaps on, or project importer defaults. Workers here do not commit `.import` files.
 - **Planks, close-up only:**
-  - Rope round the short posts shows as small rings at the deck edges: the posts are hidden under the plank ends, so the rings read as floating on the water.
-  - This walk drew fewer tall posts than round 1's, so it reads less like a walk on stilts.
-  - The fix is ready: `_lash(draw=tall)` and a 0.5 chance of a tall post (a patch to fifth_props.py). It needs one Blender export, which the shared Blender queue did not reach this round. Everything in this pack is what is on the branch.
+  - A few short posts (hidden under the plank ends) still get a rope coil at the waterline, which reads as a small ring floating by the deck (06, top right).
+  - Cause: `_post(..., rope=rnd.random() < 0.15)` in `_deck`. The fix is `rope=(rnd.random() < 0.15) and tall`, which leaves every other plank and post where it is. It needs one more Blender export of the three decks.
 - **Close-up only:**
   - The pool's bed shows soft darker blotches under the light net.
   - A small lamp glint sits on its surface.
