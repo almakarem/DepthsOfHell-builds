@@ -1,0 +1,342 @@
+diff --git a/data/attacks.json b/data/attacks.json
+remerge CONFLICT (content): Merge conflict in data/attacks.json
+index 08caee18..6900305f 100644
+--- a/data/attacks.json
++++ b/data/attacks.json
+@@ -45,7 +45,6 @@
+     "wand": ["wand"], "book": ["wand", "spellbook_open"], "staff": ["staff"]
+   },
+   "weapon_feel": {
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+     "_comment": "How heavy each weapon type is, read by WeaponFeel for its swings and blows. weight 0 (a fist) to 1 (a greatsword): the charge riser's pitch and the rumble of a landed blow. whoosh: its swing sound set (swing_<type>_1.. in assets/audio, made by tools/derive_whooshes.py; \"\" = the shot is its sound), db its volume. hitstop and shake scale the blow's own (moveset hitstop ms and shake), finishers keep their extra on top; kick = metres the view is jolted along a landed blow (2026-12-24: raised so a light blow moves the view a few pixels at the game's zoom; it was under one). Unarmed is fists.",
+     "fists":      { "weight": 0.1,  "whoosh": "swing_fist",       "db": 4.0,  "hitstop": 0.6,  "shake": 0.5,  "kick": 0.08 },
+     "daggers":    { "weight": 0.15, "whoosh": "swing_dagger",     "db": 4.0,  "hitstop": 0.65, "shake": 0.55, "kick": 0.08 },
+@@ -61,26 +60,8 @@
+     "slingshot":  { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.75, "kick": 0.04 },
+     "boomerang":  { "weight": 0.35, "whoosh": "", "db": 0.0, "hitstop": 0.9,  "shake": 0.85, "kick": 0.06 },
+     "crossbow":   { "weight": 0.4,  "whoosh": "", "db": 0.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.08 },
+-    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.24 }
+-=======
+-    "_comment": "How heavy each weapon type is, read by WeaponFeel for its swings and blows. weight 0 (a fist) to 1 (a greatsword): the charge riser's pitch and the rumble of a landed blow. whoosh: its swing sound set (swing_<type>_1.. in assets/audio, made by tools/derive_whooshes.py; \"\" = the shot is its sound), db its volume. hitstop and shake scale the blow's own (moveset hitstop ms and shake), finishers keep their extra on top; kick = metres the view is jolted along a landed blow. Unarmed is fists.",
+-    "fists":      { "weight": 0.1,  "whoosh": "swing_fist",       "db": 4.0,  "hitstop": 0.6,  "shake": 0.5,  "kick": 0.0 },
+-    "daggers":    { "weight": 0.15, "whoosh": "swing_dagger",     "db": 4.0,  "hitstop": 0.65, "shake": 0.55, "kick": 0.0 },
+-    "whip":       { "weight": 0.25, "whoosh": "swing_whip",       "db": 4.0,  "hitstop": 0.75, "shake": 0.6,  "kick": 0.0 },
+-    "sword":      { "weight": 0.45, "whoosh": "swing_sword",      "db": 4.0,  "hitstop": 1.0,  "shake": 1.0,  "kick": 0.05 },
+-    "spear":      { "weight": 0.6,  "whoosh": "swing_spear",      "db": -1.0, "hitstop": 1.05, "shake": 1.05, "kick": 0.07 },
+-    "axe":        { "weight": 0.65, "whoosh": "swing_axe",        "db": -1.0, "hitstop": 1.2,  "shake": 1.25, "kick": 0.09 },
+-    "greatsword": { "weight": 0.9,  "whoosh": "swing_greatsword", "db": 0.0,  "hitstop": 1.35, "shake": 1.45, "kick": 0.14 },
+-    "staff":      { "weight": 0.5,  "whoosh": "swing_staff",      "db": -4.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.04 },
+-    "wand":       { "weight": 0.15, "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.7,  "kick": 0.0 },
+-    "book":       { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.85, "shake": 0.8,  "kick": 0.0 },
+-    "bow":        { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.7,  "kick": 0.0 },
+-    "slingshot":  { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.75, "kick": 0.0 },
+-    "boomerang":  { "weight": 0.35, "whoosh": "", "db": 0.0, "hitstop": 0.9,  "shake": 0.85, "kick": 0.0 },
+-    "crossbow":   { "weight": 0.4,  "whoosh": "", "db": 0.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.03 },
+-    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.1 },
+-    "duskbinder": { "weight": 1.0, "whoosh": "swing_duskbinder", "db": -1.0, "hitstop": 1.45, "shake": 1.55, "kick": 0.16 }
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.24 },
++    "duskbinder": { "weight": 1.0, "whoosh": "swing_duskbinder", "db": -1.0, "hitstop": 1.45, "shake": 1.55, "kick": 0.34 }
+   },
+   "movesets": {
+     "melee_1h": {
+diff --git a/data/codex.json b/data/codex.json
+remerge CONFLICT (content): Merge conflict in data/codex.json
+index e4a3f1d4..44aa3717 100644
+--- a/data/codex.json
++++ b/data/codex.json
+@@ -289,14 +289,10 @@
+     "false_halo": "Gold, round, and turning, like the real thing. It cuts like the real thing too.",
+     "vessels_vigil": "She prayed for him every night of her life. In death she has changed whom she prays for.",
+     "forced_ascension": "Luvart raised the faithful toward Heaven, and let go when they were high enough to break.",
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+     "compound_interest": "Olivier never once raised his voice. He only waited, and let the sum grow on what it already was.",
+     "eclipse": "Sun and fire wore one armour and called it whole. Darken the sun, and for a breath both halves of him fight for you.",
++    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down.",
+     "sun_sigil": "Two weeks on that field, and the sun on his breast turned every blow. Each one he answered."
+-=======
+-    "eclipse": "Sun and fire wore one armour and called it whole. Darken the sun, and for a breath both halves of him fight for you.",
+-    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down."
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
+   },
+   "curses": {
+     "bloodthirst": {"sin": "The thirst of Count Varga, who drank his tenants dry and called it rent."},
+diff --git a/data/gems.json b/data/gems.json
+remerge CONFLICT (content): Merge conflict in data/gems.json
+index 911b3cc7..b2a61c34 100644
+--- a/data/gems.json
++++ b/data/gems.json
+@@ -632,13 +632,9 @@
+   "false_halo": {"name": "False Halo", "category": "long", "cast": 0.6, "kind": "skill", "role": "attack", "desc": "Throws a spinning gold halo. Where it lands it rolls out across the floor as a ring that cuts everything it passes. Dash through your own halo and nothing can hurt you for 2 s. Only Luvart drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 1.1, "damage_per_level": 0.1, "cooldown": 8.0, "mana": 18, "range": 6.0, "speed": 18, "start": 1.0, "reach": 6.5, "ring_speed": 7.5, "knock": 7, "ward_time": 2.0, "release": 0.36, "anim": "Halo_Throw", "lock": 0.5, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "vessels_vigil": {"name": "Vessel's Vigil", "category": "buff", "kind": "buff", "role": "passive", "desc": "When a blow leaves you under 25% health, Sister Madeleine's ghost kneels beside you and prays for 4 s: you take half damage. Then she rests for 90 s. Only Luvart drops it.", "element": "holy", "below": 0.25, "time": 4.0, "time_per_level": 0.2, "taken": 0.5, "rest": 90.0, "rest_per_level": 3.0, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "forced_ascension": {"name": "Forced Ascension", "category": "close", "cast": 1.2, "kind": "skill", "role": "attack", "desc": "Lifts every enemy around you into the air for 1.5 s, helpless, then throws them down into the floor. Guardians and bosses only rise a little and are slowed. Only Luvart drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 1.8, "damage_per_level": 0.12, "cooldown": 14.0, "mana": 26, "radius": 4.5, "lift": 2.2, "hold": 1.5, "big_lift": 0.45, "big_slow": 0.5, "big_slow_time": 2.5, "knock": 4, "stun": 0.6, "release": 0.42, "anim": "Ascend_Raise", "lock": 0.6, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+   "compound_interest": {"name": "Compound Interest", "category": "buff", "kind": "buff", "role": "passive", "desc": "While nothing touches you, your damage compounds: +3% every 4 s, on what it already is, up to 8 times (about +27%). A blow on you takes half of it back. Only Olivier drops it.", "element": "physical", "rate": 0.03, "rate_per_level": 0.003, "every": 4.0, "max_steps": 8, "rarity": 0, "boss_drop": "olivier", "drop_chance": 0.06},
+   "eclipse": {"name": "Eclipse", "category": "close", "cast": 0.8, "kind": "skill", "role": "support", "desc": "Darkens the sun for 6 s and turns the Whole Knight's twilight in your favour. In his Pit your Sickness and Burden drain away and none builds: his light strengthens and heals you (+20% damage, 1.5% of your health a second, more from every heal) and his dark quickens and feeds you (+20% speed, 5 mana a second, your blows drink back 6%). Anywhere else you carry a small twilight of your own, 4.5 m round you and turning: enemies in its light are Sickened (their blows on you land 25% softer, yours on them 20% harder), enemies in its dark are Burdened (35% slower) and it drinks their life into you. Guardians and bosses suffer about half. Only the Whole Knight drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 0.3, "damage_per_level": 0.1, "cooldown": 18.0, "mana": 24, "time": 6.0, "time_per_level": 0.2, "dawn_damage": 0.2, "dawn_per_level": 0.01, "dawn_heal": 0.015, "dawn_heal_mult": 1.25, "dusk_speed": 0.2, "dusk_mana": 5.0, "dusk_lifesteal": 0.06, "purge": 4.0, "radius": 4.5, "turn_deg_s": 60.0, "sick_cut": 0.25, "big_sick_cut": 0.12, "burden_slow": 0.35, "big_slow": 0.15, "drain_every": 0.5, "drain_heal": 0.5, "release": 0.4, "lock": 0.6, "anim": "Eclipse_Cast", "rarity": 0, "boss_drop": "whole_knight", "drop_chance": 0.08, "first_win_chance": 1.0},
++  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5},
+   "sun_sigil": {"name": "Sun Sigil", "category": "close", "cast": 0.0, "kind": "skill", "role": "support", "desc": "Raises Ser Gideon's sun sigil at your chest. For 1.2 s every blow on you is parried: it does you no harm, and whoever struck is opened for a riposte. Your next blow on them within 2.5 s is a sure critical for double damage. A judgement from Heaven still lands. Only Gideon gives it up.", "element": "holy", "look": "sun_sigil", "window": 1.2, "window_per_level": 0.04, "riposte_time": 2.5, "riposte_bonus": 1.0, "riposte_per_level": 0.05, "open_stun": 0.5, "cooldown": 30.0, "mana": 16, "lock": 0.2, "anim": "Sigil_Raise", "rarity": 0, "boss_drop": "gideon", "drop_chance": 0.5, "drop_where": "after his fight, spared or finished", "_comment": "drop_chance 0.5: half the time (AMSA, 2026-12-24, of 0.06, 0.5 and 1.0; it was 1.0, sure, as his fight comes once a save)."}
+-=======
+-  "eclipse": {"name": "Eclipse", "category": "close", "cast": 0.8, "kind": "skill", "role": "support", "desc": "Darkens the sun for 6 s and turns the Whole Knight's twilight in your favour. In his Pit your Sickness and Burden drain away and none builds: his light strengthens and heals you (+20% damage, 1.5% of your health a second, more from every heal) and his dark quickens and feeds you (+20% speed, 5 mana a second, your blows drink back 6%). Anywhere else you carry a small twilight of your own, 4.5 m round you and turning: enemies in its light are Sickened (their blows on you land 25% softer, yours on them 20% harder), enemies in its dark are Burdened (35% slower) and it drinks their life into you. Guardians and bosses suffer about half. Only the Whole Knight drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 0.3, "damage_per_level": 0.1, "cooldown": 18.0, "mana": 24, "time": 6.0, "time_per_level": 0.2, "dawn_damage": 0.2, "dawn_per_level": 0.01, "dawn_heal": 0.015, "dawn_heal_mult": 1.25, "dusk_speed": 0.2, "dusk_mana": 5.0, "dusk_lifesteal": 0.06, "purge": 4.0, "radius": 4.5, "turn_deg_s": 60.0, "sick_cut": 0.25, "big_sick_cut": 0.12, "burden_slow": 0.35, "big_slow": 0.15, "drain_every": 0.5, "drain_heal": 0.5, "release": 0.4, "lock": 0.6, "anim": "Eclipse_Cast", "rarity": 0, "boss_drop": "whole_knight", "drop_chance": 0.08, "first_win_chance": 1.0},
+-  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5}
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
+  }
+ }
+\ No newline at end of file
+diff --git a/data/items.json b/data/items.json
+remerge CONFLICT (content): Merge conflict in data/items.json
+index cfa3c410..d0868e0b 100644
+--- a/data/items.json
++++ b/data/items.json
+@@ -37,14 +37,10 @@
+     "sceptre_of_rule": {"name": "Sceptre of Rule", "base": "spear", "cells": [1, 4], "class": "fighter", "physical_damage": 14, "magic_damage": 0, "speed": 0.85, "range": 64, "type": "physical", "edict": 2.0, "boss_drop": "verrier", "special": "Verrier's own sceptre. A charged swing stamps a small Edict on what it hits: it can't attack for 2 s. Guardians and bosses ignore it. Only Verrier drops it."},
+     "broken_halo": {"name": "Broken Halo", "base": "book", "cells": [2, 2], "class": "mage", "physical_damage": 0, "magic_damage": 11, "speed": 1.0, "range": 240, "type": "magic", "projectile": true, "tint": "#c8a050", "glow": "#2a1e08", "halo_burst": {"radius": 3.5, "mult": 0.8, "every": 1.0}, "boss_drop": "luvart", "special": "A shard of Luvart's halo. Every dash sends a short golden shockwave out around you (80% of a blow, at most once a second). Only Luvart drops it."},
+     "censer_of_louviers": {"name": "Censer of Louviers", "base": "staff", "cells": [1, 4], "class": "mage", "physical_damage": 0, "magic_damage": 15, "speed": 0.7, "range": 300, "type": "magic", "projectile": true, "tint": "#5a5048", "glow": "#201810", "incense": {"share": 0.25, "time": 3.0, "radius": 1.8, "every": 0.8}, "boss_drop": "luvart", "special": "Sister Madeleine's censer. Its blows leave a cloud of incense that burns what stands in it for 3 s (25% of the blow a tick). Only Luvart drops it."},
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+     "olivier_balance": {"name": "Olivier's Balance", "base": "staff", "cells": [1, 4], "class": "mage", "physical_damage": 0, "magic_damage": 16, "speed": 0.75, "range": 300, "type": "magic", "projectile": true, "tint": "#8a6a30", "glow": "#1a1408", "balance": {"share": 0.25}, "boss_drop": "olivier", "special": "The angel's brass scales. Its blows weigh what they strike: an enemy with more of its health left than you have of yours takes 25% more. Only Olivier drops it."},
+     "twilight_oath": {"name": "Twilight Oath", "base": "sword", "cells": [2, 3], "class": "fighter", "physical_damage": 13, "magic_damage": 0, "speed": 0.8, "range": 46, "type": "physical", "tint": "#8a7a5a", "glow": "#2a1a08", "twilight": {"mark": 4.0, "radius": 2.5, "mult": 1.0, "every": 1.0}, "boss_drop": "whole_knight", "special": "The Whole Knight's own pair: his flail in the right hand is Dusk, his sun shield on the left is Dawn. Hold attack to guard behind the shield (it takes 60% of a blow from the front), let go to bring the flail down. A foe struck by both halves within 4 s is caught on the twilight line: it bursts, a full blow to it and to all within 2.5 m (at most once a second). Only the Whole Knight drops it."},
++    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."},
+     "dawnbreaker": {"name": "Dawnbreaker", "base": "greatsword", "cells": [1, 4], "class": "fighter", "physical_damage": 14, "magic_damage": 6, "speed": 0.6, "range": 50, "type": "physical", "element": "holy", "boss_drop": "gideon", "special": "Ser Gideon's own greatsword. Its edge carries holy light: part of every blow is holy (magic) damage. Its charged swing is Dawn Arc: a rising cut that sends a crescent of dawn along the floor, striking everything it runs through. Only Gideon gives it up, spared or finished."}
+-=======
+-    "twilight_oath": {"name": "Twilight Oath", "base": "sword", "cells": [2, 3], "class": "fighter", "physical_damage": 13, "magic_damage": 0, "speed": 0.8, "range": 46, "type": "physical", "tint": "#8a7a5a", "glow": "#2a1a08", "twilight": {"mark": 4.0, "radius": 2.5, "mult": 1.0, "every": 1.0}, "boss_drop": "whole_knight", "special": "The Whole Knight's own pair: his flail in the right hand is Dusk, his sun shield on the left is Dawn. Hold attack to guard behind the shield (it takes 60% of a blow from the front), let go to bring the flail down. A foe struck by both halves within 4 s is caught on the twilight line: it bursts, a full blow to it and to all within 2.5 m (at most once a second). Only the Whole Knight drops it."},
+-    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."}
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
+   },
+   "armor": {
+     "helmet":     { "name": "Helmet", "cells": [2, 2], "slot": "helmet", "defence": 3 },
+diff --git a/scripts/combat/boss_gems.gd b/scripts/combat/boss_gems.gd
+remerge CONFLICT (content): Merge conflict in scripts/combat/boss_gems.gd
+index 2ff93e56..16fa76ec 100644
+--- a/scripts/combat/boss_gems.gd
++++ b/scripts/combat/boss_gems.gd
+@@ -41,49 +41,36 @@ extends RefCounted
+ ##                       (their blows on him land softer: sickened_cut in
+ ##                       Player.take_damage, and they take more from him), its dark Burdens them (a slow) and drinks their
+ ##                       life into him.
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
++## The Warden of the Pit's
++##   iron_gate           (skill) iron bars burst up round the hero's feet and
++##                       hold him: for a few seconds nothing can knock him
++##                       down (Player.knock_down asks knockdown_immune);
++##                       a knockdown it stops rings off the bars instead.
+ ## Gideon's (GideonDrops: after his fight, spared or finished)
+ ##   sun_sigil           (skill) his sun sigil raised at your chest: for a
+ ##                       short window every blow on you is parried (no harm,
+ ##                       Player.take_damage) and opens its striker for a
+ ##                       riposte (your next blow on it: a sure crit for more).
+ ##                       Heaven's wipes (raw >= UNPARRIABLE) still land.
+-=======
+-## The Warden of the Pit's
+-##   iron_gate           (skill) iron bars burst up round the hero's feet and
+-##                       hold him: for a few seconds nothing can knock him
+-##                       down (Player.knock_down asks knockdown_immune);
+-##                       a knockdown it stops rings off the bars instead.
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
+ ##
+ ## A hero's running state is a dictionary on the hero (meta "boss_gems"),
+ ## on its own clock (`t`, advanced by tick()), so pauses and hit-stops
+ ## don't eat windows.
+ 
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "sun_sigil"]
++const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+ const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil", "compound_interest"]
+ const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+ 	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air", "compound_interest": "crit",
+-	"eclipse": "eclipse", "sun_sigil": "sun_sigil"}
+-## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+-const ONE_FIGHT := ["whole_knight"]
+-## A blow this big is a wipe, not a blow (Final Judgement, Ground the Storm, the Unbroken
+-## Prayer's answer: take_damage(1e9, ...)): the Sun Sigil never parries it.
+-const UNPARRIABLE := 1.0e7
+-=======
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate"]
+-const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil"]
+-const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+-	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air",
+-	"eclipse": "eclipse", "iron_gate": "iron_gate"}
++	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+ ## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+ ## (warden_pit: the Warden of the Pit, Circle 4's end; no lair, no Gates rematch)
+ const ONE_FIGHT := ["whole_knight", "warden_pit"]
+ ## Names for tooltips of bosses whose mob data lives with their fight (their
+ ## own "name" wins once it is in GameData.mobs).
+ const BOSS_NAMES := {"warden_pit": "the Warden of the Pit"}
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++## A blow this big is a wipe, not a blow (Final Judgement, Ground the Storm, the Unbroken
++## Prayer's answer: take_damage(1e9, ...)): the Sun Sigil never parries it.
++const UNPARRIABLE := 1.0e7
+ 
+ 
+ # --- What they are ------------------------------------------------------------------
+@@ -178,13 +165,9 @@ static func reset(p: Player) -> void:
+ 	var st := state(p)
+ 	_end_move(p, false)
+ 	end_eclipse(p)
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx", "sigil_fx"]:
+-=======
+ 	end_iron_gate(p)
+ 	st.iron_gate_cast = int(st.get("iron_gate_cast", 0)) + 1  # (a cast under way won't rise)
+-	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx"]:
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx", "sigil_fx"]:
+ 		if st.has(k) and is_instance_valid(st[k]):
+ 			(st[k] as Node).queue_free()
+ 		st.erase(k)
+@@ -236,13 +219,10 @@ static func cast(p: Player, gem: Item) -> bool:
+ 			_ascension(p, gem)
+ 		"eclipse":
+ 			_eclipse(p, gem)
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-		"sun_sigil":
+-			raise_sigil(p, gem)
+-=======
+ 		"iron_gate":
+ 			_iron_gate(p, gem)
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++		"sun_sigil":
++			raise_sigil(p, gem)
+ 		_:
+ 			return false
+ 	return true
+diff --git a/scripts/net/coop_world.gd b/scripts/net/coop_world.gd
+remerge CONFLICT (content): Merge conflict in scripts/net/coop_world.gd
+index 93a4ee27..975bc49b 100644
+--- a/scripts/net/coop_world.gd
++++ b/scripts/net/coop_world.gd
+@@ -349,11 +349,7 @@ func _on_forward(d: Dictionary) -> void:
+ 			p.stats.changed.emit()
+ 			p._die()
+ 		return
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "pay_hp"]:
+-=======
+-	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "knock_down"]:
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "knock_down", "pay_hp"]:
+ 		return
+ 	if m in ["take_damage", "take_fire", "shock", "knock_down"] and p.dashed_within(float(Coop.cfg().get("dodge_grace", 0.12)) + 2.0 * Net.one_way()):
+ 		return
+diff --git a/scripts/player/player.gd b/scripts/player/player.gd
+remerge CONFLICT (content): Merge conflict in scripts/player/player.gd
+index 0fe76cdc..5927bee5 100644
+--- a/scripts/player/player.gd
++++ b/scripts/player/player.gd
+@@ -2748,11 +2748,7 @@ func wind(v: Vector3, time: float) -> void:
+ func shock(time: float) -> bool:
+ 	if puppet:
+ 		return Coop.forward(self, "shock", [time], 1.0) > 0.0
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or BossGems.parrying(self):
+-=======
+-	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down():
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down() or BossGems.parrying(self):
+ 		return false
+ 	BossGems.on_debuff(self, "shock")
+ 	Sfx.status_sting("shocked")
+diff --git a/tests/boss_gems_tests.gd b/tests/boss_gems_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/boss_gems_tests.gd
+index ed6bae0c..0190a7ae 100644
+--- a/tests/boss_gems_tests.gd
++++ b/tests/boss_gems_tests.gd
+@@ -6,22 +6,14 @@ extends RefCounted
+ ## effect on the floor.
+ 
+ const ALL := ["butchers_fork", "behemoths_gluttony", "horn_rush", "verriers_edict", "non_serviam", "great_seal",
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	"false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse"]
++	"false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse", "iron_gate"]
+ const BOSS := {"butchers_fork": "behemoth", "behemoths_gluttony": "behemoth", "horn_rush": "behemoth",
+ 	"verriers_edict": "verrier", "non_serviam": "verrier", "great_seal": "verrier",
+ 	"false_halo": "luvart", "vessels_vigil": "luvart", "forced_ascension": "luvart",
+-	"compound_interest": "olivier", "eclipse": "whole_knight"}
+-=======
+-	"false_halo", "vessels_vigil", "forced_ascension", "eclipse", "iron_gate"]
+-const BOSS := {"butchers_fork": "behemoth", "behemoths_gluttony": "behemoth", "horn_rush": "behemoth",
+-	"verriers_edict": "verrier", "non_serviam": "verrier", "great_seal": "verrier",
+-	"false_halo": "luvart", "vessels_vigil": "luvart", "forced_ascension": "luvart",
+-	"eclipse": "whole_knight", "iron_gate": "warden_pit"}
++	"compound_interest": "olivier", "eclipse": "whole_knight", "iron_gate": "warden_pit"}
+ ## Gems with a chance of their own, on every win (the coordinator: Iron Gate a
+ ## half, one value in gems.json), not a boss gem's low one.
+ const OWN_CHANCE := {"iron_gate": 0.5}
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
+ 
+ var r: Node
+ 
+@@ -148,11 +140,7 @@ func _fire(p: Player) -> bool:
+ # --- What they are ----------------------------------------------------------------------
+ 
+ func _data() -> void:
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "the boss gems: three for each of the first three bosses, Olivier's Compound Interest and the Whole Knight's Eclipse, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+-=======
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL, "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (%s)" % [BossGems.all_ids()])
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "the boss gems: three for each of the first three bosses, Olivier's Compound Interest, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+ 	_check(BossGems.drops_of("luvart") == ["false_halo", "vessels_vigil", "forced_ascension"], "the Tether stays the Chapel's own drop; the new three roll on his kill")
+ 	var bad := []
+ 	for id in ALL:
+@@ -213,11 +201,7 @@ func _drops() -> void:
+ 	# Each boss drops only his own, at about his rate.
+ 	var got := {}
+ 	var kills := 3000
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+-	for boss in ["behemoth", "verrier", "luvart", "olivier", "whole_knight"]:
+-=======
+-	for boss in ["behemoth", "verrier", "luvart", "whole_knight", "warden_pit"]:
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++	for boss in ["behemoth", "verrier", "luvart", "olivier", "whole_knight", "warden_pit"]:
+ 		var wrong := 0
+ 		for s in kills:
+ 			var rng := RandomNumberGenerator.new()
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/run_tests.gd
+index dfd6645e..8ca76db2 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -81,39 +81,28 @@ func _run() -> void:
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "circle1_feedback", "stamina_casting", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+ 			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_portal", "fourth_circle_labels", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+ 			"story_items", "story_hidden_maps", "story_reach", "story_coop", "story_dodge", "story_seal_spread", "story_rewards", "story_coop_pieces",
+ 			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_pit_d3d_lint", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+-			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_keepers"]:
+-=======
+-			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers", "story_merchant", "story_hall", "story_choices", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_prince_journals", "story_interludes", "story_death_talk", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "gideon_hoh_loco", "floor_variants",
+-			"wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement",
+-			"wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+-			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate",
+-			"duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry"]:
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_keepers",
++			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+ 				await call("_test_" + t)
+ 			elif t == "boss_gems":
+ 				await BossGemsTests.run(self, t)
+-<<<<<<< 00ae935e (Merge warden-fight into warden-nb)
+ 			elif t in WardenFightTests.GROUPS:
+ 				await WardenFightTests.run(self, t)
+-			elif t.begins_with("fourth_circle") or t == "olivier_floor":
+-				await FourthCircleTests.run(self, t)
+-=======
+ 			elif t in WardenFxTests.GROUPS:
+ 				await WardenFxTests.run(self, t)
+ 			elif t in DuskbinderTests.GROUPS:
+ 				await DuskbinderTests.run(self, t)
+->>>>>>> 60d7bddb (warden_fx_rules: a Color's channel product typed (a Variant can't be inferred: run_tests didn't compile))
++			elif t.begins_with("fourth_circle") or t == "olivier_floor":
++				await FourthCircleTests.run(self, t)
+ 			elif t.begins_with("wk_pit_"):
+ 				await WkPitTests.run(self, t)
+ 			elif t.begins_with("wk_gem_"):

@@ -1,0 +1,230 @@
+diff --git a/data/guardian_sounds.json b/data/guardian_sounds.json
+remerge CONFLICT (content): Merge conflict in data/guardian_sounds.json
+index e85afb5c..f12ca602 100644
+--- a/data/guardian_sounds.json
++++ b/data/guardian_sounds.json
+@@ -2106,7 +2106,6 @@
+     }
+    }
+   },
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+   "gilded_calf": {
+    "_comment": "(calf B) The Golden Calf, a gilded bull idol: no words. (c4 voices) His own beast sounds (vox_gilded_calf_*: ElevenLabs sound effects, a bull through a bronze throat; no voice kit): the launch grunt as the charge goes, the gore's heave, the stomp's grunt, a bawl when hit and a dazed one when stunned, his bellow in the roar clip, a huff after the stun, snorts in the idle, the temple-horn call in Worship, two hard breaths a stride in the charge (its two \"breath\" moments), a long dying bellow and a last breath; gilded_calf.gd plays the rest (the fight's opening bellow, berserk's cracked phase roar, the rampage's snort off a wall). Heavy hooves (gd_step_heavy, pitched down, with the floor under them; the fore hooves \"step_*/fore\" a little brighter), the paw's scrape (\"tug\": gd_scuff), the five horn chains and the bell on them (\"chain\": gd_cerberus_chain with a bell chime under it), the gore's horn rip (\"hit/horns\": gd_whoosh_heavy into gd_cerberus_jaws pitched down), the stomp's slam (\"hit/hooves\": gd_olivier_slam), the charge's launch (\"hit/launch\": boss_stomp, soft), knees and body to the floor in his death (gd_body_fall_heavy, gd_olivier_coins: the gilt rattles) and a last breath.",
+    "kits": [],
+@@ -2286,7 +2285,8 @@
+      "db": -8,
+      "pitch": 0.8
+     }
+-=======
++   }
++  },
+   "warden_pit": {
+    "_comment": "(warden_audio) The Warden of the Pit (the boss warden_pit; \"warden\" is the Hall NPC), once his clips (warden_pit_<move>) get their moments (data/guardian_events/warden_pit.json, measured by warden_body, as the Guardians'): the heavy kit with his own foley (tools/derive_guardian_foley.py wd_*): plate steps with his keys and chains, Duskbinder's deep whoosh with the chain trailing, the mace head on the stone, his keys on a turn. Voice: his Hall voice's efforts (vox_warden_grunt/hurt/stagger/roar/kneel, tools/voice/import_efforts.py) over the voice kit (named here: his files are vox_warden_*, not vox_warden_pit_*); he never dies (defeat: he kneels, a long breath out). The strikes' own impacts, quakes and set pieces are the fight's (WardenSound cues), so the floor/weapon moment is a light touch only. These play on World (ClipEvents), not BossSet: with this entry live, the fight leaves his steps, keys and plain swings' whoosh to it and cues only the strikes and set pieces (WardenSound cues step, keys, broken_oath_swing are for a body without clip moments).",
+    "kits": [
+@@ -2361,7 +2361,6 @@
+      "jitter": 0.0
+     },
+     "breath": {}
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+    }
+   }
+  }
+diff --git a/data/sounds.json b/data/sounds.json
+remerge CONFLICT (content): Merge conflict in data/sounds.json
+index 502d6854..88dbfdd8 100644
+--- a/data/sounds.json
++++ b/data/sounds.json
+@@ -7,23 +7,15 @@
+   "caps": {
+     "default": 4,
+     "step_": 3, "gear_": 1, "hit_": 4, "swing_": 3, "mob_": 3, "travel_": 2, "impact_": 4, "cast_": 3, "break_": 3, "chain_rattle": 2, "magic_bolt": 3, "bolt_impact": 3,
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+     "gd_step": 3, "gd_cloth": 2, "gd_whoosh": 2, "vox_": 2,
+-    "tal_step": 2, "status_": 2, "c4_coins_spill": 2, "c4_coin_hound_growl": 2, "c4_ledger_imp_giggle": 2, "story_whisper": 1, "wk_trophy_hum": 2
+-=======
+-    "gd_step": 3, "gd_cloth": 2, "gd_whoosh": 2, "vox_": 2, "wk_trophy_hum": 2,
++    "tal_step": 2, "status_": 2, "c4_coins_spill": 2, "c4_coin_hound_growl": 2, "c4_ledger_imp_giggle": 2, "story_whisper": 1, "wk_trophy_hum": 2,
+     "wd_mace_whoosh": 2, "wd_mace_impact": 3, "wd_ember_burst": 4, "wd_cage_land": 3, "wd_cage_fall": 3, "wd_step": 2, "wd_keys": 1, "wd_torch_": 3, "wd_tithe_break": 3
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+   },
+   "ranges": {
+     "default": 30.0,
+     "step_": 14.0, "gear_": 10.0, "mob_attack_windup": 18.0, "mob_hurt": 22.0,
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+-    "story_whisper": 9.0, "c4_": 24.0, "status_": 18.0, "vox_whole_knight_": 60.0, "wk_flood_": 60.0
+-=======
+-    "vox_whole_knight_": 60.0, "wk_flood_": 60.0,
++    "story_whisper": 9.0, "c4_": 24.0, "status_": 18.0, "vox_whole_knight_": 60.0, "wk_flood_": 60.0,
+     "vox_warden_": 60.0, "wd_": 45.0, "wd_swallow_": 70.0, "wd_floor_drop": 70.0, "wd_dark_fall": 70.0, "wd_torch_": 60.0, "wd_tithe_": 60.0, "wd_shadow_creep": 50.0
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+   },
+   "big": {
+     "hit_crit": -5.0, "ground_slam": -7.0, "fire_explode": -5.0, "boss_": -8.0, "miniboss_roar": -6.0, "stagger_break": -7.0,
+diff --git a/data/voice_cast.json b/data/voice_cast.json
+remerge CONFLICT (content): Merge conflict in data/voice_cast.json
+index 572bb5ba..540e522c 100644
+--- a/data/voice_cast.json
++++ b/data/voice_cast.json
+@@ -36,7 +36,6 @@
+   "guardian_male": "YJPHo73PtQWfy4O1MX0q",
+   "guardian_female": "dzQWeDefynNuE5HIodlu",
+   "guardian_spirit": "bB7c7VzyzNzrBD4UozMf",
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+   "lucifer": "cPXAbrOKlxLJjMe0kN9u",
+   "ruth": "rrn2baCasv9OAEeax99T",
+   "talitha": "XBZTvXm3Ucs4hU5T9hzU",
+@@ -64,6 +63,8 @@
+   "unwept_8": "TX3LPaxmHKxFdv7VOQHJ",
+   "hinge": "nPczCjzI2devNBz1zQrb",
+   "whole_knight": "=gideon_hoh",
++  "warden_fight": "=warden",
++  "warden_hall": "=warden",
+   "vane": "agL69Vji082CshT65Tcy",
+   "tobias": "7p1Ofvcwsv7UBPoFNcpI",
+   "agnes": "aAsWcN5jdLdiYG7Hq0YL",
+@@ -71,10 +72,5 @@
+   "priest": "Gsndh0O5AnuI2Hj3YUlA",
+   "hireling": "N2lVS1w4EtoT3dr4eOWO",
+   "vane_guard": "SOYHLrjzK2X1ezoPC6cr"
+-=======
+-  "whole_knight": "=gideon_hoh",
+-  "warden_fight": "=warden",
+-  "warden_hall": "=warden"
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+  }
+ }
+\ No newline at end of file
+diff --git a/data/voice_lines.json b/data/voice_lines.json
+remerge CONFLICT (content): Merge conflict in data/voice_lines.json
+index 634f1fb3..32c25e99 100644
+--- a/data/voice_lines.json
++++ b/data/voice_lines.json
+@@ -414,7 +414,6 @@
+   "The Executioner sharpens his axe on the edge of the pit. Ten thousand strokes, he says, one for every neck. He never asked their names in life. Here he has to listen to every one of them, all at once, forever.\n\nI asked him once what he had done to end up here. He said: 'My job.' Then he asked me what I had done.\n\nI didn't have an answer. He wrote something down.": "voice_journal_page_1_3",
+   "Blackthorn preaches that the Watchman below is a saint, and that his lantern is the last light before Paradise. The cultists believe him. I almost did.\n\nThey sing the same hymn they sang walking into the fire. They have sung it so long the words have worn away and only the tune is left.\n\nThere is a twelfth chair carved into the altar. Empty. Isaac says it is for the one who will lead us out. He looked at me when he said it, and I have been afraid ever since.": "voice_journal_page_1_4",
+   "Dame Evelyn kneels by the last door and polishes a blade that does not need it. She traded everything for that sword, she told me, to save a city. The city fell anyway. The sword didn't.\n\nShe says something walks the Circle that the demons are afraid of. Someone dead who does not stay dead the way we do. Someone they call by an old name, the blood of a fallen star.\n\nIf that is you, reader: she will try to stop you. Not because she hates you. Because she has to know if you're worth it.": "voice_journal_page_1_5",
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+   "He did not die like the others. He knelt by his ovens, wiped his cleaver on his apron and looked at me the way a cook looks at a plate that came back.\n\n\"You ate at my table once,\" he said. \"You were thinner then. You left without paying.\"\n\nNine hundred years at one fire, and he has never asked who eats what he cooks, or why the King is always hungry. He never wanted to. I asked him if he could ever stop. \"Stop being what I'm made for?\" he said. \"Then who stirs the pot?\"\n\nThe torn pages I have been finding on the way down are in my hand. I know my own letters; my wife used to tease me for the way I cross a T. The ink on them is old. Older than me.\n\nAt home I burnt the bread every morning, and she ate it anyway and said nothing. I would give the whole of this place to burn one more loaf for her.\n\nHe called me Twelfth, as if it were my name.": "voice_journal_journal_1",
+   "He wrote laws until his last breath, and when he had no breath left he wrote one more on the floor with his finger: KNEEL. Then he laughed, because I didn't.\n\nHe said no to the Throne itself, once. Non serviam. For that the King gave him a court and set him to write laws forever for souls who never ruled themselves. The one who would not be ruled, made to rule. That is how this place punishes: it gives you what you wanted, and never lets you put it down.\n\nHe called me Twelfth, like Behemoth did, and then he told me what it means. Every seat under the King is filled but one. The twelfth has stood empty so long the dust on it has a law of its own. \"They kept it for you,\" he said. \"They are very patient about it.\"\n\nI had one law in my house: when I am challenged, I go. I said it like a king. My wife said it was the only law in the house, and it was mine.\n\nI asked him if he could ever stop refusing. \"Stop?\" he said. \"I said no to Heaven. I will say no to that too. The answer is the only thing I ever owned.\"": "voice_journal_journal_verrier",
+   "He drank her at the end. A sound like a candle being pinched out, and he was brighter, and worse.\n\nHe had lived inside Sister Madeleine for a hundred years. Her hands swung his censer and her mouth sang his hymns. He wore her face until it cracked like the porcelain it was.\n\nWhen he fell he looked past the fight, straight at me, as if the fight had never been the point. \"You wore one too, didn't you?\" he said. \"A whole human life.\"\n\nI did. I wore it so well I forgot it was a coat. I haven't written her name down here, as if Hell might read it and come looking. Ruth. My wife is Ruth. She sang while she worked, badly, and never once stopped because I laughed.\n\nHe wore a life to hide in. I wore mine because I loved it. I don't know if this place cares about the difference.\n\nI asked him if anyone can stop being what they were made to be. \"I was made to be light,\" he said. \"Look what they made of me. Nobody stops. They only go out.\"\n\nNothing was left of the sister but her censer, still swinging on its chain.": "voice_journal_journal_luvart",
+@@ -898,8 +897,6 @@
+   "Business is slow. Business is always slow. You're my only customer, and you keep dying.": "voice_chatter_merchant_0",
+   "Did you eat? You never eat. Not that it's my business. Everything's my business. I'm a merchant.": "voice_chatter_merchant_1",
+   "That look on your face. Your... someone used to make that face. Never mind. Potions?": "voice_chatter_merchant_2",
+-  "Half of me kept your house. Half of me kept the Pit. Both of me remember you.": "voice_whole_knight_bark"
+-=======
+   "Half of me kept your house. Half of me kept the Pit. Both of me remember you.": "voice_whole_knight_bark",
+   "The Pit keeps what it holds.": "voice_warden_shout_aggro_0",
+   "I knew a man who fought you for sixteen days. He walked away. I stayed.": "voice_warden_engage_0",
+@@ -914,6 +911,5 @@
+   "Down you go. Again.": "voice_warden_hero_death_0",
+   "Enough. We rode together once, he and I. Same order, same oath. He kept the oath. I kept the rest.": "voice_warden_defeat_0",
+   "His name was Gideon. Mine... I don't use it anymore.": "voice_warden_hall_after_0"
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+  }
+ }
+\ No newline at end of file
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/run_tests.gd
+index 5e4d1ef4..132874a1 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -81,7 +81,6 @@ func _run() -> void:
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "circle1_feedback", "stamina_casting", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+ 			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_portal", "fourth_circle_labels", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+@@ -89,32 +88,23 @@ func _run() -> void:
+ 			"story_items", "story_hidden_maps", "story_reach", "story_coop", "story_dodge", "story_seal_spread", "story_rewards", "story_coop_pieces",
+ 			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_pit_d3d_lint", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+ 			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_keepers",
+-			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry"]:
+-=======
+-			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers", "story_merchant", "story_hall", "story_choices", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_prince_journals", "story_interludes", "story_death_talk", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "gideon_hoh_loco", "floor_variants",
+-			"wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement",
+-			"wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end", "warden_sound"]:
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
++			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+ 				await call("_test_" + t)
+ 			elif t == "boss_gems":
+ 				await BossGemsTests.run(self, t)
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+ 			elif t in WardenFightTests.GROUPS:
+ 				await WardenFightTests.run(self, t)
+ 			elif t in WardenFxTests.GROUPS:
+ 				await WardenFxTests.run(self, t)
+ 			elif t in DuskbinderTests.GROUPS:
+ 				await DuskbinderTests.run(self, t)
+-			elif t.begins_with("fourth_circle") or t == "olivier_floor":
+-				await FourthCircleTests.run(self, t)
+-=======
+ 			elif t == "warden_sound":
+ 				await WardenSoundTests.run(self, t)
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
++			elif t.begins_with("fourth_circle") or t == "olivier_floor":
++				await FourthCircleTests.run(self, t)
+ 			elif t.begins_with("wk_pit_"):
+ 				await WkPitTests.run(self, t)
+ 			elif t.begins_with("wk_gem_"):
+diff --git a/tools/voice/efforts.json b/tools/voice/efforts.json
+remerge CONFLICT (content): Merge conflict in tools/voice/efforts.json
+index 9dadcda9..c13c8fac 100644
+--- a/tools/voice/efforts.json
++++ b/tools/voice/efforts.json
+@@ -77,23 +77,14 @@
+    "level_db": -15,
+    "takes": []
+   },
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+   "heavy": {
+    "seconds": [
+     0.2,
+     1.0
+-=======
+-  "stagger": {
+-   "_comment": "(warden_audio) reeling from a broken guard; recorded outside this script (tools/voice/import_efforts.py)",
+-   "seconds": [
+-    0.6,
+-    1.6
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+    ],
+    "level_db": -16,
+    "takes": []
+   },
+-<<<<<<< 00f870fe (Merge warden-fx into warden-nb)
+   "flick": {
+    "seconds": [
+     0.1,
+@@ -133,7 +124,16 @@
+    ],
+    "level_db": -17,
+    "takes": []
+-=======
++  },
++  "stagger": {
++   "_comment": "(warden_audio) reeling from a broken guard; recorded outside this script (tools/voice/import_efforts.py)",
++   "seconds": [
++    0.6,
++    1.6
++   ],
++   "level_db": -16,
++   "takes": []
++  },
+   "kneel": {
+    "_comment": "(warden_audio) beaten, down on one knee: a long heavy voiced breath out (tools/voice/import_efforts.py)",
+    "seconds": [
+@@ -142,7 +142,6 @@
+    ],
+    "level_db": -20,
+    "takes": []
+->>>>>>> 0403ab80 (WardenSound.duck(key): only the BossSet duck of his named line (for a line the fight barks through DialogBox with its subtitle), the same rule as say(); tested with a bark)
+   }
+  },
+  "guardians": {

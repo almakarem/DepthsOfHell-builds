@@ -1,3 +1,21 @@
+# warden-nb (pushed): the Warden on next-build
+
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25.
+- Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
+- Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
+- The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
+- The WK Split's Warden half is `warden_split` (data/test_mobs/warden_pit.json), whose `look_of` is warden_pit: the real body.
+- Patches: `merge_notes/nb_<merge>_remerge.patch` (`git show --remerge-diff`).
+
+| Merge | Merged in | Conflicts and resolution (same as the take tree's merges 5-6 unless said) |
+|---|---|---|
+| 7c3995fe | warden-body b586131f | data/mob_models.json: union, warden_pit entry first, then next-build's madame_usury and on. tools/character_fit/guardian_events.py: union, SPEC["warden_pit"] closed, then next-build's waster block (parses). |
+| 00ae935e | warden-fight 6375bcc6 | tests/run_tests.gd: next-build's group list plus one row of the fight's warden_* groups; dispatch WardenFightTests before FourthCircleTests. |
+| 00f870fe | warden-fx 60d7bddb | data/attacks.json: next-build's weapon_feel table + duskbinder with **kick 0.34** (the merge 6 call). codex/gems/items.json: union, iron_gate after eclipse (gems order compound_interest, eclipse, iron_gate, sun_sigil), duskbinder after twilight_oath. boss_gems.gd: both header paragraphs (Warden first), SKILLS/BUFFS/ICONS with iron_gate and sun_sigil and compound_interest, ONE_FIGHT with warden_pit, BOSS_NAMES, UNPARRIABLE; reset() keeps end_iron_gate and adds sigil_fx; cast() both. coop_world.gd: knock_down and pay_hp both forwarded. player.gd: shock check has is_down() and BossGems.parrying(self). boss_gems_tests.gd: merge 6's three blocks. run_tests.gd: the fx and Duskbinder rows and dispatch. |
+| 687d1bdd | warden-audio 0403ab80 | guardian_sounds.json: union by text (warden_pit after next-build's last guardian; the file is not in json.dumps layout, so no rewrite). tools/voice/efforts.json: three-way JSON merge (json.dumps layout, round-trips). sounds.json: merge 6's two blocks. voice_cast.json: union, the duplicate whole_knight kept once, warden_fight and warden_hall after it. voice_lines.json: union, the duplicate "Half of me kept your house..." kept once, the Warden's lines after it. run_tests.gd: "warden_sound" at the end of the list, its dispatch after Duskbinder's. |
+
+---
+
 # Warden take tree: merge notes
 
 The takes AMSA sees are filmed from a local take-only tree. Nothing in it is pushed.
@@ -31,6 +49,7 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 15 | ccab5b36 | wk-pit-fwdplus | cbc9e8fa (vertex_color_is_srgb on the WK waves, gap marks, Twilight halves, Eclipse wisps; lint rules; wk_fight_take --still --fx) | none |
 | 16 | 7568e3cd | warden-fx | 747c9c0b (vertex colours as sRGB on both renderers, _vc_mat) | none |
 | 17 | 93d862f2 | warden-fight | e8ea0f1c (tests on the merged build: Shackles after a knock-down, the hum as a loop, the hit check on slow frames) | none |
+| 26 | bead7a1a | warden-fight | 01ec8837 (the Warden's Pit uplight on Forward+, value pending the sweep) + 6375bcc6 (take: --uplight=sweep) | none |
 | 25 | e92917cf | warden-fight | 19afd3d8 (Sinking Step: the rise clip steered onto its hit, waiting there on a long frame) | none |
 | 24 | 40508397 | dx12-swing (shared fixes, waiting on AMSA) | 0cde79b6 (swing arc, weapon trail and painted floor marks: sRGB on Forward+; 64 files, scripts, shaders, one tscn) | none |
 | 23 | 65b79072 | warn-fwdplus (shared fixes, waiting on AMSA) | f64aeb63 (floor warnings: exposure taken back on Forward+; telegraph.gdshader) | none |
@@ -233,6 +252,11 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
 - 2026-12-25: merge 12 (wk-pit-fwdplus 30455c9f, the shaft fix), no conflicts.
 - 2026-12-25: merge 13 (wk-pit-fwdplus f818668b, softer shafts and the Oath disc alpha), no conflicts. Merged before the take import.
+- 2026-12-25: merge 26 (warden-fight 01ec8837 + 6375bcc6), no conflicts.
+  - Brings the take's uplight sweep and WardenFight.uplight_energy(): Forward+ gets UPLIGHT.energy_fplus, OpenGL stays at 0.35.
+  - The value is set by the sweep (the lowest that brings D3D12 Cinematic to GL's look) before any film.
+  - Only in the Warden fight: same 6 lights, no shadows, top faces unlit, Dark of the Pit dims it to 35%.
+  - RE-CHECK LATER: the graphics thread's shared darkness fix (Cinematic ambient) may lift everything. When it lands on next-build, re-check energy_fplus against GL at the same moment (tools: --uplight=sweep, py/sweepmetrics.py) and lower it if it then reads too bright.
 - 2026-12-25: merge 25 (warden-fight 19afd3d8), no conflicts. After wf31, before the films.
 - 2026-12-25: merges 22-24, shared fixes, waiting on AMSA: fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6. No conflicts, no re-import (scripts, shaders, one tscn).
   - Merged local-only, so the D3D12 films show what ships, not the shared bugs (the hero's cream swing fans, pale painted element marks). warden_fx's colour self-switch covers all three.

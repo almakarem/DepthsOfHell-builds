@@ -1,0 +1,143 @@
+diff --git a/data/mob_models.json b/data/mob_models.json
+remerge CONFLICT (content): Merge conflict in data/mob_models.json
+index 0a6bdea3..3b22fc4d 100644
+--- a/data/mob_models.json
++++ b/data/mob_models.json
+@@ -1759,7 +1759,31 @@
+    ]
+   }
+  },
+-<<<<<<< cd2364c2 (Merge remote-tracking branch 'origin/next-build' into wk-pit-fwdplus-nb)
++ "warden_pit": {
++  "notes": "Boss: the Warden of the Pit (warden_body, 2026-12-24). His own rig (rig_a warden_pit, tools/character_fit/rig_warden.py) on the raw Tripo Warden; Duskbinder (tools/weapon_models/duskbinder.py) in his right fist: the grip on the slot, its chain spring_flail_s_1..24 keyed per clip as held_<clip> (tools/character_fit/dusk_swing.py, MobModels.PropClipSync; springs false, no HeroSprings on it: its keys alone, blended 0.15 s at a clip change, kept while his clip is paused), the head rigid on the last link (duskbinder_head). Not in mobs.json (warden_fight wires the fight).",
++  "tripo": {
++   "glb": "res://assets/characters/guardians/warden_pit/warden_pit_tripo.glb",
++   "rig": "Rig_Medium",
++   "scale": 1.0,
++   "ground": {"walk": 0.90, "run": 2.6},
++   "_ground": "his own walk and run cover 0.90 and 2.6 m/s of his model space at rate 1 (the planted toe's speed at 60 fps, measured from warden_pit_walk / warden_pit_run: walk 0.90 both feet, run 2.55 left / 2.75 right; the same measure gives Gideon HoH's 1.25 / 3.40); Enemy._loop_move plays them at the rate his real speed asks for",
++   "held": [
++    {
++     "glb": "res://assets/models/guardian_weapons/duskbinder.glb",
++     "bone": "handslot.r",
++     "pos": [0, 0, 0],
++     "rot": [0, 0, 0],
++     "scale": 1.0,
++     "metallic": 0.45,
++     "roughness": 0.55,
++     "springs": false,
++     "sync_paused": true,
++     "sync_blend": 0.15
++    }
++   ],
++   "keep_positions": ["handslot."]
++  }
++ },
+  "madame_usury": {
+   "notes": "Guardian: Madame Usury (Circle 4, 4-4). Her own Tripo rig (gate A b18; b20 hangs the low gown on its four robe chains, rest pose unchanged) and her own clips (gate B: idle, walk, run, hit, roar, bolts, contract, hands, foreclose, swipe, death): the contract scroll in her right hand, her left hand free (it casts). She glides: short steps under the gown (hip forward <= 25, knee <= 30), her chase a quick-stepping glide. Scale 0.976 gives 1.8 m at mobs scale 1.5, by the Tallyman's ratio.",
+   "tripo": {
+@@ -1833,31 +1857,6 @@
+      "scale": 1.0
+     }
+    ]
+-=======
+- "warden_pit": {
+-  "notes": "Boss: the Warden of the Pit (warden_body, 2026-12-24). His own rig (rig_a warden_pit, tools/character_fit/rig_warden.py) on the raw Tripo Warden; Duskbinder (tools/weapon_models/duskbinder.py) in his right fist: the grip on the slot, its chain spring_flail_s_1..24 keyed per clip as held_<clip> (tools/character_fit/dusk_swing.py, MobModels.PropClipSync; springs false, no HeroSprings on it: its keys alone, blended 0.15 s at a clip change, kept while his clip is paused), the head rigid on the last link (duskbinder_head). Not in mobs.json (warden_fight wires the fight).",
+-  "tripo": {
+-   "glb": "res://assets/characters/guardians/warden_pit/warden_pit_tripo.glb",
+-   "rig": "Rig_Medium",
+-   "scale": 1.0,
+-   "ground": {"walk": 0.90, "run": 2.6},
+-   "_ground": "his own walk and run cover 0.90 and 2.6 m/s of his model space at rate 1 (the planted toe's speed at 60 fps, measured from warden_pit_walk / warden_pit_run: walk 0.90 both feet, run 2.55 left / 2.75 right; the same measure gives Gideon HoH's 1.25 / 3.40); Enemy._loop_move plays them at the rate his real speed asks for",
+-   "held": [
+-    {
+-     "glb": "res://assets/models/guardian_weapons/duskbinder.glb",
+-     "bone": "handslot.r",
+-     "pos": [0, 0, 0],
+-     "rot": [0, 0, 0],
+-     "scale": 1.0,
+-     "metallic": 0.45,
+-     "roughness": 0.55,
+-     "springs": false,
+-     "sync_paused": true,
+-     "sync_blend": 0.15
+-    }
+-   ],
+-   "keep_positions": ["handslot."]
+->>>>>>> b586131f (Warden of the Pit: ground speeds (walk 0.90, run 2.6 m/s of model space at rate 1, the planted toe's speed in his own walk/run clips) so Enemy._loop_move keeps his feet on the floor)
+   }
+  },
+  "gideon_hoh": {
+diff --git a/tools/character_fit/guardian_events.py b/tools/character_fit/guardian_events.py
+remerge CONFLICT (content): Merge conflict in tools/character_fit/guardian_events.py
+index fb522cf5..39b7e840 100644
+--- a/tools/character_fit/guardian_events.py
++++ b/tools/character_fit/guardian_events.py
+@@ -382,7 +382,33 @@ SPEC["olivier"] = {
+     "chains": "spring_chain_", "cloth": "wing",
+ }
+ 
+-<<<<<<< cd2364c2 (Merge remote-tracking branch 'origin/next-build' into wk-pit-fwdplus-nb)
++# (warden_body, 2026-12-24) the Warden of the Pit: Duskbinder (a chain-mace) in his right fist; its chain and head are
++# Duskbinder's own held_ clips (dusk_swing.py), so the whoosh reads the fist and the haft's eye. "floor_at": the
++# moments his mace head (or his fist) lands on the floor (the slams: the game's quake/crater/tar FX key on them).
++_WP = {"broken_oath": [0.2, 0.4, 0.82], "dusk_quake": [0.55], "hook_throw": [0.46], "hook_pull": [0.42], "hook_smash": [0.62],
++       "shackles": [0.48], "iron_rain": [0.52], "ember_rise": [0.3, 0.45, 0.6], "trophy_throw": [0.45], "hook_back": [0.42, 0.66],
++       "crater": [0.5], "rise": [0.35], "swallows": [0.66], "snuff": [0.68], "unbound": [0.5],
++       "fallen_oath_a": [0.3, 0.62], "fallen_oath_b": [0.34, 0.6], "fallen_oath_c": [0.25, 0.42, 0.78]}
++_WF = {"broken_oath": [0.82], "dusk_quake": [0.55], "hook_smash": [0.62], "crater": [0.5], "swallows": [0.66], "fallen_oath_a": [0.62],
++       "fallen_oath_c": [0.25, 0.78], "ember_rise": [0.3, 0.45, 0.6], "hook_back": [0.42], "hook_pull": [0.45], "charge_in": [0.7],
++       "shackles": [0.44]}
++SPEC["warden_pit"] = {
++    "hits": {"warden_pit_" + k: v for k, v in _WP.items()},
++    "grunt": dict({"warden_pit_" + k: v[-1:] for k, v in _WP.items() if k not in ("snuff", "unbound", "iron_rain")},
++                  warden_pit_hit=[0.05], warden_pit_stagger=[0.06], warden_pit_defeat=[0.1]),
++    "floor_at": {"warden_pit_" + k: v for k, v in _WF.items()},
++    "roar": {"warden_pit_unbound": (0.45, 0.3)},
++    "breath": {"warden_pit_idle": [0.1, 0.55], "warden_pit_tithe": [0.2], "warden_pit_defeat_idle": [0.2]},
++    "loops": ("_whirl", "_tithe", "_defeat_idle", "_talk", "_turn_l", "_turn_r"),
++    "weapon": "handslot.r", "weapon_len": 0.33,
++    "chains": "spring_keys_", "cloth": "spring_tabard_",
++    # his left fist on Duskbinder's chain (dusk_swing.py's lhand windows, blend in a0-a1, out b0-b1): "chain" events,
++    # part "lhand_on" when the fist has it (a1), "lhand_off" when it lets go (b0); None = held from the start / to the end
++    "lhand_chain": {"warden_pit_hook_pull": (0.3, None), "warden_pit_hook_smash": (None, 0.1), "warden_pit_fallen_oath_a": (0.3, 0.38),
++                    "warden_pit_fallen_oath_b": (0.47, 0.52), "warden_pit_fallen_oath_c": (0.42, 0.5)},
++}
++
++
+ # (waster clips B) the Waster (Guardian id avarice_waster): the sack of gold by
+ # its tied neck in his left hand, slung over his shoulder; his right hand
+ # empty. The coins flung (hurl, HIT), the sack tipped out and shaken (spill:
+@@ -517,32 +543,6 @@ SPEC["gilt_knight"] = {
+     "loops": ("_charge",),
+     "weapon": "handslot.r", "weapon_len": 0.75,
+     "chains": "spring_none_", "cloth": "spring_skirt_",
+-=======
+-# (warden_body, 2026-12-24) the Warden of the Pit: Duskbinder (a chain-mace) in his right fist; its chain and head are
+-# Duskbinder's own held_ clips (dusk_swing.py), so the whoosh reads the fist and the haft's eye. "floor_at": the
+-# moments his mace head (or his fist) lands on the floor (the slams: the game's quake/crater/tar FX key on them).
+-_WP = {"broken_oath": [0.2, 0.4, 0.82], "dusk_quake": [0.55], "hook_throw": [0.46], "hook_pull": [0.42], "hook_smash": [0.62],
+-       "shackles": [0.48], "iron_rain": [0.52], "ember_rise": [0.3, 0.45, 0.6], "trophy_throw": [0.45], "hook_back": [0.42, 0.66],
+-       "crater": [0.5], "rise": [0.35], "swallows": [0.66], "snuff": [0.68], "unbound": [0.5],
+-       "fallen_oath_a": [0.3, 0.62], "fallen_oath_b": [0.34, 0.6], "fallen_oath_c": [0.25, 0.42, 0.78]}
+-_WF = {"broken_oath": [0.82], "dusk_quake": [0.55], "hook_smash": [0.62], "crater": [0.5], "swallows": [0.66], "fallen_oath_a": [0.62],
+-       "fallen_oath_c": [0.25, 0.78], "ember_rise": [0.3, 0.45, 0.6], "hook_back": [0.42], "hook_pull": [0.45], "charge_in": [0.7],
+-       "shackles": [0.44]}
+-SPEC["warden_pit"] = {
+-    "hits": {"warden_pit_" + k: v for k, v in _WP.items()},
+-    "grunt": dict({"warden_pit_" + k: v[-1:] for k, v in _WP.items() if k not in ("snuff", "unbound", "iron_rain")},
+-                  warden_pit_hit=[0.05], warden_pit_stagger=[0.06], warden_pit_defeat=[0.1]),
+-    "floor_at": {"warden_pit_" + k: v for k, v in _WF.items()},
+-    "roar": {"warden_pit_unbound": (0.45, 0.3)},
+-    "breath": {"warden_pit_idle": [0.1, 0.55], "warden_pit_tithe": [0.2], "warden_pit_defeat_idle": [0.2]},
+-    "loops": ("_whirl", "_tithe", "_defeat_idle", "_talk", "_turn_l", "_turn_r"),
+-    "weapon": "handslot.r", "weapon_len": 0.33,
+-    "chains": "spring_keys_", "cloth": "spring_tabard_",
+-    # his left fist on Duskbinder's chain (dusk_swing.py's lhand windows, blend in a0-a1, out b0-b1): "chain" events,
+-    # part "lhand_on" when the fist has it (a1), "lhand_off" when it lets go (b0); None = held from the start / to the end
+-    "lhand_chain": {"warden_pit_hook_pull": (0.3, None), "warden_pit_hook_smash": (None, 0.1), "warden_pit_fallen_oath_a": (0.3, 0.38),
+-                    "warden_pit_fallen_oath_b": (0.47, 0.52), "warden_pit_fallen_oath_c": (0.42, 0.5)},
+->>>>>>> b586131f (Warden of the Pit: ground speeds (walk 0.90, run 2.6 m/s of model space at rate 1, the planted toe's speed in his own walk/run clips) so Enemy._loop_move keeps his feet on the floor)
+ }
+ 
+ S = SPEC[GID]
