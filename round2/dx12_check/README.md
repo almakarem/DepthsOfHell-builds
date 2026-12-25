@@ -8,6 +8,10 @@
 - A take passes only with fx_capture's end line and the exact frame count: drop 43, Dawn Arc 49, Sun Sigil 47. Every take used here passed.
 - Before = gideon-fight-drops b407a045.
 - After = **a9f8bced** (pushed). The OpenGL after-takes and the DX12 Dawn Arc takes are on the final tree. The DX12 drop and Sun Sigil takes are on the same values one step earlier; the only later change is the Dawn Arc glint motes.
+- **Update, 05954e47 (pushed): the landing rings are feathered on Forward+.** The coordinator's full-size check of 47da668 found the two big landing rings read as flat, hard-edged amber bands of even opacity on DX12, stickers on the floor. On Forward+ each ring is now a fogless shader band (`RING_SHADER`), with both edges fading in smoothly across it, at `FP_GAIN.ring_alpha` 0.5 of its opacity, so the stone reads through. It stays amber. OpenGL keeps its StandardMaterial3D unchanged, so its AFTER stands.
+  - Sheets 01-03 and the drop_floor / drop_close after-clips are rebuilt on 05954e47.
+  - `tuning/ring_feather_f14/f18.png` compare OpenGL, a9f8bced (flat), and feathered at .5 and .35. The .5 and .7 drop_floor takes passed too.
+  - Tests on 05954e47: gideon_drops + boss_gems, 204 ok / 0 FAIL.
 
 ## The fix (a9f8bced, scripts/combat/boss_gem_fx.gd + dawn_arc.gd)
 1. **Haze off.** Every light of the drop, the Dawn Arc and the Sun Sigil gets `fog_disabled`: the ray blades, the sun column, the gleam and the ribbon. The landing ring gets `disable_fog`. The shared shaders they borrow (GideonFx's wave, fx_sprite for the riposte cut, particle_mix for the glint motes) each get their own fog_disabled copy; the shared shaders themselves are left as they are. The bug: on Forward+, a premultiplied card took the fog's colour over its whole quad and showed as a pale purple rectangle round each column.
@@ -34,7 +38,9 @@ The whole takes are not frame-identical between runs (rain, timing), so OpenGL i
 | sheet | effect | verdict on DX12 |
 |---|---|---|
 | 01, 02, 03 | sun columns over the drops (game cam z8 f18/f30, close-up f18) | **Fixed.** The purple rectangles are gone and the blown-out yellow block is now soft gold rays with no card edges. Still a little brighter than OpenGL, because the DX12 floor is darker (see R1). |
-| 01, 03 | landing rings | **Fixed.** Pale cream became amber gold. They stand out more than on OpenGL because of the darker floor. |
+| 01, 03 | the two big landing rings | **Fixed (05954e47).** A feathered amber band, soft at both edges, with the stone reading through it, as on OpenGL. |
+| 01, 02, 03 (blue boxes) | the narrow tube with its end disc, and the small bright ring at the sword | **Stock, routed.** These are the legendary loot beam and ring (pickup.gd `_add_beam` / `_add_ring`). The loot-beam thread is replacing them for every legendary. |
+| 03 (blue box, top left) | the lighter strip with the hard bottom edge, DX12 | **Floor lighting, not an effect.** It is floor 12's own lighting: there at f00 before the drop, and in BEFORE. It goes with R1. |
 | 04 | Dawnbreaker + Sun Sigil lying on the floor (close-up f42) | Fine. The models are unchanged. The stock legendary beam over the sword is routed (R2/R3). |
 | 05, 06 | Dawn Arc charge: blade gleam + glint motes (f17) | **Fixed.** The pale yellow puff is now the orange glow OpenGL shows (`tuning/glint_linear_close_f17.png`). |
 | 07, 08 | Dawn Arc sweep ribbon (f30) | **Fixed.** Cream became deep gold. |
@@ -52,4 +58,13 @@ There are two clips per view, before and after: drop_floor, drop_close, arc_game
 - **R4 stock hit cards.** shaders/fx_sprite.gdshader (PaintedFx), shaders/particle_add.gdshader and particle_mix.gdshader (Effects), and GideonFx.WAVE_SHADER all lack `fog_disabled`. On Forward+, every hit that uses them shows its quad as a pale purple square or diamond. That covers the riposte, the Dawn Arc's hit and any crit. W3 only borrows fogless copies, so the fix belongs to whoever owns those shaders. round2/dx12_srgb/AUDIT.md marks fx_sprite (and the loot beams) as taken by "Improve attack effects, floor warnings and loot beams".
 
 ## Arm fixes on DX12: spot check (`arms/`)
-Coming in the next commit on this branch: Ravus's elbow cap, Cerberus death f50 and Evelyn's cut f50 on 3db4aa39, OpenGL | DX12 with the same cameras.
+This is the arm-fix spot check on arm-fix integration 3db4aa39. Each mob was taken with pk_take (AMSA package 1's tool) under OpenGL and then DX12, with the same cameras: the OpenGL run wrote the cameras and the DX12 run read them back. Every take passed with ALLDONE and the planned PNG count: Ravus 5/5, Cerberus 2/2 and Evelyn 2/2 under each renderer. Frames are 1080x1080; the game view is cropped to 720.
+
+| sheet | what | DX12 vs OpenGL |
+|---|---|---|
+| ravus_rv_gallows_{game,close,ptRB}_0024 | Ravus Gallows f24: the elbow cap, the grip on the noose | Same pose and deformation; the elbow cap holds. The backdrop is a little darker and the shadows softer (the renderer's lighting), with no mesh difference. |
+| ravus_rv_count_{game,ptRB}_0080 | Ravus Count f80: the forearm | Same. A soft blue mote shows through the sleeve on DX12 (ptRB). It is one of Ravus's blue motes, a particle that sits elsewhere on OpenGL (small dots in the game view), not the mesh. |
+| cerberus_cb_death_{game,close}_0050 | Cerberus death f50 | Same pose; the fur reads the same. |
+| evelyn_ev_cut_{game,close}_0050 | Evelyn's cut (evelyn_combo) f50 | Same pose and grip. The tabard's cream is a touch brighter on DX12. |
+
+Verdict: the arm fixes render the same on DX12. There are no renderer-specific joint, skinning or clipping faults; only the global light and shadow softness differ.
