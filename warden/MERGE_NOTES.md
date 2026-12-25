@@ -21,6 +21,11 @@
 | fd3704ec | warden-nb's own commit: warden_fight.gd:182 `m._apply_env(WkFight.ENV_PIT)` -> `m._apply_env(WkFight.env_pit())`. Only possible where env_pit() exists, so it is not on warden-fight. env_pit() returns ENV_PIT unchanged unless `--pit-env=` is on the command line: if warden-fight and wk-pit-fwdplus are merged separately and this line stays ENV_PIT, the game is the same (only the sweep flag is lost) | n/a |
 | 7662d6de | warden-fight a360eb2f (warden_body test: the Sinking Step's rise check widened by slow frames, as its blows' check) | none |
 | 28a721e6 | wk-pit-fwdplus-nb 81013fb1 (the Pit's light values: ENV_PIT cine_haze 0.3 / cine_falloff 0.4; ground.json pit.fp_fill hell 1.0, holy 0) | none |
+| 76a88fc3 | warden-fight 4c94f6cc (Warden tests: waits on game time, _until_game; checks unchanged) | none |
+| 32173884 | wk-pit-fwdplus-nb d560a40c (the floor fill's own lone energy when no Twilight is up: 0 in the Warden's all-dark Pit; WK waves and gap marks' Forward+ alpha and gain) | none |
+| 92eef17e | wk-pit-fwdplus-nb bfee893a (the floor fill on Cinematic only, hell 0.25; Standard and GL none) | none |
+| bd1e6d4c | wk-pit-fwdplus-nb 2d559016 (WkFight.env_pit(all_dark): the Warden's Pit its own brazier falloff 0.8) | none |
+| 977ba082 | warden-nb's own commit: warden_fight.gd:182 `WkFight.env_pit()` -> `WkFight.env_pit(true)` (needs the Pit's env_pit(all_dark); not on warden-fight, which has no env_pit). If the branches are merged separately: line 182 must become `m._apply_env(WkFight.env_pit(true))` once both are in | n/a |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
