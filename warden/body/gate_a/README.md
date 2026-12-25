@@ -124,3 +124,46 @@ b4 10 edges, x3.9 each way, no hole.
 - Small faults left:
   - dark mail tufts at the armpits from the front in the arms-out poses (tithe, iron_rain);
   - a dark hole on the right vambrace that is painted in the Tripo texture.
+
+### b10: the kept front pieces wear the chest under them (b10/)
+- **Coordinator on b9:** at REST the kept front pieces in mail sat on the red tabard as jagged dark-grey patches.
+- **b10 (rig_warden `_pit_under`, WARDEN_PITMAIL "under"):**
+  - each corner of a kept face takes the UV of the nearest point on his trunk shell, clamped into that triangle;
+  - a face whose corners land in different UV islands maps from the one triangle nearest its centre (20 of 47 faces);
+  - at rest the pieces show the tabard or plate they cover; the lining (b8/b9) still makes the cavity a lifted arm opens;
+  - the kept faces are tagged so the lining leaves them out.
+- **Proof:**
+  - rest_b9_b10.png (numpy skin, textured): idle 0.0 and defeat_rise 0.667, b9 rows against b10 rows. The mail patches are gone; thin dark slivers are left at the edges in the close-ups. The coordinator accepted b10 at rest.
+  - cmp/l_game.png, l_front.png, r_game.png, r_front.png: the same gate tiles, b9 against b10 (rest, out 110, up 140, across 30).
+    - At the game camera the rest patch is gone, and out 110 / across 30 show small dark wedges under the pauldron.
+    - From the front, the dark jagged edges under the raised pauldron are as in b9.
+  - extremes/boss_00-18.jpg, hall_00-03.jpg: every clip's extreme frames on b10.
+    - Pixel-diffed against b9, the only tiles that changed are the mail patches, now tabard (extremes_changed_b9_b10.png: the 12 most-changed tiles side by side).
+    - Left as minor: at the biggest raises a dark ragged mail mass (the gusset and lining) shows under the arm; at the game camera it reads as dark mail.
+- **Hollow-trunk scan b9:** the same as b8 (the lining's normals change no visibility). broken_oath 1155, hook_smash 1303, tithe 434.
+
+### In game on b10 + Duskbinder s6 (D3D12 Forward+, zoom 8; b10/ingame/)
+- z8_*.png: the boss held at idle 0.3, broken_oath 0.78, fallen_oath_c 0.68, hook_smash 0.52 and crater 0.6, plus lit idle and broken_oath. 2x strips: z8_strip_*.png.
+  - **Duskbinder:**
+    - idle: on his right shoulder, its chain hanging to his right fist;
+    - broken_oath: overhead; fallen_oath_c and hook_smash: up over the left shoulder;
+    - crater: on the floor before him at the slam.
+  - **Caught first (g8):** the look shots freeze a pose at once, so the prop drew at rest. PropClipSync now takes a paused held pose's time from its hold time (CharacterModel._hold_at), else from the last time it saw the clip play.
+- **Hall keeper** (hall_before_g8_g9labels_x3.png, 3x):
+  - left: the old build, the old mace hanging at his side;
+  - middle: Duskbinder's head up over his right shoulder;
+  - right: his labels raised by 0.6 m. The name still touched the head's top spikes, so the lift is now 1.0 m (hall_after_z8_lift10.png, when shot).
+- **wcheck** (clips PLAYED at 60 fps, drawn pose read through BoneAttachment followers):
+  - boss 39 clips and Hall 9, held_ swing missing for none;
+  - Hall: mace head 2.06-2.17 m, lowest link 0.94 m or higher;
+  - boss idle/talk: head 1.98-1.99 m, lowest link 0.89 m.
+- **Held-prop test groups** (MobModels.hold's new keys are shared code; the defaults change nothing): 416 ok, 0 failed, "ALL TESTS PASSED", 18 groups.
+  - held_stow, guardian_tripo, mob_models, swing_poses, oath_, keeper, hub, pan_springs, guardian_death_props, floor_variants.
+
+### Duskbinder s6
+- **The hits land on time** (duskhead: the drawn head at every floor_at):
+  - hook_back: its hit was out of reach (fist held up at 1.45 m), so the head touched 14 frames late. The target is now 0.9 m from the fist; it lands at +0.
+  - swallows (+2) and fallen_oath_c's second slam (+4) were moved earlier and now land at +0. Every floor_at hit is at +0 or +1.
+- **Head speed (duskspeed):** steps over 0.4 m a frame come only in the last two frames before a slam lands (1.0-1.55 m). Traced, they run along arcs over or beside him (tools/duskpath.py), so they are whips. s4's snaps where a pin opened are gone.
+- **The head's pushes stay on** until it is held at its pin (a reviewer catch), so a head on its way to the shoulder can't pass through his arm.
+- **Left:** in swallows' wind-up (f107-f116) the head sits half into his back behind the left shoulder, up to 0.22 m (as in s5). Render: b10/r10/headin.png, when made.
