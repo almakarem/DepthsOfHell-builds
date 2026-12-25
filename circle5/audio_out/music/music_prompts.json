@@ -1,0 +1,17 @@
+{
+ "_comment": "Circle 5 (Wrath) music, 2026-12-25. Made in the cloud with the ElevenLabs music API (45 s each), then looped like the other tracks (1.5 s crossfade, -18 dBFS RMS, Vorbis q6).",
+ "tracks": [
+  {"id": "music_circle_5", "seconds": 45, "use": "Circle 5 floors (Sfx.music_circle 5): the marsh loop",
+   "prompt": "Dark fantasy swamp exploration music, 76 BPM, E minor. Low bowed double bass drones, slow muffled war drums far away like brawls in the distance, a bubbling low synth pulse, a mournful detuned viola, distant groaning male voices without words. Heavy, oppressive, wet and angry. Instrumental, no lyrics, steady level, built to loop seamlessly."},
+  {"id": "music_sullen_choir", "seconds": 45, "use": "Floor 5-4 The Sullen Choir (and the Cantor's room before he surfaces)",
+   "prompt": "Haunting submerged ambient music, 66 BPM, B minor. A slow drowned church hymn sung by a wordless choir, muffled and gurgling as if heard from under water, low organ pedal tones, slow bubbling textures, a cracked bell tolling softly every few bars, cold high string harmonics. Mournful and sullen. Instrumental with wordless choir, steady level, built to loop seamlessly."},
+  {"id": "music_crossing", "seconds": 45, "use": "The Crossing boat ride at the end of 5-3",
+   "prompt": "Tense dark boat crossing music, 96 BPM, D minor. A steady rowing rhythm of low drums and creaking wooden percussion, surging cellos, brooding brass swells, distant angry shouts as texture, water splashes. Urgent and rocking, under siege on black water. Instrumental, built to loop seamlessly."},
+  {"id": "music_gressil_1", "seconds": 45, "use": "Gressil phase 1, The Stain (boss_theme gressil 1)",
+   "prompt": "Dark fantasy boss battle, 100 BPM, F minor. Sacred music turned filthy: a corrupted church organ, a low male choir chanting wordless syllables, sludgy distorted cellos, heavy slow percussion with wet thuds, a cracked bell. Unclean and menacing. Instrumental with wordless choir, steady intensity, built to loop seamlessly."},
+  {"id": "music_gressil_2", "seconds": 45, "use": "Gressil phase 2, Wrath",
+   "prompt": "Dark fantasy boss battle, 116 BPM, F minor, the same corrupted hymn theme heavier and angrier: pounding war drums and brawling percussion, full low brass, a frantic shouting choir, a driving string ostinato, thick rising bass. Rage building. Instrumental with wordless choir, built to loop seamlessly."},
+  {"id": "music_gressil_3", "seconds": 45, "use": "Gressil phase 3, Nothing Is Clean",
+   "prompt": "Dark orchestral battle climax, 128 BPM, F minor. Desperate frantic strings, a distorted church organ, crashing percussion, a huge choir in anguish, deep sub bass swells like rising mud, a breaking glass texture. Chaotic, drowning, final. Instrumental with wordless choir, relentless, built to loop seamlessly."}
+ ]
+}
