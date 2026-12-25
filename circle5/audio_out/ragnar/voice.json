@@ -1,0 +1,13 @@
+{
+ "id": "ragnar",
+ "voice_id": "YJPHo73PtQWfy4O1MX0q",
+ "name": "Guardian Male",
+ "voice_fx": {
+  "pitch": 0.82,
+  "formant": "shifted",
+  "chain": "lowpass=f=5200,equalizer=f=160:t=q:w=1:g=3,aecho=0.6:0.3:35:0.15"
+ },
+ "note": "the shared Guardian Male voice made bigger and rougher (pitch 0.82, formant shifted, chest boost); the five wordless roars/grunts (whirl_0, leap_0, headbutt_0, frenzy_0, enrage_0) are generated vocal efforts, not TTS, so they run through the same fx",
+ "model": "eleven_v3",
+ "stability": 0.0
+}
