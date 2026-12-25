@@ -1,0 +1,6 @@
+$ git fetch origin   (2026-12-25 20:30 AST)
+origin/next-build = c6e0c0fce59c1706b5375ac3067da0947f8aa9eb
+origin/c4-guest-tally = 2405e9f3fc06fa229ed4ed1457e00aca6a1b6cda
+$ git merge-tree --write-tree --name-only origin/next-build 2405e9f3
+daf0c9e47d78abe4a4c729c5188bedd36625eade
+rc=0 (no conflicted paths)

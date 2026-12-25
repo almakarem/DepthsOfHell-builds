@@ -21,3 +21,12 @@ Reruns of fourth_circle_coop alone on ea6523b6 (the branch head, with the peers/
 g1_fourth_circle_coop (the earlier rerun, 2026-12-23 11:38): ok=27 fail=0 script_errors=0 ALL TESTS PASSED (peak commit 89.2%)
 h1_fourth_circle_coop (2026-12-25 05:10, exclusive lock, c4guard): ok=27 fail=0 script_errors=0 ALL TESTS PASSED (99 s, peak commit 78.8%)
 Both logs also hold 2 "ERROR: Couldn't open directory" lines from Bob's copy's first start (its empty xdg folder): not from this branch; b4baa301's guard on the release line fixes it.
+
+Review fix (coop_view design), 2026-12-23..25:
+p1_parse (922e758d): 1 compile error "Cannot infer the type of 'rep'" (fourth_circle_tests.gd:1071), fixed before push
+p2_parse: script_errors=0 error_lines=0
+h3_fourth_circle_coop (bb1c114b): ok=5 fail=2 script_errors=0 (link dropped after Bob's 7.8 s freeze; fixed by 212fe81c, 15 s link timeout)
+h4_fourth_circle_coop (2405e9f3): ok=6 fail=1 script_errors=0 LOAD (Bob's game froze 22.9 s, peak commit 91%); not counted, rerun
+h6_fourth_circle_coop (2405e9f3, 2026-12-25 19:16): ok=51 fail=0 script_errors=0 ALL TESTS PASSED (613 s, peak commit 67.1%)
+  1 ERROR line: !peers.has(p_id) in Net.one_way (fixed on next-build by 3a22b55b)
+f fourth_circle full group: queued (see below when done)
