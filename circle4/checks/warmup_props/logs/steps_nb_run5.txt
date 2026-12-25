@@ -1,0 +1,55 @@
+WAIT_STABLE nb_import 06:45:50 (79%) nothing held
+STABLE nb_import 06:47:14 (82%): the c4 heavy slot next
+HEAVY nb_import 06:49:23 (84%): the Godot lock (slot) next
+  06:54:47 released (commit 87%), waiting again
+WAIT_STABLE nb_import 06:54:54 (86%) nothing held
+STABLE nb_import 07:05:26 (81%): the c4 heavy slot next
+HEAVY nb_import 07:48:11 (81%): the Godot lock (slot) next
+LOCKED nb_import 07:52:30 heavy + godot.lock (77%)
+RELEASED nb_import 08:04:39 rc=0
+== nb_import: ok=0 fail=0 script_errors=0 error_lines=0  732s 08:04:42
+   MEMORY: peak Godot working set 2472 MB, most copies 2, lowest free 8817 MB, peak commit 88.2%
+   COPIES: host(BelowNormal) host(BelowNormal) 
+STEP import rc=0 08:04:42
+WAIT_STABLE nb_t1_tests 08:04:43 (86%) nothing held
+STABLE nb_t1_tests 08:06:24 (83%): the c4 heavy slot next
+HEAVY nb_t1_tests 08:30:40 (76%): the Godot lock (slot) next
+LOCKED nb_t1_tests 08:32:49 heavy + godot.lock.2 (83%)
+RELEASED nb_t1_tests 08:35:14 rc=1
+== nb_t1_tests: ok=99 fail=1 script_errors=0 error_lines=0 FAILED: 1 146s 08:35:15
+   MEMORY: peak Godot working set 5010 MB, most copies 2, lowest free 5334 MB, peak commit 89.5%
+   COPIES: host(BelowNormal) host(BelowNormal) 
+  FAIL with the HUD at 150%, every title keeps clear too: 1280x720 'THE PIT': the title meets the boss bar; 1920x1080 'THE PIT': the title meets the boss bar; 2560x1440 'THE PIT': the title meets the boss bar
+STEP t1 rc=0 08:35:16
+WAIT_STABLE nb_coop_bosses 08:35:16 (83%) nothing held
+STABLE nb_coop_bosses 08:43:43 (77%): the c4 heavy slot next
+HEAVY nb_coop_bosses 08:59:19 (79%): the Godot lock (excl) next
+  08:59:22 excl: busy (warden_fight st_probe2_tr 2026-12-25 08:57:59 pid=1180088 ke;gf_drops batch8a 2026-12-25 08:58:14 pid=1632390 kept;)
+  09:01:41 released (commit 88%), waiting again
+WAIT_STABLE nb_coop_bosses 09:01:48 (87%) nothing held
+STABLE nb_coop_bosses 09:10:37 (82%): the c4 heavy slot next
+HEAVY nb_coop_bosses 09:13:55 (84%): the Godot lock (excl) next
+  09:13:57 released (commit 85%), waiting again
+WAIT_STABLE nb_coop_bosses 09:14:03 (78%) nothing held
+STABLE nb_coop_bosses 09:15:24 (85%): the c4 heavy slot next
+HEAVY nb_coop_bosses 09:25:05 (79%): the Godot lock (excl) next
+  09:25:07 excl: busy (gf_drops batch8a 2026-12-25 09:24:47 pid=1987139 kept;wk_pit_fwdplus k_a_d3d_cin 2026-12-25 09:23:52 pid=1804203 k;)
+LOCKED nb_coop_bosses 09:26:21 heavy + excl+both (76%)
+RELEASED nb_coop_bosses 09:28:12 rc=125
+== nb_coop_bosses: ok=0 fail=0 script_errors=0 error_lines=0  113s 09:28:14
+   MEMORY: peak Godot working set 899 MB, most copies 2, lowest free 11923 MB, peak commit 79.6%
+   COPIES: host(BelowNormal) host(BelowNormal) 
+STEP coop rc=0 09:28:15
+WAIT_STABLE nb_bb_after 09:28:16 (78%) nothing held
+STABLE nb_bb_after 09:30:11 (79%): the c4 heavy slot next
+HEAVY nb_bb_after 09:31:26 (84%): the Godot lock (slot) next
+LOCKED nb_bb_after 09:35:49 heavy + godot.lock.2 (77%)
+RELEASED nb_bb_after 09:36:51 rc=0
+== nb_bb_after: rc=0 (124 = hiddesk's timeout, the planned end) script_errors=0 error_lines=0 121s 09:37:50
+   MEMORY: peak Godot working set 1477 MB, most copies 2, lowest free 10012 MB, peak commit 87.9%
+   RENDERER: D3D12 12_0 - Forward+ 
+   END SHOTS: nb_after_f5.png nb_after_f11.png nb_after_f17.png nb_after_f23.png nb_after_fpit.png nb_after.png ok, reaped.log: nothing for warmup_props
+STEP bb_after rc=0 09:37:51
+BEFORE:  M scripts/ui/hud.gd 
+WAIT_STABLE nb_bb_before 09:37:51 (92%) nothing held
+STABLE nb_bb_before 09:43:30 (81%): the c4 heavy slot next

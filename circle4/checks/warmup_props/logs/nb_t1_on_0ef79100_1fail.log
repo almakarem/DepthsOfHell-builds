@@ -1,0 +1,124 @@
+=== run_job nb_t1_tests try 1 Fri Dec 25 08:32:51 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_warmup_nb', 'res://tests/run_tests.tscn', '--', '--only=title_clear,wk_twilight,warmup,ui_frames']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+warmup
+  ok   no warm-up headless (tests don't wait on it)
+  ok   a test start loads no warm-up and sweeps no floor
+  ok   it loads the mobs' and Behemoth's models
+  ok   ...the loot's models
+  ok   ...the floors' props
+  ok   ...the sounds and icons
+  ok   ...every shader (42)
+  ok   every one of them exists (1817 files)
+  ok   loaded on threads and kept: a later load() is the same thing, from memory
+  ok   our camera looks through the game's own view while it draws
+  ok   three zones: no omni light, a plain one and one casting shadows
+  ok   the stage is far below the floors and runs under the loading screen's pause
+  ok   the stand-in hero is no player: no group, no body, no input
+  ok   it rehearses every skill gem (59) and every synergy (15)
+  ok   ...and shows every mob, the loot, the effects and the warnings
+  ok   in small steps: the effects a zone at a time, the shaders 6 at a time (a 7 s frame on a cold Vulkan start)
+  ok   the card's memory is read from the registry lines, by the adapter's name (4096 MB)
+  ok   Video memory Auto is Low on a 4 GB card, High on 16 GB or when the card isn't known; Low forces it
+  ok   each spatial shader is drawn on a quad and a multimesh in all three zones (40 shaders)
+  ok   ...and each canvas shader on a rect
+  ok   every mob and Guardian stands frozen, out of the enemies (198)
+  ok   the rehearsed spells find no one to hit
+  ok   loot of every kind lies on the floor
+  ok   nothing reaches the Codex or the deeds
+  ok   the materials it drew with are kept (985), so their shaders stay built
+  ok   ...built-in ones too (an effect's glow)
+  ok   each step's models go once drawn
+  ok   the game's camera is back and the stage is gone
+  ok   the floor sweep frames every cell of the floor
+  ok   the loading screen shows how far it is and what is loading
+  ok   a slow frame is kept with its step and what was built in it
+  ok   per step: frames, hitches, the worst and the middle frame
+  ok   the report names the step and the hitch
+  ok   the crash trail notes a stutter over 250 ms (not a freeze, not a short one)
+warmup_props
+  ok   every model under assets/characters loads as a scene (147; none null: [])
+  ok   each is a body or a prop (131 bodies, 16 props)
+  ok   the props are the 16 unskinned mob props (mb1_axe, mb1_blade, mb1_c2_collar, mb1_c4_axe, mb1_c4_helm, mb1_c4_pauldron, mb1_c4_shield, mb1_dagger, mb1_helm, mb1_hood, mb1_pauldron, mb1_shield, mb2_c2_scroll, mb6_c3_hood, mb8_c4_collar, om1_c4_hook)
+  ok   every body has a rig or clips (Behemoth's among them): []
+  ok   (no scene: no body)
+Warmup: 16 props among the characters drawn as models: mb1_axe, mb1_blade, mb1_c2_collar, mb1_c4_axe, mb1_c4_helm, mb1_c4_pauldron, mb1_c4_shield, mb1_dagger, mb1_helm, mb1_hood, mb1_pauldron, mb1_shield, mb2_c2_scroll, mb6_c3_hood, mb8_c4_collar, om1_c4_hook
+  ok   the props are drawn as models, never set up as bodies; Behemoth as a body
+  ok   ...and listed as such (16)
+  ok   each prop drawn with its meshes in all three zones (48), no body made of one
+WARNING: CharacterModel.setup: res://assets/characters/mobs/mb1/mb1_axe.glb has no rig or clips: not a body, shown as a still model
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://scripts/world/character_model.gd:116)
+       [1] _test_warmup_props (res://tests/run_tests.gd:12817)
+       [2] _frames (res://tests/run_tests.gd:117)
+  ok   a prop set up as a body: shown as a still model, nothing to animate, its flash a no-op
+  ok   no script errors on the way (0; -1 = no log)
+warmup_mobs
+  ok   1-1 loads its table and Lazarus with his risen dead
+  ok   1-4: Isaac and the cultists his sermon calls
+  ok   3-1: Cerberus and the hounds his howl calls
+  ok   3-2: the Abbess and the Penitent Sisters her bell raises
+  ok   3-3 the Gorger's rats, 3-5 the Bell Ringer's bones
+  ok   2-6: Verrier and the Oathbreakers his summon brings down (Verrier.adds)
+  ok   3-6: Luvart, Madeleine and his Penitent Sisters (Luvart.adds)
+  ok   1-6: Behemoth
+  ok   Olivier's adds and Gideon's Hand of Heaven (their adds())
+  ok   room events: the Black Mass's cultists and what answers, the ossuary's dead
+  ok   every id a story floor loads is a mob (or has a body): []
+  [mob_warm] classic body of penitent_sister (Rogue_Hooded.glb): load 30.8 ms
+  ok   penitent_sister's classic body loads
+  [mob_warm] classic body of evelyn (Knight.glb): load 3.0 ms
+  ok   evelyn's classic body loads
+  [mob_warm] MOB_WARM=1 chapel floor mobs: { "ids": 3, "files": 2, "loaded": 2, "clips": 0, "ms": 175, "floor": 17 }
+  ok   before the first summon her body and props are in memory (1/1) and her clips built
+  [mob_warm] MOB_WARM=1 Luvart's first summon: the call 15 ms, the next 8 physics frames 122 ms wall, 17 idle frames; before it: files cached 1/1, clips built true
+  ok   two Sisters come up
+  ok   ...building no clips library mid-fight
+  [mob_warm] MOB_WARM=1 floor 3-3 load 1044 ms (the warm-up's share { "ids": 8, "files": 12, "loaded": 11, "clips": 1, "ms": 27, "floor": 14 })
+  [mob_warm] MOB_WARM=1 floor 1-2 load 441 ms (the warm-up's share { "ids": 6, "files": 15, "loaded": 13, "clips": 0, "ms": 25, "floor": 1 })
+  [mob_warm] MOB_WARM=1 floor 3-3 load 406 ms (the warm-up's share { "ids": 8, "files": 12, "loaded": 10, "clips": 1, "ms": 26, "floor": 14 })
+  ok   a new floor lets the last one's files go
+  ok   ...and holds its own
+ui_frames
+  ok   the old 4-px Edict bar: 2 of its groove's 8 quads can't be filled (the log's two errors a redraw)
+  ok   ring() leaves those two out, as the canvas did, without a word (2)
+  ok   bar_back at every size from 0 to 660 px each way (484 sizes, the 4-px Edict bar among them): no band inside out (0 left out)
+  ok   the boss bar (660x18) and an Edict bar (320x4) at 0%, 0.3%, 50% and 100%: none either
+  ok   themed ProgressBars at the HUD's sizes (Edict 320x4, Break 560x7, boss 660x18, a mob's 54x6), empty, half, full: none either
+  ok   and no 'triangulation failed' line in the log from any of it (0 before, 0 after)
+title_clear
+  ok   1-6: Behemoth's bar and the floor's title (Floor 1-6  ·  Behemoth's Kitchen) never meet, at 5 sizes
+  ok   2-6: Verrier's bar and the floor's title (Floor 2-6  ·  The Court of Edicts) never meet, at 5 sizes
+  ok   the Court at 1920x1080: its title on two lines, broken at the dot (Floor 2-6 / The Court of Edicts)
+  ok   and the objective under it moves down with it, clear of the bar
+  ok   at 3440x1440 there is room: one line (Floor 2-6  ·  The Court of Edicts)
+  ok   with the bar gone, the title is whole again on one line
+  ok   all 55 titles (every floor, Talitha's, the Infinite's depths, hall and lairs) keep clear of the boss bar at 5 sizes
+  ok   and of the trial banner
+  ok   with the HUD at 75%, every title keeps clear too
+  FAIL with the HUD at 150%, every title keeps clear too: 1280x720 'THE PIT': the title meets the boss bar; 1920x1080 'THE PIT': the title meets the boss bar; 2560x1440 'THE PIT': the title meets the boss bar
+  ok   at 200% text the objective keeps its own wrap (420 px), the title is whole and the bar keeps clear of the column
+  ok   3-6: Sister Madeleine's bar and the floor's title (Floor 3-6  ·  The Chapel of Louviers) never meet, at 5 sizes
+  ok   4-6: Olivier's bar and the floor's title (Floor 4-6  ·  The Counting House) never meet, at 5 sizes
+  ok   the Pit: The Whole Knight's bar, its title (THE PIT) and its tagline never meet, at 5 sizes
+wk twilight
+  ok   WK: the test def loads
+  ok   Twilight: a point is on the light half, the dark half, or the thin line between (neutral band 0.55 m)
+  ok   Twilight rules: light builds Sickness only (1.40), dark builds Burden only (1.40), the line builds neither and both drain there ((2.1, 2.1))
+  ok   Twilight: always on in the arena, with its Sickness and Burden meters on the HUD
+  ok   HUD: the Pit's tagline is whole, clear of the boss bar (2 line(s), ends at 294 px, the bar from 310 px)
+  ok   HUD: an idle Sickness/Burden meter is dimmed but readable (alpha 0.60)
+  ok   HUD: the Twilight meters sit above the Curse row, clear of his bark under the boss bar (meters [P: (16.0, 98.0), S: (278.0, 32.0)], bark [P: (190.0, 142.0), S: (900.0, 61.0)])
+  ok   HUD: the meters' labels and bars carry a heavy dark outline (they read dimmed on the gold floor)
+  ok   Twilight: the line turns (1.589 -> 1.624 rad)
+  ok   Twilight light half: Sickness builds (0.70, healing x0.97), no Burden
+  ok   Twilight: Sickness cuts the damage on the Knight (x0.76 at 8 stacks)
+  ok   Twilight: the hero stands on the light half
+  ok   Twilight dark half: Burden builds (0.70), Sickness drains (0.70 -> 0.25), mana drains (270 -> 267)
+  ok   Burden: a weight on the hero (8 stacks: move x0.72)
+  ok   Twilight line: neutral (both drain, no mana lost: 1.70 / 1.70)
+  ok   Twilight: the arena's torches and braziers are lit by their half (11 lights)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 1

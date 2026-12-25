@@ -1,0 +1,7 @@
+=== run_job nb_t1_tests try 1 Fri Dec 25 06:04:13 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_warmup_nb', 'res://tests/run_tests.tscn', '--', '--only=title_clear,wk_twilight,warmup,ui_frames']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Function "_log_errors" has the same name as a previously declared function.
+   at: GDScript::reload (res://tests/run_tests.gd:18426)
+ERROR: Failed to load script "res://tests/run_tests.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

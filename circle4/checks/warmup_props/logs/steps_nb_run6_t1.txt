@@ -1,0 +1,10 @@
+WAIT_STABLE nb_t1_tests 08:38:24 (82%) nothing held
+STABLE nb_t1_tests 08:43:11 (77%): the c4 heavy slot next
+HEAVY nb_t1_tests 08:43:15 (77%): the Godot lock (slot) next
+LOCKED nb_t1_tests 08:44:13 heavy + godot.lock (76%)
+RELEASED nb_t1_tests 08:46:58 rc=0
+== nb_t1_tests: ok=100 fail=0 script_errors=0 error_lines=0 ALL TESTS PASSED 166s 08:46:59
+   MEMORY: peak Godot working set 5008 MB, most copies 2, lowest free 8271 MB, peak commit 85.4%
+   COPIES: host(BelowNormal) host(BelowNormal) 
+STEP t1 rc=0 08:46:59
+STEPS_DONE 2026-12-25 08:46:59
