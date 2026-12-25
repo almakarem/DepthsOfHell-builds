@@ -25,6 +25,7 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 9 | 9947408d | warden-fight | 628a8d2f (fist throw, take --joints / event.unbind / event.win, test warden_keepers) | 1 file |
 | 10 | 4e2ab214 | warden-fight | 2687c535 (his clips steered onto their hits) | none |
 | 11 | 681199b7 | warden-fight | 72401dda (review fixes) | none |
+| 12 | 785f918b | wk-pit-fwdplus | 30455c9f (Pit light shafts on Forward+ back to the OpenGL look; shaders/pit_shaft.gdshader only) | none |
 
 Rows 1 and 2 are the int tree (`E:/DoH_work/warden_fight/int`, branch `wf-int`), where the fight is tested on the real body. The take tree branches off it at fe29104e.
 
@@ -217,3 +218,4 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - 2026-12-25: merges 1-7 (this file's first version).
 - 2026-12-25: merges 8 (warden-body READY b586131f) and 9 (warden-fight 628a8d2f).
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
+- 2026-12-25: merge 12 (wk-pit-fwdplus 30455c9f, the shaft fix), no conflicts.
