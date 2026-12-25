@@ -102,7 +102,10 @@ Tables: tables/round2_turn_in_hand_feathers.txt, tables/wrist_scope_option2.txt,
   - bsaudit: 0 DROP (gates/bsaudit_c23.txt). Lucia's meshes carry no blend shapes, so none of hers is listed. The 16
     meshes that do carry them are all ok.
   - Import logs of c23 and of the restore: 0 lines of `p_blend_shapes.size() != blend_shapes.size()`.
-  - surfcheck (Godot, glTF primitives == ImporterMesh surfaces): queued in the Godot queue at p3 behind the game build; the result follows in a README update.
+  - surfcheck (Godot 4.7.2 headless, glTF primitives == ImporterMesh surfaces, on the worktree at ce1af887): exit 0,
+    `SURFCHECK lucia fails=0 files=138`. Her mesh lucia_tripo.glb: prims 5 = surfaces 5. lucia_clips.glb (the file this
+    branch changes) holds 16 animations and no mesh, so there is nothing in it to drop. File: gates/surfcheck_c23.txt
+    (missing-texture lines for other characters, from the worktree's partial import cache, are left out).
 
 ## Body clearance against round 2 (the rule: a part under 8 cm that's >0.5 cm nearer, or >5 more verts inside)
 
