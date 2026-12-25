@@ -1,0 +1,778 @@
+diff --git a/scripts/main.gd b/scripts/main.gd
+index 9fdf925f..7ad45965 100644
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -4415,10 +4415,54 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 						verrier._gap = 999.0
+ 						verrier._close_t = 999.0
+ 				camera.zoom_target = float(_flag("--zoom", "25"))
++				# --boss_hp=F holds his health at that share (his bar empty, half,
++				# full); --boss_hp=0,0.5,1 also saves a picture at each (path_hpF.png).
++				var holds := Array(_flag("--boss_hp", "").split(",", false))
++				var hold := float(holds[0]) if not holds.is_empty() else -1.0
+ 				for i in int(delay * 10.0):
+ 					await get_tree().create_timer(0.1).timeout
+ 					player.stats.hp = maxf(player.stats.hp, 500.0)
++					if hold >= 0.0:
++						verrier.health.hp = verrier.health.max_hp * hold
++				if holds.size() > 1:
++					for f in holds:
++						verrier.health.hp = verrier.health.max_hp * float(f)
++						for k in 6:
++							await RenderingServer.frame_post_draw
++						get_viewport().get_texture().get_image().save_png("%s_hp%s.png" % [path.get_basename(), f])
++						print("saved %s_hp%s.png" % [path.get_basename(), f])
++					verrier.health.hp = verrier.health.max_hp * hold
+ 				delay = 0.05
++		"boss_bar":
++			# (12-25) A boss floor's top with its boss's bar up and nothing moving,
++			# for the floor's title beside the bar: --floor=N, or --floors=5,11,17,23
++			# for each in one start (path_fN.png each; the last is also path).
++			var fl := Array(_flag("--floors", _flag("--floor", str(COURT_FLOOR))).split(",", false))
++			DevConsole._god = true
++			for i in fl.size():
++				var f := int(fl[i])
++				if i == 0:
++					_begin_run(f)
++				else:
++					_load_floor(f, true)
++				await get_tree().create_timer(1.0).timeout
++				screens.hide_banner()
++				for m in hud._messages.get_children():
++					m.queue_free()
++				var top_e: Enemy = null
++				for e in get_tree().get_nodes_in_group("enemies"):
++					if e is Enemy and (e as Enemy).health and (top_e == null or (e as Enemy).health.max_hp > top_e.health.max_hp):
++						top_e = e as Enemy
++				if top_e:
++					hud.show_boss(top_e)
++					top_e.process_mode = Node.PROCESS_MODE_DISABLED
++				camera.zoom_target = float(_flag("--zoom", "25"))
++				for k in 40:
++					await RenderingServer.frame_post_draw
++				if fl.size() > 1:
++					get_viewport().get_texture().get_image().save_png("%s_f%s.png" % [path.get_basename(), fl[i]])
++					print("saved %s_f%s.png (%s, %s)" % [path.get_basename(), fl[i], hud._floor_label.text.replace("\n", " / "), top_e.display_name if top_e else "no boss"])
++			delay = 0.3
+ 		"combat", "miniboss":
+ 			var f := int(_flag("--floor", "2"))
+ 			_begin_run(f)
+diff --git a/scripts/story/hollow.gd b/scripts/story/hollow.gd
+index c4e6d4ed..f50c452b 100644
+--- a/scripts/story/hollow.gd
++++ b/scripts/story/hollow.gd
+@@ -27,10 +27,15 @@ static func arrive(m: Main, room: Dictionary) -> Enemy:
+ 		if l is FlickerLight and l.global_position.distance_to(m.player.global_position) < 18.0:
+ 			var tw: Tween = l.create_tween()
+ 			tw.tween_property(l, "base_energy", 0.05, 0.8)
++	# (Main by its id: these timers are the tree's and outlive the floor when
++	# it goes first, as on quitting to the title or a co-op session's end,
++	# and a lambda still holding the freed Main errors before it can check)
++	var main_id := m.get_instance_id()
+ 	for k in 3:
+ 		m.get_tree().create_timer(0.4 + k * 0.45, false).timeout.connect(func():
+-			if is_instance_valid(m) and is_instance_valid(m.player):
+-				Sfx.play_at("footstep_%d" % (k + 1), m.player.global_position + Vector3(0, 0, 2.0), -6.0))
++			var mm := instance_from_id(main_id) as Main
++			if mm != null and is_instance_valid(mm.player):
++				Sfx.play_at("footstep_%d" % (k + 1), mm.player.global_position + Vector3(0, 0, 2.0), -6.0))
+ 	m.builder.seal_room(room, {}, "hollow")
+ 	var at := DungeonGenerator.room_center(room.rect)
+ 	var away := at - m.player.global_position
+diff --git a/scripts/ui/hud.gd b/scripts/ui/hud.gd
+index c0685a7b..cc5b1277 100644
+--- a/scripts/ui/hud.gd
++++ b/scripts/ui/hud.gd
+@@ -38,6 +38,11 @@ var _messages: VBoxContainer
+ var potion_bar: PotionBar
+ var _crystals: Label
+ var _floor_label: Label
++## The floor's whole title (set_floor); the label may show it on two lines or a
++## step smaller while a boss bar or trial banner is up (_fit_top_left).
++var _floor_full := ""
++## What the top-left column was last fitted for (text, room, sizes): refit on change only.
++var _top_fit_key := ""
+ var _objective: Label
+ var _curse_label: Label
+ var _curse_box: PanelContainer
+@@ -681,6 +686,102 @@ func _fit_top_center(box: Control, title: Label) -> void:
+ 	box.offset_right = box.offset_left + 660.0
+ 
+ 
++## Gap between the top-left column and the boss bar (or trial banner) beside it.
++const TOP_GAP := 16.0
++## One step smaller: the floor's title when it won't fit on two lines at its size.
++const TITLE_STEP := 0.85
++
++
++## The top-left column (the floor's title, the objective, the Curse) keeps clear
++## of the boss bar or trial banner at the top's middle, which stays where it is
++## (12-25: "FLOOR 2-6 · THE COURT OF EDICTS" ran into Verrier's name at every
++## 16:9 size). While one is up and the title would reach it, the title breaks at
++## its " · " onto a second line; if a piece still won't fit, it goes a step
++## smaller; if a word still won't, it wraps between words. The objective wraps
++## to the same width. The column is a VBox, so what's under the title moves down
++## with it. With no room at all (the HUD at its biggest on a 16:9 screen), the
++## column drops under the bar instead. Big text moves the bar itself clear of the
++## column (_fit_top_center), so nothing is fitted then.
++func _fit_top_left() -> void:
++	var lim := INF
++	var under := 0.0
++	if not Settings.text_scale() > 1.0:
++		for box: Control in [_boss_box, _trial_box]:
++			if box.visible:
++				lim = minf(lim, box.position.x)
++				under = maxf(under, box.position.y + box.size.y * box.scale.y)
++	var room := lim - TOP_GAP - _top.position.x
++	var base := UITheme.scaled(22, minf(1.25, UITheme._cap_of(_floor_label)))
++	var key := "%s|%s|%d|%s" % [_floor_full, str(snappedf(room, 1.0)) if lim < INF else "-", base, _objective.text]
++	if key == _top_fit_key:
++		return
++	_top_fit_key = key
++	var font := _floor_label.get_theme_font("font")
++	var text := _floor_full
++	var fs := base
++	var word_wrap := false
++	var drop := false
++	if lim < INF and _title_width(font, _floor_full, base) > room:
++		var small := roundi(base * TITLE_STEP)
++		var lines := _title_lines(font, _floor_full, base, room)
++		if lines.is_empty():
++			lines = _title_lines(font, _floor_full, small, room)
++			fs = small
++		if not lines.is_empty():
++			text = "\n".join(lines)
++		elif _longest_word(font, _floor_full, small) <= room:
++			word_wrap = true
++			fs = small
++		else:
++			drop = true
++			fs = base
++	_floor_label.text = text
++	_floor_label.add_theme_font_size_override("font_size", fs)
++	_floor_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if word_wrap else TextServer.AUTOWRAP_OFF
++	_floor_label.custom_minimum_size.x = room if word_wrap else 0.0
++	# The objective under it wraps to the same room (never past the bar).
++	var obj_font := _objective.get_theme_font("font")
++	var obj_size := _objective.get_theme_font_size("font_size")
++	var obj_wrap := lim < INF and not drop and room > 0.0 and obj_font.get_string_size(_objective.text, HORIZONTAL_ALIGNMENT_LEFT, -1, obj_size).x > room
++	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if obj_wrap else TextServer.AUTOWRAP_OFF
++	_objective.custom_minimum_size.x = room if obj_wrap else 0.0
++	_top.position.y = (under + 8.0) if drop else 12.0
++	_top.reset_size()
++
++
++## The title's width at `size` on one line (with its outline).
++func _title_width(font: Font, text: String, size: int) -> float:
++	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + float(_floor_label.get_theme_constant("outline_size"))
++
++
++## The title broken at its " · " into as few lines as fit `room` at `size` (at
++## most two), or [] when a piece alone won't fit or it takes three.
++func _title_lines(font: Font, text: String, size: int, room: float) -> PackedStringArray:
++	var sep := "  ·  "
++	var parts := text.split(sep)
++	var lines := PackedStringArray()
++	var cur := ""
++	for part in parts:
++		if _title_width(font, part, size) > room:
++			return PackedStringArray()
++		var both := part if cur == "" else cur + sep + part
++		if _title_width(font, both, size) <= room:
++			cur = both
++		else:
++			lines.append(cur)
++			cur = part
++	lines.append(cur)
++	return lines if lines.size() <= 2 else PackedStringArray()
++
++
++## The widest single word of the title at `size` (what word wrapping can't break).
++func _longest_word(font: Font, text: String, size: int) -> float:
++	var w := 0.0
++	for word in text.split(" ", false):
++		w = maxf(w, _title_width(font, word, size))
++	return w
++
++
+ ## [co-op] Messages start under `y` (pixels from the top) while a card
+ ## sits where they show (the loot vote); 0 puts them back.
+ func messages_below(y: float) -> void:
+@@ -815,8 +916,15 @@ func add_status(c: Control) -> void:
+ 
+ 
+ func set_floor(title: String, objective: String) -> void:
++	_floor_full = title
+ 	_floor_label.text = title
+ 	_objective.text = objective
++	_top_fit_key = ""
++
++
++## The floor's whole title, as set (the label may show it wrapped).
++func floor_text() -> String:
++	return _floor_full
+ 
+ 
+ func set_objective(text: String) -> void:
+@@ -1170,6 +1278,7 @@ func _process(delta: float) -> void:
+ 		_fit_top_center(_boss_box, _boss_name)
+ 	if _trial_box.visible:
+ 		_fit_top_center(_trial_box, _trial_text)
++	_fit_top_left()
+ 	if boss and is_instance_valid(boss) and boss.health:
+ 		boss_statuses.foe = boss
+ 		_boss_bar.max_value = boss.health.max_hp
+diff --git a/scripts/ui/ui_draw.gd b/scripts/ui/ui_draw.gd
+index 00aa9982..2ee34ab1 100644
+--- a/scripts/ui/ui_draw.gd
++++ b/scripts/ui/ui_draw.gd
+@@ -19,6 +19,8 @@ const INK := Color(0.018, 0.012, 0.02)
+ 
+ static var _noise: ImageTexture
+ static var _glow: ImageTexture
++## How many of ring()'s quads had no inside and were left out (tests).
++static var ring_dropped := 0
+ 
+ 
+ ## A soft grain of stone and soot, made once (seamless, so it tiles).
+@@ -89,6 +91,9 @@ static func vgrad(ci: RID, pts: PackedVector2Array, top: Color, bottom: Color) -
+ ## and `inner`), as quads, so whatever is drawn inside isn't covered.
+ ## Colours shade down the band from `top` to `bottom`; `inner_alpha` fades
+ ## its inside edge (a soft shadow or glow), 1 keeps it solid.
++## A quad with no inside (where the two outlines touch or cross: a frame
++## too thin for its band) is left out, as the canvas would leave it, but
++## without its "triangulation failed" error (ring_dropped counts them).
+ static func ring(ci: RID, outer: PackedVector2Array, inner: PackedVector2Array, top: Color, bottom: Color, inner_alpha := 1.0) -> void:
+ 	var y0 := INF
+ 	var y1 := -INF
+@@ -100,13 +105,19 @@ static func ring(ci: RID, outer: PackedVector2Array, inner: PackedVector2Array,
+ 	for i in n:
+ 		var j := (i + 1) % n
+ 		var q := PackedVector2Array([outer[i], outer[j], inner[j], inner[i]])
++		# (What canvas_item_add_polygon does: triangulate, then draw the
++		# triangles; done here so a quad that can't be is skipped quietly.)
++		var tris := Geometry2D.triangulate_polygon(q)
++		if tris.is_empty():
++			ring_dropped += 1
++			continue
+ 		var cols := PackedColorArray()
+ 		for k in 4:
+ 			var c := top.lerp(bottom, clampf((q[k].y - y0) / h, 0.0, 1.0))
+ 			if k >= 2:
+ 				c.a *= inner_alpha
+ 			cols.append(c)
+-		RenderingServer.canvas_item_add_polygon(ci, q, cols)
++		RenderingServer.canvas_item_add_triangle_array(ci, tris, q, cols)
+ 
+ 
+ ## A soft shadow or glow around `r` (its outside), `size` px wide.
+@@ -383,11 +394,27 @@ static func bar(ci: RID, r: Rect2, ratio: float, color: Color, trim := BRONZE, t
+ 			line(ci, Vector2(x, r.position.y + 2.0), Vector2(x, r.position.y + r.size.y * 0.4), Color(0, 0, 0, 0.35), 1.0)
+ 
+ 
++## A bar's groove: a dark edge, a bronze band 1 px in, the dark well 2 px
++## in. A bar too thin for all three keeps what fits (an Edict's 4-px bar:
++## the edge and the band, which fills it; under 3 px, the edge alone), so
++## no outline is drawn inside out.
+ static func bar_back(ci: RID, r: Rect2, trim := BRONZE) -> void:
++	var s := minf(r.size.x, r.size.y)
++	if s <= 0.0:
++		return
++	var ink := Color(INK, 0.95)
++	if s < 3.0:
++		RenderingServer.canvas_item_add_polygon(ci, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray([ink]))
++		return
+ 	var o0 := chamfer(r, 2.0)
+ 	var o1 := chamfer(r.grow(-1.0), 1.5)
++	ring(ci, o0, o1, ink, ink)
++	if s < 5.0:
++		# Under a pixel left for the well: the band fills the inside, shaded
++		# as the band itself is.
++		vgrad(ci, o1, trim.lightened(0.15), trim.darkened(0.5))
++		return
+ 	var o2 := chamfer(r.grow(-2.0), 1.0)
+-	ring(ci, o0, o1, Color(INK, 0.95), Color(INK, 0.95))
+ 	ring(ci, o1, o2, trim.lightened(0.15), trim.darkened(0.5))
+ 	vgrad(ci, o2, Color(0.01, 0.005, 0.01, 0.95), Color(0.06, 0.04, 0.05, 0.95))
+ 
+diff --git a/scripts/world/character_model.gd b/scripts/world/character_model.gd
+index 58aae31d..7c6c18a9 100644
+--- a/scripts/world/character_model.gd
++++ b/scripts/world/character_model.gd
+@@ -109,6 +109,13 @@ func setup(path: String) -> CharacterModel:
+ 		anim = AnimationPlayer.new()
+ 		anim.name = "AnimationPlayer"
+ 		skeleton.get_parent().add_child(anim)
++	# Not a body (no rig or no clips: a mob's loose prop, Warmup.is_body):
++	# it shows as it is, nothing to animate or flash. One warning, never a
++	# chain of errors (66 at every start, 12-23).
++	if anim == null or skeleton == null:
++		push_warning("CharacterModel.setup: %s has no %s: not a body, shown as a still model" % [path, "rig or clips" if anim == null and skeleton == null else ("clips" if anim == null else "rig")])
++		set_process(false)
++		return self
+ 	for n in LOOPING:
+ 		if anim.has_animation(n):
+ 			anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+@@ -408,6 +415,8 @@ func flash(color := Color.WHITE, time := 0.12) -> void:
+ 	if own_flash.is_valid():
+ 		own_flash.call(color, time)
+ 		return
++	if _overlay == null:  # (not a body: setup set nothing up)
++		return
+ 	var now := Time.get_ticks_msec()
+ 	if now - _flash_started < 333:
+ 		if _flash > 0.0:
+diff --git a/scripts/world/warmup.gd b/scripts/world/warmup.gd
+index d973f6b1..d299f8bb 100644
+--- a/scripts/world/warmup.gd
++++ b/scripts/world/warmup.gd
+@@ -40,7 +40,8 @@ const LIGHT_RANGE := 15.0
+ const MODEL_DIRS := ["res://assets/items", "res://assets/kaykit/characters", "res://assets/kaykit/weapons",
+ 	"res://assets/kaykit2/characters", "res://assets/kaykit2/assets", "res://assets/kaykit2/animations", "res://assets/characters",
+ 	"res://assets/props", "res://assets/kaykit/dungeon"]
+-## Rigged characters among them (set up as CharacterModel, hit flash and all).
++## Rigged characters among them (set up as CharacterModel, hit flash and all),
++## those of them that are bodies (is_body): the props beside them are models.
+ const CHARACTER_DIRS := ["res://assets/kaykit/characters", "res://assets/kaykit2/characters", "res://assets/characters"]
+ const SHADER_DIR := "res://shaders"
+ const ICON_DIR := "res://assets/ui/icons"
+@@ -62,7 +63,7 @@ static var cache := {}
+ static var keep := {}
+ ## The start's warm-up is done (a reload of the scene doesn't repeat it).
+ static var booted := false
+-## What the last warm-up did: {"resources", "steps", "materials", "load_ms", "draw_ms"}.
++## What the last warm-up did: {"resources", "steps", "materials", "load_ms", "draw_ms", "props"}.
+ static var last := {}
+ 
+ var main: Main
+@@ -71,6 +72,8 @@ var _canvas: CanvasLayer
+ var _stage: Node3D
+ var _zones: Array[Vector3] = []
+ var _hero: Player
++## The models under CHARACTER_DIRS that _steps drew as props (not bodies).
++var props := []
+ 
+ 
+ ## Whether to warm up at all (see the class notes).
+@@ -86,6 +89,21 @@ static func enabled() -> bool:
+ 	return true
+ 
+ 
++## A model is a body (set up as a CharacterModel) when it has a rig or
++## clips: a Skeleton3D or an AnimationPlayer. A mob's loose prop kept in
++## its body's folder (mb1_axe, om1_c4_hook) has neither: it is a model.
++## Read off the scene's own node list, nothing instanced.
++static func is_body(scene: PackedScene) -> bool:
++	if scene == null:
++		return false
++	var st := scene.get_state()
++	for i in st.get_node_count():
++		var t := String(st.get_node_type(i))
++		if t == "Skeleton3D" or t == "AnimationPlayer":
++			return true
++	return false
++
++
+ ## Every file the start loads ahead: models, sounds, shaders and icons.
+ static func resource_paths() -> Array:
+ 	var out := []
+@@ -199,7 +217,7 @@ func _boot() -> void:
+ 	_harvest(_stage)
+ 	_close_view()
+ 	last = {"resources": cache.size(), "steps": steps.size(), "materials": keep.size(),
+-		"load_ms": t1 - t0, "draw_ms": Time.get_ticks_msec() - t1, "steps_ms": times}
++		"load_ms": t1 - t0, "draw_ms": Time.get_ticks_msec() - t1, "steps_ms": times, "props": props.duplicate()}
+ 	CrashLog.step("Warmed up: %d files, %d materials in %.1f s" % [cache.size(), keep.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+ 	# The stand-in hero's casts leave nothing behind: no hit-stop or slow
+ 	# motion, shake, rumble, or flashes counted against the next second.
+@@ -365,6 +383,7 @@ func _steps() -> Array:
+ 		out.append(["Kindling the shaders", _put_shaders.bind(shaders.slice(i, i + SHADERS_PER_STEP))])
+ 	var models := []
+ 	var rigs := []
++	props = []
+ 	for path in cache:
+ 		# A keyed clips file (a Guardian's or keeper's own clips) is only
+ 		# animations on a bare rig: nothing to draw, and no "Idle" to play.
+@@ -374,7 +393,17 @@ func _steps() -> Array:
+ 			var rigged := false
+ 			for d in CHARACTER_DIRS:
+ 				rigged = rigged or String(path).begins_with(d)
++			# A mob's loose prop in its body's folder (its axe, helm, collar):
++			# no rig and no clips, so no body to set up; drawn as a model,
++			# its shaders are built all the same.
++			if rigged and not is_body(cache[path]):
++				props.append(path)
++				rigged = false
+ 			(rigs if rigged else models).append(path)
++	if not props.is_empty():
++		var names := props.map(func(p): return String(p).get_file().get_basename())
++		CrashLog.step("Warming up: %d props among the characters (no rig, no clips) drawn as models: %s" % [props.size(), ", ".join(names)])
++		print("Warmup: %d props among the characters drawn as models: %s" % [props.size(), ", ".join(names)])
+ 	for i in range(0, rigs.size(), MODELS_PER_STEP / 2):
+ 		out.append(["Waking the dead", _put_characters.bind(rigs.slice(i, i + MODELS_PER_STEP / 2))])
+ 	for i in range(0, models.size(), MODELS_PER_STEP):
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 56c5ed49..1d8b716d 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -61,7 +61,7 @@ func _run() -> void:
+ 			"hub", "keeper_idles", "hub_death", "stash", "stash_ui", "respec", "training_dummy", "deeds", "codex", "unlocked_gems", "weapon_variants", "room_events", "cosmetics", "hero_look", "sins", "sins_combat", "sins_offer", "death_talk",
+ 			"sound", "sound_story", "elites_plan", "elites_spawn", "elite_affixes", "elite_loot", "elites_codex",
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+-			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_mobs", "updates", "launcher",
++			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+ 			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+@@ -12521,10 +12521,276 @@ func _test_warmup() -> void:
+ 	await _close(main)
+ 
+ 
++## The warm-up's bodies and props (12-23: every windowed start logged 66
++## SCRIPT ERRORs, 16 unskinned mob props in assets/characters set up as
++## bodies): every model there is a body or a prop, the props are drawn as
++## models (their shaders still built) and never set up as a body, and a
++## body set up from a prop warns once instead of erroring.
++func _test_warmup_props() -> void:
++	print("warmup_props")
++	var errs0 := _log_errors(_own_log())
++	var paths := Warmup._files("res://assets/characters", ["glb", "gltf"], true)
++	var bodies := []
++	var props := []
++	var bad := []
++	for p in paths:
++		var s := load(p) as PackedScene
++		if s == null:
++			bad.append(p)
++		elif Warmup.is_body(s):
++			bodies.append(p)
++		else:
++			props.append(p)
++	_check(paths.size() > 100 and bad.is_empty(), "every model under assets/characters loads as a scene (%d; none null: %s)" % [paths.size(), bad])
++	_check(bodies.size() + props.size() == paths.size(), "each is a body or a prop (%d bodies, %d props)" % [bodies.size(), props.size()])
++	var known := ["mb1_axe", "mb1_blade", "mb1_c2_collar", "mb1_c4_axe", "mb1_c4_helm", "mb1_c4_pauldron", "mb1_c4_shield", "mb1_dagger",
++		"mb1_helm", "mb1_hood", "mb1_pauldron", "mb1_shield", "mb2_c2_scroll", "mb6_c3_hood", "mb8_c4_collar", "om1_c4_hook"]
++	var prop_names := props.map(func(p): return String(p).get_file().get_basename())
++	prop_names.sort()
++	_check(prop_names == known, "the props are the 16 unskinned mob props (%s)" % ", ".join(prop_names))
++	var rigless := []
++	for p in bodies:
++		var inst := (load(p) as PackedScene).instantiate()
++		if inst.find_child("Skeleton3D", true, false) == null and inst.find_child("AnimationPlayer", true, false) == null:
++			rigless.append(p)
++		inst.free()
++	_check(rigless.is_empty() and paths.has("res://assets/characters/behemoth/behemoth.glb") and bodies.has("res://assets/characters/behemoth/behemoth.glb"), "every body has a rig or clips (Behemoth's among them): %s" % [rigless])
++	_check(not Warmup.is_body(null), "(no scene: no body)")
++
++	# The steps: the props go with the models, the bodies with the characters.
++	var main := await _main(0)
++	await _frames(3)
++	var w := Warmup.new()
++	w.main = main
++	main.add_child(w)
++	var cache0 := Warmup.cache.duplicate()
++	var some := props + ["res://assets/characters/behemoth/behemoth.glb"]
++	for p in some:
++		Warmup.cache[p] = load(p)
++	w._open_view()
++	w._build_stage()
++	var steps := w._steps()
++	var as_chars := []
++	var as_models := []
++	for s in steps:
++		var c: Callable = s[1]
++		if c.get_method() == "_put_characters":
++			as_chars.append_array(c.get_bound_arguments()[0])
++		elif c.get_method() == "_put_models":
++			as_models.append_array(c.get_bound_arguments()[0])
++	_check(props.all(func(p): return as_models.has(p) and not as_chars.has(p)) and as_chars.has("res://assets/characters/behemoth/behemoth.glb"), "the props are drawn as models, never set up as bodies; Behemoth as a body")
++	_check(w.props.size() == props.size() and props.all(func(p): return w.props.has(p)), "...and listed as such (%d)" % w.props.size())
++	w._put_models(props)
++	await _frames(3)
++	var drawn := get_tree().get_nodes_in_group("warmup_models").filter(func(n): return n.find_children("*", "MeshInstance3D", true, false).size() > 0 or n is MeshInstance3D)
++	var chars := get_tree().get_nodes_in_group("warmup_models").filter(func(n): return n is CharacterModel)
++	_check(drawn.size() == props.size() * w._zones.size() and chars.is_empty(), "each prop drawn with its meshes in all three zones (%d), no body made of one" % drawn.size())
++	w._clear_models()
++	w._close_view()
++	w.queue_free()
++	Warmup.cache = cache0
++
++	# A body set up from a prop: one warning, shown as it is, nothing errors.
++	var m := CharacterModel.new()
++	main.add_child(m)
++	m.setup("res://assets/characters/mobs/mb1/mb1_axe.glb")
++	m.flash(Color.WHITE, 0.5)
++	await _frames(3)
++	_check(m.anim == null and m.skeleton == null and m.find_children("*", "MeshInstance3D", true, false).size() > 0 and not m.is_processing(), "a prop set up as a body: shown as a still model, nothing to animate, its flash a no-op")
++	m.queue_free()
++	await _close(main)
++	var errs := _log_errors(_own_log())
++	_check(errs0 >= 0 and errs == errs0, "no script errors on the way (%d; -1 = no log)" % (errs - errs0 if errs0 >= 0 else -1))
++
++
++## Script errors in a Godot log (-1: no log there).
++func _log_errors(path: String) -> int:
++	if path == "" or not FileAccess.file_exists(path):
++		return -1
++	return FileAccess.get_file_as_string(path).count("SCRIPT ERROR")
++
++
++## This run's own log (Godot's file log).
++func _own_log() -> String:
++	return String(ProjectSettings.get_setting("debug/file_logging/log_path", "user://logs/godot.log"))
++
++
++## UIDraw never hands the canvas an outline it can't fill: each one logs
++## "Invalid polygon data, triangulation failed." (Verrier's Edict bars, 4 px
++## tall, logged two at every redraw: their groove's well, 2 px in, had no
++## height left and was drawn inside out). Checked as the canvas checks
++## (Geometry2D.triangulate_polygon), by drawing real bars, and in the log.
++func _test_ui_frames() -> void:
++	print("ui_frames")
++	var said := func() -> int:
++		var path := _own_log()
++		return FileAccess.get_file_as_string(path).count("triangulation failed") if FileAccess.file_exists(path) else -1
++	var said0: int = said.call()
++	# The old groove of a 320x4 bar as the canvas saw its band.
++	var r := Rect2(0, 0, 320, 4)
++	var o1 := UIDraw.chamfer(r.grow(-1.0), 1.5)
++	var o2 := UIDraw.chamfer(r.grow(-2.0), 1.0)
++	var bad := 0
++	for i in 8:
++		var j := (i + 1) % 8
++		if Geometry2D.triangulate_polygon(PackedVector2Array([o1[i], o1[j], o2[j], o2[i]])).is_empty():
++			bad += 1
++	_check(bad == 2, "the old 4-px Edict bar: %d of its groove's 8 quads can't be filled (the log's two errors a redraw)" % bad)
++	var ci := RenderingServer.canvas_item_create()
++	UIDraw.ring_dropped = 0
++	UIDraw.ring(ci, o1, o2, Color.WHITE, Color.WHITE)
++	_check(UIDraw.ring_dropped == 2, "ring() leaves those two out, as the canvas did, without a word (%d)" % UIDraw.ring_dropped)
++	# bar_back at every size from nothing up (each axis), and as UIDraw.bar
++	# draws the boss bar and an Edict bar empty, nearly empty, half and full.
++	UIDraw.ring_dropped = 0
++	var steps := [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 9.0, 12.0, 18.0, 24.0, 54.0, 320.0, 660.0]
++	for w in steps:
++		for h in steps:
++			UIDraw.bar_back(ci, Rect2(Vector2(3, 5), Vector2(w, h)))
++	_check(UIDraw.ring_dropped == 0, "bar_back at every size from 0 to 660 px each way (%d sizes, the 4-px Edict bar among them): no band inside out (%d left out)" % [steps.size() * steps.size(), UIDraw.ring_dropped])
++	for ratio in [0.0, 0.003, 0.5, 1.0]:
++		UIDraw.bar(ci, Rect2(0, 0, 660, 18), ratio, Color(0.7, 0.08, 0.06))
++		UIDraw.bar(ci, Rect2(0, 0, 320, 4), ratio, Color(1.0, 0.8, 0.35))
++	_check(UIDraw.ring_dropped == 0, "the boss bar (660x18) and an Edict bar (320x4) at 0%, 0.3%, 50% and 100%: none either")
++	# The real thing: themed ProgressBars (UIBox draws them) at the HUD's sizes.
++	var box := VBoxContainer.new()
++	get_tree().root.add_child(box)
++	var bars := []
++	for sz in [Vector2(320, 4), Vector2(560, 7), Vector2(660, 18), Vector2(54, 6)]:
++		var b := UITheme.bar(Color(1.0, 0.8, 0.35), sz)
++		b.max_value = 1.0
++		b.step = 0.0
++		box.add_child(b)
++		bars.append(b)
++	for v in [0.0, 0.5, 1.0]:
++		for b: ProgressBar in bars:
++			b.value = v
++			b.queue_redraw()
++		await get_tree().process_frame
++		await get_tree().process_frame
++	_check(UIDraw.ring_dropped == 0, "themed ProgressBars at the HUD's sizes (Edict 320x4, Break 560x7, boss 660x18, a mob's 54x6), empty, half, full: none either")
++	box.queue_free()
++	await get_tree().process_frame
++	RenderingServer.free_rid(ci)
++	var said1: int = said.call()
++	_check(said0 >= 0 and said1 == said0, "and no 'triangulation failed' line in the log from any of it (%d before, %d after)" % [said0, said1])
++
++
+ ## (tripo-mobs warm, 2026-12-16) A floor loads every mob it can bring in with
+ ## itself (FloorMobs, MobModels.warm), so no body, held prop or own clips
+ ## library loads mid-fight. MOB_WARM=0 runs it without (to measure the
+ ## difference: its timings print as "[mob_warm]" lines either way).
++## (12-25) The floor's title and the column under it keep clear of the boss bar
++## at the top's middle, which never moves: at 1280x720, 1920x1080, 2560x1440,
++## 3440x1440 and 5120x1440 (the window resized here; every 16:9 size is the same
++## 1280x720 view), on the four boss floors with their own boss, and for every
++## title the bar can sit beside (each floor's Guardian shows the same bar; Talitha's
++## floor; the Infinite's depths, hall and lairs). Also the trial banner, and the
++## HUD at 75% and 150%.
++const TITLE_SIZES := [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3440, 1440), Vector2i(5120, 1440)]
++
++
++func _test_title_clear() -> void:
++	print("title_clear")
++	var root := get_tree().root
++	var size0 := root.size
++	# Every title the bar can sit beside.
++	var titles := []
++	for f in GameData.story.floors:
++		titles.append(Main.floor_title(f))
++	titles.append(String(Story.cfg("talitha").get("floor_name", "")))
++	titles.append("The Summoning Hall")
++	for id in ["behemoth", "verrier", "luvart", "olivier"]:
++		titles.append("%s's Lair" % InfiniteMode._boss_name(id))
++	for f in GameData.story.floors:
++		titles.append("Infinite  ·  Depth %d  ·  %s" % [99, String(f.get("name", ""))])
++	# The four boss floors, each with its own boss's bar.
++	for fi in [Main.BOSS_FLOOR, Main.COURT_FLOOR, Main.CHAPEL_FLOOR, Main.COUNTING_FLOOR]:
++		var main := await _main(fi)
++		await _frames(4)
++		var top_e: Node = null
++		for e in get_tree().get_nodes_in_group("enemies"):
++			if e.get("health") and (top_e == null or float(e.health.max_hp) > float(top_e.health.max_hp)):
++				top_e = e
++		if top_e:
++			main.hud.show_boss(top_e)
++		var bad := await _title_clear_at(main, [main.hud.floor_text()], "the boss bar")
++		_check(top_e != null and bad.is_empty(), "%s: %s's bar and the floor's title (%s) never meet, at %d sizes%s" % [GameData.story.floors[fi].id, top_e.get("display_name") if top_e else "no boss", main.hud.floor_text(), TITLE_SIZES.size(), "" if bad.is_empty() else ": " + "; ".join(bad.slice(0, 6))])
++		if fi == Main.COURT_FLOOR:
++			# The Court at 1920x1080: the title on two lines, broken at its dot, the
++			# objective and the Curse under it; whole again once the bar goes.
++			root.size = Vector2i(1920, 1080)
++			await _idle(3)
++			var lbl: Label = main.hud._floor_label
++			_check(lbl.text == "Floor 2-6\nThe Court of Edicts" and main.hud.floor_text() == "Floor 2-6  ·  The Court of Edicts", "the Court at 1920x1080: its title on two lines, broken at the dot (%s)" % lbl.text.replace("\n", " / "))
++			var objr: Rect2 = main.hud._objective.get_global_rect()
++			_check(objr.position.y >= lbl.get_global_rect().end.y and not objr.intersects(main.hud._boss_box.get_global_rect()), "and the objective under it moves down with it, clear of the bar")
++			root.size = Vector2i(3440, 1440)
++			await _idle(3)
++			_check(lbl.text == main.hud.floor_text(), "at 3440x1440 there is room: one line (%s)" % lbl.text.replace("\n", " / "))
++			root.size = Vector2i(1920, 1080)
++			main.hud._boss_box.visible = false
++			await _idle(3)
++			_check(lbl.text == main.hud.floor_text() and main.hud._top.position.y == 12.0, "with the bar gone, the title is whole again on one line")
++			main.hud._boss_box.visible = true
++			# Every title, beside the boss bar and beside the trial banner.
++			var bad_all := await _title_clear_at(main, titles, "the boss bar")
++			_check(bad_all.is_empty(), "all %d titles (every floor, Talitha's, the Infinite's depths, hall and lairs) keep clear of the boss bar at %d sizes%s" % [titles.size(), TITLE_SIZES.size(), "" if bad_all.is_empty() else ": " + "; ".join(bad_all.slice(0, 6))])
++			main.hud._boss_box.visible = false
++			main.hud._trial_box.visible = true
++			var bad_tr := await _title_clear_at(main, titles, "the trial banner")
++			_check(bad_tr.is_empty(), "and of the trial banner%s" % ("" if bad_tr.is_empty() else ": " + "; ".join(bad_tr.slice(0, 6))))
++			main.hud._trial_box.visible = false
++			main.hud._boss_box.visible = true
++			# The HUD at its smallest and biggest (at 150% on 16:9 the column drops under the bar).
++			for k in [0.75, 1.5]:
++				Settings.set_value("hud_scale", k)
++				await _idle(2)
++				var bad_k := await _title_clear_at(main, titles, "the boss bar")
++				_check(bad_k.is_empty(), "with the HUD at %d%%, every title keeps clear too%s" % [roundi(k * 100.0), "" if bad_k.is_empty() else ": " + "; ".join(bad_k.slice(0, 6))])
++			Settings.set_value("hud_scale", 1.0)
++			await _idle(2)
++		root.size = size0
++		await _close(main)
++	root.size = size0
++	await _idle(2)
++
++
++## Each title in `titles` at each of TITLE_SIZES beside what's up at the top's
++## middle (the boss bar or the trial banner): what met it, and where the bar
++## moved. The window is resized (the view checked: canvas_items, 1280x720 base).
++func _title_clear_at(main: Main, titles: Array, what: String) -> Array:
++	var hud: Node = main.hud
++	var root := get_tree().root
++	var bad := []
++	var obj: String = hud._objective.text
++	var t0: String = hud.floor_text()
++	for sz: Vector2i in TITLE_SIZES:
++		root.size = sz
++		await _idle(2)
++		var k := minf(sz.x / 1280.0, sz.y / 720.0)
++		var want := Vector2(sz) / k
++		var view: Vector2 = main.get_viewport().get_visible_rect().size
++		if not view.is_equal_approx(want):
++			bad.append("%dx%d: the view is %s, not %s (the window didn't resize)" % [sz.x, sz.y, view, want])
++			continue
++		var box: Control = hud._trial_box if what == "the trial banner" else hud._boss_box
++		hud.set_floor("", obj)
++		await _idle(2)
++		var x0 := box.get_global_rect().position.x
++		for t: String in titles:
++			hud.set_floor(t, obj)
++			await _idle(2)
++			var bar: Rect2 = box.get_global_rect()
++			if not is_equal_approx(bar.position.x, x0):
++				bad.append("%dx%d '%s': %s moved (%.0f -> %.0f)" % [sz.x, sz.y, t, what, x0, bar.position.x])
++			for c in hud._top.get_children():
++				if c is Control and (c as Control).visible and (c as Control).get_global_rect().has_area() and (c as Control).get_global_rect().intersects(bar):
++					bad.append("%dx%d '%s': %s meets %s" % [sz.x, sz.y, t, "the title" if c == hud._floor_label else String(c.name), what])
++	hud.set_floor(t0, obj)
++	return bad
++
++
+ func _test_warmup_mobs() -> void:
+ 	print("warmup_mobs")
+ 	var on := FloorMobs.on()
+diff --git a/tests/story_tests.gd b/tests/story_tests.gd
+index 47852e90..73d7e13b 100644
+--- a/tests/story_tests.gd
++++ b/tests/story_tests.gd
+@@ -56,6 +56,17 @@ func _pick(main: Main, title: String) -> Array:
+ 	return await r._pick_menu(main, title)
+ 
+ 
++## How many engine ERROR lines of any kind (SCRIPT, USER, the engine's own)
++## this run's log holds so far (-1: no log). Errors are written to it as they
++## happen, so the count before and after a test is that test's own.
++func _error_lines() -> int:
++	var path: String = r._own_log()
++	if not FileAccess.file_exists(path):
++		return -1
++	var re := RegEx.create_from_string("(?m)^(USER )?(SCRIPT |SHADER )?ERROR: ")
++	return re.search_all(FileAccess.get_file_as_string(path)).size()
++
++
+ ## A story floor (`floor_i`) with a hero who can't fall.
+ func _floor(floor_i: int) -> Main:
+ 	Story.reset()
+@@ -778,6 +789,7 @@ func story_choices() -> void:
+ 
+ func story_hollow() -> void:
+ 	print("story: the Hollow")
++	var err0 := _error_lines()
+ 	Story.reset()
+ 	_check(not Story.hollow_rolls(1), "never in the First Circle")
+ 	var forms := []
+@@ -797,12 +809,18 @@ func story_hollow() -> void:
+ 	_check(int(Story.state.hollow.wins) == 1 and main.player.stats.unspent_points == pts + 1, "beaten: one win, one stat point")
+ 	_check(not main.builder.is_sealed("hollow"), "the room opens")
+ 	await _done(main)
++	# Its footsteps behind you (0.4 to 1.3 s after it comes) are the tree's
++	# timers: they outlive the floor, which went just now.
++	await _tree().create_timer(1.6).timeout
++	var err1 := _error_lines()
++	_check(err0 >= 0 and err1 == err0, "no ERROR line from it, also after its floor went with its footsteps still to come (%d)" % (err1 - err0))
+ 
+ 
+ # --- Endings, Codex, console ---------------------------------------------------------------
+ 
+ func story_endings() -> void:
+ 	print("story: the endings, the Codex, New Game+")
++	var err0 := _error_lines()
+ 	Endings.auto = true
+ 	var main := await _floor(1)
+ 	Story.state.memories["seat_routine"] = true
+@@ -822,6 +840,8 @@ func story_endings() -> void:
+ 	Story.reset()
+ 	Story.state.talitha.choice = "home"
+ 	_check(Endings.epilogue_for("way_out") == String(Story.cfg("endings").list.way_out.epilogue_family), "sent home: the family epilogue")
++	var err1 := _error_lines()
++	_check(err0 >= 0 and err1 == err0, "no ERROR line on the way (%d)" % (err1 - err0))
+ 
+ 
+ func story_console() -> void:
+@@ -1045,6 +1065,7 @@ func story_talitha() -> void:
+ 
+ func story_prologue() -> void:
+ 	print("story: the prologue cutscene")
++	var err0 := _error_lines()
+ 	Prologue.quick = true
+ 	var main := await _floor(0)
+ 	var at := main.player.global_position
+@@ -1084,6 +1105,8 @@ func story_prologue() -> void:
+ 	mer.queue_free()
+ 	Prologue.quick = false
+ 	await _done(main)
++	var err1 := _error_lines()
++	_check(err0 >= 0 and err1 == err0, "no ERROR line on the way (%d)" % (err1 - err0))
+ 
+ 
+ func story_death_talk() -> void:

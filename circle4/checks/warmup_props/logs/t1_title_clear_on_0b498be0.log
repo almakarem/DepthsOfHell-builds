@@ -1,0 +1,121 @@
+
+=== run_job t1_title_clear try 1 Fri Dec 25 05:06:17 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_warmup', 'res://tests/run_tests.tscn', '--', '--only=title_clear,accessibility,story_talitha']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+accessibility
+  ok   Calm: no screen shake, hit-stop 25%, reduced flashing
+  ok   and nothing else
+  ok   Vision: 150% text, yellow warnings, off-screen rumble (Calm stays on)
+  ok   Motor: tap-to-toggle heavies, hold to keep swinging, game speed 80%
+  ok   what presets set is saved like any option
+  ok   saved sizes and speeds snap to their steps and ranges
+  ok   an unknown choice falls back, and older files get subtle warnings
+  ok   turning patterns on sticks
+  ok   200% text doubles labels (headings stop at 56 px)
+  ok   text in tight spots grows only as far as its cap
+  ok   buttons grow to fit bigger text instead of cutting it off
+  ok   and everything is back at 100%
+  ok   at 200% the pause menu's controls wrap and stay on screen
+  ok   HUD messages grow with the text (once, not twice)
+  ok   the bag, shop, stash and forge screen grows its text to 125% (35 texts)
+  ok   tooltips grow to 150%
+  ok   the dialog box grows upward and stays on screen
+  ok   the boss bar keeps clear of the floor's name and the minimap
+  ok   button names shrink to fit their slots on the HUD
+  ok   and the bag's skill buttons wrap theirs instead of cutting them off
+  ok   at 200% Solomon's Codex fits the screen, all 13 tabs whole, in every section
+  ok   its page reads at the full 200%, the rest of the book at 150%
+  ok   so does the Sins page with five Sins held (its list scrolls)
+  ok   and a Prince's offer: three cards, Recant and the hint (at 125%)
+  ok   Morgrim's forge fits beside the bag on every tab (long lines wrap, the tab scrolls)
+  ok   a synergy's discovery banner sits over the action bar, on screen
+  ok   a deed's banner fits between the floor's name and the minimap
+  ok   the Summoning Hall's banner wraps its long line instead of running off the screen
+  ok   (and at 100% it's centred, full size)
+  ok   slow, normal and fast type at half, normal and double speed
+  ok   instant shows the whole line at once
+  ok   and still waits for the player
+  ok   at slow speed, lines that go by themselves stay up half as long again
+  ok   a line over play is a subtitle, with no box or portrait
+  ok   with Subtitles off a recorded line is only heard
+  ok   and stays until it has been said
+  ok   a line nobody recorded still shows
+  ok   a conversation lowers the music to about a third instead of stopping it
+  ok   a conversation keeps its box and portrait
+  ok   with AMSA's painted talk portrait
+  ok   the mouth opens with how loud the voice is
+  ok   and brings it back after
+  ok   and so do the deed, synergy and floor banners
+  ok   game speed 50% runs play at half speed
+  ok   while the pause menu runs at full speed
+  ok   slow motion slows it further
+  ok   and full speed comes back
+  ok   speech has its own Voice bus
+  ok   and the Voice option sets it
+  ok   babble and spoken lines play on it, effects don't
+  ok   the warning tone plays while a blow is coming
+  ok   higher as it gets close
+  ok   and stops when the warnings do
+  ok   the Warning tone option turns it off
+title_clear
+  ok   1-6: Behemoth's bar and the floor's title (Floor 1-6  ·  Behemoth's Kitchen) never meet, at 5 sizes
+  ok   2-6: Verrier's bar and the floor's title (Floor 2-6  ·  The Court of Edicts) never meet, at 5 sizes
+  ok   the Court at 1920x1080: its title on two lines, broken at the dot (Floor 2-6 / The Court of Edicts)
+  ok   and the objective under it moves down with it, clear of the bar
+  ok   at 3440x1440 there is room: one line (Floor 2-6  ·  The Court of Edicts)
+  ok   with the bar gone, the title is whole again on one line
+  ok   all 54 titles (every floor, Talitha's, the Infinite's depths, hall and lairs) keep clear of the boss bar at 5 sizes
+  ok   and of the trial banner
+  ok   with the HUD at 75%, every title keeps clear too
+  ok   with the HUD at 150%, every title keeps clear too
+  ok   3-6: Sister Madeleine's bar and the floor's title (Floor 3-6  ·  The Chapel of Louviers) never meet, at 5 sizes
+  ok   4-6: Olivier's bar and the floor's title (Floor 4-6  ·  The Counting House) never meet, at 5 sizes
+story: Talitha
+  ok   not met without her three glimpses
+  ok   the meeting: her floor comes next
+  ok   her floor has its own layout (seed talitha_floor_3_0)
+  ok   her floor has its own name, not floor 1-4's (The Refusing Halls)
+  ok   her floor isn't floor 1-4: not visited, not the deepest
+  ok   a save from her floor comes back to her floor
+  ok   her floor: no weapon, no Guardian
+  ok   nothing waits on her niches (0)
+  ok   nor in the shop man's room (0)
+  ok   a child's floor: no elites, no event, nothing where she starts (0)
+  ok   she is Talitha: her own body, a child's pace
+  ok   the Merchant's shop waits at the end
+  ok   lit niches to hide in along the way (4)
+  ok   the damned are on her floor
+  ok   one of the damned close and in sight: fear rises (2.0/s)
+  ok   it notices her (her floor decides who does)
+  ok   fear makes her loud (1.2 m -> 5.8 m), sneaking quieter (2.9 m)
+  ok   the pulse throws them back, costs stamina and frightens her (1 thrown)
+  ok   and never kills
+  ok   pushed away (4.7 m)
+  ok   hidden in a niche: no smell, and she'll wake there
+  ok   what hunted her loses her
+  ok   hidden, her heart slows fast (-29.0/s)
+  ok   fear full: she faints and wakes in the niche (faints 1, 0.00 m off, fear 0, hp 100%)
+  ok   a blow that would kill: she faints instead
+  ok   a calm room further on: she'll wake there now
+  ok   Hell twists the way ahead of her
+  ok   never for good the last way on: the shop can still be reached (it opens again)
+  ok   a held wall opens again
+  ok   a hand reaches out of the wall
+  ok   and holds her a moment
+  ok   Ser Gideon waits part-way
+  ok   he finds her and walks with her
+  ok   near him her heart calms (0.73)
+  ok   but his light burns her (530 -> 526)
+mark handprint at (56.0, 1.05, 18.52) wall (56.0, 0.0, 18.05) out (0.0, 0.0, -1.0) off 0.02
+  ok   her handprint is on a wall the camera sees (0.02 m from its face)
+mark ribbon at (68.0, 1.35, 66.58) wall (68.0, 0.0, 66.05) out (0.0, 0.0, -1.0) off 0.08
+  ok   her ribbon is on a wall the camera sees (0.08 m from its face)
+  ok   she leaves the handprint and the ribbon
+  ok   a heartbeat you hear, a red edge you see
+  ok   the Merchant's shop: she unmasks him, and it's Ajvar again
+  ok   then floor 1-4 itself: its own layout and Guardian
+  ok   and it counts as floor 1-4 now (Floor 1-4  ·  Chapel of the Cult)
+  ok   she visits once a circle
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
