@@ -15,6 +15,10 @@
 | 687d1bdd | warden-audio 0403ab80 | guardian_sounds.json: union by text (warden_pit after next-build's last guardian; the file is not in json.dumps layout, so no rewrite). tools/voice/efforts.json: three-way JSON merge (json.dumps layout, round-trips). sounds.json: merge 6's two blocks. voice_cast.json: union, the duplicate whole_knight kept once, warden_fight and warden_hall after it. voice_lines.json: union, the duplicate "Half of me kept your house..." kept once, the Warden's lines after it. run_tests.gd: "warden_sound" at the end of the list, its dispatch after Duskbinder's. |
 | 10827c91 | warden-fight af5dcb71 (the WK Pit's dark-half lights, take --wk) | none |
 | a01b06f8 | warden-fight bc24e499 (uplight 0.35 on Forward+, the WK dark-half lights out; with ffccb3c0 the Hall fade fix, d494cd1a review fixes) | none |
+| f3028eaf | wk-pit-fwdplus-nb f637be39 (the Pit's Forward+ floor fills in pit_look.gd, off until tuned) | none |
+| cca03b6b | warden-fx fe1aa16b (review fixes: Player.knock_down ends a cut dash through _end_dash_movement; Duskbinder's new head follower reads the bone till it moves; carry test on drawn frames; take-only flags) | none |
+| 367492fc | wk-pit-fwdplus-nb 8c2e97b3 (dx12-c4light afadedea's per-room cinematic keys cine_haze/cine_falloff/cine_lift + WkFight.env_pit() from wk-pit-fwdplus f247ebae) | none |
+| fd3704ec | warden-nb's own commit: warden_fight.gd:182 `m._apply_env(WkFight.ENV_PIT)` -> `m._apply_env(WkFight.env_pit())`. Only possible where env_pit() exists, so it is not on warden-fight. env_pit() returns ENV_PIT unchanged unless `--pit-env=` is on the command line: if warden-fight and wk-pit-fwdplus are merged separately and this line stays ENV_PIT, the game is the same (only the sweep flag is lost) | n/a |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
