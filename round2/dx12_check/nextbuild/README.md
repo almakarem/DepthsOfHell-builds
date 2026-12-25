@@ -1,5 +1,26 @@
 # W3 Gideon drops on next-build (df93ae41): the Dawn Arc glint and the Sun Sigil riposte streak
 
+## Update: drops-dx12-gain **4b003202** (pushed, on top of 549fd082; no amend, no force)
+- **9307d4d0, glint hue.** At 1.15 the glint's sRGB ramp colour stood above 1 (R 1.15). Where a colour is clamped (the A/B tool's 8-bit mesh vertex colour) its red clipped and the rim went lemon: R/G 1.13 / 1.18 / 1.23 at r25 / r45 / r58, against approved 1.22 / 1.30 / 1.39. Now the ramp keeps GLINT as is and `DawnArc._glint_material` multiplies its light in linear by a `gain` uniform beside the stock fx_gain: `ALBEDO = c * fx_gain * gain`, with FP_GAIN glint **1.3** (1.3 x .4 = .52, the light of the approved .75 gold). OpenGL: gain 1, unchanged. The streak stays at .62 (its colour stays at or below 1).
+- **4b003202, test only.** The Sun Sigil wheel's "blades stand 0.4 m" read now waits frame by frame (capped at 300) on the wheel's own clock, with its window held long for the read and then put back. Before, a 1 s wall clock could run out across one long frame before the wheel had stepped once.
+
+| `ab/ab_lin_g1.3_s0.62.png` (DX12) | approved 05954e47 | next-build as built | **4b003202** |
+|---|---|---|---|
+| glint centre | (255,226,104) | (215,167,63) | **(255,225,99)** |
+| glint R/G at r25 / r45 / r58 | 1.22 / 1.30 / 1.39 | 1.34 / 1.40 / 1.44 | **1.22 / 1.30 / 1.40** |
+| glint glow | 745 | 484 (65%) | **741 (99.5%)** |
+| streak glow | 1461 | 1189 (81%) | **1451 (99%)** |
+
+Takes as the branch draws them (no --fp-tune), PASS 49/49:
+- `pairs/06_arc_charge_close_f17_after_lin.jpg`: glint box glow 130.9 approved / 99.2 as built / **138.0**. Puff R/G by brightness band: approved 1.93 / 1.54 / 1.29, branch **1.91 / 1.52 / 1.24**.
+- `pairs/05_arc_charge_game_f17_after_lin.jpg`: 89.5 / 78.6 / **90.6**.
+
+Tests on 4b003202:
+- gideon_drops: **97 ok, 0 FAIL**. The wheel read gives 12 of 12, read at 0.25 s of its own clock, 25 frames.
+- boss_gems: 99 ok, 6 FAIL. These are the Butcher's Fork pin and chain (4) and the Edict stamp (2): the known wall-clock flakes left to W2's `_until` change. They are not in the files this branch touches.
+
+**Sheet 15's cream-white burst is stock.** It is the crit hit cloud, scripts/combat/element_hit.gd:41 (with the starburst at :39 and the ring at :49), called from combat.gd:202. Its colour is `Skills.STATUS_COLOR.get(status, WARM)`, with WARM = (1.0, 0.85, 0.6). The riposte forces the crit at combat.gd:80, which sets the 1.8 m crit size. The Sun Sigil passes no colour: status is "", so it falls back to WARM. Routed.
+
 **Renderer:** DirectX 12 (Forward+): `--rendering-method forward_plus --rendering-driver d3d12`, cinematic look (exposure 2.5, Filmic). Worktree E:/gf_work/w3_nb, detached at df93ae41.
 
 **Why check.** next-build carries fx-colour 8526da67. The stock particle_mix / particle_add / fx_sprite now turn COLOR linear on Forward+ and multiply by the global `fx_gain` (mixed, 1/exposure = .400) or `fx_gain_add` (added, 1/sqrt(exposure) = .632). The glint's copy of particle_mix and the riposte's copy of fx_sprite inherit that, on top of their own FP_GAIN (glint .75, streak .5), which was tuned without it.
