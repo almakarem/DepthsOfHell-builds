@@ -1,12 +1,9 @@
 # The Warden of the Pit: how his moves look (warden-fx)
 
-> **IN PROGRESS (paused for a PC restart, 2026-12-25 15:05).** Not the final pack yet.
-> Videos here so far, all D3D12 Forward+ unless named: `fx_c_unbound` (fxc2, phase 3 and Unbound;
-> Sinking Step's pool edge and the white tell's halo square were fixed after it, retake fxs to come),
-> `fx_h_chain_close` (fxh2, Chain Hook close-ups; `chain_close/d3d12/` its close-ups, `chain_close/opengl_fxh/`
-> the earlier OpenGL ones), `fx_p_in_the_pit` (fxp2, pre particle/fog fix), `fx_a_always_on_and_p1` (older
-> OpenGL take). Still to come: fxa2, fxb3, fxs, fxp3, and the take-only-tree proofs (ig3nb, fxbnb: Binding Chain
-> lane D3D12 my branch / D3D12 shared fix / OpenGL side by side). The TAKES_TABLE below is filled then.
+> **Not complete: filming stopped on 2026-12-25 (~19:45Z) while AMSA plays ("no rendering").** The takes in
+> this pack were all filmed before warden-fx's last colour review (a98b7d87), so on D3D12 they show the earlier
+> colour handling. The post-review takes (fxb3, fxc3, fxa2, and the take-tree proof fxbnb) are queued for when
+> filming is allowed again. The table below says what each file is and what replaces it.
 
 Branch `warden-fx` of DepthsOfHell (scripts/combat/warden_fx.gd, class WardenFx). The fight
 (warden_fight) calls these; his body (warden_body) and sounds (warden_audio) are other branches.
@@ -29,7 +26,18 @@ All takes are at the game camera (zoom 8), on the calm first floor, except the P
 - No occult, rune-like or religious shapes: cracks, chains, iron and ash only.
 
 ## The takes
-TAKES_TABLE
+All D3D12 takes are 1280x720 at 60 fps, Cinematic graphics, the game camera at zoom 8. Each has an OpenGL
+fallback run of the same scenario (stills at each mark, in `opengl_fallback/`).
+
+| File | Take | Renderer | What it shows | Status |
+|---|---|---|---|---|
+| `fx_c_unbound.*` | fxc2 (12-25) | D3D12 | phase 3 and Unbound: Crater, Sinking Step, Unbound, Snuff the Torches, Blood Tithe, Fallen Oath | before 7ed378b4 (Sinking Step's pool edge, the white tell's square halo) and a98b7d87; fxc3 replaces it |
+| `fx_h_chain_close.*`, `chain_close/` | fxh2 (12-25) | D3D12 (+ `chain_close/opengl_fxh/`) | Chain Hook close-ups: the first link at his left fist, the dropped end slack on the floor | before a98b7d87 (chain colours unchanged by it) |
+| `fx_p_in_the_pit.*` | fxp2 (12-25) | D3D12 | Dusk Quake on the Pit's split floor, the Pit Swallows | before the particle/fog fixes; fxp3 replaces it |
+| `fx_a_always_on_and_p1.*` | fxa (12-24) | OpenGL | Burden, Unhallowed, Torches, Broken Oath, Dusk Quake, Pit Charge, Quake | OpenGL only; fxa2 (D3D12) replaces it |
+| `burden_before_after/` | fxa2 partial (12-25) | D3D12 | Burden's ash on the hero, before 6b86315e lifted it | the "after" half comes with fxa2 |
+| (none yet) | fxb3 | D3D12 | chains and phase 2: Binding Chain, Chain Hook, Shackles, Iron Rain, Flail Orbit, Ember Rise, Trophy Throw | to film |
+| (none yet) | fxbnb | D3D12, take tree | Binding Chain and Chain Hook on next-build's shared fixes: the lane on my branch vs the shared fix vs OpenGL | to film |
 
 ## What to look at
 Each move, in take order, and what it should show at zoom 8 (take in brackets).

@@ -2,6 +2,12 @@
 
 Branch `warden-fx` of DepthsOfHell.
 
+> **A re-shoot (dusk3) is ready and waits for filming to be allowed again** (stopped 2026-12-25 ~19:45Z while
+> AMSA plays). It is filmed on a take-only tree with next-build's shared fixes (dx12-swing's swing arc, trail
+> and painted floor marks), with no gems socketed, and with extra carry shots: the game angle at zoom 8 centred
+> on him and the head, a 1:1 crop of the head, the head close up, and from behind when it is on his back. Until
+> then this is dusk2: the pale fans, the white splats and the orange pool below are shared looks, not the weapon.
+
 **The model is a STAND-IN.** It is the Hall keeper's mace cut in two: its handle lengthened for two
 fists, its head hung off a chain of 12 real Pit links. It uses the bone names warden_body's
 `duskbinder.glb` will have (`duskbinder_grip`, `spring_flail_s_N`, `duskbinder_head`), so swapping in
@@ -47,10 +53,15 @@ mark). Checked in every close-up above.
 ## Known, not Duskbinder's
 - **Pale cream fans on every swing on D3D12.** These are the shared player swing looks, the same for every weapon:
   the reach arc (`Effects.slash_arc`, additive, albedo x1.6) and the blade trail (`WeaponTrail`). Forward+'s
-  exposure lifts them; on OpenGL the arc is a faint fan. They are for the shared Forward+ fix, not this weapon.
-- **The orange pool with flames at the rush.** That is the **Fireball gem** in the take's Duskbinder: the take
-  fills all three sockets (fireball, ice spear, electric shock) to show them. It isn't the weapon's own look. On
-  D3D12 it is very bright; ElementFx's fire is in dx12-colours.
+  exposure lifts them; on OpenGL the arc is a faint fan. Fixed in the shared dx12-swing 0cde79b6, not this weapon.
+- **Pale grey-white splats on the floor at the foe's feet after a heavy blow.** These are the gems' element
+  marks (`ElementHit.mark` -> `GroundMarks.painted`, shaders/painted_mark.gdshader): a burn, frost or shock picture
+  laid on the floor for 3.5 to 6 s. On D3D12 the picture was read as linear light, so a dark scorch drew pale. On
+  OpenGL they are dark smudges. Fixed in the shared dx12-swing 0cde79b6. They seem to follow the hero only because
+  the camera does; they stay where the blow landed.
+- **The orange pool with flames at the rush.** The same painted mark's cooling glow, from the **Fireball gem** the
+  take socketed (all three sockets: fireball, ice spear, electric shock). Not the weapon's own look; also fixed in
+  dx12-swing 0cde79b6. dusk3 sockets no gems.
 - **The gold beam over it on the floor** is the shared drop beam. The **embers left glowing where Pit Slam
   landed** are the shared `Effects.scorch` smoulder, fixed in next-build / fx-colour.
 
