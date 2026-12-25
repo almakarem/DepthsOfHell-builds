@@ -94,12 +94,11 @@ Each move, in take order, and what it should show at zoom 8 (take in brackets).
 - **Smoulder after a slam, on Forward+ (shared `Effects.scorch` -> `GroundMarks.smoulder`).** `shaders/ground_mark.gdshader` kind 2
   sets its embers' `EMISSION` as a raw linear value (x2.5), and Forward+'s exposure multiplies it again. On D3D12 every slam's
   scorch glows as an orange-yellow disc for about 4 s; on OpenGL it is dark char with ember flecks. Every hot `Effects.scorch` in
-  the game gets this, not only the Warden. It is being checked against next-build's fx_gain / ground_mark change, and otherwise
-  goes to the shared-VFX owner. WardenFx's two scorch calls are left as they are.
+  the game gets this, not only the Warden. It is fixed in the shared change (next-build fx_gain, fx-colour 8526da67's ground_mark). WardenFx's two scorch calls are left as they are.
 - **Lasting scorch marks after a slam, on Forward+ (shared `Remains.scorch`).** They are an unshaded vertex-coloured
   material (`vertex_color_is_srgb` off, no fx_gain), so on D3D12 the dark burn shows as a pale olive-brown blob that
-  stays for the whole take. On OpenGL it is dark. It is not fixed in next-build or fx-colour yet; reported to the
-  coordinator.
+  stays for the whole take. On OpenGL it is dark. Its shared fix is the dx12-colours branch
+  (`vertex_color_is_srgb` on Remains' marks); WardenFx gives Remains no colour of its own, so the two can't double up.
 - The Pit floor's cream discs and PitLook's "drop" lava on Forward+ are wk_pit_fwdplus's. Shared Effects (light_flash and the
   particle shaders themselves) are left alone; WardenFx only scales the colours it hands them.
 

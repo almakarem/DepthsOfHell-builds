@@ -1,8 +1,5 @@
 # Duskbinder: the Warden's chain-mace in the hero's hands (warden-fx)
 
-> **IN PROGRESS (paused for a PC restart, 2026-12-25 15:05).** The take (dusk2) hasn't run yet; the
-> PACK_FILES section is filled when it has.
-
 Branch `warden-fx` of DepthsOfHell.
 
 **The model is a STAND-IN.** It is the Hall keeper's mace cut in two: its handle lengthened for two
@@ -29,4 +26,31 @@ Its light combo does about 1.13x a greatsword's damage a second, inside the othe
 - On the floor: lying flat, its chain laid out in a curve.
 
 ## Files
-PACK_FILES
+Take **dusk2** (warden-fx 7ed378b4), filmed on **DirectX 12 Forward+** (what AMSA plays, Cinematic graphics),
+1280x720 at 60 fps, the game camera at zoom 8, the room cleared round him. Then an OpenGL run of the same
+scenario for fallback stills.
+
+| File | What |
+|---|---|
+| `duskbinder.mp4` | the whole take, 29 s: idle, walk, run, the three light blows, Pit Slam (charged), Chain Lash (the rush), put away, walking with it on his back, drawn again, then it on the floor |
+| `duskbinder.gif` | the same, 560 px at 15 fps (under 30 MiB) |
+| `duskbinder_sheet.jpg`, `duskbinder_marks.json` | a tile per move, and the frame of each mark |
+| `stills/duskbinder/` | full-size frames 0.5 s after each of the 42 marks |
+| `closeups/` | frozen full-size close-ups of 12 poses, each from the front, the front-right and the game camera: idle, run, light 1 and 3 blows, Pit Slam blow, the rush's blow, the put-away reach, stowed, walking stowed, the draw reach, drawn out, on the floor |
+| `opengl_fallback/duskbinder/` | 4 OpenGL stills (that run is real time and takes only some marks): idle, Pit Slam charge, Pit Slam, on the floor |
+
+**What to look at (AMSA's carry rule):** the head is always held up on its chain. It hangs beside his right hip
+in the idle and the run, and at knee height at most while he reaches over his shoulder to put it away or draw it.
+On his back it hangs down behind him. It never trails and never touches the floor until it is dropped (the last
+mark). Checked in every close-up above.
+
+## Known, not Duskbinder's
+- **Pale cream fans on every swing on D3D12.** These are the shared player swing looks, the same for every weapon:
+  the reach arc (`Effects.slash_arc`, additive, albedo x1.6) and the blade trail (`WeaponTrail`). Forward+'s
+  exposure lifts them; on OpenGL the arc is a faint fan. They are for the shared Forward+ fix, not this weapon.
+- **The orange pool with flames at the rush.** That is the **Fireball gem** in the take's Duskbinder: the take
+  fills all three sockets (fireball, ice spear, electric shock) to show them. It isn't the weapon's own look. On
+  D3D12 it is very bright; ElementFx's fire is in dx12-colours.
+- **The gold beam over it on the floor** is the shared drop beam. The **embers left glowing where Pit Slam
+  landed** are the shared `Effects.scorch` smoulder, fixed in next-build / fx-colour.
+
