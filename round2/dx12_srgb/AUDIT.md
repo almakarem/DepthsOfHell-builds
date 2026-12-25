@@ -12,7 +12,9 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 
 - By owner (both kinds): Gideon 28, Eclipse gem 9, Olivier 8, Lazarus 7, World 7, Gideon HoH 6, Verrier 5, Hero skills 5, Twilight Oath 5, Dawn Arc gem 4, Whole Knight 4, World / hero skills 3, The Pit 3, Aria 2, Sun Sigil gem 2, Shared scorch (7 owners) 2, Lazarus Chained 2, Malakar 2, Ravus 2.
 
-- Taken by other threads (leave alone): shaders/lava.gdshader ("Fix ugly lava, water and liquids"). W3, in progress: the Dawn Arc gem rows (dawn_arc.gd) and the Sun Sigil gem rows (boss_gem_fx.gd RAY_SHADER). The status column says which rows are open.
+- Taken by other threads (leave alone): shaders/lava.gdshader ("Fix ugly lava, water and liquids"). Landing scorches (the shared EvelynFx.scorch_mark and its 7 owners' rims / bodies, and Aria's, Lazarus's, Lazarus Chained's, Malakar's and Ravus's own scorch shaders, 12 rows): taken: dx12-colours (the effects thread, 10bea3b8, unmerged), which makes them source_color and passes Colors to scorch_mark. Its test agrees with this audit: a source_color default is converted on Forward+, a Vector3 set into one is not. W3, in progress: the Dawn Arc gem rows (dawn_arc.gd) and the Sun Sigil gem rows (boss_gem_fx.gd RAY_SHADER). The status column says which rows are open.
+
+- Also made source_color on dx12-colours 10bea3b8 (unmerged): Lazarus's lazarus_fx.gd 622/623 and 766/767, shaders/court_seal.gdshader 13/14, shaders/defiance_rune.gdshader 18-20 (status column).
 
 - Fixed already: Gideon fight 1's wave, spear and Judgement column on branch gideon-fx-srgb (this round, not merged); Gideon HoH's RIBBON / CRACK on arm-fix-gideon_hoh 41ff902d (not merged). On next-build, shaders/lava.gdshader is rewritten with source_color and shaders/gideon_warn.gdshader is gone (the floor-warnings merge), so those rows are tripo-rigs only.
 
@@ -22,8 +24,8 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 
 | file:line | uniform | owner | branch | set from | GL (0-255) | D3D12 (pale) | status |
 |---|---|---|---|---|---|---|---|
-| assets/characters/guardians/gideon/gideon_plate.gdshader:23 | `steel_tint` | Gideon (fight 1): the steel pass over his plate armour | both | default only | (219, 242, 219) | (238, 249, 238) | open |
-| assets/characters/guardians/gideon_hoh/gideon_hoh_plate.gdshader:26 | `steel_tint` | Gideon, Hand of Heaven (fight 2): steel pass over his plate | both | default only | (219, 242, 219) | (238, 249, 238) | open |
+| assets/characters/guardians/gideon/gideon_plate.gdshader:23 | `steel_tint` | Gideon (fight 1): the steel pass over his plate armour | both | default only | (219, 242, 219) | (238, 249, 238) | fixed on gideon-fx-srgb, its own commit (a character-look change: AMSA decides) |
+| assets/characters/guardians/gideon_hoh/gideon_hoh_plate.gdshader:26 | `steel_tint` | Gideon, Hand of Heaven (fight 2): steel pass over his plate | both | default only | (219, 242, 219) | (238, 249, 238) | fixed on gideon-fx-srgb, its own commit (a character-look change: AMSA decides) |
 | assets/characters/guardians/olivier/olivier_robe.gdshader:33 | `cream_hi` | Olivier: the cream pass over his robe and wings | both | default only | (214, 176, 110) | (236, 215, 174) | open |
 | assets/characters/guardians/olivier/olivier_robe.gdshader:34 | `cream_lo` | Olivier: robe pass | both | default only | (102, 66, 33) | (168, 138, 101) | open |
 | assets/characters/guardians/olivier/olivier_robe.gdshader:38 | `gold_hi` | Olivier: robe pass (gold trim) | both | default only | (143, 107, 51) | (196, 172, 123) | open |
@@ -32,8 +34,8 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 | assets/characters/guardians/olivier/olivier_robe.gdshader:41 | `skin_lo` | Olivier: robe pass (skin) | both | default only | (76, 38, 15) | (148, 108, 71) | open |
 | assets/characters/guardians/olivier/olivier_robe.gdshader:42 | `skin_mid` | Olivier: robe pass (skin) | both | default only | (209, 133, 51) | (233, 189, 123) | open |
 | assets/characters/guardians/olivier/olivier_robe.gdshader:46 | `tint` | Olivier: his cursed tint (olivier.gd, CURSED_TINT tween) | both | Vector3 (olivier.gd 258/382/385) | (158, 128, 117) | (205, 186, 179) | open |
-| scripts/combat/aria_fx.gd:1115 | `body` | Aria: her landing scorch | both | default only | (13, 2, 8) | (65, 28, 52) | open |
-| scripts/combat/aria_fx.gd:1114 | `rim` | Aria: her landing scorch | both | default only | (92, 26, 61) | (160, 90, 133) | open |
+| scripts/combat/aria_fx.gd:1115 | `body` | Aria: her landing scorch | both | default only | (13, 2, 8) | (65, 28, 52) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/aria_fx.gd:1114 | `rim` | Aria: her landing scorch | both | default only | (92, 26, 61) | (160, 90, 133) | taken: dx12-colours (10bea3b8, unmerged) |
 | scripts/combat/boss_gem_fx.gd:1398 | `ember` | Eclipse gem: the corona's ember rays | next-build only | default only | (242, 102, 41) | (249, 168, 111) | open |
 | scripts/combat/boss_gem_fx.gd:1397 | `gold` | Eclipse gem: the darkened sun's corona | next-build only | default only | (255, 204, 107) | (255, 230, 172) | open |
 | scripts/combat/boss_gem_fx.gd:1241 | `cold` | Eclipse gem: the twilight floor | next-build only | default only | (143, 107, 255) | (196, 172, 255) | open |
@@ -49,8 +51,8 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 | scripts/combat/dawn_arc.gd:298 | `rim` | Dawn Arc gem: the blade gleam | both | default only | (235, 140, 36) | (246, 194, 104) | W3, in progress |
 | scripts/combat/dawn_arc.gd:358 | `body` | Dawn Arc gem: the blade ribbon (Ribbon) | both | default only | (204, 97, 20) | (230, 164, 81) | W3, in progress |
 | scripts/combat/dawn_arc.gd:359 | `edge` | Dawn Arc gem: the blade ribbon (Ribbon) | both | default only | (255, 178, 61) | (255, 217, 133) | W3, in progress |
-| scripts/combat/evelyn_fx.gd:243 | `body` | Shared landing scorch (as above), its dark middle | both | Vector3 (evelyn_fx.gd 274), from each owner's SCORCH_BODY | (28, 13, 20) | (93, 65, 81) | open |
-| scripts/combat/evelyn_fx.gd:242 | `rim` | Shared landing scorch (EvelynFx.scorch_mark): Evelyn, Evelyn the Judged, Cerberus, Gideon, Gideon HoH, Gorger, Lucia; each passes its own rim | both | Vector3 (evelyn_fx.gd 273), from each owner's SCORCH_RIM | (56, 31, 33) | (128, 97, 101) | open |
+| scripts/combat/evelyn_fx.gd:243 | `body` | Shared landing scorch (as above), its dark middle | both | Vector3 (evelyn_fx.gd 274), from each owner's SCORCH_BODY | (28, 13, 20) | (93, 65, 81) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/evelyn_fx.gd:242 | `rim` | Shared landing scorch (EvelynFx.scorch_mark): Evelyn, Evelyn the Judged, Cerberus, Gideon, Gideon HoH, Gorger, Lucia; each passes its own rim | both | Vector3 (evelyn_fx.gd 273), from each owner's SCORCH_RIM | (56, 31, 33) | (128, 97, 101) | taken: dx12-colours (10bea3b8, unmerged) |
 | scripts/combat/gideon_fx.gd:tr 1847 / nb 1844 | `amber` | Gideon: Final Judgement's lit field | both | default only | (242, 140, 33) | (249, 194, 101) | open |
 | scripts/combat/gideon_fx.gd:tr 1848 / nb 1845 | `deep` | Gideon: Final Judgement's lit field | both | default only | (178, 76, 13) | (217, 148, 65) | open |
 | scripts/combat/gideon_fx.gd:tr 2390 / nb 2387 | `amber` | Gideon: Final Judgement's heat haze tint | both | default only | (230, 115, 26) | (243, 177, 90) | open |
@@ -75,19 +77,19 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 | scripts/combat/gideon_hoh_fx.gd:111 | `gold` | Gideon HoH: wakes/bolts (as above) | both | Vector3 GOLD | (214, 107, 20) | (236, 172, 81) | fixed on arm-fix-gideon_hoh 41ff902d |
 | scripts/combat/gideon_trail.gd:17 | `body` | Gideon: his sword trails (GideonTrail) | both | default only | (204, 97, 20) | (230, 164, 81) | open |
 | scripts/combat/gideon_trail.gd:18 | `edge` | Gideon: his sword trails (GideonTrail) | both | default only | (255, 178, 61) | (255, 217, 133) | open |
-| scripts/combat/lazarus_fx.gd:622 | `body` | Lazarus: the shield ward's dome (WardShell) | both | default only | (41, 122, 235) | (111, 183, 246) | open |
-| scripts/combat/lazarus_fx.gd:623 | `rim` | Lazarus: the ward dome's silhouette | both | default only | (204, 242, 255) | (230, 249, 255) | open |
+| scripts/combat/lazarus_fx.gd:622 | `body` | Lazarus: the shield ward's dome (WardShell) | both | default only | (41, 122, 235) | (111, 183, 246) | fixed on dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazarus_fx.gd:623 | `rim` | Lazarus: the ward dome's silhouette | both | default only | (204, 242, 255) | (230, 249, 255) | fixed on dx12-colours (10bea3b8, unmerged) |
 | scripts/combat/lazarus_fx.gd:638 | `col` | Lazarus: the ward's halo | both | default only | (107, 204, 255) | (172, 230, 255) | open |
-| scripts/combat/lazarus_fx.gd:564 | `body` | Lazarus: his landing scorch | both | default only | (8, 11, 18) | (52, 62, 76) | open |
-| scripts/combat/lazarus_fx.gd:563 | `rim` | Lazarus: his landing scorch | both | default only | (31, 69, 107) | (97, 141, 172) | open |
-| scripts/combat/lazarus_fx.gd:766 | `head` | Lazarus: his whirl's arcs (WhirlArcs) | both | Vector3 HEAD | (158, 219, 255) | (205, 238, 255) | open |
-| scripts/combat/lazarus_fx.gd:767 | `tail` | Lazarus: his whirl's arcs (WhirlArcs) | both | Vector3 TAIL | (36, 122, 242) | (104, 183, 249) | open |
-| scripts/combat/lazchained_fx.gd:722 | `body` | Lazarus Chained: his landing scorch | both | default only | (6, 13, 13) | (48, 65, 65) | open |
-| scripts/combat/lazchained_fx.gd:721 | `rim` | Lazarus Chained: his landing scorch | both | default only | (18, 74, 64) | (76, 145, 136) | open |
-| scripts/combat/malakar_fx.gd:486 | `body` | Malakar: his landing scorch | both | default only | (28, 5, 8) | (93, 43, 52) | open |
-| scripts/combat/malakar_fx.gd:485 | `rim` | Malakar: his landing scorch | both | default only | (76, 15, 18) | (148, 71, 76) | open |
-| scripts/combat/ravus_fx.gd:598 | `body` | Ravus: his landing scorch | both | default only | (23, 26, 31) | (85, 90, 97) | open |
-| scripts/combat/ravus_fx.gd:597 | `rim` | Ravus: his landing scorch | both | default only | (76, 84, 97) | (148, 154, 164) | open |
+| scripts/combat/lazarus_fx.gd:564 | `body` | Lazarus: his landing scorch | both | default only | (8, 11, 18) | (52, 62, 76) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazarus_fx.gd:563 | `rim` | Lazarus: his landing scorch | both | default only | (31, 69, 107) | (97, 141, 172) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazarus_fx.gd:766 | `head` | Lazarus: his whirl's arcs (WhirlArcs) | both | Vector3 HEAD | (158, 219, 255) | (205, 238, 255) | fixed on dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazarus_fx.gd:767 | `tail` | Lazarus: his whirl's arcs (WhirlArcs) | both | Vector3 TAIL | (36, 122, 242) | (104, 183, 249) | fixed on dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazchained_fx.gd:722 | `body` | Lazarus Chained: his landing scorch | both | default only | (6, 13, 13) | (48, 65, 65) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/lazchained_fx.gd:721 | `rim` | Lazarus Chained: his landing scorch | both | default only | (18, 74, 64) | (76, 145, 136) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/malakar_fx.gd:486 | `body` | Malakar: his landing scorch | both | default only | (28, 5, 8) | (93, 43, 52) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/malakar_fx.gd:485 | `rim` | Malakar: his landing scorch | both | default only | (76, 15, 18) | (148, 71, 76) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/ravus_fx.gd:598 | `body` | Ravus: his landing scorch | both | default only | (23, 26, 31) | (85, 90, 97) | taken: dx12-colours (10bea3b8, unmerged) |
+| scripts/combat/ravus_fx.gd:597 | `rim` | Ravus: his landing scorch | both | default only | (76, 84, 97) | (148, 154, 164) | taken: dx12-colours (10bea3b8, unmerged) |
 | scripts/combat/twilight.gd:271 | `ember` | Whole Knight: the Twilight seam line | next-build only | Vector3 LINE_EMBER | (255, 115, 46) | (255, 177, 117) | open |
 | scripts/combat/twilight.gd:270 | `gold` | Whole Knight: the Twilight arena's turning seam line | next-build only | Vector3 LINE_GOLD | (255, 237, 191) | (255, 247, 224) | open |
 | scripts/combat/wk_fx.gd:184 | `tint` | Whole Knight: the shield / flail star flash (WkFx._star) | next-build only | Vector3 (WHITE / EMBER) | (255, 87, 20) | (255, 156, 81) | open |
@@ -96,11 +98,11 @@ gf_srgb, 2026-12-25. Read-only. Branches: **origin/tripo-rigs** (33cf6637) and *
 | scripts/items/twilight_oath.gd:368 | `dark_col` | Twilight Oath: the twilight disc (dusk half) | next-build only | Vector3 DUSK_FLOOR | (250, 76, 15) | (253, 148, 71) | open |
 | scripts/items/twilight_oath.gd:367 | `light_col` | Twilight Oath: the twilight disc (light half) | next-build only | Vector3 GOLD (WkFx) | (255, 199, 92) | (255, 228, 160) | open |
 | scripts/items/twilight_oath.gd:369 | `seam_col` | Twilight Oath: the disc's seam | next-build only | Vector3 WHITE (WkFx) | (255, 247, 224) | (255, 251, 241) | open |
-| shaders/court_seal.gdshader:13 | `brass` | Verrier: the Court of Edicts' floor seal (also the Edict gem in boss_gem_fx) | both | default only | (143, 107, 51) | (196, 172, 123) | open |
-| shaders/court_seal.gdshader:14 | `bright` | Verrier: the court seal while an Edict is in force | both | default only | (255, 204, 82) | (255, 230, 152) | open |
-| shaders/defiance_rune.gdshader:20 | `core` | Verrier: the Defiance rune | both | default only | (255, 199, 115) | (255, 228, 177) | open |
-| shaders/defiance_rune.gdshader:18 | `dim` | Verrier: the Defiance rune in his court floor | both | default only | (158, 26, 18) | (205, 90, 76) | open |
-| shaders/defiance_rune.gdshader:19 | `hot` | Verrier: the Defiance rune | both | default only | (255, 92, 31) | (255, 160, 97) | open |
+| shaders/court_seal.gdshader:13 | `brass` | Verrier: the Court of Edicts' floor seal (also the Edict gem in boss_gem_fx) | both | default only | (143, 107, 51) | (196, 172, 123) | fixed on dx12-colours (10bea3b8, unmerged) |
+| shaders/court_seal.gdshader:14 | `bright` | Verrier: the court seal while an Edict is in force | both | default only | (255, 204, 82) | (255, 230, 152) | fixed on dx12-colours (10bea3b8, unmerged) |
+| shaders/defiance_rune.gdshader:20 | `core` | Verrier: the Defiance rune | both | default only | (255, 199, 115) | (255, 228, 177) | fixed on dx12-colours (10bea3b8, unmerged) |
+| shaders/defiance_rune.gdshader:18 | `dim` | Verrier: the Defiance rune in his court floor | both | default only | (158, 26, 18) | (205, 90, 76) | fixed on dx12-colours (10bea3b8, unmerged) |
+| shaders/defiance_rune.gdshader:19 | `hot` | Verrier: the Defiance rune | both | default only | (255, 92, 31) | (255, 160, 97) | fixed on dx12-colours (10bea3b8, unmerged) |
 | shaders/flood_water.gdshader:tr 9 / nb 18 | `deep` | World: standing water / mud (Second, Third Circle floods) | both | default only | (5, 8, 11) | (43, 52, 62) | open |
 | shaders/flood_water.gdshader:tr 10 / nb 19 | `sky` | World: standing water's sky reflection | both | default only | (41, 48, 64) | (111, 120, 136) | open |
 | shaders/gideon_warn.gdshader:22 | `dark` | Gideon: his warning telegraphs (fill) | tripo-rigs only (fixed or gone on next-build) | default only | (11, 7, 4) | (62, 50, 39) | open |
