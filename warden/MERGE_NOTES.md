@@ -21,10 +21,12 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 5 | 768b543f | origin/wk-pit-fwdplus | 7db601b4 | 6 files |
 | 6 | deda571d | origin/next-build | 80dbfd11 | 12 files |
 | 7 | 2a68bf91 | origin/wk-pit-fwdplus | 6e7b2378 (the D3D12 audit; replaces a6c2b51e) | 1 file |
+| 8 | deb1b643 | origin/warden-body | b586131f (READY: mob_models warden_pit "ground" walk 0.90, run 2.6) | none |
+| 9 | 9947408d | warden-fight | 628a8d2f (fist throw, take --joints / event.unbind / event.win, test warden_keepers) | 1 file |
 
 Rows 1 and 2 are the int tree (`E:/DoH_work/warden_fight/int`, branch `wf-int`), where the fight is tested on the real body. The take tree branches off it at fe29104e.
 
-Pending: warden-fight c9cc849f (the trophy thrown from his left fist) goes into int and take after the running test chain. It touches only scripts/enemies/warden_pit.gd and should merge cleanly.
+The int tree gets merges 8 and 9 too (after its running test chain); there they merge without conflicts (int has no next-build).
 
 All the warden branches fork from story-systems 62fac421. wk-pit-fwdplus and next-build fork from story-systems cbf8497e. That is why merges 5 and 6 bring in story-systems' newer work: Sun Sigil and Gideon's drops in merge 5; Circle 4, Compound Interest and the impact pass in merge 6.
 
@@ -187,6 +189,20 @@ Every conflict here is the Warden's Iron Gate (warden-fx, warden-fight) against 
 
 The rest of 6e7b2378 merged cleanly: wk_fx colours as Color, pit_look's fire colour, fog_disabled on the added cards, and the lint test in tests/wk_pit_tests.gd.
 
+## Merge 8: warden-body b586131f (deb1b643)
+No conflicts. It adds only `"ground": {"walk": 0.90, "run": 2.6}` to mob_models `warden_pit`'s tripo entry.
+
+## Merge 9: warden-fight 628a8d2f (9947408d)
+
+### tests/run_tests.gd
+- **Conflict:** the result of merge 7 vs warden-fight. warden-fight added `"warden_keepers"` after `"warden_body"` on its own (old-layout) list.
+- **Resolution:** keep the list as it stood after merge 7, and add `"warden_keepers"` right after `"warden_body"`:
+  `..., "warden_console", "warden_body", "warden_keepers", "warden_fx_parts", ...`
+- **Check:** no group of warden-fight's list is missing from the result.
+- **Patch:** `9947408d_remerge.patch`
+
+The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, tests/warden_fight_tests.gd.
+
 ---
 
 ## Checks after the merges
@@ -197,3 +213,4 @@ The rest of 6e7b2378 merged cleanly: wk_fx colours as Color, pit_look's fire col
 
 ## Changelog
 - 2026-12-25: merges 1-7 (this file's first version).
+- 2026-12-25: merges 8 (warden-body READY b586131f) and 9 (warden-fight 628a8d2f).
