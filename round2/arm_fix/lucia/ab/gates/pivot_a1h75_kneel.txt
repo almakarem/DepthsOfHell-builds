@@ -1,0 +1,49 @@
+PIVOT11_START a1h75 03:03:29
+   web (thumb-index crotch) verts: 105
+   palmar-face palm verts: 737 of 1580
+   finger pad verts: 852 of 1531
+   reference point (hand frame, m): [-0.022  0.013 -0.036]
+== lucia_kneel 7-24  IN frames with the hand inside the sword 8-23 -> window 8-23 (16 frames), grid 99225 cells
+   f8  touching positions 1404, released positions 0
+   f9  touching positions 1344, released positions 0
+   f10  touching positions 579, released positions 0
+   f11  touching positions 471, released positions 0
+   f12  touching positions 415, released positions 0
+   f13  touching positions 326, released positions 0
+   f14  touching positions 183, released positions 0
+   f15  touching positions 55, released positions 0
+   f16  touching positions 42, released positions 0
+   f17  touching positions 147, released positions 0
+   f18  touching positions 294, released positions 0
+   f19  touching positions 447, released positions 0
+   f20  touching positions 467, released positions 0
+   f21  touching positions 521, released positions 0
+   f22  touching positions 973, released positions 0
+   f23  touching positions 1262, released positions 0
+   f   | blade vs src | gap to the hand mm (part) | web / palm face / pads mm | fingers thumb | inside fing palm thumb fore | hand on the sword: to pommel cm, sideways cm | slide cm | hand turn | sword turn | crotch in from pommel end cm | sword vs round 2 world: tip, guard cm, change cm | tip speed cm/f new, round 2 | drift change vs swing deg | state
+     5 |    0.0       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 419   0   0   0             |  -0.1    0.0                          |  0.0     |   8.1     |   8.1      |  28.1                        |   0.0   0.0   0.0                          |  17.9  17.9                    |     0                     | held
+     6 |    0.1       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 424   0   0   0             |  -0.1    0.0                          |  0.0     |   8.7     |   8.7      |  28.1                        |   0.0   0.0   0.0                          |  19.1  19.1                    |     0                     | held
+     7 |    0.4       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 420   0   0   0             |  -0.0    0.0                          |  0.1     |   9.0     |   9.0      |  28.0                        |   0.0   0.0   0.0                          |  19.9  19.9                    |     0                     | held
+     8 |    0.5       |     2.2 (palm )          |   10.5 /    2.2 /    2.8    | 0.40  0.00    |   0   0   0   0             |  -0.0    1.5                          |  1.5     |   9.3     |   9.0      |  28.0                        |   1.5   1.5   1.5                          |  18.3  19.7                    |   159                     | touching
+     9 |    0.2       |     2.9 (fing )          |    6.9 /    6.9 /    2.9    | 0.40  0.00    |   0   0   0   0             |  -0.0    1.0                          |  0.6     |  10.1     |   8.6      |  27.8                        |   1.0   1.0   0.7                          |  19.1  18.6                    |    49                     | touching
+    10 |    0.3       |     2.1 (fing )          |   12.2 /   12.2 /    2.1    | 0.40  0.00    |   0   0   0   0             |  -0.0    0.7                          |  1.3     |  12.0     |   8.1      |  27.5                        |   1.1   1.1   1.5                          |  18.3  17.6                    |    67                     | touching
+    11 |    1.0       |     2.4 (fing )          |    3.4 /    3.4 /    2.4    | 0.30  0.00    |   0   0   0   0             |  -0.0    1.9                          |  1.3     |  14.1     |   7.4      |  27.1                        |   2.4   2.4   1.4                          |  15.4  16.3                    |   129                     | touching
+    12 |    2.3       |     2.1 (palm )          |    2.1 /    2.1 /    2.4    | 0.20  0.00    |   0   0   0   0             |  -0.0    3.4                          |  1.6     |  16.1     |   7.0      |  26.3                        |   4.4   4.4   2.0                          |  14.5  14.8                    |   104                     | touching
+    13 |    4.2       |     2.0 (fing )          |    8.6 /    8.6 /    2.0    | 0.10  0.00    |   0   0   0   0             |  -0.0    5.0                          |  1.7     |  17.7     |   6.4      |  25.3                        |   6.6   6.6   2.4                          |  14.4  13.6                    |    75                     | touching  OVER 5 cm
+    14 |    4.0       |     2.3 (fing )          |    8.1 /    8.1 /    2.3    | 0.00  0.00    |   0   0   0   0             |  -0.0    6.4                          |  1.4     |  16.6     |   5.2      |  24.1                        |   8.7   8.7   2.1                          |   9.8  10.4                    |   112                     | touching  OVER 5 cm
+    15 |    3.0       |     2.2 (thumb)          |    3.0 /    3.0 /   19.5    | 0.00  0.00    |   0   0   0   0             |  -0.0    7.8                          |  1.8     |  16.7     |   5.7      |  22.7                        |  10.6  10.6   2.2                          |   9.2  11.0                    |   149                     | touching  OVER 5 cm
+    16 |    1.0       |     2.1 (palm )          |  128.3 /    2.1 /    3.0    | 0.20  0.00    |   0   0   0   0             |  -3.0   15.2                          | 20.0     |  16.3     |   6.4      |  24.4                        |  10.5  10.5  19.1                          |  25.7  12.8                    |    74                     | touching  OVER 5 cm
+    17 |    1.5       |     2.2 (palm )          |  105.9 /    2.2 /    4.5    | 0.10  0.00    |   0   0   0   0             |  -2.0   14.5                          |  2.0     |  16.4     |   6.8      |  22.2                        |   9.1   9.1   2.6                          |  12.7  14.2                    |   131                     | touching  OVER 5 cm
+    18 |    2.5       |     2.3 (fing )          |   95.5 /    6.5 /    2.3    | 0.20  0.00    |   0   0   0   0             |  -2.0   13.6                          |  1.5     |  16.6     |   6.2      |  21.2                        |   7.3   7.3   1.9                          |  14.7  13.2                    |    43                     | touching  OVER 5 cm
+    19 |    3.3       |     2.3 (palm )          |   68.4 /    2.3 /    4.1    | 0.30  0.00    |   0   0   0   0             |  -1.0   11.9                          |  2.1     |  15.7     |   6.0      |  19.6                        |   5.2   5.2   2.5                          |  12.7  12.6                    |    93                     | touching  OVER 5 cm
+    20 |    4.2       |     2.3 (fing )          |   67.0 /   16.9 /    2.3    | 0.30  0.00    |   0   0   0   0             |  -0.0   11.7                          |  1.4     |  14.1     |   6.5      |  18.3                        |   4.5   4.5   1.4                          |  14.0  13.2                    |    52                     | touching
+    21 |    3.3       |     2.3 (fing )          |   51.7 /   12.4 /    2.3    | 0.40  0.00    |   0   0   0   0             |  -0.0    9.9                          |  1.9     |  13.5     |   6.2      |  18.2                        |   2.5   2.5   2.1                          |  14.0  12.6                    |    49                     | touching
+    22 |    4.6       |     2.2 (fing )          |   35.5 /   10.2 /    2.2    | 0.40  0.00    |   0   0   0   0             |  -0.0    8.7                          |  1.2     |   9.2     |   5.8      |  18.2                        |   1.5   1.5   1.3                          |  11.9  11.8                    |    91                     | touching
+    23 |    6.8       |     2.2 (fing )          |   23.2 /    8.3 /    2.2    | 0.40  0.00    |   0   0   0   0             |  -0.0    7.9                          |  0.8     |   6.3     |   5.6      |  18.3                        |   1.2   1.2   0.8                          |  10.8  11.0                    |   107                     | touching
+    24 |    7.7       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 421   0   0   0             |   0.7    7.5                          |  1.3     |   4.2     |   4.1      |  17.6                        |   0.0   0.0   1.2                          |   8.9   8.1                    |    55                     | held
+    25 |    7.1       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 420   0   0   0             |   0.7    7.5                          |  0.0     |   2.8     |   2.8      |  17.6                        |   0.0   0.0   0.0                          |   5.6   5.6                    |     0                     | held
+    26 |    6.8       |   -24.1 (fing )          |   21.9 /   12.0 /  -24.1    | 0.00  0.00    | 421   0   0   0             |   0.7    7.5                          |  0.0     |   1.9     |   1.9      |  17.6                        |   0.0   0.0   0.0                          |   3.0   3.0                    |     0                     | held
+   biggest drift change: f16 19.1 cm, at 74 deg to round 2's tip motion
+PIVOT11 lucia_kneel 7-24: released 0 frames [], window 8-23, max slide 20.0 cm/frame, fingers open (> 0.05) 14 frames; sword vs round 2 world: max tip 10.6 / guard 10.6 cm, max change 19.1 cm/frame, frames over 5 cm [13, 14, 15, 16, 17, 18, 19]; tip speed peak here 25.7 cm/f (round 2 here 19.9, round 2 clip peak 19.9)
+PIVOT11_DONE E:/armfix_work/lucia/c17/ab/a1h75.glb
+PIVOT11_END a1h75 03:05:09

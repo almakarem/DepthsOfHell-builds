@@ -1,0 +1,34 @@
+== lucia  sides ['l', 'r']  held {'r': ['lucia_sword.glb']}  idle wrap base {'l': 0.1, 'r': 25.3}  clip/rig rest diffs 0
+clip                         a  flex n110 |  wrap  w110  flip   own  cap  inv | joint total wflex  wdev  nWf |  snap   nO   nI  n45 | verdict
+lucia_constellation          l    66    0 |     1    -0     0     0    0    0 |     0     2     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_constellation          r    92    0 |    -0   -25     0     0    0    0 |    19    67    28    16    0 |    15    0    0    0 | PASS
+lucia_death                  l    14    0 |     1    -0     0     0    0    0 |     1     4     9    19    0 |     2    0    0    0 | (empty) PASS
+lucia_death                  r    89    0 |     1   -25     0     0    0    0 |    19    67     6     0    0 |     6    0    0    0 | PASS
+lucia_dive                   l   118    2 |     3     3     1     0   52    0 |     3     9     8    18    0 |     3    0    0    0 | (empty) PASS
+lucia_dive                   r   103    0 |     6   -25     0     0    0    0 |    24    82    24    19    0 |    10    0    0    0 | PASS
+lucia_eclipse                l   106    0 |     3    -0     0     0    0    0 |     2     8     8    18    0 |     2    0    0    0 | (empty) PASS
+lucia_eclipse                r    90    0 |     5   -25     0     0    0    0 |    24    82    26    19    0 |     6    0    0    0 | PASS
+lucia_feathers               l    78    0 |    30    -0     0     0    0    0 |    23    81     8    22    0 |     8    0    0    0 | (empty) PASS
+lucia_feathers               r   100    0 |     4   -25     0     0    0    0 |    22    77    24    16    0 |    13    0    0    0 | PASS
+lucia_hit                    l    76    0 |     1    -0     0     0    0    0 |     1     2     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_hit                    r    85    0 |    -0   -25     0     0    0    0 |    19    67    10     1    0 |     1    0    0    0 | PASS
+lucia_idle                   l    19    0 |     0    -0     0     0    0    0 |     0     0     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_idle                   r    85    0 |     0   -25     0     0    0    0 |    20    67     6     0    0 |     0    0    0    0 | PASS
+lucia_kneel                  l   119    7 |    23    21     1     0   29    0 |    18    62     8    21    0 |     8    0    0    0 | (empty) PASS
+lucia_kneel                  r   102    0 |     2   -25     0     0    0    0 |    21    73    30    24    0 |    12    0    0    0 | PASS
+lucia_lance                  l     5    0 |    -0    -0     0     0    0    0 |     0     0     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_lance                  r    85    0 |     6   -25     0     0    0    0 |    24    84    23    16    0 |    14    0    0    0 | PASS
+lucia_roar                   l    45    0 |     0    -0     0     0    0    0 |     0     1     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_roar                   r    85    0 |    -0   -25     0     0    0    0 |    19    67    16     7    0 |     3    0    0    0 | PASS
+lucia_run                    l    68    0 |     0    -0     0     0    0    0 |     0     1     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_run                    r    89    0 |     0   -25     0     0    0    0 |    20    68     5     1    0 |     7    0    0    0 | PASS
+lucia_shard                  l   108    0 |    28    -0     0     0    0    0 |    22    76     8    18    0 |     9    0    0    0 | (empty) PASS
+lucia_shard                  r   119   30 |     6     5     0     0   51    0 |    24    83    18     9    0 |     6    0    0    0 | PASS
+lucia_standup                l   120    9 |    23    21     1     0   30    0 |    18    62     8    20    0 |     8    0    0    0 | (empty) PASS
+lucia_standup                r   103    0 |     3   -25     0     0    0    0 |    22    74    30    23    0 |    12    0    0    0 | PASS
+lucia_starfall               l   103    0 |    22    -0     0     0    0    0 |    17    60     8    18    0 |     8    0    0    0 | (empty) PASS
+lucia_starfall               r   116   30 |     6     5     1     0   26    0 |    24    83    34    21    0 |    12    0    0    0 | PASS
+lucia_supernova              l   104    0 |     2    -0     0     0    0    0 |     1     5     8    18    0 |     1    0    0    0 | (empty) PASS
+lucia_supernova              r   101    0 |    -0   -25     0     0    0    0 |    19    67    18    20    0 |    11    0    0    0 | PASS
+lucia_walk                   l    25    0 |     0    -0     0     0    0    0 |     0     0     8    18    0 |     0    0    0    0 | (empty) PASS
+lucia_walk                   r    85    0 |     0   -25     0     0    0    0 |    20    68     6     0    0 |     0    0    0    0 | PASS

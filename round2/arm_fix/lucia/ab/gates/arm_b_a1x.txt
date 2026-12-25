@@ -1,0 +1,4 @@
+lucia  layout {'l': 'sibling', 'r': 'sibling'}  twist bone {'l': 'wrist.l', 'r': 'wrist.r'}  idle wrap base {'l': 0.1, 'r': 25.3}  held [('lucia_sword.glb', 'handslot.r')]
+lucia_kneel                  l held  flex 118.7 | elbow ok                                 az45:9 | wrapb hi    21 max  23.2@0.32 | wrist ok                           jt  18.0@0.32 tot  62.2@0.32 fl   7.9 dv  20.5 | snaps ok                         max   8.3@0.10 | PASS
+lucia_kneel                  r held  flex 102.0 | elbow ok                                 az45:3 | wrapb hi     - max  24.5@0.75 | wrist ok                           jt  21.3@0.38 tot  73.4@0.38 fl  30.1 dv  23.5 | snaps ok                         max  12.4@0.28 | PASS
+clip-arms failing: 0 / 2
