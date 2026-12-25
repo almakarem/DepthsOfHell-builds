@@ -1,5 +1,39 @@
 # W3 Gideon drops on next-build (df93ae41): the Dawn Arc glint and the Sun Sigil riposte streak
 
+## Glance on c6e0c0fc (next-build's merge of drops-dx12-gain 4b003202, over playtest-fx 50a2871c)
+Detached in E:/gf_work/w3_nb, nothing committed. DirectX 12 (Forward+), `--rendering-method forward_plus --rendering-driver d3d12`, exposure 2.5, Filmic. Import clean (0 errors). Takes PASS: arc close 49/49, sigil close 47/47.
+
+The glint and streak code is byte-identical to 4b003202: dawn_arc.gd, boss_gem_fx.gd and particle_mix. The one change on their path is fx_sprite's new `matter` (default 0) and its sheet linearizing. The streak card keeps fx_gain_add.
+
+**A/B still** `ab/ab_c6e0c0fc.png`. The right column takes the code's own factors (`BossGemFx.fp_gain`: glint 1.30, streak .62):
+
+| | approved 05954e47 | **c6e0c0fc** |
+|---|---|---|
+| glint centre | (255,225,104) | **(255,224,99)** |
+| glint R/G r25 / r45 / r58 | 1.22 / 1.30 / 1.39 | **1.22 / 1.30 / 1.40** |
+| glint glow | 745 | **741 (99.5%)** |
+| streak glow | 1461 | **1451 (99.3%)** |
+| streak shaft | (191,147,77) | **(193,148,76)** |
+
+**06 arc charge, close, f17:** `pairs/06_arc_charge_close_f17_c6e0c0fc.jpg`, glint box 620,380-920,580.
+- Box glow 130.9 approved, 119.3 on c6e0c0fc (91%). Over f10-18 it is 92.5%. The 4b003202 take was 138.0 (105%) and 97%.
+- The light of the motes themselves is unchanged:
+  - peak (255,254,182) in both;
+  - lit-mote mean (245,167,52) approved vs (242,166,53);
+  - puff R/G by brightness band 2.00 / 1.64 / 1.27 vs 2.04 / 1.60 / 1.25.
+- What is lower is how much of the box the 48 random motes cover: 10,395 vs 11,526 lit pixels. The 4b003202 take covered 13,149.
+- Early charge frames f10-14 match 4b003202's take at 99-107%.
+- So this is take-to-take scatter, not a gain.
+
+**15 Sun Sigil riposte, close:** `pairs/15_sigil_riposte_close_f21_c6e0c0fc.jpg` and `..._f23_c6e0c0fc.jpg`, box on the streak tip.
+- Streak gold, per pixel, against next-build at the same .62: f21 (229,177,85) vs (234,184,92), 97%; f22 (230,179,90) vs (228,179,94), 100%.
+- The old f23 tip box reads 180.3 vs 190.7 approved (95%). In this take the crit cloud lies over the tip, so that box is not a clean read; the A/B is.
+- The crit cloud is 50a2871c's: `matter` 1, hot .4. It is warmer and less white than in the approved take: bright-pixel B/R .79 vs .90 at f23, and 2,770 vs 16,511 pure-white pixels.
+- The pale ring under the foe is the stock element_hit ring. It was already like this on df93ae41.
+
+**Verdict: no double gain and no new dimming on the glint or streak. Hue matches.** The one figure outside 95-105% is the 06 box total (91%), which is coverage scatter.
+
+
 ## Update: drops-dx12-gain **4b003202** (pushed, on top of 549fd082; no amend, no force)
 - **9307d4d0, glint hue.** At 1.15 the glint's sRGB ramp colour stood above 1 (R 1.15). Where a colour is clamped (the A/B tool's 8-bit mesh vertex colour) its red clipped and the rim went lemon: R/G 1.13 / 1.18 / 1.23 at r25 / r45 / r58, against approved 1.22 / 1.30 / 1.39. Now the ramp keeps GLINT as is and `DawnArc._glint_material` multiplies its light in linear by a `gain` uniform beside the stock fx_gain: `ALBEDO = c * fx_gain * gain`, with FP_GAIN glint **1.3** (1.3 x .4 = .52, the light of the approved .75 gold). OpenGL: gain 1, unchanged. The streak stays at .62 (its colour stays at or below 1).
 - **4b003202, test only.** The Sun Sigil wheel's "blades stand 0.4 m" read now waits frame by frame (capped at 300) on the wheel's own clock, with its window held long for the read and then put back. Before, a 1 s wall clock could run out across one long frame before the wheel had stepped once.
