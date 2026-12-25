@@ -29,3 +29,20 @@ h1 ran under the exclusive lock (the fixed co-op port) through c4guard, with the
 Both logs also hold 2 "ERROR: Couldn't open directory" lines. They come from Bob's copy's first start, when its
 empty xdg folder has no saves yet. They are not from this branch: b4baa301's guard on the release line fixes them, and
 this branch (from circle-four) doesn't have it.
+
+## The whole change, and a trial merge onto next-build (2026-12-25)
+
+`c4_guest_tally_282008ff..ea6523b6.diff` holds the branch's whole change from circle-four 282008ff to the head
+ea6523b6. That is 2 commits (e1c20244 and ea6523b6) across 5 files:
+- scripts/main.gd;
+- scripts/meta/story_tally.gd;
+- scripts/net/coop_world.gd;
+- scripts/net/net_probe.gd;
+- tests/fourth_circle_tests.gd.
+
+**Trial merge** of ea6523b6 onto origin/next-build at 80dbfd11db2c8852adbad9994a64dfb060c3a08d, read-only (no branch or
+worktree touched): `git merge-tree --write-tree --name-only origin/next-build ea6523b6`.
+- rc 0, no conflicted paths.
+- The merged tree is 2869b8a5f4dd243ab007e1fac146ad74998ccaa9.
+- Not run: this only says the merge applies cleanly.
+

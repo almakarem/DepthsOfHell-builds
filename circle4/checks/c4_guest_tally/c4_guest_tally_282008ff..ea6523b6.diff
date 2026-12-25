@@ -1,0 +1,280 @@
+diff --git a/scripts/main.gd b/scripts/main.gd
+index 80f07dc2..ffa9ede9 100644
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -599,6 +599,8 @@ func _begin_coop(info: Dictionary) -> void:
+ 	var data: Dictionary = SaveGame.peek(Net.my_slot).data if Net.my_slot >= 0 else {}
+ 	if not data.is_empty():
+ 		SaveGame.restore_player(player, data)
++	if Net.is_host():  # [co-op] the party's story tally is the host's run's (CoopWorld.share_tally; its save keeps it)
++		StoryTally.from_dict(data.get("story_tally", {}) if data.get("story_tally") is Dictionary else {})
+ 	player_name = String(Net.profile.get("name", player_name))
+ 	dialog.player_name = player_name
+ 	if Net.my_slot >= 0:  # the name typed in the lobby is the hero's from now on
+diff --git a/scripts/meta/story_tally.gd b/scripts/meta/story_tally.gd
+index 1edc3a42..06cc3be6 100644
+--- a/scripts/meta/story_tally.gd
++++ b/scripts/meta/story_tally.gd
+@@ -8,20 +8,32 @@ extends RefCounted
+ ##   - Blood: a cruel choice (No Mercy: a beggar soul killed for its crystals).
+ ##   - Humanity: a merciful one (No Mercy: the beggars left in peace).
+ ## Every change is logged with its reason (events(): newest last, up to LOG_MAX).
++## [co-op] The host's tally is the party's: the host sends it to every guest
++## (CoopWorld "tally"), a guest shows and reads it as its own while the game
++## runs (mirror) and never adds to it itself (its copy of a beggar falling
++## counts nothing there: the host's beggar did); its own comes back after.
+ 
+ const LOG_MAX := 200
+ 
+ static var humanity := 0
+ static var blood := 0
+ static var _log: Array = []
++## [co-op] Goes up with every change (the host sends the tally when it moves).
++static var version := 0
++## [co-op] A guest's own tally, kept aside while it shows the host's.
++static var _own := {}
+ 
+ 
+ static func add_humanity(n: int, reason: String) -> void:
++	if Coop.client():  # [co-op] the host counts it (host-authoritative)
++		return
+ 	humanity += n
+ 	_note("humanity", n, reason)
+ 
+ 
+ static func add_blood(n: int, reason: String) -> void:
++	if Coop.client():  # [co-op] the host counts it (host-authoritative)
++		return
+ 	blood += n
+ 	_note("blood", n, reason)
+ 
+@@ -35,6 +47,7 @@ static func _note(kind: String, n: int, reason: String) -> void:
+ 	_log.append({"kind": kind, "n": n, "reason": reason, "humanity": humanity, "blood": blood})
+ 	if _log.size() > LOG_MAX:
+ 		_log = _log.slice(_log.size() - LOG_MAX)
++	version += 1
+ 
+ 
+ ## A new run starts from nothing.
+@@ -42,6 +55,7 @@ static func reset() -> void:
+ 	humanity = 0
+ 	blood = 0
+ 	_log = []
++	version += 1
+ 
+ 
+ ## As a save holds it.
+@@ -55,6 +69,22 @@ static func from_dict(d: Dictionary) -> void:
+ 	blood = int(d.get("blood", 0))
+ 	var l: Variant = d.get("log", [])
+ 	_log = (l as Array).duplicate(true) if l is Array else []
++	version += 1
++
++
++## [co-op] On a guest: the host's tally (CoopWorld "tally") stands in for this
++## PC's own while the game runs; its own is kept aside the first time.
++static func mirror(d: Dictionary) -> void:
++	if _own.is_empty():
++		_own = to_dict()
++	from_dict(d)
++
++
++## [co-op] The game is over: a guest's own tally back (nothing on the host).
++static func unmirror() -> void:
++	if not _own.is_empty():
++		from_dict(_own)
++		_own = {}
+ 
+ 
+ ## One line for the dev console.
+diff --git a/scripts/net/coop_world.gd b/scripts/net/coop_world.gd
+index 7eb8eb58..c6e63ff8 100644
+--- a/scripts/net/coop_world.gd
++++ b/scripts/net/coop_world.gd
+@@ -50,6 +50,10 @@ var _gear_left := 0.0
+ var _gear_dirty := true
+ var _gear_recheck := 0.0
+ const GEAR_RECHECK := 2.0
++## [co-op] Host: the story tally's version last sent to the party, and the
++## guests that have had it (StoryTally: the host's is the party's).
++var _tally_v := -1
++var _tally_told := {}
+ 
+ 
+ static func attach(m: Main) -> CoopWorld:
+@@ -92,6 +96,7 @@ func _ready() -> void:
+ 
+ 
+ func _exit_tree() -> void:
++	StoryTally.unmirror()  # [co-op] a guest's own tally back
+ 	if is_instance_valid(main) and is_instance_valid(main.player) and main.player.inventory.changed.is_connected(_gear_changed):
+ 		main.player.inventory.changed.disconnect(_gear_changed)
+ 	for c in [[Net.teammate_state, _on_state], [Net.lobby_changed, _sync], [Net.ended, _on_ended], [Net.event, _on_event]]:
+@@ -152,6 +157,8 @@ func _process(delta: float) -> void:
+ 	if _send_left <= 0.0:
+ 		_send_left = 1.0 / maxf(float(Net.cfg.get("snapshot_hz", 15)), 1.0)
+ 		Net.send_state(state())
++	if Net.is_host():
++		share_tally()
+ 	_gear_left -= delta
+ 	_gear_recheck -= delta
+ 	if _gear_recheck <= 0.0:
+@@ -167,6 +174,20 @@ func _gear_changed() -> void:
+ 	_gear_dirty = true
+ 
+ 
++## [co-op] The host's story tally (StoryTally: Humanity, Blood and why) is the
++## party's: it goes to every guest when it changes, and to `peer` alone (a
++## guest whose game just began: its first snapshot) whatever it is. A guest
++## shows it as its own (StoryTally.mirror). Not in Infinite (no story there).
++func share_tally(peer := 0) -> void:
++	if not Net.is_host() or inf:
++		return
++	if peer == 0:
++		if StoryTally.version == _tally_v:
++			return
++		_tally_v = StoryTally.version
++	Net.send("tally", StoryTally.to_dict(), peer)
++
++
+ ## This PC's hero's gear (slot -> item dict).
+ func gear() -> Dictionary:
+ 	var out := {}
+@@ -262,6 +283,9 @@ func state() -> Dictionary:
+ 
+ 
+ func _on_state(peer: int, s: Dictionary) -> void:
++	if Net.is_host() and not _tally_told.has(peer):  # [co-op] its game runs: the tally so far
++		_tally_told[peer] = true
++		share_tally(peer)
+ 	var rh: RemoteHero = heroes.get(peer)
+ 	if rh == null:
+ 		return
+@@ -307,6 +331,10 @@ func _on_event(from: int, kind: String, d: Dictionary) -> void:
+ 			var h := Coop.hero_of(from)
+ 			if h and h.puppet:
+ 				h.acted.emit(String(d.get("k", "")))
++		"tally":
++			# [co-op] The host's story tally: this guest's, for the game.
++			if not Net.is_host():
++				StoryTally.mirror(d)
+ 
+ 
+ ## What hit (or rooted, shocked, pushed...) `peer`'s hero on the host goes
+diff --git a/scripts/net/net_probe.gd b/scripts/net/net_probe.gd
+index 11e9443e..6fee46c2 100644
+--- a/scripts/net/net_probe.gd
++++ b/scripts/net/net_probe.gd
+@@ -167,6 +167,9 @@ func _on_probe(d: Dictionary) -> void:
+ 		"crystals":
+ 			p.inventory.crystals = int(d.n)
+ 			p.inventory.changed.emit()
++		"tally":
++			# This PC's own try at the story tally (a guest's counts nothing: the host's is the party's).
++			StoryTally.add_blood(int(d.get("n", 1)), "probe")
+ 		"revive":
+ 			w.flow.revive(int(d.peer))
+ 		"rift":
+@@ -407,6 +410,9 @@ func report() -> Dictionary:
+ 			r.fx_shown = w.enemies.fx_shown
+ 			r.last_fx = w.enemies.last_fx
+ 			r.personal_made = w.loot.personal_made
++			# [co-op] The story tally as this PC has it (a guest: the host's), and the dev console's line for it.
++			r.tally = StoryTally.to_dict()
++			r.tally_text = StoryTally.text()
+ 		r.heroes = heroes
+ 	if m and m.infinite and m.infinite.run:
+ 		r.inf = infinite_report(m)
+diff --git a/tests/fourth_circle_tests.gd b/tests/fourth_circle_tests.gd
+index 13dbba27..3206d7e9 100644
+--- a/tests/fourth_circle_tests.gd
++++ b/tests/fourth_circle_tests.gd
+@@ -1015,10 +1015,14 @@ func _test_fourth_circle_extras() -> void:
+ # The host here and a copy (Bob) on 4-2: a burning stall hurts Bob, the
+ # interest the host keeps on Bob goes with a blow on him, the Gilt Knight
+ # reads the crystals Bob carries, and Madame Usury's Loan is Bob's alone
+-# when only he signs it.
++# when only he signs it. The story tally (StoryTally) is the host's, and Bob's
++# screen shows the same one (c4-guest-tally 2026-12-23).
+ 
+ func _test_fourth_circle_coop() -> void:
+ 	print("fourth_circle_coop")
++	# What this PC had left in memory before the game: the host's save holds none of it.
++	StoryTally.reset()
++	StoryTally.add_blood(50, "left in memory")
+ 	var main: Main = await r._coop_start([["Bob", 40]])
+ 	var w: CoopWorld = main.get_node("CoopWorld")
+ 	var bob: int = r._coop_peer("Bob")
+@@ -1033,7 +1037,8 @@ func _test_fourth_circle_coop() -> void:
+ 		and await r._net_until("c_bob", func(rep): return int(rep.get("floor", -1)) == f and rep.has("remote"), 40.0), "the party goes down to 4-2 together")
+ 	r._clear_enemies(main)
+ 	var rh: RemoteHero = w.heroes.get(bob)
+-	_check(rh != null and is_instance_valid(rh.hero), "Bob's hero stands on the host's floor")
++	_check(rh != null and is_instance_valid(rh.hero), "Bob's hero stands on the host's floor (Bob = peer %d; seats %s; heroes here %s)" % [bob,
++		Net.seats.map(func(s): return "-" if s.is_empty() else "%s=%d" % [s.name, int(s.peer)]), w.heroes.keys()])
+ 	if rh == null:
+ 		r._net_cleanup()
+ 		await r._close(main)
+@@ -1048,6 +1053,45 @@ func _test_fourth_circle_coop() -> void:
+ 		r._probe(bob, {"c": "heal"})
+ 		await r._net_until("c_bob", func(rep): return float(rep.hp) >= float(rep.mhp) - 0.5, 10.0)
+ 
++	# The story tally: the host's is the party's, and Bob's screen (his dev
++	# console's "tally" line too) shows the same counts and reasons.
++	_check(StoryTally.humanity == 0 and StoryTally.blood == 0 and StoryTally.events().is_empty(), "the party's tally is the host's save's, not what was left in memory (%s)" % StoryTally.text())
++	var same_tally := func(rep: Dictionary) -> bool:
++		var t: Dictionary = rep.get("tally", {})
++		var why: Array = (t.get("log", []) as Array).map(func(e): return String(e.get("reason", "")))
++		return int(t.get("humanity", -1)) == StoryTally.humanity and int(t.get("blood", -1)) == StoryTally.blood \
++			and why == StoryTally.events().map(func(e): return String(e.reason)) and String(rep.get("tally_text", "")) == StoryTally.text()
++	var bob_tally := func() -> String: return String(r._net_report("c_bob").get("tally_text", "?"))
++	StoryTally.add_humanity(3, "test_host_mercy")
++	_check(await r._net_until("c_bob", same_tally, 10.0), "a change on the host reaches Bob (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	# A guest whose game starts later gets the tally so far with his first snapshot.
++	StoryTally.add_blood(2, "test_before_bob")
++	w._tally_v = StoryTally.version  # as if the party had heard it before Bob was there
++	w._tally_told.erase(bob)
++	_check(await r._net_until("c_bob", same_tally, 10.0), "a guest just in gets the tally so far (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	# Bob's own PC adds nothing to it (host-authoritative).
++	r._probe(bob, {"c": "tally", "n": 5})
++	_check(await r._net_until("c_bob", func(rep): return (rep.get("probes", []) as Array).has("tally"), 10.0) and same_tally.call(r._net_report("c_bob")),
++		"Bob's own PC can't add to it: the host's counts (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	# A Beggar Soul Bob strikes down: Blood once, on both screens; one left be: Humanity.
++	var b0 := StoryTally.blood
++	var beg := Enemy.spawn(main.entities, "beggar_soul", main.nav.nearest_walkable(spot + Vector3(3.0, 0, 3.0)), p, main.nav, main.floor_index) as BeggarSoul
++	var beg2 := Enemy.spawn(main.entities, "beggar_soul", main.nav.nearest_walkable(spot + Vector3(-3.0, 0, 3.0)), p, main.nav, main.floor_index) as BeggarSoul
++	await _ticks(3)
++	_check(await r._net_until("c_bob", func(rep): return rep.remote.filter(func(x): return x.id == "beggar_soul").size() >= 2, 10.0), "Bob sees two Beggar Souls")
++	r._probe(bob, {"c": "goto", "x": beg.global_position.x - 1.5, "z": beg.global_position.z})
++	await _tree().create_timer(0.5).timeout
++	r._probe(bob, {"c": "hit", "n": beg.nid, "f": 5000.0})
++	_check(await r._until(func(): return not is_instance_valid(beg) or beg.health.dead, 10.0) and StoryTally.blood == b0 + int(beg2.def.get("kill_blood", 1)) \
++		and StoryTally.events().back().reason == "beggar_killed", "Bob strikes a Beggar Soul down: Blood on the host's tally (%d -> %d)" % [b0, StoryTally.blood])
++	_check(await r._net_until("c_bob", same_tally, 10.0), "and the same on Bob's screen, counted once (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	var h1 := StoryTally.humanity
++	beg2.leave()
++	_check(StoryTally.humanity == h1 + int(beg2.def.get("spare_humanity", 1)), "one left be: Humanity on the host's tally")
++	_check(await r._net_until("c_bob", same_tally, 10.0), "and on Bob's (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	if is_instance_valid(beg):
++		beg.queue_free()
++
+ 	# A burning stall burns Bob.
+ 	await heal_bob.call()
+ 	var stall := FourthHazards.StallFire.new()
+@@ -1121,6 +1165,16 @@ func _test_fourth_circle_coop() -> void:
+ 	await _tree().create_timer(2.0).timeout
+ 	await r._close(main)
+ 	r._net_cleanup()
++	# A guest's own tally comes back when the game is over (StoryTally.mirror / unmirror).
++	StoryTally.reset()
++	StoryTally.add_humanity(2, "own run")
++	StoryTally.mirror({"humanity": 9, "blood": 4, "log": [{"kind": "blood", "n": 4, "reason": "beggar_killed", "humanity": 9, "blood": 4}]})
++	var shown := StoryTally.humanity == 9 and StoryTally.blood == 4 and StoryTally.text().contains("beggar_killed")
++	StoryTally.mirror({"humanity": 10, "blood": 4, "log": []})
++	StoryTally.unmirror()
++	_check(shown and StoryTally.humanity == 2 and StoryTally.blood == 0 and StoryTally.events().size() == 1 and StoryTally.events()[0].reason == "own run",
++		"a guest shows the host's tally in the game, and has its own back after (%s)" % StoryTally.text())
++	StoryTally.reset()
+ 
+ 
+ # --- Their own voices (c4-voices 2026-12-21: circle4/audio_req, audio_out) ---
