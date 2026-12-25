@@ -79,7 +79,9 @@ does. **a1x** stays within round 2's speed but jumps sideways (103 deg).
 - Per-frame tables (hand-to-handle gap, hand slide, sword drift tip/guard, drift change and its angle to the
   swing, tip speed new (round 2), blade vs source, fingers, R wrist new and round 2, blade-to-legs, verts inside):
   tables/ab_table_a1h75.txt and tables/ab_table_a1x.txt (+ .csv).
-- Godot, in game: two ogodot holds, 1280x720, one clip frame per image. Versions: ROUND 2 / a1h75 / a1x.
+- Godot, in game: two ogodot holds, 1280x720, one clip frame per image. **Renderer: OpenGL** (Godot 4.7.2, the
+  project's gl_compatibility method, OpenGL 3.3 Core on the AMD RX 9070 XT). They were not taken on DX12 Forward+, which
+  is what AMSA plays on; the round-3 takes from here on use --rendering-method forward_plus --rendering-driver d3d12. Versions: ROUND 2 / a1h75 / a1x.
   - z8 game camera, three rows, f8-23, hops boxed: takes/ab_kneel_z8_strip_f8-23.jpg
   - close-up sheets, f12-18, hops boxed: takes/sheets/ab_closeup_turn{+0,+50,-50,+90,-90,+135,-135,+180}_f12-18.jpg
     - the camera follows her right hand; her turn off facing the game camera, pitch -38, ortho 1.6 m;
