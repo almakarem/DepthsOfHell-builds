@@ -31,6 +31,7 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 15 | ccab5b36 | wk-pit-fwdplus | cbc9e8fa (vertex_color_is_srgb on the WK waves, gap marks, Twilight halves, Eclipse wisps; lint rules; wk_fight_take --still --fx) | none |
 | 16 | 7568e3cd | warden-fx | 747c9c0b (vertex colours as sRGB on both renderers, _vc_mat) | none |
 | 17 | 93d862f2 | warden-fight | e8ea0f1c (tests on the merged build: Shackles after a knock-down, the hum as a loop, the hit check on slow frames) | none |
+| 20 | 1c1f62c2 | warden-fight | 5447e50e (a wind-up clip at its hit before the blow waits there, never played on into his walk) | none |
 | 19 | 7f86a49f | wk-pit-fwdplus | 741e099a (wk_pit_d3d_lint lets through pit_glow's noise_tex and warden_fx's drop_more: data, not colours; tests/wk_pit_tests.gd only) | none |
 | 18 | 63c7f1d3 | warden-fx | 60d7bddb (warden_fx_tests.gd:427 typed: the parse error that stopped run_tests compiling) | none |
 
@@ -227,6 +228,7 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
 - 2026-12-25: merge 12 (wk-pit-fwdplus 30455c9f, the shaft fix), no conflicts.
 - 2026-12-25: merge 13 (wk-pit-fwdplus f818668b, softer shafts and the Oath disc alpha), no conflicts. Merged before the take import.
+- 2026-12-25: merge 20 (warden-fight 5447e50e), no conflicts. After wf29, before the D3D12 takes.
 - 2026-12-25: merge 19 (wk-pit-fwdplus 741e099a), no conflicts. Before wf29.
 - 2026-12-25: merge 18 (warden-fx 60d7bddb), no conflicts. Before wf29.
 - 2026-12-25: merge 17 (warden-fight e8ea0f1c), no conflicts. Found by wf25 on take, test-side only:
