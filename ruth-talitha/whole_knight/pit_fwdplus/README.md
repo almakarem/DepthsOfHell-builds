@@ -176,21 +176,25 @@ The audit commit changes only colours, fog flags and a test, so it can't move so
 - `audit/`: D3D12 Cinematic and OpenGL, before the audit and the fx_gain patch (round 8) | after.
 - `wk_unlit_fxgain.patch`: the post-merge follow-up.
 
-## Update: the Pit light shafts (30455c9f, not yet verified on screen)
+## Update: the Pit light shafts (30455c9f, verified)
 
 The coordinator caught wide cream shafts in `d3d_cin__17_pair_fighting_a120`. They come from our `shaders/pit_shaft.gdshader`, not from fx_gain or next-build's column light.
 
-Empty-Pit stills, hero on the light half (`shaft/`, quadrants top-left to bottom-right: D3D12 Cinematic as filmed, the same with the fog flag taken back off, D3D12 Standard, OpenGL):
+The cause is the same as the cream discs: the added light goes through exposure 2.5. The fog was only dimming the shafts a little in the before. 30455c9f gives Forward+ its own path, scaling the shaft by `fp_shaft = 0.3`. OpenGL keeps its own path.
 
-| setup | shaft vs floor |
-|---|---|
-| D3D12 Cinematic, as filmed | 1.39x |
-| same, fog flag taken back off | 1.32x |
-| D3D12 Standard | 1.42x |
-| OpenGL | 1.15x (faint) |
+Empty-Pit stills, hero on the light half, shaft vs floor (`shaft/`):
 
-The cause is the same as the cream discs: the added light goes through exposure 2.5. Fog was only dimming the shafts a little in the before.
+| setup | before the fix | after 30455c9f |
+|---|---|---|
+| D3D12 Cinematic | 1.39x (1.32x with fog left on) | **1.22x** |
+| D3D12 Standard | 1.42x | **1.22x** |
+| OpenGL | 1.15x | 1.13x (same code path; flame flicker) |
 
-30455c9f gives Forward+ its own path, scaling the shaft by `fp_shaft = 0.3`; OpenGL is unchanged. **The verify stills and the D3D12 Cinematic/Standard re-shoots of marks 17 and 19 are still to do (stopped for a PC restart). The pairs in this pack are from before that fix.**
+Frame 17, re-shot after the fix. Value of the shafts at the same spots (right / left), with the floor between them:
 
-The rings round the hero in 17 are next-build's `telegraph.gdshader`. It's identical in both trees and isn't in our diff.
+| setup | BEFORE | AFTER |
+|---|---|---|
+| D3D12 Cinematic | 0.69 / 0.36, floor 0.28 | **0.63 / 0.32**, floor 0.30 |
+| D3D12 Standard | 0.81 / 0.66, floor 0.36 | **0.72 / 0.48**, floor 0.35 |
+
+The shafts are now dimmer than in the before. The D3D12 Cinematic and Standard pairs in `pairs/` and `crops/` are the re-shoots. The rings in 17 are next-build's `telegraph.gdshader`, identical in both trees and not in our diff. They're absent at this moment in the after take, which isn't frame-locked to the before.
