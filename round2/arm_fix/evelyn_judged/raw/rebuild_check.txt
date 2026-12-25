@@ -1,0 +1,67 @@
+# run.sh rebuild check: tools/character_fit/armfix_evelyn_judged/run.sh's steps in a scratch dir (scr/rebuild_chk.sh 1 and 2, two CPU turns),
+# with the solver reading ec8a6c43's mesh (EJ_RIG, as run.sh sets it), compared with the committed glbs.
+
+## the lunge-only test: the current ej_arm.py on the unchanged lunge spec, solved on ec8a6c43's mesh and on the mesh with the cover
+# (the solver reads her forearm skin profile from her mesh: solved on the covered mesh, forearm_tw drifts; pinned, it is identical)
+srcrig rc 0 13:03:34
+coverrig rc 0 13:06:07
+== lunge solved with the srcrig mesh vs the committed lunge
+evelyn_judged_lunge        identical
+== lunge solved with the coverrig mesh vs the committed lunge
+evelyn_judged_lunge        changed: forearm_tw.r.rotation 0.056
+
+## part 1 (ej_arm.py on spec.json)
+start 1 13:31:16
+rc main 0 13:43:50
+rebuild_chk 1 done 13:43:50
+
+## part 2 (round 5's twohand, the f90-132 splice, the vambrace cover); md5: rebuilt, then the committed glb at the time (6052db54, the glb filmed and gated)
+start 2 14:44:22
+rc r5 0 14:52:19
+spliced evelyn_judged_twohand f90-132 from r5.glb (ease 4) -> tmp/rebuild/rebuilt.glb
+5bb2916d1e3ac58491283fa7dcfeff2b *tmp/rebuild/rebuilt.glb
+6052db544c55e16fcc3a394adb1e66ea *wt/assets/characters/guardians/evelyn_judged/evelyn_judged_clips.glb
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+rc cover 0 14:52:26
+c8c2239437bb35bd9b04e1b7cde28756 *tmp/rebuild/tripo_rebuilt.glb
+c8c2239437bb35bd9b04e1b7cde28756 *wt/assets/characters/guardians/evelyn_judged/evelyn_judged_tripo.glb
+c8c2239437bb35bd9b04e1b7cde28756 *tmp/cap/tripo_cover.glb
+rebuild_chk 2 done 14:52:26
+
+## the rebuilt clips glb (out/r11b.glb = tmp/rebuild/rebuilt.glb, now committed) against the glb filmed and gated (out/r11.glb, md5 6052db54):
+# every channel's key times, values and interpolation bit for bit (scr/bitcmp.py)
+A out/r11.glb
+B out/r11b.glb
+nodes equal True | skins equal True | meshes equal True | clip names and order equal True
+evelyn_judged_block        channels 231 / 231, differing bit for bit: 0
+evelyn_judged_bound        channels 231 / 231, differing bit for bit: 0
+evelyn_judged_brace        channels 231 / 231, differing bit for bit: 0
+evelyn_judged_crownbash    channels 231 / 231, differing bit for bit: 0
+evelyn_judged_death        channels 231 / 231, differing bit for bit: 0
+evelyn_judged_hit          channels 231 / 231, differing bit for bit: 0
+evelyn_judged_idle         channels 231 / 231, differing bit for bit: 0
+evelyn_judged_listen       channels 231 / 231, differing bit for bit: 0
+evelyn_judged_lunge        channels 231 / 231, differing bit for bit: 0
+evelyn_judged_roar         channels 231 / 231, differing bit for bit: 0
+evelyn_judged_run          channels 231 / 231, differing bit for bit: 0
+evelyn_judged_rush         channels 231 / 231, differing bit for bit: 0
+evelyn_judged_scales       channels 231 / 231, differing bit for bit: 0
+evelyn_judged_sealslam     channels 231 / 231, differing bit for bit: 0
+evelyn_judged_twohand      channels 231 / 231, differing bit for bit: 0
+evelyn_judged_verdict      channels 231 / 231, differing bit for bit: 0
+evelyn_judged_walk         channels 231 / 231, differing bit for bit: 0
+ALL CHANNELS: 3927 compared, 0 differ
+bookkeeping A: samplers no channel uses 0, accessors nothing uses 106
+bookkeeping B: samplers no channel uses 99, accessors nothing uses 98
+# The two files differ only in that bookkeeping: the glb filmed had been through a post-step that dropped the unused samplers but left
+# their data; run.sh's output keeps them. Godot (and every gate tool) reads channels only, so both play the same frames.
+# The committed glb is run.sh's output: md5 5bb2916d1e3ac58491283fa7dcfeff2b
+
+## §24 re-run on the committed clips glb (5bb2916d), Godot 4.7.2 headless (scr/job_final_godot.sh probe r11b, 19:15)
+import-log lines 'p_blend_shapes.size() != blend_shapes.size()': 0
+probe: 660 PROBE lines; RESTS_DIFFER 0 []
+probe lines identical to the probe of 6052db54 (jobs/probe_r11.log, 10:02): yes
+surfcheck: ok	evelyn_judged/wt	assets/characters/guardians/evelyn_judged/evelyn_judged_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+surfcheck: SURFCHECK evelyn_judged/wt fails=0 files=138

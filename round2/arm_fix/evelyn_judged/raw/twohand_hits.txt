@@ -1,0 +1,10 @@
+# twohand hits f55 and f106, verdict f66, bound f45: frames hit-3..hit+2, from run.sh's own solve of the committed clips glb
+# (5bb2916d): verdict, bound and twohand f55 from ej_arm.py on spec.json; twohand f106 from round 5's twohand (spec_twohand_r5.json),
+# spliced in on f90-132. Fingers / thumb closed % = the finger-key schedule (100 = the source's own fist); finger depth = regrip_clear.py
+# on the committed glb.
+clip     hit   | frame: fingers closed % / thumb closed % | grip angle (deg/f) | crotch | finger depth mm
+verdict  f66   | f63 100/100 |  +54 (22) | seated | 20.5  ;  f64 100/100 |  +81 (27) | seated | 17.8  ;  f65 100/100 | +109 (29) | seated | 20.1  ;  f66 100/100 | +136 (27) | seated | 20.1  ;  f67 100/100 | +158 (22) | seated | 19.6  ;  f68 100/100 | +173 (15) | seated | 12.8  => FAIL
+twohand  f55   | f52  96/100 | +180 (0) | seated | 7.0  ;  f53  96/100 | +180 (0) | seated | 7.0  ;  f54  96/100 | +180 (0) | seated | 7.0  ;  f55  96/100 | +180 (0) | seated | 7.0  ;  f56  96/100 | +180 (0) | seated | 7.0  ;  f57  96/100 | +180 (0) | seated | 7.0  => CLOSED, not turning
+bound    f45   | f42 100/100 | +180 (0) | seated | 11.0  ;  f43 100/100 | +180 (0) | seated | 11.0  ;  f44 100/100 | +180 (0) | seated | 11.0  ;  f45 100/100 | +180 (0) | seated | 11.0  ;  f46 100/100 | +180 (0) | seated | 11.0  ;  f47 100/100 | +180 (0) | seated | 11.0  => CLOSED, not turning
+# twohand f106 (round 5's part):
+twohand  f106  | f103 100/100 | +118 (28) | seated | 21.2  ;  f104 100/100 | +144 (25) | seated | 20.6  ;  f105 100/100 | +163 (19) | seated | 21.3  ;  f106 100/100 | +174 (11) | seated | 12.0  ;  f107 100/100 | +178 (5) | seated | 11.1  ;  f108 100/100 | +180 (1) | seated | 10.6  => FAIL

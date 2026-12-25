@@ -1,0 +1,21 @@
+# this version against a168a394 (round 5, r8): only twohand may differ
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+evelyn_judged_block        identical
+evelyn_judged_bound        identical
+evelyn_judged_brace        identical
+evelyn_judged_crownbash    identical
+evelyn_judged_death        identical
+evelyn_judged_hit          identical
+evelyn_judged_idle         identical
+evelyn_judged_listen       identical
+evelyn_judged_lunge        identical
+evelyn_judged_roar         identical
+evelyn_judged_run          identical
+evelyn_judged_rush         identical
+evelyn_judged_scales       identical
+evelyn_judged_sealslam     identical
+evelyn_judged_twohand      changed: deltoid.r.rotation 0.0799, elbow_h.r.rotation 0.123, forearm_tw.r.rotation 0.064, hand.r.rotation 0.236, handslot.r.rotation 0.199, handslot.r.translation 0.217, index_1.r.rotation TIMES, index_2.r.rotation TIMES, index_3.r.rotation TIMES, lowerarm.r.rotation 0.241, middle_1.r.rotation TIMES, middle_2.r.rotation TIMES, middle_3.r.rotation TIMES, pinky_1.r.rotation TIMES, pinky_2.r.rotation TIMES, pinky_3.r.rotation TIMES, pit.r.rotation 0.0747, pit.r.translation 0.000578, ring_1.r.rotation TIMES, ring_2.r.rotation TIMES, ring_3.r.rotation TIMES, thumb_1.r.rotation TIMES, thumb_2.r.rotation TIMES, thumb_3.r.rotation TIMES, upperarm.r.rotation 0.16, upperarm_tw.r.rotation 0.101, wrist.r.rotation 0.113
+evelyn_judged_verdict      identical
+evelyn_judged_walk         identical

@@ -1,0 +1,114 @@
+# twohand grip turns, this version against a168a394 (TR_REF): turnrep, crotch contact, palm/finger/thumb depth, wrist
+twohand f0-30: sword off the source (deg / tip cm) | sword world turn per frame new (source) | hand vs forearm per frame | strike window
+  f  0  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   0.0 (  0.0) | hand   0.0 | 
+  f  1  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   1.4 (  1.4) | hand   6.9 | 
+  f  2  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.5 (  2.5) | hand   5.4 | 
+  f  3  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.0 (  4.0) | hand   7.7 | 
+  f  4  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   5.5 (  5.5) | hand   7.8 | 
+  f  5  off   0.0 deg   0.8 cm | vs ref   0.0 deg   0.7 cm | turn   7.0 (  7.0) | hand   7.6 | 
+  f  6  off   0.0 deg   0.9 cm | vs ref   0.0 deg   0.8 cm | turn   8.1 (  8.1) | hand   5.9 | 
+  f  7  off   0.0 deg   0.8 cm | vs ref   0.0 deg   0.8 cm | turn   8.6 (  8.6) | hand   4.4 | 
+  f  8  off   0.3 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   8.6 (  8.3) | hand   8.2 | 
+  f  9  off   1.0 deg   0.0 cm | vs ref   0.4 deg   0.0 cm | turn   8.3 (  7.7) | hand   8.1 | STRIKE
+  f 10  off   1.2 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   7.1 (  6.9) | hand   4.2 | STRIKE
+  f 11  off   1.2 deg   0.0 cm | vs ref   0.6 deg   0.0 cm | turn   6.2 (  6.2) | hand   2.5 | STRIKE
+  f 12  off   1.2 deg   0.0 cm | vs ref   1.3 deg   0.0 cm | turn   5.7 (  5.7) | hand   1.5 | STRIKE
+  f 13  off   1.4 deg   0.0 cm | vs ref   1.9 deg   0.0 cm | turn   5.7 (  5.5) | hand   1.2 | STRIKE
+  f 14  off   2.3 deg   0.0 cm | vs ref   1.9 deg   0.0 cm | turn   6.9 (  6.0) | hand  10.2 | STRIKE
+  f 15  off   2.8 deg   0.0 cm | vs ref   2.4 deg   0.0 cm | turn   7.9 (  7.4) | hand   2.3 | STRIKE
+  f 16  off   3.8 deg   0.0 cm | vs ref   2.5 deg   0.0 cm | turn  10.1 (  9.0) | hand   8.6 | STRIKE
+  f 17  off   4.4 deg   0.0 cm | vs ref   3.0 deg   0.0 cm | turn  11.2 ( 10.7) | hand   2.8 | STRIKE
+  f 18  off   5.9 deg   0.0 cm | vs ref   2.5 deg   0.0 cm | turn  13.5 ( 12.2) | hand  11.7 | STRIKE
+  f 19  off   7.5 deg   0.0 cm | vs ref   1.6 deg   0.0 cm | turn  14.9 ( 13.5) | hand  11.9 | STRIKE
+  f 20  off   8.8 deg   0.0 cm | vs ref   0.7 deg   0.0 cm | turn  15.4 ( 14.3) | hand  12.3 | STRIKE
+  f 21  off   9.7 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  15.1 ( 14.4) | hand  11.8 | STRIKE
+  f 22  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  14.0 ( 13.8) | hand  10.3 | 
+  f 23  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  12.6 ( 12.5) | hand   6.3 | 
+  f 24  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  10.8 ( 10.8) | hand   3.9 | 
+  f 25  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   8.8 (  8.8) | hand   1.4 | 
+  f 26  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   6.7 (  6.7) | hand   0.6 | 
+  f 27  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.4 (  4.4) | hand   0.4 | 
+  f 28  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.0 (  3.0) | hand   1.0 | 
+  f 29  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.3 (  2.3) | hand   1.2 | 
+  f 30  off  10.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   1.7 (  1.7) | hand   1.8 | 
+  peaks: off 10.0 deg / 0.9 cm (in strike windows 9.7 deg) | sword turn 15.4/frame | hand vs forearm 12.3/frame (in windows 12.3, outside 10.3)
+  peaks vs ref: off 3.0 deg / 0.8 cm (in strike windows 3.0 deg)
+twohand f60-90: sword off the source (deg / tip cm) | sword world turn per frame new (source) | hand vs forearm per frame | strike window
+  f 60  off  10.0 deg  11.7 cm | vs ref   0.0 deg   0.0 cm | turn   2.0 (  2.0) | hand   3.7 | STRIKE
+  f 61  off  10.0 deg  11.7 cm | vs ref   0.0 deg   0.0 cm | turn   2.5 (  2.5) | hand   3.1 | STRIKE
+  f 62  off  10.0 deg  11.7 cm | vs ref   0.0 deg   0.0 cm | turn   3.0 (  3.0) | hand   1.5 | 
+  f 63  off  10.0 deg  11.7 cm | vs ref   0.0 deg   0.0 cm | turn   3.5 (  3.5) | hand   1.3 | 
+  f 64  off  10.0 deg  11.7 cm | vs ref   0.0 deg   0.0 cm | turn   3.9 (  3.9) | hand   5.3 | 
+  f 65  off  10.0 deg  11.3 cm | vs ref   0.0 deg   0.0 cm | turn   4.3 (  4.3) | hand   6.1 | 
+  f 66  off  10.0 deg  11.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.6 (  4.6) | hand   2.2 | 
+  f 67  off  10.0 deg  10.7 cm | vs ref   0.0 deg   0.0 cm | turn   4.9 (  4.9) | hand   1.9 | 
+  f 68  off  10.0 deg  10.4 cm | vs ref   0.0 deg   0.0 cm | turn   5.0 (  5.0) | hand   2.5 | STRIKE
+  f 69  off   9.7 deg  10.3 cm | vs ref   0.3 deg   0.0 cm | turn   4.9 (  5.0) | hand   8.4 | STRIKE
+  f 70  off   8.8 deg  10.1 cm | vs ref   1.1 deg   0.0 cm | turn   4.9 (  5.2) | hand   8.5 | STRIKE
+  f 71  off   7.5 deg  10.0 cm | vs ref   2.0 deg   0.0 cm | turn   4.9 (  5.4) | hand   7.9 | STRIKE
+  f 72  off   5.9 deg  10.0 cm | vs ref   2.4 deg   0.0 cm | turn   4.5 (  5.1) | hand   8.6 | STRIKE
+  f 73  off   4.1 deg  10.0 cm | vs ref   2.1 deg   1.3 cm | turn   3.9 (  4.6) | hand  10.7 | STRIKE
+  f 74  off   2.5 deg  10.0 cm | vs ref   1.3 deg   2.5 cm | turn   3.4 (  4.1) | hand  14.6 | STRIKE
+  f 75  off   1.2 deg  10.0 cm | vs ref   0.5 deg   3.8 cm | turn  12.1 ( 12.3) | hand  10.9 | STRIKE
+  f 76  off   0.3 deg  10.0 cm | vs ref   0.2 deg   5.0 cm | turn  16.8 ( 16.9) | hand  12.2 | STRIKE
+  f 77  off   0.0 deg  10.0 cm | vs ref   0.0 deg   6.3 cm | turn  19.5 ( 19.6) | hand  12.6 | STRIKE
+  f 78  off   0.0 deg  10.0 cm | vs ref   0.0 deg   7.5 cm | turn  20.2 ( 20.2) | hand  19.0 | STRIKE
+  f 79  off   0.0 deg   8.7 cm | vs ref   0.0 deg   7.5 cm | turn  19.6 ( 19.6) | hand  14.3 | STRIKE
+  f 80  off   0.0 deg   7.5 cm | vs ref   0.0 deg   7.5 cm | turn  18.7 ( 18.7) | hand  11.8 | STRIKE
+  f 81  off   0.0 deg   6.3 cm | vs ref   0.0 deg   6.3 cm | turn  17.3 ( 17.3) | hand  13.2 | STRIKE
+  f 82  off   0.0 deg   5.0 cm | vs ref   0.0 deg   5.0 cm | turn  13.4 ( 13.4) | hand  13.4 | STRIKE
+  f 83  off   0.0 deg   3.8 cm | vs ref   0.0 deg   3.8 cm | turn   0.6 (  0.5) | hand   5.4 | STRIKE
+  f 84  off   0.0 deg   2.5 cm | vs ref   0.0 deg   2.5 cm | turn   1.2 (  1.2) | hand   6.1 | STRIKE
+  f 85  off   0.0 deg   1.3 cm | vs ref   0.0 deg   1.2 cm | turn   1.1 (  1.1) | hand   4.7 | STRIKE
+  f 86  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   5.0 (  5.0) | hand   2.0 | STRIKE
+  f 87  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  23.5 ( 23.5) | hand   7.5 | STRIKE
+  f 88  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  25.2 ( 25.2) | hand   7.8 | STRIKE
+  f 89  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  25.9 ( 25.9) | hand  10.1 | STRIKE
+  f 90  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  25.1 ( 25.1) | hand  11.8 | STRIKE
+  peaks: off 10.0 deg / 11.7 cm (in strike windows 10.0 deg) | sword turn 25.9/frame | hand vs forearm 19.0/frame (in windows 19.0, outside 6.1)
+  peaks vs ref: off 2.4 deg / 7.5 cm (in strike windows 2.4 deg)
+twohand f98-132: sword off the source (deg / tip cm) | sword world turn per frame new (source) | hand vs forearm per frame | strike window
+  f 98  off  22.5 deg  40.3 cm | vs ref   0.0 deg   0.0 cm | turn   5.6 ( 12.3) | hand  12.6 | STRIKE
+  f 99  off  30.0 deg  53.5 cm | vs ref   0.0 deg   0.0 cm | turn   3.2 ( 10.3) | hand  15.2 | STRIKE
+  f100  off  30.0 deg  53.5 cm | vs ref   0.0 deg   0.0 cm | turn  13.0 ( 13.0) | hand  14.0 | STRIKE
+  f101  off  30.0 deg  53.5 cm | vs ref   0.0 deg   0.0 cm | turn  12.7 ( 12.7) | hand  15.8 | STRIKE
+  f102  off  30.0 deg  53.5 cm | vs ref   0.0 deg   0.0 cm | turn   9.7 (  9.7) | hand  18.4 | STRIKE
+  f103  off  30.0 deg  53.5 cm | vs ref   0.0 deg   0.0 cm | turn  11.9 ( 15.0) | hand  22.6 | STRIKE
+  f104  off  20.0 deg  35.9 cm | vs ref   0.0 deg   0.0 cm | turn  39.2 ( 32.6) | hand  18.3 | STRIKE
+  f105  off  10.0 deg  18.0 cm | vs ref   0.0 deg   0.0 cm | turn  35.8 ( 26.7) | hand  18.5 | STRIKE
+  f106  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  19.3 (  9.8) | hand  16.3 | STRIKE
+  f107  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.6 (  4.6) | hand   2.7 | STRIKE
+  f108  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.4 (  3.4) | hand   4.9 | STRIKE
+  f109  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.7 (  2.7) | hand   1.2 | STRIKE
+  f110  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.5 (  2.5) | hand   1.1 | STRIKE
+  f111  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.7 (  2.7) | hand   1.8 | STRIKE
+  f112  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.1 (  3.1) | hand   2.9 | STRIKE
+  f113  off   2.5 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   2.2 (  3.7) | hand   2.1 | STRIKE
+  f114  off   4.9 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.1 (  4.6) | hand   2.4 | STRIKE
+  f115  off   7.3 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.0 (  5.4) | hand   9.6 | STRIKE
+  f116  off   9.5 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.9 (  6.3) | hand  10.2 | STRIKE
+  f117  off   9.3 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  11.8 ( 11.7) | hand  12.3 | STRIKE
+  f118  off   9.1 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  16.8 ( 16.7) | hand   9.5 | STRIKE
+  f119  off   9.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  20.4 ( 20.4) | hand   7.0 | STRIKE
+  f120  off   7.2 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  22.5 ( 22.9) | hand  15.4 | STRIKE
+  f121  off   5.4 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  22.4 ( 23.3) | hand  21.4 | STRIKE
+  f122  off   3.5 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  20.5 ( 21.3) | hand  17.7 | 
+  f123  off   1.7 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  16.8 ( 17.2) | hand   9.8 | 
+  f124  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn  11.4 ( 11.5) | hand   9.3 | 
+  f125  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   6.1 (  6.1) | hand   9.6 | 
+  f126  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.6 (  3.6) | hand   9.6 | 
+  f127  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.5 (  3.5) | hand   9.0 | 
+  f128  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.4 (  4.4) | hand   8.0 | 
+  f129  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.9 (  4.9) | hand   6.4 | 
+  f130  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   4.6 (  4.6) | hand   4.9 | 
+  f131  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   3.6 (  3.6) | hand   3.8 | 
+  f132  off   0.0 deg   0.0 cm | vs ref   0.0 deg   0.0 cm | turn   1.8 (  1.8) | hand   8.1 | 
+  peaks: off 30.0 deg / 53.5 cm (in strike windows 30.0 deg) | sword turn 39.2/frame | hand vs forearm 22.6/frame (in windows 22.6, outside 17.7)
+  peaks vs ref: off 0.0 deg / 0.0 cm (in strike windows 0.0 deg)
+twohand crotch gap cm / sword coord at K cm: f0 0.0/+12 f1 0.0/+12 f2 0.0/+12 f3 0.0/+12 f4 0.0/+12 f5 0.0/+4 f6 0.0/-3 f7 0.0/-10 f8 0.0/-10 f9 0.0/-10 f10 0.0/-10 f11 0.0/-10 f12 0.0/-10 f13 0.0/-10 f14 0.0/-10 f15 0.0/-10 f16 0.0/-10 f17 0.0/-10 f18 0.0/-10 f19 0.0/-10 f20 0.0/-10 f21 0.0/-10 f22 0.0/-10 f23 0.0/-7 f24 0.0/-5 f25 0.4/-5 f26 0.4/-5 f27 0.4/-5 f28 0.4/-5 f29 0.4/-5 f30 0.4/-5
+twohand crotch gap cm / sword coord at K cm: f60 0.4/-5 f61 0.4/-5 f62 0.4/-5 f63 0.0/-5 f64 0.0/-7 f65 0.0/-10 f66 0.0/-10 f67 0.0/-10 f68 0.0/-10 f69 0.0/-10 f70 0.0/-10 f71 0.0/-10 f72 0.0/-10 f73 0.0/-10 f74 0.0/-10 f75 0.0/-10 f76 0.0/-10 f77 0.0/-10 f78 0.0/-10 f79 0.0/-6 f80 0.0/-3 f81 0.0/+1 f82 0.0/+4 f83 0.0/+8 f84 0.0/+12 f85 1.2/+12 f86 0.0/+12 f87 0.0/+12 f88 0.0/+12 f89 0.0/+12 f90 0.0/+12
+twohand    max depth into the sword: palm 20.9 mm (f128) | fingers 23.3 mm (f114) | thumb 1.6 mm (f102) | wrist 0.0 mm (f-1)
+/out/r11.glb twohand f0 +20/+10/-10 f1 +12/+6/-11 f2 +7/+0/-12 f3 +2/-7/-12 f4 -2/-14/-10 f5 -2/-10/-3 f6 -4/-5/-1 f7 -8/-7/-0 f8 -1/-8/+4 f9 +4/-9/+10 f10 +1/-10/+11 f11 -1/-11/+9 f12 -2/-11/+8 f13 -0/-12/+8 f14 +11/-10/+13 f15 +15/-11/+14 f16 +24/-12/+18 f17 +28/-13/+18 f18 +40/-15/+21 f19 +50/-21/+23 f20 +61/-26/+22 f21 +70/-29/+18 f22 +75/-24/+22 f23 +78/-28/+18 f24 +75/-30/+18 f25 +76/-31/+16 f26 +76/-31/+16 f27 +76/-31/+16 f28 +75/-31/+16 f29 +74/-31/+15 f30 +74/-32/+14
+/out/r11.glb twohand f60 +53/-26/+10 f61 +52/-28/+9 f62 +51/-29/+9 f63 +50/-30/+9 f64 +50/-25/+8 f65 +50/-28/+3 f66 +49/-28/+5 f67 +48/-29/+6 f68 +45/-29/+8 f69 +33/-29/+12 f70 +18/-28/+15 f71 +4/-27/+17 f72 -11/-25/+18 f73 -28/-25/+19 f74 -48/-24/+20 f75 -57/-15/+21 f76 -59/-3/+18 f77 -55/+8/+13 f78 -37/+18/+16 f79 -18/+21/+19 f80 +1/+20/+19 f81 +18/+17/+14 f82 +32/+14/+7 f83 +32/+15/+2 f84 +31/+14/-4 f85 +31/+9/-5 f86 +32/+8/-4 f87 +40/+8/-2 f88 +48/+6/-2 f89 +56/+6/-4 f90 +64/+7/-6
+/out/r11.glb twohand f98 +60/+28/+9 f99 +48/+32/+8 f100 +33/+34/-2 f101 +13/+29/-8 f102 -9/+28/-0 f103 -28/+34/+14 f104 -49/+33/+8 f105 -62/+30/+14 f106 -71/+31/+23 f107 -71/+32/+23 f108 -75/+32/+23 f109 -75/+32/+22 f110 -75/+31/+21 f111 -75/+30/+20 f112 -73/+28/+18 f113 -72/+28/+17 f114 -71/+26/+16 f115 -69/+18/+12 f116 -68/+8/+8 f117 -67/-2/+1 f118 -67/-8/-5 f119 -65/-5/-11 f120 -62/+9/-16 f121 -52/+28/-16 f122 -38/+39/-4 f123 -29/+37/+5 f124 -23/+29/+8 f125 -18/+20/+9 f126 -14/+11/+5 f127 -9/+5/-0 f128 -4/+2/-6 f129 +1/+1/-12 f130 +6/+4/-14 f131 +10/+7/-15 f132 +20/+10/-10
+twohand  | least L-R hand gap 39.0 cm (f0) | left hand clear of the hilt by >= 44.1 cm

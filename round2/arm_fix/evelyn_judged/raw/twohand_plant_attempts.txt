@@ -1,0 +1,142 @@
+# twohand second plant (f86-132): the arm-only tries that keep the sword on option A's arc, and the kept a168a394 (r9fb = this version).
+# Per try: every failing frame at f86-132 (ev.py rows + wr.py wrist; limits total 85, wrist flex 40, dev 25, joint 30, hand turn 15 / 30 in strike
+# windows / 45 never, abs(az) > 90 at flex > 60, az jump > 30), then the sword against option A (r9k) and a168a394 (r8): tip / handle-centre cm, blade-line deg.
+# The "N failing frames" count is over the whole clip and includes the accepted strict-CAP hold f26-46 (21 frames); only f86-132 rows are listed.
+
+== r9m1c1
+r9m1c1 twohand: 27 failing frames
+  f117: az -115@fl97, az jump 31
+  f118: az -148@fl88, az jump 33
+  f119: az +173@fl73, az jump 39
+  f120: az jump 64
+  f121: az jump 34
+  f122: az jump 33
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 10.6 cm (f115) | blade line 6.2 deg (f116)
+PEAK vs r8: tip 53.5 cm (f100, <= 48.1 px at z8) | grip centre 20.6 cm (f111) | blade line 30.0 deg (f100)
+
+== r9p300
+r9p300 twohand: 26 failing frames
+  f110: snap 42.1>30, az -137@fl91, az jump 55
+  f111: wdev +26, snap 40.8>30, az -178@fl92, az jump 41
+  f112: snap 40.9>30, az +145@fl92, cap +154@fl92, az jump 37
+  f113: snap 36.7>30, az +104@fl92, az jump 41
+  f114: az jump 31
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 22.4 cm (f111) | blade line 13.0 deg (f113)
+PEAK vs r8: tip 53.5 cm (f100, <= 48.1 px at z8) | grip centre 20.6 cm (f111) | blade line 30.0 deg (f100)
+
+== r9q300
+r9q300 twohand: 26 failing frames
+  f93: total +89
+  f94: total +86
+  f103: wdev -44, snap 49.1>30, az jump 47
+  f104: snap 49.6>30, az jump 52
+  f105: snap 46.7>30
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 22.4 cm (f111) | blade line 13.0 deg (f113)
+PEAK vs r8: tip 53.5 cm (f103, <= 48.1 px at z8) | grip centre 20.6 cm (f107) | blade line 27.6 deg (f99)
+
+== r9q0
+r9q0 twohand: 50 failing frames
+  f104: wflex +43
+  f105: total +97, wflex +57
+  f106: total +120, wflex +51, hum -100
+  f107: total +143, wflex +42, hum -127
+  f108: total +167, wdev +26, hum -159
+  f109: total +191, hum +167
+  f110: total +216, hum +132
+  f111: total +238, hum +101
+  f112: total +258
+  f113: total +273
+  f114: total +281
+  f115: total +284
+  f116: total +283
+  f117: total +291
+  f118: total +296
+  f119: total +293
+  f120: total +302
+  f121: total +313
+  f122: total +323
+  f123: total +331
+  f124: total +340
+  f125: total +347
+  f126: total +353
+  f127: total +359
+  f128: total +364
+  f129: total +368
+  f130: total +371
+  f131: total +373
+  f132: total +380
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 38.5 cm (f111) | blade line 22.5 deg (f113)
+PEAK vs r8: tip 53.5 cm (f102, <= 48.1 px at z8) | grip centre 20.6 cm (f107) | blade line 26.0 deg (f100)
+
+== r9q0b
+r9q0b twohand: 50 failing frames
+  f104: az jump 43
+  f105: wflex +56
+  f106: total +101, wflex +49
+  f107: total +120, hum -95
+  f108: total +143, hum -123
+  f109: total +167, hum -156
+  f110: total +192, hum +168
+  f111: total +216, hum +133
+  f112: total +238, hum +102
+  f113: total +256
+  f114: total +271
+  f115: total +282
+  f116: total +283
+  f117: total +292
+  f118: total +290
+  f119: total +292
+  f120: total +302
+  f121: total +313
+  f122: total +323
+  f123: total +331
+  f124: total +340
+  f125: total +347
+  f126: total +353
+  f127: total +359
+  f128: total +364
+  f129: total +368
+  f130: total +371
+  f131: total +373
+  f132: total +380
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 38.5 cm (f111) | blade line 22.5 deg (f112)
+PEAK vs r8: tip 53.5 cm (f103, <= 48.1 px at z8) | grip centre 20.6 cm (f108) | blade line 26.0 deg (f99)
+
+== r9r1
+r9r1 twohand: 24 failing frames
+  f103: wdev -44, snap 49.4>30, az jump 47
+  f104: snap 49.6>30, az jump 52
+  f105: snap 46.7>30
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 22.4 cm (f111) | blade line 13.0 deg (f113)
+PEAK vs r8: tip 53.5 cm (f103, <= 48.1 px at z8) | grip centre 20.6 cm (f107) | blade line 27.5 deg (f101)
+
+== r9r2
+r9r2 twohand: 29 failing frames
+  f97: wdev -36
+  f98: wdev -60
+  f99: wdev -69
+  f100: wflex -51, wdev -60
+  f101: wflex -69, wdev -40
+  f102: wflex -66, az +93@fl74
+  f103: snap 31.2>30
+  f104: az jump 34
+PEAK vs r9k: tip 2.5 cm (f84, <= 2.2 px at z8) | grip centre 22.4 cm (f111) | blade line 13.0 deg (f113)
+PEAK vs r8: tip 53.5 cm (f103, <= 48.1 px at z8) | grip centre 20.6 cm (f108) | blade line 27.5 deg (f101)
+
+== r9fa
+r9fa twohand: 28 failing frames
+  f103: wflex +52
+  f104: wflex +45
+  f127: snap 20.7>15
+  f128: snap 16.4>15
+  f129: snap 30.3>15
+  f131: hum -93
+  f132: snap 108.5>15, az jump 80
+PEAK vs r9k: tip 53.5 cm (f99, <= 48.1 px at z8) | grip centre 24.0 cm (f111) | blade line 30.0 deg (f101)
+PEAK vs r8: tip 2.5 cm (f84, <= 2.3 px at z8) | grip centre 2.5 cm (f84) | blade line 0.0 deg (f0)
+
+== r9fb
+r9fb twohand: 22 failing frames
+  f122: snap 17.8>15
+PEAK vs r9k: tip 53.5 cm (f100, <= 48.1 px at z8) | grip centre 24.0 cm (f111) | blade line 30.0 deg (f101)
+PEAK vs r8: tip 2.5 cm (f84, <= 2.3 px at z8) | grip centre 2.5 cm (f84) | blade line 0.0 deg (f0)

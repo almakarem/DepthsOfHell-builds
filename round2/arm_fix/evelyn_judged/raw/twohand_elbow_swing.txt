@@ -1,0 +1,61 @@
+# twohand f7-21: the right elbow swung up (at most 15 deg about the shoulder-hand line) so the open top of the right vambrace
+# faces away from the camera on the first grip turn (option c3). Solver report against r10 (this version before the swing),
+# then the finalize check of the committed glb against r10. VAMB below is the older all-dark-texel count WITHOUT the mesh cover
+# (the cover takes the rest: raw/vambrace_cover.txt).
+
+solve rc 0
+  evelyn_judged_twohand HARD violations on the path: {'torso': (2, [55, 57]), 'arm_in': (1, [55]), 'cap': (4, [110, 111, 112, 113]), 'wdev': (1, [111])}
+  evelyn_judged_twohand swiv: arm swung about the shoulder-hand line on f7-21, +0..+15 deg
+  evelyn_judged_twohand rolladd/swiv twist: hand turn on the forearm changed -12..+0 deg on 15 frames (wrist 60%, the rest the hand joint)
+spliced evelyn_judged_twohand f90-132 from r8.glb (ease 0) -> tmp/sw/c3b_sp.glb
+== trackdiff vs r10
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+evelyn_judged_twohand      changed: deltoid.r.rotation 0.0524, forearm_tw.r.rotation 0.0313, hand.r.rotation 0.0833, pit.r.rotation 0.0405, pit.r.translation 2.98e-05, thumb_1.r.rotation 0.0339, upperarm.r.rotation 0.121, upperarm_tw.r.rotation 0.0676, wrist.r.rotation 0.0616
+JOIN changed frames ['f7-21']; max local change 15.0 deg
+  f7-21: added motion at the start [0.69, 3.12], at the end [1.99, 0.52] (deg/frame; join gate < 1), max inside 5.1
+  f90 (the round-5 stretch starts): added motion per node at f90: upperarm 0.00 lowerarm 0.00 wrist 0.00 hand 0.00 forearm_tw 0.06 deltoid 0.00 pit 0.00 upperarm_tw 0.00 elbow_h 0.00 handslot 0.00
+  f90-132 vs r10: max abs quaternion component difference 0.00e+00 over the R-arm nodes (0 = frame-exact)
+HAND hand joint moved max 0.000 cm, handslot (grip) moved max 0.000 cm, turned max 0.000 deg (gate: <= 1 cm, grip unchanged)
+ELBOW moved vs r10 max 5.6 cm (f13); from the source's elbow: r10 / this, per changed frame (every 3rd):
+ELBOW gate (<= 10 cm from r10 on every frame; never farther from the source's elbow than r10): PASS | over 10 cm: [] | farther from the source: []
+  f7:24/24 f10:31/28 f13:36/31 f16:35/31 f19:32/30
+VAMB gate (patch <= max(8 px, source) on all 133 frames): FAIL ['f5 19 (src 4)', 'f6 28 (src 4)', 'f7 15 (src 5)', 'f22 12 (src 0)', 'f47 8 (src 0)', 'f48 37 (src 0)', 'f49 40 (src 0)', 'f50 36 (src 0)', 'f51 38 (src 0)', 'f52 39 (src 0)', 'f53 38 (src 0)', 'f54 40 (src 6)', 'f55 44 (src 12)', 'f56 32 (src 12)', 'f57 27 (src 17)', 'f58 33 (src 16)', 'f59 42 (src 17)', 'f60 35 (src 13)', 'f61 40 (src 16)', 'f62 35 (src 13)', 'f63 37 (src 10)', 'f64 37 (src 12)', 'f65 35 (src 10)', 'f66 36 (src 10)', 'f67 40 (src 10)', 'f68 39 (src 7)', 'f69 35 (src 6)', 'f70 37 (src 6)', 'f71 36 (src 5)', 'f72 34 (src 5)', 'f73 28 (src 4)', 'f74 26 (src 0)', 'f75 21 (src 4)', 'f76 15 (src 3)', 'f87 40 (src 0)'] | r10 was over on 44 frames
+  src/r10/this where any > 8: f5:4/19/19 f6:4/28/28 f7:5/15/15 f9:6/12/0 f10:9/12/3 f11:8/13/0 f12:6/12/3 f13:0/12/3 f14:8/12/3 f15:3/15/0 f16:0/13/0 f17:0/9/6 f22:0/12/12 f47:0/8/8 f48:0/37/37 f49:0/40/40 f50:0/36/36 f51:0/38/38 f52:0/39/39 f53:0/38/38 f54:6/40/40 f55:12/44/44 f56:12/32/32 f57:17/27/27 f58:16/33/33 f59:17/42/42 f60:13/35/35 f61:16/40/40 f62:13/35/35 f63:10/37/37 f64:12/37/37 f65:10/35/35 f66:10/36/36 f67:10/40/40 f68:7/39/39 f69:6/35/35 f70:6/37/37 f71:5/36/36 f72:5/34/34 f73:4/28/28 f74:0/26/26 f75:4/21/21 f76:3/15/15 f87:0/40/40 f89:15/0/0 f100:17/0/0 f101:20/0/0 f102:27/0/0 f103:26/0/0 f104:20/0/0
+EV changed frames (r10 -> this): max |tot| 70 -> 70, frames |tot| > 80: []; max |hum| 88 -> 90; max |cap| 84 -> 84; max |jt| 22 -> 22; max snap 12.2 -> 12.8
+  cap worse than r10 (+5, or past 30) on: []
+  snap (hand turn on the forearm per frame) up by > 2 and past 15 (30 in strike windows) on: []
+  per frame tot/hum/cap (every 2nd changed frame): f7:-8/+48/+58 f9:+4/+74/+84 f11:-1/+86/+80 f13:+0/+88/+78 f15:+15/+90/+76 f17:+28/+89/+76 f19:+50/+89/+73 f21:+70/+89/+68
+  ev AFTER: AFTER  inv_a 0 cap110 21 inv_b 0 pop_b 0 cap_max45 83 tot_max 83 n_tot 0 joint_max 22 snap_max 27 n_snap 1 n45 0 hum_max 90 own_max 0 flip_u 19 flip_f 24 flip_b 30 flip_e 19 dhead 0.34 dE 52 dslot 12 dtip 53 dbl 30
+  r10 AFTER: AFTER  inv_a 0 cap110 21 inv_b 0 pop_b 0 cap_max45 83 tot_max 83 n_tot 0 joint_max 22 snap_max 27 n_snap 1 n45 0 hum_max 90 own_max 0 flip_u 19 flip_f 24 flip_b 30 flip_e 19 dhead 0.34 dE 52 dslot 12 dtip 53 dbl 30
+cand c3b done 06:11:05
+
+## finalize (the committed glb)
+start 09:14:20
+rc twohand 0 09:17:49
+spliced evelyn_judged_twohand f90-132 from r5.glb (ease 4) -> tmp/repro_r11c3/tw.glb
+== vs r10 (only twohand may differ)
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+evelyn_judged_twohand      changed: deltoid.r.rotation 0.0524, forearm_tw.r.rotation 0.0313, hand.r.rotation 0.0833, pit.r.rotation 0.0405, pit.r.translation 2.98e-05, upperarm.r.rotation 0.121, upperarm_tw.r.rotation 0.0676, wrist.r.rotation 0.0616
+== vs the gated candidate c3b
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+evelyn_judged_twohand      changed: forearm_tw.r.rotation 0.000834, hand.r.rotation 6.26e-05, thumb_1.r.rotation 0.0339, wrist.r.rotation 7.62e-05
+r11 vs r10 twohand: frames changed > 0.1 deg: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]; f23-132 max 0.0664 deg
+r11 vs c3b: max 6.240 deg (f86)
+6052db544c55e16fcc3a394adb1e66ea */e/armfix_work/evelyn_judged/tmp/repro_r11c3/r11.glb
+6052db544c55e16fcc3a394adb1e66ea */e/armfix_work/evelyn_judged/wt/assets/characters/guardians/evelyn_judged/evelyn_judged_clips.glb
+6052db544c55e16fcc3a394adb1e66ea *out/r11.glb
+final_r11_c3 done 09:17:51
+
+# Notes
+# - The committed glb is the finalize output (run.sh's steps), not the solver candidate c3b. Against r10 it changes only the
+#   R-arm rotations on twohand f7-21 (f23-132 within 0.07 deg = float noise); the thumb keeps r10's keys. c3b carried a
+#   thumb_1.r offset of its own (up to 6.2 deg at f86, outside the swing), which the committed glb does not have. Every gate
+#   in raw/ was run on the committed glb.
+# - "HARD violations on the path" (torso f55/f57, arm_in f55, cap f110-113, wdev f111) are frames the swing does not touch
+#   (r10's, identical in r10): the f55-57 chest depth and round 5's f110-113 lift, both listed in the README.

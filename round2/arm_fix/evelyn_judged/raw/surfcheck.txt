@@ -1,0 +1,913 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ok	evelyn_judged/wt	assets/characters/ajvar/ajvar.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/behemoth/behemoth.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/abbess/abbess_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/guardians/aria/aria_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/bell_ringer/bell_ringer_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/cerberus/cerberus_tripo.glb	mesh0	prims=6 surfaces=6 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/evelyn/evelyn_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/evelyn_judged/evelyn_judged_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/gideon/gideon_tripo.glb	mesh0	prims=9 surfaces=9 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/gideon_hoh/gideon_hoh_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/gorger/gorger_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/inquisitor/inquisitor_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/guardians/isaac/isaac_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/guardians/lazarus/lazarus_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/lazarus_chained/lazarus_chained_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/lilith/lilith_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/lucia/lucia_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/malakar/malakar_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/olivier/olivier_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/guardians/ravus/ravus_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/luvart/luvart.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/madeleine/madeleine.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_axe.glb	mesh0	prims=4 surfaces=4 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_blade.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_c2_collar.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_dagger.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb1_body_mb1_iron_rust.png-9082d1cfa2b16e9e18bb448728cd5f26.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb1_body_mb1_iron_rust.png-9082d1cfa2b16e9e18bb448728cd5f26.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb1/mb1_body_mb1_iron_rust.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_helm.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_hood.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb1_body_mb1_iron_rust.png-9082d1cfa2b16e9e18bb448728cd5f26.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb1_body_mb1_iron_rust.png-9082d1cfa2b16e9e18bb448728cd5f26.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb1/mb1_body_mb1_iron_rust.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_pauldron.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_shield.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb1/mb1_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb10/mb10_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb11/mb11_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_c2_scroll.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_confessor.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_cultist.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_drowned_monk.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_druid.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_Normal.png-20b4e79ed063ccc8a63174ab72c77427.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb2_body_malakar_hands.png-9b471f01789c6be3b43b0c1d52375a8a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb2/mb2_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb2/mb2_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/mobs/mb3/mb3_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb4_body_Normal.png-bbf46b86773148234df47ba539a70e1e.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_Normal.png-bbf46b86773148234df47ba539a70e1e.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb4_body_Color.jpg-945a958e2bfefe3b34afdfda04f8cd7c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_Color.jpg-945a958e2bfefe3b34afdfda04f8cd7c.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb4_body_malakar_hands.png-b71aae9b2dc845b4dd0373dfea788c1f.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_malakar_hands.png-b71aae9b2dc845b4dd0373dfea788c1f.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb4/mb4_tabard_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb4_body_Normal.png-bbf46b86773148234df47ba539a70e1e.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_Normal.png-bbf46b86773148234df47ba539a70e1e.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb4_body_Color.jpg-945a958e2bfefe3b34afdfda04f8cd7c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_Color.jpg-945a958e2bfefe3b34afdfda04f8cd7c.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb4_body_malakar_hands.png-b71aae9b2dc845b4dd0373dfea788c1f.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb4_body_malakar_hands.png-b71aae9b2dc845b4dd0373dfea788c1f.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb4/mb4_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb4/mb4_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb5/mb5_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb6/mb6_c3_hood.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Color.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb6/mb6_hunt_tripo.glb	mesh0	prims=5 surfaces=5 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Color.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb6/mb6_oath_tripo.glb	mesh0	prims=4 surfaces=4 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Color.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb6/mb6_torm_tripo.glb	mesh0	prims=5 surfaces=5 blend_shapes=4
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Normal.png-085aeffbf36c3e438139ab3a84cd1c36.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_Color.jpg-cc2193a10601c0e3ba550211d58a39e7.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_Color.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_malakar_hands.png-2becb3c11ebb4aecd04073ac87d1b5af.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_malakar_hands.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Normal.png-0e009d4237935d6bdbcccc529c22fdaa.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb6_body_remesh_Color.png-66e903f0048519ad410875edbed6a709.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb6/mb6_body_remesh_Color.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb6/mb6_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/mobs/mb7/mb7_clips.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_NormalGL.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_ORM.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb7/mb7_gloom.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_NormalGL.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_ORM.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb7/mb7_rain_wraith.glb	mesh0	prims=4 surfaces=4 blend_shapes=0
+ERROR: Unable to open file: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_NormalGL.png-70e6750bfbde5c8029dd4c3978e244e3.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_NormalGL.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Unable to open file: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: res://.godot/imported/mb7_body_ORM.jpg-bb05029acf0f7eada2b51896baa8a075.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Failed loading resource: E:/armfix_work/evelyn_judged/wt/assets/characters/mobs/mb7/mb7_body_ORM.jpg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+WARNING: Not a PNG file
+   at: check_error (drivers/png/png_driver_common.cpp:57)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "!success" is true. Returning: ERR_FILE_CORRUPT
+   at: png_to_image (drivers/png/png_driver_common.cpp:70)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "err" is true. Returning: Ref<Image>()
+   at: load_mem_png (drivers/png/image_loader_png.cpp:60)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ERROR: Condition "image.is_null()" is true. Returning: ERR_PARSE_ERROR
+   at: _load_from_buffer (core/io/image.cpp:4559)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://surfcheck.gd:15)
+ok	evelyn_judged/wt	assets/characters/mobs/mb7/mb7_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb8/mb8_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/mb9/mb9_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/om1/om1_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/om2/om2_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/mobs/x1/x1_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x2/x2_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x3/x3_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x4/x4_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x5/x5_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x6/x6_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=4
+ok	evelyn_judged/wt	assets/characters/mobs/x7/x7_tripo.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x8/x8_clips.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x8/x8_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x9/x9_clips.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/mobs/x9/x9_tripo.glb	mesh0	prims=2 surfaces=2 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/kara/kara.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/king/king.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/merchant/merchant.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/morgrim/morgrim.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/nyx/nyx.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/solomon/solomon.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/npc/warden/warden.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/characters/verrier/verrier.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh10	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh11	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Barbarian.glb	mesh12	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh10	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh11	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh12	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh13	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Knight.glb	mesh14	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh10	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Mage.glb	mesh11	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh10	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Rogue_Hooded.glb	mesh11	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Mage.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Minion.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Rogue.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit/characters/Skeleton_Warrior.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Barbarian_Large.glb	mesh9	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Druid.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Engineer.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Knight.glb	mesh8	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Mage.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Ranger.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh0	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh1	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh2	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh3	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh4	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh5	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh6	prims=1 surfaces=1 blend_shapes=0
+ok	evelyn_judged/wt	assets/kaykit2/characters/Rogue_Hooded.glb	mesh7	prims=1 surfaces=1 blend_shapes=0
+SURFCHECK evelyn_judged/wt fails=0 files=138
+# import log (headless import of the worktree, jobs/imp_r11.log): lines 'p_blend_shapes.size() != blend_shapes.size()': 0

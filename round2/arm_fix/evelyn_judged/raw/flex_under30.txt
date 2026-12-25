@@ -1,0 +1,37 @@
+# Elbow flex under 30 deg (the floor): the only frames of the five re-keyed clips where this version's right elbow is under 30, against
+# the source (ec8a6c43) on the same frames (ev.py --every 1: fl = elbow flex, deg). The floor rule: no re-keyed frame straightens below
+# 30 where the source was at or above it. Both stretches are under 30 in the source too, and this version is never straighter.
+## twohand f4-8: source
+  f  4   fl  33 cap 
+  f  5   fl  21 cap 
+  f  6   fl  15 cap 
+  f  7   fl  25 cap 
+  f  8   fl  39 cap 
+## twohand f4-8: this version
+  f  4   fl  33 cap 
+  f  5   fl  21 cap 
+  f  6   fl  15 cap 
+  f  7   fl  25 cap 
+  f  8   fl  33 cap 
+## verdict f129-135: source
+  f129   fl  47 cap 
+  f130   fl  32 cap 
+  f131   fl  19 cap 
+  f132   fl   9 cap 
+  f133   fl  13 cap 
+  f134   fl  22 cap 
+  f135   fl  30 cap 
+## verdict f129-135: this version
+  f129   fl  48 cap 
+  f130   fl  35 cap 
+  f131   fl  23 cap 
+  f132   fl  14 cap 
+  f133   fl  14 cap 
+  f134   fl  22 cap 
+  f135   fl  30 cap 
+## every frame under 30 in this version's five clips (per_frame_*.txt):
+lunge: 
+bound: 
+sealslam: 
+twohand: f5(21) f6(15) f7(25) 
+verdict: f131(23) f132(14) f133(14) f134(22) 
