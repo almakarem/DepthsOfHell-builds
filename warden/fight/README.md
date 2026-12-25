@@ -29,7 +29,13 @@ Branch `warden-fight` (DepthsOfHell), from story-systems 62fac421. Worker: warde
   - tr: trophies in flight, planted, all three planted from the pair;
   - b2: the Unbound;
   - sn: Snuff at 1.2, 3.5 and 6.5 s, then the torch relit.
-  - tr and b2 re-shot (warden-fight 2232d48e): Hollow Hunger now shows as small mana motes drifting to the mace, cooling to ember, with no drawn line. A trophy's foot glow is kept to the weapon's foot (r 0.7). The earlier frames are in git history.
+  - tro: Olivier's balance forced (--princes=olivier). Its two pans are brass dishes with a faint gilt rim.
+  - All re-shot at warden-fight ab7bc586:
+    - The stand-in's glows (lit patches, trophy foot glows, torch circles, chained islands, the white tell, motes) are scaled by 1/exposure on Forward+, so they read as on OpenGL.
+    - Hollow Hunger and Olivier's coins fly as motes, not drawn lines.
+    - The stand-in's dust puffs start clear of the floor.
+  - A straight horizontal edge can still show beside the hero just after a landing or a dash. It comes from the shared Effects.dust puffs (shaders/particle_mix.gdshader has no depth fade), raised as game-wide work.
+  - The d3_* videos predate these changes. Earlier frames are in git history.
 - `stills_opengl/`: one OpenGL (Compatibility) frame per phase, kept only as a fallback check.
 
 ## Lava uplight (`uplight/`, plus `uplight_review.png` alongside this README)
