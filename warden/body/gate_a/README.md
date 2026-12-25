@@ -68,3 +68,59 @@ b4 10 edges, x3.9 each way, no hole.
 - The CC0 hand's thumb web stretches at a full thumb curl (x7, front close-up only); not seen at the game camera.
 - The chest twist at 25 degrees reads x6.6 at the shirt's chest/spine split (z 1.55). The clips twist the chest at
   most about 0.3 of their turn (under 12 degrees).
+
+### b7-b9: the pale shapes at the raised left armpit (b9 pages)
+- **What they were** (b9/why/b7_whatsat_broken_oath_078.png, b7_frontpiece.png): a face-picker over the pale pixels
+  at Broken Oath 0.78, game camera, found two things:
+  - the kept front backing piece (30 faces, rigid on the chest under the pauldron) seen edge-on;
+  - the inside of his back (back-facing hips/spine faces) seen through the opened armhole.
+  It is not the gorget, and the chest plate is not tearing.
+- **b7:** the backing's side pieces deleted; a mail gusset bowl (the Bell Ringer's) in each armhole at |x| 0.19.
+- **b8:** the kept front pieces wear his mail; a lining closes the hollow trunk. The lining is a copy of the inner trunk
+  2 cm in toward his middle, flipped, in his mail, z 1.32-1.86, |x| up to 0.24, 3406 faces.
+- **b9:** b8 with the lining's normals turned down, so the lamps hardly light it and it reads as a dark cavity.
+- **Gate, b6 against b9** (b9/cmp/l_game.png, l_front.png, r_game.png, r_front.png): same tiles, rest, out 110,
+  up 140 and across 30.
+  - **Game camera, left:** the pale shards at out 110, up 140 and across 30 are gone; the armhole now shows dark mail.
+    At rest a small mail patch shows under the pauldron, as his mail shirt at the armhole.
+  - **Front, left:** fewer shards. Some dark jagged edges remain under the pauldron at out 110 and up 140.
+  - **Right:** the pauldron and helm hide the right armpit at the game camera; b6 and b9 read the same.
+  - **Stretch numbers:** unchanged from b6 (left up 140: 53 edges, x6.0). The new pieces are rigid.
+- **Hollow-trunk scan** (tools insidescan: every 6th key of every clip, numpy skinner, 4 views). Worst inside-face
+  pixels, b6 / b7 / b8:
+  - broken_oath 3481 / 2246 / 1155;
+  - dusk_quake 3756 / 2554 / 1432;
+  - fallen_oath_c 3746 / 2522 / 1405;
+  - hook_smash 3651 / 2436 / 1303;
+  - swallows 3721 / 2543 / 1472;
+  - tithe 1534 / 1202 / 434.
+  The worst view is always the front (yaw 0), not the game camera. What remains is slivers of the cloak's dark-red
+  inside at the top of the armhole (b9/why/b8_inside_worst.png, blue = inside faces).
+- **In game, D3D12 Forward+** (AMSA's renderer). Renderer logged per shot: "D3D12 12_0 - Forward+ - Using
+  Device #0: AMD - AMD Radeon RX 9070 XT". Zoom 8, the boss held at a clip key, b8 installed (b9/ingame_b8/):
+  - z8_strip_x2.png: idle 0.3, broken_oath 0.78, the same lit, fallen_oath_c 0.68, hook_smash 0.52;
+  - z8_broken_oath_078_lit_x4.png: no pale shards under the raised arm; Duskbinder up overhead.
+  - In the idle frame Duskbinder lies on the floor: a held pose paused his clip, and the prop's bones fell back to
+    rest. Fixed (below).
+
+### Duskbinder in game: the springs fought the keys
+- The Duskbinder's chain is keyed per clip (held_<clip>, simulated against his body and the floor in Blender). The
+  game also put HeroSprings "flail" springs on top of the keys. Those springs keep out of spheres round his head and
+  shoulders, and they feel gravity.
+- Read through BoneAttachment followers with the clips PLAYED at 60 fps (wcheck), the head swung about 1 m. Boss idle:
+  head 0.7-1.6 m high, once 1.5 m in front of him. Hall: the head hung at his back hip (ingame Hall after shot).
+- Fix, in MobModels.hold, opt-in per held prop (nothing else changes; the held-prop test groups run before READY):
+  - "springs": false gives no HeroSprings on this prop, so its keys alone drive it;
+  - "sync_blend": 0.15 blends its bones from where they were to the next clip's keys at a clip change, so a swing
+    cut short doesn't snap;
+  - "sync_paused": true keeps it on the paused clip's keys during a held pose or on a frozen corpse.
+
+### Every clip's extreme frames (b9/extremes/)
+- Every boss clip (39) and Hall clip (9) is drawn at its biggest arm raise, deepest elbow bend and deepest knee bend
+  (60 fps keys), skinned in numpy from the b9 glb (tools/extremes.py).
+- Columns: the whole body at the game camera; shoulders/armpits from the front; shoulders at the game camera; left
+  and right elbow+hand at the game camera; the knees from the side of the deeper bend.
+- The deepest elbow is crater f46 at 130 degrees, which is the cap. No tearing at shoulders, elbows, hands or knees.
+- Small faults left:
+  - dark mail tufts at the armpits from the front in the arms-out poses (tithe, iron_rain);
+  - a dark hole on the right vambrace that is painted in the Tripo texture.
