@@ -27,6 +27,7 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 11 | 681199b7 | warden-fight | 72401dda (review fixes) | none |
 | 12 | 785f918b | wk-pit-fwdplus | 30455c9f (Pit light shafts on Forward+ back to the OpenGL look; shaders/pit_shaft.gdshader only) | none |
 | 13 | a31a077f | wk-pit-fwdplus | f818668b (Forward+: shafts toned down further, the Oath burst disc alpha fixed; pit_shaft.gdshader, twilight_oath.gd, wk_fight_take.gd) | none |
+| 14 | fb0b4293 | warden-fight | 247f405c (warden_body test: the hero untouchable through the split part) | none |
 
 Rows 1 and 2 are the int tree (`E:/DoH_work/warden_fight/int`, branch `wf-int`), where the fight is tested on the real body. The take tree branches off it at fe29104e.
 
@@ -221,3 +222,4 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
 - 2026-12-25: merge 12 (wk-pit-fwdplus 30455c9f, the shaft fix), no conflicts.
 - 2026-12-25: merge 13 (wk-pit-fwdplus f818668b, softer shafts and the Oath disc alpha), no conflicts. Merged before the take import.
+- 2026-12-25: merge 14 (warden-fight 247f405c), no conflicts. Found by wf24: with next-build's harder hits the hero fell in the split part of warden_body; the wipe restarted the split and freed the Warden half, so the test function stopped before its last check. Test-side only.
