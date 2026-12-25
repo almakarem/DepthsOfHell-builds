@@ -30,6 +30,7 @@ These notes list every conflict in that tree and how it was resolved, so the rea
 | 14 | fb0b4293 | warden-fight | 247f405c (warden_body test: the hero untouchable through the split part) | none |
 | 15 | ccab5b36 | wk-pit-fwdplus | cbc9e8fa (vertex_color_is_srgb on the WK waves, gap marks, Twilight halves, Eclipse wisps; lint rules; wk_fight_take --still --fx) | none |
 | 16 | 7568e3cd | warden-fx | 747c9c0b (vertex colours as sRGB on both renderers, _vc_mat) | none |
+| 17 | 93d862f2 | warden-fight | e8ea0f1c (tests on the merged build: Shackles after a knock-down, the hum as a loop, the hit check on slow frames) | none |
 
 Rows 1 and 2 are the int tree (`E:/DoH_work/warden_fight/int`, branch `wf-int`), where the fight is tested on the real body. The take tree branches off it at fe29104e.
 
@@ -224,5 +225,8 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
 - 2026-12-25: merge 12 (wk-pit-fwdplus 30455c9f, the shaft fix), no conflicts.
 - 2026-12-25: merge 13 (wk-pit-fwdplus f818668b, softer shafts and the Oath disc alpha), no conflicts. Merged before the take import.
+- 2026-12-25: merge 17 (warden-fight e8ea0f1c), no conflicts. Found by wf25 on take, test-side only:
+  - Shackles: next-build's Player.knock_down makes the Chain Hook overhead really knock the hero down, and his guard after it lets Shackles pass him by. The test now waits it out.
+  - The trophy hum: warden_audio keeps loops (warden_loops) apart from cues (warden_cues), so the hum's id is looked up as a loop.
 - 2026-12-25: merges 15-16 (wk-pit-fwdplus cbc9e8fa, warden-fx 747c9c0b), no conflicts; scripts and tests only, no re-import. Merged after the take import and wf24/wf26, before wf25 and every D3D12 take.
 - 2026-12-25: merge 14 (warden-fight 247f405c), no conflicts. Found by wf24: with next-build's harder hits the hero fell in the split part of warden_body; the wipe restarted the split and freed the Warden half, so the test function stopped before its last check. Test-side only.
