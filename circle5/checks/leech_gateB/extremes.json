@@ -18,22 +18,26 @@
    "rebound": 48
   },
   "Lunge": {
-   "gather": 30,
+   "gather": 26,
    "contact": 35,
    "dash": 45,
-   "clamp": 57
+   "lift": 53,
+   "clamp": 56
   },
   "Latch": {
-   "rise": 25,
+   "gather": 19,
+   "rise": 26,
    "clamp": 30,
    "end": 72
   },
   "Drain": {
-   "heave": 79,
+   "heave": 34,
+   "trough": 13,
    "f0": 0
   },
   "Coil": {
-   "coiled": 45
+   "coiled": 62,
+   "hold": 78
   },
   "Hit": {
    "recoil": 10
@@ -52,24 +56,34 @@
    38
   ],
   "Lunge": [
-   30,
-   31,
+   26,
    35,
-   45
+   45,
+   53,
+   56
   ],
   "Latch": [
-   25,
+   19,
+   26,
    30,
    72
   ],
   "Drain": [
-   79
+   34,
+   13
   ],
   "Coil": [
    20,
-   40,
-   45,
+   62,
+   78,
    125
+  ],
+  "Idle": [
+   0
+  ],
+  "Death": [
+   81,
+   168
   ]
  }
 }
