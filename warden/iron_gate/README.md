@@ -1,9 +1,5 @@
 # Iron Gate: the Warden of the Pit's boss gem (warden-fx)
 
-> **IN PROGRESS (paused for a PC restart, 2026-12-25 15:05).** The take here is ig2: D3D12 before the
-> particle colour fix (the pale olive haze over the floor inside the gate is that, fixed since in de60a313).
-> ig3 (after the fix) replaces it; the GIF_AND_STILLS section is filled then.
-
 Branch `warden-fx` of DepthsOfHell.
 
 **What it does:** cast from its socket, iron bars burst up out of the floor round the hero's feet. For
@@ -34,4 +30,21 @@ Quake and mace can't chain him down. A test lands both on every frame of that gu
   particle shaders themselves) are left alone; WardenFx only scales the colours it hands them.
 
 ## Files
-GIF_AND_STILLS
+Take **ig3** (warden-fx b8928e28, 2026-12-25), filmed on **DirectX 12 Forward+** (what AMSA plays, Cinematic
+graphics), 1280x720 at 60 fps, the game camera at zoom 8. Then an OpenGL run of the same scenario for fallback stills.
+ig3 replaces ig2, which was filmed before the particle colour fix and showed a pale olive haze inside the gate.
+
+The scenario: the stand-in Warden's Quake throws the hero flat (no gem yet). He casts Iron Gate, and three blows
+that would throw him ring off the bars ("UNMOVED"). The gate sinks, and the next Quake throws him flat again.
+
+| File | What |
+|---|---|
+| `iron_gate.mp4` | the whole take, 14 s |
+| `iron_gate.gif` | the same, 640 px (22 MiB) |
+| `iron_gate_sheet.jpg`, `iron_gate_marks.json` | a tile per mark, and the frame of each |
+| `stills/iron_gate/` | full-size D3D12 frames 0.5 s after each of the 8 marks: knocked down, Iron Gate up, blows 1 to 3 ringing off the bars, the gate sinking, knocked down again, done |
+| `opengl_fallback/iron_gate/` | the same marks on OpenGL (7 stills) |
+
+**What to look at:** the bars are real iron standing on the floor round his feet, lit only by the room. Nothing on
+him glows. The red ring on the floor is the Warden's Quake warning (his colour, no white). The yellow ember patch
+where the mace lands is the shared slam smoulder (see below); on OpenGL it is dark char with ember flecks.
