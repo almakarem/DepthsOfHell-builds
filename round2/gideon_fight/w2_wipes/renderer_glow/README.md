@@ -51,10 +51,16 @@ Per frame (every 2nd) between the boss bar and the skill bar: pixels clipped whi
   OpenGL's clipped pixels are its sunlit grass patches. No disc or blown area on either.
 - **D3D12 is darker overall**: mean luma ~15 lower through the prayer (77 vs 91). That is the haze (3 above).
 - **White cores**: only the answer shafts' cream-white cores on D3D12 (1 above), fixed.
-- **Close camera (zoom 4), glow_close.txt.** The worst frame on both renderers is f20: the ring of light around
-  Gideon as he says "Kneel. Heaven has opened its hand." On OpenGL the ring and the sunlit grass inside it go flat white
-  (54,797 pixels clipped, 75,876 near-white). On D3D12 it is a soft gold ring with a thin white inner edge (241
-  clipped, 949 near-white). See `close_f20_ring_gl_dx.png`. After that:
+- **Close camera (zoom 4), glow_close.txt.** The worst frame on both renderers is f20, a bright ring at his spawn.
+  On OpenGL the ring and the grass inside it go flat white (54,797 pixels clipped, 75,876 near-white). On D3D12 it
+  is a soft gold ring with a thin white inner edge (241 clipped, 949 near-white). See `close_f20_ring_gl_dx.png`.
+  - **It is not the fight's.** A probe take (every visible node near him, frame by frame) shows it is the take
+    scenario's run start: the hero's 13 level-ups for the skipped floors. Each level-up spawns its ring, burst and
+    light flash at the hero's spot, the world origin, in the first frame. There are 13 additive rings stacked and up to 6 flashes.
+  - The origin is the field's centre (his spawn), so they show as the field appears (f18-20), while they still fade.
+  - Captures only. The fix is the scenario's, not the wipes'. His bark ("Kneel. Heaven has opened its hand.") only
+    lands on the same frames.
+  After that:
   - his kneel and prayer (f300-960): OpenGL 50-60 per frame, D3D12 0-2;
   - Heaven's answer (f990-1050): OpenGL 106-116, D3D12 2-4.
   Up close the luma gap closes: D3D12 is 1-3 brighter through the prayer (75-83 vs 73-80), because the close frames
