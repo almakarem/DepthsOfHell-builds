@@ -16,3 +16,8 @@ c4_fourth_circle: ok=245 fail=4 script_errors=0 FAILED: 4
       FAIL Bob's hero stands on the host's floor (Bob = peer 0; seats ["Hostia=1", "-", "-"]; heroes here [])
 
 fourth_circle runs 3 and 4: every non-co-op check passed; in the co-op part Bob's copy reached the host after the test's 60 s join wait and was turned away (its report: "That game has already started."), so no tally check ran there.
+
+Reruns of fourth_circle_coop alone on ea6523b6 (the branch head, with the peers/seats print):
+g1_fourth_circle_coop (the earlier rerun, 2026-12-23 11:38): ok=27 fail=0 script_errors=0 ALL TESTS PASSED (peak commit 89.2%)
+h1_fourth_circle_coop (2026-12-25 05:10, exclusive lock, c4guard): ok=27 fail=0 script_errors=0 ALL TESTS PASSED (99 s, peak commit 78.8%)
+Both logs also hold 2 "ERROR: Couldn't open directory" lines from Bob's copy's first start (its empty xdg folder): not from this branch; b4baa301's guard on the release line fixes it.

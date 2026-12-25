@@ -13,3 +13,19 @@ guest's (Bob's) `tally` line, counts and reasons with the host's after each tall
 - fourth_circle_coop_run1.txt: the first run stopped at the old "Bob's hero stands on the host's floor" check (known
   co-op flake on circle-four, before any tally check); run 2 alone passed. The check now prints the peers/seats if it
   fails again.
+
+## Reruns on the branch head (ea6523b6)
+
+The fourth_circle_coop group was run alone twice more on ea6523b6, the head with the peers/seats print. Both passed,
+with no "Bob's hero stands on the host's floor" failure:
+
+| run | when | result | log |
+|---|---|---|---|
+| g1 (the earlier rerun) | 2026-12-23 11:38 | 27 ok, 0 FAIL, 0 SCRIPT ERROR / Parse Error, peak commit 89.2% | fourth_circle_coop_run3_g1_20261223.txt |
+| h1 | 2026-12-25 05:10 | 27 ok, 0 FAIL, 0 SCRIPT ERROR / Parse Error, 99 s, peak commit 78.8% | fourth_circle_coop_run4_h1_20261225.txt |
+
+h1 ran under the exclusive lock (the fixed co-op port) through c4guard, with the host at BelowNormal.
+
+Both logs also hold 2 "ERROR: Couldn't open directory" lines. They come from Bob's copy's first start, when its
+empty xdg folder has no saves yet. They are not from this branch: b4baa301's guard on the release line fixes them, and
+this branch (from circle-four) doesn't have it.
