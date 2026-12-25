@@ -31,7 +31,7 @@ All media are new in-game Godot takes, with his sword, hammer, shield and halo e
 - The throws have their own honest notes under Throws below.
 
 ## Throws
-His hammer throw (out, back and caught), his javelin and his shield throw, each played through the game's own throw code: the clip up to the throw, then the game running frame by frame, the flight, and (for the hammer) the catch.
+His hammer throw (out, back and caught), his javelin and his shield throw, each played through the game's own throw code: the clip up to the throw, then the game running frame by frame, the flight, and (for the hammer) the catch. Filmed in Godot 4.7.2 on the Forward+ renderer with Direct3D 12 (D3D12). The game itself is set to the Compatibility (OpenGL) renderer; the renderer sheet below shows the two side by side. For the throws, AFTER is branch `arm-fix-gideon_hoh` at 41ff902d.
 
 ### Files
 - `gideon_hoh_throw_before_after_60fps.mp4`: the three throws in a row, with a short hold between them:
@@ -39,7 +39,10 @@ His hammer throw (out, back and caught), his javelin and his shield throw, each 
   - javelin (0:03.3 to 0:05.0);
   - shield throw (0:05.5 to 0:07.2).
 - `gideon_hoh_throw_before_after_half_speed.mp4`: the same at half speed.
-- `gideon_hoh_throw_still_windup_release.png`: the hammer throw from the game camera. Top, the wind-up at 0.87 s. BEFORE: the hammer head is over his visor. AFTER: it is beside and above his helm. Bottom, the frame drawn right after he lets go. BEFORE: two hammers, the thrown one and a smaller copy still in his hand. AFTER: only the thrown one.
+- `gideon_hoh_throw_still_windup_release.png`: the hammer throw from the game camera. Top, the wind-up at 0.87 s. BEFORE: the hammer head is over his visor. AFTER: it is beside and above his helm. Bottom, the frame drawn right after he lets go. BEFORE: two hammers, the thrown one, already down at his waist, and a smaller copy still in his hand. AFTER: one hammer, drawn exactly where his hand held it; it tumbles out from the next frame.
+- `gideon_hoh_throw_still_hammer_release.png`, `gideon_hoh_throw_still_hammer_catch.png`, `gideon_hoh_throw_still_javelin_release.png`, `gideon_hoh_throw_still_shield_release.png`: each hand-off from the close-up camera, the frame before it beside the frame after it, BEFORE on the left and AFTER on the right.
+- `gideon_hoh_throw_handoff_table.md`: each hand-off measured in the game (position and turn, the prop in his hand against the thrown one), BEFORE and AFTER.
+- `gideon_hoh_throw_renderers_gl_dx12.png`: AFTER only, at each throw's brightest frame: OpenGL (the game's setting), D3D12 before the colour fix, and D3D12. Each is shown three times: the game camera, the close-up, and a 2x zoom on the brightest part.
 - Cameras: the game's angle (38 deg down). The hammer and the spear are shot from his front-right, where the hammer used to cross his helm. The shield throw is shot from his front-left, because the shield is on his left arm.
 - The top row is a close-up that holds him and the prop through the wind-up, the release and the catch. It is wider than the other close-ups so that the hammer in his hand stays in frame.
 - On the frame right after the hammer leaves his hand, the BEFORE thrown hammer is partly past the close-up's right edge; the bottom row shows it whole. On the catch, the close-up cuts the edge of his shield.
@@ -51,33 +54,46 @@ His hammer throw (out, back and caught), his javelin and his shield throw, each 
   - On the wind-up, the hammer head passed in front of his helm, over the visor and hood, from about 0.80 to 0.93 s.
   - At the release there were two hammers for two frames: the one leaving, and a shrinking copy still in his hand.
   - On the catch, the hammer vanished for a frame, came back small, and then snapped to full size.
+  - When it left his hand, the thrown hammer's first frame was already down at his waist, head down: its head jumped about a metre.
+  - On the way back it came in head down at knee height. Its last flying frame was about 0.6 m short of his fist, and on the next frame it was in his hand, turned about 130 degrees.
 - **Javelin:**
   - At the release there were two spears for two frames: the one leaving, and a full-size one still in his hand.
   - During the draw the elbow came off its hinge, and his hand flicked on the release frame.
+  - The thrown spear's first frame was lower and flatter than the spear in his hand, turned 127 degrees at once.
 - **Shield throw:**
   - On the frame before the shield left, it shrank on his arm to under a third of its size.
   - Then a full-size thrown shield appeared beside a small one still on his arm.
   - At the strike, his right (hammer) arm snapped round in a single frame.
+  - The thrown shield's first frame stood upright, facing the camera. On his arm it lies flat over the forearm.
 
 ### What it does now
 - **Hammer throw:**
   - The wind-up was re-made. His whole right arm lays back further round the shoulder, so the hammer passes beside and above his helm and the visor is clear on every frame.
   - The hammer stays full size until it leaves his hand, and his hand is empty while it flies.
   - He catches it at full size.
+  - On the frame it leaves his hand, the thrown hammer is drawn exactly where his hand holds it. Then it tumbles end over end along its path, its spin building up over five frames. Its lightning crack is laid when the hammer reaches it, not ahead of it.
+  - On the way back it turns into his grip over its last eight frames, and its last flying frame is drawn exactly in his fist. The next frame differs by 7 cm and 10 degrees, which is his hand's own move.
   - The release frame, the hit time (0.94 s) and the clip length are the same.
 - **Javelin:**
   - One spear at a time.
   - The elbow stays on its hinge through the draw, and the release flick is gone.
+  - The thrown spear starts exactly where his hand holds it and turns point first over its flight, at most 29 degrees a frame.
   - The hit time (0.90 s) is the same.
 - **Shield throw:**
   - The shield stays full size until it leaves, and there is one shield at a time.
+  - The thrown shield starts flat over his forearm, exactly where it was, and turns into its spin over five frames.
   - The right arm's strike is spread evenly over the last sixth of a second, with the same hit time (0.68 s) and the same hammer path.
-- The prop fixes are in his game script (`scripts/enemies/gideon_hoh.gd`). The arm changes are in his clips, arm bones only.
+- **All three:** on D3D12 the lightning cracks and trails are now the same orange as on the game's OpenGL. In the videos, the pale yellow lightning on the BEFORE side is how the shipped colours look on D3D12.
+- The prop fixes are in his game script (`scripts/enemies/gideon_hoh.gd`), the hand-offs and the effect colours in the shared throw effect (`scripts/combat/gideon_hoh_fx.gd`). The arm changes are in his clips, arm bones only.
 
 ### Honest notes
 - At the release his fist is up to 13 cm from where the original wind-up had it. That is the lay-back that keeps the hammer off his helm.
 - From these cameras the javelin's arm change is small. The change you can see is at the release.
-- These three come from the shared throw effect (`gideon_hoh_fx.gd`). It is the same on both sides and is tracked separately:
-  - The thrown hammer's first frame is already down at his waist, head down.
-  - On the catch, the flying hammer's last frame is about 0.6 m short of his fist, head down. On the next frame it is in his hand.
-  - The thrown shield starts upright, facing the camera, and turns over as it flies off. On his arm it lies flat over the forearm.
+- The thrown spear's last frame, and the thrown shield's, come one frame later than before. The frame each leaves his hand is now drawn in his hand.
+- While the spear turns point first, its tip moves up to 1.1 m a frame while its grip moves 0.8 m.
+- The flat orange trails on the javelin and shield throws are the same on both sides. They are covered by the separate thread on effects that look like overlays.
+- On both sides the hammer's lightning crack crosses his front shin on screen for a few frames. Its path was not changed; only its timing.
+- Renderer sheet (AFTER, the brightest effect frame of each throw: OpenGL, D3D12 before the colour fix, D3D12):
+  - Neither renderer shows discs or white cores, and the effects never blow out.
+  - D3D12 used to draw the cracks and trails pale yellow, because their colours were read as already linear. They are now marked as colours and draw the same orange as on the game's OpenGL. OpenGL itself is unchanged.
+  - OpenGL blows out his white shield face and the brightest highlights on his armour. D3D12 keeps the shield's marbling. That is the shipped game's own look and was not changed.
