@@ -1,0 +1,14 @@
+deda571d Merge remote-tracking branch 'origin/next-build' into wf-take
+768b543f Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take
+83834f6b Merge remote-tracking branch 'origin/warden-audio' into wf-take
+ead70ad1 Merge remote-tracking branch 'origin/warden-fx' into wf-take
+fe29104e Merge branch 'warden-fight' into wf-int
+9046d0ea Merge remote-tracking branch 'origin/warden-body' into wf-int
+deda571dc61b581398530ac5d3f0e242b493b602 768b543f81db3761f236fef54937ce62bb9c3eff 80dbfd11db2c8852adbad9994a64dfb060c3a08d Merge remote-tracking branch 'origin/next-build' into wf-take
+768b543f81db3761f236fef54937ce62bb9c3eff 83834f6b5411d53cc319172ed3c934bb21c9bba3 7db601b4d8726127184f7873de53fd6f49a39e00 Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take
+83834f6b5411d53cc319172ed3c934bb21c9bba3 ead70ad13fd6cae1fcb4010f36969d4cbe87a4a6 0403ab80eb7f67c06b8390f1a284262a39be9ff8 Merge remote-tracking branch 'origin/warden-audio' into wf-take
+ead70ad13fd6cae1fcb4010f36969d4cbe87a4a6 fe29104ed9e22ed47eedb9a1da136a06101614b0 7fc5a13961b08a8c908ffa21ba627797c5908284 Merge remote-tracking branch 'origin/warden-fx' into wf-take
+fe29104ed9e22ed47eedb9a1da136a06101614b0 9046d0eac740b158c6032e271bb71b2845ed67d5 1b95739037ae15c38286c4aaf940224ed76ed5df Merge branch 'warden-fight' into wf-int
+9046d0eac740b158c6032e271bb71b2845ed67d5 39aeffcbbcd6f986a8449e2bedd7d6bdaf1ab996 599efa23429543feb8b085d189c6a748ccb422f2 Merge remote-tracking branch 'origin/warden-body' into wf-int
+39aeffcbbcd6f986a8449e2bedd7d6bdaf1ab996 e99b1cc2de129ab0efed24d46663221d69d870fc Warden stand-in: disable_fog only on added cards (lit patches, white tell orb); mixed ones (dark patches, Aura ring, torch circle, Dark of the Pit disc) take the fog again
+e99b1cc2de129ab0efed24d46663221d69d870fc ab7bc586d8deb32d6fa7c04b5ba647b62bd542f6 Warden stand-in: its five unshaded materials ignore fog (disable_fog), as the D3D12 audit asks

@@ -1,0 +1,13 @@
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 06673fd9..e3777abe 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -72,7 +72,7 @@ func _run() -> void:
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+ 			"story_items", "story_hidden_maps", "story_reach", "story_coop", "story_dodge", "story_seal_spread", "story_rewards", "story_coop_pieces",
+-			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
++			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_pit_d3d_lint", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+ 			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()

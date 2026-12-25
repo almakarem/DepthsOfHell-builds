@@ -1,0 +1,22 @@
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index de343aef..3ae7d9d9 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -73,7 +73,7 @@ func _run() -> void:
+ 			"wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+ 			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body",
+ 			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate",
+-			"duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry"]:
++			"duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+@@ -86,6 +86,8 @@ func _run() -> void:
+ 				await WardenFxTests.run(self, t)
+ 			elif t in DuskbinderTests.GROUPS:
+ 				await DuskbinderTests.run(self, t)
++			elif t == "warden_sound":
++				await WardenSoundTests.run(self, t)
+ 			elif t.begins_with("wk_pit_"):
+ 				await WkPitTests.run(self, t)
+ 			elif t.begins_with("wk_gem_"):

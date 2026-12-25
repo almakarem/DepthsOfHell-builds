@@ -1,0 +1,180 @@
+commit 768b543f81db3761f236fef54937ce62bb9c3eff
+parents 83834f6b5411d53cc319172ed3c934bb21c9bba3 7db601b4d8726127184f7873de53fd6f49a39e00
+subject Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take
+
+
+diff --git a/data/codex.json b/data/codex.json
+remerge CONFLICT (content): Merge conflict in data/codex.json
+index 0f0dac02..725c6293 100644
+--- a/data/codex.json
++++ b/data/codex.json
+@@ -238,11 +238,8 @@
+     "vessels_vigil": "She prayed for him every night of her life. In death she has changed whom she prays for.",
+     "forced_ascension": "Luvart raised the faithful toward Heaven, and let go when they were high enough to break.",
+     "eclipse": "Sun and fire wore one armour and called it whole. Darken the sun, and for a breath both halves of him fight for you.",
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down."
+-=======
++    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down.",
+     "sun_sigil": "Two weeks on that field, and the sun on his breast turned every blow. Each one he answered."
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+   },
+   "curses": {
+     "bloodthirst": {"sin": "The thirst of Count Varga, who drank his tenants dry and called it rent."},
+diff --git a/data/gems.json b/data/gems.json
+remerge CONFLICT (content): Merge conflict in data/gems.json
+index a6cbd295..4ff555c9 100644
+--- a/data/gems.json
++++ b/data/gems.json
+@@ -633,10 +633,7 @@
+   "vessels_vigil": {"name": "Vessel's Vigil", "category": "buff", "kind": "buff", "role": "passive", "desc": "When a blow leaves you under 25% health, Sister Madeleine's ghost kneels beside you and prays for 4 s: you take half damage. Then she rests for 90 s. Only Luvart drops it.", "element": "holy", "below": 0.25, "time": 4.0, "time_per_level": 0.2, "taken": 0.5, "rest": 90.0, "rest_per_level": 3.0, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "forced_ascension": {"name": "Forced Ascension", "category": "close", "cast": 1.2, "kind": "skill", "role": "attack", "desc": "Lifts every enemy around you into the air for 1.5 s, helpless, then throws them down into the floor. Guardians and bosses only rise a little and are slowed. Only Luvart drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 1.8, "damage_per_level": 0.12, "cooldown": 14.0, "mana": 26, "radius": 4.5, "lift": 2.2, "hold": 1.5, "big_lift": 0.45, "big_slow": 0.5, "big_slow_time": 2.5, "knock": 4, "stun": 0.6, "release": 0.42, "anim": "Ascend_Raise", "lock": 0.6, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "eclipse": {"name": "Eclipse", "category": "close", "cast": 0.8, "kind": "skill", "role": "support", "desc": "Darkens the sun for 6 s and turns the Whole Knight's twilight in your favour. In his Pit your Sickness and Burden drain away and none builds: his light strengthens and heals you (+20% damage, 1.5% of your health a second, more from every heal) and his dark quickens and feeds you (+20% speed, 5 mana a second, your blows drink back 6%). Anywhere else you carry a small twilight of your own, 4.5 m round you and turning: enemies in its light are Sickened (their blows on you land 25% softer, yours on them 20% harder), enemies in its dark are Burdened (35% slower) and it drinks their life into you. Guardians and bosses suffer about half. Only the Whole Knight drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 0.3, "damage_per_level": 0.1, "cooldown": 18.0, "mana": 24, "time": 6.0, "time_per_level": 0.2, "dawn_damage": 0.2, "dawn_per_level": 0.01, "dawn_heal": 0.015, "dawn_heal_mult": 1.25, "dusk_speed": 0.2, "dusk_mana": 5.0, "dusk_lifesteal": 0.06, "purge": 4.0, "radius": 4.5, "turn_deg_s": 60.0, "sick_cut": 0.25, "big_sick_cut": 0.12, "burden_slow": 0.35, "big_slow": 0.15, "drain_every": 0.5, "drain_heal": 0.5, "release": 0.4, "lock": 0.6, "anim": "Eclipse_Cast", "rarity": 0, "boss_drop": "whole_knight", "drop_chance": 0.08, "first_win_chance": 1.0},
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5}
+-=======
++  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5},
+   "sun_sigil": {"name": "Sun Sigil", "category": "close", "cast": 0.0, "kind": "skill", "role": "support", "desc": "Raises Ser Gideon's sun sigil at your chest. For 1.2 s every blow on you is parried: it does you no harm, and whoever struck is opened for a riposte. Your next blow on them within 2.5 s is a sure critical for double damage. A judgement from Heaven still lands. Only Gideon gives it up.", "element": "holy", "look": "sun_sigil", "window": 1.2, "window_per_level": 0.04, "riposte_time": 2.5, "riposte_bonus": 1.0, "riposte_per_level": 0.05, "open_stun": 0.5, "cooldown": 30.0, "mana": 16, "lock": 0.2, "anim": "Sigil_Raise", "rarity": 0, "boss_drop": "gideon", "drop_chance": 0.5, "drop_where": "after his fight, spared or finished", "_comment": "drop_chance 0.5: half the time (AMSA, 2026-12-24, of 0.06, 0.5 and 1.0; it was 1.0, sure, as his fight comes once a save)."}
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+  }
+ }
+\ No newline at end of file
+diff --git a/data/items.json b/data/items.json
+remerge CONFLICT (content): Merge conflict in data/items.json
+index e93ac622..ee84e9ed 100644
+--- a/data/items.json
++++ b/data/items.json
+@@ -38,11 +38,8 @@
+     "broken_halo": {"name": "Broken Halo", "base": "book", "cells": [2, 2], "class": "mage", "physical_damage": 0, "magic_damage": 11, "speed": 1.0, "range": 240, "type": "magic", "projectile": true, "tint": "#c8a050", "glow": "#2a1e08", "halo_burst": {"radius": 3.5, "mult": 0.8, "every": 1.0}, "boss_drop": "luvart", "special": "A shard of Luvart's halo. Every dash sends a short golden shockwave out around you (80% of a blow, at most once a second). Only Luvart drops it."},
+     "censer_of_louviers": {"name": "Censer of Louviers", "base": "staff", "cells": [1, 4], "class": "mage", "physical_damage": 0, "magic_damage": 15, "speed": 0.7, "range": 300, "type": "magic", "projectile": true, "tint": "#5a5048", "glow": "#201810", "incense": {"share": 0.25, "time": 3.0, "radius": 1.8, "every": 0.8}, "boss_drop": "luvart", "special": "Sister Madeleine's censer. Its blows leave a cloud of incense that burns what stands in it for 3 s (25% of the blow a tick). Only Luvart drops it."},
+     "twilight_oath": {"name": "Twilight Oath", "base": "sword", "cells": [2, 3], "class": "fighter", "physical_damage": 13, "magic_damage": 0, "speed": 0.8, "range": 46, "type": "physical", "tint": "#8a7a5a", "glow": "#2a1a08", "twilight": {"mark": 4.0, "radius": 2.5, "mult": 1.0, "every": 1.0}, "boss_drop": "whole_knight", "special": "The Whole Knight's own pair: his flail in the right hand is Dusk, his sun shield on the left is Dawn. Hold attack to guard behind the shield (it takes 60% of a blow from the front), let go to bring the flail down. A foe struck by both halves within 4 s is caught on the twilight line: it bursts, a full blow to it and to all within 2.5 m (at most once a second). Only the Whole Knight drops it."},
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."}
+-=======
++    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."},
+     "dawnbreaker": {"name": "Dawnbreaker", "base": "greatsword", "cells": [1, 4], "class": "fighter", "physical_damage": 14, "magic_damage": 6, "speed": 0.6, "range": 50, "type": "physical", "element": "holy", "boss_drop": "gideon", "special": "Ser Gideon's own greatsword. Its edge carries holy light: part of every blow is holy (magic) damage. Its charged swing is Dawn Arc: a rising cut that sends a crescent of dawn along the floor, striking everything it runs through. Only Gideon gives it up, spared or finished."}
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+   },
+   "armor": {
+     "helmet":     { "name": "Helmet", "cells": [2, 2], "slot": "helmet", "defence": 3 },
+diff --git a/scripts/combat/boss_gems.gd b/scripts/combat/boss_gems.gd
+remerge CONFLICT (content): Merge conflict in scripts/combat/boss_gems.gd
+index 0ab5b97a..a7617b90 100644
+--- a/scripts/combat/boss_gems.gd
++++ b/scripts/combat/boss_gems.gd
+@@ -41,49 +41,36 @@ extends RefCounted
+ ##                       (their blows on him land softer: sickened_cut in
+ ##                       Player.take_damage, and they take more from him), its dark Burdens them (a slow) and drinks their
+ ##                       life into him.
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+ ## The Warden of the Pit's
+ ##   iron_gate           (skill) iron bars burst up round the hero's feet and
+ ##                       hold him: for a few seconds nothing can knock him
+ ##                       down (Player.knock_down asks knockdown_immune);
+ ##                       a knockdown it stops rings off the bars instead.
+-=======
+ ## Gideon's (GideonDrops: after his fight, spared or finished)
+ ##   sun_sigil           (skill) his sun sigil raised at your chest: for a
+ ##                       short window every blow on you is parried (no harm,
+ ##                       Player.take_damage) and opens its striker for a
+ ##                       riposte (your next blow on it: a sure crit for more).
+ ##                       Heaven's wipes (raw >= UNPARRIABLE) still land.
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+ ##
+ ## A hero's running state is a dictionary on the hero (meta "boss_gems"),
+ ## on its own clock (`t`, advanced by tick()), so pauses and hit-stops
+ ## don't eat windows.
+ 
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate"]
++const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+ const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil"]
+ const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+ 	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air",
+-	"eclipse": "eclipse", "iron_gate": "iron_gate"}
++	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+ ## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+ ## (warden_pit: the Warden of the Pit, Circle 4's end; no lair, no Gates rematch)
+ const ONE_FIGHT := ["whole_knight", "warden_pit"]
+ ## Names for tooltips of bosses whose mob data lives with their fight (their
+ ## own "name" wins once it is in GameData.mobs).
+ const BOSS_NAMES := {"warden_pit": "the Warden of the Pit"}
+-=======
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "sun_sigil"]
+-const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil"]
+-const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+-	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air",
+-	"eclipse": "eclipse", "sun_sigil": "sun_sigil"}
+-## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+-const ONE_FIGHT := ["whole_knight"]
+ ## A blow this big is a wipe, not a blow (Final Judgement, Ground the Storm, the Unbroken
+ ## Prayer's answer: take_damage(1e9, ...)): the Sun Sigil never parries it.
+ const UNPARRIABLE := 1.0e7
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+ 
+ 
+ # --- What they are ------------------------------------------------------------------
+@@ -177,13 +164,9 @@ static func reset(p: Player) -> void:
+ 	var st := state(p)
+ 	_end_move(p, false)
+ 	end_eclipse(p)
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+ 	end_iron_gate(p)
+ 	st.iron_gate_cast = int(st.get("iron_gate_cast", 0)) + 1  # (a cast under way won't rise)
+-	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx"]:
+-=======
+ 	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx", "sigil_fx"]:
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+ 		if st.has(k) and is_instance_valid(st[k]):
+ 			(st[k] as Node).queue_free()
+ 		st.erase(k)
+@@ -233,13 +216,10 @@ static func cast(p: Player, gem: Item) -> bool:
+ 			_ascension(p, gem)
+ 		"eclipse":
+ 			_eclipse(p, gem)
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+ 		"iron_gate":
+ 			_iron_gate(p, gem)
+-=======
+ 		"sun_sigil":
+ 			raise_sigil(p, gem)
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
+ 		_:
+ 			return false
+ 	return true
+diff --git a/scripts/player/player.gd b/scripts/player/player.gd
+remerge CONFLICT (content): Merge conflict in scripts/player/player.gd
+index 3cb95bab..89f63eb4 100644
+--- a/scripts/player/player.gd
++++ b/scripts/player/player.gd
+@@ -2643,11 +2643,7 @@ func wind(v: Vector3, time: float) -> void:
+ func shock(time: float) -> bool:
+ 	if puppet:
+ 		return Coop.forward(self, "shock", [time], 1.0) > 0.0
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down():
+-=======
+-	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or BossGems.parrying(self):
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
++	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down() or BossGems.parrying(self):
+ 		return false
+ 	BossGems.on_debuff(self, "shock")
+ 	if state == State.CHARGE:
+diff --git a/tests/boss_gems_tests.gd b/tests/boss_gems_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/boss_gems_tests.gd
+index aa47d395..9a0110c7 100644
+--- a/tests/boss_gems_tests.gd
++++ b/tests/boss_gems_tests.gd
+@@ -140,11 +140,7 @@ func _fire(p: Player) -> bool:
+ # --- What they are ----------------------------------------------------------------------
+ 
+ func _data() -> void:
+-<<<<<<< 83834f6b (Merge remote-tracking branch 'origin/warden-audio' into wf-take)
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL, "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (%s)" % [BossGems.all_ids()])
+-=======
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "ten new boss gems, three for each of the three bosses and the Whole Knight's Eclipse, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+->>>>>>> 7db601b4 (Pit on Forward+: the OpenGL look (no cream discs round the fighters))
++	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+ 	_check(BossGems.drops_of("luvart") == ["false_halo", "vessels_vigil", "forced_ascension"], "the Tether stays the Chapel's own drop; the new three roll on his kill")
+ 	var bad := []
+ 	for id in ALL:

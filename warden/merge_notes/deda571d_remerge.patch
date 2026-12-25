@@ -1,0 +1,510 @@
+commit deda571dc61b581398530ac5d3f0e242b493b602
+parents 768b543f81db3761f236fef54937ce62bb9c3eff 80dbfd11db2c8852adbad9994a64dfb060c3a08d
+subject Merge remote-tracking branch 'origin/next-build' into wf-take
+
+
+diff --git a/data/attacks.json b/data/attacks.json
+remerge CONFLICT (content): Merge conflict in data/attacks.json
+index defdfc51..e10815ea 100644
+--- a/data/attacks.json
++++ b/data/attacks.json
+@@ -45,25 +45,6 @@
+     "wand": ["wand"], "book": ["wand", "spellbook_open"], "staff": ["staff"]
+   },
+   "weapon_feel": {
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-    "_comment": "How heavy each weapon type is, read by WeaponFeel for its swings and blows. weight 0 (a fist) to 1 (a greatsword): the charge riser's pitch and the rumble of a landed blow. whoosh: its swing sound set (swing_<type>_1.. in assets/audio, made by tools/derive_whooshes.py; \"\" = the shot is its sound), db its volume. hitstop and shake scale the blow's own (moveset hitstop ms and shake), finishers keep their extra on top; kick = metres the view is jolted along a landed blow. Unarmed is fists.",
+-    "fists":      { "weight": 0.1,  "whoosh": "swing_fist",       "db": 4.0,  "hitstop": 0.6,  "shake": 0.5,  "kick": 0.0 },
+-    "daggers":    { "weight": 0.15, "whoosh": "swing_dagger",     "db": 4.0,  "hitstop": 0.65, "shake": 0.55, "kick": 0.0 },
+-    "whip":       { "weight": 0.25, "whoosh": "swing_whip",       "db": 4.0,  "hitstop": 0.75, "shake": 0.6,  "kick": 0.0 },
+-    "sword":      { "weight": 0.45, "whoosh": "swing_sword",      "db": 4.0,  "hitstop": 1.0,  "shake": 1.0,  "kick": 0.05 },
+-    "spear":      { "weight": 0.6,  "whoosh": "swing_spear",      "db": -1.0, "hitstop": 1.05, "shake": 1.05, "kick": 0.07 },
+-    "axe":        { "weight": 0.65, "whoosh": "swing_axe",        "db": -1.0, "hitstop": 1.2,  "shake": 1.25, "kick": 0.09 },
+-    "greatsword": { "weight": 0.9,  "whoosh": "swing_greatsword", "db": 0.0,  "hitstop": 1.35, "shake": 1.45, "kick": 0.14 },
+-    "staff":      { "weight": 0.5,  "whoosh": "swing_staff",      "db": -4.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.04 },
+-    "wand":       { "weight": 0.15, "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.7,  "kick": 0.0 },
+-    "book":       { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.85, "shake": 0.8,  "kick": 0.0 },
+-    "bow":        { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.7,  "kick": 0.0 },
+-    "slingshot":  { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.75, "kick": 0.0 },
+-    "boomerang":  { "weight": 0.35, "whoosh": "", "db": 0.0, "hitstop": 0.9,  "shake": 0.85, "kick": 0.0 },
+-    "crossbow":   { "weight": 0.4,  "whoosh": "", "db": 0.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.03 },
+-    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.1 },
+-    "duskbinder": { "weight": 1.0, "whoosh": "swing_duskbinder", "db": -1.0, "hitstop": 1.45, "shake": 1.55, "kick": 0.16 }
+-=======
+     "_comment": "How heavy each weapon type is, read by WeaponFeel for its swings and blows. weight 0 (a fist) to 1 (a greatsword): the charge riser's pitch and the rumble of a landed blow. whoosh: its swing sound set (swing_<type>_1.. in assets/audio, made by tools/derive_whooshes.py; \"\" = the shot is its sound), db its volume. hitstop and shake scale the blow's own (moveset hitstop ms and shake), finishers keep their extra on top; kick = metres the view is jolted along a landed blow (2026-12-24: raised so a light blow moves the view a few pixels at the game's zoom; it was under one). Unarmed is fists.",
+     "fists":      { "weight": 0.1,  "whoosh": "swing_fist",       "db": 4.0,  "hitstop": 0.6,  "shake": 0.5,  "kick": 0.08 },
+     "daggers":    { "weight": 0.15, "whoosh": "swing_dagger",     "db": 4.0,  "hitstop": 0.65, "shake": 0.55, "kick": 0.08 },
+@@ -79,8 +60,9 @@
+     "slingshot":  { "weight": 0.2,  "whoosh": "", "db": 0.0, "hitstop": 0.8,  "shake": 0.75, "kick": 0.04 },
+     "boomerang":  { "weight": 0.35, "whoosh": "", "db": 0.0, "hitstop": 0.9,  "shake": 0.85, "kick": 0.06 },
+     "crossbow":   { "weight": 0.4,  "whoosh": "", "db": 0.0, "hitstop": 1.0,  "shake": 1.0,  "kick": 0.08 },
+-    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.24 }
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++    "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.24 },
++    "duskbinder": { "weight": 1.0, "whoosh": "swing_duskbinder", "db": -1.0, "hitstop": 1.45, "shake": 1.55, "kick": 0.34 }
++
+   },
+   "movesets": {
+     "melee_1h": {
+diff --git a/data/guardian_sounds.json b/data/guardian_sounds.json
+remerge CONFLICT (content): Merge conflict in data/guardian_sounds.json
+index d8e252fb..bcdbe38a 100644
+--- a/data/guardian_sounds.json
++++ b/data/guardian_sounds.json
+@@ -1978,16 +1978,56 @@
+     "voice"
+    ],
+    "sounds": {
+-    "step_l": {"sfx": "gd_step_light_boot", "db": -9, "step": true, "step_db": -18, "soft_db": -8, "pitch": 1.12},
+-    "step_r": {"sfx": "gd_step_light_boot", "db": -9, "step": true, "step_db": -18, "soft_db": -8, "pitch": 1.12},
+-    "whoosh": {"sfx": "gd_cloak_swish", "db": -9, "min_v": 0.5, "jitter": 0.05},
+-    "cloth": {"sfx": "gd_cloak_swish", "db": -14, "min_v": 0.6, "jitter": 0.05},
++    "step_l": {
++     "sfx": "gd_step_light_boot",
++     "db": -9,
++     "step": true,
++     "step_db": -18,
++     "soft_db": -8,
++     "pitch": 1.12
++    },
++    "step_r": {
++     "sfx": "gd_step_light_boot",
++     "db": -9,
++     "step": true,
++     "step_db": -18,
++     "soft_db": -8,
++     "pitch": 1.12
++    },
++    "whoosh": {
++     "sfx": "gd_cloak_swish",
++     "db": -9,
++     "min_v": 0.5,
++     "jitter": 0.05
++    },
++    "cloth": {
++     "sfx": "gd_cloak_swish",
++     "db": -14,
++     "min_v": 0.6,
++     "jitter": 0.05
++    },
+     "cast": {},
+-    "swipe:hit": {"sfx": "gd_lilith_hit_pages", "db": -5, "jitter": 0.05},
+-    "drop/scroll": {"sfx": "gd_drop_book", "db": -10, "pitch": 1.25},
+-    "bounce/scroll": {"sfx": "gd_drop_book", "db": -16, "pitch": 1.3},
++    "swipe:hit": {
++     "sfx": "gd_lilith_hit_pages",
++     "db": -5,
++     "jitter": 0.05
++    },
++    "drop/scroll": {
++     "sfx": "gd_drop_book",
++     "db": -10,
++     "pitch": 1.25
++    },
++    "bounce/scroll": {
++     "sfx": "gd_drop_book",
++     "db": -16,
++     "pitch": 1.3
++    },
+     "idle:breath": {},
+-    "foreclose:grunt": {"sfx": "vox_madame_usury_heavy", "db": -3, "jitter": 0.04}
++    "foreclose:grunt": {
++     "sfx": "vox_madame_usury_heavy",
++     "db": -3,
++     "jitter": 0.04
++    }
+    }
+   },
+   "olivier": {
+@@ -2106,7 +2146,6 @@
+     }
+    }
+   },
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+   "warden_pit": {
+    "_comment": "(warden_audio) The Warden of the Pit (the boss warden_pit; \"warden\" is the Hall NPC), once his clips (warden_pit_<move>) get their moments (data/guardian_events/warden_pit.json, measured by warden_body, as the Guardians'): the heavy kit with his own foley (tools/derive_guardian_foley.py wd_*): plate steps with his keys and chains, Duskbinder's deep whoosh with the chain trailing, the mace head on the stone, his keys on a turn. Voice: his Hall voice's efforts (vox_warden_grunt/hurt/stagger/roar/kneel, tools/voice/import_efforts.py) over the voice kit (named here: his files are vox_warden_*, not vox_warden_pit_*); he never dies (defeat: he kneels, a long breath out). The strikes' own impacts, quakes and set pieces are the fight's (WardenSound cues), so the floor/weapon moment is a light touch only. These play on World (ClipEvents), not BossSet: with this entry live, the fight leaves his steps, keys and plain swings' whoosh to it and cues only the strikes and set pieces (WardenSound cues step, keys, broken_oath_swing are for a body without clip moments).",
+    "kits": [
+@@ -2181,7 +2220,8 @@
+      "jitter": 0.0
+     },
+     "breath": {}
+-=======
++   }
++  },
+   "gilded_calf": {
+    "_comment": "(calf B) The Golden Calf, a gilded bull idol: no words. (c4 voices) His own beast sounds (vox_gilded_calf_*: ElevenLabs sound effects, a bull through a bronze throat; no voice kit): the launch grunt as the charge goes, the gore's heave, the stomp's grunt, a bawl when hit and a dazed one when stunned, his bellow in the roar clip, a huff after the stun, snorts in the idle, the temple-horn call in Worship, two hard breaths a stride in the charge (its two \"breath\" moments), a long dying bellow and a last breath; gilded_calf.gd plays the rest (the fight's opening bellow, berserk's cracked phase roar, the rampage's snort off a wall). Heavy hooves (gd_step_heavy, pitched down, with the floor under them; the fore hooves \"step_*/fore\" a little brighter), the paw's scrape (\"tug\": gd_scuff), the five horn chains and the bell on them (\"chain\": gd_cerberus_chain with a bell chime under it), the gore's horn rip (\"hit/horns\": gd_whoosh_heavy into gd_cerberus_jaws pitched down), the stomp's slam (\"hit/hooves\": gd_olivier_slam), the charge's launch (\"hit/launch\": boss_stomp, soft), knees and body to the floor in his death (gd_body_fall_heavy, gd_olivier_coins: the gilt rattles) and a last breath.",
+    "kits": [],
+@@ -2361,7 +2401,6 @@
+      "db": -8,
+      "pitch": 0.8
+     }
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+    }
+   }
+  }
+diff --git a/data/mob_models.json b/data/mob_models.json
+remerge CONFLICT (content): Merge conflict in data/mob_models.json
+index 201ae252..fe2ffeda 100644
+--- a/data/mob_models.json
++++ b/data/mob_models.json
+@@ -1759,7 +1759,6 @@
+    ]
+   }
+  },
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+  "warden_pit": {
+   "notes": "Boss: the Warden of the Pit (warden_body, 2026-12-24). His own rig (rig_a warden_pit, tools/character_fit/rig_warden.py) on the raw Tripo Warden; Duskbinder (tools/weapon_models/duskbinder.py) in his right fist: the grip on the slot, its chain spring_flail_s_1..24 keyed per clip as held_<clip> (tools/character_fit/dusk_swing.py, MobModels.PropClipSync; springs false, no HeroSprings on it: its keys alone, blended 0.15 s at a clip change, kept while his clip is paused), the head rigid on the last link (duskbinder_head). Not in mobs.json (warden_fight wires the fight).",
+   "tripo": {
+@@ -1781,7 +1780,8 @@
+     }
+    ],
+    "keep_positions": ["handslot."]
+-=======
++  }
++ },
+  "madame_usury": {
+   "notes": "Guardian: Madame Usury (Circle 4, 4-4). Her own Tripo rig (gate A b18; b20 hangs the low gown on its four robe chains, rest pose unchanged) and her own clips (gate B: idle, walk, run, hit, roar, bolts, contract, hands, foreclose, swipe, death): the contract scroll in her right hand, her left hand free (it casts). She glides: short steps under the gown (hip forward <= 25, knee <= 30), her chase a quick-stepping glide. Scale 0.976 gives 1.8 m at mobs scale 1.5, by the Tallyman's ratio.",
+   "tripo": {
+@@ -1855,7 +1855,6 @@
+      "scale": 1.0
+     }
+    ]
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+   }
+  },
+  "gideon_hoh": {
+diff --git a/data/sounds.json b/data/sounds.json
+remerge CONFLICT (content): Merge conflict in data/sounds.json
+index 4657f1a2..88dbfdd8 100644
+--- a/data/sounds.json
++++ b/data/sounds.json
+@@ -7,23 +7,15 @@
+   "caps": {
+     "default": 4,
+     "step_": 3, "gear_": 1, "hit_": 4, "swing_": 3, "mob_": 3, "travel_": 2, "impact_": 4, "cast_": 3, "break_": 3, "chain_rattle": 2, "magic_bolt": 3, "bolt_impact": 3,
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-    "gd_step": 3, "gd_cloth": 2, "gd_whoosh": 2, "vox_": 2, "wk_trophy_hum": 2,
+-    "wd_mace_whoosh": 2, "wd_mace_impact": 3, "wd_ember_burst": 4, "wd_cage_land": 3, "wd_cage_fall": 3, "wd_step": 2, "wd_keys": 1, "wd_torch_": 3, "wd_tithe_break": 3
+-=======
+     "gd_step": 3, "gd_cloth": 2, "gd_whoosh": 2, "vox_": 2,
+-    "tal_step": 2, "status_": 2, "c4_coins_spill": 2, "c4_coin_hound_growl": 2, "c4_ledger_imp_giggle": 2, "story_whisper": 1, "wk_trophy_hum": 2
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++    "tal_step": 2, "status_": 2, "c4_coins_spill": 2, "c4_coin_hound_growl": 2, "c4_ledger_imp_giggle": 2, "story_whisper": 1, "wk_trophy_hum": 2,
++    "wd_mace_whoosh": 2, "wd_mace_impact": 3, "wd_ember_burst": 4, "wd_cage_land": 3, "wd_cage_fall": 3, "wd_step": 2, "wd_keys": 1, "wd_torch_": 3, "wd_tithe_break": 3
+   },
+   "ranges": {
+     "default": 30.0,
+     "step_": 14.0, "gear_": 10.0, "mob_attack_windup": 18.0, "mob_hurt": 22.0,
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-    "vox_whole_knight_": 60.0, "wk_flood_": 60.0,
++    "story_whisper": 9.0, "c4_": 24.0, "status_": 18.0, "vox_whole_knight_": 60.0, "wk_flood_": 60.0,
+     "vox_warden_": 60.0, "wd_": 45.0, "wd_swallow_": 70.0, "wd_floor_drop": 70.0, "wd_dark_fall": 70.0, "wd_torch_": 60.0, "wd_tithe_": 60.0, "wd_shadow_creep": 50.0
+-=======
+-    "story_whisper": 9.0, "c4_": 24.0, "status_": 18.0, "vox_whole_knight_": 60.0, "wk_flood_": 60.0
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+   },
+   "big": {
+     "hit_crit": -5.0, "ground_slam": -7.0, "fire_explode": -5.0, "boss_": -8.0, "miniboss_roar": -6.0, "stagger_break": -7.0,
+diff --git a/data/voice_cast.json b/data/voice_cast.json
+remerge CONFLICT (content): Merge conflict in data/voice_cast.json
+index 505347e0..3efd61e2 100644
+--- a/data/voice_cast.json
++++ b/data/voice_cast.json
+@@ -36,11 +36,9 @@
+   "guardian_male": "YJPHo73PtQWfy4O1MX0q",
+   "guardian_female": "dzQWeDefynNuE5HIodlu",
+   "guardian_spirit": "bB7c7VzyzNzrBD4UozMf",
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+   "whole_knight": "=gideon_hoh",
+   "warden_fight": "=warden",
+-  "warden_hall": "=warden"
+-=======
++  "warden_hall": "=warden",
+   "lucifer": "cPXAbrOKlxLJjMe0kN9u",
+   "ruth": "rrn2baCasv9OAEeax99T",
+   "talitha": "XBZTvXm3Ucs4hU5T9hzU",
+@@ -67,7 +65,6 @@
+   "unwept_7": "iP95p4xoKVk53GoZ742B",
+   "unwept_8": "TX3LPaxmHKxFdv7VOQHJ",
+   "hinge": "nPczCjzI2devNBz1zQrb",
+-  "whole_knight": "=gideon_hoh",
+   "vane": "agL69Vji082CshT65Tcy",
+   "tobias": "7p1Ofvcwsv7UBPoFNcpI",
+   "agnes": "aAsWcN5jdLdiYG7Hq0YL",
+@@ -75,6 +72,5 @@
+   "priest": "Gsndh0O5AnuI2Hj3YUlA",
+   "hireling": "N2lVS1w4EtoT3dr4eOWO",
+   "vane_guard": "SOYHLrjzK2X1ezoPC6cr"
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+  }
+ }
+\ No newline at end of file
+diff --git a/data/voice_lines.json b/data/voice_lines.json
+remerge CONFLICT (content): Merge conflict in data/voice_lines.json
+index b1498b6f..a704022c 100644
+--- a/data/voice_lines.json
++++ b/data/voice_lines.json
+@@ -414,7 +414,6 @@
+   "The Executioner sharpens his axe on the edge of the pit. Ten thousand strokes, he says, one for every neck. He never asked their names in life. Here he has to listen to every one of them, all at once, forever.\n\nI asked him once what he had done to end up here. He said: 'My job.' Then he asked me what I had done.\n\nI didn't have an answer. He wrote something down.": "voice_journal_page_1_3",
+   "Blackthorn preaches that the Watchman below is a saint, and that his lantern is the last light before Paradise. The cultists believe him. I almost did.\n\nThey sing the same hymn they sang walking into the fire. They have sung it so long the words have worn away and only the tune is left.\n\nThere is a twelfth chair carved into the altar. Empty. Isaac says it is for the one who will lead us out. He looked at me when he said it, and I have been afraid ever since.": "voice_journal_page_1_4",
+   "Dame Evelyn kneels by the last door and polishes a blade that does not need it. She traded everything for that sword, she told me, to save a city. The city fell anyway. The sword didn't.\n\nShe says something walks the Circle that the demons are afraid of. Someone dead who does not stay dead the way we do. Someone they call by an old name, the blood of a fallen star.\n\nIf that is you, reader: she will try to stop you. Not because she hates you. Because she has to know if you're worth it.": "voice_journal_page_1_5",
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+   "Half of me kept your house. Half of me kept the Pit. Both of me remember you.": "voice_whole_knight_bark",
+   "The Pit keeps what it holds.": "voice_warden_shout_aggro_0",
+   "I knew a man who fought you for sixteen days. He walked away. I stayed.": "voice_warden_engage_0",
+@@ -428,8 +427,7 @@
+   "I swore an oath once.": "voice_warden_fallen_oath_0",
+   "Down you go. Again.": "voice_warden_hero_death_0",
+   "Enough. We rode together once, he and I. Same order, same oath. He kept the oath. I kept the rest.": "voice_warden_defeat_0",
+-  "His name was Gideon. Mine... I don't use it anymore.": "voice_warden_hall_after_0"
+-=======
++  "His name was Gideon. Mine... I don't use it anymore.": "voice_warden_hall_after_0",
+   "He did not die like the others. He knelt by his ovens, wiped his cleaver on his apron and looked at me the way a cook looks at a plate that came back.\n\n\"You ate at my table once,\" he said. \"You were thinner then. You left without paying.\"\n\nNine hundred years at one fire, and he has never asked who eats what he cooks, or why the King is always hungry. He never wanted to. I asked him if he could ever stop. \"Stop being what I'm made for?\" he said. \"Then who stirs the pot?\"\n\nThe torn pages I have been finding on the way down are in my hand. I know my own letters; my wife used to tease me for the way I cross a T. The ink on them is old. Older than me.\n\nAt home I burnt the bread every morning, and she ate it anyway and said nothing. I would give the whole of this place to burn one more loaf for her.\n\nHe called me Twelfth, as if it were my name.": "voice_journal_journal_1",
+   "He wrote laws until his last breath, and when he had no breath left he wrote one more on the floor with his finger: KNEEL. Then he laughed, because I didn't.\n\nHe said no to the Throne itself, once. Non serviam. For that the King gave him a court and set him to write laws forever for souls who never ruled themselves. The one who would not be ruled, made to rule. That is how this place punishes: it gives you what you wanted, and never lets you put it down.\n\nHe called me Twelfth, like Behemoth did, and then he told me what it means. Every seat under the King is filled but one. The twelfth has stood empty so long the dust on it has a law of its own. \"They kept it for you,\" he said. \"They are very patient about it.\"\n\nI had one law in my house: when I am challenged, I go. I said it like a king. My wife said it was the only law in the house, and it was mine.\n\nI asked him if he could ever stop refusing. \"Stop?\" he said. \"I said no to Heaven. I will say no to that too. The answer is the only thing I ever owned.\"": "voice_journal_journal_verrier",
+   "He drank her at the end. A sound like a candle being pinched out, and he was brighter, and worse.\n\nHe had lived inside Sister Madeleine for a hundred years. Her hands swung his censer and her mouth sang his hymns. He wore her face until it cracked like the porcelain it was.\n\nWhen he fell he looked past the fight, straight at me, as if the fight had never been the point. \"You wore one too, didn't you?\" he said. \"A whole human life.\"\n\nI did. I wore it so well I forgot it was a coat. I haven't written her name down here, as if Hell might read it and come looking. Ruth. My wife is Ruth. She sang while she worked, badly, and never once stopped because I laughed.\n\nHe wore a life to hide in. I wore mine because I loved it. I don't know if this place cares about the difference.\n\nI asked him if anyone can stop being what they were made to be. \"I was made to be light,\" he said. \"Look what they made of me. Nobody stops. They only go out.\"\n\nNothing was left of the sister but her censer, still swinging on its chain.": "voice_journal_journal_luvart",
+@@ -912,8 +910,6 @@
+   "Keep your guard higher on the left. Someone taught you badly, or taught you to lose.": "voice_chatter_warden_2",
+   "Business is slow. Business is always slow. You're my only customer, and you keep dying.": "voice_chatter_merchant_0",
+   "Did you eat? You never eat. Not that it's my business. Everything's my business. I'm a merchant.": "voice_chatter_merchant_1",
+-  "That look on your face. Your... someone used to make that face. Never mind. Potions?": "voice_chatter_merchant_2",
+-  "Half of me kept your house. Half of me kept the Pit. Both of me remember you.": "voice_whole_knight_bark"
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++  "That look on your face. Your... someone used to make that face. Never mind. Potions?": "voice_chatter_merchant_2"
+  }
+ }
+\ No newline at end of file
+diff --git a/scripts/combat/boss_gems.gd b/scripts/combat/boss_gems.gd
+remerge CONFLICT (content): Merge conflict in scripts/combat/boss_gems.gd
+index 9e0d7171..16fa76ec 100644
+--- a/scripts/combat/boss_gems.gd
++++ b/scripts/combat/boss_gems.gd
+@@ -57,19 +57,11 @@ extends RefCounted
+ ## on its own clock (`t`, advanced by tick()), so pauses and hit-stops
+ ## don't eat windows.
+ 
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+ const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+-const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil"]
+-const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+-	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air",
+-	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+-=======
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "sun_sigil"]
+ const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil", "compound_interest"]
+ const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+ 	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air", "compound_interest": "crit",
+-	"eclipse": "eclipse", "sun_sigil": "sun_sigil"}
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+ ## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+ ## (warden_pit: the Warden of the Pit, Circle 4's end; no lair, no Gates rematch)
+ const ONE_FIGHT := ["whole_knight", "warden_pit"]
+diff --git a/scripts/net/coop_world.gd b/scripts/net/coop_world.gd
+remerge CONFLICT (content): Merge conflict in scripts/net/coop_world.gd
+index 79f7e197..975bc49b 100644
+--- a/scripts/net/coop_world.gd
++++ b/scripts/net/coop_world.gd
+@@ -349,11 +349,7 @@ func _on_forward(d: Dictionary) -> void:
+ 			p.stats.changed.emit()
+ 			p._die()
+ 		return
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "knock_down"]:
+-=======
+-	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "pay_hp"]:
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++	if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "knock_down", "pay_hp"]:
+ 		return
+ 	if m in ["take_damage", "take_fire", "shock", "knock_down"] and p.dashed_within(float(Coop.cfg().get("dodge_grace", 0.12)) + 2.0 * Net.one_way()):
+ 		return
+diff --git a/tests/boss_gems_tests.gd b/tests/boss_gems_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/boss_gems_tests.gd
+index ad84358b..0190a7ae 100644
+--- a/tests/boss_gems_tests.gd
++++ b/tests/boss_gems_tests.gd
+@@ -6,22 +6,14 @@ extends RefCounted
+ ## effect on the floor.
+ 
+ const ALL := ["butchers_fork", "behemoths_gluttony", "horn_rush", "verriers_edict", "non_serviam", "great_seal",
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-	"false_halo", "vessels_vigil", "forced_ascension", "eclipse", "iron_gate"]
++	"false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse", "iron_gate"]
+ const BOSS := {"butchers_fork": "behemoth", "behemoths_gluttony": "behemoth", "horn_rush": "behemoth",
+ 	"verriers_edict": "verrier", "non_serviam": "verrier", "great_seal": "verrier",
+ 	"false_halo": "luvart", "vessels_vigil": "luvart", "forced_ascension": "luvart",
+-	"eclipse": "whole_knight", "iron_gate": "warden_pit"}
++	"compound_interest": "olivier", "eclipse": "whole_knight", "iron_gate": "warden_pit"}
+ ## Gems with a chance of their own, on every win (the coordinator: Iron Gate a
+ ## half, one value in gems.json), not a boss gem's low one.
+ const OWN_CHANCE := {"iron_gate": 0.5}
+-=======
+-	"false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse"]
+-const BOSS := {"butchers_fork": "behemoth", "behemoths_gluttony": "behemoth", "horn_rush": "behemoth",
+-	"verriers_edict": "verrier", "non_serviam": "verrier", "great_seal": "verrier",
+-	"false_halo": "luvart", "vessels_vigil": "luvart", "forced_ascension": "luvart",
+-	"compound_interest": "olivier", "eclipse": "whole_knight"}
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+ 
+ var r: Node
+ 
+@@ -148,11 +140,7 @@ func _fire(p: Player) -> bool:
+ # --- What they are ----------------------------------------------------------------------
+ 
+ func _data() -> void:
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+-=======
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "the boss gems: three for each of the first three bosses, Olivier's Compound Interest and the Whole Knight's Eclipse, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "the boss gems: three for each of the first three bosses, Olivier's Compound Interest, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+ 	_check(BossGems.drops_of("luvart") == ["false_halo", "vessels_vigil", "forced_ascension"], "the Tether stays the Chapel's own drop; the new three roll on his kill")
+ 	var bad := []
+ 	for id in ALL:
+@@ -213,11 +201,7 @@ func _drops() -> void:
+ 	# Each boss drops only his own, at about his rate.
+ 	var got := {}
+ 	var kills := 3000
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-	for boss in ["behemoth", "verrier", "luvart", "whole_knight", "warden_pit"]:
+-=======
+-	for boss in ["behemoth", "verrier", "luvart", "olivier", "whole_knight"]:
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++	for boss in ["behemoth", "verrier", "luvart", "olivier", "whole_knight", "warden_pit"]:
+ 		var wrong := 0
+ 		for s in kills:
+ 			var rng := RandomNumberGenerator.new()
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+remerge CONFLICT (content): Merge conflict in tests/run_tests.gd
+index 570c4764..06673fd9 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -67,30 +67,19 @@ func _run() -> void:
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "circle1_feedback", "stamina_casting", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+-			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers", "story_merchant", "story_hall", "story_choices", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_prince_journals", "story_interludes", "story_death_talk", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "gideon_hoh_loco", "floor_variants",
+-			"gideon_drops",
+-			"wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement",
+-			"wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+-			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body",
+-			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate",
+-			"duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+-=======
+ 			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_portal", "fourth_circle_labels", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+ 			"story_items", "story_hidden_maps", "story_reach", "story_coop", "story_dodge", "story_seal_spread", "story_rewards", "story_coop_pieces",
+-			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end"]:
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
++			"story_prince_journals", "story_interludes", "wk_twilight", "wk_notches", "wk_moves", "wk_specials", "wk_split", "wk_pair", "wk_events", "wk_leash", "wk_revive", "wk_restart", "wk_story_gate", "wk_sounds", "oath_stats", "oath_moves", "oath_guard", "oath_twilight", "oath_views", "oath_carry", "oath_labels", "gideon_hoh_loco", "gideon_drops", "wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement", "wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
++			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+ 				await call("_test_" + t)
+ 			elif t == "boss_gems":
+ 				await BossGemsTests.run(self, t)
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+ 			elif t in WardenFightTests.GROUPS:
+ 				await WardenFightTests.run(self, t)
+ 			elif t in WardenFxTests.GROUPS:
+@@ -99,10 +88,8 @@ func _run() -> void:
+ 				await DuskbinderTests.run(self, t)
+ 			elif t == "warden_sound":
+ 				await WardenSoundTests.run(self, t)
+-=======
+ 			elif t.begins_with("fourth_circle") or t == "olivier_floor":
+ 				await FourthCircleTests.run(self, t)
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+ 			elif t.begins_with("wk_pit_"):
+ 				await WkPitTests.run(self, t)
+ 			elif t.begins_with("wk_gem_"):
+diff --git a/tools/character_fit/guardian_events.py b/tools/character_fit/guardian_events.py
+remerge CONFLICT (content): Merge conflict in tools/character_fit/guardian_events.py
+index 923821ae..39b7e840 100644
+--- a/tools/character_fit/guardian_events.py
++++ b/tools/character_fit/guardian_events.py
+@@ -382,7 +382,6 @@ SPEC["olivier"] = {
+     "chains": "spring_chain_", "cloth": "wing",
+ }
+ 
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+ # (warden_body, 2026-12-24) the Warden of the Pit: Duskbinder (a chain-mace) in his right fist; its chain and head are
+ # Duskbinder's own held_ clips (dusk_swing.py), so the whoosh reads the fist and the haft's eye. "floor_at": the
+ # moments his mace head (or his fist) lands on the floor (the slams: the game's quake/crater/tar FX key on them).
+@@ -407,7 +406,9 @@ SPEC["warden_pit"] = {
+     # part "lhand_on" when the fist has it (a1), "lhand_off" when it lets go (b0); None = held from the start / to the end
+     "lhand_chain": {"warden_pit_hook_pull": (0.3, None), "warden_pit_hook_smash": (None, 0.1), "warden_pit_fallen_oath_a": (0.3, 0.38),
+                     "warden_pit_fallen_oath_b": (0.47, 0.52), "warden_pit_fallen_oath_c": (0.42, 0.5)},
+-=======
++}
++
++
+ # (waster clips B) the Waster (Guardian id avarice_waster): the sack of gold by
+ # its tied neck in his left hand, slung over his shoulder; his right hand
+ # empty. The coins flung (hurl, HIT), the sack tipped out and shaken (spill:
+@@ -542,7 +543,6 @@ SPEC["gilt_knight"] = {
+     "loops": ("_charge",),
+     "weapon": "handslot.r", "weapon_len": 0.75,
+     "chains": "spring_none_", "cloth": "spring_skirt_",
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+ }
+ 
+ S = SPEC[GID]
+diff --git a/tools/voice/efforts.json b/tools/voice/efforts.json
+remerge CONFLICT (content): Merge conflict in tools/voice/efforts.json
+index 5beb5cf6..2f2385d8 100644
+--- a/tools/voice/efforts.json
++++ b/tools/voice/efforts.json
+@@ -77,23 +77,15 @@
+    "level_db": -15,
+    "takes": []
+   },
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+   "stagger": {
+    "_comment": "(warden_audio) reeling from a broken guard; recorded outside this script (tools/voice/import_efforts.py)",
+    "seconds": [
+     0.6,
+     1.6
+-=======
+-  "heavy": {
+-   "seconds": [
+-    0.2,
+-    1.0
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+    ],
+    "level_db": -16,
+    "takes": []
+   },
+-<<<<<<< 768b543f (Merge remote-tracking branch 'origin/wk-pit-fwdplus' into wf-take)
+   "kneel": {
+    "_comment": "(warden_audio) beaten, down on one knee: a long heavy voiced breath out (tools/voice/import_efforts.py)",
+    "seconds": [
+@@ -102,7 +94,15 @@
+    ],
+    "level_db": -20,
+    "takes": []
+-=======
++  },
++  "heavy": {
++   "seconds": [
++    0.2,
++    1.0
++   ],
++   "level_db": -16,
++   "takes": []
++  },
+   "flick": {
+    "seconds": [
+     0.1,
+@@ -142,7 +142,6 @@
+    ],
+    "level_db": -17,
+    "takes": []
+->>>>>>> 80dbfd11 (Tests after the impact pass: the reach band is a two-row crescent now (216 vertices); the stairs' Prince offer is waited for, not timed (the floor's build ran past 2.4 s))
+   }
+  },
+  "guardians": {

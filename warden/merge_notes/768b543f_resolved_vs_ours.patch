@@ -1,0 +1,459 @@
+diff --git a/data/codex.json b/data/codex.json
+index 5a9a730d..725c6293 100644
+--- a/data/codex.json
++++ b/data/codex.json
+@@ -238,7 +238,8 @@
+     "vessels_vigil": "She prayed for him every night of her life. In death she has changed whom she prays for.",
+     "forced_ascension": "Luvart raised the faithful toward Heaven, and let go when they were high enough to break.",
+     "eclipse": "Sun and fire wore one armour and called it whole. Darken the sun, and for a breath both halves of him fight for you.",
+-    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down."
++    "iron_gate": "He kept the Pit's gate so long he became it. Stand inside his iron, and nothing that falls on you can throw you down.",
++    "sun_sigil": "Two weeks on that field, and the sun on his breast turned every blow. Each one he answered."
+   },
+   "curses": {
+     "bloodthirst": {"sin": "The thirst of Count Varga, who drank his tenants dry and called it rent."},
+diff --git a/data/gems.json b/data/gems.json
+index 3128434f..4ff555c9 100644
+--- a/data/gems.json
++++ b/data/gems.json
+@@ -633,6 +633,7 @@
+   "vessels_vigil": {"name": "Vessel's Vigil", "category": "buff", "kind": "buff", "role": "passive", "desc": "When a blow leaves you under 25% health, Sister Madeleine's ghost kneels beside you and prays for 4 s: you take half damage. Then she rests for 90 s. Only Luvart drops it.", "element": "holy", "below": 0.25, "time": 4.0, "time_per_level": 0.2, "taken": 0.5, "rest": 90.0, "rest_per_level": 3.0, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "forced_ascension": {"name": "Forced Ascension", "category": "close", "cast": 1.2, "kind": "skill", "role": "attack", "desc": "Lifts every enemy around you into the air for 1.5 s, helpless, then throws them down into the floor. Guardians and bosses only rise a little and are slowed. Only Luvart drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 1.8, "damage_per_level": 0.12, "cooldown": 14.0, "mana": 26, "radius": 4.5, "lift": 2.2, "hold": 1.5, "big_lift": 0.45, "big_slow": 0.5, "big_slow_time": 2.5, "knock": 4, "stun": 0.6, "release": 0.42, "anim": "Ascend_Raise", "lock": 0.6, "rarity": 0, "boss_drop": "luvart", "drop_chance": 0.08},
+   "eclipse": {"name": "Eclipse", "category": "close", "cast": 0.8, "kind": "skill", "role": "support", "desc": "Darkens the sun for 6 s and turns the Whole Knight's twilight in your favour. In his Pit your Sickness and Burden drain away and none builds: his light strengthens and heals you (+20% damage, 1.5% of your health a second, more from every heal) and his dark quickens and feeds you (+20% speed, 5 mana a second, your blows drink back 6%). Anywhere else you carry a small twilight of your own, 4.5 m round you and turning: enemies in its light are Sickened (their blows on you land 25% softer, yours on them 20% harder), enemies in its dark are Burdened (35% slower) and it drinks their life into you. Guardians and bosses suffer about half. Only the Whole Knight drops it.", "element": "holy", "damage_type": "magic", "damage_mult": 0.3, "damage_per_level": 0.1, "cooldown": 18.0, "mana": 24, "time": 6.0, "time_per_level": 0.2, "dawn_damage": 0.2, "dawn_per_level": 0.01, "dawn_heal": 0.015, "dawn_heal_mult": 1.25, "dusk_speed": 0.2, "dusk_mana": 5.0, "dusk_lifesteal": 0.06, "purge": 4.0, "radius": 4.5, "turn_deg_s": 60.0, "sick_cut": 0.25, "big_sick_cut": 0.12, "burden_slow": 0.35, "big_slow": 0.15, "drain_every": 0.5, "drain_heal": 0.5, "release": 0.4, "lock": 0.6, "anim": "Eclipse_Cast", "rarity": 0, "boss_drop": "whole_knight", "drop_chance": 0.08, "first_win_chance": 1.0},
+-  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5}
++  "iron_gate": {"name": "Iron Gate", "category": "close", "cast": 0.6, "kind": "skill", "role": "support", "desc": "Iron bars burst up out of the floor round your feet and hold you there: for 6 s nothing can knock you down. A blow that would have thrown you flat rings off the bars instead. Only the Warden of the Pit drops it.", "element": "physical", "cooldown": 20.0, "mana": 18, "time": 6.0, "time_per_level": 0.25, "release": 0.45, "lock": 0.7, "anim": "Seal_Slam", "rarity": 0, "boss_drop": "warden_pit", "drop_chance": 0.5},
++  "sun_sigil": {"name": "Sun Sigil", "category": "close", "cast": 0.0, "kind": "skill", "role": "support", "desc": "Raises Ser Gideon's sun sigil at your chest. For 1.2 s every blow on you is parried: it does you no harm, and whoever struck is opened for a riposte. Your next blow on them within 2.5 s is a sure critical for double damage. A judgement from Heaven still lands. Only Gideon gives it up.", "element": "holy", "look": "sun_sigil", "window": 1.2, "window_per_level": 0.04, "riposte_time": 2.5, "riposte_bonus": 1.0, "riposte_per_level": 0.05, "open_stun": 0.5, "cooldown": 30.0, "mana": 16, "lock": 0.2, "anim": "Sigil_Raise", "rarity": 0, "boss_drop": "gideon", "drop_chance": 0.5, "drop_where": "after his fight, spared or finished", "_comment": "drop_chance 0.5: half the time (AMSA, 2026-12-24, of 0.06, 0.5 and 1.0; it was 1.0, sure, as his fight comes once a save)."}
+  }
+ }
+\ No newline at end of file
+diff --git a/data/items.json b/data/items.json
+index a16437ac..ee84e9ed 100644
+--- a/data/items.json
++++ b/data/items.json
+@@ -38,7 +38,8 @@
+     "broken_halo": {"name": "Broken Halo", "base": "book", "cells": [2, 2], "class": "mage", "physical_damage": 0, "magic_damage": 11, "speed": 1.0, "range": 240, "type": "magic", "projectile": true, "tint": "#c8a050", "glow": "#2a1e08", "halo_burst": {"radius": 3.5, "mult": 0.8, "every": 1.0}, "boss_drop": "luvart", "special": "A shard of Luvart's halo. Every dash sends a short golden shockwave out around you (80% of a blow, at most once a second). Only Luvart drops it."},
+     "censer_of_louviers": {"name": "Censer of Louviers", "base": "staff", "cells": [1, 4], "class": "mage", "physical_damage": 0, "magic_damage": 15, "speed": 0.7, "range": 300, "type": "magic", "projectile": true, "tint": "#5a5048", "glow": "#201810", "incense": {"share": 0.25, "time": 3.0, "radius": 1.8, "every": 0.8}, "boss_drop": "luvart", "special": "Sister Madeleine's censer. Its blows leave a cloud of incense that burns what stands in it for 3 s (25% of the blow a tick). Only Luvart drops it."},
+     "twilight_oath": {"name": "Twilight Oath", "base": "sword", "cells": [2, 3], "class": "fighter", "physical_damage": 13, "magic_damage": 0, "speed": 0.8, "range": 46, "type": "physical", "tint": "#8a7a5a", "glow": "#2a1a08", "twilight": {"mark": 4.0, "radius": 2.5, "mult": 1.0, "every": 1.0}, "boss_drop": "whole_knight", "special": "The Whole Knight's own pair: his flail in the right hand is Dusk, his sun shield on the left is Dawn. Hold attack to guard behind the shield (it takes 60% of a blow from the front), let go to bring the flail down. A foe struck by both halves within 4 s is caught on the twilight line: it bursts, a full blow to it and to all within 2.5 m (at most once a second). Only the Whole Knight drops it."},
+-    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."}
++    "duskbinder": {"name": "Duskbinder", "base": "greatsword", "cells": [2, 4], "class": "fighter", "physical_damage": 28, "magic_damage": 0, "speed": 0.55, "range": 55, "type": "physical", "tint": "#4a4038", "glow": "#2a0e04", "duskbinder": {"down": 1.1, "boss_break": 1.5}, "boss_drop": "warden_pit", "special": "The Warden of the Pit's own chain-mace: a huge iron head on a long chain, swung two-handed. Slow, but every blow breaks a raised guard, and the combo's last blow and the charged Pit Slam throw what they hit to the floor for a moment (Guardians and bosses aren't thrown: they take half again the Break). Only the Warden drops it."},
++    "dawnbreaker": {"name": "Dawnbreaker", "base": "greatsword", "cells": [1, 4], "class": "fighter", "physical_damage": 14, "magic_damage": 6, "speed": 0.6, "range": 50, "type": "physical", "element": "holy", "boss_drop": "gideon", "special": "Ser Gideon's own greatsword. Its edge carries holy light: part of every blow is holy (magic) damage. Its charged swing is Dawn Arc: a rising cut that sends a crescent of dawn along the floor, striking everything it runs through. Only Gideon gives it up, spared or finished."}
+   },
+   "armor": {
+     "helmet":     { "name": "Helmet", "cells": [2, 2], "slot": "helmet", "defence": 3 },
+diff --git a/scripts/combat/boss_gems.gd b/scripts/combat/boss_gems.gd
+index 81b1d406..a7617b90 100644
+--- a/scripts/combat/boss_gems.gd
++++ b/scripts/combat/boss_gems.gd
+@@ -46,22 +46,31 @@ extends RefCounted
+ ##                       hold him: for a few seconds nothing can knock him
+ ##                       down (Player.knock_down asks knockdown_immune);
+ ##                       a knockdown it stops rings off the bars instead.
++## Gideon's (GideonDrops: after his fight, spared or finished)
++##   sun_sigil           (skill) his sun sigil raised at your chest: for a
++##                       short window every blow on you is parried (no harm,
++##                       Player.take_damage) and opens its striker for a
++##                       riposte (your next blow on it: a sure crit for more).
++##                       Heaven's wipes (raw >= UNPARRIABLE) still land.
+ ##
+ ## A hero's running state is a dictionary on the hero (meta "boss_gems"),
+ ## on its own clock (`t`, advanced by tick()), so pauses and hit-stops
+ ## don't eat windows.
+ 
+-const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate"]
++const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+ const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil"]
+ const ICONS := {"butchers_fork": "physical", "behemoths_gluttony": "strength", "horn_rush": "dash", "verriers_edict": "holy",
+ 	"non_serviam": "crit", "great_seal": "shield", "false_halo": "holy", "vessels_vigil": "heal", "forced_ascension": "air",
+-	"eclipse": "eclipse", "iron_gate": "iron_gate"}
++	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+ ## Bosses fought once (no rematch, no lair): their gem's tooltip says "a win".
+ ## (warden_pit: the Warden of the Pit, Circle 4's end; no lair, no Gates rematch)
+ const ONE_FIGHT := ["whole_knight", "warden_pit"]
+ ## Names for tooltips of bosses whose mob data lives with their fight (their
+ ## own "name" wins once it is in GameData.mobs).
+ const BOSS_NAMES := {"warden_pit": "the Warden of the Pit"}
++## A blow this big is a wipe, not a blow (Final Judgement, Ground the Storm, the Unbroken
++## Prayer's answer: take_damage(1e9, ...)): the Sun Sigil never parries it.
++const UNPARRIABLE := 1.0e7
+ 
+ 
+ # --- What they are ------------------------------------------------------------------
+@@ -141,7 +150,8 @@ static func spawn_drops(boss: String, parent: Node, pos: Vector3, rng: RandomNum
+ static func state(p: Node) -> Dictionary:
+ 	if not p.has_meta("boss_gems"):
+ 		p.set_meta("boss_gems", {"t": 0.0, "stacks": 0, "combat_t": -99.0, "fade_t": 0.0, "berserk": false,
+-			"edict_next": 0.0, "defiance": 0.0, "vigil_until": -1.0, "vigil_ready": 0.0, "debuff_t": {}, "check_t": 0.0, "worn": {}})
++			"edict_next": 0.0, "defiance": 0.0, "vigil_until": -1.0, "vigil_ready": 0.0, "debuff_t": {}, "check_t": 0.0, "worn": {},
++			"sigil_until": -1.0, "sigil_len": 0.0, "parried": 0, "ripostes": {}})
+ 	return p.get_meta("boss_gems")
+ 
+ 
+@@ -156,7 +166,7 @@ static func reset(p: Player) -> void:
+ 	end_eclipse(p)
+ 	end_iron_gate(p)
+ 	st.iron_gate_cast = int(st.get("iron_gate_cast", 0)) + 1  # (a cast under way won't rise)
+-	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx"]:
++	for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx", "sigil_fx"]:
+ 		if st.has(k) and is_instance_valid(st[k]):
+ 			(st[k] as Node).queue_free()
+ 		st.erase(k)
+@@ -167,6 +177,8 @@ static func reset(p: Player) -> void:
+ 	st.berserk = false
+ 	st.defiance = 0.0
+ 	st.vigil_until = -1.0
++	st.sigil_until = -1.0
++	st.ripostes = {}
+ 
+ 
+ # --- Casting --------------------------------------------------------------------------
+@@ -206,6 +218,8 @@ static func cast(p: Player, gem: Item) -> bool:
+ 			_eclipse(p, gem)
+ 		"iron_gate":
+ 			_iron_gate(p, gem)
++		"sun_sigil":
++			raise_sigil(p, gem)
+ 		_:
+ 			return false
+ 	return true
+@@ -566,6 +580,8 @@ static func replay(p: Player, d: Dictionary) -> void:
+ 			p.model.play_once("Horn_Rush", 1.0, 0.05)
+ 			BossGemFx.rush_start(p.fx_world(), p, dir, 0.36)
+ 			Sfx.skill("horn_rush", "cast", p)
++		"parry":
++			BossGemFx.parry_ring(p, p.global_position + Vector3(float(d.get("dx", 0.0)), 0.0, float(d.get("dz", 1.0))))
+ 
+ 
+ ## The gear button again while a recast is open (the fork's yank, the
+@@ -1166,6 +1182,130 @@ class EclipseField extends Node3D:
+ 			BossGemFx.eclipse_unmark(marks[e])
+ 		marks.clear()
+ 		BossGemFx.eclipse_fade(self)
++# --- Sun Sigil (Gideon's) ----------------------------------------------------------------
++
++## The window `gem` parries for (s).
++static func sigil_window(gem: Item) -> float:
++	var d := gem.def
++	return float(d.get("window", 1.2)) + float(d.get("window_per_level", 0.0)) * (_level(gem) - 1)
++
++
++## What a riposte adds to its blow's damage (the "+X%" pool).
++static func riposte_bonus(gem: Item) -> float:
++	var d := gem.def
++	return float(d.get("riposte_bonus", 1.0)) + float(d.get("riposte_per_level", 0.0)) * (_level(gem) - 1)
++
++
++## Raises the Sun Sigil on `p` as its gem's button does: a gold sun flashes
++## at the chest and every blow on the hero is parried until the window
++## closes (parry(); parrying() tells whether it is open). `gem` is the one
++## raised, for its window and riposte (null: a fresh level-1 Sun Sigil, so a
++## test or other code can raise it with no gem socketed). The gem's cost and
++## cooldown are the button's (fire_gear), not this.
++static func raise_sigil(p: Player, gem: Item = null) -> void:
++	_sun_sigil(p, gem if gem else ItemFactory.gem("sun_sigil"))
++
++
++static func _sun_sigil(p: Player, gem: Item) -> void:
++	var st := state(p)
++	var w := sigil_window(gem)
++	var old: Variant = st.get("sigil_fx")
++	if old != null and is_instance_valid(old):
++		(old as Node).queue_free()
++	st.sigil_fx = BossGemFx.sun_flash(p, w)
++	Sfx.skill("sun_sigil", "cast", p)
++	if p.puppet:
++		return
++	st.sigil_until = float(st.t) + w
++	st.sigil_len = w
++	st.sigil_gem = gem
++
++
++## Whether the Sun Sigil's window is open on `p`.
++static func parrying(p: Node) -> bool:
++	if p == null or not p.has_meta("boss_gems"):
++		return false
++	var st := state(p)
++	return float(st.t) < float(st.sigil_until)
++
++
++## Player.take_damage asks first: true when the blow is parried (it does
++## nothing). A blow with a source (`from`: where it came from, or who) rings
++## off the sigil and opens the nearest foe there for a riposte; a tick with
++## none (burning ground) is just turned aside. A wipe is never parried.
++static func parry(p: Player, raw: float, from: Variant = null) -> bool:
++	if p == null or p.puppet or raw >= UNPARRIABLE or not parrying(p):
++		return false
++	if from == null:
++		return true
++	var st := state(p)
++	st.parried = int(st.parried) + 1
++	var gem: Item = st.get("sigil_gem")
++	var d: Dictionary = gem.def if gem else _d("sun_sigil")
++	var at := p.global_position
++	if is_instance_valid(from) and from is Node3D:
++		at = (from as Node3D).global_position
++	elif from is Vector3:
++		at = from
++	var foe := _striker(p, from, at)
++	var until := float(st.t) + float(d.get("riposte_time", 2.5))
++	var bonus := riposte_bonus(gem) if gem else float(d.get("riposte_bonus", 1.0))
++	if foe:
++		st.ripostes[foe.get_instance_id()] = {"e": weakref(foe), "until": until, "bonus": bonus}
++		if not _big(foe) and not foe.health.dead:
++			foe.health.apply_status("stun", float(d.get("open_stun", 0.5)))
++	else:
++		# (a shot from afar: the next blow on anyone is the riposte)
++		st.ripostes[0] = {"e": null, "until": until, "bonus": bonus}
++	var t := float(st.t)
++	# (the look and its hitstop at most five times a second: a stream of
++	# blows, a beam's ticks, is all parried but rings once in a while)
++	if t - float(st.get("parry_fx_t", -9.0)) > 0.2:
++		st.parry_fx_t = t
++		BossGemFx.parry_ring(p, at)
++		Sfx.skill("sun_sigil", "impact", p)
++		_share(p, {"bg": "parry", "dx": snappedf(at.x - p.global_position.x, 0.01), "dz": snappedf(at.z - p.global_position.z, 0.01)})
++	return true
++
++
++## Who struck from `from`: the node itself, or the nearest foe within reach
++## of where the blow came from (null for a shot from afar, and for a point
++## at the hero himself: a shot's impact, a blast on him, opens no bystander).
++static func _striker(p: Player, from: Variant, at: Vector3) -> Node:
++	if is_instance_valid(from) and from is Node and (from as Node).is_in_group("enemies"):
++		return from
++	if not is_instance_valid(from) and Vector2(at.x - p.global_position.x, at.z - p.global_position.z).length() < 0.8:
++		return null
++	var best: Node = null
++	var best_d := 2.6
++	for e in p.get_tree().get_nodes_in_group("enemies"):
++		if e.health.dead:
++			continue
++		var dd := Vector2(e.global_position.x - at.x, e.global_position.z - at.z).length() - float(e.hit_radius())
++		if dd < best_d:
++			best_d = dd
++			best = e
++	return best
++
++
++## Combat.hit asks for each of the hero's blows (light, heavy, dash): the
++## riposte's share of extra damage when `e` was opened by a parry (or a shot's
++## parry left one open on anyone), and it is spent. 0 for any other blow.
++static func riposte_take(p: Player, e: Node, opts: Dictionary) -> float:
++	if p == null or p.puppet or not p.has_meta("boss_gems") or not String(opts.get("kind", "")) in ["light", "heavy", "dash"]:
++		return 0.0
++	var st := state(p)
++	var r: Dictionary = st.ripostes
++	if r.is_empty():
++		return 0.0
++	var key: int = e.get_instance_id() if r.has(e.get_instance_id()) else (0 if r.has(0) else -1)
++	if key < 0 or float(r[key].until) < float(st.t):
++		return 0.0
++	var bonus := float(r[key].bonus)
++	r.erase(key)
++	if e is Node3D:
++		BossGemFx.riposte(p.fx_world(), e as Node3D, p)
++	return bonus
+ 
+ 
+ # --- The Warden of the Pit's: Iron Gate ------------------------------------------------
+@@ -1260,6 +1400,17 @@ static func tick(p: Player, delta: float) -> void:
+ 			_drop_fork(st)
+ 	if st.has("again") and t > float(st.again.until):
+ 		st.erase("again")
++	if float(st.sigil_until) > 0.0 and t >= float(st.sigil_until):
++		st.sigil_until = -1.0
++		var sf: Variant = st.get("sigil_fx")
++		if sf != null and is_instance_valid(sf) and (sf as Node).has_method("close"):
++			sf.close()
++	if not (st.ripostes as Dictionary).is_empty():
++		for k in (st.ripostes as Dictionary).keys():
++			var rr: Dictionary = st.ripostes[k]
++			var re: Variant = rr.e.get_ref() if rr.e is WeakRef else null
++			if t > float(rr.until) or (int(k) != 0 and (re == null or (re as Node).get("health").dead)):
++				st.ripostes.erase(k)
+ 	# What's worn, looked at a few times a second.
+ 	st.check_t = float(st.check_t) - delta
+ 	if float(st.check_t) <= 0.0:
+@@ -1570,6 +1721,15 @@ static func hud_info(p: Player) -> Array:
+ 	var f: Dictionary = st.get("fork", {})
+ 	if not f.is_empty():
+ 		out.append({"id": "butchers_fork", "text": "PULL: %s" % Pad.label(Player.GEAR_ACTIONS.get(f.slot, "skill_weapon")), "fill": clampf((float(f.until) - float(st.t)) / float(f.gem.def.get("recall_window", 3.0)), 0.0, 1.0), "color": BossGemFx.EMBER, "hot": true})
++	if float(st.t) < float(st.sigil_until):
++		out.append({"id": "sun_sigil", "text": "PARRY", "fill": clampf((float(st.sigil_until) - float(st.t)) / maxf(float(st.sigil_len), 0.01), 0.0, 1.0), "color": BossGemFx.SUN, "hot": true})
++	if not (st.ripostes as Dictionary).is_empty():
++		var left := 0.0
++		for k in st.ripostes:
++			left = maxf(left, float(st.ripostes[k].until) - float(st.t))
++		var g: Item = st.get("sigil_gem")
++		var rt := float((g.def if g else _d("sun_sigil")).get("riposte_time", 2.5))
++		out.append({"id": "sun_sigil_riposte", "text": "RIPOSTE", "fill": clampf(left / maxf(rt, 0.01), 0.0, 1.0), "color": BossGemFx.SUN, "hot": true})
+ 	var a: Dictionary = st.get("again", {})
+ 	if not a.is_empty():
+ 		out.append({"id": "horn_rush", "text": "AGAIN: %s" % Pad.label(Player.GEAR_ACTIONS.get(a.slot, "skill_weapon")), "fill": clampf((float(a.until) - float(st.t)) / float(a.gem.def.get("again_window", 1.5)), 0.0, 1.0), "color": BossGemFx.EMBER, "hot": true})
+@@ -1615,6 +1775,8 @@ static func passive_line(gem: Item) -> String:
+ 				eclipse_time(gem), roundi(dawn_bonus(gem) * 100), roundi((float(d.dawn_heal_mult) - 1.0) * 100), float(d.dawn_heal) * 100.0,
+ 				roundi(float(d.dusk_speed) * 100), int(d.dusk_mana), roundi(float(d.dusk_lifesteal) * 100), float(d.radius),
+ 				roundi(float(d.sick_cut) * 100), roundi(dawn_bonus(gem) * 100), roundi(float(d.burden_slow) * 100)]
++		"sun_sigil":
++			return "Parries every blow for %.1f s · a parried foe is open %.1f s: your next blow on it is a sure critical, +%d%% damage · Heaven's judgements still land" % [sigil_window(gem), float(d.get("riposte_time", 2.5)), roundi(riposte_bonus(gem) * 100)]
+ 		"forced_ascension":
+ 			return "Lifts for %.1f s, then slams · bosses and Guardians: %d%% slower for %.1f s" % [float(d.hold), roundi(float(d.big_slow) * 100), float(d.big_slow_time)]
+ 		"iron_gate":
+@@ -1629,6 +1791,11 @@ static func drop_line(gem: Item) -> String:
+ 		return ""
+ 	var who := String(GameData.mob(b).get("name", BOSS_NAMES.get(b, b.capitalize()))).split(",")[0]
+ 	var chance := float(gem.def.get("drop_chance", 0.0))
++	if gem.def.has("drop_where"):
++		# The odds come from drop_chance: "always" only at 1.0, else its percent
++		# (0: none said), so AMSA's 0.06 or 0.5 reads "6%" or "50%".
++		var odds := "always, " if chance >= 1.0 else ("%d%%, " % roundi(chance * 100) if chance > 0.0 else "")
++		return "[color=#e8c070]Boss gem · only %s leaves it (%s%s)[/color]" % [who, odds, String(gem.def.drop_where)]
+ 	if chance <= 0.0:
+ 		return "[color=#e8c070]Boss gem · only %s leaves it[/color]" % who
+ 	# (the Whole Knight's Pit has no rematch or lair: only his win rolls it)
+diff --git a/scripts/player/player.gd b/scripts/player/player.gd
+index 145b2d83..89f63eb4 100644
+--- a/scripts/player/player.gd
++++ b/scripts/player/player.gd
+@@ -974,6 +974,9 @@ func _swing_trail(def: Dictionary, kind: String) -> void:
+ 	# Drawn over the strike itself: from part-way into the wind-up to just
+ 	# after the last blow lands.
+ 	var from := float(_att_hits[0]) * 0.55
++	# (Dawnbreaker's Dawn Arc) its own rising ribbon of dawn light (GideonTrail) in place of the swoosh
++	if kind == "heavy" and def.get("impact", "") == "dawn_arc" and DawnArc.begin(self, float(_att_hits[0])) != null:
++		return
+ 	var on := (func(): return state != State.DEAD) if puppet else (func(): return state == State.ATTACK)
+ 	WeaponTrail.swing_all(self, w, WeaponTrail.tint_for(weapon(), weapon_statuses), from, float(_att_hits.back()) - from + 0.08, on)
+ 
+@@ -1025,6 +1028,15 @@ func _finish_attack() -> void:
+ 
+ 
+ ## Starts charging a heavy attack; `by_button`: from the heavy button.
++## Whether a two-hander is held in one hand just now: its heavy says
++## "one_hand" (Dawnbreaker's Dawn Arc, swung one-handed as Gideon swings
++## it) while that heavy charges and swings. SwingPose lets the other hand go.
++func one_handed_now() -> bool:
++	if not (state == State.CHARGE or (state == State.ATTACK and _att_kind == "heavy")):
++		return false
++	return bool((_moveset.get("heavy", {}) as Dictionary).get("one_hand", false))
++
++
+ func start_charge(by_button := false) -> void:
+ 	var def: Dictionary = _moveset.get("heavy", {})
+ 	if def.is_empty():
+@@ -1061,8 +1073,11 @@ func start_charge(by_button := false) -> void:
+ 		_wind_fx = CastFx.start(self, "heavy", full_charge(), "", String(def.get("charge_fx", "")))
+ 	elif not guard_charge():
+ 		# (a guard's charge is the shield held up: no embers gathering by his side)
+-		_charge_fx = Effects.embers(pivot, Vector3(0.4, 1.4, 0.4), Vector3(0.3, 0.3, 0.3), Color(1.0, 0.6, 0.2), 10)
+-		_charge_fx.position = Vector3(-0.5, 1.3, 0.3)
++		# (Dawnbreaker) the light gathers up its own blade, not round the hero
++		_charge_fx = DawnArc.charge_glint(self) if def.get("charge_glint", false) else null
++		if _charge_fx == null:
++			_charge_fx = Effects.embers(pivot, Vector3(0.4, 1.4, 0.4), Vector3(0.3, 0.3, 0.3), Color(1.0, 0.6, 0.2), 10)
++			_charge_fx.position = Vector3(-0.5, 1.3, 0.3)
+ 	WeaponFeel.charge_start(self)
+ 
+ 
+@@ -1080,7 +1095,9 @@ func _update_charge(delta: float, dir: Vector3) -> void:
+ 	WeaponFeel.charge_update(self, k)
+ 	if _charge_cast and is_instance_valid(_wind_fx):
+ 		_wind_fx.progress(k)
+-	if _charge_fx:
++	if _charge_fx and _charge_fx.has_meta("dawn_glint"):
++		DawnArc.glint_progress(_charge_fx, k)
++	elif _charge_fx:
+ 		_charge_fx.amount = 10
+ 		_charge_fx.scale_amount_min = 1.0 + k * 2.5
+ 		_charge_fx.scale_amount_max = 1.0 + k * 3.0
+@@ -1091,7 +1108,9 @@ func _update_charge(delta: float, dir: Vector3) -> void:
+ 		if guard_charge():
+ 			# (the guard at full: a glint on the shield, never his body flashing)
+ 			TwilightOath.guard_ready_fx(self)
+-		else:
++		elif _moveset.get("heavy", {}).get("charge_flash", true):
++			# (charge_flash false: a heavy whose light gathers on the weapon itself, as
++			# Dawnbreaker's Dawn Arc: no flash on the hero's body, no burst at his chest)
+ 			model.flash(Color(1.0, 0.7, 0.3), 0.15)
+ 			Effects.burst(get_parent(), global_position + Vector3(0, 1.4, 0), Color(1, 0.7, 0.3), 14, 4.0, 0.3, 0.4, 0.0)
+ 		Sfx.play("ui_confirm", -6.0, 0.0, 1.4)
+@@ -1377,7 +1396,10 @@ func _resolve_hit(def: Dictionary, mult: float) -> void:
+ 			var reach := float(def.get("range", 3.0)) * _blow_stat("ability_range")
+ 			targets = Combat.enemies_in_cone(self, pos, dir, reach, float(def.get("arc", 120)))
+ 			Coop.friendly_cone(self, pos, dir, reach, float(def.get("arc", 120)), mult, Damage.WEAPON)  # [co-op] friendly fire
+-			Effects.slash_arc(world, pos, dir, reach, float(def.get("arc", 120)), arc, 1.15, float(trail.get("tilt", 0.0)), trail.get("reverse", false), 0.22, dark_arc)
++			# reach_arc false (a heavy with its own light along the blade's real arc, as
++			# Dawnbreaker's Dawn Arc): no stock flat reach band at chest height
++			if def.get("reach_arc", true):
++				Effects.slash_arc(world, pos, dir, reach, float(def.get("arc", 120)), arc, 1.15, float(trail.get("tilt", 0.0)), trail.get("reverse", false), 0.22, dark_arc)
+ 			Breakable.player_smash_in_cone(get_tree(), pos, dir, reach, float(def.get("arc", 120)))
+ 		"circle":
+ 			var center := pos + dir * float(def.get("offset", 0.0))
+@@ -1451,6 +1473,9 @@ func _resolve_hit(def: Dictionary, mult: float) -> void:
+ 		if Combat.hit(self, e, mult, opts) > 0.0:
+ 			hit_any = true
+ 			landed.append(e)
++	if def.get("impact", "") == "dawn_arc" and _att_hits_done <= 1:
++		# (Dawnbreaker) the crescent runs on from the cut, for what it missed
++		DawnArc.release(self, def, mult, opts, targets)
+ 	if def.get("shape") != "projectile":
+ 		WornSynergies.on_blow(self, landed, mult, pos, dir, _att_kind, _combo, last_crit)
+ 	if _att_kind == "heavy" and def.get("shape") != "projectile":
+@@ -2384,6 +2409,9 @@ func take_damage(raw: float, from: Variant = null, knock := 0.0, magic := false)
+ 		return Coop.forward(self, "take_damage", [raw, from, knock, magic], raw)
+ 	if is_invulnerable() or raw <= 0.0:
+ 		return 0.0
++	# (the Sun Sigil) inside its window every blow is parried, a wipe aside
++	if BossGems.parry(self, raw, from):
++		return 0.0
+ 	var result := Damage.player_take(stats, raw, rng, magic)
+ 	if not result.evaded and WornSynergies.steam_miss(self, from):
+ 		result.evaded = true
+@@ -2549,6 +2577,8 @@ func root(time: float) -> void:
+ 	if puppet:
+ 		Coop.forward(self, "root", [time])
+ 		return
++	if BossGems.parrying(self):
++		return
+ 	BossGems.on_debuff(self, "root")
+ 	_rooted = maxf(_rooted, time)
+ 	_drag_left = 0.0
+@@ -2563,6 +2593,8 @@ func slow(amount: float, time: float) -> void:
+ 	if puppet:
+ 		Coop.forward(self, "slow", [amount, time])
+ 		return
++	if BossGems.parrying(self):
++		return
+ 	BossGems.on_debuff(self, "slow")
+ 	_slow = maxf(_slow if _slow_left > 0.0 else 0.0, clampf(amount, 0.0, 0.9))
+ 	_slow_left = maxf(_slow_left, time)
+@@ -2577,7 +2609,7 @@ func drag(to: Vector3, dist: float, stop := 1.5, time := 0.35) -> void:
+ 	var d := to - global_position
+ 	d.y = 0.0
+ 	var go := minf(dist, d.length() - stop)
+-	if go <= 0.05 or _rooted > 0.0:
++	if go <= 0.05 or _rooted > 0.0 or BossGems.parrying(self):
+ 		return
+ 	BossGems.on_debuff(self, "drag")
+ 	_drag = d.normalized() * go / time
+@@ -2611,7 +2643,7 @@ func wind(v: Vector3, time: float) -> void:
+ func shock(time: float) -> bool:
+ 	if puppet:
+ 		return Coop.forward(self, "shock", [time], 1.0) > 0.0
+-	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down():
++	if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down() or BossGems.parrying(self):
+ 		return false
+ 	BossGems.on_debuff(self, "shock")
+ 	if state == State.CHARGE:
+diff --git a/tests/boss_gems_tests.gd b/tests/boss_gems_tests.gd
+index d41928c6..9a0110c7 100644
+--- a/tests/boss_gems_tests.gd
++++ b/tests/boss_gems_tests.gd
+@@ -140,7 +140,7 @@ func _fire(p: Player) -> bool:
+ # --- What they are ----------------------------------------------------------------------
+ 
+ func _data() -> void:
+-	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL, "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (%s)" % [BossGems.all_ids()])
++	_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "eleven new boss gems, three for each of the three bosses, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])
+ 	_check(BossGems.drops_of("luvart") == ["false_halo", "vessels_vigil", "forced_ascension"], "the Tether stays the Chapel's own drop; the new three roll on his kill")
+ 	var bad := []
+ 	for id in ALL:

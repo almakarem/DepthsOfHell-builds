@@ -1,0 +1,199 @@
+# Warden take tree: merge notes
+
+The takes AMSA sees are filmed from a local take-only tree. Nothing in it is pushed.
+These notes list every conflict in that tree and how it was resolved, so the real merge into story-systems comes out the same.
+
+- Tree: `E:/DoH_work/warden_fight/take`, local branch `wf-take`.
+- Patches: `E:/DoH_work/warden_fight/merge_notes/` (copied here under `warden/merge_notes/`).
+  - `<merge>_remerge.patch` is `git show --remerge-diff <merge>`. It shows the conflict markers git wrote and the exact lines that replaced them, so it is the resolution only.
+  - `<merge>_resolved_vs_ours.patch` is `git diff <merge>^1 <merge> -- <conflicted files>`. It shows the whole result of each conflicted file against the side it was merged into.
+- To reproduce a merge: run the same merge, then make each conflicted file match the `+` lines of its remerge patch.
+
+## The merge chain (first parent first)
+
+| # | Merge commit | Merged in | Tip | Conflicts |
+|---|---|---|---|---|
+| 0 | 39aeffcb | warden-fight (start of int) | 39aeffcb | |
+| 1 | 9046d0ea | origin/warden-body | 599efa23 | none |
+| 2 | fe29104e | warden-fight | 1b957390 | none |
+| 3 | ead70ad1 | origin/warden-fx | 7fc5a139 | 1 file |
+| 4 | 83834f6b | origin/warden-audio | 0403ab80 | 1 file |
+| 5 | 768b543f | origin/wk-pit-fwdplus | 7db601b4 | 6 files |
+| 6 | deda571d | origin/next-build | 80dbfd11 | 12 files |
+| 7 | 2a68bf91 | origin/wk-pit-fwdplus | 6e7b2378 (the D3D12 audit; replaces a6c2b51e) | 1 file |
+
+Rows 1 and 2 are the int tree (`E:/DoH_work/warden_fight/int`, branch `wf-int`), where the fight is tested on the real body. The take tree branches off it at fe29104e.
+
+Pending: warden-fight c9cc849f (the trophy thrown from his left fist) goes into int and take after the running test chain. It touches only scripts/enemies/warden_pit.gd and should merge cleanly.
+
+All the warden branches fork from story-systems 62fac421. wk-pit-fwdplus and next-build fork from story-systems cbf8497e. That is why merges 5 and 6 bring in story-systems' newer work: Sun Sigil and Gideon's drops in merge 5; Circle 4, Compound Interest and the impact pass in merge 6.
+
+---
+
+## Merge 3: warden-fx into the fight (ead70ad1)
+
+### tests/run_tests.gd
+- **Conflict:** warden-fight vs warden-fx. Both appended to the group list and added a dispatch branch at the same spot.
+- **Resolution:** keep both.
+  - The list keeps the fight's warden_* row, ending `"warden_console", "warden_body",`, then warden-fx's two rows, ending `"duskbinder_carry"]:`.
+  - The dispatch has `WardenFightTests.GROUPS` first, then `WardenFxTests.GROUPS`, then `DuskbinderTests.GROUPS`.
+- **Patch:** `ead70ad1_remerge.patch`
+
+## Merge 4: warden-audio (83834f6b)
+
+### tests/run_tests.gd
+- **Conflict:** the result of merge 3 vs warden-audio. warden-audio appended `"warden_sound"` to the wk_gem row and added its own dispatch branch.
+- **Resolution:** keep both.
+  - `"warden_sound"` goes at the very end of the list: `..., "duskbinder_carry", "warden_sound"]:`.
+  - `elif t == "warden_sound": await WardenSoundTests.run(self, t)` goes after the Duskbinder branch.
+- **Patch:** `83834f6b_remerge.patch`
+
+## Merge 5: wk-pit-fwdplus 7db601b4 (768b543f)
+
+Every conflict here is the Warden's Iron Gate (warden-fx, warden-fight) against Gideon's Sun Sigil (story-systems cbf8497e, through the pit branch). Both are kept everywhere.
+
+### data/codex.json
+- **Resolution:** union. `"iron_gate": "He kept the Pit's gate..."` comes first, with a comma added, then `"sun_sigil": "Two weeks on that field..."`.
+
+### data/gems.json
+- **Resolution:** union. The `"iron_gate"` entry comes first, then the `"sun_sigil"` entry.
+- **Order matters:** `BossGems.all_ids()` follows gems.json key order. After merge 6 the order is compound_interest, eclipse, iron_gate, sun_sigil.
+
+### data/items.json
+- **Resolution:** union. `"duskbinder"` comes first, then `"dawnbreaker"`.
+
+### scripts/combat/boss_gems.gd (4 blocks)
+1. **Header doc:** both paragraphs kept. The Warden's iron_gate paragraph comes first, then Gideon's sun_sigil paragraph.
+2. **Constants:** the fight's version, with Sun Sigil added and the pit side's new constant appended:
+   ```gdscript
+   const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+   ICONS := {... "eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+   const ONE_FIGHT := ["whole_knight", "warden_pit"]
+   const BOSS_NAMES := {"warden_pit": "the Warden of the Pit"}
+   const UNPARRIABLE := 1.0e7
+   ```
+   `ONE_FIGHT` and `BOSS_NAMES` are the fight's. `UNPARRIABLE` and its comment come from the pit side.
+3. **reset():** the fight's `end_iron_gate(p)` and `iron_gate_cast` lines are kept, and the fx list gains the pit side's key:
+   `for k in ["fx_berserk", "fx_edict", "fx_defiance", "vigil_fx", "sigil_fx"]:`
+4. **cast() and the section bodies:** keep both.
+   - The match gets both `"iron_gate": _iron_gate(p, gem)` and `"sun_sigil": raise_sigil(p, gem)`.
+   - The Sun Sigil section (pit side) comes first, then the Iron Gate section (fight side).
+
+### scripts/player/player.gd
+- **Resolution:** both conditions on the shock check:
+  `if state == State.DEAD or is_invulnerable() or _shock_immune > 0.0 or time <= 0.0 or is_down() or BossGems.parrying(self):`
+
+### tests/boss_gems_tests.gd
+- **Resolution:** the id check becomes `BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"]`. Merge 6 rewrote this line again, so use merge 6's version.
+
+**Patch:** `768b543f_remerge.patch`
+
+## Merge 6: next-build 80dbfd11 (deda571d)
+
+### data/attacks.json (weapon feel)
+- **Conflict:** the fight-side Duskbinder row vs next-build's impact pass, which raised every weapon's kick.
+- **Resolution:** next-build's whole table, plus the Duskbinder row with its kick raised:
+  ```json
+      "twilight_oath": { "weight": 0.75, "whoosh": "swing_axe", "db": -2.0, "hitstop": 1.25, "shake": 1.3, "kick": 0.24 },
+      "duskbinder": { "weight": 1.0, "whoosh": "swing_duskbinder", "db": -1.0, "hitstop": 1.45, "shake": 1.55, "kick": 0.34 }
+  ```
+- **JUDGEMENT CALL (take tree only, the coordinator agreed):** Duskbinder's kick goes from **0.16 to 0.34**.
+  - Before, it sat just above the greatsword's 0.14. next-build raised the greatsword to 0.3, so Duskbinder (weight 1.0, the heaviest) stays just above it.
+  - In the real merge, use 0.34 unless the Duskbinder owner says otherwise.
+
+### data/guardian_sounds.json
+- **Conflict:** warden-audio added `"warden_pit"` at the end of the guardians dict. next-build added the Circle 4 guardians (gilded_calf, avarice_waster, madame_usury, ...) at the same spot.
+- **Resolution:** union.
+  - Done as a three-way merge of the parsed JSON, written back with `json.dumps(indent=1, ensure_ascii=False)`, which is the file's own format.
+  - Key order is next-build's, with `warden_pit` placed after the key it followed on the fight side.
+  - No key was changed by both sides.
+
+### data/mob_models.json
+- **Resolution:** union. The whole `"warden_pit"` entry (warden-body) is closed with `}` and `},`, then next-build's `"madame_usury"` entry and the ones after it.
+
+### data/sounds.json (2 blocks)
+1. **Voice limit counts:** next-build's two lines, with a comma added, then the Warden's line:
+   ```json
+       "gd_step": 3, "gd_cloth": 2, "gd_whoosh": 2, "vox_": 2,
+       "tal_step": 2, "status_": 2, "c4_coins_spill": 2, "c4_coin_hound_growl": 2, "c4_ledger_imp_giggle": 2, "story_whisper": 1, "wk_trophy_hum": 2,
+       "wd_mace_whoosh": 2, "wd_mace_impact": 3, "wd_ember_burst": 4, "wd_cage_land": 3, "wd_cage_fall": 3, "wd_step": 2, "wd_keys": 1, "wd_torch_": 3, "wd_tithe_break": 3
+   ```
+   The fight side had `"wk_trophy_hum": 2` on line 1; next-build moved it to the end of its line 2.
+2. **Ranges:**
+   ```json
+       "story_whisper": 9.0, "c4_": 24.0, "status_": 18.0, "vox_whole_knight_": 60.0, "wk_flood_": 60.0,
+       "vox_warden_": 60.0, "wd_": 45.0, "wd_swallow_": 70.0, "wd_floor_drop": 70.0, "wd_dark_fall": 70.0, "wd_torch_": 60.0, "wd_tithe_": 60.0, "wd_shadow_creep": 50.0
+   ```
+
+### data/voice_cast.json
+- **Resolution:** union. The fight's `"warden_fight"` and `"warden_hall"` lines, then next-build's new voices.
+- **DUPLICATE DROPPED:** both sides had `"whole_knight": "=gideon_hoh"` with the same value. The second copy, from next-build's block, was removed.
+
+### data/voice_lines.json
+- **Resolution:** union. The Warden's lines first, then next-build's new lines (the journals, the chatter).
+- **DUPLICATE DROPPED:** both sides had `"Half of me kept your house. Half of me kept the Pit. Both of me remember you.": "voice_whole_knight_bark"`. The second copy, at the very end of the file, was removed, and the comma on the line before it was taken off.
+
+### scripts/combat/boss_gems.gd
+- **Resolution:** next-build's lists, with Iron Gate added:
+  ```gdscript
+  const SKILLS := ["butchers_fork", "horn_rush", "great_seal", "false_halo", "forced_ascension", "eclipse", "iron_gate", "sun_sigil"]
+  const BUFFS := ["behemoths_gluttony", "verriers_edict", "non_serviam", "vessels_vigil", "compound_interest"]
+  const ICONS := {... "forced_ascension": "air", "compound_interest": "crit",
+  	"eclipse": "eclipse", "iron_gate": "iron_gate", "sun_sigil": "sun_sigil"}
+  ```
+
+### scripts/net/coop_world.gd
+- **Resolution:** both new forwarded calls:
+  `if not m in ["take_damage", "take_fire", "shock", "root", "slow", "drag", "wind", "knock_down", "pay_hp"]:`
+
+### tests/boss_gems_tests.gd (3 blocks)
+1. **Constants:** next-build's lists with Iron Gate added, and the fight's `OWN_CHANCE` (with its comment) kept after them:
+   ```gdscript
+   	"false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse", "iron_gate"]
+   const BOSS := {... "compound_interest": "olivier", "eclipse": "whole_knight", "iron_gate": "warden_pit"}
+   const OWN_CHANCE := {"iron_gate": 0.5}
+   ```
+2. **The id check:**
+   `_check(BossGems.all_ids() == ["luvarts_tether"] + ALL + ["sun_sigil"], "the boss gems: three for each of the first three bosses, Olivier's Compound Interest, the Whole Knight's Eclipse and the Warden's Iron Gate, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (%s)" % [BossGems.all_ids()])`
+3. **The bosses loop:** `for boss in ["behemoth", "verrier", "luvart", "olivier", "whole_knight", "warden_pit"]:`
+
+### tests/run_tests.gd (2 blocks)
+1. **Group list:** next-build's new layout (its status_bar and fourth_circle row, the story rows, gideon_hoh_loco and the rest moved), plus one row at the end with every group only the warden side had:
+   ```gdscript
+   			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body", "warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate", "duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry", "warden_sound"]:
+   ```
+   next-build's last row now ends `"wk_gem_end",` instead of `]:`.
+2. **Dispatch:** the warden branches (WardenFightTests, WardenFxTests, DuskbinderTests, WardenSoundTests) come first, then next-build's `elif t.begins_with("fourth_circle") or t == "olivier_floor": await FourthCircleTests.run(self, t)`.
+
+### tools/character_fit/guardian_events.py
+- **Conflict:** warden-body's `_WP`, `_WF` and `SPEC["warden_pit"]` vs next-build's `SPEC["avarice_waster"]` and the Circle 4 specs. Both were added after the same spec.
+- **Resolution:** keep both. `SPEC["warden_pit"] = {...}` is closed with `}` and two blank lines, then next-build's block, then the shared closing `}`. The file parses.
+
+### tools/voice/efforts.json (2 blocks)
+- **Resolution:** union. Done as a three-way JSON merge in next-build's key order, written with `json.dumps(indent=1)`.
+  - warden-audio's `"stagger"` and `"kneel"` go before next-build's `"heavy"` and `"flick"`.
+  - No key was changed by both sides.
+
+**Patches:** `deda571d_remerge.patch` (the resolution only) and `deda571d_resolved_vs_ours.patch` (the whole result of the 12 files).
+
+## Merge 7: wk-pit-fwdplus 6e7b2378, the D3D12 audit (2a68bf91)
+
+### tests/run_tests.gd
+- **Conflict:** next-build's reorganised list (after merge 6) vs the pit branch adding `"wk_pit_d3d_lint"` to its old list.
+- **Resolution:** keep next-build's list as it stands after merge 6, and add `"wk_pit_d3d_lint"` right after `"wk_pit_judgement"`. This is what the pit worker asked for.
+  `..., "wk_pit_judgement", "wk_pit_d3d_lint", "wk_gem_drop", ...`
+- **Check:** no group of the pit side's list is missing from the result.
+- **Patch:** `2a68bf91_remerge.patch`
+
+The rest of 6e7b2378 merged cleanly: wk_fx colours as Color, pit_look's fire colour, fog_disabled on the added cards, and the lint test in tests/wk_pit_tests.gd.
+
+---
+
+## Checks after the merges
+- **JSON:** every data/*.json and tools/voice/efforts.json parses.
+- **Duplicates:** a duplicate-key check found the two dropped above and no others.
+- **No markers:** no conflict markers anywhere.
+- **Python:** guardian_events.py parses.
+
+## Changelog
+- 2026-12-25: merges 1-7 (this file's first version).

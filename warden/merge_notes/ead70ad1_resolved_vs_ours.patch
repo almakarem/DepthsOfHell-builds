@@ -1,0 +1,26 @@
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index f502e4cd..de343aef 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -71,7 +71,9 @@ func _run() -> void:
+ 			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_infinite", "coop_sync", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "gideon_hoh_loco", "floor_variants",
+ 			"wk_pit_theme", "wk_pit_halves", "wk_pit_props", "wk_pit_clear", "wk_pit_judgement",
+ 			"wk_gem_drop", "wk_gem_cast", "wk_gem_fling", "wk_gem_pit", "wk_gem_aura", "wk_gem_end",
+-			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body"]:
++			"warden_hooks", "warden_kit", "warden_always", "warden_quake", "warden_binding", "warden_p1", "warden_p2", "warden_trophy", "warden_p3", "warden_bar2", "warden_win", "warden_death", "warden_gate", "warden_drops", "warden_console", "warden_body",
++			"warden_fx_parts", "warden_fx_moves", "warden_fx_rules", "warden_fx_dark", "warden_fx_swallow", "warden_knockdown", "warden_iron_gate",
++			"duskbinder_stats", "duskbinder_moves", "duskbinder_views", "duskbinder_carry"]:
+ 		if only == "" or Array(only.split(",")).any(func(o: String): return o in t):
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+@@ -80,6 +82,10 @@ func _run() -> void:
+ 				await BossGemsTests.run(self, t)
+ 			elif t in WardenFightTests.GROUPS:
+ 				await WardenFightTests.run(self, t)
++			elif t in WardenFxTests.GROUPS:
++				await WardenFxTests.run(self, t)
++			elif t in DuskbinderTests.GROUPS:
++				await DuskbinderTests.run(self, t)
+ 			elif t.begins_with("wk_pit_"):
+ 				await WkPitTests.run(self, t)
+ 			elif t.begins_with("wk_gem_"):
