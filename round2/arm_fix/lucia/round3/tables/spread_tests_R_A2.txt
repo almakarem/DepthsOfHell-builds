@@ -1,0 +1,49 @@
+# spread tests for the feathers re-grip (both no path); solver lines as printed
+## R: short release, open hand 10-30 mm clear of the hilt, <= 6 frames, <= 4 cm/frame (pivot13 RELEASE=1 NFREE=6)
+   forward reachable per frame (touching before / released / caught): f26 78/0/0 f27 401/0/0 f28 556/124/0 f29 588/310/327 f30 408/306/408 f31 326/292/326 f32 162/75/162 f33 36/0/36 f34 2/0/2 f35 0/0/0 f36 0/0/0 f37 0/0/0 f38 0/0/0 f39 0/0/0 f40 0/0/0 f41 0/0/0
+   dies at f34->f35 to touching: least hand-on-sword step 21.0 cm, least sword-drift change 20.4 cm, least of both together (max) 21.0 cm
+   dies at f34->f35 to released: least hand-on-sword step 22.0 cm, least sword-drift change 21.4 cm, least of both together (max) 22.0 cm
+PIVOT13 lucia_feathers 25-42: NO path (touching <= 4.0 cm/frame, at most 6 released frames, sword <= 12.0 cm from round 2's); touching per frame [1397, 1191, 674, 600, 408, 326, 162, 37, 33, 113, 265, 472, 441, 475, 1107, 1179], released [0, 0, 209, 160, 103, 73, 15, 0, 0, 44, 154, 189, 274, 353, 0, 0]
+   forward reachable per frame (touching before / released / caught): f61 84/0/0 f62 338/0/0 f63 529/199/0 f64 495/608/434 f65 445/512/443 f66 270/551/270 f67 123/255/123 f68 34/0/34 f69 0/0/0 f70 0/0/0 f71 0/0/0 f72 0/0/0 f73 0/0/0 f74 0/0/0 f75 0/0/0 f76 0/0/0
+   dies at f68->f69 to touching: least hand-on-sword step 19.0 cm, least sword-drift change 18.4 cm, least of both together (max) 19.0 cm
+PIVOT13 lucia_feathers 60-77: NO path (touching <= 4.0 cm/frame, at most 6 released frames, sword <= 12.0 cm from round 2's); touching per frame [1188, 1096, 636, 497, 445, 270, 123, 37, 39, 166, 355, 443, 497, 667, 1271, 1433], released [0, 0, 317, 336, 181, 140, 51, 0, 0, 11, 38, 76, 161, 223, 0, 0]
+
+## A2: touching every frame, blade lean <= 10 deg off round 2's line (2.5 deg grid, <= 2.5 deg/frame), slide <= 4 cm/frame (pivot14)
+   f26  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f27  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f28  touching positions 3870 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f29  touching positions 3435 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f30  touching positions 2811 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f31  touching positions 1897 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f32  touching positions 1063 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f33  touching positions 249 over 47 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f34  touching positions 182 over 41 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f35  touching positions 610 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f36  touching positions 1515 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f37  touching positions 2242 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f38  touching positions 2512 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f39  touching positions 3000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f40  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 11)
+   f41  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 138)
+   reachable per frame: f26 34 f27 235 f28 693 f29 1315 f30 1625 f31 1396 f32 893 f33 197 f34 4 f35 0 f36 0 f37 0 f38 0 f39 0 f40 0 f41 0
+   dies at f34->f35: least hand-on-sword step 20.0 cm, least tilt change 0.0 deg
+PIVOT14 lucia_feathers 25-42: NO path (touching every frame, slide <= 4.0 cm/frame, tilt <= 10 deg changing <= 2.5 deg/frame, guard <= 12 cm from round 2's)
+   f61  touching positions 5901 over 49 tilts (round 2: head/halo/wings 6.3 cm, inside 24)
+   f62  touching positions 5565 over 49 tilts (round 2: head/halo/wings 2.7 cm, inside 11)
+   f63  touching positions 2816 over 49 tilts (round 2: head/halo/wings 1.0 cm, inside 16)
+   f64  touching positions 2333 over 49 tilts (round 2: head/halo/wings -1.9 cm, inside 32)
+   f65  touching positions 11 over 6 tilts (round 2: head/halo/wings 1.4 cm, inside 104)
+   f66  touching positions 1671 over 49 tilts (round 2: head/halo/wings 19.1 cm, inside 80)
+   f67  touching positions 705 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f68  touching positions 218 over 41 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f69  touching positions 277 over 48 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f70  touching positions 1043 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f71  touching positions 1946 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f72  touching positions 2825 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f73  touching positions 3267 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f74  touching positions 4504 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f75  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   f76  touching positions 6000 over 49 tilts (round 2: head/halo/wings 900.0 cm, inside 0)
+   reachable per frame: f61 29 f62 148 f63 490 f64 855 f65 3 f66 12 f67 28 f68 27 f69 17 f70 8 f71 0 f72 0 f73 0 f74 0 f75 0 f76 0
+   dies at f70->f71: least hand-on-sword step 18.1 cm, least tilt change 0.0 deg
+PIVOT14 lucia_feathers 60-77: NO path (touching every frame, slide <= 4.0 cm/frame, tilt <= 10 deg changing <= 2.5 deg/frame, guard <= 12 cm from round 2's)
