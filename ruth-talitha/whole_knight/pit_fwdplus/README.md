@@ -175,3 +175,22 @@ The audit commit changes only colours, fog flags and a test, so it can't move so
 - `oath/`: the Twilight Oath, before | after, D3D12 and OpenGL.
 - `audit/`: D3D12 Cinematic and OpenGL, before the audit and the fx_gain patch (round 8) | after.
 - `wk_unlit_fxgain.patch`: the post-merge follow-up.
+
+## Update: the Pit light shafts (30455c9f, not yet verified on screen)
+
+The coordinator caught wide cream shafts in `d3d_cin__17_pair_fighting_a120`. They come from our `shaders/pit_shaft.gdshader`, not from fx_gain or next-build's column light.
+
+Empty-Pit stills, hero on the light half (`shaft/`, quadrants top-left to bottom-right: D3D12 Cinematic as filmed, the same with the fog flag taken back off, D3D12 Standard, OpenGL):
+
+| setup | shaft vs floor |
+|---|---|
+| D3D12 Cinematic, as filmed | 1.39x |
+| same, fog flag taken back off | 1.32x |
+| D3D12 Standard | 1.42x |
+| OpenGL | 1.15x (faint) |
+
+The cause is the same as the cream discs: the added light goes through exposure 2.5. Fog was only dimming the shafts a little in the before.
+
+30455c9f gives Forward+ its own path, scaling the shaft by `fp_shaft = 0.3`; OpenGL is unchanged. **The verify stills and the D3D12 Cinematic/Standard re-shoots of marks 17 and 19 are still to do (stopped for a PC restart). The pairs in this pack are from before that fix.**
+
+The rings round the hero in 17 are next-build's `telegraph.gdshader`. It's identical in both trees and isn't in our diff.
