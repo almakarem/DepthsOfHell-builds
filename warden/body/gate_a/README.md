@@ -152,7 +152,7 @@ b4 10 edges, x3.9 each way, no hole.
 - **Hall keeper** (hall_before_g8_g9labels_x3.png, 3x):
   - left: the old build, the old mace hanging at his side;
   - middle: Duskbinder's head up over his right shoulder;
-  - right: his labels raised by 0.6 m. The name still touched the head's top spikes, so the lift is now 1.0 m (hall_after_z8_lift10.png, when shot).
+  - right: his labels raised by 0.6 m. The name still touched the head's top spikes, so the lift is now 1.0 m: hall_lift06_lift10_x3.png (0.6 against 1.0 at 3x) and hall_after_z8_lift10.png show the name clear of the head.
 - **wcheck** (clips PLAYED at 60 fps, drawn pose read through BoneAttachment followers):
   - boss 39 clips and Hall 9, held_ swing missing for none;
   - Hall: mace head 2.06-2.17 m, lowest link 0.94 m or higher;
@@ -167,3 +167,30 @@ b4 10 edges, x3.9 each way, no hole.
 - **Head speed (duskspeed):** steps over 0.4 m a frame come only in the last two frames before a slam lands (1.0-1.55 m). Traced, they run along arcs over or beside him (tools/duskpath.py), so they are whips. s4's snaps where a pin opened are gone.
 - **The head's pushes stay on** until it is held at its pin (a reviewer catch), so a head on its way to the shoulder can't pass through his arm.
 - **Left:** in swallows' wind-up (f107-f116) the head sits half into his back behind the left shoulder, up to 0.22 m (as in s5). Render: b10/r10/headin.png, when made.
+
+### Known notes (coordinator: leave as is, no more rig rounds)
+- **Armpit mail mass:** at the biggest arm raises (broken_oath f177, crater f46, dusk_quake f53, fallen_oath_a f74, fallen_oath_c f119, hook_smash f60, iron_rain f30/f40, swallows f99, tithe, unbound f126) a dark, ragged mass of mail shows under the arm.
+  - At the game camera it reads as dark mail; the torn edges only show in close-ups.
+- **fallen_oath_c 0.68 readability:** Duskbinder's head hangs in front of his left shoulder. At real size its cracks merge with the pauldron.
+- **Right vambrace:** a hole in the source mesh, visible at rest and when the elbow bends. Minor.
+- **The scene is dark:** this is the game-wide dark-characters issue; the Warden arena has its own uplight.
+
+### Gate B on b10 (every frame at 60 fps; b10/gate_b/)
+- **Hall (9 clips):** past_cap 0, roll_fail 0, flips 0, wrist>40 0, snaps>15 0 (hall_gate_b10.log).
+- **Boss (39 clips; boss_gate_b10.log):** past_cap 6, roll_fail 107, flips 5, wrist>40 0, snaps>15 266. c3 had past_cap 981.
+- **past_cap 6:** "arm_across.l" (his left fist past his middle at chest height; cap 0) at 27-31 cm, in fallen_oath_a f13, f14, f35 and fallen_oath_c f54, f55, f62. Both hands are on the chain in a guard before his chest.
+  - across_l.jpg, numpy close-ups (game, front, 60 deg either side): the left forearm passes in front of his chest plate and right pauldron. Nothing goes through; it reads as a two-handed guard.
+- **roll_fail 107:** right elbow 110-123 with forearm roll 60-67, in the wind-ups that bring Duskbinder over his head (broken_oath, crater, dusk_quake, fallen_oath_a, hook_throw, orbit_in/out, whirl). They sit 0-7 deg past the rule.
+  - roll_r.jpg, worst frame of each: the vambrace and couter stay whole, with no twist. The vambrace hole is in the source mesh.
+- **flips 5:** whirl f9-f15, a fast forearm roll (about 85 deg out and back over 7 frames) as he spins the chain. whirl_flips_gf.jpg: the forearm turns as one piece.
+- **snaps>15 266:** the hand turning over 15 deg in a frame (900 deg/s) in the strikes, where the swings are meant to be fast.
+- **Foot slide:** run L 5.3, charge L 6.3 and walk L 2.0 cm per frame are in-place cycles: the planted foot moves at the clip's own ground speed.
+  - **"ground" in mob_models.json:** walk 0.90 and run 2.6 m/s of model space at rate 1, the planted toe's speed (tools: stride.py; the same measure gives Gideon HoH's 1.25 / 3.40). Enemy._loop_move plays them at the rate his speed asks for.
+
+### Renders on b10 + s6 (Blender, the game camera; b10/r10/)
+- **headin.jpg:** the frames where the s6 report puts Duskbinder's head inside his body proxy, at the game camera from three yaws: front, front-left, front-right. 2x zooms: headin_swallows_x2.jpg, headin_fo_x2.jpg.
+  - **swallows f107-f115 (0.22 m into the proxy):** the head sits behind his left shoulder as he bends into the wind-up. Its lower half is hidden by the shoulder, so it reads as the mace resting on his back, not through it. No rear view was rendered.
+  - **fallen_oath_a f68 and fallen_oath_c f110:** the head hangs by his left hip while both fists hold the chain up; it reads in front of his side.
+  - **hook_smash f71:** over the left shoulder. **broken_oath f181:** over his head.
+- **shoulders_quarter.jpg:** the r10 shoulder sheet at 1/4 size, with Duskbinder drawn.
+- **sil_half.jpg:** the r10 silhouette sheet at 1/2 size, every attack's key frames from three yaws.
