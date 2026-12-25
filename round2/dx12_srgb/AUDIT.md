@@ -180,6 +180,26 @@ Floor and wall tints in data/ground.json are brightness multipliers (most 1.5 - 
 | shaders/pit_ground.gdshader:31 | `vec3 line_c` | next-build only | not a colour (position / direction / rect / array): skip |
 | shaders/pit_wall.gdshader:31 | `vec3 line_c` | next-build only | not a colour (position / direction / rect / array): skip |
 
+## Vertex colours as albedo without `vertex_color_is_srgb` (Gideon files, round 3)
+
+StandardMaterial3Ds with `vertex_color_use_as_albedo` and no `vertex_color_is_srgb`: Forward+ takes the vertex / particle-ramp colours as linear (pale); Compatibility already works in sRGB (`vertex_color_is_srgb` does nothing there). Grepped on tripo-rigs 33cf6637, gideon-fight-int 0fa116ca, arm-fix-gideon_hoh 5ae03c4d, gideon-fight-wipes ff212cce, gideon-fight-drops 05954e47, gideon-fight-arena ac409f32, gideon-fight-story f313118b. None was tuned around the pale look (their colours were tuned on OpenGL; no D3D12 retune in their history), so the flag alone matches D3D12 to OpenGL.
+
+| file:line | owner | branches | what | colours | status |
+|---|---|---|---|---|---|
+| scripts/combat/gideon_fx.gd:tr 1641 (int / story 1650) | Gideon fight 1: GideonFx.horns (the crown's horns on the hero, lit) | all | horn vertex colours | from _horn_mesh | fixed on gideon-fx-srgb 2556f3f3 |
+| scripts/combat/gideon_fx.gd:tr 1735 (int / story 1744) | Gideon fight 1: GideonFx.leap_mark (unshaded, transparent floor rings) | all | ring vertex colours | from its rings | fixed on gideon-fx-srgb 2556f3f3 |
+| scripts/combat/gideon_hammer_charge.gd:183 | Gideon HoH: the hammer charge's sparks (CPUParticles3D) | all | colour ramp | (255, 199, 97) -> (217, 128, 31) | fixed on gideon-hoh-srgb d0adc34f (off arm-fix-gideon_hoh, for its owner to cherry-pick) |
+| scripts/combat/gideon_spear_charge.gd:91 | Gideon HoH: the spear charge's sparks | all | colour ramp | (255, 199, 97) -> (217, 128, 31) | fixed on gideon-hoh-srgb d0adc34f |
+| scripts/combat/gideon_holy_aura.gd:111 (int / wipes / story 112) | Gideon HoH: the holy aura's motes | all | colour ramp from MOTE_COL | (255, 173, 61) -> (217, 107, 20) | fixed on gideon-hoh-srgb d0adc34f |
+| scripts/combat/gideon_hoh_reads.gd:165 (int / wipes / story 383) | Gideon HoH reads: GideonHohReads.motes (gold motes) | all | colour ramp | (255, 179, 66) -> (217, 107, 20) | fixed on gideon-wipes-srgb 77c3cb51 (off gideon-fight-wipes, for its owner to cherry-pick) |
+| scripts/world/field_of_two_weeks.gd:701 (int 672) | Gideon's arena: the rain | arena, int | white ramp (its colour is albedo_color, a Color: converted) | white | skip: white is the same in both spaces |
+
+(Not Gideon, for the effects thread: scripts/combat/twilight.gd:238 and wk_fx.gd:353 / 400 on int, wipes, drops, arena, story.)
+
+## Colour textures through a `sampler2D` with no `source_color` (Gideon / HoH / drops / arena / wipes / story, round 3)
+
+None. Every hint-less sampler2D in those branches' Gideon, HoH, drops, arena, wipes and story files is data, read for one channel: boss_gem_fx.gd:1506 `sheet` (int, drops; the sun column's ray mask, `.r`), shaders/field_fog.gdshader:10 and field_shaft.gdshader:8/10 `noise_tex` (noise, `.r`), shaders/field_ground.gdshader:13/15 `macro` (macro noise, `.r`): correct as they are. Their colour textures (plate albedo, field grass / earth albedo) already have source_color.
+
 ## Notes
 
 - Scope: every `uniform vec3`/`vec4` in .gdshader files and in shader code strings inside .gd files (tests excluded), on both branches, with every `set_shader_parameter` in .gd and `shader_parameter/` in .tres/.tscn traced to its material by hand. Default-only uniforms are included: their vec3 literal is sRGB-meant and equally pale.
