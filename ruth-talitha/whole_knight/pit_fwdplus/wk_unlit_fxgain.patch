@@ -1,0 +1,167 @@
+diff --git a/scripts/combat/boss_gem_fx.gd b/scripts/combat/boss_gem_fx.gd
+index 3ab15e6..3109752 100644
+--- a/scripts/combat/boss_gem_fx.gd
++++ b/scripts/combat/boss_gem_fx.gd
+@@ -1231,6 +1231,9 @@ static var _shaders := {}
+ const FLOOR_SHADER := """
+ shader_type spatial;
+ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform float radius = 4.5;
+ uniform float emblem = 0.9;
+ uniform float emblem_only = 0.0;
+@@ -1322,7 +1325,7 @@ void fragment() {
+ 		add += gold * flash * (1.0 - smoothstep(0.0, ER, r));
+ 	}
+ 	float k = inside * fade;
+-	ALBEDO = (add + deep * shade + gold * 0.9 * cover) * k;
++	ALBEDO = (add * fx_gain_add + (deep * shade + gold * 0.9 * cover) * fx_gain) * k;
+ 	ALPHA = clamp(shade + cover, 0.0, 1.0) * k;
+ }
+ """
+@@ -1333,6 +1336,9 @@ void fragment() {
+ const MARK_SHADER := """
+ shader_type spatial;
+ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform float kind = 1.0;
+ uniform float half_size = 0.75;
+ uniform float fade = 1.0;
+@@ -1384,7 +1390,7 @@ void fragment() {
+ 	} else {
+ 		add = vec3(1.0, 0.92, 0.8) * (1.0 - smoothstep(0.0, 0.05, abs(r - 0.62))) * 0.35;
+ 	}
+-	ALBEDO = (add + deep * shade) * fade;
++	ALBEDO = (add * fx_gain_add + deep * shade * fx_gain) * fade;
+ 	ALPHA = clamp(shade, 0.0, 1.0) * fade;
+ }
+ """
+@@ -1394,6 +1400,9 @@ void fragment() {
+ const CORONA_SHADER := """
+ shader_type spatial;
+ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform vec3 gold : source_color = vec3(1.0, 0.8, 0.42);
+ uniform vec3 ember : source_color = vec3(0.95, 0.4, 0.16);
+ uniform float strength = 1.0;
+@@ -1410,7 +1419,7 @@ void fragment() {
+ 	float glow = exp(-pow((r - 0.42) / 0.14, 2.0)) * 0.45;
+ 	float rays = pow(abs(cos(a * 8.0 + TIME * 0.9)), 14.0) * smoothstep(0.4, 0.5, r) * (1.0 - smoothstep(0.55, 0.98, r));
+ 	float rays2 = pow(abs(cos(a * 13.0 - TIME * 1.4)), 30.0) * smoothstep(0.42, 0.5, r) * (1.0 - smoothstep(0.5, 0.85, r));
+-	ALBEDO = (gold * (ring * 1.6 + glow + rays * 0.9) + ember * rays2 * 0.8) * strength;
++	ALBEDO = (gold * (ring * 1.6 + glow + rays * 0.9) + ember * rays2 * 0.8) * strength * fx_gain_add;
+ 	ALPHA = 1.0;
+ }
+ """
+@@ -1420,6 +1429,9 @@ void fragment() {
+ const STREAK_SHADER := """
+ shader_type spatial;
+ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform vec3 gold : source_color = vec3(1.0, 0.82, 0.45);
+ uniform float fade = 1.0;
+ uniform float speed = 2.2;
+@@ -1428,7 +1440,7 @@ void fragment() {
+ 	float head = fract(TIME * speed + COLOR.r);
+ 	float pulse = exp(-pow((UV.y - head) / 0.14, 2.0));
+ 	float ends = smoothstep(0.0, 0.1, UV.y) * (1.0 - smoothstep(0.85, 1.0, UV.y));
+-	ALBEDO = mix(gold, vec3(1.0, 0.96, 0.85), pulse) * (0.35 + 1.4 * pulse) * across * ends * fade;
++	ALBEDO = mix(gold, vec3(1.0, 0.96, 0.85), pulse) * (0.35 + 1.4 * pulse) * across * ends * fade * fx_gain_add;
+ 	ALPHA = 1.0;
+ }
+ """
+diff --git a/scripts/combat/twilight.gd b/scripts/combat/twilight.gd
+index 064cb83..4028e92 100644
+--- a/scripts/combat/twilight.gd
++++ b/scripts/combat/twilight.gd
+@@ -270,13 +270,16 @@ shader_type spatial;
+ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+ uniform vec3 gold : source_color = vec3(1.0, 0.93, 0.75);
+ uniform vec3 ember : source_color = vec3(1.0, 0.45, 0.18);
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ void fragment() {
+ 	float across = abs(UV.x - 0.5) * 2.0;
+ 	float core = 1.0 - smoothstep(0.0, 1.0, across);
+ 	float ends = smoothstep(0.0, 0.08, UV.y) * smoothstep(1.0, 0.92, UV.y);
+ 	vec3 c = mix(ember, gold, UV.x);
+ 	float flick = 0.8 + 0.2 * sin(TIME * 3.0 + UV.y * 40.0);
+-	ALBEDO = c * 0.9;
++	ALBEDO = c * 0.9 * fx_gain_add;
+ 	ALPHA = core * ends * 0.55 * flick;
+ }
+ """
+diff --git a/scripts/combat/wk_fx.gd b/scripts/combat/wk_fx.gd
+index 734793b..8c9fc08 100644
+--- a/scripts/combat/wk_fx.gd
++++ b/scripts/combat/wk_fx.gd
+@@ -183,6 +183,9 @@ shader_type spatial;
+ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+ uniform vec3 tint : source_color = vec3(1.0);
+ uniform float alpha = 1.0;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ void vertex() {
+ 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+ 	MODELVIEW_MATRIX = MODELVIEW_MATRIX * mat4(vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0), vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0), vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0), vec4(0.0, 0.0, 0.0, 1.0));
+@@ -194,7 +197,7 @@ void fragment() {
+ 	float rays = pow(max(0.0, 1.0 - abs(p.x) * 9.0), 2.0) * (1.0 - smoothstep(0.2, 1.0, abs(p.y)))
+ 		+ pow(max(0.0, 1.0 - abs(p.y) * 9.0), 2.0) * (1.0 - smoothstep(0.2, 1.0, abs(p.x)));
+ 	float glow = exp(-r * r * 3.5) * 0.35;
+-	ALBEDO = tint;
++	ALBEDO = tint * fx_gain_add;
+ 	ALPHA = clamp((core + rays * 0.8 + glow) * alpha, 0.0, 1.0);
+ }
+ """
+diff --git a/scripts/items/twilight_oath.gd b/scripts/items/twilight_oath.gd
+index dce16fc..838f473 100644
+--- a/scripts/items/twilight_oath.gd
++++ b/scripts/items/twilight_oath.gd
+@@ -267,6 +267,9 @@ static func crescent(half: String, size: float) -> MeshInstance3D:
+ 		_crescent_shader.code = """
+ shader_type spatial;
+ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform vec3 col : source_color = vec3(1.0, 0.8, 0.3);
+ uniform vec3 core : source_color = vec3(1.0, 0.98, 0.86);
+ uniform float side = 1.0;
+@@ -287,7 +290,7 @@ void fragment() {
+ 	float shape = 1.0 - smoothstep(-aa, aa, d);
+ 	float glow = exp(-max(d, 0.0) * 14.0) * 0.45;
+ 	float hot = 1.0 - smoothstep(0.66, 0.84, ri);
+-	ALBEDO = mix(col, core, hot * 0.85);
++	ALBEDO = mix(col, core, hot * 0.85) * fx_gain;
+ 	ALPHA = clamp(shape + glow * (1.0 - shape) * 0.8, 0.0, 1.0);
+ }
+ """
+@@ -364,6 +367,9 @@ class TwilightDisc extends MeshInstance3D:
+ 			TwilightOath._disc_shader.code = """
+ shader_type spatial;
+ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
++// Unlit: taken back by the renderer's exposure (Lighting.set_fx_gain; 1 on OpenGL).
++global uniform float fx_gain;
++global uniform float fx_gain_add;
+ uniform vec3 light_col : source_color = vec3(1.0, 0.8, 0.4);
+ uniform vec3 dark_col : source_color = vec3(0.6, 0.12, 0.04);
+ uniform vec3 seam_col : source_color = vec3(1.0, 0.96, 0.85);
+@@ -384,7 +390,7 @@ void fragment() {
+ 	vec3 half_col = lp.y < 0.0 ? light_col : dark_col;
+ 	// (the ember half a little denser: its colour is darker than the gold's)
+ 	float body = edge * (0.28 + 0.5 * rim) * (lp.y < 0.0 ? 1.0 : 1.35);
+-	ALBEDO = mix(half_col, seam_col, clamp(seam, 0.0, 1.0));
++	ALBEDO = mix(half_col, seam_col, clamp(seam, 0.0, 1.0)) * fx_gain;
+ 	ALPHA = clamp((body + seam * 0.9) * alpha, 0.0, 1.0);
+ }
+ """
