@@ -13,6 +13,18 @@
 | 00ae935e | warden-fight 6375bcc6 | tests/run_tests.gd: next-build's group list plus one row of the fight's warden_* groups; dispatch WardenFightTests before FourthCircleTests. |
 | 00f870fe | warden-fx 60d7bddb | data/attacks.json: next-build's weapon_feel table + duskbinder with **kick 0.34** (the merge 6 call). codex/gems/items.json: union, iron_gate after eclipse (gems order compound_interest, eclipse, iron_gate, sun_sigil), duskbinder after twilight_oath. boss_gems.gd: both header paragraphs (Warden first), SKILLS/BUFFS/ICONS with iron_gate and sun_sigil and compound_interest, ONE_FIGHT with warden_pit, BOSS_NAMES, UNPARRIABLE; reset() keeps end_iron_gate and adds sigil_fx; cast() both. coop_world.gd: knock_down and pay_hp both forwarded. player.gd: shock check has is_down() and BossGems.parrying(self). boss_gems_tests.gd: merge 6's three blocks. run_tests.gd: the fx and Duskbinder rows and dispatch. |
 | 687d1bdd | warden-audio 0403ab80 | guardian_sounds.json: union by text (warden_pit after next-build's last guardian; the file is not in json.dumps layout, so no rewrite). tools/voice/efforts.json: three-way JSON merge (json.dumps layout, round-trips). sounds.json: merge 6's two blocks. voice_cast.json: union, the duplicate whole_knight kept once, warden_fight and warden_hall after it. voice_lines.json: union, the duplicate "Half of me kept your house..." kept once, the Warden's lines after it. run_tests.gd: "warden_sound" at the end of the list, its dispatch after Duskbinder's. |
+| 10827c91 | warden-fight af5dcb71 (the WK Pit's dark-half lights, take --wk) | none |
+| a01b06f8 | warden-fight bc24e499 (uplight 0.35 on Forward+, the WK dark-half lights out; with ffccb3c0 the Hall fade fix, d494cd1a review fixes) | none |
+
+## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
+
+- **The Warden fight's lava uplight** (`WardenFight.UPLIGHT`, scripts/world/warden_fight.gd) is 0.35 on every renderer. energy_fplus = energy, so 01ec8837's 1.5 is replaced by bc24e499.
+  - The 2026-12-25 same-moment sweep (0 to 1.5, D3D12 Cinematic and Standard vs OpenGL; builds warden/final/light_sweep/) showed that no under-floor value brings Cinematic to OpenGL's look.
+  - The light sits under the floor, so it lights only the cracks (hot spots past 0.6) and no face of a fighter that looks up.
+- **The WK Pit's dark-half lights** (pit_dark_light.gd, af5dcb71) were taken out in bc24e499 for the same reason.
+- **The real gap is the floor's base light round the fighters on Forward+ Cinematic:** OpenGL draws a warm pool there, Cinematic crushes it.
+  - It is being fixed in the Pit itself (pit_look.gd brazier reach and soft fills, wk_pit_fwdplus).
+  - When that or the shared ambient fix lands, re-shoot the bar-1 and WK Split frames against OpenGL. Raise the uplight only if a fighter then still reads as a black cutout where OpenGL shows him.
 
 ---
 
