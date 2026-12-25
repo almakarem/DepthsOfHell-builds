@@ -1,0 +1,74 @@
+Fifth Circle: the way in and out
+  ok   floors 24 to 29 are 5-1 to 5-6, the last floor (5-1, 5-2, 5-3, 5-4, 5-5, 5-6)
+  ok   their names: The Fouled Spring, The Brawling Flats, The Signal Tower, The Sullen Choir, The Sinking Isles, The Mire
+  ok   each of 5-1 to 5-5 has its line and its objective
+  ok   5-1 has the narrator's word on the way in, 5-4 its own music
+  ok   5-6 is the circle's boss floor
+  ok   its Guardians in order: washer, ragnar, phlegyas, cantor, furies
+  ok   20 layouts of 5-1 to 5-5 are whole, styx-painted, each with its own rooms and Guardian ()
+  ok   the Mire arena: a boss swamp, deep mud, four clean springs
+  ok   Infinite's segments borrow 5-1 to 5-5 (not the Mire)
+  ok   Olivier's way down leads to the Summoning Hall, its Gates to 5-1
+  ok   a save taken in the Hall goes on to 5-1
+  ok   the Gates lead down to 5-1, with its Guardian (madame_usury)
+  ok   5-1 plays the Fifth Circle's music
+  ok   the circle's rules run on 5-1
+  ok   5-3 loads
+  ok   5-3's way on is the Crossing of the Styx
+  ok   5-3's way on goes by the Crossing to 5-4
+  ok   5-4 plays the Sullen Choir's own music (music_sullen_choir)
+  ok   5-5's stairs lead down to the Mire, not the end card
+Fifth Circle: the Crossing
+  ok   the ride's souls and Argenti are mobs every PC knows (their own scripts)
+  ok   both wear Tripo bodies (the climbers Mired Soul, Argenti the Oathless Knight's)
+  ok   the Styx is the floors' own water shader, its pattern shifted by the way gone
+  ok   no Crossing without a game (wants)
+  ok   5-3's way on goes by the Crossing
+  ok   5-3 has its Signal Tower: 3 signal fires, cold until the key (the exit's own bowls)
+  ok   the ride starts (spared: Phlegyas rows)
+  ok   the hero stands on the deck, free to move (the ride's own grid, the floor still ready)
+  ok   Phlegyas stands at the stern
+  ok   the skiff goes (2.10 m/s, 6.0 m)
+  ok   the black water goes by under it ((4.259847, -4.259847))
+  ok   banks, posts, reeds and the drowned line the way (75)
+  ok   a hero pushed over the side is back on the deck
+  ok   a soul rises out of the Styx beside the hull (climbing, in the water, open to a blow)
+  ok   one blow knocks it back under: dead, no body left on the water
+  ok   it sinks and is gone
+  ok   a soul left alone climbs over the rim onto the deck
+  ok   on the deck it fights (chase)
+  ok   killed on the deck, its body lies on the boards
+  ok   the way gone brings a wave of souls (4 made)
+  ok   half way over, Filippo Argenti grabs the side
+  ok   his name on the bar (Filippo Argenti)
+  ok   the skiff stops while he holds it
+  ok   he holds the side, off the deck, unmoved
+  ok   beaten down, he lets go (his bar goes)
+  ok   the souls rise round him to tear him under (5)
+  ok   and the skiff goes on
+  ok   he is gone under
+  ok   the far bank: the skiff runs aground
+  ok   the party steps off: the next floor loads
+  ok   5-3's Crossing leads to 5-4 (floor 27)
+  ok   the floor's own grid, minimap and camera are back
+  ok   finished: no boatman, his pole at the stern
+  ok   unpoled, the skiff only drifts (0.55 m/s)
+  ok   a hero holding Interact at the stern poles it (1.75 m/s, the pole in his hands)
+  ok   let go, it drifts again; his weapon back in hand
+  ok   poling is slower and brings more souls (31 vs 24)
+  ok   a ride that goes (a death, the Hall) gives the floor back (its grid, minimap, camera)
+  ok   a room for the tower test ([P: (38, 16), S: (7, 7)])
+  ok   the tower room's pieces: three signal fires, the jetty, the mooring
+  ok   before the key the fires can't be lit
+  ok   with the key, each fire waits for a torch
+  ok   the way on stays shut until the boatman is called
+  ok   c5story's spot by the tower is walkable
+  ok   two fires lit: not yet
+  ok   the last fire: the tower answers, the skiff comes down the lane
+  FAIL the skiff is in at the jetty
+  FAIL the jetty is the way on now (the party gathers there; Board the skiff)
+  ok   it lies in the lane alongside the jetty's planks, along the lane (3.47 m off its keel)
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 2
+memcap c5cross_t_solo3: peak 2.2 GB of cap 5.0 GB, rc 1
