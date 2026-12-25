@@ -19,6 +19,8 @@
 | cca03b6b | warden-fx fe1aa16b (review fixes: Player.knock_down ends a cut dash through _end_dash_movement; Duskbinder's new head follower reads the bone till it moves; carry test on drawn frames; take-only flags) | none |
 | 367492fc | wk-pit-fwdplus-nb 8c2e97b3 (dx12-c4light afadedea's per-room cinematic keys cine_haze/cine_falloff/cine_lift + WkFight.env_pit() from wk-pit-fwdplus f247ebae) | none |
 | fd3704ec | warden-nb's own commit: warden_fight.gd:182 `m._apply_env(WkFight.ENV_PIT)` -> `m._apply_env(WkFight.env_pit())`. Only possible where env_pit() exists, so it is not on warden-fight. env_pit() returns ENV_PIT unchanged unless `--pit-env=` is on the command line: if warden-fight and wk-pit-fwdplus are merged separately and this line stays ENV_PIT, the game is the same (only the sweep flag is lost) | n/a |
+| 7662d6de | warden-fight a360eb2f (warden_body test: the Sinking Step's rise check widened by slow frames, as its blows' check) | none |
+| 28a721e6 | wk-pit-fwdplus-nb 81013fb1 (the Pit's light values: ENV_PIT cine_haze 0.3 / cine_falloff 0.4; ground.json pit.fp_fill hell 1.0, holy 0) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
