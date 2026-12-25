@@ -1,0 +1,4 @@
+# furies audio (answer to circle5/audio_req/furies/request.md)
+- raw/voice_*.mp3: the 29 single-sister lines, one picked take each (eleven_v3, one voice h2RHO3CB6UubSMSb1Oh0), not levelled or reshaped. voice.json holds three voice_fx blocks (furies = Alecto 1.08, furies_megaera 1.0, furies_tisiphone 0.92) for data/voice_fx.json; process_voices.py picks by speaker.
+- final/voice_furies_bark.mp3, final/voice_furies_shout_medusa_0.mp3: the TOGETHER lines, already made: three separate takes pitched 1.08 / 1.0 / 0.92 (formant shifted), offset 0 / 45 / 90 ms, mixed, -19 LUFS. Copy them as finished files; do NOT run them through voice_fx (that would pitch the mix again).
+- qa_stt.txt; sfx/*.wav: 13 ids (multi-takes _1.._N), 44.1 kHz mono, about -18 dBFS RMS (peaky ones lower), report.json + cards.json.

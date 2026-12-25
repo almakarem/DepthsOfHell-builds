@@ -1,0 +1,25 @@
+{
+ "id": "furies",
+ "voice_id": "h2RHO3CB6UubSMSb1Oh0",
+ "name": "DOH Furies",
+ "voice_fx": {
+  "furies": {
+   "pitch": 1.08,
+   "formant": "shifted",
+   "chain": "highpass=f=110"
+  },
+  "furies_megaera": {
+   "pitch": 1.0,
+   "formant": "preserved",
+   "chain": "highpass=f=110"
+  },
+  "furies_tisiphone": {
+   "pitch": 0.92,
+   "formant": "shifted",
+   "chain": "highpass=f=90"
+  }
+ },
+ "note": "one designed voice, the sisters set apart by pitch (Alecto 1.08, Megaera 1.0, Tisiphone 0.92). TOGETHER lines are in final/, already mixed: do not run them through voice_fx.",
+ "model": "eleven_v3",
+ "stability": 0.5
+}

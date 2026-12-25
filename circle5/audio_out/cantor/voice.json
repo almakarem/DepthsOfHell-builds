@@ -1,0 +1,13 @@
+{
+ "id": "cantor",
+ "voice_id": "McrRijeeBy0xWwDPX9gB",
+ "name": "DOH Cantor",
+ "voice_fx": {
+  "pitch": 1.0,
+  "formant": "preserved",
+  "chain": "lowpass=f=2800,tremolo=f=7:d=0.18,aecho=0.8:0.5:40|90:0.25|0.15"
+ },
+ "note": "his own designed voice, half-drowned: low-pass 2.8 kHz, a bubbling 7 Hz tremolo, a short wet echo. Change the chain if c5gub already set one.",
+ "model": "eleven_v3",
+ "stability": 0.5
+}
