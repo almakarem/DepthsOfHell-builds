@@ -37,6 +37,7 @@ Body (local, not in this repo): `tripo-models/characters/c5_cantor_tex.glb` (c5t
   - Crack: the concept shows one. It runs from the lip at front-left up past the waist, with one branch and a short spur, and has a verdigris/grime halo.
   - The chain was left as it is: it is already rusty brown, like the concept.
   - `bell_concept_vs_after.jpg` shows the concept beside the result.
+- **Checks:** numpy pairs in `cantor/softrender/`. Blender EEVEE studio/game pairs in `cantor/blender/` (24 pairs: bell close-ups front, 3/4 and side, bell at the game angles, chest, full front, game camera full and zoom). The EEVEE pairs include the normal map and ORM. In both renderers the bell reads as aged bronze with verdigris, and the halo, the ghost bell and the ghost lip shadow are gone.
 - **C1 (white halo, ghost bell lip):** this was bigger than "close-up only". The robe behind the bell carried a white bell-shaped area, plain from the side views and at the game camera (BEFORE in `game_full45_*`, `bell_side_l_*`). It also had a white/black rim around the bell and chain, and a drawn grey shadow of the bell's lip below it.
   - Repainted: the robe texels hidden behind the bell and chain in the front view, their rim, the drawn outline bits, and the grey ghost-lip shadow.
   - Method: a smooth fill from the robe around them, in the front orthographic view. The olive drips under the bell are kept.
@@ -52,4 +53,3 @@ Body (local, not in this repo): `tripo-models/characters/c5_cantor_tex.glb` (c5t
 | Cantor: tiny dark specks near the bell's right lip, and the smooth (painterly) robe fill behind the bell | Close-up only. |
 | Cantor: the old paint's faint drawn lines on the bell read as small extra cracks beside the main crack | Close-up only; kept on purpose. |
 | Washer: soft dark smudge at the old left hem patch, **Workbench only** (BEFORE and AFTER) | Not in EEVEE, numpy or the game-light renders. Worth one look in Godot when the clip worker has her in the level. |
-| Cantor Blender pairs | See `cantor/blender/` (if missing, the shared Blender lock did not come round before the push; the numpy pairs are the check). |
