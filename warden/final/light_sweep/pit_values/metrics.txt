@@ -1,0 +1,24 @@
+== pd_g  boxes {'@CharacterBody3D@2308': [598, 25, 1092, 461], 'Player': [495, 400, 818, 820]}  mask px {'@CharacterBody3D@2308': 29254, 'Player': 16309}  (masks at e=0.35, its floor off by 0.43)
+  e=0.35  frame   21.4 floor x1.000 p99 x1.000 | @CharacterBody3D@2308:  13.2 ring  36.3 weber -0.64 dark  92% | Player:  12.5 ring  25.4 weber -0.51 dark  87%
+== pd_c  boxes {'@CharacterBody3D@2266': [705, 33, 1233, 560], 'Player': [370, 320, 698, 743]}  mask px {'@CharacterBody3D@2266': 28897, 'Player': 19495}  (masks at e=0.35, its floor off by 0.16)
+  e=0.35  frame   57.9 floor x1.000 p99 x1.000 | @CharacterBody3D@2266:  53.5 ring  69.0 weber -0.22 dark  78% | Player:  39.4 ring  43.3 weber -0.09 dark  67%
+== pd_s  boxes {'@CharacterBody3D@2114': [644, 2, 1164, 495], 'Player': [396, 346, 724, 770]}  mask px {'@CharacterBody3D@2114': 26097, 'Player': 20109}  (masks at e=0.35, its floor off by 0.40)
+  e=0.35  frame   56.9 floor x1.000 p99 x1.000 | @CharacterBody3D@2114:  47.6 ring  62.6 weber -0.24 dark  82% | Player:  50.6 ring  53.1 weber -0.05 dark  65%
+== sw_gl  boxes {'@CharacterBody3D@2198': [663, 18, 1176, 506], 'Player': [404, 355, 731, 780]}  mask px {'@CharacterBody3D@2198': 25568, 'Player': 17703}  (masks at e=1.5, its floor off by 0.42)
+  e=0     frame   21.9 floor x1.000 p99 x1.000 | @CharacterBody3D@2198:  11.6 ring  33.4 weber -0.65 dark  91% | Player:  12.5 ring  21.8 weber -0.42 dark  84%
+  e=0.35  frame   22.8 floor x1.066 p99 x1.387 | @CharacterBody3D@2198:  13.7 ring  33.9 weber -0.59 dark  90% | Player:  14.7 ring  21.9 weber -0.33 dark  82%
+  e=0.8   frame   23.1 floor x1.084 p99 x1.584 | @CharacterBody3D@2198:  16.2 ring  33.9 weber -0.52 dark  89% | Player:  16.5 ring  21.9 weber -0.25 dark  78%
+  e=1.5   frame   22.8 floor x1.068 p99 x1.670 | @CharacterBody3D@2198:  19.9 ring  33.5 weber -0.41 dark  87% | Player:  15.9 ring  21.6 weber -0.26 dark  77%
+== sw_cin  boxes {'@CharacterBody3D@2305': [562, 8, 1045, 449], 'Player': [513, 404, 836, 821]}  mask px {'@CharacterBody3D@2305': 24779, 'Player': 10965}  (masks at e=1.5, its floor off by 0.18)
+  e=0     frame   23.8 floor x1.000 p99 x1.000 | @CharacterBody3D@2305:  13.5 ring  32.9 weber -0.59 dark  91% | Player:  15.1 ring  23.0 weber -0.34 dark  89%
+  e=0.35  frame   24.1 floor x1.005 p99 x1.110 | @CharacterBody3D@2305:  15.9 ring  33.0 weber -0.52 dark  91% | Player:  17.7 ring  23.3 weber -0.24 dark  84%
+  e=0.6   frame   24.5 floor x1.020 p99 x1.261 | @CharacterBody3D@2305:  17.7 ring  33.1 weber -0.46 dark  91% | Player:  19.2 ring  23.5 weber -0.18 dark  79%
+  e=0.8   frame   24.8 floor x1.035 p99 x1.394 | @CharacterBody3D@2305:  18.0 ring  33.2 weber -0.46 dark  91% | Player:  17.9 ring  23.7 weber -0.24 dark  78%
+  e=1.1   frame   25.2 floor x1.052 p99 x1.518 | @CharacterBody3D@2305:  19.3 ring  33.3 weber -0.42 dark  91% | Player:  20.0 ring  23.8 weber -0.16 dark  73%
+  e=1.5   frame   25.6 floor x1.064 p99 x1.590 | @CharacterBody3D@2305:  21.1 ring  33.6 weber -0.37 dark  89% | Player:  21.2 ring  24.0 weber -0.11 dark  70%
+== floor alone, play area, over pd_g
+  pd_g       floor-alone mean   22.6  x1.00
+  pd_c       floor-alone mean   60.8  x2.68
+  pd_s       floor-alone mean   59.4  x2.62
+  sw_gl      floor-alone mean   23.3  x1.03
+  sw_cin     floor-alone mean   26.5  x1.17
