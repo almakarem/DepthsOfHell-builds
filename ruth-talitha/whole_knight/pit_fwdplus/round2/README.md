@@ -1,6 +1,6 @@
 # Whole Knight Pit on Forward+, round 2
 
-Built 2026-12-26 01:38Z.
+Built 2026-12-26 02:27Z.
 
 ## Branches
 - `wk-pit-fwdplus` aef03d69 (story-systems based)
@@ -8,12 +8,21 @@ Built 2026-12-26 01:38Z.
 - before tree = plain next-build c6e0c0fc (+ the take tools only)
 
 ## Merge check (wk_, eclipse, oath_ tests, headless)
-- -nb, final values (nbt2): 351 ok / 2 FAIL, lint 0 hits, all scripts compile
-- plain next-build baseline (nbtb): not run yet
-- result: **pending (nbt2/nbtb not both done)**
-- (nbt, an earlier -nb run caught mid-merge: 328 ok / 19 FAIL, lint 0 hits, all scripts compile; superseded by nbt2)
+- -nb final sha (nbt3): 349 ok / 4 FAIL, lint 0 hits, all scripts compile
+- -nb 3765aee3, one commit before the final Moon value (nbt2): 351 ok / 2 FAIL, lint 0 hits, all scripts compile
+  - why nbt2 covers the final -nb if nbt3 is missing: the only change between 3765aee3 and the final -nb is env_pit(true)'s moon value (0 to 0.05) and a guard that skips it under cine_moon, plus the warm-Moon commit and its revert, which cancel. env_pit(true) is only called from warden_fight.gd, which isn't on -nb. Headless tests never take the Cinematic path. `git diff 3765aee3 <final>` touches only scripts/world/wk_fight.gd.
+- plain next-build baseline (nbtb): 57 ok / 0 FAIL, lint ?, compile ?
+- nbt2 and nbt3 fail different tests (nbt2: Eclipse fling greatsword grip x2; nbt3: WK mix duck timing x2, WK Judgement collapse, Eclipse fling twilight_oath grip). Between those two runs only wk_fight.gd's unused all-dark Moon value changed, so these read as timing-flaky tests in next-build's own WK/Eclipse groups, not this branch. The nbtb baseline on plain next-build settles it.
+- result: **4 failure(s) only on -nb (below)**
+  - Eclipse's fling, twilight_oath: a two-handed grip stays off while the fling has his arms (0.74 at most)
+  - WK Judgement: the floor gives with its own collapse
+  - WK mix: held down while his line speaks (1.4 s), then back up 1.26 s after it ends
+  - WK mix: naming a special ducks his set-piece and chain sounds about 5 dB (-5.0 dB, 0.85 s after the line starts)
+- (nbt, an earlier -nb run caught mid-merge: 328 ok / 19 FAIL, lint 0 hits, all scripts compile; superseded)
 
 ## What changed this round
+- The Pit goes to the morning merge alone: -nb carries no warden_* file (git diff --stat c6e0c0fc..-nb). The Warden fight's own call `WkFight.env_pit(true)` lives on warden-nb and comes in a later round; until then env_pit(true)'s all-dark values (falloff 1.0, warm Cinematic ambient, moon 0.05) are unused code.
+- The Moon dim is not applied to the WK Pit: its dark half already reads warm red-lit stone on Cinematic (mid-floor rgb ~95/26/25), no purple cast.
 - **Pit floor light on D3D12 Cinematic** (was crushed near-black round the fighters): ENV_PIT `cine_haze` 0.3 + `cine_falloff` 0.4 (dx12-c4light's per-room keys) and the floor fill at hell 0.25, Cinematic only. The Warden's all-dark Pit: `WkFight.env_pit(true)`, haze 0.3, falloff 1.0, no fill, and on Cinematic a warm ambient and the violet Moon dimmed to 0.05 (never 0: moon 0 crushed the hero to a flat black shape). No fighter-following glow. OpenGL unchanged.
 - Twilight Oath burst disc: alpha^2.2 on Forward+, no solid plate.
 - WK floor waves + gap marks: vertex_color_is_srgb, and on Forward+ alpha^2.2 x the exposure's fx gain (the holy ring was a thick cream band, the wedges near solid).

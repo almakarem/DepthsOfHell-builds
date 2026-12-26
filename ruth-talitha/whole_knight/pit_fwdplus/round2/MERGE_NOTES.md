@@ -3,7 +3,7 @@
 Branches:
 - `wk-pit-fwdplus` (story-systems based): see README for the tip
 - `wk-pit-fwdplus-nb` (what merges) = next-build c6e0c0fc + dx12-c4light afadedea + wk-pit-fwdplus + the fx_gain commit 1a2c88d2
-- warden-nb sits on it (977ba082 calls `WkFight.env_pit(true)`)
+- The morning merge takes the Pit alone; -nb has no warden_* file. warden-nb (which calls `WkFight.env_pit(true)`) sits on -nb and comes in a later round.
 
 Order:
 1. **dx12-c4light first.** ENV_PIT's `cine_haze` / `cine_falloff` keys only act through Main._apply_env's handling from dx12-c4light. Without it they are inert: no error, but the Pit's D3D12 Cinematic floor goes back to crushed black, with only the floor fill.
@@ -13,7 +13,7 @@ Order:
 Re-check later:
 - **The Pit's Forward+ light**: ENV_PIT cine_haze 0.3 / cine_falloff 0.4 (the Warden's all-dark Pit: `env_pit(true)`, falloff 0.8), plus ground.json pit.fp_fill hell 0.25 on Cinematic only (none on Standard/OpenGL; lone 0 with no Twilight up). Re-check it when the shared Cinematic ambient fix lands; the two may stack and over-light the Pit. Check at the same moments on GL and D3D12, with `--scenario=wk_pit --still --seed=52` and the Warden stand still.
 - WkFight.env_pit() takes the sweep override `--pit-env=haze,falloff[,lift]`; PitLook takes `--pit-fill=hell,holy[,range]`. Both are take/test flags only.
-- warden_fight.gd line 182 on warden-nb calls `WkFight.env_pit(true)`, so warden-nb must merge after -nb (or with it).
+- warden_fight.gd on warden-nb calls `WkFight.env_pit(true)`, so warden-nb merges after -nb.
 
 Lint `wk_pit_d3d_lint` (tests/wk_pit_tests.gd) covers:
 - raw vec colour uniforms;
@@ -33,3 +33,8 @@ The Pit's Moon (the Warden's all-dark Pit, Cinematic only):
 - **Once dx12-court 37e042d6 (with its fix fd177edd) is in next-build**, replace our env_pit Moon code with ENV_PIT `{"cine_moon": 0.05, "moon_haze": 0.05}`. Until fd177edd merges, cine_moon 0 divides by zero.
 - If the purple haze still washes the Duskbinder after that, test moon_haze on its own.
 - Circles 1-2 stay violet; only the Pit changes.
+- Evidence for the parked warm Moon: warden_fight's pdg_w on 63d92746.
+  - Hue round the fighters 13.5°, against GL's 13.0°.
+  - The hero reads as a dark cutout with form and red trim (Weber -0.15).
+  - Floor median 23.1 against GL's 19.5.
+  - Crops are in E:/DoH_work/warden_fight/shots/pdg_crops/hero_side_pdg_m_pdg_w.png.
