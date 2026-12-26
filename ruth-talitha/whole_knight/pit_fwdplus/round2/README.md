@@ -1,6 +1,6 @@
 # Whole Knight Pit on Forward+, round 2
 
-Built 2026-12-26 03:02Z.
+Built 2026-12-26 03:27Z.
 
 ## Branches
 - `wk-pit-fwdplus` 8fad27eb (story-systems based)
@@ -33,9 +33,9 @@ Built 2026-12-26 03:02Z.
 | C4 recheck, OpenGL | 00:24Z | 22:49Z |
 | Twilight Oath disc held, D3D12 Cinematic | 00:31Z | 03:00Z |
 | Twilight Oath disc held, OpenGL | 00:37Z | 22:52Z |
-| shafts (hero 4,-3 zoom 8), D3D12 Cinematic | **MISSING** | 22:53Z (pre-final: fill 1.0 / old waves) |
-| WK waves + gap marks held, D3D12 Cinematic | **MISSING** | 22:54Z (pre-final: fill 1.0 / old waves) |
-| WK waves + gap marks held, OpenGL | **MISSING** | 22:56Z |
+| shafts (hero 4,-3 zoom 8), D3D12 Cinematic | **MISSING** | 03:26Z |
+| WK waves + gap marks held, D3D12 Cinematic | **MISSING** | 03:20Z |
+| WK waves + gap marks held, OpenGL | **MISSING** | 03:25Z |
 
 Sheets: stills/ (before|after), crops/ (1:1), oath/, fx/, shaft/, light_sweep/ (GL | Cinematic before | after | Standard, seed 52, with numbers.txt), gl_compare/.
 
