@@ -1,7 +1,7 @@
 # Circle 5 game mobs (c5mobs): branch c5g-mobs
 
 Worktree `E:\DoH_Projects\DoH_c5g_mobs`, branch `c5g-mobs` (c5flow merges it into circle-five).
-Head at writing: see the READY line in `handoff\c5_merge_queue.md`. Status (01:25Z 12-26): `c5g-mobs` 4c2bc9c1 pushed; HARD RULE 2 parse check clean (p4, 01:18Z: whole-worktree headless import with the c5 APPDATA, rc 0, 0 parse/compile errors). Headless only: no in-game frames yet (no-render rule).
+Head at writing: see the READY line in `handoff\c5_merge_queue.md`. Status (02:00Z 12-26): READY `c5g-mobs` c708ffd7 pushed; HARD RULE 2 parse check clean (p5, 01:48Z: whole-worktree headless import with the c5 APPDATA, rc 0, 0 parse/compile errors). Headless only: no in-game frames yet (no-render rule).
 
 ## What it adds
 
@@ -81,7 +81,11 @@ Waits count game time, so a busy PC playing physics slower than the clock does n
 
 Results:
 - `c5_mobs_solo` m4 (4c2bc9c1, 00:48Z, BelowNormal, the game ran at 36% of the clock): ALL TESTS PASSED, 73 ok, incl. "every game script compiles".
-- `c5_mobs_coop` and the suite's C5 groups (`--only=fifth_circle,c5_`): queued as `jobs/round10.sh`, waiting for the CPU (an earlier co-op run, c2, could not get the guest joined in the harness's 60 s at 100% CPU). Results go in the READY line.
+- The suite's C5 groups s3 (`--only=fifth_circle,c5_`, on c708ffd7 = 4c2bc9c1 + circle-five b3cf2405, 01:48Z, CPU 81%): 202 ok, 3 FAIL, 0 SCRIPT ERROR, every game script compiles.
+  - `c5_mobs_solo` and `c5_mobs_coop`: every check ok (on the guest: the Gnasher rides and is dashed off, the Drowned drags, the Leech drinks and he mashes free).
+  - `fifth_circle_bodies`: ok, incl. "22 Circle 5 bodies and stand-ins with a mob_models body wear it, never mobs.json's KayKit model".
+  - FAIL (expected): e2e "every Circle 5 body on the way is its own with checked clips": my 9 bodies have no `data/c5_checked.json` entry yet. Their body and clips glbs are byte-identical to next-build's (md5s in my notes); entries are main's word, added by c5flow.
+  - FAIL x2 (not this branch): c5flow's `fifth_circle_coop` "Bob pulls it out ..." / "and it is gone from Bob's screen". It fails the same way on c5gua's t9 run, whose branch has none of this code.
 
 ## Reviews
 
