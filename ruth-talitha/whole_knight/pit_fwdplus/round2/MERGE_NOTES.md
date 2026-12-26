@@ -38,3 +38,36 @@ The Pit's Moon (the Warden's all-dark Pit, Cinematic only):
   - The hero reads as a dark cutout with form and red trim (Weber -0.15).
   - Floor median 23.1 against GL's 19.5.
   - Crops are in E:/DoH_work/warden_fight/shots/pdg_crops/hero_side_pdg_m_pdg_w.png.
+
+The warm Moon's exits that reload main.tscn (traced on -nb 4c59a226)
+- Branch wk-pit-warm-moon-nb (4b876ec7). The wk_pit_moon test checks a fresh main.tscn for these.
+- The Moon is part of main.tscn, not an autoload: main.gd:215 `@onready var moon = $View/Viewport/World/Moon`.
+- PitLook's saved colour lives on the PitLook instance, not in a static.
+- `reload_scene` is main.gd:205, `get_tree().reload_current_scene()`.
+
+Each exit and where it reloads:
+- **Quit to menu:** main.gd:3865 `_confirm_main_menu`, then main.gd:3893 `go_to_main_menu`, which calls `reload_scene` at main.gd:3899.
+- **Load a save:** main.gd:860 `load_from_menu` calls `reload_scene` at main.gd:869. The save then resumes in the new scene.
+- **A co-op host leaving:**
+  1. The client gets net.gd:887 `_say_over("host_left")`, sent from net.gd:703/715.
+  2. That goes to net.gd:752 `_end`, which emits `ended` at net.gd:759.
+  3. coop_world.gd:94 connects that signal to coop_world.gd:407 `_on_ended`, which calls `main.reload_scene` at coop_world.gd:411.
+  4. A lost connection takes the same route: net.gd:838 `_on_server_disconnected` goes to `_end`.
+  5. The host's own leaving is its quit to menu, above.
+- **Every other way out stays in the same scene:** the win and next floor, death and Rise, the Pit freed, Graphics: Standard, and the Twilight returning. PitLook's `_tend_moon` / `_moon_back` and `_exit_tree` restore the Moon on each of these, and each one has its own check in wk_pit_moon.
+
+Follow-up, not fixed here: the holy half's mortar and crack lines are gold on Forward+, dark brown on GL
+- This predates this branch: the plain next-build still rcb_shaft_d3d_cin shows it too.
+- One-number try: pit_ground's `fp_gleam` is 0.25 on Forward+ (the inlay gleam emission). It had no visible effect on the gold lines and is kept as harmless. It was tested in nbt5 (363/0). GL is unchanged.
+- It does NOT turn the lines brown. On the shaft still the light half's brightest 2% stays gold (255,214,84).
+- So the gold comes from the floor's albedo or lighting path on Forward+, not from the gleam. It needs its own look at pit_ground's line colour on the RD path.
+
+Follow-ups after the merge (none of them blocking)
+- The hellfire red ring is dimmer and less orange than on GL: 114,62,34 vs 144,63,41.
+- The seam core is flat grey (~183) on D3D12 Cinematic; GL's is white-hot with a gold halo. The before-still has this too.
+- The holy half is slightly yellow/olive; GL's is orange-gold.
+- The lava cracks are brighter than on GL. The before-still has this too.
+- There's faint lilac stone left of the hero on Standard.
+- diff_burst_gl has no run-to-run control.
+- The holy side's mortar lines are gold, where GL's are dark brown. This predates the branch (see above).
+- fp_gleam: no visible effect, kept as harmless.
