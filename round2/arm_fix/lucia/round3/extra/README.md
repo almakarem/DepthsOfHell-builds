@@ -8,7 +8,7 @@
   nothing that looks worse than round 2 at the game camera. Two close-up-only differences are listed below.
 
 **Renderer for every take here: DX12 Forward+.** That's Godot 4.7.2 with `--rendering-method forward_plus
---rendering-driver d3d12`, 1920x1080, on an AMD RX 9070 XT.
+--rendering-driver d3d12`, on an AMD RX 9070 XT. Frames are 1280x720, the take window.
 
 Every video shows **ROUND 2 (before) on the left and ROUND 3 (c23, what ships) on the right**. Both play at half speed:
 each clip frame is one image at 30 fps, with 8 frames held at each end. Each image is labelled with its version and clip
