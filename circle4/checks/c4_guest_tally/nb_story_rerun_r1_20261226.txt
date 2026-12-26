@@ -1,0 +1,114 @@
+
+=== run_job r1_story_rerun try 1 Sat Dec 26 09:40:30 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=story_seal_tasks,story_memories,story_talitha']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+story: every sealed-door task can be done
+  ok   relic: done, the door opens (3/3)
+  ok   relic: the floor remembers it
+  ok   key_elite: done, the door opens (1/1)
+  ok   key_elite: the floor remembers it
+  ok   escort: done, the door opens (1/1)
+  ok   escort: the floor remembers it
+  ok   offering: done, the door opens (1/1)
+  ok   offering: the floor remembers it
+  ok   braziers: done, the door opens (3/3)
+  ok   braziers: the floor remembers it
+  ok   levers: done, the door opens (2/2)
+  ok   levers: the floor remembers it
+  ok   mirrors: done, the door opens (3/3)
+  ok   mirrors: the floor remembers it
+  ok   plates: done, the door opens (2/2)
+  ok   plates: the floor remembers it
+  ok   bells: done, the door opens (3/3)
+  ok   bells: the floor remembers it
+  ok   cleanse: done, the door opens (2/2)
+  ok   cleanse: the floor remembers it
+  ok   survive: done, the door opens (1/1)
+  ok   survive: the floor remembers it
+  ok   hunt: done, the door opens (1/1)
+  ok   hunt: the floor remembers it
+  ok   totems: done, the door opens (4/4)
+  ok   totems: the floor remembers it
+  ok   prisoner: done, the door opens (2/2)
+  ok   prisoner: the floor remembers it
+  ok   servant: done, the door opens (3/3)
+  ok   servant: the floor remembers it
+  FAIL unwept: done, the door opens (0/1)
+  FAIL unwept: the floor remembers it
+  ok   blood: done, the door opens (1/1)
+  ok   blood: the floor remembers it
+  ok   sin_trial: done, the door opens (1/1)
+  ok   sin_trial: the floor remembers it
+  ok   timed: done, the door opens (1/1)
+  ok   timed: the floor remembers it
+  ok   switch: done, the door opens (1/1)
+  ok   switch: the floor remembers it
+story: memory rooms
+  ok   the First Circle's memory room is on a generated floor of it (4)
+  ok   its floor has a memory room in the layout
+  ok   its wall is plain: no crack, no label
+  ok   behind it the memory's echo waits
+  ok   the flashback plays to its end and the memory is seen
+  ok   big Humanity and its torn page
+  ok   the Codex keeps it to replay
+  ok   the floor comes back after the memory
+  ok   Talitha's first glimpse may follow
+  ok   a seen memory's room never comes back
+  ok   memory seat_routine has its scene and its page
+  ok   memory hinge_run has its scene and its page
+  ok   memory hiding_horns has its scene and its page
+  ok   memory meeting_ruth has its scene and its page
+  ok   memory talitha_birth has its scene and its page
+  ok   memory papa_horns has its scene and its page
+  ok   memory ruth_side has its scene and its page
+  ok   memory gideon_duel has its scene and its page
+  ok   memory hinge_last has its scene and its page
+story: Talitha
+  ok   not met without her three glimpses
+  ok   the meeting: her floor comes next
+  ok   her floor has its own layout (seed talitha_floor_3_0)
+  ok   her floor has its own name, not floor 1-4's (The Refusing Halls)
+  ok   her floor isn't floor 1-4: not visited, not the deepest
+  ok   a save from her floor comes back to her floor
+  ok   her floor: no weapon, no Guardian
+  ok   nothing waits on her niches (0)
+  ok   nor in the shop man's room (0)
+  ok   a child's floor: no elites, no event, nothing where she starts (0)
+  ok   she is Talitha: her own body, a child's pace
+  ok   the Merchant's shop waits at the end
+  ok   lit niches to hide in along the way (4)
+  ok   the damned are on her floor
+  ok   one of the damned close and in sight: fear rises (2.0/s)
+  ok   it notices her (her floor decides who does)
+  ok   fear makes her loud (1.2 m -> 5.8 m), sneaking quieter (2.9 m)
+  ok   the pulse throws them back, costs stamina and frightens her (1 thrown)
+  ok   and never kills
+  ok   pushed away (4.7 m)
+  ok   hidden in a niche: no smell, and she'll wake there
+  ok   what hunted her loses her
+  ok   hidden, her heart slows fast (-29.0/s)
+  ok   fear full: she faints and wakes in the niche (faints 1, 0.00 m off, fear 0, hp 100%)
+  ok   a blow that would kill: she faints instead
+  ok   a calm room further on: she'll wake there now
+  ok   Hell twists the way ahead of her
+  ok   never for good the last way on: the shop can still be reached (it opens again)
+  ok   a held wall opens again
+  ok   a hand reaches out of the wall
+  ok   and holds her a moment
+  ok   Ser Gideon waits part-way
+  ok   he finds her and walks with her
+  ok   near him her heart calms (0.73)
+  ok   but his light burns her (530 -> 526)
+mark handprint at (32.0, 1.05, 14.52) wall (32.0, 0.0, 14.05) out (0.0, 0.0, -1.0) off 0.02
+  ok   her handprint is on a wall the camera sees (0.02 m from its face)
+mark ribbon at (48.0, 1.35, 50.58) wall (48.0, 0.0, 50.05) out (0.0, 0.0, -1.0) off 0.08
+  ok   her ribbon is on a wall the camera sees (0.08 m from its face)
+  ok   she leaves the handprint and the ribbon
+  ok   a heartbeat you hear, a red edge you see
+  ok   the Merchant's shop: she unmasks him, and it's Ajvar again
+  ok   then floor 1-4 itself: its own layout and Guardian
+  ok   and it counts as floor 1-4 now (Floor 1-4  ·  Chapel of the Cult)
+  ok   she visits once a circle
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 2
