@@ -27,3 +27,9 @@
 - **Overcorrected.** The piles now have a dark side and two distinct mounds, but they read near black and purple, with no gold, on both D3D12 default and Standard. The metal reflects the violet ambient, and the texture is dark without its lift.
 - The chests are dark oxblood: no longer pink, but too dark on D3D12 default.
 - **Next: v3 = a49aff1c.** The gold keeps its GILD lift and its own metallic, takes roughness 0.45, and has no emission. The wood keeps half its lift. v3 is shot at the start of the knight job.
+
+## wayon_v3 (gild a49aff1c: the gold keeps its lift, roughness 0.45, no emission; the wood keeps half its lift)
+- Takes: after side only (trial 8c5960db), 3 of 3 rc=0, 0 errors.
+- Boards: wayon_v3/wayon_v3_still_ba.jpg, wayon_v3_crop_gold_ba.png, wayon_v3_crop_chest_ba.png, wayon_v3_crop_chest2_ba.png.
+- **Chests: pass.** Oxblood with grain on D3D12 default and Standard, close to OpenGL. No pink.
+- **Gold piles: half there.** They have shading (two mounds, a lit side and a dark side) on dx and dxstd, but they read copper-brown, darker than OpenGL's golden bronze.
