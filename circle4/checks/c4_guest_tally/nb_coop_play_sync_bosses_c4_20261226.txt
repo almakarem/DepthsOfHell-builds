@@ -1,0 +1,204 @@
+
+=== run_job c4_coop_play_sync_bosses try 1 Sat Dec 26 07:42:21 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=coop_play,coop_sync,coop_bosses']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+coop_play
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+  (spawn gate passed for c_cid)
+       (joiners' games up after 9.5 s)
+  ok   2 players join and are ready
+       (joiners in after 10.4 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   Cid is playing
+  ok   a three-player floor is built for three: mobs x1.70, floor size x1.50
+  ok   bigger than the solo floor from the same seed (491 cells, 108 mobs; solo 329, 39)
+  ok   its mobs have x2.40 HP and deal x1.20 damage
+  ok   the host runs the floor's mobs (108)
+  ok   c_bob's screen shows the host's mobs (109), running none of its own
+  ok   they came in a few messages (109 mobs in 4)
+  ok   c_cid's screen shows the host's mobs (109), running none of its own
+  ok   they came in a few messages (109 mobs in 4)
+  ok   each where the host has it
+  ok   a mob out of every hero's reach to try it with
+  ok   the host has Bob's hero
+  ok   Bob counts as elsewhere, Cid as here
+  ok   with Bob elsewhere, a mob's move still reaches Cid
+  ok   and Bob is back here once he says where he is
+  ok   Bob's blow on his screen kills the mob on the host's
+  ok   the host sees Bob's killing blow land ({ "n": 1, "v": 970873, "c": false, "k": "", "s": "" })
+  ok   and so does Cid, its number and all ({ "c": false, "k": "", "n": 1.0, "s": "", "v": 970873.0 }; heard { "boss": 1.0, "e_die": 1.0, "e_fx": 1.0, "e_spawn": 109.0, "e_spawns": 4.0, "tele": 1.0 })
+  ok   the kill is Bob's, and the XP his (0 -> 12)
+  ok   and it dies on Cid's screen too
+  ok   a mob goes after Bob and its blows land on his hero (189.451900497512 HP left)
+  ok   its warnings (or shots) show on Bob's screen ({ "boss": 1.0, "e_die": 1.0, "e_fx": 1.0, "e_spawn": 109.0, "e_spawns": 8.0, "tele": 2.0 })
+  ok   a drop shows on c_bob's floor
+  ok   a drop shows on c_cid's floor
+  ok   both reach for it: it's gone from the host's floor
+  ok   exactly one of them got it (1), and it's off every floor
+  ok   the boss's 61 Soul Crystals are split: 21 each
+  ok   Bob and Cid get their share
+  ok   its two items come up for a vote on the host's screen
+  ok   and on c_bob's
+  ok   and on c_cid's
+  ok   hovering an item's name shows its full tooltip ([font_size=19][b][color=#bbbbbb]Ring of Fury[/color][/b][/fo)
+  ok   once everyone has picked the vote is settled
+  ok   its clock stops and goes
+  ok   and the card closes a moment later
+  ok   two wanted the first: they rolled (["vote 1 -> 2017632998, rolls {\"1407679173\":21,\"2017632998\":65}"])
+  ok   the winner has it, nobody else (1)
+  ok   the one nobody wanted lies on the floor for anyone
+  ok   Cid picks up the key: the host has it
+  ok   and Bob
+  ok   friendly fire off: Bob's blow passes the host by (ff 0, hp 170.0/170.0)
+  ok   friendly fire on: it hurts the host (146 / 170; 1 blows reached it; evasion 4.0%)
+  ok   and the host's swing hurts Bob (1 blows reached him)
+  ok   the portal won't open with the party spread out (Everyone must stand at the portal first (2/3).)
+  ok   with everyone at it, the host steps in: a vote
+  ok   Bob and Cid are asked on a pop-up
+  ok   Cid says no: nobody goes
+  ok   not even Bob, who said yes
+  ok   everyone says yes: the party goes through
+  ok   all of it
+  ok   the host at the stairs: the count shows (At the stairs: 1/3. Everyone stands here, then Hostia picks.)
+  ok   on Bob's screen too
+  ok   everyone there: the host is asked where to go
+  ok   Descend: the host's floor changes
+  ok   c_bob goes down with the party, to the same floor
+  ok   c_cid goes down with the party, to the same floor
+  ok   Cid falls: a spirit, watching a teammate (1.0)
+  ok   and switches to the other one
+  ok   mobs no longer see Cid
+  ok   a boss's loot would wait only on the living ([1, 2017632998])
+  ok   not out on the floor
+  ok   the party goes to the Summoning Hall
+  ok   Bob and Cid's spirit with it
+  ok   friendly fire on, but not in the Summoning Hall
+  ok   Bob pays Nyx: Cid is back
+  ok   for 45 Soul Crystals (Cid is level 3)
+  ok   with his own level and bag
+  ok   the Gates wait for everyone (Hostia is at the Gates: 1/3. The party goes down together: everyone stands there.)
+  ok   with everyone at them, the party goes down
+  ok   all of it
+  ok   Bob steps into a rift alone
+  ok   out of the others' sight, out of the mobs' reach
+  ok   a clock over it on the host's screen
+  ok   the clock runs out: the rift throws him out
+  ok   next to the others (1.8 m)
+  ok   the whole party falls: back to the Summoning Hall
+  ok   c_bob too, alive again
+  ok   c_cid too, alive again
+  ok   the host's save keeps its hero
+coop_bosses
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 10.0 s)
+  ok   1 players join and are ready
+       (joiners in after 10.3 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   the party reaches Behemoth's floor together
+  ok   a two-player arena: x2.0
+  ok   Bob's Behemoth is the host's
+  ok   Bob steps in: the gate falls and Behemoth speaks
+  ok   the host is pulled in behind the gate
+  ok   the host's story lines show on Bob's screen
+  ok   nothing pauses
+  ok   both vote to skip: the lines end
+  ok   Behemoth wakes
+  ok   Bob sees his health bar, the gate shut behind him
+  ok   two heroes bring Behemoth down
+  ok   he falls on Bob's screen too
+  ok   his loot comes up for the vote
+  ok   on Bob's screen too (5 items)
+  ok   settled
+  ok   both wanted the first: rolled for (["vote 1 -> 329084220, rolls {\"1\":8,\"329084220\":97}"])
+  ok   Bob takes the ones only he wanted
+  ok   his journal lies there
+  ok   Bob picks it up: the host reads it too
+  ok   and on Bob's PC
+  ok   the portal to the Second Circle opens for both
+  ok   the host steps in: Bob is asked
+  FAIL he says yes: through the portal to the Summoning Hall (AMSA 2026-11-18)
+  FAIL both of them
+SCRIPT ERROR: Invalid access to property or key 'gate' on a base object of type 'Nil'.
+   at: _test_coop_bosses (res://tests/run_tests.gd:18382)
+   GDScript backtrace (most recent call first):
+       [0] _test_coop_bosses (res://tests/run_tests.gd:18382)
+       [1] _net_until (res://tests/run_tests.gd:17114)
+       [2] _until (res://tests/run_tests.gd:133)
+coop_sync
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  ok   the host's lobby has a hero name box, filled from the save (Hostia)
+  ok   typing a name renames the host's seat
+  (spawn gate passed for c_bob)
+  ok   Bob joins and renames his hero Bobby
+  ok   the host starts
+  ok   Bobby is playing
+  ok   the host's hero is Hostess, in the save too
+  ok   Bobby's save takes his name; he sees Hostess
+  ok   the host sees Bobby
+  ok   a hidden room's wall stands on both screens (1)
+  ok   the host breaks it: it falls on Bobby's screen too
+  ok   the host's minimap marks Bobby in his seat's colour
+  ok   and Bobby's marks the host
+  ok   a far room is dark on the host's map
+  ok   Bobby walks there: it shows on the host's map
+  ok   on Bobby's screen the landed harpy can be hit
+  ok   Bobby swings his sword: on the host's screen his hero swings it too, leaving the blade's swoosh
+  ok   Bobby's swing lands on her on the host's (50000 -> 49985)
+  ok   the host sees his blow land: its number and sparks on her ({ "n": 70, "v": 15, "c": false, "k": "light", "s": "" })
+  ok   Bobby's own screen showed it at once, not again when the host passed it on
+  ok   three blows in one frame reach the host together (6 rows in 1 messages) and land (49985 -> 49870)
+  ok   the host's blow on her shows its number (73) on Bobby's screen ({ "c": false, "k": "", "n": 70.0, "s": "", "v": 73.0 })
+  ok   and only once on the host's own (as it landed)
+  ok   a teammate's swing replayed on the host's screen right at her takes nothing off (49797 -> 49797)
+  ok   Bobby takes up a bow
+  ok   a bow shot replayed on the host's screen looses a harmless arrow
+  ok   flying in the world, not carried along with his hero
+  ok   it reaches her and takes nothing off (49797 -> 49797)
+  ok   Bobby shoots: his arrow flies on the host's screen
+  ok   shot wide of her it touches nothing here either
+  ok   flying high she's out of his reach, as on the host's
+  ok   a mob far from both heroes is on Bobby's screen too, where it came
+  ok   moving about out of every hero's reach it isn't sent: Bobby's copy waits
+  ok   it comes into reach: Bobby sees it where the host has it
+  ok   Bobby takes up an axe: his hero holds it on the host's screen
+  ok   the host's spear shows on Bobby's
+  ok   a change the bag says nothing of still reaches Bobby (looked at every 2 s)
+  ok   Bobby casts a fireball: on the host's screen it leaves his hero, harmless
+  ok   and the host's spirits show on Bobby's
+  ok   a Guardian wakes: Bobby sees its health bar (and its mark on his map)
+  ok   a potion drops: the host gets his own, nothing shared
+  ok   Bobby gets his own copy, every field of it ([{ "c": 1.0, "i": { "count": 1.0, "id": "hp_potion", "kind": 3.0, "rarity": "common" }, "t": 0.0 }, { "c": 1.0, "i": { "count": 1.0, "id": "hp_potion", "kind": 3.0, "rarity": "rare" }, "t": 0.0 }]; want { "count": 1.0, "id": "hp_potion", "kind": 3.0, "rarity": "rare" })
+  ok   Soul Crystals 6 m away fly to the host (0 -> 7; piles [[1, (59.5478, 0.0, 127.6975), 0.0], [1, (81.86678, 0.0, 127.9563), 0.0], [9, (76.97285, 0.0, 128.1684), 12.0]], hero at (52.0, 0.0, 128.0))
+  ok   25 m away they wait
+  ok   Bobby got his own of both
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 2
