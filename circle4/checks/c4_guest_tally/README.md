@@ -123,3 +123,65 @@ read-only: `git merge-tree --write-tree --name-only origin/next-build 2405e9f3`.
 - Not run: this only says the merge applies cleanly.
 
 Not merged anywhere.
+
+## On next-build: branch c4-guest-tally-nb (2026-12-26, head 92927e67)
+
+**Branch.** c4-guest-tally-nb is current next-build c6e0c0fc with c4-guest-tally 2405e9f3 merged in for real (d3ee13ba, no
+conflicts). One commit on top of the merge, 92927e67, adds a residents guard. Diff from next-build:
+`c4_guest_tally_nb_next-build_c6e0c0fc..92927e67.diff` (9 files). It was tested in a fresh worktree on E: with a clean import.
+
+**Tally readers in the merged tree** (next-build brings story-systems in: endings, the Hall, keepers, Talitha, journals).
+A grep for `StoryTally.humanity/.blood/events()/_log/to_dict()` and for every `Story.lean/band/mood` caller gives these
+rulings:
+
+| where | what | ruling |
+|---|---|---|
+| story_tally.gd `text()` | dev console line | reader, uses `seen_*` |
+| story.gd `lean()` / `band()` / `mood()` / `text()` | the bands, the Hall mood, the story console line | reader, uses `seen_*` |
+| story.gd `ending_choices()` (Endings.reach/play, from the story console only) | endings | reader, via `band()` |
+| story.gd `residents_check()` | residents leave on very high Blood | **writer of Story.state from the tally: now a no-op while `StoryTally.shows_coop()`** (also unreachable in co-op: hall_wings / hub_entered return on `Coop.live()`) |
+| story_director.gd glimpse 2 | Talitha's voice on high Humanity | reader, via `Story.lean()`; can't run in co-op (`story_floor` is false when `Coop.live()`) |
+| talitha.gd `choose()` | Circle 9 choice, by band | reader, via `Story.band()`; her floor is a story floor, off in co-op |
+| death_talk.gd `story_context()` | death lines pick on band | reader, via `Story.band()` |
+| hall_wings.gd (Story.mood) | Hall light | reader, via `Story.mood()`; off in co-op |
+| gideon.gd sickness / `horns_prior()` | Gideon fight | reader, uses `seen_humanity` / `seen_events` |
+| main.gd `_run_data` `StoryTally.to_dict()` | save | own tally (writer/save), correct |
+| coop_world.gd `share_tally` `to_dict()` | the host sends the party's | host's own = the party's, correct |
+| coop_world.gd guest `save_hero` | guest save | writes back his own tally from his slot (whole numbers), correct |
+| net_probe.gd `own_tally` / `--net-tally` | tests | own, by design |
+| every `add_humanity/add_blood` (beggars, merchant quests, seals, Talitha, Gideon door, chapel, director, console) | writers | no-op on a co-op guest (`Coop.client()`); they write the PC's own tally |
+
+Codex, journal pages, keepers and wk_story_gate don't read the tally; no other reader exists.
+
+**Guest story state.** `Story.residents_check` returns "" while `StoryTally.shows_coop()`, so a guest's own Hall is never
+emptied by the party's Blood. The glimpses, Talitha's choice and the endings can't run on a co-op guest: they live on story
+floors, which are off in co-op. New fourth_circle_coop checks:
+- the party's Blood is very high, on Bob's screen too;
+- no resident leaves Bob's Hall (probe "residents", which restores his story state after);
+- on the host's own story, the same Blood sends Madeleine away.
+
+**Runs on c4-guest-tally-nb 92927e67** (headless; co-op groups excl, never slot 3)
+
+| run | groups | result | log |
+|---|---|---|---|
+| i1 import | clean import, fresh tree | rc 0, 1455 s (188 first-scan "Unrecognized UID" / f.is_null lines) | - |
+| p1 parse | none (compile only) | 0 SCRIPT ERROR, 0 ERROR | nb_parse_p1_20261225.txt |
+| s1 | story_* (not co-op) + wk_story_gate | 400 ok, 9 FAIL, 0 SCRIPT ERROR, 0 ERROR; peak commit 83.1% (see below) | nb_story_s1_20261226.txt |
+| h5 | fourth_circle_coop | **54 ok, 0 FAIL, 0 SCRIPT ERROR, 0 ERROR**, 432 s, peak commit 81.9% | nb_fourth_circle_coop_h5_20261226.txt |
+
+The s1 FAILs are all wait/timing checks:
+- story_seal_tasks: escort, 2 checks;
+- story_memories: the flashback didn't finish in 40 s, and 4 checks follow from it;
+- story_talitha: 3 hide/hunt rate checks.
+
+They are being rerun alone (r1). If they fail again, the same groups run on plain next-build c6e0c0fc to tell a
+pre-existing failure from this branch.
+
+The one_way ERROR that the circle-four runs showed is gone here: next-build's 3a22b55b fixes it.
+
+**Trial merges onto origin/morning-round** (read-only; nothing pushed there): see trial_merge_morning_round.txt.
+- 562a24be: clean (tree c3b57af4).
+- 6c98a8e8, the current head at 05:31: clean (tree 4d799f23).
+
+_Still running: k story_coop + story_coop_pieces, r1, the full fourth_circle, coop_play/sync/bosses, codex+hub_death.
+This table is updated as each lands._

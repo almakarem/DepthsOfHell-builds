@@ -1,0 +1,95 @@
+=== run_job h5_fourth_circle_coop try 1 Sat Dec 26 05:11:28 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_coop']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+fourth_circle_coop
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 11.8 s)
+  ok   1 players join and are ready
+       (joiners in after 13.0 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   the party goes down to 4-2 together
+  ok   Bob's hero stands on the host's floor (Bob = peer 567927808; seats ["Hostia=1", "Bob=567927808", "-"]; heroes here [567927808])
+  ok   the party's tally is the host's save's, not what was left in memory (Humanity 0, Blood 0)
+  ok   Bob's save, in his own copy's folder, holds his own tally before the game (/xdg_c_bob/Godot/app_userdata/Depths of Hell/saves/slot_1.json: 287 bytes)
+  ok   a change on the host reaches Bob, his own stays his (host Humanity 3, Blood 0; last: +3 humanity (test_host_mercy); Bob Humanity 3, Blood 0; last: +3 humanity (test_host_mercy); his own H2 B5)
+  ok   Bob saves during the game: his save's story_tally is byte for byte his own (287 bytes)
+  ok   the host ignores a "tally" a guest sends
+  ok   Bob ignores a "tally" from a peer that isn't the host (host Humanity 3, Blood 0; last: +3 humanity (test_host_mercy); Bob Humanity 3, Blood 0; last: +3 humanity (test_host_mercy); his own H2 B5)
+  ok   a guest just in gets the tally so far (host Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); Bob Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); his own H2 B5)
+  ok   Bob's own PC can't add to it: the host's counts (host Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); Bob Humanity 3, Blood 2; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob); his own H2 B5)
+  ok   Bob sees two Beggar Souls
+  ok   Bob strikes a Beggar Soul down: Blood on the host's tally (2 -> 3)
+  ok   the host counts Bob's kill exactly once (1 beggar_killed in its log)
+  ok   and the same on Bob's screen, counted once (host Humanity 3, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed); Bob Humanity 3, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed); his own H2 B5)
+  ok   one left be: Humanity on the host's tally
+  ok   and on Bob's (host Humanity 4, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared); Bob Humanity 4, Blood 3; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared); his own H2 B5)
+  ok   a burning stall burns a guest standing in it (530 -> 527)
+  ok   interest on a guest: a blow on him hurts more (384, plain 256)
+  ok   the host sees the crystals a guest carries: the Weight of Gold counts them (+45%)
+  ok   Bob sees her
+  ok   Bob stands on her seal and signs; the host doesn't (taken, 1 borrowers)
+  ok   the host's blow draws nothing on Bob's Loan (72 dealt)
+  ok   Bob's blow lands on her
+  ok   Bob's blow is the Loan's: +40% (101 vs 72)
+  ok   she collects twice his draw off Bob's health (58, owed 58)
+  ok   and nothing off the host's
+  ok   the party's Blood is very high, on Bob's screen too (host Humanity 4, Blood 47; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared), +44 blood (test_party_cruelty); Bob Humanity 4, Blood 47; last: +3 humanity (test_host_mercy), +2 blood (test_before_bob), +1 blood (beggar_killed), +1 humanity (beggar_spared), +44 blood (test_party_cruelty); his own H2 B5)
+  ok   no resident leaves Bob's Hall on the party's Blood (, left {  })
+  ok   while on the host's own story, the same Blood sends her away (madeleine)
+  ok   the game over: Bob's game has closed
+  ok   the game over: Bob's save's story_tally is byte for byte what it was before the game (287 bytes, was 287)
+  ok   the game over: loaded from his slot, Bob's own tally is what he had (H2 B5, 2 changes)
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 10.6 s)
+  ok   1 players join and are ready
+       (joiners in after 11.5 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   leave: the party's tally (Blood 7) is on Bob's screen, his own stays his
+  ok   leave: the host sees Bob go, and forgets he had the tally
+  ok   leave: Bob's game has closed
+  ok   leave: Bob's save's story_tally is byte for byte what it was before the game (287 bytes, was 287)
+  ok   leave: loaded from his slot, Bob's own tally is what he had (H2 B5, 2 changes)
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 9.8 s)
+  ok   1 players join and are ready
+       (joiners in after 11.1 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   kill: the party's tally (Blood 7) is on Bob's screen, his own stays his
+  ok   kill: the host sees Bob go, and forgets he had the tally
+  ok   kill: Bob's game has closed
+  ok   kill: Bob's save's story_tally is byte for byte what it was before the game (287 bytes, was 287)
+  ok   kill: loaded from his slot, Bob's own tally is what he had (H2 B5, 2 changes)
+  ok   the party's tally is kept apart: this PC's own is untouched and read outside co-op (Humanity 2, Blood 0; last: +2 humanity (own run))
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED

@@ -1,0 +1,443 @@
+=== run_job s1_story try 1 Sat Dec 26 01:44:02 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=story_tally,story_state,story_seals,story_seal_tasks,story_memories,story_shards,story_keepers,story_merchant,story_quest_talk,story_journal,story_hall,story_choices,story_mercy_death,story_hollow,story_endings,story_console,story_talitha,story_prologue,story_death_talk,story_items,story_hidden_maps,story_reach,story_dodge,story_seal_spread,story_rewards,story_prince_journals,story_interludes,wk_story_gate']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+story tally
+  ok   Humanity and Blood add up (2 / 4)
+  ok   every change is logged with its reason and the running totals
+  ok   reset clears the tally
+  ok   the tally comes back from its saved form
+  ok   an older save without a tally loads as nothing yet
+  ok   the run's save holds the tally (per slot)
+  ok   loading that save brings back its own tally (through JSON)
+  ok   the dev console reads and adds to it (Humanity 5, Blood 2; last: +5 humanity (test), +2 blood (dev console))
+story: saved state, bands, New Game+
+  ok   a new story is balanced
+  ok   high Humanity reads as high_humanity
+  ok   very high Blood reads as very_high_blood
+  ok   the story comes back from its saved form (through JSON)
+  ok   an older save gets every new field blank
+  ok   New Game+ keeps seen memories, resets shards, choices and the tally
+  ok   8 pages: the name is still in pieces
+  ok   any 9 of the 12 pages piece the true name together
+  ok   6 shards: Gideon's Sickness as it is
+  ok   24 shards: his Sickness builds at half
+  ok   Gideon's door is rolled once per save, on a generated floor (12)
+  ok   the First Circle's five sealed doors ask for five different tasks (levers, prisoner, offering, relic, cleanse)
+  ok   all 20 task types are in the pool
+  ok   the run's save holds the story
+story: sealed Guardian rooms
+  ok   a generated floor's Guardian room is sealed (task prisoner)
+  ok   its gates stand, apart from the fight's own
+  ok   the floor says so under its name
+  ok   the map shows a lock
+  ok   on every floor the sealed door is reached without crossing the arena
+  ok   the door view offers Leave and Break the seal (Leave, Break the seal)
+  ok   breaking it opens the doors
+  ok   the Guardian wakes with 3x health
+  ok   berserk from the start
+  ok   the floor remembers it this descent
+  ok   a broken seal's Guardian drops more
+  ok   rematches have no story systems (no seals)
+story: every sealed-door task can be done
+  ok   relic: done, the door opens (3/3)
+  ok   relic: the floor remembers it
+  ok   key_elite: done, the door opens (1/1)
+  ok   key_elite: the floor remembers it
+  FAIL escort: done, the door opens (0/1)
+  FAIL escort: the floor remembers it
+  ok   offering: done, the door opens (1/1)
+  ok   offering: the floor remembers it
+  ok   braziers: done, the door opens (3/3)
+  ok   braziers: the floor remembers it
+  ok   levers: done, the door opens (2/2)
+  ok   levers: the floor remembers it
+  ok   mirrors: done, the door opens (3/3)
+  ok   mirrors: the floor remembers it
+  ok   plates: done, the door opens (2/2)
+  ok   plates: the floor remembers it
+  ok   bells: done, the door opens (3/3)
+  ok   bells: the floor remembers it
+  ok   cleanse: done, the door opens (2/2)
+  ok   cleanse: the floor remembers it
+  ok   survive: done, the door opens (1/1)
+  ok   survive: the floor remembers it
+  ok   hunt: done, the door opens (1/1)
+  ok   hunt: the floor remembers it
+  ok   totems: done, the door opens (4/4)
+  ok   totems: the floor remembers it
+  ok   prisoner: done, the door opens (2/2)
+  ok   prisoner: the floor remembers it
+  ok   servant: done, the door opens (3/3)
+  ok   servant: the floor remembers it
+  ok   unwept: done, the door opens (1/1)
+  ok   unwept: the floor remembers it
+  ok   blood: done, the door opens (1/1)
+  ok   blood: the floor remembers it
+  ok   sin_trial: done, the door opens (1/1)
+  ok   sin_trial: the floor remembers it
+  ok   timed: done, the door opens (1/1)
+  ok   timed: the floor remembers it
+  ok   switch: done, the door opens (1/1)
+  ok   switch: the floor remembers it
+story: memory rooms
+  ok   the First Circle's memory room is on a generated floor of it (3)
+  ok   its floor has a memory room in the layout
+  ok   its wall is plain: no crack, no label
+  ok   behind it the memory's echo waits
+  FAIL the flashback plays to its end and the memory is seen
+  FAIL big Humanity and its torn page
+  FAIL the Codex keeps it to replay
+  ok   the floor comes back after the memory
+  FAIL Talitha's first glimpse may follow
+  ok   a seen memory's room never comes back
+  ok   memory seat_routine has its scene and its page
+  ok   memory hinge_run has its scene and its page
+  ok   memory hiding_horns has its scene and its page
+  ok   memory meeting_ruth has its scene and its page
+  ok   memory talitha_birth has its scene and its page
+  ok   memory papa_horns has its scene and its page
+  ok   memory ruth_side has its scene and its page
+  ok   memory gideon_duel has its scene and its page
+  ok   memory hinge_last has its scene and its page
+story: holy shards
+  ok   3 shards in the First Circle, on its generated floors ([0, 1, 4])
+  ok   the floor hides its shard (in sight, in a breakable, under a boulder or on an elite)
+  ok   taking it counts 1 of 24, kept with the save
+  ok   Gideon's sun door stands on its floor (12)
+  ok   with fewer than 6 shards it won't open
+  ok   with 6 shards it opens
+story: keeper chains
+  ok   Nyx's first step is taken
+  ok   one Unwept freed: ready to hand in
+  ok   handed in: step 2 waits, Humanity rises (3)
+  ok   its reward comes back to pay
+  ok   Solomon: 100 of one kind
+  ok   Kara: 500 crystals donated
+  ok   Morgrim: a weapon at +3
+  ok   the Warden: five Guardians
+  ok   the Way Out's five chains aren't done yet
+  ok   all five chains done
+  ok   talking to Nyx gives her first request
+  ok   the journal's Keepers page has a line for each keeper
+story: the Merchant's errands
+  ok   the Merchant gives the First Circle's errand
+  ok   handed in: done, a little Humanity
+  ok   a failed errand comes back once, a circle later
+  ok   after that it's lost
+  ok   no Ledger page past the errands done (1 done, 1 page held)
+  ok   the journal lists his errands
+story: quest talk before every request
+  ok   every keeper step and Merchant errand has its talk and quest card, every keeper some chatter ()
+  ok   the card: title, progress, reward, request 1 of 5 (◆ 150 Soul Crystals,  Solomon's notes in your Codex,  +1 Humanity | Solomon's request 1 of 5)
+  ok   after the talk: his questions, accept, not now (Why catalogue the damned?, What do you need from me?, I'll do it., Not now.)
+  ok   the opening talk was heard
+  ok   a question answered, the choice comes back
+  ok   not now: no request taken
+  ok   the quest card: objective, progress, reward; Accept or Not now (Accept, Not now)
+  ok   accepted: Solomon's request is in the journal
+  ok   the Merchant talks, then his errand is taken on Accept
+story: the quest journal
+  ok   a new story: no quests in the journal
+  ok   a taken keeper step is in the journal, under the Keepers
+  ok   its counter reads 34 / 100
+  ok   titled as its quest card, delivered to Solomon (Solomon's Catalogue)
+  ok   an item to find is a check box, empty
+  ok   an earlier step handed in shows as done
+  ok   found: ticked, and ready to deliver
+  ok   ready is not delivered: the step waits for the Deliver option
+  ok   the Merchant's errand: a check box
+  ok   the coin found: ready to deliver
+  ok   a finished errand left undelivered is never lost to age
+  ok   a failed errand shows under Done, failed
+  ok   collections: holy shards 3 / 24
+  ok   collections: torn pages 2 / 12
+  ok   collections: the Ledger and the memories too
+  ok   the Door of the Sun: shards 3 / 6
+  ok   the true name: pages counted
+  ok   new quests pin themselves to the tracker, up to three (keeper_solomon_0, keeper_kara_1, merchant_kitchen_coin)
+  ok   a fourth can't be pinned
+  ok   unpinning one makes room
+  ok   34 -> 39 of 100: no toast
+  ok   past 40: one toast
+  ok   100 reached: a ready-to-deliver toast
+  ok   (reset)
+  ok   the journal and what's pinned come back from the save
+  ok   over the heads: a gold ? for Nyx (ready), ! for Solomon (a request to take)
+  ok   talking to Nyx offers the Deliver option (Deliver: Someone Has to Listen, Not now)
+  ok   Not now: nothing is handed in just by talking
+  ok   Deliver: handed in, the reward paid
+  ok   and the journal moves it to Done
+  ok   the Merchant offers Deliver for his errand (Deliver: A Worn Coin, Not now)
+  ok   Not now: his errand stays active, ready
+  ok   Deliver: the errand is done
+  ok   the Journal key is bound (J)
+  ok   the journal opens over the paused game
+  ok   its page: the counter and who to deliver to
+  ok   the Collections page lists the shards
+  ok   closed: the game runs again
+  ok   the corner tracker shows the pinned quest
+story: the growing Hall
+  ok   Madeleine moves into the Hall
+  ok   the chained servant: the porter's stash
+  ok   very high Blood: a resident leaves (servant)
+  ok   the residents stand in the Hall
+  ok   each resident has a wing; the one who left leaves theirs behind ({ "madeleine": "home", "prisoner": "home", "servant": "left" })
+  ok   the madeleine wing is built, in its own look
+  ok   the madeleine wing can be walked into from the circle
+  ok   the prisoner wing is built, in its own look
+  ok   the prisoner wing can be walked into from the circle
+  ok   the servant wing is built, in its own look
+  ok   the servant wing can be walked into from the circle
+  ok   madeleine stands in their own wing
+  ok   prisoner stands in their own wing
+  ok   the wing of the one who left has no lamp lit
+  ok   high Blood: the wings' light goes cold and low
+  ok   high Humanity: warm and bright
+  ok   all six wings together: each opens on the Hall only through its walkway
+  ok   the Hall itself stays as it was around them
+story: mercy, the Prince's choice, the endings' gates
+  ok   Behemoth kneels: take the gift or let it go
+  ok   taking it is Blood
+  ok   the Cook's Appetite: a kill heals
+  ok   some Guardians beg for mercy
+  ok   sparing one is Humanity
+  ok   balanced: only the crown
+  ok   high Blood: the seat
+  ok   very high Blood and the Hollow's last form: the gates open
+  ok   high Humanity with everything done: the Way Out and Becoming Whole (way_out, becoming_whole)
+  ok   met Talitha and didn't send her home: she takes the seat
+  ok   every errand, the whole Ledger, and he was unmasked: the Father's Debt
+  ok   sent home: the family epilogue's voice
+  ok   alone: the lonely epilogue's own voice
+  ok   a Guardian begs in its own voice, else the default plea
+  ok   every story voice line is recorded ()
+  ok   the prologue's welcome is Lucifer's voice
+story: a Guardian that begged dies for good
+  ok   Evelyn guards 1-5
+  ok   Evelyn can beg
+  ok   she begs: Let them go
+  ok   Let them go: she falls for good (hp -1, dead true) []
+  ok   Evelyn guards 1-5
+  ok   Evelyn can beg
+  ok   she begs: Finish it
+  ok   Finish it: she falls for good (hp -1, dead true) []
+story: the Hollow
+  ok   never in the First Circle
+  ok   it grows with every win (smoke, beast, humanoid, silhouette, face)
+  ok   it comes, and the room seals
+  ok   beaten: one win, one stat point
+  ok   the room opens
+  ok   no ERROR line from it, also after its floor went with its footsteps still to come (0)
+story: the endings, the Codex, New Game+
+  ok   an ending not reached: a silhouette and its riddle
+  ok   balanced: one action is offered (Take the King's crown)
+  ok   the ending is kept in the Codex
+  ok   New Game+: back in the Hall, the memories kept
+  ok   the Codex's Memories page
+  ok   the journal's Keepers page
+  ok   sent home: the family epilogue
+  ok   no ERROR line on the way (0)
+story: the dev console's story command
+  ok   story: the state
+  ok   story shards 24
+  ok   story pages 9: the true name
+  ok   story band humanity
+  ok   story keepers all 5
+  ok   story endings lists them
+  ok   story help
+story: Talitha
+  ok   not met without her three glimpses
+  ok   the meeting: her floor comes next
+  ok   her floor has its own layout (seed talitha_floor_3_0)
+  ok   her floor has its own name, not floor 1-4's (The Refusing Halls)
+  ok   her floor isn't floor 1-4: not visited, not the deepest
+  ok   a save from her floor comes back to her floor
+  ok   her floor: no weapon, no Guardian
+  ok   nothing waits on her niches (0)
+  ok   nor in the shop man's room (0)
+  ok   a child's floor: no elites, no event, nothing where she starts (0)
+  ok   she is Talitha: her own body, a child's pace
+  ok   the Merchant's shop waits at the end
+  ok   lit niches to hide in along the way (4)
+  ok   the damned are on her floor
+  ok   one of the damned close and in sight: fear rises (2.0/s)
+  ok   it notices her (her floor decides who does)
+  ok   fear makes her loud (1.2 m -> 5.8 m), sneaking quieter (2.9 m)
+  ok   the pulse throws them back, costs stamina and frightens her (1 thrown)
+  ok   and never kills
+  ok   pushed away (4.7 m)
+  ok   hidden in a niche: no smell, and she'll wake there
+  FAIL what hunted her loses her
+  FAIL hidden, her heart slows fast (6.2/s)
+  ok   fear full: she faints and wakes in the niche (faints 1, 0.53 m off, fear 0, hp 100%)
+  ok   a blow that would kill: she faints instead
+  ok   a calm room further on: she'll wake there now
+  ok   Hell twists the way ahead of her
+  ok   never for good the last way on: the shop can still be reached (it opens again)
+  FAIL a held wall opens again
+  ok   a hand reaches out of the wall
+  ok   and holds her a moment
+  ok   Ser Gideon waits part-way
+  ok   he finds her and walks with her
+  ok   near him her heart calms (0.73)
+  ok   but his light burns her (530 -> 525)
+mark handprint at (55.56699, 1.05, 2.52) wall (56.0, 0.0, 2.05) out (0.0, 0.0, -1.0) off 0.02
+  ok   her handprint is on a wall the camera sees (0.02 m from its face)
+mark ribbon at (66.58, 1.35, 32.0) wall (66.05, 0.0, 32.0) out (-1.0, 0.0, 0.0) off 0.08
+  ok   her ribbon is on a wall the camera sees (0.08 m from its face)
+  ok   she leaves the handprint and the ribbon
+  ok   a heartbeat you hear, a red edge you see
+  ok   the Merchant's shop: she unmasks him, and it's Ajvar again
+  ok   then floor 1-4 itself: its own layout and Guardian
+  ok   and it counts as floor 1-4 now (Floor 1-4  ·  Chapel of the Cult)
+  ok   she visits once a circle
+story: the prologue cutscene
+  ok   Ajvar is human in the prologue (no horns) and himself again after
+  ok   it plays through and hands the floor back
+  ok   his body comes back unturned, so he faces the way he walks ((0.0, 0.0, 0.0))
+  ok   once seen, it can be skipped
+  ok   home, the argument, the leaving, the duel, the Hinge door
+  ok   ruth appears already posed, never in the T-pose (ruth_idle, 1.03 rad off rest)
+  ok   talitha appears already posed, never in the T-pose (talitha_idle, 1.03 rad off rest)
+  ok   the Merchant too (merchant_idle)
+  ok   no ERROR line on the way (0)
+story: death talk follows the story
+  ok   about forty story lines (40)
+  ok   more of them open as the story moves (4 -> 11)
+  ok   no line calls him HUMAN any more
+story: the keepers' items, Morgrim's materials, the debt note, the prisoners
+  ok   Kara's comb lies on a generated floor of the Second Circle (9)
+  ok   the key to her cell lies in the deepest circle the game has (4-5)
+  ok   not on any other floor
+  ok   on its floor it lies in a room, a small comb you can take
+  ok   taken: kept with the save, and Kara's request is ready to deliver
+  ok   the tracker says so (Ready to deliver: The Cracked Comb / Talk to Kara and pick Deliver.)
+  ok   the journal's Collections tick it off under Quest items
+  ok   once found it never lies there again
+  ok   delivered to Kara: her second request is done
+  ok   Morgrim at +6 but no chain iron: not ready
+  ok   his request shows the material as a second check box
+  ok   chain iron lies on its Second Circle floor (9)
+  ok   picked up: ready to deliver
+  ok   sleet glass lies in the Third Circle before Morgrim asks for it
+  ok   picking it up toasts it as a quest item (Quest item: Sleet glass / In your journal (Collections).)
+  ok   the debt note lies on its Fourth Circle floor: Buy it back (◆ 400)
+  ok   with ◆ 120 it can't be bought: nothing taken, nothing charged
+  ok   with ◆ 1000: bought for 400 (◆ 600 left), the errand ready
+  ok   the Merchant's errand is ready to deliver
+  ok   the Second Circle locks a prisoner on one of its floors (10)
+  ok   a locked cell and its key
+  ok   without the key it stays locked
+  ok   with it: freed, counted for Kara, and the Freed Prisoner joins the Hall
+  ok   a freed cell stays empty this descent
+  ok   a door rolled on 30 (gone or a boss floor) is rolled again onto a Circle 1-4 floor (12)
+  ok   a door rolled on 5 (gone or a boss floor) is rolled again onto a Circle 1-4 floor (12)
+  ok   a door rolled on 11 (gone or a boss floor) is rolled again onto a Circle 1-4 floor (12)
+story: the vault and the Door of the Sun stay off the maps until found
+  ok   1-2 has a vault, not yet found
+  ok   even a whole-floor map leaves its cells off
+  ok   standing at its gate it isn't on the map
+  ok   walked into: it and its mark go on the map
+  ok   the door stands on the floor, off the maps
+  ok   far away: still off
+  ok   seen up close: on the maps, kept with the save
+story: the Guardian's room never cuts off the rest of the floor
+  ok   on 1000 floors (Circles 1-4, solo and party sized) nothing is reached only through the Guardian's room (627 were before)
+  ok   every doorway of the Guardian's room is walkable from the start
+story: the two dodge keys
+  ok   two actions on the Controls page: Dodge, and Dodge + boot gems
+  ok   Shift / RT dodge, Space / A dodge with the boots' gems
+  ok   the shipped bindings don't clash with each other
+  ok   the boots carry a skill gem
+  ok   a plain dodge goes
+  ok   and leaves the boots' gems alone
+  ok   the other fires them with it
+story: a sealed door's pieces are scattered over the floor
+  ok   braziers on 1-3: 3 pieces in 3 rooms, 65 to 137 m apart, all walkable
+  ok   braziers on 1-3: their fire lasts 65 s, time to run between them
+  ok   totems on 1-3: 4 pieces in 4 rooms, 50 to 135 m apart, all walkable
+  ok   levers on 1-3: 2 pieces in 2 rooms, 111 to 111 m apart, all walkable
+  ok   bells on 1-3: 3 pieces in 3 rooms, 79 to 99 m apart, all walkable
+  ok   mirrors on 1-3: 3 pieces in 3 rooms, 66 to 137 m apart, all walkable
+  ok   relic on 1-3: 3 pieces in 3 rooms, 81 to 138 m apart, all walkable
+  ok   plates on 1-3: 2 pieces in 2 rooms, 110 to 110 m apart, all walkable
+  ok   servant on 1-3: 3 pieces in 3 rooms, 75 to 136 m apart, all walkable
+  ok   braziers on 2-3: 3 pieces in 3 rooms, 86 to 101 m apart, all walkable
+  ok   braziers on 2-3: their fire lasts 77 s, time to run between them
+  ok   totems on 2-3: 4 pieces in 4 rooms, 79 to 142 m apart, all walkable
+  ok   levers on 2-3: 2 pieces in 2 rooms, 94 to 94 m apart, all walkable
+  ok   bells on 2-3: 3 pieces in 3 rooms, 107 to 141 m apart, all walkable
+  ok   mirrors on 2-3: 3 pieces in 3 rooms, 102 to 124 m apart, all walkable
+  ok   relic on 2-3: 3 pieces in 3 rooms, 101 to 125 m apart, all walkable
+  ok   plates on 2-3: 2 pieces in 2 rooms, 128 to 128 m apart, all walkable
+  ok   servant on 2-3: 3 pieces in 3 rooms, 102 to 148 m apart, all walkable
+  ok   braziers on 3-3: 3 pieces in 3 rooms, 76 to 96 m apart, all walkable
+  ok   braziers on 3-3: their fire lasts 69 s, time to run between them
+  ok   totems on 3-3: 4 pieces in 4 rooms, 78 to 144 m apart, all walkable
+  ok   levers on 3-3: 2 pieces in 2 rooms, 127 to 127 m apart, all walkable
+  ok   bells on 3-3: 3 pieces in 3 rooms, 86 to 157 m apart, all walkable
+  ok   mirrors on 3-3: 3 pieces in 3 rooms, 129 to 140 m apart, all walkable
+  ok   relic on 3-3: 3 pieces in 3 rooms, 88 to 153 m apart, all walkable
+  ok   plates on 3-3: 2 pieces in 2 rooms, 155 to 155 m apart, all walkable
+  ok   servant on 3-3: 3 pieces in 3 rooms, 83 to 148 m apart, all walkable
+  ok   braziers on 4-3: 3 pieces in 3 rooms, 144 to 156 m apart, all walkable
+  ok   braziers on 4-3: their fire lasts 122 s, time to run between them
+  ok   totems on 4-3: 4 pieces in 4 rooms, 87 to 191 m apart, all walkable
+  ok   levers on 4-3: 2 pieces in 2 rooms, 133 to 133 m apart, all walkable
+  ok   bells on 4-3: 3 pieces in 3 rooms, 101 to 174 m apart, all walkable
+  ok   mirrors on 4-3: 3 pieces in 3 rooms, 112 to 159 m apart, all walkable
+  ok   relic on 4-3: 3 pieces in 3 rooms, 134 to 196 m apart, all walkable
+  ok   plates on 4-3: 2 pieces in 2 rooms, 159 to 159 m apart, all walkable
+  ok   servant on 4-3: 3 pieces in 3 rooms, 81 to 135 m apart, all walkable
+story: the keepers' rewards work in the game
+  ok   Morgrim's tier 2: +10% chance (70% -> 80%), 10% cheaper (◆ 338 -> 304)
+  ok   Kara's 10% off: the back room ◆ 25000 -> 22500, and her slots
+  ok   before her chain opens it, the back room is shut
+  ok   her second request: the room opens, 2 of its 5 chests are yours
+  ok   her fifth: all five
+  ok   kept with the save (no sale needed)
+  ok   a chest still locked: Kara says not yet
+  ok   the same Prince beaten twice in rematches: his two Princes done (2)
+  ok   handed in: the Pit goes deeper, a rematch pays one more piece of gear
+  ok   his trophies pay crystals in a rematch (, and 1 more piece of gear (the Pit, deeper) and 2 piles of crystals (your trophies))
+  ok   his second request: +5% damage to the imps you hunted ({ "imp": 5.0 })
+  ok   an imp takes 5% more, a skeleton nothing more
+  ok   in a fight: the same blow deals more to the kind he taught (103.4 vs 98.5)
+  ok   his notes in the Codex list the damned you slew
+story: a journal for every Prince
+  ok   fourteen Princes, Luvart's page in two hands (15 pages)
+  ok   every Prince's page is written, with its Prince and circle ()
+  ok   none says his true name ()
+  ok   each fits its page ()
+  ok   in the order he meets them, circle by circle ([1, 2, 3, 3, 4, 5, 6, 7, 7, 8, 8, 9, 9, 9, 10])
+  ok   Journal I: Behemoth calls him Twelfth
+  ok   Behemoth is the King's Cook, not Satan's (Night Watchman of Hell and the King's Cook)
+  ok   Ruth's name is first written in the Third Circle (Luvart's page)
+  ok   unread, the Codex shows gaps for the Princes in the game, not the rest (["journal_1", "journal_verrier", "journal_luvart", "journal_olivier"])
+  ok   a page read shows, and Madeleine's hand stands in for Luvart's (["journal_1", "journal_verrier", "journal_madeleine", "journal_olivier", "journal_gressil"])
+  ok   an unread page has no voice to play
+story: Ruth's scenes on earth
+  ok   a scene after each circle, 1 to 9 ({ 1: "locked_room", 2: "proposal", 3: "ring", 4: "hill_road", 5: "banns", 6: "ruins_word", 7: "wedding_eve", 8: "wedding", 9: "rescue" })
+  ok   no Ajvar, no Talitha, every speaker someone on earth, every prop in the game ()
+  ok   the first plays as the Second Circle starts
+  ok   her rescue, after the Circle 9 choice
+  ok   with Lucifer's bargain struck, the empty room instead
+  ok   one or the other, never both
+  ok   an older save starts with none seen
+  ok   coming down into the Second Circle, Ruth's first scene plays, without Ajvar
+  ok   then 2-1 is handed back, its HUD up again
+  ok   seen in this save, and skippable from now on
+  ok   not again, and never deeper in the circle
+  ok   each of the 10 scenes plays through and hands the floor back ()
+  ok   every clip Ruth is given is one of her own ()
+  ok   a speaker with no portrait shows no empty frame
+wk story gate
+  ok   WK story gate: shut while Gideon is unmet
+  ok   WK story gate: shut when Gideon was beaten
+  ok   WK story gate: shut when Gideon was finished
+  ok   WK story gate: story_enter refuses without a spared Gideon
+  ok   WK story gate: the console's `wk story` keeps the gate (The Pit stays shut: Gideon was not spared (story gideon spared opens it).)
+  ok   WK story gate: open once Gideon is spared
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 9
