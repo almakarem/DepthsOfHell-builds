@@ -14,3 +14,9 @@
 - They are still flatter than OpenGL. A retune is planned: less emission floor on Forward+.
 - On Standard, the after piles are no longer near-white.
 - The chests are not in this frame. They come in the floors and knight boards.
+
+## close (Knight and Calf bodies, zoom 4)
+- Takes: 12 of 12 rc=0, 0 SCRIPT ERROR. The only ERROR is "resources still in use at exit". The after side ran on trial e78c4c36 (the gild retune is in; the bodies don't use gild).
+- Boards: knight_close/*_ba.jpg, calf_close/*_ba.jpg.
+- **Gilt Knight** on D3D12 default: fixed. Before, he was a dim brown in the dark room. After, he reads as gold under the brighter c4light room, with no glow and no cutout look. On Standard he is close to OpenGL.
+- **Golden Calf** on D3D12 default: much better. Before he was a dull bronze; after he has a shiny gold sheen. He is still a touch browner than OpenGL, and not self-lit. On Standard he is gold and not blown out.
