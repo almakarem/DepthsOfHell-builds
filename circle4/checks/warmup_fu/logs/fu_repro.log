@@ -1,0 +1,124 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon RX 9070 XT
+
+Warmup: 16 props among the characters drawn as models: mb1_axe, mb1_blade, mb1_c2_collar, mb1_c4_axe, mb1_c4_helm, mb1_c4_pauldron, mb1_c4_shield, mb1_dagger, mb1_helm, mb1_hood, mb1_pauldron, mb1_shield, mb2_c2_scroll, mb6_c3_hood, mb8_c4_collar, om1_c4_hook
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104971
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104972
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104973
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104974
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104974
+LATER_DIAG set boss_gems.gd:274 _fork_throw t=0.42 hero=2194677968802 paused=true ms=104975
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106587
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106588
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106589
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106589
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106590
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106591
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106591
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106591
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106592
+LATER_DIAG set boss_gems.gd:623 _great_seal t=0.50 hero=2194677968802 paused=true ms=106593
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106593
+LATER_DIAG set boss_gems.gd:668 _false_halo t=0.36 hero=2194677968802 paused=true ms=106594
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107384
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107386
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107387
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107389
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107390
+LATER_DIAG set boss_gems.gd:791 _ascension t=0.42 hero=2194677968802 paused=true ms=107391
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108174
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108175
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108177
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108178
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108179
+LATER_DIAG set boss_gems.gd:977 _eclipse t=0.40 hero=2194677968802 paused=true ms=108180
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136623
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136624
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136627
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136628
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136628
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:668 _false_halo hero=FREED ms=136630
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136670
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136671
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136672
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136673
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136674
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:977 _eclipse hero=FREED ms=136675
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136686
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136687
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136688
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136689
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136690
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:274 _fork_throw hero=FREED ms=136691
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136692
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136693
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136694
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136695
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136696
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:791 _ascension hero=FREED ms=136697
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136764
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136765
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136766
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136767
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136768
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+LATER_DIAG fired boss_gems.gd:623 _great_seal hero=FREED ms=136769

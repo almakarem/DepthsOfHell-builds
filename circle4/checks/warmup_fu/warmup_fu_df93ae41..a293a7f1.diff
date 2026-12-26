@@ -1,0 +1,619 @@
+diff --git a/scripts/combat/boss_gems.gd b/scripts/combat/boss_gems.gd
+index e45db188..52df16cb 100644
+--- a/scripts/combat/boss_gems.gd
++++ b/scripts/combat/boss_gems.gd
+@@ -215,13 +215,37 @@ static func cast(p: Player, gem: Item) -> bool:
+ 	return true
+ 
+ 
+-## Runs `f` after `t` seconds of game time if `p` is still there.
++## Runs `f` after `t` seconds of game time if `p` is still there. The
++## timer is the tree's and outlives a hero freed first, so it holds him by
++## his id: a lambda still holding the freed hero errors as it fires ("Lambda
++## capture at index 0 was freed") before it can look. A hero leaving within
++## a release (quitting to the title, a co-op guest dropping) got one.
++## For the start's warm-up's stand-in hero while it draws (Warmup.drawing)
++## the release comes the next frame instead, no timer: it casts every boss skill under the paused loading
++## screen, where a paused timer stands still, so the releases were never
++## drawn there (their shaders built on first use in play), and fired all at
++## once when the game first ran, after its stand-in hero was freed: build
++## 1876 logged 30 of those errors opening 1-1 (12-25).
+ static func _later(p: Node, t: float, f: Callable) -> void:
++	_release("", p, t, f)
++
++
++## _later for a skill's own release, `what` its id: the warm-up counts
++## those that came while it drew (Warmup.releases).
++static func _release(what: String, p: Node, t: float, f: Callable) -> void:
+ 	if not p.is_inside_tree():
+ 		return
+-	p.get_tree().create_timer(t, false).timeout.connect(func():
+-		if is_instance_valid(p) and p.is_inside_tree():
+-			f.call())
++	var pid := p.get_instance_id()
++	var fire := func():
++		var pp := instance_from_id(pid) as Node
++		if pp != null and pp.is_inside_tree():
++			if what != "" and Warmup.drawing(pp):
++				Warmup.released(what)
++			f.call()
++	if Warmup.drawing(p):
++		p.get_tree().process_frame.connect(fire, CONNECT_ONE_SHOT)
++		return
++	p.get_tree().create_timer(t, false).timeout.connect(fire)
+ 
+ 
+ ## Which worn piece holds `gem` (its button), "" if none.
+@@ -263,7 +287,7 @@ static func _fork_throw(p: Player, gem: Item) -> void:
+ 	var aim := p.aim_direction()
+ 	var live := not p.puppet
+ 	var slot := _slot_of(p, gem)
+-	_later(p, float(d.get("release", 0.42)), func():
++	_release("butchers_fork", p, float(d.get("release", 0.42)), func():
+ 		var hand := p.global_position + aim * 0.5 + Vector3(0, 1.5, 0)
+ 		BossGemFx.fork_release(p.fx_world(), hand, aim)
+ 		Sfx.skill("butchers_fork", "cast", p)
+@@ -612,7 +636,7 @@ static func _great_seal(p: Player, gem: Item) -> void:
+ 	BossGemFx.floor_hint(world, at, r, BossGemFx.BRASS, release)
+ 	var seal := BossGemFx.great_seal_raise(world, p.global_position, at, release)
+ 	Sfx.skill("great_seal", "cast", p)
+-	_later(p, release, func():
++	_release("great_seal", p, release, func():
+ 		BossGemFx.great_seal_slam(p.fx_world(), seal, at, r)
+ 		Sfx.skill("great_seal", "impact", at)
+ 		if not live:
+@@ -657,7 +681,7 @@ static func _false_halo(p: Player, gem: Item) -> void:
+ 	var to := p.aim_point() - p.global_position
+ 	to.y = 0.0
+ 	var dist := clampf(to.length(), 2.0, reach)
+-	_later(p, float(d.get("release", 0.36)), func():
++	_release("false_halo", p, float(d.get("release", 0.36)), func():
+ 		var hand := p.global_position + aim * 0.5 + Vector3(0, 1.2, 0)
+ 		BossGemFx.halo_release(p.fx_world(), hand, aim)
+ 		Sfx.skill("false_halo", "cast", p)
+@@ -780,7 +804,7 @@ static func _ascension(p: Player, gem: Item) -> void:
+ 	var world := p.fx_world()
+ 	BossGemFx.ascension_cast(world, p.global_position, r)
+ 	Sfx.skill("forced_ascension", "cast", p)
+-	_later(p, float(d.get("release", 0.42)), func():
++	_release("forced_ascension", p, float(d.get("release", 0.42)), func():
+ 		var hold := float(d.get("hold", 1.5))
+ 		var lifted := []
+ 		for e in _around(p, p.global_position, r):
+@@ -966,7 +990,7 @@ static func _eclipse(p: Player, gem: Item) -> void:
+ 	var release := float(d.get("release", 0.4))
+ 	BossGemFx.eclipse_gather(p, release)
+ 	Sfx.skill("eclipse", "cast", p)
+-	_later(p, release, func():
++	_release("eclipse", p, release, func():
+ 		var mode := "pit" if pit_of(p) else "aura"
+ 		var r := float(d.get("radius", 4.5)) * p.stats.get_stat("ability_range")
+ 		var st := state(p)
+diff --git a/scripts/ui/hud.gd b/scripts/ui/hud.gd
+index 8086dcd5..c9f8f1ef 100644
+--- a/scripts/ui/hud.gd
++++ b/scripts/ui/hud.gd
+@@ -744,7 +744,9 @@ func _fit_top_left() -> void:
+ 				under = maxf(under, box.position.y + box.size.y * box.scale.y)
+ 	var room := lim - TOP_GAP - _top.position.x
+ 	var base := UITheme.scaled(22, minf(1.25, UITheme._cap_of(_floor_label)))
+-	var key := "%s|%s|%d|%s|%s" % [_floor_full, str(snappedf(room, 1.0)) if lim < INF else "-", base, _objective.text, big]
++	# (`under` too: a bar that grows or shrinks a row at the same width, or the
++	# trial banner under it, moves where a dropped column goes)
++	var key := "%s|%s|%s|%d|%s|%s" % [_floor_full, str(snappedf(room, 1.0)) if lim < INF else "-", str(snappedf(under, 1.0)), base, _objective.text, big]
+ 	if key == _top_fit_key:
+ 		return
+ 	_top_fit_key = key
+diff --git a/scripts/world/character_model.gd b/scripts/world/character_model.gd
+index 7c6c18a9..6a29e612 100644
+--- a/scripts/world/character_model.gd
++++ b/scripts/world/character_model.gd
+@@ -89,7 +89,8 @@ var _anim_mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+ ## and nothing scales, whatever the clip keys (JointLock). `free`: bone
+ ## name prefixes that may still scale.
+ func lock_joints(free: Array = []) -> void:
+-	JointLock.attach(skeleton, free)
++	if skeleton:
++		JointLock.attach(skeleton, free)
+ 
+ 
+ ## Loads the character. `path` is a .glb under assets/kaykit/characters,
+@@ -109,16 +110,30 @@ func setup(path: String) -> CharacterModel:
+ 		anim = AnimationPlayer.new()
+ 		anim.name = "AnimationPlayer"
+ 		skeleton.get_parent().add_child(anim)
+-	# Not a body (no rig or no clips: a mob's loose prop, Warmup.is_body):
++	# Not a body (no rig and no clips: a mob's loose prop, Warmup.is_body):
+ 	# it shows as it is, nothing to animate or flash. One warning, never a
+ 	# chain of errors (66 at every start, 12-23).
+-	if anim == null or skeleton == null:
+-		push_warning("CharacterModel.setup: %s has no %s: not a body, shown as a still model" % [path, "rig or clips" if anim == null and skeleton == null else ("clips" if anim == null else "rig")])
++	if anim == null:
++		push_warning("CharacterModel.setup: %s has no rig or clips: not a body, shown as a still model" % path)
+ 		set_process(false)
+ 		return self
+ 	for n in LOOPING:
+ 		if anim.has_animation(n):
+ 			anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
++	# Clips but no rig (an object animated by its nodes: a banner, a wheel):
++	# it plays them and flashes like a body; there is no rig for the pose
++	# layer, the hand grip, springs or bones to hold things.
++	# With no "Idle" its own autoplay clip, or its first, is the one it goes
++	# back to.
++	if skeleton == null:
++		_set_overlay(inst)
++		var clips := anim.get_animation_list()
++		if not anim.has_animation(base_anim) and not clips.is_empty():
++			base_anim = String(anim.autoplay) if anim.autoplay != "" else clips[0]
++		if anim.has_animation(base_anim):
++			anim.play(base_anim)
++			anim.advance(0.0)
++		return self
+ 	for child in skeleton.get_children():
+ 		if child is BoneAttachment3D:
+ 			var keep := false
+@@ -126,12 +141,7 @@ func setup(path: String) -> CharacterModel:
+ 				if k in String(child.name):
+ 					keep = true
+ 			child.visible = keep
+-	_overlay = ShaderMaterial.new()
+-	_overlay.shader = preload("res://shaders/hit_flash.gdshader")
+-	_overlay.set_shader_parameter("amount", 0.0)
+-	for m in inst.find_children("*", "MeshInstance3D", true, false):
+-		meshes.append(m)
+-		_overlay_on.append(m)
++	_set_overlay(inst)
+ 	pose = PoseLayer.attach(skeleton)
+ 	HandGrip.attach(skeleton, anim)  # fitted bodies with finger bones
+ 	springs = HeroSprings.attach(skeleton)  # fitted bodies with spring_ bones
+@@ -142,6 +152,16 @@ func setup(path: String) -> CharacterModel:
+ 	return self
+ 
+ 
++## The hit flash's overlay, ready for every mesh of the model.
++func _set_overlay(inst: Node) -> void:
++	_overlay = ShaderMaterial.new()
++	_overlay.shader = preload("res://shaders/hit_flash.gdshader")
++	_overlay.set_shader_parameter("amount", 0.0)
++	for m in inst.find_children("*", "MeshInstance3D", true, false):
++		meshes.append(m)
++		_overlay_on.append(m)
++
++
+ ## Nothing has played on this body yet (an own-clip body has no stock
+ ## "Idle"): its first clip goes on at once, never easing in from the rest
+ ## (T) pose, which would show for a moment as the figure appears.
+@@ -205,7 +225,8 @@ func loop(anim_name: String, speed := 1.0, blend := 0.15) -> void:
+ 			anim.advance(0.0)
+ 			return
+ 		blend = own_blend(blend, OWN_BLEND_LOOP)
+-		pose.capture(blend)
++		if pose:
++			pose.capture(blend)
+ 		anim.play(anim_name, blend, speed)
+ 
+ 
+@@ -224,7 +245,7 @@ func play_once(anim_name: String, speed := 1.0, blend := 0.08, cut := 1.0) -> fl
+ 		blend = 0.0
+ 	elif not (anim_name.ends_with("_hit") or anim_name.ends_with("_block")):
+ 		blend = own_blend(blend, OWN_BLEND_IN)
+-	if not first:
++	if not first and pose:
+ 		pose.capture(blend)
+ 	anim.play(anim_name, blend, speed)
+ 	anim.seek(0.0, true)
+@@ -306,7 +327,8 @@ func hold_pose(anim_name: String, frac: float, speed := 1.0, blend := 0.1) -> vo
+ 		return
+ 	anim_name = clip(anim_name)
+ 	anim.speed_scale = 1.0
+-	pose.capture(blend)
++	if pose:
++		pose.capture(blend)
+ 	anim.play(anim_name, blend, speed)
+ 	anim.seek(0.0, true)
+ 	_once = anim_name
+@@ -340,7 +362,8 @@ func stop_once() -> void:
+ 		_once = ""
+ 		_once_left = 0.0
+ 		if not dead:
+-			pose.capture(0.12)
++			if pose:
++				pose.capture(0.12)
+ 			anim.play(base_anim, 0.12, base_speed)
+ 
+ 
+@@ -359,7 +382,8 @@ func _process(delta: float) -> void:
+ 			if not dead:
+ 				anim.speed_scale = 1.0
+ 				var back := own_blend(0.15, OWN_BLEND_OUT)
+-				pose.capture(back)
++				if pose:
++					pose.capture(back)
+ 				anim.play(base_anim, back, base_speed)
+ 	if _flash > 0.0:
+ 		_flash = maxf(0.0, _flash - delta)
+@@ -597,10 +621,15 @@ func retexture(tex: Texture2D) -> void:
+ 
+ ## Adds a node (weapon, lantern) to a bone, e.g. "handslot.r".
+ func attach(bone: String, node: Node3D) -> Node3D:
+-	var ba: BoneAttachment3D = _attachments.get(bone)
+-	if ba == null:
++	var ba: Node3D = _attachments.get(bone)
++	if ba == null and skeleton == null:  # (no rig: held at the model's origin)
++		ba = Node3D.new()
++		ba.name = "at_" + bone.validate_node_name()
++		add_child(ba)
++		_attachments[bone] = ba
++	elif ba == null:
+ 		ba = BoneAttachment3D.new()
+-		ba.bone_name = bone
++		(ba as BoneAttachment3D).bone_name = bone
+ 		skeleton.add_child(ba)
+ 		_attachments[bone] = ba
+ 	ba.add_child(node)
+@@ -613,7 +642,7 @@ func attach(bone: String, node: Node3D) -> Node3D:
+ 
+ ## Removes everything attached to a bone.
+ func clear_bone(bone: String) -> void:
+-	var ba: BoneAttachment3D = _attachments.get(bone)
++	var ba: Node3D = _attachments.get(bone)
+ 	if ba:
+ 		for c in ba.get_children():
+ 			c.queue_free()
+diff --git a/scripts/world/warmup.gd b/scripts/world/warmup.gd
+index d299f8bb..f274be09 100644
+--- a/scripts/world/warmup.gd
++++ b/scripts/world/warmup.gd
+@@ -63,8 +63,18 @@ static var cache := {}
+ static var keep := {}
+ ## The start's warm-up is done (a reload of the scene doesn't repeat it).
+ static var booted := false
+-## What the last warm-up did: {"resources", "steps", "materials", "load_ms", "draw_ms", "props"}.
++## What the last warm-up did: {"resources", "steps", "materials", "load_ms", "draw_ms", "props", "releases"}.
+ static var last := {}
++## On while the start's warm-up draws its steps (_boot, _begin_draw to
++## end_draw): a boss skill its stand-in hero casts then is released the
++## next frame, not on the tree's paused timer (BossGems._release, drawing),
++## so it is drawn with the rest and gone with the stage. Closing the stage
++## or freeing the warm-up turns it off, whatever stopped it.
++static var running := false
++## The stand-in hero drawing now (its instance id), 0 when none.
++static var _stand_in := 0
++## The boss skills' releases that came in the warm-up, by skill id.
++static var releases := {}
+ 
+ var main: Main
+ var _cam: Camera3D
+@@ -104,6 +114,36 @@ static func is_body(scene: PackedScene) -> bool:
+ 	return false
+ 
+ 
++## A boss skill's release came while the warm-up drew (BossGems._release).
++static func released(what: String) -> void:
++	releases[what] = int(releases.get(what, 0)) + 1
++
++
++## `p` is the warm-up's stand-in hero while it draws: its boss skills'
++## releases take the warm-up's way. Any other caster (the hero in play, a
++## teammate's puppet), or none drawing, keeps the timer.
++static func drawing(p: Node) -> bool:
++	return running and _stand_in != 0 and p != null and is_instance_valid(p) and p.get_instance_id() == _stand_in
++
++
++## The stage's stand-in starts drawing: releases are counted from here.
++func _begin_draw() -> void:
++	releases = {}
++	_stand_in = _hero.get_instance_id() if is_instance_valid(_hero) else 0
++	running = _stand_in != 0
++
++
++## ...and stops (the stage closing, this warm-up leaving the tree, or a
++## test's teardown).
++static func end_draw() -> void:
++	running = false
++	_stand_in = 0
++
++
++func _exit_tree() -> void:
++	end_draw()
++
++
+ ## Every file the start loads ahead: models, sounds, shaders and icons.
+ static func resource_paths() -> Array:
+ 	var out := []
+@@ -197,6 +237,7 @@ func _boot() -> void:
+ 	_build_stage()
+ 	var steps := _steps()
+ 	var times := {}
++	_begin_draw()
+ 	for i in steps.size():
+ 		var ts := Time.get_ticks_msec()
+ 		main.screens.set_loading(0.5 + 0.5 * float(i) / steps.size(), steps[i][0])
+@@ -215,9 +256,16 @@ func _boot() -> void:
+ 	main.screens.set_loading(1.0, "")
+ 	await RenderingServer.frame_post_draw
+ 	_harvest(_stage)
++	end_draw()
+ 	_close_view()
+ 	last = {"resources": cache.size(), "steps": steps.size(), "materials": keep.size(),
+-		"load_ms": t1 - t0, "draw_ms": Time.get_ticks_msec() - t1, "steps_ms": times, "props": props.duplicate()}
++		"load_ms": t1 - t0, "draw_ms": Time.get_ticks_msec() - t1, "steps_ms": times, "props": props.duplicate(),
++		"releases": releases.duplicate()}
++	var rel := releases.keys()
++	rel.sort()
++	var rel_text := ", ".join(rel.map(func(k): return "%s %d" % [k, releases[k]]))
++	CrashLog.step("Warm-up: boss skills released while it drew: %s" % (rel_text if rel_text != "" else "none"))
++	print("Warmup: boss skills released while it drew: %s" % (rel_text if rel_text != "" else "none"))
+ 	CrashLog.step("Warmed up: %d files, %d materials in %.1f s" % [cache.size(), keep.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+ 	# The stand-in hero's casts leave nothing behind: no hit-stop or slow
+ 	# motion, shake, rumble, or flashes counted against the next second.
+@@ -307,6 +355,7 @@ func _open_view() -> void:
+ 
+ 
+ func _close_view() -> void:
++	end_draw()
+ 	if _stage:
+ 		# Stop the effects it played first: the projectile trails among them
+ 		# loop, and left running under the paused title they cost memory
+diff --git a/tests/boss_gems_tests.gd b/tests/boss_gems_tests.gd
+index 36f9489d..986fb17e 100644
+--- a/tests/boss_gems_tests.gd
++++ b/tests/boss_gems_tests.gd
+@@ -31,6 +31,9 @@ func _tree() -> SceneTree:
+ 
+ func boss_gems() -> void:
+ 	print("boss gems")
++	# (12-25) Nothing before this left the warm-up drawing: its stand-in's
++	# releases come the next frame, every other caster's on the timer.
++	_check(not Warmup.running and not Warmup.drawing(null), "no warm-up is drawing as the boss gems start (Warmup.running %s)" % Warmup.running)
+ 	Profile.reset()
+ 	_data()
+ 	_drops()
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 2df1f21f..7ab14170 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -61,7 +61,7 @@ func _run() -> void:
+ 			"hub", "keeper_idles", "hub_death", "stash", "stash_ui", "respec", "training_dummy", "deeds", "codex", "journal_queue", "unlocked_gems", "weapon_variants", "room_events", "cosmetics", "hero_look", "sins", "sins_combat", "sins_offer", "death_talk",
+ 			"sound", "sound_story", "elites_plan", "elites_spawn", "elite_affixes", "elite_loot", "elites_codex",
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+-			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "ui_frames", "title_clear", "updates", "launcher",
++			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "warmup_casts", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+ 			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+@@ -12726,6 +12726,7 @@ func _test_warmup() -> void:
+ 	await _frames(2)
+ 	_check(main.camera.current and w._stage == null, "the game's camera is back and the stage is gone")
+ 	w.queue_free()
++	Warmup.end_draw()  # (nothing drawing for the groups after)
+ 
+ 	# A floor's sweep frames the whole floor.
+ 	var rect := Warmup.floor_rect(main.layout)
+@@ -12827,6 +12828,7 @@ func _test_warmup_props() -> void:
+ 	w._clear_models()
+ 	w._close_view()
+ 	w.queue_free()
++	Warmup.end_draw()  # (nothing drawing for the groups after)
+ 	Warmup.cache = cache0
+ 
+ 	# A body set up from a prop: one warning, shown as it is, nothing errors.
+@@ -12837,11 +12839,184 @@ func _test_warmup_props() -> void:
+ 	await _frames(3)
+ 	_check(m.anim == null and m.skeleton == null and m.find_children("*", "MeshInstance3D", true, false).size() > 0 and not m.is_processing(), "a prop set up as a body: shown as a still model, nothing to animate, its flash a no-op")
+ 	m.queue_free()
++
++	# Clips but no rig (an object its nodes animate, Warmup.is_body: a body):
++	# set up, it plays them, flashes and holds things; nothing frozen, no error.
++	var rp := _rigless_scene()
++	var rm := CharacterModel.new()
++	main.add_child(rm)
++	rm.setup(rp)
++	await _frames(12)
++	var cloth := rm.find_child("Cloth", true, false) as Node3D
++	var moved := cloth.position.y if cloth else -1.0
++	_check(Warmup.is_body(load(rp)) and rm.anim != null and rm.skeleton == null and rm.pose == null and rm.is_processing() and rm.anim.is_playing() and rm.anim.current_animation == "Sway" and moved > 0.01,
++		"a model with clips but no rig plays its first clip (no Idle): %s, its node moved %.2f m, still processing" % [rm.anim.current_animation if rm.anim else "no player", moved])
++	rm.flash(Color.WHITE, 0.3)
++	await _frames(2)
++	var flashed := rm.overlay_shown()
++	rm.loop("Sway", 1.5)
++	rm.play_once("Sway")
++	await _frames(3)
++	rm.stop_once()
++	rm.hold_pose("Sway", 0.5)
++	await _frames(3)
++	rm.release_pose()
++	var held := rm.attach("handslot.r", Node3D.new())
++	rm.lock_joints()
++	await _frames(3)
++	_check(flashed and rm.anim.is_playing() and held.get_parent() != null and held.get_parent().get_parent() == rm,
++		"...and it flashes, loops, plays once, holds and lets go a pose, and holds a thing at its origin, with no rig")
++	rm.queue_free()
+ 	await _close(main)
+ 	var errs := _log_errors(_own_log())
+ 	_check(errs0 >= 0 and errs == errs0, "no script errors on the way (%d; -1 = no log)" % (errs - errs0 if errs0 >= 0 else -1))
+ 
+ 
++## The warm-up casts every gem under the paused loading screen, and its
++## stand-in hero goes with the stage before the game runs again. Five boss
++## skills release their blow a moment after the cast (BossGems._release); on
++## the tree's paused timer the warm-up never drew those releases, and they
++## fired all at once when the game first ran, holding the freed hero: build
++## 1876 (12-25) logged 30 "Lambda capture at index 0 was freed" opening 1-1.
++## In the warm-up the releases come the next frame now, drawn with the rest;
++## outside it the timer is as it was, and holds the hero by his id.
++func _test_warmup_casts() -> void:
++	print("warmup_casts")
++	var own := _own_log()
++	var from := _log_lines(own)
++	var main := await _main(0)
++	await _frames(3)
++	var later := ["butchers_fork", "great_seal", "false_halo", "forced_ascension", "eclipse"]
++	var gems: Dictionary = GameData.gems.get("gems", {})
++	_check(later.all(func(id): return gems.has(id) and Skills.is_implemented(id)), "the five boss skills with a later release are gems the warm-up casts (%s)" % ", ".join(later))
++	# In the warm-up (paused, Warmup.running): each release comes, in the stage.
++	var w := Warmup.new()
++	w.main = main
++	main.add_child(w)
++	w._open_view()
++	w._build_stage()
++	get_tree().paused = true
++	w._begin_draw()
++	var who := [Warmup.drawing(w._hero), Warmup.drawing(main.player), Warmup.drawing(null)]
++	# ...and while it draws, the hero in play (any caster but the stand-in)
++	# keeps the paused timer: his release waits for the game to run.
++	var mine := [0]
++	BossGems._later(main.player, 0.05, func(): mine[0] += 1)
++	w._cast(later)
++	var seen := {}
++	for i in 12:
++		await _idle(1)
++		for n in w._stage.find_children("*", "Node3D", true, false):
++			if n is BossGems.ForkShot:
++				seen["ForkShot"] = true
++			elif n is BossGems.HaloShot:
++				seen["HaloShot"] = true
++			elif n is BossGems.EclipseField:
++				seen["EclipseField"] = true
++			elif n is CourtSeal:
++				seen["CourtSeal"] = true
++	var waited: int = mine[0]
++	Warmup.end_draw()
++	# (as the warm-up does after its steps: the slams' hit-stop and slow-down
++	# don't carry on)
++	Juice._until = 0
++	Juice._slow_until = 0
++	Engine.time_scale = Juice.base_speed()
++	var counts: Dictionary = Warmup.releases.duplicate()
++	_check(later.all(func(id): return int(counts.get(id, 0)) == 6), "in the paused warm-up each of the five releases comes for each of its six casts (3 zones, 2 levels): %s" % str(counts))
++	_check(seen.size() == 4, "...drawn in its stage: the fork and the halo thrown, the eclipse field, the seal slammed (%s)" % ", ".join(seen.keys()))
++	_check(who == [true, false, false], "...for its stand-in hero only: not the hero in play, not a caster that isn't there (%s)" % str(who))
++	w._close_view()
++	await _idle(3)
++	get_tree().paused = false
++	await _secs(1.0)
++	_check(waited == 0 and mine[0] == 1, "while it draws, the hero in play's release keeps its timer: it waits for the paused game, then comes (%d, then %d)" % [waited, mine[0]])
++	# Whatever stops it, it stops: the stage closing, the warm-up leaving the tree.
++	w._open_view()
++	w._build_stage()
++	w._begin_draw()
++	var on := Warmup.running
++	w._close_view()
++	var after_close := Warmup.running
++	w._open_view()
++	w._build_stage()
++	w._begin_draw()
++	main.remove_child(w)
++	var after_exit := Warmup.running
++	main.add_child(w)
++	w._close_view()
++	await _idle(2)
++	_check(on and not after_close and not after_exit and not Warmup.drawing(main.player), "the warm-up stops drawing when its stage closes, or it leaves the tree (%s, %s, %s)" % [on, after_close, after_exit])
++	var lines := _log_error_lines(own, from)
++	_check(lines.is_empty(), "...gone with the stage, nothing left to fire when the game runs again, no error line (%d%s)" % [lines.size(), "" if lines.is_empty() else ": " + "; ".join(lines.slice(0, 4))])
++	# Outside the warm-up, the paused timer as before: cast with the game
++	# paused and the hero freed first, the releases find no one when it runs.
++	w._open_view()
++	w._build_stage()
++	get_tree().paused = true
++	Warmup.releases = {}
++	w._cast(later)
++	await _idle(5)
++	var early := w._stage.find_children("*", "Node3D", true, false).filter(func(n): return n is BossGems.ForkShot or n is BossGems.HaloShot or n is BossGems.EclipseField)
++	w._close_view()
++	await _idle(3)
++	get_tree().paused = false
++	await _secs(1.5)
++	Juice._until = 0
++	Juice._slow_until = 0
++	Engine.time_scale = Juice.base_speed()
++	lines = _log_error_lines(own, from)
++	var caps := lines.filter(func(l): return String(l).contains("Lambda capture"))
++	_check(early.is_empty() and Warmup.releases.is_empty() and caps.is_empty() and lines.is_empty(),
++		"outside the warm-up a release waits for the paused game, and with its hero freed first it finds no one: %d capture lines, %d error lines (build 1876: 30)" % [caps.size(), lines.size()])
++	# ...and in play it comes `t` after, not before, and never once he is gone.
++	var ran := [0, 0]
++	BossGems._later(main.player, 0.3, func(): ran[0] += 1)
++	var gone := Node3D.new()
++	main.world.add_child(gone)
++	BossGems._later(gone, 0.2, func(): ran[1] += 1)
++	gone.free()
++	await _secs(0.1)
++	var before: int = ran[0]
++	await _secs(0.5)
++	_check(before == 0 and ran == [1, 0] and _log_error_lines(own, from).is_empty(), "in play a release comes on its timer (not at 0.1 s, by 0.6 s) while its hero is there, and not after he is freed, with no error (%s)" % str(ran))
++	w.queue_free()
++	Warmup.end_draw()  # (nothing drawing for the groups after)
++	await _close(main)
++
++
++## A model with clips and no rig, saved to the user folder: a box its
++## AnimationPlayer moves ("Sway", one second, looping; no "Idle").
++func _rigless_scene() -> String:
++	var root := Node3D.new()
++	root.name = "Banner"
++	var mi := MeshInstance3D.new()
++	mi.name = "Cloth"
++	mi.mesh = BoxMesh.new()
++	root.add_child(mi)
++	mi.owner = root
++	var ap := AnimationPlayer.new()
++	ap.name = "AnimationPlayer"
++	root.add_child(ap)
++	ap.owner = root
++	var a := Animation.new()
++	a.length = 1.0
++	a.loop_mode = Animation.LOOP_LINEAR
++	var t := a.add_track(Animation.TYPE_POSITION_3D)
++	a.track_set_path(t, NodePath("Cloth"))
++	a.position_track_insert_key(t, 0.0, Vector3.ZERO)
++	a.position_track_insert_key(t, 1.0, Vector3(0, 2, 0))
++	var lib := AnimationLibrary.new()
++	lib.add_animation("Sway", a)
++	ap.add_animation_library("", lib)
++	var ps := PackedScene.new()
++	ps.pack(root)
++	root.free()
++	var path := "user://test_rigless_model.tscn"
++	ResourceSaver.save(ps, path)
++	return path
++
++
+ ## UIDraw never hands the canvas an outline it can't fill: each one logs
+ ## "Invalid polygon data, triangulation failed." (Verrier's Edict bars, 4 px
+ ## tall, logged two at every redraw: their groove's well, 2 px in, had no
+@@ -12977,6 +13152,25 @@ func _test_title_clear() -> void:
+ 				await _idle(2)
+ 				var bad_k := await _title_clear_at(main, titles, "the boss bar")
+ 				_check(bad_k.is_empty(), "with the HUD at %d%%, every title keeps clear too%s" % [roundi(k * 100.0), "" if bad_k.is_empty() else ": " + "; ".join(bad_k.slice(0, 6))])
++			# Dropped under the bar (150% at 1920x1080): the bar growing a row at the
++			# same width, then shrinking back, takes the column down and up with it
++			# (the fit is redone when the bar's bottom moves, not only its left edge).
++			root.size = Vector2i(1920, 1080)
++			await _idle(3)
++			var bb: Control = main.hud._boss_box
++			var tp: Control = main.hud._top
++			var y_drop := tp.position.y
++			var bottom0 := bb.position.y + bb.size.y * bb.scale.y
++			var min0 := bb.custom_minimum_size.y
++			bb.custom_minimum_size.y = bb.size.y + 40.0
++			await _idle(3)
++			var bottom1 := bb.position.y + bb.size.y * bb.scale.y
++			var y_grown := tp.position.y
++			bb.custom_minimum_size.y = min0
++			await _idle(3)
++			var y_back := tp.position.y
++			_check(bottom1 > bottom0 + 30.0 and is_equal_approx(y_drop, bottom0 + 8.0) and is_equal_approx(y_grown, bottom1 + 8.0) and is_equal_approx(y_back, y_drop) and not tp.get_global_rect().intersects(bb.get_global_rect()),
++				"dropped under the bar at 150%%, the column follows the bar's bottom as it grows a row and back (%.0f -> %.0f -> %.0f px, the bar's bottom %.0f -> %.0f)" % [y_drop, y_grown, y_back, bottom0, bottom1])
+ 			Settings.set_value("hud_scale", 1.0)
+ 			await _idle(2)
+ 			# Big text: the bar moves clear of the column itself; the objective keeps
+@@ -13121,6 +13315,7 @@ func _test_warmup_mobs() -> void:
+ 		_check(not MobModels._warm.has(String(e.get("glb", ""))) or FloorMobs.of_floor(14).any(func(i): return String(MobModels.entry(i).get("glb", "")) == String(e.glb)), "a new floor lets the last one's files go")
+ 		_check(MobModels._warm.keys().all(func(p): return ResourceLoader.has_cached(p)), "...and holds its own")
+ 	DevConsole._god = false
++	Warmup.end_draw()  # (nothing drawing for the groups after)
+ 	await _close(main)
+ 
+ 

@@ -1,0 +1,113 @@
+=== run_job fu_bgF1 try 1 Sat Dec 26 00:05:52 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/DoH_Projects/DoH_warmup_fu', 'res://tests/run_tests.tscn', '--', '--only=boss_gems']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+boss gems
+  ok   no warm-up is drawing as the boss gems start (Warmup.running false)
+  ok   the boss gems: three for each of the first three bosses, Olivier's Compound Interest and the Whole Knight's Eclipse, beside Luvart's Tether (and Gideon's Sun Sigil: GideonDropsTests) (["luvarts_tether", "butchers_fork", "behemoths_gluttony", "horn_rush", "verriers_edict", "non_serviam", "great_seal", "false_halo", "vessels_vigil", "forced_ascension", "compound_interest", "eclipse", "sun_sigil"])
+  ok   the Tether stays the Chapel's own drop; the new three roll on his kill
+  ok   each has its boss, a low drop chance (5-12%), its kind, its own clip, a Codex verse, a tooltip and an icon (bad: [])
+  ok   Luvart's Tether has its Codex verse too
+  ok   they grow with their level like any gem
+  ok   the item tooltip says who drops it
+  ok   never a random drop, a rare gem, a chest's or the shop's (leaks: [])
+  ok   Behemoth drops only his own gems
+  ok   Verrier drops only his own gems
+  ok   Luvart drops only his own gems
+  ok   Olivier drops only his own gems
+  ok   Whole Knight drops only his own gems
+  ok   each drops at about its chance a kill (butchers_fork 10.0%, behemoths_gluttony 10.7%, horn_rush 10.6%, verriers_edict 9.5%, non_serviam 9.4%, great_seal 10.3%, false_halo 8.8%, vessels_vigil 7.4%, forced_ascension 6.8%, compound_interest 6.1%, eclipse 8.9%)
+  ok   nothing else drops them
+  ok   rolling them leaves a seeded run's other drops alone
+  ok   Behemoth, Verrier, Luvart's and the Whole Knight's kills, the cursed bosses and Warden rematches and the Infinite lairs drop them (missing: [])
+  ok   the hero has his boss gem clips (10; missing [])
+  ok   ...each a real move, not a frame
+  ok   the Butcher's Fork fires from the weapon's button
+  ok   the fork pins the first enemy it hits
+  ok   ...with a blow, and the chain held for the pull
+  ok   the button again yanks the hero in along the chain
+  ok   ...and he arrives
+  ok   ...for the machete (moved 4.9 m, 32 damage)
+  ok   a Guardian or boss is slowed, not pinned
+  ok   after the window the pull is gone
+  ok   a kill feeds Gluttony a stack (1)
+  ok   up to 10 stacks, +20% damage
+  ok   the HUD counts the stacks
+  ok   ...as a buff with 10 stacks in the status bar
+  ok   out of combat they fade (9 left)
+  ok   under 30% health: berserk, +25% attack speed (x1.25)
+  ok   ...with its look on the hero
+  ok   ...and lifesteal (+6.0 from a 100 blow)
+  ok   healed: the berserk ends
+  ok   Horn Rush fires
+  ok   ...and runs its course
+  ok   the rush carries the hero through and hits what it meets (moved 8.0 m)
+  ok   a rush that hit opens one more
+  ok   the button again: the second rush, at once
+  ok   ...and only one more
+  ok   a rush that missed opens none
+  FAIL the next blow stamps an Edict: the mobs in it can't attack
+  FAIL ...a Guardian or boss in it is slowed instead
+  ok   ...and the next one is 12.0 s away
+  ok   the HUD shows its clock
+  ok   ...as a filling meter in the status bar
+  ok   until then, blows stamp nothing
+  ok   the seal lifts after a while
+  ok   a blow on the hero fills Defiance (14)
+  ok   a debuff fills more, once per kind at a time (34)
+  ok   it fills to 100
+  ok   full, the hero shows it
+  ok   the next blow lands a Judgement, splashing round it
+  ok   the Great Seal fires
+  ok   what it hits is Condemned
+  ok   ...not what it misses
+  ok   ...with its brand on it
+  ok   a Condemned enemy takes +20% from anyone (120 vs 100)
+  ok   ...only while it lasts
+  ok   the False Halo fires
+  ok   the halo lands and rolls out across the floor
+  ok   its band is gold over a dark body (readable on a bright floor)
+  ok   ...cutting everything it passes
+  ok   ...once each
+  ok   dashing through it wards the hero
+  ok   ...immune to damage
+  ok   ...it takes nothing
+  ok   ...and shows it
+  ok   above a quarter of his health, she doesn't come
+  ok   under 25%: Madeleine's ghost prays beside the hero
+  ok   ...there she is
+  ok   ...her own model, praying
+  ok   the hero takes half damage
+  ok   ...for 4 s (4.0)
+  ok   then she rests 90 s
+  ok   her prayer ends
+  ok   ...and she doesn't come again while resting
+  ok   [co-op] her ghost is replayed on a teammate's screen
+  ok   ...and follows the hero by herself
+  ok   Forced Ascension fires
+  FAIL the enemies round the hero are lifted
+  FAIL ...their shadows shrink on the floor below them (x0.00)
+  FAIL ...held helpless
+  FAIL a Guardian or boss is only pulled up a little and slowed
+  ok   ...no blow yet
+  ok   then slammed down
+  ok   ...back on the floor, the big one hit too (y 0.00 vs 0.00, big 99989/99999)
+  ok   Luvart's Tether links the one struck
+  ok   ...a golden thread from the hero to it, a halo over it
+  ok   ...and the blow arcs on to the next
+  ok   the thread has a dark body under its gold
+  ok   ...and the arc is a gold core in a dark body, not white
+  ok   [co-op] the link is shared by the mob's number
+  ok   ...and a teammate's screen draws it on the same mob
+  ok   ...the arc too
+  ok   a mob with no co-op number isn't shared
+  ok   the boss gem impacts are in the Effekseer manifest
+  ok   with Effekseer on, the slams play their Effekseer effects
+  ok   with it off (classic look), the Godot look is drawn instead
+  ok   gem <id> gives a boss gem
+  ok   gem boss gives every boss gem
+  ok   gem luvart gives his
+  ok   gems boss lists them and who drops them
+  ok   ...and gems lists them with the rest
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 6
