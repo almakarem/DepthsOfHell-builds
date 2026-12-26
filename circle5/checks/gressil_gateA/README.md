@@ -1,17 +1,174 @@
-# Gressil (P5, the Stain): gate A, round 2
+# Gressil (P5, the Stain): gate A, round 2 (+ round c5)
 
 Circle 5, 5-6 The Mire. Prince of Thrones: a tall, thin Throne (2.35 m to the crown in rig units, matted wings
 to 2.34 m and 1.85 m across at rest) in a white shirt and an open dark vest/over-robe soaked black from the hem up,
 a cracked porcelain face. Rig built by `tools/character_fit/rig_a.py` from `tripo-models/characters/c5_gressil_clean.glb`
 with his own steps in `tools/character_fit/rig_c5_gressil.py` (branch `c5-rig-gressil`). Gate A only: no clips are keyed.
 
-STATUS: gate A rendered on build c4 (2026-12-26 03:17-03:27Z, the render window opened 02:28Z) and looked at
+STATUS (c5, 2026-12-26 05:45Z): build c5 on top of c4 -- the robe over the shins, the front panels draping, shoulder
+raise cap 110; see "Round c5" just below and `c5/`. Everything after that section is round 2 on c4 as it was.
+
+STATUS (c4): gate A rendered on build c4 (2026-12-26 03:17-03:27Z, the render window opened 02:28Z) and looked at
 (below: "Gate A on c4: what was seen"). The shoulders pass my look; older faults below the waist and in the hands
 are open for main and the coordinator to rule on. The independent review is still to come. c3 is kept as the
 fallback.
 
 Round 1 (build b6, its review FAILED on the shoulders) is kept as it was under `round1/` for before/after.
 `mesh/` (the raw mesh audit before rigging) did not change: see `round1/mesh/`.
+
+## Round c5 (2026-12-26, worker c5gressil6): the robe over the shins, the front spring panels, shoulder raise cap 110
+
+STATUS: c5 built, proven (4/4 identical, switches off = c4) and looked at full size, c4 beside c5. The robe now
+covers the left shin up to hip forward 30 and through the gait; the front panels drape at swing 30; shoulder raise is
+capped at 110. Files of this round are under `c5/` (gate, pages, pairs, numbers, proof); the top-level `gate/`,
+`pages/`, `pairs/` stay c4's. c4 remains the fallback (both switches off rebuild it byte for byte).
+
+What changed (in `tools/character_fit/rig_c5_gressil.py` only; `rig_a.py` untouched, see "c5 proof"):
+
+1. **The robe over the shins** (`robe_front`, a final-hook step before `hem_drips`). On c4 the robe's front over each
+   shin (z 0.2-0.45) was 0.55-0.75 the static spring chains' (`spring_robe_f*_3`) and only ~0.35 the leg's, 12-15 cm in
+   front of the shin, so a stride carried the shin out through it: at hip forward 25-30 and the walk's contact frames
+   the LEFT shin came through the robe's front (its cut top and the robe's glossy inside showing), the right one
+   through the front slit. Now, over each leg's front, the chains' share is brought down to a profile (0.30 at the hem
+   easing to none at the sash, z 0.95) and the rest goes to that leg's thigh and shin in the vertex's own thigh:shin
+   ratio; the panel keeps a spring share that eases from the waist down, so it still lags in the game but bends with
+   the leg instead of standing as a board. Each front chain's split between its two hinges (`_2` above, `_3` below)
+   is blended by height over 0.10 round the `_3` head, so a panel bends at its knee. The hem's front slit (right of
+   centre) is sewn in the weights: its left side rides the right leg and chain as its right side does (eased back to
+   the left leg by x 0.16), then both sides are evened within 7 cm; at rest it is the slit it was. The robe's back is
+   left as c4 had it (see "trailing leg" below).
+2. **`hem_drips` takes a mean** when `robe_front` ran: each tatter point / drip under the hem takes the distance-weighted
+   mean of the robe above it within 6 cm (c4: the nearest one's weights). Without it, where the robe above changes
+   fast across the floor plan, the two sides of a 4 mm drip took two different rows and drew out x29 at a stride.
+3. **Shoulder raise cap 110** (the coordinator's ruling, option b): raise 140's shoulder ball bulged out of the sleeve at
+   the front and the game camera (c4 `pairs/shoulder_pairs_l.jpg`, raise-140 column: a pale ball and sleeve-edge
+   shards). `JOINTS["gressil"]["caps"]["shoulder_raise"]` = 110 in `rig_c5_gressil.py`; `rig_a.py` writes the caps into
+   the glb armature's `joint_caps` (rig_a.py:20865) and `helpers_drive.check` refuses any clip key past it, both upper
+   arms (no side caps; `shoulder_out` has no cap of its own, so the measured raise covers it too). On the c5 sheets
+   (`c5/gate/04_upperarm_l`, `08_upperarm_r`) the up-140 tile now reads `[past cap: shoulder_raise 140>110]`; fwd 110,
+   out 110 and up 110 bent are the tiles at the cap. The arms' weights did not change (no vertex above z 1.0 moved),
+   so every arm tile and number is c4's.
+4. **`robe_swing` 30** in `joint_caps`: the front panels are clean at the gate's swing 30 each way (below). Nothing reads
+   it yet: **the game's robe springs have no angle limit** (`scripts/world/hero_springs.gd` KINDS["robe"]: stiffness
+   1.2, drag 0.5, gravity 0.35, radius 0.06; robe chains only collide with the leg capsules, thigh r 0.10 / shin r
+   0.075; only the necklace and head chains have limiters). A limiter would be game code; with c5's weights the
+   front panels' hem carries about 0.30 of the chain (c4 0.55-0.75), so a swing moves it roughly half as far and
+   the robe stays clean at 30 by weights alone (gate: worst edge at fl_2 swing fwd 30 x7.0 -> x2.1, fr_2 swing back 30
+   x7.0 -> x2.5; no shin out, the robe's inside back to about its rest area).
+5. Switches: `GRESSIL_ROBE5=off` (the robe's weights as c4, `hem_drips` as c4, no `robe_swing` cap);
+   `GRESSIL_CAP110=off` (shoulder raise cap 140, c4's). Both off rebuild c4 (see "c5 proof").
+
+### c5 numbers (offline LBS on the built glbs, `r2/py6/shin.py`; c4 -> c5)
+Leg vertices "out through the robe": leg-piece vertices above rest z 0.30 whose line from the hip joint crosses the
+robe. "Seen at the game camera": leg-piece area above rest z 0.42 visible at pitch 38 from 7 turns (front, both
+front 45s, both sides, both back 45s, back). "Cut-top zone": leg area above rest z 0.55 visible from any view.
+"Robe inside": back-facing robe area visible (rest ~280).
+
+| pose | leg vertices out through the robe l / r | leg seen at the game camera, cm2, l / r | cut-top zone seen, cm2, l / r | robe inside seen, cm2 |
+|---|---|---|---|---|
+| rest | 0 / 0 -> **0 / 0** | 0 / 12 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 280 -> **280** |
+| l hip fwd 25 | 70 / 5 -> **0 / 5** | 75 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 436 -> **419** |
+| l hip fwd 30 | 142 / 11 -> **1 / 11** | 136 / 0 -> **0 / 0** | 15.5 / 0.0 -> **0.0 / 0.0** | 481 -> **470** |
+| l hip back 25 | 14 / 0 -> **14 / 0** | 0 / 42 -> **0 / 17** | 0.0 / 1.0 -> **0.0 / 0.2** | 576 -> **582** |
+| l hip out 25 | 9 / 0 -> **9 / 0** | 0 / 26 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 640 -> **632** |
+| l hip fwd 30 knee 30 | 13 / 5 -> **0 / 5** | 0 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 422 -> **409** |
+| r hip fwd 25 | 0 / 51 -> **0 / 0** | 0 / 42 -> **0 / 52** | 0.0 / 11.8 -> **0.0 / 3.2** | 556 -> **434** |
+| r hip fwd 30 | 0 / 111 -> **0 / 1** | 0 / 109 -> **0 / 57** | 0.0 / 13.8 -> **0.0 / 4.2** | 610 -> **484** |
+| r hip back 25 | 0 / 17 -> **0 / 17** | 0 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 528 -> **518** |
+| r hip out 25 | 0 / 1 -> **0 / 1** | 0 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 600 -> **642** |
+| r hip fwd 30 knee 30 | 0 / 10 -> **0 / 3** | 0 / 18 -> **0 / 34** | 0.0 / 11.5 -> **0.0 / 1.8** | 606 -> **442** |
+| glide L | 0 / 22 -> **0 / 22** | 0 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 371 -> **367** |
+| glide R | 22 / 0 -> **22 / 0** | 0 / 44 -> **0 / 31** | 0.0 / 2.8 -> **0.0 / 1.0** | 501 -> **418** |
+| walk contact L | 70 / 44 -> **0 / 44** | 81 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 568 -> **564** |
+| walk passing L | 0 / 0 -> **0 / 0** | 0 / 1 -> **0 / 4** | 0.0 / 0.0 -> **0.0 / 0.0** | 289 -> **302** |
+| walk contact R | 50 / 59 -> **50 / 1** | 41 / 65 -> **41 / 60** | 0.0 / 30.0 -> **0.0 / 5.0** | 607 -> **570** |
+| walk passing R | 0 / 21 -> **0 / 21** | 0 / 0 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** | 326 -> **324** |
+| walk contact L 30 | 150 / 56 -> **1 / 56** | 150 / 0 -> **0 / 0** | 17.2 / 0.0 -> **0.0 / 0.0** | 646 -> **646** |
+| walk contact R 30 | 62 / 119 -> **62 / 3** | 54 / 114 -> **54 / 67** | 0.0 / 36.5 -> **0.0 / 7.8** | 683 -> **640** |
+| both fwd 25 | 85 / 74 -> **0 / 0** | 88 / 64 -> **0 / 52** | 0.0 / 0.8 -> **0.0 / 2.2** | 489 -> **412** |
+| both fwd 25 knee 30 | 0 / 8 -> **0 / 8** | 0 / 8 -> **0 / 21** | 0.0 / 0.0 -> **0.0 / 0.5** | 461 -> **375** |
+| both fwd 30 knee 20 | 54 / 44 -> **0 / 0** | 56 / 26 -> **0 / 44** | 0.0 / 0.0 -> **0.0 / 2.0** | 542 -> **434** |
+| spring_robe_fl_2 swing fwd 30 (in) | 77 / 0 -> **0 / 0** | 72 / 18 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 348 -> **303** |
+| spring_robe_fl_2 swing back 30 (out) | 0 / 0 -> **0 / 0** | 0 / 0 -> **0 / 10** | 0.0 / 0.0 -> **0.0 / 0.0** | 360 -> **285** |
+| spring_robe_fl_2 swing side 25 | 0 / 0 -> **0 / 0** | 0 / 1 -> **0 / 11** | 0.0 / 0.0 -> **0.0 / 0.0** | 430 -> **337** |
+| spring_robe_fl_3 swing fwd 30 (in) | 0 / 0 -> **0 / 0** | 0 / 12 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 270 -> **276** |
+| spring_robe_fl_3 swing back 30 (out) | 0 / 0 -> **0 / 0** | 0 / 11 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 292 -> **281** |
+| spring_robe_fr_2 swing fwd 30 (in) | 0 / 66 -> **0 / 0** | 0 / 44 -> **0 / 20** | 0.0 / 0.0 -> **0.0 / 0.0** | 325 -> **294** |
+| spring_robe_fr_2 swing back 30 (out) | 0 / 0 -> **0 / 0** | 0 / 0 -> **0 / 4** | 0.0 / 0.0 -> **0.0 / 0.0** | 371 -> **289** |
+| spring_robe_fr_2 swing side -25 | 0 / 0 -> **0 / 0** | 0 / 0 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 408 -> **327** |
+| spring_robe_fr_3 swing fwd 30 (in) | 0 / 0 -> **0 / 0** | 0 / 10 -> **0 / 12** | 0.0 / 0.0 -> **0.0 / 0.0** | 271 -> **272** |
+| spring_robe_fr_3 swing back 30 (out) | 0 / 0 -> **0 / 0** | 0 / 9 -> **0 / 10** | 0.0 / 0.0 -> **0.0 / 0.0** | 299 -> **284** |
+
+| clip (every 6th frame at 60 fps) | worst leg seen at the game camera, cm2, l / r | worst cut-top zone seen, l / r |
+|---|---|---|
+| walk | 0 / 35 -> **0 / 35** | 0.0 / 4.2 -> **0.0 / 2.2** |
+| run | 0 / 36 -> **0 / 37** | 0.0 / 15.8 -> **0.0 / 2.8** |
+| drown_hold | 0 / 2 -> **0 / 0** | 0.0 / 0.0 -> **0.0 / 0.0** |
+| drown | 61 / 26 -> **0 / 19** | 1.2 / 11.0 -> **0.0 / 0.8** |
+| tide | 32 / 24 -> **0 / 20** | 0.0 / 4.5 -> **0.0 / 2.0** |
+| death | 78 / 106 -> **78 / 106** | 66.5 / 80.8 -> **66.5 / 80.8** |
+
+The clips are c5gressil5's bake on c4 (`E:/doh_work/c5/c5gressil5/out/b2_clips.glb`), played on both weight sets by
+`r2/py6/clips.py`. `death` lies on the ground: the legs are bare of the robe the same on both. The gate poses
+"walk contact R" leave his LEFT (trailing) leg's calf seen from behind (41 cm2, gb_r): the robe back, unchanged (below).
+Gate stretch per pose, c4 vs c5: `c5/numbers/gate_stretch_c4_c5.txt` (front panels' sheets x2.5-7.0 -> x1.3-2.7; upper legs
+max x5.4-9.6 -> x4.7-7.5 but more edges over x2.2 at fwd 30 / 45 / out 25, the robe now moving with the leg).
+
+Robe stretch (`r2/py6/stretch.py`, offline): robe edges stretched past x4 at the walk contacts 17 / 15 -> 7 / 12, hip forward 30 l 7 -> 2,
+r 36 -> 23, his run (frame 0) 8 -> 3; the worst edge x8.9 -> x7.3; `c5/numbers/stretch_c4_c5.txt`.
+
+Hip forward 30 is clean for both legs: no shin out through the robe, nothing of the left leg seen. The clips need
+no lowering for the robe. **The right shin through the front slit, honestly:** a slit shows the leg in a stride. Its
+cut-top zone is down everywhere (c4 up to 36.5 cm2, c5 up to 7.8). The shin seen through the slit is down at the deep
+strides (hip forward 30: 109 -> 57 cm2; both forward 25: 64 -> 52) but UP at some shallower ones (hip forward 25: 42 ->
+52; hip forward 30 knee 30: 18 -> 34; both forward 30 knee 20: 26 -> 44; both forward 25 knee 30: 8 -> 21), because
+the panel right of the slit now goes forward with the leg instead of lying over it. In his walk and run clips it is
+the same as c4 (35 / 37 cm2 worst, cut top 2.2 / 2.8 vs 4.2 / 15.8).
+
+### c5: what I looked at (full size, c4 beside c5)
+- `c5/pairs/34_upperleg_l_c1_fg`, `38_upperleg_r_c1_fg` (hip forward 30, front and game camera): c4's left shin stands
+  out of the robe's front with its cut top and the robe's inside; on c5 the robe covers it from both views. The right:
+  c4 shows the shin and a dark triangle of the robe's inside at the slit; c5 shows the shin's lower part through the
+  slit. Minor, close-up only: at the game camera a dark, sharp-edged fold of the robe's inside sits in the slit at
+  hip forward 30 (dark on dark; `skirt_r_leg_c1_r34` lower right).
+- `34/38_*_c3_fg` (back 25, past the hip_back cap 20): both clean, the robe front follows the leg back.
+- `30/32_spring_robe_f*_2_c1/c2_sg` (panels swing 30, side and game): c4's panels stand out as flat boards with their
+  inside showing; c5's stay draped and bend at the hem. Minor: at fr_2 swing back 30 the side view shows the hem's
+  drips bunched at the panel's corner.
+- `skirt_l_leg_c1_r24`, `skirt_r_leg_c1_r34`, `c5_r04`, `c3_r14`, `c0_r04`: the same from his sides; at rest
+  (`skirt_r_leg_c0_r04`) the slit is the slit it was, both edges as on c4.
+- Pages `hip_l/r_3x`, `knee_ankle_l/r_3x` c4 over c5: the hips and knees are c4's (knee 60 / 100 are past the cap
+  30, as on c4).
+- Real clips at the game camera (pitch 38, front, both front 45s, back; `k_clip_*`): walk 0 / 6 / 18 / 24, run 0 / 24,
+  drown 90, tide 102. c4's left shin out through the robe front at drown 90 and tide 102 is gone; walk and run read as
+  c4 or cleaner (less of the robe's inside); from behind nothing of the legs shows on either.
+- The gait test poses (glide, walk contact, walk passing, each leg) at the game camera from 7 turns (`k_gait_*`):
+  walk contact left is covered on c5 (c4: the left shin out at the front and front 45s). Walk contact right from his
+  left front: the shin is seen through the slit on both, less of the robe's inside on c5. From his right back both show
+  the trailing left calf through the back split, the same.
+  (These are `r2/py6/look5.py` renders of the glb with each weight set, the same texture; the gate's own gait page
+  was not rendered in this hold: the bone list I gave gate_a.py lacked "gait".)
+- The upper-arm sheets: the same numbers as c4, the raise-140 tile marked past the new cap.
+
+### Known, not fixed this round
+- The finger-curl test poses crumple (fist, index); the real grip on the aspergillum holds.
+- The right thumb-web flap (close-up).
+- The wing lobes (`wing_fore_r` spread) and the `wing_prim3` web.
+- Small neck holes at nod / turn.
+- Trailing leg (the gait test pose walk contact right, from behind): the left calf shows through a split in the robe's
+  back at the back 45 / back views (as on c4: 41 cm2). It does not show in his walk or run clips (c5gressil5's bake,
+  every 6th frame: 0 cm2); a weight change there (tried: the back's chains' share down to 0.12) stretched the back's
+  middle x4-6 between the legs, so the back is c4's.
+- `death` lying on the ground: the legs are bare from the robe (as on c4: same numbers).
+
+### c5 proof
+`c5/proof/j0c5_proof.txt` (r2/jobs/j0c5.sh, in the same Blender hold as the build): Waster and Madame Usury built with
+rig_a.py as it is (untouched) are IDENTICAL to their old builds and to c3's a239a141 builds (4/4); Gressil with
+`GRESSIL_ROBE5=off GRESSIL_CAP110=off` is IDENTICAL to the c4 glb (12610216 bytes). The c5 glb's weights differ from
+c4's on 3347 of 47405 vertices, all at z 0.19-0.90 (the robe); its rest positions and joints are c4's.
+c5 = branch `c5-rig-gressil` f16b5c02 (rig_c5_gressil.py only), built 2026-12-26 05:27Z in one Blender hold
+(05:27-05:35Z: build, proof, gate sheets for the legs / robe springs / upper arms, hip, skirt and knee pages; peak
+1.2 GB under memcap 8). Body glb `r2/b/c5/gressil_tripo.glb` sha1 1f74d5301b9b (not tracked).
 
 ## What changed since round 1
 1. The shoulders (the round-1 fault): the sleeve is parted from the vest along the vest's armhole, the mesh ripped
@@ -232,7 +389,7 @@ Since round 1: the knee cap is 30 (was 60); the shoulder band's vertices moved f
 | hip_out | 25.0 |
 | knee | 30.0 |
 | shoulder_back | 30.0 |
-| shoulder_raise | 140.0 |
+| shoulder_raise | 110.0 (c5; c4 140.0) |
 | wing_fold | 20.0 |
 | wing_fore_twist | 15.0 |
 | wing_hand_curl | 20.0 |
@@ -240,6 +397,7 @@ Since round 1: the knee cap is 30 (was 60); the shoulder band's vertices moved f
 | wing_hand_spread | 15.0 |
 | wing_spread | 30.0 |
 | wrist | 35.0 |
+| robe_swing | 30.0 (c5; read by no game code yet, see Round c5) |
 
 ## Clip rules (what the caps alone do not stop)
 - Legs: he glides and walks inside a floor-length closed robe. The knee cap is now 30, the gait's (hip forward 25 /
@@ -356,6 +514,8 @@ and on the left collar. The cap sinks to x0.89 at raise 140 in both builds (c3 x
 PENDING: one independent reviewer on the c4 sheets (`r2/pack/review_brief_r2.md`); main and the coordinator look next.
 
 ## Open faults and accepted minor
+(c5: the left shin through the robe and the board panels below are fixed in build c5, see "Round c5" at the top;
+the rest stands.)
 On c4 (see "Gate A on c4: what was seen"): the left shin through the robe at hip forward 30 and the robe springs'
 board panels are the ones to rule on first (game camera, within caps); the finger-curl tests, the thumb-web flap and
 the wing lobes/web next. Carried from round 1 until re-judged: the folded wing root (0.45 m close-up only), the

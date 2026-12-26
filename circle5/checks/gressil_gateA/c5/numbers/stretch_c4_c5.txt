@@ -1,0 +1,72 @@
+l hip fwd 30             c4                     edges > x4.0:    7  max x6.1
+     at (-0.05 -0.15 0.65) n 3 max x6.1
+     at (-0.05 -0.15 0.60) n 1 max x4.5
+     at (-0.05 -0.15 0.70) n 1 max x5.2
+     at (0.20 0.15 0.25) n 1 max x4.8
+l hip fwd 30             w_c5.npz               edges > x4.0:    2  max x5.2
+     at (-0.05 -0.15 0.70) n 1 max x5.2
+     at (0.25 0.05 0.30) n 1 max x4.1
+r hip fwd 30             c4                     edges > x4.0:   36  max x6.4
+     at (-0.05 0.15 0.30) n 13 max x4.5
+     at (-0.05 0.15 0.35) n 5 max x4.3
+     at (-0.25 0.10 0.30) n 3 max x4.9
+     at (-0.05 -0.15 0.65) n 3 max x6.4
+r hip fwd 30             w_c5.npz               edges > x4.0:   23  max x5.0
+     at (-0.05 0.15 0.30) n 11 max x4.3
+     at (-0.05 0.15 0.35) n 5 max x4.3
+     at (-0.10 0.15 0.30) n 2 max x4.3
+     at (-0.10 0.15 0.35) n 2 max x4.3
+walk contact L           c4                     edges > x4.0:   17  max x8.9
+     at (-0.05 -0.15 0.60) n 4 max x6.2
+     at (-0.05 -0.15 0.65) n 4 max x8.9
+     at (-0.05 -0.15 0.70) n 3 max x7.6
+     at (-0.05 -0.15 0.55) n 2 max x5.2
+walk contact L           w_c5.npz               edges > x4.0:    7  max x7.3
+     at (-0.05 -0.15 0.70) n 3 max x7.3
+     at (-0.05 -0.15 0.85) n 2 max x4.9
+     at (0.00 -0.20 0.65) n 1 max x4.3
+     at (0.10 -0.20 0.30) n 1 max x4.5
+walk contact R           c4                     edges > x4.0:   15  max x8.6
+     at (-0.05 -0.15 0.65) n 3 max x8.6
+     at (-0.05 -0.15 0.60) n 3 max x8.1
+     at (-0.05 -0.15 0.85) n 3 max x6.6
+     at (-0.05 -0.15 0.70) n 3 max x7.3
+walk contact R           w_c5.npz               edges > x4.0:   12  max x6.9
+     at (-0.05 -0.15 0.70) n 4 max x6.9
+     at (-0.05 -0.15 0.85) n 3 max x6.6
+     at (0.10 -0.20 0.30) n 3 max x4.5
+     at (-0.05 -0.15 0.75) n 1 max x4.1
+both fwd 25              c4                     edges > x4.0:    5  max x4.9
+     at (-0.25 0.10 0.30) n 3 max x4.4
+     at (0.20 0.15 0.25) n 1 max x4.3
+     at (0.20 0.15 0.30) n 1 max x4.9
+both fwd 25              w_c5.npz               edges > x4.0:    0  max x3.9
+spring_robe_fl_2 swing fwd 30 (in) c4                     edges > x4.0:    5  max x7.0
+     at (0.05 -0.20 0.25) n 3 max x7.0
+     at (0.05 -0.20 0.20) n 1 max x6.2
+     at (0.05 -0.20 0.30) n 1 max x4.5
+spring_robe_fl_2 swing fwd 30 (in) w_c5.npz               edges > x4.0:    0  max x2.1
+spring_robe_fr_2 swing fwd 30 (in) c4                     edges > x4.0:    7  max x5.7
+     at (0.05 -0.20 0.25) n 5 max x5.7
+     at (0.05 -0.20 0.20) n 2 max x5.6
+spring_robe_fr_2 swing fwd 30 (in) w_c5.npz               edges > x4.0:    0  max x2.5
+clip:run@0               c4                     edges > x4.0:    8  max x6.7
+     at (-0.05 -0.15 0.65) n 3 max x6.7
+     at (-0.05 -0.15 0.60) n 2 max x6.5
+     at (-0.05 -0.15 0.85) n 2 max x5.2
+     at (-0.05 -0.15 0.70) n 1 max x5.5
+clip:run@0               w_c5.npz               edges > x4.0:    3  max x5.2
+     at (-0.05 -0.15 0.85) n 2 max x5.2
+     at (-0.05 -0.15 0.70) n 1 max x5.1
+clip:drown@90            c4                     edges > x4.0:    2  max x5.1
+     at (0.20 0.15 0.25) n 1 max x4.3
+     at (0.20 0.15 0.30) n 1 max x5.1
+clip:drown@90            w_c5.npz               edges > x4.0:    0  max x3.9
+clip:walk@18             c4                     edges > x4.0:    2  max x4.6
+     at (-0.05 -0.15 0.60) n 1 max x4.6
+     at (-0.05 -0.15 0.65) n 1 max x4.3
+clip:walk@18             w_c5.npz               edges > x4.0:    0  max x3.7
+clip:tide@102            c4                     edges > x4.0:    1  max x4.6
+     at (0.20 0.15 0.30) n 1 max x4.6
+clip:tide@102            w_c5.npz               edges > x4.0:    0  max x3.8
+memcap c5gressil6_strc5: peak 0.7 GB of cap 4.0 GB, rc 0
