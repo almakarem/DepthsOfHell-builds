@@ -1,19 +1,20 @@
 # Whole Knight Pit on Forward+, round 2
 
-Built 2026-12-26 02:27Z.
+Built 2026-12-26 02:50Z.
 
 ## Branches
-- `wk-pit-fwdplus` aef03d69 (story-systems based)
-- `wk-pit-fwdplus-nb` 46cfc1ed = next-build c6e0c0fc + dx12-c4light afadedea + wk-pit-fwdplus + the fx_gain commit 1a2c88d2. **dx12-c4light merges first** (MERGE_NOTES.md)
+- `wk-pit-fwdplus` 8fad27eb (story-systems based)
+- `wk-pit-fwdplus-nb` 9fb31e45 = next-build c6e0c0fc + dx12-c4light afadedea + wk-pit-fwdplus + the fx_gain commit 1a2c88d2. **dx12-c4light merges first** (MERGE_NOTES.md)
 - before tree = plain next-build c6e0c0fc (+ the take tools only)
 
 ## Merge check (wk_, eclipse, oath_ tests, headless)
-- -nb final sha (nbt3): 349 ok / 4 FAIL, lint 0 hits, all scripts compile
+- -nb FINAL 9fb31e45 (nbt4): not run yet
+- -nb 46cfc1ed (nbt3): 349 ok / 4 FAIL, lint 0 hits, all scripts compile. Also, our own bug found against the baseline: oath_twilight died on a script error (the crescent's colour now a Color, the test cast it to Vector3) and skipped its last ten checks; fixed in 9fb31e45 (the test reads either).
 - -nb 3765aee3, one commit before the final Moon value (nbt2): 351 ok / 2 FAIL, lint 0 hits, all scripts compile
   - why nbt2 covers the final -nb if nbt3 is missing: the only change between 3765aee3 and the final -nb is env_pit(true)'s moon value (0 to 0.05) and a guard that skips it under cine_moon, plus the warm-Moon commit and its revert, which cancel. env_pit(true) is only called from warden_fight.gd, which isn't on -nb. Headless tests never take the Cinematic path. `git diff 3765aee3 <final>` touches only scripts/world/wk_fight.gd.
-- plain next-build baseline (nbtb): running / not finished
+- plain next-build baseline (nbtb): 360 ok / 0 FAIL, lint ?, all scripts compile
 - nbt2 and nbt3 fail different tests (nbt2: Eclipse fling greatsword grip x2; nbt3: WK mix duck timing x2, WK Judgement collapse, Eclipse fling twilight_oath grip). Between those two runs only wk_fight.gd's unused all-dark Moon value changed, so these read as timing-flaky tests in next-build's own WK/Eclipse groups, not this branch. The nbtb baseline on plain next-build settles it.
-- result: **pending (nbt3/nbtb not both done)**
+- result: **pending (nbt4 on the final sha not run yet)**
 - (nbt, an earlier -nb run caught mid-merge: 328 ok / 19 FAIL, lint 0 hits, all scripts compile; superseded)
 
 ## What changed this round
