@@ -272,3 +272,12 @@ below.
 | p2 parse | none (compile only) | 0 SCRIPT ERROR, 0 ERROR, 59 s | nb_parse_p2_20261226.txt |
 | h6 | fourth_circle_coop | **LOAD**: 4 ok, 3 FAIL, 0 SCRIPT ERROR, 0 ERROR. Bob's game and the host froze 38.6 s / 39.3 s with no frame drawn, in floor 1-3's mob load, before any co-op code ran (a Blender job was up). Bob never reached "playing", so the test stopped there. Rerun as h7 | nb_fourth_circle_coop_h6_LOAD_20261226.txt |
 | h7 | fourth_circle_coop on **07d6d9b7** (b510cfd5 + the host-hero check, test only) | **63 ok, 0 FAIL, 0 SCRIPT ERROR, 0 ERROR**, 409 s, peak commit 48.9%. Every new check passes: StoryTally.guest set on Bob; a floor change keeps the party's tally in the same world; after Bob's death his save holds his own tally byte for byte; the game's end clears guest and the view; the host's slot keeps its hero exactly (level 40, crystals 19 with the 7 gained here, floor 20 of 20, differs: []); the host's slot reloads its tally with the last Blood +1 (H4 B48) | nb_fourth_circle_coop_h7_20261226.txt |
+| c2 | coop_play, coop_sync, coop_bosses on 07d6d9b7 | **LOAD (launcher), stopped**. The host froze 171.8 s in the lobby, Bob's join gave up ("Couldn't reach that game"), and everything after cascaded (SCRIPT ERRORs at run_tests.gd:17993 on Bob's empty report). Cause below. Rerun as c4 | nb_coop_play_sync_bosses_c2_LOAD_20261226.txt |
+
+**Why h7 had ~80 s gaps and c2 failed (my launcher, not the game).**
+- run_tests.gd:17093-17098 runs the C4_SPAWN_WAIT memory gate with a blocking `OS.execute` on the host's main thread before each copy spawns.
+- My launcher (prun7w) pointed it at E:/doh_work/coop_journal/spawn_wait.sh. That script reads coop_journal/stable.txt, which has been stale since 12-24 16:18, so every spawn fell back to a full own `c4_wait_stable` (60 s plus).
+- memguard.log shows "spawn gate passed (own 60 s wait)":
+  - h7: 06:54:26, 06:56:47, 06:58:39. These are h7's three spawns and its three ~80 s freezes; harmless there, since each came before its joiner connected.
+  - c2: 07:10:38 (Bob) and 07:12:01 (Cid). Cid's gate held the host while Bob was connecting, so Bob's connect timed out.
+- Fix (launcher only, nothing in the repo): prun7v.sh / spawn_wait_c4.sh read this launcher's own fresh stable.txt, which its stable_track writes during the run. c3 was stopped as soon as it started, before any copy spawned. c4 runs on the fix.
