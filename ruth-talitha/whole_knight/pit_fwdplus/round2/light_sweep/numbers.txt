@@ -1,0 +1,6 @@
+OpenGL (target)                                              dark-half stone V(med)  47.0 rgb [69.3  2.9  8.3] | light-half V(med) 187.0 rgb [181.1 114.   41. ]
+D3D12 Cinematic BEFORE (-nb f637be39, no fill)               dark-half stone V(med)  45.0 rgb [44.4  6.8 19.3] | light-half V(med) 100.0 rgb [101.2  65.5  35.9]
+D3D12 Cinematic AFTER (-nb: haze 0.3, falloff 0.4, fill 1.0) dark-half stone V(med)  87.0 rgb [88.4 18.2 14.2] | light-half V(med) 158.0 rgb [156.7 111.4  45. ]
+D3D12 Standard BEFORE                                        dark-half stone V(med)  61.0 rgb [69.2 21.4 24.6] | light-half V(med) 142.0 rgb [141.9  98.6  53.7]
+D3D12 Standard AFTER (fill 1.0)                              dark-half stone V(med)  90.0 rgb [94.9 28.2 26.3] | light-half V(med) 145.0 rgb [143.7  99.2  54. ]
+OpenGL AFTER (-nb; GL unchanged)                             dark-half stone V(med)  47.0 rgb [69.1  2.7  8.2] | light-half V(med) 188.0 rgb [180.8 113.4  40.4]

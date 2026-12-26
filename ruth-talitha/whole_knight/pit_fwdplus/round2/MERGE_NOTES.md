@@ -1,0 +1,26 @@
+# wk-pit-fwdplus: merge notes (round 2)
+
+Branches:
+- `wk-pit-fwdplus` (story-systems based): see README for the tip
+- `wk-pit-fwdplus-nb` (what merges) = next-build c6e0c0fc + dx12-c4light afadedea + wk-pit-fwdplus + the fx_gain commit 1a2c88d2
+- warden-nb sits on it (977ba082 calls `WkFight.env_pit(true)`)
+
+Order:
+1. **dx12-c4light first.** ENV_PIT's `cine_haze` / `cine_falloff` keys only act through Main._apply_env's handling from dx12-c4light. Without it they are inert: no error, but the Pit's D3D12 Cinematic floor goes back to crushed black, with only the floor fill.
+2. Then -nb. It was merged cleanly onto c6e0c0fc + afadedea; only tests/run_tests.gd needed a hand merge (wk_pit_d3d_lint was added after wk_pit_judgement).
+3. **The fx_gain commit (1a2c88d2)** needs next-build's global shader params `fx_gain` / `fx_gain_add`. That's why it lives on -nb only, not on the story-systems branch.
+
+Re-check later:
+- **The Pit's Forward+ light**: ENV_PIT cine_haze 0.3 / cine_falloff 0.4 (the Warden's all-dark Pit: `env_pit(true)`, falloff 0.8), plus ground.json pit.fp_fill hell 0.25 on Cinematic only (none on Standard/OpenGL; lone 0 with no Twilight up). Re-check it when the shared Cinematic ambient fix lands; the two may stack and over-light the Pit. Check at the same moments on GL and D3D12, with `--scenario=wk_pit --still --seed=52` and the Warden stand still.
+- WkFight.env_pit() takes the sweep override `--pit-env=haze,falloff[,lift]`; PitLook takes `--pit-fill=hell,holy[,range]`. Both are take/test flags only.
+- warden_fight.gd line 182 on warden-nb calls `WkFight.env_pit(true)`, so warden-nb must merge after -nb (or with it).
+
+Lint `wk_pit_d3d_lint` (tests/wk_pit_tests.gd) covers:
+- raw vec colour uniforms;
+- Vector3 sent into a colour uniform;
+- an added or premultiplied card that isn't fog-flagged;
+- vertex_color_use_as_albedo without vertex_color_is_srgb;
+- sampler2D without source_color, apart from the listed data maps.
+
+Known, not ours:
+- **D3D12 Standard floors sit above OpenGL with no fill and no keys.** The Warden stand is x1.6 to x1.8 of GL, and the hero nearly matches the floor (Weber -0.02). The WK seed-52 mid-floor is V 54 against GL 37. That's next-build's Standard base light, so the shared ambient fix should cover it. This branch adds nothing on Standard.
