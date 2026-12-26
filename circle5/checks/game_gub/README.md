@@ -23,9 +23,11 @@ He stands sunk to the chest in the mud of his room. His choir of three drowned s
 
 The three sisters share one body in three looks. Each has her own paint, colour and weapon:
 
-- Alecto: the torch. Brand, and a thrown fire.
+- Alecto: the torch. Brand, and a thrown fire. Her torch burns in her hand: the game's flame, at the flame point inside the torch's iron cage. It moves with her hand, and it is doused (a hiss and a puff of smoke) when she falls.
 - Megaera: the whip. Lash, and a coil that holds.
 - Tisiphone: the sickle. Reap, and a leap.
+
+Their snake locks swing on springs. The two front locks cannot sink into her chest, and no lock can pass through her hands. Other characters' hair is unchanged: the Furies opt in through their `mob_models.json` entries.
 
 Each sister holds her own isle in the Styx and keeps to it on a leash: she chases only a hero who comes within 5 m of her shore. If the hero is further off, she holds the edge of her waters on his side and strikes from there with whatever reaches: Alecto's fire, Megaera's whip, Tisiphone's leap. No sister stands idle while another fights.
 
@@ -40,11 +42,11 @@ Each sister holds her own isle in the Styx and keeps to it on a leash: she chase
 
 ## Co-op
 
-The host runs both fights. Guests see the beats, hands, singers, surfacing and rising, the isles and water, the sisters' falls and Medusa (e_gfx). Hands, stone, Stain and drags are forwarded to the guest's own PC.
+The host runs both fights. Guests see the beats, hands, singers, surfacing and rising, the isles and water, the sisters' falls and Medusa (e_gfx), and Alecto's burning torch. Hands, stone, Stain and drags are forwarded to the guest's own PC.
 
 ## Tests
 
-`tests/c5_gub_tests.gd` has 8 groups: `c5_gub_cantor`, `c5_gub_hymn_beat`, `c5_gub_singers`, `c5_gub_furies`, `c5_gub_vengeance`, `c5_gub_isles`, `c5_gub_medusa` and `c5_gub_coop`. Results are in the handoff notes, `handoff/c5_c5gub_20261225.md`.
+`tests/c5_gub_tests.gd` has 10 groups: `c5_gub_cantor`, `c5_gub_hymn_beat`, `c5_gub_singers`, `c5_gub_furies`, `c5_gub_vengeance`, `c5_gub_isles`, `c5_gub_medusa`, `c5_gub_fury_hair`, `c5_gub_fury_torch` and `c5_gub_coop`. Results are in the handoff notes, `handoff/c5_c5gub_20261225.md`.
 
 ## Not in yet
 
