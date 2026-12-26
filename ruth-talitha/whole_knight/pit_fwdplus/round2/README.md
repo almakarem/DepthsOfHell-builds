@@ -1,6 +1,6 @@
 # Whole Knight Pit on Forward+, round 2
 
-Built 2026-12-26 05:15Z.
+Built 2026-12-26 05:24Z.
 
 ## Branches
 - `wk-pit-fwdplus` 10122177 (story-systems based)
@@ -34,7 +34,7 @@ Built 2026-12-26 05:15Z.
 | Twilight Oath disc held, D3D12 Cinematic | 00:31Z | 03:00Z |
 | Twilight Oath disc held, OpenGL | 00:37Z | 22:52Z |
 | shafts (hero 4,-3 zoom 8), D3D12 Cinematic | 03:27Z | 04:33Z |
-| WK waves + gap marks held, D3D12 Cinematic | 03:27Z | 04:15Z |
+| WK waves + gap marks held, D3D12 Cinematic | 03:27Z | 05:24Z |
 | WK waves + gap marks held, OpenGL | 03:29Z | 04:19Z |
 
 Sheets: stills/ (before|after), crops/ (1:1), oath/, fx/, shaft/, light_sweep/ (GL | Cinematic before | after | Standard, seed 52, with numbers.txt), gl_compare/.
@@ -42,7 +42,7 @@ Sheets: stills/ (before|after), crops/ (1:1), oath/, fx/, shaft/, light_sweep/ (
 ## Numbers
 - light_sweep/numbers.txt: seed-52 floor V. Mid-floor by the hero: GL 37, Cinematic no keys 36 (purple-black), keys alone 47, keys + fill 1.0 92 (hence 0.25).
 - numbers.json: ellipse / dark floor and shaft / light floor, before vs after per renderer: {"s52_d3d_cin": {"ellipse/dark floor": [2.52, 0.88], "shaft/light floor": [0.65, 0.81]}, "s52_d3d_std": {"ellipse/dark floor": [2.12, 0.93], "shaft/light floor": [0.68, 0.74]}, "s52_gl": {"ellipse/dark floor": [0.51, 0.52], "shaft/light floor": [0.63, 0.64]}}
-- OpenGL before vs after: {"gl_compare_s52": {"max": 246, "pct_gt8": 5.656, "mean": 3.285}, "gl_compare_burst": {"max": 231, "pct_gt8": 20.386, "mean": 4.262}}. The differing pixels sit in the brazier's flicker pool, the line's pulse band and the embers (time-varying, see gl_compare/diff_*.png); the stone, disc and fighters match. Proof against run-to-run noise below.
+- OpenGL before vs after: {"gl_compare_s52": {"max": 246, "pct_gt8": 5.656, "mean": 3.285}, "gl_compare_burst": {"max": 231, "pct_gt8": 20.386, "mean": 4.262}, "gl_compare_fx": {"max": 214, "pct_gt8": 7.422, "mean": 3.432}}. The differing pixels sit in the brazier's flicker pool, the line's pulse band and the embers (time-varying, see gl_compare/diff_*.png); the stone, disc and fighters match. Proof against run-to-run noise below.
 
 ## The Warden's Pit (warden_fight's stand still, D3D12 Cinematic vs OpenGL)
 | | GL | falloff 1.0 (committed) | 0.8 | 0.4 |
