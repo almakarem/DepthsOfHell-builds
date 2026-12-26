@@ -1,0 +1,223 @@
+diff --git a/scripts/meta/story_tally.gd b/scripts/meta/story_tally.gd
+index a4e5415c..ac056a4d 100644
+--- a/scripts/meta/story_tally.gd
++++ b/scripts/meta/story_tally.gd
+@@ -29,17 +29,24 @@ static var version := 0
+ ## ({humanity, blood, log}; {} = none heard yet). Read only while this PC is
+ ## a guest in a running co-op game (shows_coop).
+ static var coop_view := {}
++## [co-op] This PC is a guest in a co-op game: set by CoopWorld as the game
++## starts (not the host), cleared as it ends. While it's set, nothing writes
++## this PC's own tally (add_*, reset, from_dict), so it stays as his save had
++## it for any save the game makes, and the game reads the party's (shows_coop).
++## It's a flag of its own, not Coop.client(): a late event after the link drops
++## (or a role already reset) can't write his tally, or leak into solo.
++static var guest := false
+ 
+ 
+ static func add_humanity(n: int, reason: String) -> void:
+-	if Coop.client():  # [co-op] the host counts it (host-authoritative)
++	if guest or Coop.client():  # [co-op] the host counts it (host-authoritative)
+ 		return
+ 	humanity += n
+ 	_note("humanity", n, reason)
+ 
+ 
+ static func add_blood(n: int, reason: String) -> void:
+-	if Coop.client():  # [co-op] the host counts it (host-authoritative)
++	if guest or Coop.client():  # [co-op] the host counts it (host-authoritative)
+ 		return
+ 	blood += n
+ 	_note("blood", n, reason)
+@@ -59,6 +66,8 @@ static func _note(kind: String, n: int, reason: String) -> void:
+ 
+ ## A new run starts from nothing.
+ static func reset() -> void:
++	if guest:  # [co-op] a guest's own tally stays as his save had it
++		return
+ 	humanity = 0
+ 	blood = 0
+ 	_log = []
+@@ -72,6 +81,8 @@ static func to_dict() -> Dictionary:
+ 
+ ## Back from a save ({} or an older save without it: nothing yet).
+ static func from_dict(d: Dictionary) -> void:
++	if guest:  # [co-op] a guest's own tally stays as his save had it
++		return
+ 	humanity = int(d.get("humanity", 0))
+ 	blood = int(d.get("blood", 0))
+ 	_log = whole_log(d.get("log", []))
+@@ -109,7 +120,7 @@ static func clear_coop_view() -> void:
+ ## [co-op] Whether this PC's game reads the party's tally (a guest in a
+ ## running co-op game) rather than its own.
+ static func shows_coop() -> bool:
+-	return Coop.client()
++	return guest
+ 
+ 
+ ## Humanity as this PC's game reads it (a guest in co-op: the party's).
+diff --git a/scripts/net/coop_world.gd b/scripts/net/coop_world.gd
+index 9fcb980c..39fbd49a 100644
+--- a/scripts/net/coop_world.gd
++++ b/scripts/net/coop_world.gd
+@@ -56,6 +56,9 @@ const GEAR_RECHECK := 2.0
+ ## guests that have had it (StoryTally: the host's is the party's).
+ var _tally_v := -1
+ var _tally_told := {}
++## This PC hosted this game (Net.is_host() as it began; Net's role is reset
++## before the end save when the host leaves).
++var _hosted := false
+ 
+ 
+ static func attach(m: Main) -> CoopWorld:
+@@ -99,6 +102,10 @@ func _ready() -> void:
+ 	Net.event.connect(_on_event)
+ 	Net.teammate_left.connect(_on_left)
+ 	StoryTally.clear_coop_view()  # [co-op] a new game: no party tally heard yet
++	_hosted = Net.is_host()
++	StoryTally.guest = not _hosted  # [co-op] a guest's own tally is left as his save had it
++	if StoryTally.guest:
++		Net.send("tally?")  # [co-op] the party's tally now (also if this world is ever made again mid-game)
+ 	main.player.acted.connect(_on_acted)
+ 	main.player.inventory.changed.connect(_gear_changed)
+ 	_sync()
+@@ -106,6 +113,8 @@ func _ready() -> void:
+ 
+ func _exit_tree() -> void:
+ 	StoryTally.clear_coop_view()  # [co-op] the party's tally goes with the game (a guest's own was never touched)
++	if Coop.world == self or Coop.world == null:
++		StoryTally.guest = false  # back to this PC's own tally (solo)
+ 	if is_instance_valid(main) and is_instance_valid(main.player) and main.player.inventory.changed.is_connected(_gear_changed):
+ 		main.player.inventory.changed.disconnect(_gear_changed)
+ 	for c in [[Net.teammate_state, _on_state], [Net.lobby_changed, _sync], [Net.ended, _on_ended], [Net.event, _on_event], [Net.teammate_left, _on_left]]:
+@@ -348,6 +357,11 @@ func _on_event(from: int, kind: String, d: Dictionary) -> void:
+ 			# guest's own (StoryTally.coop_view). Only the host (peer 1) sends it.
+ 			if not Net.is_host() and from == 1:
+ 				StoryTally.set_coop_view(d)
++		"tally?":
++			# [co-op] A guest's world has just begun and asks for the party's tally.
++			if Net.is_host() and from != 1:
++				_tally_told[from] = true
++				share_tally(from)
+ 
+ 
+ ## [co-op] Host: a guest left; one who comes back is told the tally afresh.
+@@ -415,7 +429,9 @@ func save_hero() -> bool:
+ 	var slot := Net.my_slot
+ 	var base: Dictionary = SaveGame.peek(slot).data if slot >= 0 else {}
+ 	var data: Dictionary
+-	if Net.is_host():
++	# The role this PC had in the game (_hosted), not Net's now: when the host
++	# leaves, Net's role is already reset by the time this end save runs.
++	if _hosted:
+ 		data = main._run_data()
+ 	else:
+ 		data = base.duplicate(true)
+@@ -444,6 +460,10 @@ func save_hero() -> bool:
+ ## title, the reason on top of it.
+ func _on_ended(message: String) -> void:
+ 	save_hero()
++	# [co-op] The game is over here even if this world stays in the tree a
++	# while (the scene reload): back to this PC's own tally.
++	StoryTally.guest = false
++	StoryTally.clear_coop_view()
+ 	Net.show_note(message)
+ 	get_tree().paused = false
+ 	main.reload_scene.call()
+diff --git a/scripts/net/net_probe.gd b/scripts/net/net_probe.gd
+index d32d0b5d..1165307a 100644
+--- a/scripts/net/net_probe.gd
++++ b/scripts/net/net_probe.gd
+@@ -507,6 +507,8 @@ func report() -> Dictionary:
+ 			r.tally = {"humanity": StoryTally.seen_humanity(), "blood": StoryTally.seen_blood(), "log": StoryTally.seen_events()}
+ 			r.own_tally = StoryTally.to_dict()
+ 			r.tally_text = StoryTally.text()
++			r.tally_guest = StoryTally.guest
++			r.world_id = w.get_instance_id()  # (a world made again mid-game would show a new id)
+ 		r.heroes = heroes
+ 	# This copy's own save file (its hero's slot), for a test that reads it from outside.
+ 	r.slot_file = ProjectSettings.globalize_path(SaveGame.file_of(Net.my_slot if Net.my_slot >= 0 else 1))
+diff --git a/tests/fourth_circle_tests.gd b/tests/fourth_circle_tests.gd
+index 28427979..253b5db3 100644
+--- a/tests/fourth_circle_tests.gd
++++ b/tests/fourth_circle_tests.gd
+@@ -1822,8 +1822,58 @@ func _test_fourth_circle_coop() -> void:
+ 	Story.state.residents = keep_res
+ 	Story.state.left = keep_left
+ 	_check(host_left == "madeleine", "while on the host's own story, the same Blood sends her away (%s)" % host_left)
++	# Bob's game marks him a guest (StoryTally.guest). A floor change with no
++	# tally change keeps his co-op world (it isn't made again) and his screen
++	# still shows the party's tally.
++	var wid := int(r._net_report("c_bob").get("world_id", 0))
++	_check(bool(r._net_report("c_bob").get("tally_guest", false)) and wid != 0, "Bob's game marks him a co-op guest (StoryTally.guest)")
++	var fl0 := main.floor_index
++	w.flow.go({"to": "floor"})
++	_check(await r._until(func(): return main.floor_index != fl0 and main._floor_ready, 30.0) \
++		and await r._net_until("c_bob", func(rep): return int(rep.get("floor", -1)) == main.floor_index, 40.0), "the party goes down a floor again (%d -> %d)" % [fl0, main.floor_index])
++	r._clear_enemies(main)
++	await _tree().create_timer(1.0).timeout
++	_check(await r._net_until("c_bob", same_tally, 10.0) and int(r._net_report("c_bob").get("world_id", 0)) == wid,
++		"after a floor change with no tally change, Bob still sees the party's tally, in the same co-op world (host %s; Bob %s)" % [StoryTally.text(), bob_tally.call()])
++	# Bob dies in the co-op game; a save his game makes after it (the pause
++	# menu's, Main._run_data) still holds his own tally, byte for byte.
++	r._probe(bob, {"c": "die"})
++	_check(await r._net_until("c_bob", func(rep): return bool(rep.get("dead", false)), 10.0), "Bob dies in the co-op game")
++	r._probe(bob, {"c": "save"})
++	_check(await r._net_until("c_bob", func(rep): return (rep.get("probes", []) as Array).count("save") >= 2, 10.0)
++		and await r._until(func(): return _tally_bytes(FileAccess.get_file_as_string(_bob_file)) == _bob_bytes0, 5.0) and _is_bobs_own(r._net_report("c_bob").get("own_tally", {})),
++		"after his death, Bob's save (Main._run_data) still holds his own tally, byte for byte (%d bytes)" % _tally_bytes(FileAccess.get_file_as_string(_bob_file)).length())
++	# The host's own story gets Blood +1 in co-op: when the game ends, its slot
++	# on disk holds the new tally (Main._run_data, CoopWorld.save_hero's host
++	# branch), and it loads back as that.
++	# The host's hero as it stands (Soul Crystals gained in this co-op game too):
++	# its end save (Main._run_data, as at every checkpoint) keeps its gear, bag,
++	# level, XP, crystals and floor exactly.
++	main.player.inventory.crystals += 7
++	var hero0 := SaveGame.capture_player(main.player)
++	var floor0 := int(main.next_floor if main.in_hub else main.floor_index)
++	StoryTally.add_blood(1, "test_host_save")
++	var host_end := StoryTally.to_dict()
++	# The end of the game must clear StoryTally.guest (and the party's view)
++	# even if its world is still in the tree: set as on a guest's PC.
++	StoryTally.guest = true
+ 	# The game ends (the host leaves): Bob's game saves and closes.
+ 	Net.leave()
++	_check(not StoryTally.guest and StoryTally.coop_view.is_empty(), "the game's end (CoopWorld._on_ended) clears StoryTally.guest and the party's view, the world %s" % ("still in the tree" if is_instance_valid(w) and w.is_inside_tree() else "gone"))
++	var hfile := ProjectSettings.globalize_path(SaveGame.file_of(Net.my_slot)) if Net.my_slot >= 0 else ""
++	var ht := _slot_tally(hfile)
++	var saved_v: Variant = JSON.parse_string(FileAccess.get_file_as_string(hfile)) if hfile != "" else null
++	var saved: Dictionary = saved_v if saved_v is Dictionary else {}
++	var diffs := []
++	for k in ["level", "xp", "unspent", "attributes", "crystals", "equipment", "slots", "potion_slots", "sins"]:
++		if JSON.stringify(JSON.parse_string(JSON.stringify(hero0.get(k))), "", true) != JSON.stringify(saved.get(k), "", true):
++			diffs.append(k)
++	_check(not saved.is_empty() and int(saved.get("floor", -1)) == floor0 and diffs.is_empty(),
++		"the game over: the host's slot keeps its hero exactly (gear, bag, level %d, XP, crystals %d with the 7 gained here, floor %d of %d; differs: %s)" % [int(hero0.level), int(hero0.crystals), int(saved.get("floor", -1)), floor0, diffs])
++	var reasons := func(t: Dictionary) -> Array: return (t.get("log", []) as Array).map(func(e): return String(e.get("reason", "")))
++	_check(hfile != "" and int(ht.get("humanity", -1)) == int(host_end.humanity) and int(ht.get("blood", -1)) == int(host_end.blood) \
++		and reasons.call(ht) == reasons.call(host_end) and reasons.call(ht).back() == "test_host_save",
++		"the game over: the host's slot on disk holds its tally with the last Blood +1, and loads back as that (H%d B%d, %d changes)" % [int(ht.get("humanity", -1)), int(ht.get("blood", -1)), (ht.get("log", []) as Array).size()])
+ 	await _bob_after("the game over", bob_pid)
+ 	await r._close(main)
+ 	r._net_cleanup()
+@@ -1839,6 +1889,20 @@ func _test_fourth_circle_coop() -> void:
+ 	_check(StoryTally.to_dict() == own0 and int(StoryTally.coop_view.blood) == 4 and not StoryTally.shows_coop() and StoryTally.seen_humanity() == 2 \
+ 		and StoryTally.text().contains("own run") and Story.lean() == 2, "the party's tally is kept apart: this PC's own is untouched and read outside co-op (%s)" % StoryTally.text())
+ 	StoryTally.clear_coop_view()
++	# While StoryTally.guest is set (a guest's co-op game), nothing writes this
++	# PC's own tally: a late add after the link drops, a reset, a load. Cleared
++	# (the game over), it reads and keeps its own again: nothing leaks into solo.
++	var solo_before := not StoryTally.guest and not StoryTally.shows_coop()
++	var own1 := StoryTally.to_dict()
++	StoryTally.guest = true
++	StoryTally.add_blood(9, "late event")
++	StoryTally.add_humanity(9, "late event")
++	StoryTally.reset()
++	StoryTally.from_dict({"humanity": 7, "blood": 7})
++	var held := StoryTally.to_dict() == own1 and StoryTally.shows_coop()
++	StoryTally.guest = false
++	_check(solo_before and held and not StoryTally.shows_coop() and StoryTally.seen_humanity() == 2,
++		"while StoryTally.guest is set nothing writes this PC's own tally (late add, reset, load), and cleared it reads its own again (%s)" % StoryTally.text())
+ 	StoryTally.reset()
+ 
+ 
