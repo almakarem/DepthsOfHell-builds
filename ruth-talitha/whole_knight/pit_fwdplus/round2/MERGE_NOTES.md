@@ -24,3 +24,12 @@ Lint `wk_pit_d3d_lint` (tests/wk_pit_tests.gd) covers:
 
 Known, not ours:
 - **D3D12 Standard floors sit above OpenGL with no fill and no keys.** The Warden stand is x1.6 to x1.8 of GL, and the hero nearly matches the floor (Weber -0.02). The WK seed-52 mid-floor is V 54 against GL 37. That's next-build's Standard base light, so the shared ambient fix should cover it. This branch adds nothing on Standard.
+
+The Pit's Moon (the Warden's all-dark Pit, Cinematic only):
+- `WkFight.env_pit(true)` dims main.tscn's violet Moon (0.55, 0.45, 0.85) to 0.05 and swaps in a warm ambient. It steps aside when ENV carries "cine_moon".
+- Open: Cinematic purple cast round the fighters in the Warden's Pit (moon 0.05: hue 344 against OpenGL's 13), left for the shared ambient/Moon fix.
+- Parked: branch wk-pit-warm-moon (d2486121) turns the Moon warm (0.8, 0.6, 0.45) at 0.08 in the all-dark Pit. It ships only with a headless test proving the shared Moon's colour and energy come back on every way out of the Pit: win, death and Rise, quit to menu, load a save, a co-op host leaving, and the scene freed mid-fight.
+- Never 0. warden_fight's moon-0 still lost the purple but crushed the hero to a flat black shape, because the Moon is the fighters' top light.
+- **Once dx12-court 37e042d6 (with its fix fd177edd) is in next-build**, replace our env_pit Moon code with ENV_PIT `{"cine_moon": 0.05, "moon_haze": 0.05}`. Until fd177edd merges, cine_moon 0 divides by zero.
+- If the purple haze still washes the Duskbinder after that, test moon_haze on its own.
+- Circles 1-2 stay violet; only the Pit changes.
