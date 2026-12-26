@@ -26,6 +26,8 @@
 | 92eef17e | wk-pit-fwdplus-nb bfee893a (the floor fill on Cinematic only, hell 0.25; Standard and GL none) | none |
 | bd1e6d4c | wk-pit-fwdplus-nb 2d559016 (WkFight.env_pit(all_dark): the Warden's Pit its own brazier falloff 0.8) | none |
 | 977ba082 | warden-nb's own commit: warden_fight.gd:182 `WkFight.env_pit()` -> `WkFight.env_pit(true)` (needs the Pit's env_pit(all_dark); not on warden-fight, which has no env_pit). If the branches are merged separately: line 182 must become `m._apply_env(WkFight.env_pit(true))` once both are in | n/a |
+| d74ee64e | warden-fx be3dd15d (boss_gems/duskbinder tests on game time, _until_game; Duskbinder head_pos from a paused follower; take-only --handoff) | none |
+| 263b5eb2 | wk-pit-fwdplus-nb 0babfb60 (env_pit(true): the all-dark Pit's falloff 1.0, picked from the Warden stand-still bracket against GL) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
