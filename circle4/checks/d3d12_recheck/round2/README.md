@@ -50,7 +50,7 @@ Columns: next-build (a8bb5238) | dx12-vcol (6ec6ed91) | route, file:line.
 - **Gilt Knight and Golden Calf body.** next-build: dull bronze. dx12-vcol: not touched.
   - Ours. Route: per-renderer body values.
   - scripts/world/mob_models.gd _tune_body (:419-425) takes a body "forward_plus" key-override on Forward+ only.
-  - data/mob_models.json gilt_knight tripo body (:1783) and gilded_calf tripo body (:2026) set albedo [1.85, 1.8, 1.05], metallic 0.35, roughness 0.45, specular 0.7. Both Tripo materials have metallicFactor 0, so a little metal gives the gold a lamp sheen.
+  - data/mob_models.json gilt_knight tripo body (:1783) and gilded_calf tripo body (:2026) set albedo [1.7, 1.66, 1.04], metallic 0.35, roughness 0.45, specular 0.6 (corrected: these are the values in 826f65f2, e78c4c36 and 8c5960db; the knight_close, calf_close and calf boards were filmed on exactly these handed-over body values). Both Tripo materials have metallicFactor 0, so a little metal gives the gold a lamp sheen.
   - To be judged on dx (gold, not a cutout) and dxstd (no blow-out).
 - **Olivier's red column (F11).** Not re-rendered yet.
   - Lead: the cursed altar's OmniLight (scripts/world/cursed_altar.gd:109-118: RED, energy 2.2, range 6.5, y 1.9) lights the cinematic volumetric fog into a red column. The altar rises about 1.6 s after the death (main.gd:1390-1414, _raise_altar :1466), which matches the about 3.8 s fade-in in round 1.
@@ -100,3 +100,4 @@ c4-dx12 at **826f65f2** (pushed). Diff from next-build c6e0c0fc, without .import
 ## Later round (gold retune, a49aff1c): notes
 1. scripts/world/cursed_altar.gd: fix the comment by `light_volumetric_fog_energy = 0.0`. It blames the altar light for F11's red column, which was the loot beams.
 2. fourth_look.gild: check that Lighting.config() is loaded before the first gild on Forward+. If it isn't, fp = 1 and the OpenGL look is cached in `_gilt` for the whole session. Consider gating on `Lighting.rd()` instead of `_fp_exposure() > 1`.
+3. The Calf/Knight body on D3D12 reads as brass or bronze, with a violet sheen on the flanks: the metal reflects the purple ambient. Warm it: specular or metallic a little lower, albedo a touch more yellow. Judge it at the game camera against GL.
