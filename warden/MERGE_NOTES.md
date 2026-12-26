@@ -30,6 +30,10 @@
 | 263b5eb2 | wk-pit-fwdplus-nb 0babfb60 (env_pit(true): the all-dark Pit's falloff 1.0, picked from the Warden stand-still bracket against GL) | none |
 | 9406d6ef | wk-pit-fwdplus-nb 26d9f589 (env_pit(true) on Cinematic: a warm ambient for the all-dark Pit; --pit-amb sweep flag) | none |
 | 07b04480 | warden-fx 2d02216a (the Duskbinder head's own finish: metallic head surface, rust tips by vertex colour, no emission; weapons.json duskbinder pair[0] "head"; item_looks pair_part "head"; take-only --still_only) | none |
+| 55d8e120 | wk-pit-fwdplus-nb 3765aee3 (env_pit(true) on Cinematic: moon 0 in the all-dark Pit, the violet Moon was the stone's purple cast; --pit-moon sweep flag) | none |
+| 0ea60c97 | warden-fight deb57df8 (tests only: warden_body rise check counts the rendered frame that ran its ticks; held wind-up check guarded when the Warden is gone; fresh review #3 on d494cd1a..4c94f6cc + 977ba082: no HIGH/MED) | none |
+| 421eebd2 | warden-fx 0ecdfd6f (data: Duskbinder head scale 1.071, 7% bigger) | none |
+| a6c4006b | wk-pit-fwdplus-nb 6871f9be (env_pit(true) on Cinematic: moon 0.05, never 0; steps aside when ENV has cine_moon) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
