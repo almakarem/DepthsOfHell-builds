@@ -183,5 +183,91 @@ The one_way ERROR that the circle-four runs showed is gone here: next-build's 3a
 - 562a24be: clean (tree c3b57af4).
 - 6c98a8e8, the current head at 05:31: clean (tree 4d799f23).
 
-_Still running: k story_coop + story_coop_pieces, r1, the full fourth_circle, coop_play/sync/bosses, codex+hub_death.
-This table is updated as each lands._
+_The later runs are on head b510cfd5 (and its test-only follow-up): see the next sections._
+
+## Pre-existing next-build bug (for the build thread): the host's co-op end save took the guest branch
+
+**Where:** next-build c6e0c0fc, scripts/net/coop_world.gd:374-404 `save_hero()`. It is called by `_on_ended` (:407) on
+`Net.ended`.
+
+**What:** `save_hero` picks the save to make with `if Net.is_host():` (c6e0c0fc coop_world.gd:382). Both ways a game ends
+reset Net's role *before* `ended` is emitted:
+- `Net.leave()` (net.gd:701-708): `_reset()` at :706, then `ended.emit("")` at :708.
+- `Net._end()` (net.gd:752-759): `_reset()` at :757, then `ended.emit(message)` at :759.
+
+`_reset` (net.gd:734) sets `role = ""`, so `is_host()` is false in every end save. **So the host's end save always took the
+guest branch:** its last slot on disk, with its hero (`SaveGame.capture_player`: gear, bag, level, XP, crystals, sins,
+potions) merged on top.
+
+**What the host lost:** everything since its last checkpoint save that `Main._run_data()` (main.gd:747-755) holds beyond the
+hero (the checkpoint saves themselves, `_save_checkpoint` -> `save_hero` while the game is live, were right). That is:
+- the floor or Hall reached (`floor`, `hub`);
+- its story progress (`story`, `story_tally`);
+- the stash;
+- `deaths`, `boss_deaths`, `time`, `rifts`, `vaults`, `deepest`, `bosses_beaten` and `rematch_wins`.
+
+A host with no save yet got the fresh-hero defaults instead (floor 0, Hall, easy). `kills` was kept (base + co-op).
+
+**Fix (c4-guest-tally-nb b510cfd5):**
+- CoopWorld keeps the role it began with: `_hosted = Net.is_host()` in `_ready` (coop_world.gd:61, :105).
+- `save_hero` branches on `_hosted` (:434). The host's end save is `Main._run_data()` again, as at every checkpoint.
+- This fixes the host's whole end save on next-build, not only the tally.
+
+**Checks (fourth_circle_coop):**
+- After Blood +1 in co-op the game ends. The host's slot on disk loads back with that tally, the last change being
+  `test_host_save`.
+- The host's slot keeps its hero exactly as `capture_player` had it just before the end: gear, bag, level, XP, attributes,
+  potions, sins and the 7 crystals gained in the game. Its floor is the one `_run_data` reports, so the old merge path
+  hasn't regressed.
+
+## Final review fixes (2026-12-26, head b510cfd5)
+
+The review's points, with file:line on c4-guest-tally-nb.
+
+1. **Host save.** The host's tally reaches its slot through `Main._run_data()` (main.gd:753, `"story_tally":
+   StoryTally.to_dict()`). The guest branch of `save_hero` (coop_world.gd:439-440) writes back the guest's own tally from his
+   slot. At the game's end this was *not* clear: see the bug above. It's fixed (`_hosted`, coop_world.gd:434) and checked
+   (host Blood +1, the game ends, the slot on disk holds and reloads it).
+2. **Coop.client() and the guest flag.**
+   - `Coop.live()` = `world != null and is_instance_valid(world) and Net.in_game()` (coop.gd:27-28), and `in_game()` =
+     `phase == "playing"` (net.gd:192). `Coop.client()` = `live() and not Net.is_host()` (coop.gd:38-39).
+   - In solo, `Coop.world` is null, so it's false. After a guest's game ends it's false too: `_reset` clears `phase` and
+     `role` before `ended` (net.gd:706/757), and `CoopWorld._exit_tree` sets `Coop.world = null`.
+   - **Hardened anyway:**
+     - `static var guest` (story_tally.gd:38) is set in `CoopWorld._ready` to `not _hosted` (coop_world.gd:106).
+     - It's cleared in `_on_ended` (:465, with `clear_coop_view`, even while the world is still in the tree for the
+       reload) and in `_exit_tree` (:117, when this world is `Coop.world` or there is none).
+     - While it's set, `add_humanity`/`add_blood` (:42, :49) are no-ops, as on `Coop.client()` before; so are `reset()` (:69)
+       and `from_dict()` (:84). `shows_coop()` (:123) returns it.
+   - **reset/from_dict callers:**
+     - `main._begin_run` (main.gd:620): a new run, reached from the title only (no game live). Guarded anyway.
+     - `main._continue_run` (main.gd:728): Continue from the title. Guarded anyway.
+     - `main._begin_coop` (main.gd:651): loads the PC's own slot before `CoopWorld.attach` (:661), so the flag isn't set yet.
+       This is the intended load.
+     - `Story.new_game_plus` (story.gd:135): after Circle 9, on a story floor, which is off in co-op.
+     - `story_console.gd` (:43, :203): dev console.
+     - main.gd:4935: the `--mood` screenshot flag.
+     - A co-op death revives or ends the game (`flow.fell`, main.gd:3448). Hall returns and floor changes go through
+       `CoopWorld.floor_changed` (main.gd:864, :1953), which doesn't touch the tally.
+     - None of these ran on a guest, and now none can.
+   - **Checks:**
+     - Unit check: with `guest` set, a late add, a reset and a load write nothing. Cleared, nothing leaks into solo.
+     - Bob dies in co-op. A save after it (`Main._run_data`, probe "save") still holds his own tally, byte for byte.
+     - The game's end clears `guest` and the party's view.
+3. **A guest's world made again mid-game.**
+   - CoopWorld is made only by `CoopWorld.attach`, which has two callers: `main._begin_coop` (main.gd:661) and
+     coop_infinite.gd:86, each once per game start. A floor change or the Hall doesn't make it again.
+   - Still, a guest now sends `"tally?"` in `_ready` (coop_world.gd:108), and the host answers that peer
+     (`share_tally(from)`, :360-364).
+   - Check: after a floor change with no tally change, Bob still shows the party's tally, in the same world (probe
+     `world_id`).
+
+**s1 story FAILs:** r1 reruns them alone on this branch; b1 runs the same groups on plain c6e0c0fc. Results are in the table
+below.
+
+**Runs on b510cfd5** (headless; co-op groups excl, never slot 3; the host-hero check is a test-only follow-up, noted per run)
+
+| run | groups | result | log |
+|---|---|---|---|
+| p2 parse | none (compile only) | 0 SCRIPT ERROR, 0 ERROR, 59 s | nb_parse_p2_20261226.txt |
+| h6 | fourth_circle_coop | **LOAD**: 4 ok, 3 FAIL, 0 SCRIPT ERROR, 0 ERROR. Bob's game and the host froze 38.6 s / 39.3 s with no frame drawn, in floor 1-3's mob load, before any co-op code ran (a Blender job was up). Bob never reached "playing", so the test stopped there. Rerun as h7 | nb_fourth_circle_coop_h6_LOAD_20261226.txt |

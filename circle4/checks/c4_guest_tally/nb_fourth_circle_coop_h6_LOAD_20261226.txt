@@ -1,0 +1,24 @@
+=== run_job h6_fourth_circle_coop try 1 Sat Dec 26 06:15:28 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=fourth_circle_coop']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+fourth_circle_coop
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 21.2 s)
+  ok   1 players join and are ready
+       (joiners in after 27.3 s)
+  ok   the host starts
+  FAIL Bob is playing
+  FAIL the party goes down to 4-2 together
+  FAIL Bob's hero stands on the host's floor (Bob = peer 0; seats ["Hostia=1", "-", "-"]; heroes here [])
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 3
