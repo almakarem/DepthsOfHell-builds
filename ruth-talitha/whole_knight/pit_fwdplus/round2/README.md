@@ -11,13 +11,9 @@ Built 2026-12-26 02:27Z.
 - -nb final sha (nbt3): 349 ok / 4 FAIL, lint 0 hits, all scripts compile
 - -nb 3765aee3, one commit before the final Moon value (nbt2): 351 ok / 2 FAIL, lint 0 hits, all scripts compile
   - why nbt2 covers the final -nb if nbt3 is missing: the only change between 3765aee3 and the final -nb is env_pit(true)'s moon value (0 to 0.05) and a guard that skips it under cine_moon, plus the warm-Moon commit and its revert, which cancel. env_pit(true) is only called from warden_fight.gd, which isn't on -nb. Headless tests never take the Cinematic path. `git diff 3765aee3 <final>` touches only scripts/world/wk_fight.gd.
-- plain next-build baseline (nbtb): 57 ok / 0 FAIL, lint ?, compile ?
+- plain next-build baseline (nbtb): running / not finished
 - nbt2 and nbt3 fail different tests (nbt2: Eclipse fling greatsword grip x2; nbt3: WK mix duck timing x2, WK Judgement collapse, Eclipse fling twilight_oath grip). Between those two runs only wk_fight.gd's unused all-dark Moon value changed, so these read as timing-flaky tests in next-build's own WK/Eclipse groups, not this branch. The nbtb baseline on plain next-build settles it.
-- result: **4 failure(s) only on -nb (below)**
-  - Eclipse's fling, twilight_oath: a two-handed grip stays off while the fling has his arms (0.74 at most)
-  - WK Judgement: the floor gives with its own collapse
-  - WK mix: held down while his line speaks (1.4 s), then back up 1.26 s after it ends
-  - WK mix: naming a special ducks his set-piece and chain sounds about 5 dB (-5.0 dB, 0.85 s after the line starts)
+- result: **pending (nbt3/nbtb not both done)**
 - (nbt, an earlier -nb run caught mid-merge: 328 ok / 19 FAIL, lint 0 hits, all scripts compile; superseded)
 
 ## What changed this round
