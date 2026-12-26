@@ -36,6 +36,10 @@
 | a6c4006b | wk-pit-fwdplus-nb 6871f9be (env_pit(true) on Cinematic: moon 0.05, never 0; steps aside when ENV has cine_moon) | none |
 | 63d92746 | wk-pit-fwdplus-nb 512fae4f (PitLook: a warm Moon (0.8,0.6,0.45) with no Twilight on Cinematic, put back after; env_pit(true) moon 0.08; --pit-moon-col flag) | none |
 | abf76d83 | wk-pit-fwdplus-nb 46cfc1ed (forward revert of the warm Moon: back to the plain Cinematic moon 0.05; warm Moon parked on wk-pit-warm-moon d2486121 until a Moon-restore test exists). **The shipping tree.** pit_look.gd / wk_fight.gd as at a6c4006b | none |
+| e573789f | warden-fx f90235ee (take-only: --handoff_only) | none |
+| b3c08e14 | wk-pit-fwdplus-nb 9fb31e45 (test-only: twilight_oath_tests reads the crescent's colour uniform as a Color) | none |
+| 0cd437e5 | warden-audio 7de96fea (tests only, by warden_fight for main: warden_sound waits on game time and never under the clock (_until_game); _clear_duck before each duck check) | none |
+| db94ecf3 | wk-pit-fwdplus-nb 4c59a226 (wk_fx.gd: the WK hellfire wave/gap marks keep their alpha on Forward+; pit_ground.gdshader: holy gleam x fp_gleam 0.25 on Forward+) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
