@@ -38,3 +38,9 @@
 - Takes: 12 of 12 movie takes rc=0, D3D12 in the logs, 0 SCRIPT ERROR. The probe takes printed no PROBE lines (no probe points were passed), so the source was traced in code instead.
 - Boards: olivier/olivier_*_ba.jpg (every move plus death), olivier/F11_column_crop_ba.png (death, 1:1).
 - **F11: NOT fixed, and not the altar.** The red column (and the yellow one beside it) are **loot beams** over Olivier's drops: scripts/items/pickup.gd:386 `_add_beam`, shaders/loot_beam.gdshader (unshaded, blend_add, x fx_gain_add). They also show on OpenGL, but faint. On D3D12 default they are saturated and opaque, the same before and after, and still visible on Standard. The cursed_altar volumetric-fog change in c4-dx12 does not touch them. The fix lies in the loot beam's strength on Forward+, in the drops/effects thread (pickup.gd / loot_beam.gdshader), not in c4-dx12.
+
+## calf (game camera, zoom 9; after side = trial 8c5960db)
+- Takes: 6 of 6 rc=0, D3D12 in the logs, 0 SCRIPT ERROR, no reaps.
+- Boards: calf/calf_*_ba.jpg (idol_charge, gilded_stomp, worship, calf_gore, death).
+- **Body: pass.** The Calf reads as shaded gold on D3D12 default and Standard, close to OpenGL, and not self-lit.
+- The after-side frame picks land at different moments from the before side (e.g. gilded_stomp after has no rings in frame), so these boards judge the body only. The stomp rings are the effects thread's.
