@@ -65,3 +65,11 @@ probe: 660 PROBE lines; RESTS_DIFFER 0 []
 probe lines identical to the probe of 6052db54 (jobs/probe_r11.log, 10:02): yes
 surfcheck: ok	evelyn_judged/wt	assets/characters/guardians/evelyn_judged/evelyn_judged_tripo.glb	mesh0	prims=3 surfaces=3 blend_shapes=0
 surfcheck: SURFCHECK evelyn_judged/wt fails=0 files=138
+
+== the finger fix (this version): run.sh's new last clips step, fingclear.py, after the splice
+   run on the byte-exact rebuild above (tmp/rebuild/rebuilt.glb, md5 5bb2916d), in place, with ec8a6c43's clips from git as SRC, as run.sh does:
+   fingclear evelyn_judged_twohand frames 4-24,63-85, clearance 4.0 mm over f-1..f+1 (4 sub steps), curl at most 0.85: 15 finger/thumb channels re-keyed
+   5bb2916d1e3ac58491283fa7dcfeff2b   the rebuild before the step
+   3268d05d90c1db3a7524b3f9007be6d7   the rebuild after the step
+   3268d05d90c1db3a7524b3f9007be6d7   this version (committed)
+   3268d05d90c1db3a7524b3f9007be6d7   this version built a second time (determinism)

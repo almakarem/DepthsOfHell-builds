@@ -6,10 +6,10 @@ Handoff item 3 (arm_fix_20261223.md) asked for two things:
 
 This README covers all five clips and replaces the set-1 README in this folder.
 
-Before = tripo-rigs ec8a6c43. After = branch arm-fix-evelyn_judged 6a7755fe
-(`assets/characters/guardians/evelyn_judged/evelyn_judged_clips.glb`, md5 5bb2916d, and her mesh
+Before = tripo-rigs ec8a6c43. After = branch arm-fix-evelyn_judged 1b464e4308f3979620090b033d59d481a1650a78
+(`assets/characters/guardians/evelyn_judged/evelyn_judged_clips.glb`, md5 3268d05d, and her mesh
 `evelyn_judged_tripo.glb`, md5 c8c22394).
-The version before this one was a168a394 (round 5).
+The versions before this one: 6a7755fe (the vambrace fix, before the finger fix below) and a168a394 (round 5).
 
 ## What changed since a168a394
 - **twohand is the only clip that changed**. Its first two grip turns (into reverse, back to normal) are re-timed on the coordinator's option A,
@@ -18,6 +18,8 @@ The version before this one was a168a394 (round 5).
   - The right-hand finger and thumb channels differ from the source on twohand f4-86 only: the two re-timed turns (the
     fist opening and closing, f3-26 and f62-87) and, between them, the reverse fist held 96% closed (at most 1.8 deg off
     the source fist). Every other clip and frame keeps the source fingers.
+  - In the two turns the hand opens only as far as the turning handle needs: a loose hand round the hilt, not a splayed
+    flat one (the finger fix, new in this version; see the next section).
   - The first grip turn also swings her right elbow up, at most 15 deg about the shoulder-hand line on f7-21, so the open
     top of her right vambrace faces away from the camera there. The hand and the sword do not move (0.0 cm).
 - **Her mesh, `evelyn_judged_tripo.glb` (AMSA: a mesh change, add-only)**: a small cover over the black part of her right
@@ -35,10 +37,72 @@ The version before this one was a168a394 (round 5).
   - Every elbow bends on its natural side.
   - The other 12 clips are track-identical to the source.
 
+## This version: twohand's grip turns hold the hilt in a loose hand (fingers only)
+The coordinator's full-size check of 6a7755fe passed the vambrace cover and the f7-21 swing. It found one fault: in both
+re-timed twohand turns the fist opened to a fully splayed, flat hand. On f8-18 the sword lay across a flat open palm with
+the fingers fanned, and on f66-80 the hand was a spread claw above the pommel with the sword hanging under it. At the game
+camera, f72-74 read as her dropping the sword.
+
+**What changed (against 6a7755fe):** only the right finger and thumb rotation channels of twohand, on f4-24 and f63-85
+(tools/character_fit/armfix_evelyn_judged/fingclear.py, run by run.sh after the splice). No arm key and no other clip or
+frame changed, and the hand, the sword, the timing and the crotch contact are exactly as before.
+- Each finger now opens only as far as it has to for the turning handle. Per frame, it takes the most curl (k, the share of
+  the source fist's flex from the straight rest hand) that keeps every vertex of that finger at least 4 mm off the sword
+  over the handle's swept path, f-1 to f+1 in quarter frames. The handle is the same solid regrip_clear.py measures.
+- The curl is capped at 85% of the source fist, a loose hand. Where the handle is away from the fingers (about f9-17 and
+  f73-77) the uncapped curl closes to the full fist on nothing. Capped, the hand reads as round the hilt, not a clenched empty fist.
+  85% was picked from numpy stills of k <= 1 / 0.85 / 0.70; the three differ little.
+- Then the curl is eroded over one frame on each side and smoothed (1-2-1), so it never goes past any frame's own limit
+  and never opens further than 6a7755fe did.
+- The thumb keeps 6a7755fe's swing-away (it still swings 60 deg clear first); only its flex rises, from 15% to 85%.
+
+| finger | 6a7755fe in the turns (k) | this version, first turn f4-24 | this version, second turn f63-85 | least clearance on a changed frame |
+|---|---|---|---|---|
+| index | 0.10 (fanned) | 0.78-0.85 | 0.78-0.85 | 4.2 mm |
+| middle | 0.10 | 0.78-0.85 | 0.78-0.85 | 4.2 mm |
+| ring | 0.10 | 0.68-0.85 | 0.68-0.85 | 4.3 mm |
+| pinky | 0.10 | 0.80-0.85 to f19, then 0.72 / 0.53 / 0.24 / 0.10 on f20-23 | 0.10 / 0.25 on f64-65, 0.54-0.85 from f66 | 4.6 mm |
+| thumb | 0.15, swung 60 deg clear | 0.85, swung 60 deg clear | 0.85, swung 60 deg clear | 66.5 mm |
+
+- **Near-full opens: 2 frames per turn, the pinky only** (f22-23 and f64-65), where the handle really crosses its path as
+  the sword settles into the new grip. On f23 and f64 even the fully open pinky meets the handle's f-1..f+1 sweep (7.9 mm
+  into it), so those two frames keep 6a7755fe's open pinky; f22 and f65 ease into them. No other finger goes below 0.68.
+- Per frame, every finger and the thumb (raw/fingclear.txt): k, 6a7755fe's k, and the least clearance over the sweep.
+
+### Gates of the finger fix (this version against 6a7755fe)
+| gate | result |
+|---|---|
+| palm / fingers / thumb in the sword, every twohand frame (regrip_clear.py; raw/twohand_palm.txt) | **palm 0 mm on every turn frame**; fingers and thumb 0 mm on f4-23 and f64-85 (the open turns); closed frames as the model's own fist: 7.0-7.2 mm (reverse grip) and 8.7 mm (normal), unchanged. The whole file is line for line the same as 6a7755fe's |
+| fingers wrap the handle (fistwrap.py; raw/finger_wrap.txt) | where the handle is within the fingers' reach in a turn (f19-24, f63-71, f81-85): wrap 60-180 deg, nearest finger 2.8-5.1 cm from the handle's axis (6a7755fe: 40-130 deg, 3.8-16.2 cm). On f6-18 and f72-80 the handle has swung out of the fist's line (40-84 deg) and no finger is within 5 cm of its centre, in both versions; the hand is a loose fist beside it, held at the thumb-index crotch |
+| only finger and thumb channels changed (trackdiff.py; raw/trackdiff_vs_6a7755fe.txt) | twohand: index, middle, ring, pinky and thumb _1/_2/_3 .r rotations (15 channels), on f4-24 and f63-85 only. Rests, channel sets and the other 16 clips identical |
+| arm gates (arm_audit, arm_b, flipscan, elbow_gate s18, world turn s22, ev.py on every twohand frame) | identical to 6a7755fe's outputs, file for file (raw/*_after.txt, raw/per_frame_twohand.txt) |
+| crotch contact (raw/twohand_turns.txt) | identical: gap 0.0 cm on f4-24 and f63-84 (1.2 cm at f85 as the fist re-seats). It reads only the hand and the slot, which do not move |
+| hand, sword, timing (raw/twohand_turns.txt, raw/grip_in_fist.txt, raw/shield_gap.txt) | identical: the sword path, its turn per frame, the hand against the forearm, the grip angle and the arm-to-shield gap |
+| rebuild (raw/rebuild_check.txt) | run.sh's new step, run on the earlier byte-exact rebuild (5bb2916d), gives this version's clips byte for byte (3268d05d); run twice, same bytes |
+| s24 (Godot) | on this version's glbs in the worktree (headless Godot 4.7.2): import-log `p_blend_shapes.size() != blend_shapes.size()` lines 0; surfcheck.gd 0 fails over 138 files (her mesh: 3 surfaces, 0 blend shapes); bsaudit 0 fails (identical to 6a7755fe's); probe: 660 lines, rests identical (RESTS_DIFFER 0), Godot against numpy 0.00 cm / 0.00 deg on all five clips (raw/surfcheck.txt, bsaudit.txt, probe_cmp.txt, probe_godot.log, probe_godot_glb.txt) |
+
+### In game (Godot 4.7.2, DX12 Forward+)
+- `takes/fingers/`: this version's twohand f0-30 and f60-90 close-ups on the right hand, and f0-30 and f60-80 at the game
+  camera. The same frames before the fix are `takes/take_twohand_f0-30_closeup`, `take_twohand_f60-90_closeup` and
+  `take_twohand_f0-132_game`.
+- `stills/fingers_3way_closeup_f12_f72_f76.jpg`, `fingers_3way_game_f12_f72_f76.jpg` and `fingers_3way_gamezoom_f12_f72_f76.jpg`
+  (the game camera, cropped round the sword hand and enlarged 2x): a168a394 | 6a7755fe | this version.
+  - f12 (the sword turning across the hand): 6a7755fe's flat palm with the fingers fanned is a loose hand curled under the
+    handle, which turns in the thumb-index crotch.
+  - f72 (the sword swinging down to the pommel): 6a7755fe's spread claw above the pommel is a loose fist beside it.
+  - f76: the hand is curled over the pommel, holding it, where 6a7755fe's hung open above it; at the game camera it reads like
+    a168a394's grip, not a drop.
+- Every frame of both turns (f3-25, f62-87) was checked full size in the close-up take: no frame opens flat or splayed, and
+  nothing pops between frames.
+- a168a394's frames are from its clips and its mesh as committed (no cover); 6a7755fe's are frames of the final takes. The
+  shading matches across the three.
+
 ## The media: what each file is
 - **In-game takes** (`takes/`): Godot 4.7.2 in game, **DX12 (Forward+, `--rendering-method forward_plus
-  --rendering-driver d3d12`)**, from the clips glb md5 6052db54 (the same animation bit for bit as the committed 5bb2916d;
-  see "Rebuild" under the gates) and the committed mesh, md5 c8c22394, with the vambrace cover.
+  --rendering-driver d3d12`)**, from 6a7755fe's clips (md5 6052db54, the same animation bit for bit as 6a7755fe's
+  5bb2916d; see "Rebuild" under the gates) and the committed mesh, md5 c8c22394, with the vambrace cover. This version
+  differs from those clips only in twohand's right finger and thumb keys on f4-24 and f63-85: those frames, as committed
+  (3268d05d), are in `takes/fingers/`.
   Recorded with Godot's movie writer at a fixed 60 fps (1280x720) from tools/character_fit/armfix_evelyn_judged/take_all.tscn,
   one exact clip frame per drawn frame. Every image carries Godot's own label: clip, frame and camera.
   - `take_<clip>_f<a>-<b>_game.{mp4,gif}` and `_frames.jpg`: the game camera (orthographic, 38 deg down, 45 deg, size 8),
@@ -49,10 +113,16 @@ The version before this one was a168a394 (round 5).
     it (r10's clips, without the f7-21 elbow swing; her mesh as committed, no cover); after = this version (the swing and
     the cover). twohand f0-24 and f40-92 close on the right elbow (size 2.4), twohand f40-92 at the game camera, and f55 at
     the game camera with her turned +90 and -90 deg.
+  - `takes/fingers/`: **this version** (the committed clips 3268d05d and mesh c8c22394), the same Godot, DX12 Forward+:
+    `take_twohand_f0-30_closeup` and `take_twohand_f60-90_closeup` (size 2.2 on the right hand), `take_twohand_f60-80_game`
+    and `take_twohand_f0-30_game` (the game camera, size 8). The same frames before the fix are the close-ups in `takes/`
+    and `take_twohand_f0-132_game`.
   - The mp4s carry every frame. The gifs drop every 2nd frame (30 fps), because browsers slow faster gifs. The
     `_frames.jpg` grids show every 2nd clip frame.
 - **Stills from the game** (`stills/`, Godot 4.7.2, DX12 Forward+, frames of the takes above):
-  `vambrace_cover_before_after.jpg`, `chest_twohand_f54-57_{game,closeup}_vs_a168a394.jpg` and
+  `fingers_3way_closeup_f12_f72_f76.jpg`, `fingers_3way_game_f12_f72_f76.jpg` and `fingers_3way_gamezoom_f12_f72_f76.jpg` (the finger fix:
+  a168a394 | 6a7755fe | this version, one row per frame; a168a394's from its clips and its mesh as committed, without the
+  cover; 6a7755fe's are frames of the takes above), `vambrace_cover_before_after.jpg`, `chest_twohand_f54-57_{game,closeup}_vs_a168a394.jpg` and
   `hit_<clip>_f<a>-<b>_{game,closeup}.jpg`.
 - **Blender stills** (`stills/`, the rest): Blender renders (EEVEE, real textures) of glbs track-identical to the committed
   one on those frames. They were made for a168a394 (round 5): verdict and bound are identical in every clip frame, and
@@ -85,6 +155,9 @@ turns this version turns the sword in the hand instead:
   turns (f3-26 and f62-87) and the reverse fist held between them.
   - The fist opens over 2 frames before each turn and closes over 2 frames after it. The thumb swings clear first, so it
     never passes through the handle.
+  - Open, each finger stays curled as far as the turning handle allows (index, middle, ring 68-85% of the source fist; the
+    pinky opens near-fully on f22-23 and f64-65 only). 6a7755fe opened them to a flat, splayed hand. See "This version:
+    twohand's grip turns hold the hilt in a loose hand".
   - Closed, the fingers sit at most 8.7 (normal grip) / 7.0 (reverse grip) mm into the handle, as the model's own fist does (8.7 mm).
   - Between the turns (f26-61) the reverse fist stays 96% closed, at most 1.8 deg off the source fist. Fully closed, a
     reverse fist puts the fingers 8.8-10.6 mm into the hilt; at 96% they stay within the 8.7 mm of the model's own fist.
@@ -302,7 +375,8 @@ The r9j and r9k attempts are in `review_r9j/` and `review_r9k/`: Blender close-u
 ## Gates, before -> after (R arm)
 Run on the committed glb (raw/*_after.txt; before = the source ec8a6c43, raw/*_before.txt). lunge, sealslam, verdict and
 bound are track-identical to a168a394, so their rows match round 5's. twohand's rows are the same as before the f7-21
-elbow swing (r10): it changes no gate maximum.
+elbow swing (r10): it changes no gate maximum. The finger fix changes no arm key: every arm gate output below is identical,
+file for file, to 6a7755fe's.
 
 | gate | lunge | bound | sealslam | twohand | verdict |
 |---|---|---|---|---|---|
@@ -364,7 +438,8 @@ f7-21 elbow swing changes no visor row (twohand's rows equal r10's). The props' 
 
 ## Review
 One independent reviewer (a fresh agent), who saw only the media in this folder (takes, stills, sheets) and the raw gate
-numbers (raw/), not these notes.
+numbers (raw/), not these notes. This review was of 6a7755fe, before the finger fix; the finger fix is shown in
+`takes/fingers/` and the 3-way stills, with its gates above.
 **Verdict: ship.** All five clips PASS at the game camera: lunge, bound, sealslam and verdict outright, and twohand with
 notes. No inverted elbow in any clip. Every wrist peak is within its limit, and no hand turn is over 45. The sword stays
 at least 34 cm from her head, and Godot matches numpy (0.00 cm).

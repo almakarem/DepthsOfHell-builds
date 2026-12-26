@@ -1,0 +1,21 @@
+# twohand: this version against 6a7755fe (before the finger fix): only the R finger and thumb rotations may differ (max quaternion delta)
+anim names equal: True
+node rests equal: True
+channel sets equal: True
+evelyn_judged_block        identical
+evelyn_judged_bound        identical
+evelyn_judged_brace        identical
+evelyn_judged_crownbash    identical
+evelyn_judged_death        identical
+evelyn_judged_hit          identical
+evelyn_judged_idle         identical
+evelyn_judged_listen       identical
+evelyn_judged_lunge        identical
+evelyn_judged_roar         identical
+evelyn_judged_run          identical
+evelyn_judged_rush         identical
+evelyn_judged_scales       identical
+evelyn_judged_sealslam     identical
+evelyn_judged_twohand      changed: index_1.r.rotation 0.316, index_2.r.rotation 0.258, index_3.r.rotation 0.297, middle_1.r.rotation 0.317, middle_2.r.rotation 0.258, middle_3.r.rotation 0.298, pinky_1.r.rotation 0.312, pinky_2.r.rotation 0.263, pinky_3.r.rotation 0.296, ring_1.r.rotation 0.314, ring_2.r.rotation 0.256, ring_3.r.rotation 0.298, thumb_1.r.rotation 0.249, thumb_2.r.rotation 0.297, thumb_3.r.rotation 0.24
+evelyn_judged_verdict      identical
+evelyn_judged_walk         identical

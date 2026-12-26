@@ -8,11 +8,17 @@ world_turn_{before,after}.txt     s22 world turn: upper arm, forearm, hand and p
 per_frame_<clip>.txt              ev.py, every frame of the R arm: flex, cap, az, wrist total / joint, hand turn, humeral twist, elbow and slot moves
 trackdiff.txt                     which node channels differ from the source, per clip (rests and the other 12 clips identical)
 trackdiff_vs_a168a394.txt         the same against a168a394 (round 5): only twohand differs
+trackdiff_vs_6a7755fe.txt         the same against 6a7755fe (before the finger fix): only twohand's 15 R finger / thumb rotations
 torso_depth.txt                   how deep the R arm goes into the body, per frame, source / a168a394 / this version
 shield_gap.txt                    the R arm's mesh against the L shield, closest per clip
 grip_in_fist.txt                  how far the handle is turned out of the fist's line, per frame; the grip-turn spans
 twohand_turns.txt                 twohand's grip turns: sword path against the source and a168a394, crotch contact, wrist per frame, hand gap
-twohand_palm.txt                  twohand, per frame: hand verts inside the sword and the deepest, by palm / fingers / thumb / wrist (regrip_clear.py)
+twohand_palm.txt                  twohand f0-132, per frame: hand verts inside the sword and the deepest, by palm / fingers / thumb / wrist
+                                  (regrip_clear.py); line for line the same as 6a7755fe's
+fingclear.txt                     the finger fix (fingclear.py) on twohand f4-24 and f63-85: per frame and finger the curl, 6a7755fe's
+                                  curl, and the least clearance from the handle's swept path (mm)
+finger_wrap.txt                   twohand f0-132: how far round the handle the fingers reach, and the nearest finger (fistwrap.py):
+                                  a168a394 / 6a7755fe / this version
 twohand_hits.txt                  every hit, hit-3..hit+2: finger and thumb closure, grip angle and its turn per frame, seat, finger depth
 twohand_blade_path.txt            twohand f84-121: the sword against option A (r9k), a168a394 and the source (tip / handle centre cm, blade deg)
 twohand_plant_attempts.txt        the arm-only tries on option A's arc for twohand's second plant, every failing frame, and r9fb (kept)

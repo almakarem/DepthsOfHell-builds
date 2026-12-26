@@ -1,0 +1,137 @@
+# fistwrap.py, twohand f0-132: how far round the handle the four fingers reach (deg, 10 deg bins round the handle line, finger
+# verts within 5 cm of the handle centre along it) and the nearest finger to the handle axis (cm; the grip's radius is about 2.1).
+# '-' = no finger within 5 cm of the handle centre: the handle has swung out of the fist's line (f6-18, f72-80, both versions).
+# Columns: a168a394 (round 5: the fist slid round the handle) / 6a7755fe (before this fix) / this version.  * = changed frame
+f  0 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f  1 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f  2 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f  3 | 190 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f  4 | 190 deg   1.7 cm | 120 deg   4.7 cm | 170 deg   3.4 cm *
+f  5 | 200 deg   1.7 cm |  80 deg   5.0 cm | 140 deg   3.4 cm *
+f  6 | 200 deg   1.5 cm |   0 deg     - cm |   0 deg     - cm
+f  7 | 200 deg   1.2 cm |   0 deg     - cm |   0 deg     - cm
+f  8 | 190 deg   0.7 cm |   0 deg     - cm |   0 deg     - cm
+f  9 | 190 deg   0.2 cm |   0 deg     - cm |   0 deg     - cm
+f 10 | 190 deg   0.4 cm |   0 deg     - cm |   0 deg     - cm
+f 11 | 200 deg   0.8 cm |   0 deg     - cm |   0 deg     - cm
+f 12 | 190 deg   1.5 cm |   0 deg     - cm |   0 deg     - cm
+f 13 | 200 deg   0.9 cm |   0 deg     - cm |   0 deg     - cm
+f 14 | 200 deg   0.3 cm |   0 deg     - cm |   0 deg     - cm
+f 15 | 270 deg   0.1 cm |   0 deg     - cm |   0 deg     - cm
+f 16 | 300 deg   0.1 cm |   0 deg     - cm |   0 deg     - cm
+f 17 | 230 deg   0.2 cm |   0 deg     - cm |   0 deg     - cm
+f 18 | 220 deg   1.0 cm |   0 deg     - cm |   0 deg     - cm
+f 19 | 190 deg   0.5 cm |  40 deg  16.2 cm |  60 deg   5.1 cm *
+f 20 | 190 deg   0.6 cm |  80 deg  13.0 cm |  90 deg   3.1 cm *
+f 21 | 190 deg   0.9 cm |  80 deg   7.8 cm | 140 deg   2.9 cm *
+f 22 | 200 deg   1.3 cm |  90 deg   4.7 cm | 160 deg   4.3 cm *
+f 23 | 200 deg   1.7 cm | 100 deg   4.3 cm | 160 deg   4.4 cm *
+f 24 | 200 deg   1.9 cm | 130 deg   4.5 cm | 170 deg   3.3 cm *
+f 25 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 26 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 27 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 28 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 29 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 30 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 31 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 32 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 33 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 34 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 35 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 36 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 37 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 38 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 39 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 40 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 41 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 42 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 43 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 44 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 45 | 200 deg   1.9 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 46 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 47 | 200 deg   1.5 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 48 | 190 deg   1.3 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 49 | 190 deg   1.1 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 50 | 190 deg   0.9 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 51 | 190 deg   0.9 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 52 | 190 deg   1.3 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 53 | 200 deg   1.6 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 54 | 200 deg   1.5 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 55 | 200 deg   0.9 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 56 | 200 deg   0.6 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 57 | 200 deg   0.6 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 58 | 200 deg   0.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 59 | 200 deg   1.2 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 60 | 200 deg   1.6 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 61 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 62 | 200 deg   1.8 cm | 180 deg   2.1 cm | 180 deg   2.1 cm
+f 63 | 200 deg   1.8 cm | 130 deg   4.5 cm | 180 deg   3.3 cm *
+f 64 | 200 deg   1.8 cm |  90 deg   4.3 cm | 180 deg   3.0 cm *
+f 65 | 200 deg   1.8 cm |  90 deg   3.8 cm | 180 deg   3.1 cm *
+f 66 | 200 deg   1.8 cm |  90 deg   3.8 cm | 170 deg   3.6 cm *
+f 67 | 200 deg   1.8 cm | 100 deg   3.8 cm | 160 deg   3.6 cm *
+f 68 | 200 deg   1.9 cm |  90 deg   4.7 cm | 160 deg   4.3 cm *
+f 69 | 200 deg   1.6 cm |  80 deg   7.8 cm | 140 deg   2.9 cm *
+f 70 | 190 deg   1.3 cm |  80 deg  13.0 cm |  90 deg   3.1 cm *
+f 71 | 190 deg   0.5 cm |  40 deg  16.2 cm |  60 deg   5.1 cm *
+f 72 | 220 deg   0.9 cm |   0 deg     - cm |   0 deg     - cm
+f 73 | 300 deg   0.2 cm |   0 deg     - cm |   0 deg     - cm
+f 74 | 200 deg   0.6 cm |   0 deg     - cm |   0 deg     - cm
+f 75 | 200 deg   0.8 cm |   0 deg     - cm |   0 deg     - cm
+f 76 | 190 deg   0.3 cm |   0 deg     - cm |   0 deg     - cm
+f 77 | 190 deg   1.0 cm |   0 deg     - cm |   0 deg     - cm
+f 78 | 190 deg   1.5 cm |   0 deg     - cm |   0 deg     - cm
+f 79 | 190 deg   1.6 cm |   0 deg     - cm |   0 deg     - cm
+f 80 | 190 deg   1.7 cm |   0 deg     - cm |   0 deg     - cm
+f 81 | 190 deg   1.7 cm |  60 deg   7.7 cm |  90 deg   4.1 cm *
+f 82 | 200 deg   1.7 cm |  80 deg   5.0 cm | 140 deg   3.4 cm *
+f 83 | 200 deg   1.7 cm |  80 deg   4.9 cm | 150 deg   3.4 cm *
+f 84 | 200 deg   1.7 cm |  80 deg   4.7 cm | 160 deg   3.4 cm *
+f 85 | 200 deg   1.7 cm | 120 deg   5.9 cm | 160 deg   2.8 cm *
+f 86 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 87 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 88 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 89 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 90 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 91 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 92 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 93 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 94 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 95 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 96 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
+f 97 | 200 deg   1.8 cm | 200 deg   1.8 cm | 200 deg   1.8 cm
+f 98 | 190 deg   1.6 cm | 190 deg   1.6 cm | 190 deg   1.6 cm
+f 99 | 180 deg   1.4 cm | 180 deg   1.4 cm | 180 deg   1.4 cm
+f100 | 200 deg   1.5 cm | 200 deg   1.5 cm | 200 deg   1.5 cm
+f101 | 240 deg   2.0 cm | 240 deg   2.0 cm | 240 deg   2.0 cm
+f102 | 340 deg   0.6 cm | 340 deg   0.6 cm | 340 deg   0.6 cm
+f103 | 290 deg   0.5 cm | 290 deg   0.5 cm | 290 deg   0.5 cm
+f104 | 250 deg   2.3 cm | 250 deg   2.3 cm | 250 deg   2.3 cm
+f105 | 230 deg   2.1 cm | 230 deg   2.1 cm | 230 deg   2.1 cm
+f106 | 210 deg   1.9 cm | 210 deg   1.9 cm | 210 deg   1.9 cm
+f107 | 200 deg   1.9 cm | 200 deg   1.9 cm | 200 deg   1.9 cm
+f108 | 200 deg   1.8 cm | 200 deg   1.8 cm | 200 deg   1.8 cm
+f109 | 200 deg   1.8 cm | 200 deg   1.8 cm | 200 deg   1.8 cm
+f110 | 190 deg   1.8 cm | 190 deg   1.8 cm | 190 deg   1.8 cm
+f111 | 200 deg   1.9 cm | 200 deg   1.9 cm | 200 deg   1.9 cm
+f112 | 210 deg   1.9 cm | 210 deg   1.9 cm | 210 deg   1.9 cm
+f113 | 220 deg   2.0 cm | 220 deg   2.0 cm | 220 deg   2.0 cm
+f114 | 230 deg   2.1 cm | 230 deg   2.1 cm | 230 deg   2.1 cm
+f115 | 230 deg   2.1 cm | 230 deg   2.1 cm | 230 deg   2.1 cm
+f116 | 240 deg   2.2 cm | 240 deg   2.2 cm | 240 deg   2.2 cm
+f117 | 240 deg   2.3 cm | 240 deg   2.3 cm | 240 deg   2.3 cm
+f118 | 240 deg   2.3 cm | 240 deg   2.3 cm | 240 deg   2.3 cm
+f119 | 240 deg   2.2 cm | 240 deg   2.2 cm | 240 deg   2.2 cm
+f120 | 230 deg   2.2 cm | 230 deg   2.2 cm | 230 deg   2.2 cm
+f121 | 230 deg   2.2 cm | 230 deg   2.2 cm | 230 deg   2.2 cm
+f122 | 240 deg   2.1 cm | 240 deg   2.1 cm | 240 deg   2.1 cm
+f123 | 240 deg   1.7 cm | 240 deg   1.7 cm | 240 deg   1.7 cm
+f124 | 240 deg   1.1 cm | 240 deg   1.1 cm | 240 deg   1.1 cm
+f125 | 230 deg   1.2 cm | 230 deg   1.2 cm | 230 deg   1.2 cm
+f126 | 200 deg   1.1 cm | 200 deg   1.1 cm | 200 deg   1.1 cm
+f127 | 210 deg   1.2 cm | 210 deg   1.2 cm | 210 deg   1.2 cm
+f128 | 190 deg   1.2 cm | 190 deg   1.2 cm | 190 deg   1.2 cm
+f129 | 180 deg   1.5 cm | 180 deg   1.5 cm | 180 deg   1.5 cm
+f130 | 180 deg   1.1 cm | 180 deg   1.1 cm | 180 deg   1.1 cm
+f131 | 180 deg   1.0 cm | 180 deg   1.0 cm | 180 deg   1.0 cm
+f132 | 200 deg   1.7 cm | 200 deg   1.7 cm | 200 deg   1.7 cm
