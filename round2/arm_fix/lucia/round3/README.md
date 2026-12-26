@@ -143,6 +143,11 @@ Kneel f19 from the game camera: takes/kneel_standup/stills/fullsize_kneel_f19_ga
 
 ## Files
 
+- **extra/** (added 12-26): whole-clip DX12 takes of lance, constellation, kneel and standup, with round 2 and round 3
+  side by side at half speed. They cover the changes outside the re-grip windows: the finger wrap, the left forearm
+  twist, and the round-3 base arm. They come with the gates for round 2 and round 3, and my full-size review. Verdict:
+  confirm. See extra/README.md.
+
 - **takes/feathers/** (source / round 2 / c23):
   - video/: half-speed close-ups of feathers in at turns 0 and -30, and feathers out at 0, -30 and +90, plus the game
     camera, 30 fps.
