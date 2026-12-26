@@ -1,13 +1,16 @@
 # Ragnar the Berserker (Circle 5 guardian G5-2): gate B of his ten clips
 
-Branch `c5-rig-ragnar`, commit `200b068b (WIP)`. Clips file `assets/characters/guardians/ragnar/ragnar_clips.glb`, md5 `3960fc0ea6ad41fb61af7f23040e64d7`
-(bake c5; c6 pending). Rig b11t (gate A, commit 1d6f677a). Axes are the c5-props v3/t6 `ragnar_axe_l` (e50f290c) and `ragnar_axe_r` (b4c03079).
+Branch `c5-rig-ragnar`, commit `e2882095`. Clips file `assets/characters/guardians/ragnar/ragnar_clips.glb`, md5 `444958e5e4c7fa5e2b81646b9864ff93`
+(bake c6), with its `ragnar_clips.glb.import` (animation/fps=60, optimizer off) committed beside it. Rig b11t (gate A, commit 1d6f677a,
+`ragnar_tripo.glb` md5 `4112729a73555a7b4a0366bed31f01cd`). Axes are the c5-props v3/t6 `ragnar_axe_l` (e50f290c) and `ragnar_axe_r` (b4c03079).
 
-**Status: WIP (2026-12-26 01:15Z).** The branch holds bake c5. Its numeric gates all ran: gateb, the prop gate on every one-shot,
-and the motion gate below. Bake c6 is queued for Blender. It only adds the keys of the pelt's cape springs (the
-`cape_follow()` fix for the bare back in the leap crouch and the death fall, which c5 dropped). Its gates run with it.
-The pictures of the c5/c6 changes wait for the render window ("no rendering" while AMSA is at the PC):
-`handoff/c5_render_queue.md` row A2. Until then the leap and death pictures here show c3.
+**Status (2026-12-26 05:26Z): bake c6 is pushed (e2882095) with its gates and pictures. One fault is open; round c7 is under way for it.**
+- c6 = c5, plus the pelt's cape springs keyed (c5 had dropped their keys), plus the left wrist chain's first keys eased in
+  (at f0 of the one-shots it jumped 30-35 deg in one frame: `before_after/chain_pop_*`).
+- **Open:** from straight behind, in the leap's smash and rise (f66-108), a strip of his lower back shows between the
+  pelt's hem and the belt (`c6/leap_back_c6_f66-108_x1.5.jpg`). The hem rides up about 23 cm (c3/c4: 42 cm). From
+  behind at 45 deg (`c135`) it is mostly hidden. Cause and the c7 fix: see Open faults.
+- In-game takes of c6 (`ingame/v6_*`) are queued for Godot.
 
 Pictures decide; the numbers only point at frames to look at. Every clip was stepped through all its frames by the
 gates below. Every extreme frame was rendered as a full-size close-up from front, back and the game camera, and every
@@ -17,14 +20,14 @@ clip was played in the running game at the game camera from the front, the three
 
 | Folder | What | Renderer |
 |---|---|---|
-| `closeups_sh/`, `closeups_hand/`, `closeups_lo/`, `closeups_elb/` | close-ups at the extreme frames of each clip: shoulders and armpits (`sh_`), both hands on the hafts (`hl_`/`hr_`), hips and knees (`lo_`), elbows (`el_`/`er_`); views front, back, side, game | Blender 5.3.1 Workbench, textured, double-sided as in game, 60 fps frames. `sh_game`/`z12`/`z8` = the game camera's angle, zoomed |
-| `grids/` | every 3rd frame of each clip at 45 deg either side of the front (`c45`, `c-45`); death also at `c90`; `roar_every_frame_*` = every frame | Blender Workbench, textured |
+| `closeups_sh/`, `closeups_hand/`, `closeups_lo/`, `closeups_elb/` | (the leap and death pages: bake c6) close-ups at the extreme frames of each clip: shoulders and armpits (`sh_`), both hands on the hafts (`hl_`/`hr_`), hips and knees (`lo_`), elbows (`el_`/`er_`); views front, back, side, game | Blender 5.3.1 Workbench, textured, double-sided as in game, 60 fps frames. `sh_game`/`z12`/`z8` = the game camera's angle, zoomed |
+| `grids/` | every 3rd frame of each clip at 45 deg either side of the front (`c45`, `c-45`); the leap and death grids are bake c6; `grid_death_c90_every4_*` = c6 every 4th frame from the side; `roar_every_frame_*` = every frame | Blender Workbench, textured |
 | `extras/` | twinwhirl wind-up f28-36 in five views; death f78-99 every frame plus the lying hold | Blender Workbench |
-| `before_after/` | the roar rise c3 vs final; the leap smash c3 (kept) vs c4 (rejected); the leap crouch and the death fall from behind, c3 (bare back) | Blender Workbench; the `*_back_c3_*` files are in-game frames (Forward+ D3D12) |
-| `back/` (after the render window) | the final leap and death from behind (`c180`) and from behind at 45 deg (`c135`): every 3rd frame; `back2_*`: the leap f56-126 and the death f50-155 every 2nd-3rd frame in `c180`, `c135` and `sh_back` | Blender Workbench, textured (no spring simulation: the keyed pose) |
+| `before_after/` | the roar rise c3 vs final; the leap smash c3 (kept) vs c4 (rejected); the leap crouch and the death fall from behind, c3 (bare back). Bake c4 vs c6, every frame at full size: `chain_pop_hit_f0-3_*` (hl_front, hl_lside, hl_game), `wrist_flips_<clip>_*` (twinwhirl f26-32, roar f114-120, throw f120-126; hl_front and hl_game), `death_leg_snap_f40-46_*` (game camera, x2) | Blender Workbench; the `*_back_c3_*` files are in-game frames (Forward+ D3D12) |
+| `c6/` | bake c6, the leap and the death: `back/` every 3rd frame from behind (`c180`) and from behind at 45 deg (`c135`); `back_close/` the leap f56-126 and the death f50-155, every 2nd-3rd frame in `c180`, `c135` and `sh_back`; `death_every_frame/` every frame at `c45`; `every_frame_game_cam/` every frame of both at the game camera's angle, zoomed (`sh_game`); `leap_back_c6_f66-108_x1.5.jpg` the open fault, enlarged | Blender Workbench, textured (no spring simulation: the keyed pose) |
 | `ingame/` | `v3_<front,q,side>_ragnar_<clip>_sheet.jpg`: every 6th frame as 1:1 crops; `_mid.jpg` one full frame; `v4r_*_ragnar_roar_*` = the final roar | Godot 4.7.2, **Forward+ on D3D12**, 1280x720 (the game's viewport), the game camera (ortho, 38 deg down), Ragnar built by `Enemy.create` exactly as in the game and turned 0 / 45 / 90 deg; scene `res://tools/probe/clip_take.tscn` |
 | `ingame/v3b_back_*`, `ingame/v3b_bq_*` | c3 clips turned 180 deg (from behind) and 135 deg; idle, walk and run are pose-equal to the final file, and hit, twinwhirl, headbutt and throw differ only in the smoothed wrist chains | same as above (Forward+ D3D12, game camera) |
-| `ingame/v5_<back,bq,front,q,side>_*` (after the render window) | the final file: the leap and the death at 0 / 45 / 90 / 135 / 180 deg, the roar from behind | same as above (Forward+ D3D12, game camera) |
+| `ingame/v6_<q,back,front,side>_*` (queued) | bake c6 in game | same as above (Forward+ D3D12, game camera) |
 
 The pale lining inside the cape that shows at the sides of some Workbench close-ups is a Workbench lighting effect.
 In game (Forward+) the cape reads dark in every frame (see `ingame/`).
@@ -68,12 +71,12 @@ distance from each axe to every part of the body and checks the floor underneath
 | throw | none (was shoulder_back 35-39 before c3) | 15.0 | 0.71 | 11.8% at f63 (game view, left) | 19.6 upperarm.l f63 (the release) | 0 cm drift |
 | death | none | 12.5 | 0.171 | 0 | 10.4 hand f95 (c3/c4: a one-frame left-leg snap at f42-43, fixed in c5) | lowest body point -6 mm = the wrist chain link |
 
-Props (`prop_gate.py` on c5 for every one-shot, the roar included, and on bake c5; c6 pending for the leap and the death; idle, walk and run
-are pose-equal to c3):
+Props (`prop_gate.py` on c5 for every one-shot, the roar included, and again on c6 for the leap and the death, with the
+same numbers; idle, walk and run are pose-equal to c3):
 - No axe passes through the head or the torso in any frame of any clip.
 - Closest calls: death axe_l to the kilt 0.3 cm (f43; 0.7 cm at f42 before the leg fix); leap axes to the kilt 1.8 cm (f78) and 2.3 cm (f92); leap
   axe_r to its own forearm 7.6 cm; twinwhirl axe_l to the head 12.1 cm (f33); left forearm to the hair 6.1 cm.
-- Floor: in the death hold, a spring chain link at the right wrist lies 8 mm into the floor (f106-147).
+- Floor: in the death hold, a spring chain link at the right wrist lies 8-9 mm into the floor (f106-147). The leap: nothing under the floor.
 
 Feet: the per-frame FK of both feet is locked at ground speed through the core of every stance (walk -0.72 m/s,
 run -2.41 m/s). The larger "slide" numbers that feet_np gives (run 9.7 cm, walk 3.7 cm on the right foot) come from
@@ -90,20 +93,20 @@ touchdown skims about 1 cm over 3-4 frames.
 - edge stretch (edges of 3 mm or more) and flipped triangles;
 - loop seams.
 
-Body joints and the spring joints are counted apart. Numbers for the final file: bake c5 (c6 changes only the cape keys of the leap and the death).
+Body joints and the spring joints are counted apart. Numbers for the final file, bake c6. c6 moves no body bone, so the body columns are c5's.
 
-| Clip | Body peak deg/s | Reversals | Dead stops | Holds | Spring reversals (c3) | Stretch max | Flipped tris (worst frame, main bones) |
+| Clip | Body peak deg/s | Reversals | Dead stops | Holds | Spring reversals c6 (c5, c3) | Stretch max | Flipped tris (worst frame, main bones) |
 |---|---|---|---|---|---|---|---|
-| idle | 17 | 0 | 0 | 0 | 0 (0) | x2.7 | 119 f21 (hips, elbow pits) |
-| walk | 264 | 0 | 0 | 0 | 0 (0) | x3.7 | 161 f28 (groin) |
-| run | 612 | 0 | 1 (foot.l f46, the plant) | 0 | 2 (2) | x4.8 | 227 f7 (groin) |
-| hit | 263 | 1 (head f13, 1 deg) | 0 | 0 | 3 (21) | x4.5 | 93 f7 (neck) |
-| roar | 393 | 0 | 0 | 0 | 10 (97) | x5.1 | 121 f107 (neck, elbow pits) |
-| twinwhirl | 1275 | 0 | 4 (left arm f40-44, the stop at the end of the swing) | 0 | 3 (131) | x5.6 | 150 f34 (chest, groin) |
-| leap | 2195 | 0 | 3 (both forearms and right shin f68: the slam lands) | 0 | 2 (93) | x7.3 | 412 f67 (chest fold in the crouch) |
-| headbutt | 826 | 2 (chest/head f23, under 0.3 deg) | 10 (left knee f31 and f107: the step lands) | 0 | 1 (87) | x4.2 | 200 f58 (neck, hips) |
-| throw | 1184 | 0 | 7 (left knee f68 and f122, right knee f55: steps land) | 0 | 0 (152) | x6.5 | 255 f66 (left shoulder, chest) |
-| death | 549 (c3/c4: 3939) | 3 (right leg f42, 1.5 deg kink) | 0 (c3/c4: 6) | 0 | 0 (48) | x5.1 | 300 f135 (neck in the lying hold) |
+| idle | 17 | 0 | 0 | 0 | 0 (0, 0) | x2.7 | 119 f21 (hips, elbow pits) |
+| walk | 264 | 0 | 0 | 0 | 0 (0, 0) | x3.7 | 161 f28 (groin) |
+| run | 612 | 0 | 1 (foot.l f46, the plant) | 0 | 2 (2, 2) | x4.8 | 227 f7 (groin) |
+| hit | 263 | 1 (head f13, 1 deg) | 0 | 0 | 1 (3, 21) | x4.5 | 93 f7 (neck) |
+| roar | 393 | 0 | 0 | 0 | 3 (10, 97) | x5.1 | 121 f107 (neck, elbow pits) |
+| twinwhirl | 1275 | 0 | 4 (left arm f40-44, the stop at the end of the swing) | 0 | 1 (3, 131) | x5.6 | 150 f34 (chest, groin) |
+| leap | 2195 | 0 | 3 (both forearms and right shin f68: the slam lands) | 0 | 2 (2, 93) | x7.3 | 412 f67 (chest fold in the crouch) |
+| headbutt | 826 | 2 (chest/head f23, under 0.3 deg) | 10 (left knee f31 and f107: the step lands) | 0 | 1 (1, 87) | x4.2 | 200 f58 (neck, hips) |
+| throw | 1184 | 0 | 7 (left knee f68 and f122, right knee f55: steps land) | 0 | 0 (0, 152) | x6.5 | 255 f66 (left shoulder, chest) |
+| death | 549 (c3/c4: 3939) | 3 (right leg f42, 1.5 deg kink) | 0 (c3/c4: 6) | 0 | 0 (0, 48) | x5.1 | 300 f135 (neck in the lying hold) |
 
 - Every key is 1/60 s apart. The tracks with 2 keys are constant tracks, and the seams of idle, walk and run are exact
   (0.0 deg, 0 mm).
@@ -112,7 +115,9 @@ Body joints and the spring joints are counted apart. Numbers for the final file:
 - **The remaining dead stops are contacts:** a foot landing at the end of a step, or the slam's fists stopping at the
   floor. The knee stops in one frame as the boot meets the floor. At the game camera these read as heavy stomps.
 - **Spring reversals:** the bracers' hanging chains flipped for single frames when a fist turned fast (up to 56 deg).
-  c5 smooths their keys, and what is left is under 10 per clip.
+  c5 smooths their keys. c6 also eases the left chain's first keys in: at f0 of a one-shot it started from the idle's
+  hang and jumped 30-35 deg in one frame. Spring peak speed, c5 to c6: hit 2114 to 388 deg/s, roar 1763 to 448, throw
+  1784 to 719, twinwhirl 1861 to 812, headbutt 1017 to 507 (the leap stays 1136: its chain swings with the slam).
 - **Flipped triangles:** all are crease folds (elbow pits, groin, the neck when the head turns, the chest fold in the
   crouch), 0.2-0.6% of the body's triangles. The close-ups at those frames show no tear. The hands (second primitive)
   show x3.5 and about 410 flips in every clip from f0: that is the fist, the thumb tip folded onto the index.
@@ -145,10 +150,16 @@ Body joints and the spring joints are counted apart. Numbers for the final file:
   `poseeq.py` (every bone's pose, every frame) against c3: idle, walk and run are pose-equal. The one-shots differ in
   the six `spring_chain_*` bones; the death also differs in its left leg (f42-57); the roar equals c4's roar. Every
   page and gate made on c3/c4 holds for the bones that did not move.
-- c6 (final), by c5ragnar3: c5's `cape_follow()` keys were dropped. `Poser.snap` keys only the deform bones and what
-  `helpers_drive.present()` names (`spring_chain_`, `spring_belt_`, not `spring_cape_`). For his bake the cape springs
-  are keyed too; every pose starts from rest, so outside `cape_follow()` they key their rest pose. `poseeq.py` c5 to
-  c6: pending (expected: only `spring_cape_*` in the leap and the death).
+- c6 (final), by c5ragnar3 and c5ragnar4:
+  - c5's `cape_follow()` keys had been dropped. `Poser.snap` keys only the deform bones and what
+    `helpers_drive.present()` names (`spring_chain_`, `spring_belt_`, not `spring_cape_`). For his bake the cape
+    springs are keyed too; every pose starts from rest, so outside `cape_follow()` they key their rest pose.
+  - The left wrist chain's first keys eased in from the clip's own first pose over 0.2 s (`smooth_chains`, chain ends).
+    First-frame steps before / after, link 1: hit 35.2 / 0.6 deg, roar 29.4 / 1.6, twinwhirl 31.0 / 2.1, headbutt
+    16.9 / 3.2, throw 29.7 / 1.5, leap 6.0 / 2.6; the death needed none.
+  - `poseeq.py` c5 to c6: the leap and the death differ in `spring_cape_*`; hit, roar, twinwhirl, headbutt, throw and
+    leap differ in `spring_chain_wl_*` at their starts; idle, walk and run are pose-equal. No body bone moved, so
+    gateb (caps, wrist, lowest points, face, turns, feet) is identical to c5, and the body pages of c5 hold.
 
 ## What I looked at myself (full size, close up)
 
@@ -165,7 +176,20 @@ Body joints and the spring joints are counted apart. Numbers for the final file:
   - the twinwhirl (front), the walk and run (three-quarter), the leap and throw (side);
   - the headbutt wind-back at 2x.
 
-What I saw:
+Bake c6 (c5ragnar4), each page opened at full size:
+- The death, every frame at c45 (f0-156): the fall is even with no snap; the c4 left-leg snap at f42-43 is gone
+  (`before_after/death_leg_snap_*`). The pelt stays over his back through the fall; the lying hold is still.
+- The leap, every frame at the game camera (`sh_game`, f0-156): the crouch, slam and rise are even, both fists closed on
+  the hafts. From behind (`c180`, `c135`, `sh_back`): the lower-back strip in Open faults.
+- The hit f0-3 at full size: the left wrist chain no longer pops (`before_after/chain_pop_*`). The wrist-chain flips:
+  twinwhirl f29 56.0 to 13.5 deg, roar f119 36.8 to 7.5, throw f123 32.9 to 8.5 (`before_after/wrist_flips_*`).
+- The chain starts of the roar, throw, twinwhirl and headbutt, f0-6 every frame (`hl_front`): the chain hangs and swings
+  in from the first frame, no pop.
+- Shoulder close-ups of the leap (arms up and out, f34-62) and the twinwhirl (f28-51): armpits and deltoids clean.
+- Hands at the game camera, every 2nd frame of the roar and the throw: both fists closed on the hafts in every frame.
+- The run's feet every frame from the side: no pop at the plants.
+
+What I saw (c3-c5):
 - Shoulders, armpits and elbows are clean in every overhead frame, and the grips are closed on the hafts.
 - The roar rise is even.
 - The death falls with weight and lies prone with the axes beside his hands; the cape stays dark in game.
@@ -232,15 +256,20 @@ Second pass, given the in-game sheets, the new roar, the leap and the extras. It
 - Death f42: a 1.5 deg kink in the right leg's turn (the stance lock lets go). Under the snap fix's threshold, and not
   visible.
 - Dead stops at foot plants and at the slam's landing (motion gate table): heavy stomps by design.
-- Pending the render window: the pictures of c5 and c6. These are the pelt fix (leap crouch and death fall, from behind,
-  in Blender and in game), the death's eased left leg (f40-57), and the smoothed wrist chains. The command is
-  `handoff/c5_render_queue.md` row A2.
+- **The leap, from straight behind, f66-108: a strip of lower back above the belt** (`c6/leap_back_c6_*`,
+  `c6/back_close/leap_*`). The pelt hangs on a chain of three cape springs from the chest (links 2-3 connected, 0.66 m
+  in all). The smash bows spine and chest about 55 deg, so the straight line from link 1 to the hem's rest point on his
+  hips grows from 0.71 to 0.88 m: the chain cannot reach, and the hem rides up about 23 cm (idle: 6 cm). Three ways
+  were measured: more hip pitch is blocked (hip_forward is already 41-44 of its 45 deg cap there); sliding link 1 down
+  leaves the hem 14 cm up; a shallower bow lifts the blades 6-14 cm off the floor for 2-4 cm less reach. Round c7
+  re-weights the pelt's lower part partly onto his torso in the rig, so it stretches with his back.
+  A thinner strip shows the same way in the twinwhirl coil (f28-36), close up from behind.
 
 ## Merge notes
 
 - `ragnar_clips.glb.import` needs `animation/fps=60` and `"optimizer/enabled": false`. With Godot's default import
-  (fps 30, optimizer on) his idle came out with the arms hanging straight and the axes hard to see. The `.import` is
-  not committed (Godot rewrites it); set both on the merge.
+  (fps 30, optimizer on) his idle came out with the arms hanging straight and the axes hard to see. It is committed
+  with both set (e2882095); keep them on the merge.
 - `data/mob_models.json`: `ragnar.tripo.ground = {"walk": 0.724, "run": 2.411}`. `Enemy._loop_move` uses it to pick the
   walk or the run and the rate that keeps the feet from sliding.
 - The axes in `assets/models/guardian_weapons/fifth/` belong to c5-props and are untracked here on purpose.
