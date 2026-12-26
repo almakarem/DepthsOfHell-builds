@@ -1,0 +1,37 @@
+03:03:23 | INFO: Data are loaded, start creating Blender stuff
+03:03:23 | INFO: Blender create Mesh node washer
+03:03:25 | INFO: glTF import finished in 2.67s
+03:03:25 | INFO: Data are loaded, start creating Blender stuff
+03:03:26 | INFO: glTF import finished in 0.35s
+03:03:26 | INFO: Data are loaded, start creating Blender stuff
+03:03:26 | INFO: Blender create Mesh node washer_beater
+03:03:26 | INFO: glTF import finished in 0.02s
+03:03:26 | INFO: Data are loaded, start creating Blender stuff
+03:03:26 | INFO: Blender create Mesh node washer_shroud
+03:03:26 | INFO: glTF import finished in 0.11s
+REGIONS head+kerchief 9712, body r 14688 l 14616
+PROP beater dense points 5905
+PROP shroud skinned, 8654 vertices (evaluated per frame)
+CLIP washer_boil 145 fr | head beater 0.346@98 shroud 0.239@62 under8 0 | body beater 0.005@26 shroud 0.001@29 | floor beater 0.064 shroud 0.190 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=97 elbow.l=85 hip_forward.l=22 hip_forward.r=12 hip_out.l=9 hip_out.r=3 knee.l=34 knee.r=31 wrist.r=32 wrist.l=12 shoulder_raise.r=80 shoulder_raise.l=80 shoulder_back.r=25 shoulder_back.l=25 forearm_roll.r=79 forearm_roll.l=76 arm_in.r=18 head_turn=3
+CLIP washer_death 157 fr | head beater 0.553@12 shroud 0.328@90 under8 0 | body beater 0.040@90 shroud 0.000@95 | floor beater 0.004 shroud 0.164 | past-cap frames 0 [] | hipf>25 3 | stowed []
+  CAPS elbow.r=53 elbow.l=46 hip_forward.l=24 hip_forward.r=26 hip_out.l=15 hip_out.r=3 knee.l=54 knee.r=55 wrist.r=22 wrist.l=9 shoulder_raise.r=107 shoulder_raise.l=51 shoulder_back.r=23 shoulder_back.l=23 forearm_roll.r=34 forearm_roll.l=48 head_turn=8
+CLIP washer_hit 61 fr | head beater 0.560@60 shroud 0.210@17 under8 0 | body beater 0.025@44 shroud 0.001@18 | floor beater 0.999 shroud 0.185 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=59 elbow.l=82 hip_forward.l=24 hip_forward.r=20 hip_out.l=16 hip_out.r=3 knee.l=48 knee.r=36 wrist.r=16 wrist.l=12 shoulder_raise.r=48 shoulder_raise.l=68 shoulder_back.r=14 shoulder_back.l=24 forearm_roll.r=74 forearm_roll.l=78 head_turn=14
+CLIP washer_idle 240 fr | head beater 0.349@52 shroud 0.137@147 under8 0 | body beater 0.010@109 shroud 0.001@169 | floor beater 1.025 shroud 0.260 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=68 elbow.l=95 hip_forward.l=21 hip_forward.r=11 hip_out.l=1 hip_out.r=1 knee.l=32 knee.r=30 wrist.r=35 wrist.l=35 shoulder_raise.r=44 shoulder_raise.l=55 shoulder_back.r=11 shoulder_back.l=17 forearm_roll.r=47 forearm_roll.l=60 head_turn=11
+CLIP washer_lash 115 fr | head beater 0.559@31 shroud 0.172@34 under8 0 | body beater 0.040@46 shroud 0.001@11 | floor beater 1.042 shroud -0.008 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=54 elbow.l=100 hip_forward.l=23 hip_forward.r=12 hip_out.l=10 hip_out.r=4 knee.l=33 knee.r=31 wrist.r=16 wrist.l=11 shoulder_raise.r=64 shoulder_raise.l=71 shoulder_back.r=26 shoulder_back.l=28 forearm_roll.r=78 forearm_roll.l=80 head_turn=11
+CLIP washer_slam 145 fr | head beater 0.125@37 shroud 0.450@29 under8 0 | body beater 0.001@63 shroud 0.000@40 | floor beater 0.530 shroud 0.028 | past-cap frames 0 [] | hipf>25 0 | stowed [['shroud', 123]]
+  CAPS elbow.r=96 elbow.l=50 hip_forward.l=21 hip_forward.r=11 hip_out.l=9 hip_out.r=3 knee.l=34 knee.r=31 wrist.r=35 wrist.l=17 shoulder_raise.r=83 shoulder_raise.l=102 shoulder_back.r=14 shoulder_back.l=16 forearm_roll.r=75 forearm_roll.l=71 arm_in.l=18
+CLIP washer_throw 127 fr | head beater 0.563@0 shroud 0.001@55 under8 5 | body beater 0.011@46 shroud 0.001@3 | floor beater 0.995 shroud -0.084 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=54 elbow.l=82 hip_forward.l=24 hip_forward.r=11 hip_back.r=10 hip_out.l=18 hip_out.r=5 knee.l=62 knee.r=38 wrist.r=16 wrist.l=32 shoulder_raise.r=59 shoulder_raise.l=68 shoulder_back.r=26 shoulder_back.l=20 forearm_roll.r=77 forearm_roll.l=53 head_turn=11
+CLIP washer_walk 72 fr | head beater 0.546@36 shroud 9.000@0 under8 0 | body beater 0.047@17 shroud 0.001@52 | floor beater 1.014 shroud 0.327 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=55 elbow.l=47 hip_forward.l=21 hip_forward.r=21 hip_back.l=13 hip_back.r=13 hip_out.l=3 hip_out.r=3 knee.l=39 knee.r=39 wrist.r=17 wrist.l=8 shoulder_raise.r=49 shoulder_raise.l=59 shoulder_back.r=18 shoulder_back.l=24 forearm_roll.r=32 forearm_roll.l=48 head_turn=3
+CLIP washer_wrap 181 fr | head beater 0.148@125 shroud 0.274@121 under8 0 | body beater 0.069@180 shroud 0.001@10 | floor beater 1.043 shroud 0.199 | past-cap frames 0 [] | hipf>25 0 | stowed []
+  CAPS elbow.r=97 elbow.l=80 hip_forward.l=21 hip_forward.r=11 hip_out.l=9 hip_out.r=3 knee.l=37 knee.r=33 wrist.r=34 wrist.l=12 shoulder_raise.r=70 shoulder_raise.l=71 shoulder_back.r=26 shoulder_back.l=23 forearm_roll.r=78 forearm_roll.l=79 head_turn=0
+DONE E:/doh_work/c5/c5washer2/b4/wagate.json
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+memcap c5washer3_wagate: peak 0.4 GB of cap 8.0 GB, rc 0

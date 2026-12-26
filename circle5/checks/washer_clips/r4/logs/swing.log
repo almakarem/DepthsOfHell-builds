@@ -1,0 +1,34 @@
+03:01:34 | INFO: Data are loaded, start creating Blender stuff
+03:01:34 | INFO: Blender create Mesh node washer
+03:01:37 | INFO: glTF import finished in 2.37s
+03:01:37 | INFO: Data are loaded, start creating Blender stuff
+03:01:37 | INFO: glTF import finished in 0.29s
+03:01:37 | INFO: Data are loaded, start creating Blender stuff
+03:01:37 | INFO: Blender create Mesh node washer_shroud
+03:01:37 | INFO: glTF import finished in 0.07s
+03:01:37 | INFO: Data are loaded, start creating Blender stuff
+03:01:37 | INFO: Blender create Mesh node washer_beater
+03:01:37 | INFO: glTF import finished in 0.01s
+SHROUD grid 11 x 5 (55 points), 174 links, 78 bends; chain 0.800 long (armature units)
+SHROUD boil   frames 145  {'body_min': 0.0, 'beater_min': 0.384, 'floor_min': 0.264, 'len_err': np.float64(0.033), 'seam_cm': 0.0, 'hang_max_deg': 36.6, 'body_min_at': 'f85 p52', 'beater_min_at': 'f41 p15'}  pushes [('body', 10564)]
+SHROUD death  frames 157  {'body_min': 0.009, 'beater_min': 0.68, 'floor_min': 0.209, 'len_err': np.float64(0.04), 'seam_cm': 0.0, 'hang_max_deg': 55.7, 'body_min_at': 'f5 p19', 'beater_min_at': 'f4 p14'}  pushes [('body', 2608)]
+SHROUD hit    frames  61  {'body_min': 0.0, 'beater_min': 0.192, 'floor_min': 0.315, 'len_err': np.float64(0.046), 'seam_cm': 0.0, 'hang_max_deg': 53.9, 'body_min_at': 'f30 p42', 'beater_min_at': 'f25 p45'}  pushes [('body', 5532)]
+SHROUD idle   frames 240  {'body_min': 0.0, 'beater_min': 0.071, 'floor_min': 0.324, 'len_err': np.float64(0.036), 'seam_cm': 38.3, 'hang_max_deg': 50.3, 'body_min_at': 'f237 p12', 'beater_min_at': 'f62 p15', 'seam_key_deg': 0.1}  pushes [('body', 10061), ('beater', 591)]
+SHROUD lash   frames 115  {'body_min': 0.0, 'beater_min': 0.489, 'floor_min': 0.07, 'len_err': np.float64(0.031), 'seam_cm': 0.0, 'hang_max_deg': 37.7, 'body_min_at': 'f48 p41', 'beater_min_at': 'f46 p21'}  pushes [('body', 6988)]
+SHROUD slam   frames 145  {'body_min': 0.0, 'beater_min': 0.438, 'floor_min': 0.09, 'len_err': np.float64(0.077), 'seam_cm': 0.0, 'hang_max_deg': 108.8, 'body_min_at': 'f142 p52', 'beater_min_at': 'f20 p35'}  pushes [('body', 12929)]
+SHROUD throw  frames 127  {'body_min': 0.0, 'beater_min': 0.617, 'floor_min': 0.009, 'len_err': np.float64(0.102), 'seam_cm': 0.0, 'hang_max_deg': 145.1, 'body_min_at': 'f57 p36', 'beater_min_at': 'f105 p19'}  pushes [('body', 6336), ('head', 104)]
+SHROUD walk   frames  72  {'body_min': 0.017, 'beater_min': 0.673, 'floor_min': 0.342, 'len_err': np.float64(0.028), 'seam_cm': 1.1, 'hang_max_deg': 13.9, 'body_min_at': 'f4 p54', 'beater_min_at': 'f37 p54', 'seam_key_deg': 0.1}  pushes [('body', 5039)]
+SHROUD wrap   frames 181  {'body_min': 0.0, 'beater_min': 0.188, 'floor_min': 0.252, 'len_err': np.float64(0.029), 'seam_cm': 0.0, 'hang_max_deg': 23.3, 'body_min_at': 'f74 p30', 'beater_min_at': 'f79 p14'}  pushes [('body', 13955)]
+INFO Draco is available, use library at D:\SteamLibrary\steamapps\common\Blender\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\SteamLibrary\steamapps\common\Blender\blender.shared\bf_intern_meshopt_bridge.dll
+03:03:19 | INFO: Starting glTF 2.0 export
+03:03:19 | INFO: Extracting primitive: washer_shroud
+03:03:19 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:03:19 | INFO: Primitives created: 1
+03:03:21 | INFO: Finished glTF 2.0 export in 1.9115886688232422 s
+
+SHROUD written E:/DoH_Projects/DoH_c5_washer/assets/characters/guardians/washer/washer_shroud.glb ['held_washer_boil', 'held_washer_death', 'held_washer_hit', 'held_washer_idle', 'held_washer_lash', 'held_washer_slam', 'held_washer_throw', 'held_washer_walk', 'held_washer_wrap']
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+memcap c5washer3_swing: peak 2.4 GB of cap 8.0 GB, rc 0

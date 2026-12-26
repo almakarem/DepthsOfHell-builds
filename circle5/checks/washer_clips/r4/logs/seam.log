@@ -1,0 +1,20 @@
+03:06:47 | INFO: Data are loaded, start creating Blender stuff
+03:06:47 | INFO: glTF import finished in 0.36s
+SEAM washer_idle frames 0-239 hips seam 0.0 cm
+SEAM   kilt_r_lo      seam 0.5  excess 0.0 | before ['0.3', '0.4', '0.5'] | after ['0.5', '0.4', '0.3']
+SEAM   chest          seam 0.1  excess 0.0 | before ['0.1', '0.1', '0.1'] | after ['0.1', '0.1', '0.1']
+SEAM   lowerleg.l     seam 0.0  excess 0.0 | before ['0.0', '0.0', '0.0'] | after ['0.0', '0.0', '0.0']
+SEAM   upperleg.r     seam 0.0  excess 0.0 | before ['0.0', '0.0', '0.0'] | after ['0.0', '0.0', '0.0']
+SEAM   upperleg.l     seam 0.0  excess 0.0 | before ['0.0', '0.0', '0.0'] | after ['0.0', '0.0', '0.0']
+SEAM   largest seam step 0.5 (kilt_r_lo)
+SEAM washer_walk frames 0-71 hips seam 0.4 cm
+SEAM   kilt_b_lo      seam 0.5  excess 0.1 | before ['0.3', '0.2', '0.3'] | after ['0.5', '0.4', '0.2']
+SEAM   kilt_b         seam 1.0  excess 0.1 | before ['0.7', '0.9', '0.9'] | after ['1.0', '0.9', '0.7']
+SEAM   kilt_f_lo      seam 0.6  excess 0.0 | before ['0.1', '0.3', '0.5'] | after ['0.6', '0.5', '0.4']
+SEAM   hips           seam 0.2  excess 0.0 | before ['0.1', '0.1', '0.1'] | after ['0.1', '0.1', '0.1']
+SEAM   wrist.r        seam 0.0  excess 0.0 | before ['0.0', '0.0', '0.0'] | after ['0.0', '0.0', '0.0']
+SEAM   largest seam step 2.7 (foot.r)
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+memcap c5washer3_seam: peak 0.2 GB of cap 8.0 GB, rc 0
