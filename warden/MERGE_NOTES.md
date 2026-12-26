@@ -40,6 +40,7 @@
 | b3c08e14 | wk-pit-fwdplus-nb 9fb31e45 (test-only: twilight_oath_tests reads the crescent's colour uniform as a Color) | none |
 | 0cd437e5 | warden-audio 7de96fea (tests only, by warden_fight for main: warden_sound waits on game time and never under the clock (_until_game); _clear_duck before each duck check) | none |
 | db94ecf3 | wk-pit-fwdplus-nb 4c59a226 (wk_fx.gd: the WK hellfire wave/gap marks keep their alpha on Forward+; pit_ground.gdshader: holy gleam x fp_gleam 0.25 on Forward+) | none |
+| 776b4caa | warden-fight da8dc8c3 (take-only --nohud in warden_fight_take.gd: the joint sets shoot with no HUD or subtitles) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
