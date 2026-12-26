@@ -20,3 +20,10 @@
 - Boards: knight_close/*_ba.jpg, calf_close/*_ba.jpg.
 - **Gilt Knight** on D3D12 default: fixed. Before, he was a dim brown in the dark room. After, he reads as gold under the brighter c4light room, with no glow and no cutout look. On Standard he is close to OpenGL.
 - **Golden Calf** on D3D12 default: much better. Before he was a dull bronze; after he has a shiny gold sheen. He is still a touch browner than OpenGL, and not self-lit. On Standard he is gold and not blown out.
+
+## wayon_v2 (gild retune 80368eba: no lift, no emission, gold metallic 0.3 / roughness 0.45)
+- Takes: after side only (3 of 3 rc=0, 0 errors), boarded against the same next-build before.
+- Boards: wayon_v2/wayon_v2_still_ba.jpg, wayon_v2_crop_gold_ba.png, wayon_v2_crop_chest_ba.png.
+- **Overcorrected.** The piles now have a dark side and two distinct mounds, but they read near black and purple, with no gold, on both D3D12 default and Standard. The metal reflects the violet ambient, and the texture is dark without its lift.
+- The chests are dark oxblood: no longer pink, but too dark on D3D12 default.
+- **Next: v3 = a49aff1c.** The gold keeps its GILD lift and its own metallic, takes roughness 0.45, and has no emission. The wood keeps half its lift. v3 is shot at the start of the knight job.
