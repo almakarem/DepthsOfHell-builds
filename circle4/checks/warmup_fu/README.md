@@ -112,7 +112,16 @@ missed under load. The same Edict pair also failed in warden_fx's wfx11 run on a
 
 ## 4. Windowed proofs and the hitch check (rendering cleared 12-26 ~05:30 local)
 
-Queued behind t2 full on D3D12 through hiddesk; the results are added here as they land.
+**Proofs:** windowed `--warmup=1 --skip-intro --floor=0` starts into 1-1 on a293a7f1, through hiddesk, Forward+ D3D12, GL_NONET=1.
+The end mark, "Floor mobs loaded", is a step in the game's crash trail (`crash/trail.log`), not a stdout line. So each run's trail
+is here beside its stdout log: `logs/fu_proofN.log` (stdout) and `logs/fu_proofN.trail.log` (trail).
+
+| run | result | Lambda capture lines | released while it drew | props | renderer | end mark (trail) | time, reaped |
+|---|---|---|---|---|---|---|---|
+| proof1 | PASS | 0 | butchers_fork 6, eclipse 6, false_halo 6, forced_ascension 6, great_seal 6 | 16 | D3D12 12_0 - Forward+ | Floor mobs loaded: { "ids": 4, "files": 11, "loaded": 3, "cl | 421 s, reaped 0 |
+| proof2 | PASS | 0 | butchers_fork 6, eclipse 6, false_halo 6, forced_ascension 6, great_seal 6 | 16 | D3D12 12_0 - Forward+ | Floor mobs loaded: { "ids": 4, "files": 11, "loaded": 3, "cl | 362 s, reaped 0 |
+
+**First-use hitch check:** queued. B = df93ae41 and F = a293a7f1, 3 runs each, alternating. Added here when done.
 
 What each one is:
 
