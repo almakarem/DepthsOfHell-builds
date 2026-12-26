@@ -71,3 +71,8 @@ Follow-ups after the merge (none of them blocking)
 - diff_burst_gl has no run-to-run control.
 - The holy side's mortar lines are gold, where GL's are dark brown. This predates the branch (see above).
 - fp_gleam: no visible effect, kept as harmless.
+- How PitLook finds the Moon (c96007ae) on a co-op guest: it walks up from PitLook to the Main it was built in.
+  - PitLook is built only by DungeonBuilder.build for a "wk" layout (dungeon_builder.gd:286-290), as a child of that builder.
+  - Main's builder is `$View/Viewport/World/Level` (main.gd:273), which builds every floor (main.gd:964).
+  - A guest plays in the same main.tscn: the co-op run starts in main.gd:697-717, and `CoopWorld.attach(self)` is at main.gd:717. So the walk-up reaches Main there too.
+  - The infinite mode's segment builders (segment_chain.gd:185) never build a "wk" layout.
