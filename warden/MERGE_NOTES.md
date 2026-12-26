@@ -34,6 +34,8 @@
 | 0ea60c97 | warden-fight deb57df8 (tests only: warden_body rise check counts the rendered frame that ran its ticks; held wind-up check guarded when the Warden is gone; fresh review #3 on d494cd1a..4c94f6cc + 977ba082: no HIGH/MED) | none |
 | 421eebd2 | warden-fx 0ecdfd6f (data: Duskbinder head scale 1.071, 7% bigger) | none |
 | a6c4006b | wk-pit-fwdplus-nb 6871f9be (env_pit(true) on Cinematic: moon 0.05, never 0; steps aside when ENV has cine_moon) | none |
+| 63d92746 | wk-pit-fwdplus-nb 512fae4f (PitLook: a warm Moon (0.8,0.6,0.45) with no Twilight on Cinematic, put back after; env_pit(true) moon 0.08; --pit-moon-col flag) | none |
+| abf76d83 | wk-pit-fwdplus-nb 46cfc1ed (forward revert of the warm Moon: back to the plain Cinematic moon 0.05; warm Moon parked on wk-pit-warm-moon d2486121 until a Moon-restore test exists). **The shipping tree.** pit_look.gd / wk_fight.gd as at a6c4006b | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
