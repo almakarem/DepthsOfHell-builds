@@ -1,6 +1,6 @@
 # Circle 5 game: the Signal Tower and the Crossing of the Styx (c5cross)
 
-Branch `c5g-cross` (game repo), head `9a68bb57 (pushed; merges circle-five 3fd79d89)`. Worker c5cross.
+Branch `c5g-cross` (game repo), head `f30a715b` (pushed; merges circle-five 3fd79d89). f30a715b adds Phlegyas follow-ups to 9a68bb57: his stand is 6 cm lower, so the pole iron of his row clip dips into the Styx; he loops only his row; his row and grumble are found by own_prefix (phlegyas_row, phlegyas_grumble); his own body without its clips holds its rest. Worker c5cross.
 
 ## What it adds
 - **Signal Tower (end of 5-3).** On 5-3, taking the floor's key no longer opens the way on.
@@ -37,7 +37,7 @@ All runs were headless Godot 4.7.2, with APPDATA in E:/doh_work/c5/appdata/c5cro
   - **the party's real way:** both go down to 5-3. The key is held, so nothing gathers at the stairs. The fires are lit, the skiff comes in, the party gathers at the jetty, CoopFlow "go" starts the Crossing on both PCs with the guest aboard, and both step off on 5-4.
 - c5flow's `fifth_circle_way` with my 5-3 step (`Crossing.skip`): **all ok**, from 5-3 by the Crossing to 5-4 with the Sullen Choir music (`tests/t_solo3.txt`). The 2 tower FAILs in that older run were the tower test before its fix; t_cross is the run after it.
 - Whole-project parse: a headless --import (import5) was clean, and the runner's "every game script compiles" check passed at 9a68bb57.
-- Full suite: queued (chain7, normal slots, one-slot gate). Its result goes in the merge-queue line.
+- The full suite's C5 groups (`--only=fifth_circle,c5_`) at f30a715b gave **144 ok and 2 FAIL** (`tests/t_c5.txt`). Both FAILs are in c5flow's co-op Drowning Soul pull: net_probe read_report hit a JSON parse error. Neither is Crossing code. The Crossing groups, solo and co-op, are all ok, and the compile check passed.
 
 ## What I looked at myself
 - **No visual takes yet.** AMSA is back at the PC, so there is no rendering (19:21Z). The takes are in c5_status.md under "Waiting for the render window", with the resume command: tower, spared, finished, and water stills at the game camera, at zoom 10/6 and close on the surface, all in Forward+ D3D12 through hiddesk.

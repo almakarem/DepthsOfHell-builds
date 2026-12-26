@@ -1,0 +1,154 @@
+Fifth Circle: the way in and out
+  ok   floors 24 to 29 are 5-1 to 5-6, the last floor (5-1, 5-2, 5-3, 5-4, 5-5, 5-6)
+  ok   their names: The Fouled Spring, The Brawling Flats, The Signal Tower, The Sullen Choir, The Sinking Isles, The Mire
+  ok   each of 5-1 to 5-5 has its line and its objective
+  ok   5-1 has the narrator's word on the way in, 5-4 its own music
+  ok   5-6 is the circle's boss floor
+  ok   its Guardians in order: washer, ragnar, phlegyas, cantor, furies
+  ok   20 layouts of 5-1 to 5-5 are whole, styx-painted, each with its own rooms and Guardian ()
+  ok   the Mire arena: a boss swamp, deep mud, four clean springs
+  ok   Infinite's segments borrow 5-1 to 5-5 (not the Mire)
+  ok   Olivier's way down leads to the Summoning Hall, its Gates to 5-1
+  ok   a save taken in the Hall goes on to 5-1
+  ok   the Gates lead down to 5-1, with its Guardian (madame_usury)
+  ok   5-1 plays the Fifth Circle's music
+  ok   the circle's rules run on 5-1
+  ok   5-3 loads
+  ok   5-3's way on is the Crossing of the Styx
+  ok   5-3's way on goes by the Crossing to 5-4
+  ok   5-4 plays the Sullen Choir's own music (music_sullen_choir)
+  ok   5-5's stairs lead down to the Mire, not the end card
+Fifth Circle: Stain, mud, clean pools, the hands, the rising water
+  ok   5 Stain: healing x0.65
+  ok   a heal lands at that share (75.0)
+  ok   it stops at 10 stacks, healing cut at most 70%
+  ok   a stack falls off every 6 s
+  ok   ...but not while wading in mud
+  ok   the rules run
+  ok   5-1 has deep mud
+  ok   in the mud the hero walks 30% slower
+  ok   and wading stains (1)
+  ok   5-1 has a clean pool
+  ok   a clean pool washes every Stain off
+  ok   a fouled pool washes nothing
+  ok   a hand's bubbles warn first (the hero still free)
+  ok   then it grabs: rooted and stained
+  ok   off 5-5 the water does not rise
+  ok   on 5-5 the water rises
+  ok   5-5 marks its high ground (21 dry spots, c5_high_ground)
+  ok   its level can be set (the Furies' isles read it)
+  ok   on 5-4 it stays
+  ok   off Circle 5: no mud, no Stain
+Fifth Circle: the Mire
+  ok   the Codex keeps a gap for Gressil's journal (5-6)
+  ok   5-6 is the Mire
+  ok   Gressil waits, still (gorger)
+  ok   the floor's boss waits for the party
+  ok   four clean springs
+  ok   a fouled spring is clean no more
+  ok   walking in: the gate falls and he starts
+  ok   he drops the key to the Sixth Circle
+  ok   a cursed altar rises where he fell
+  ok   the Warden can call him back now
+  ok   the key opens the way down
+  ok   through it: the end card
+  ok   FIFTH CIRCLE CLEARED, next the Sixth Circle
+  ok   from the card to the Summoning Hall, the Gates at 1-1 again
+  ok   the run keeps 5-6 as its deepest floor
+  ok   the pit trains on 5-1 to 5-5
+Fifth Circle: every mob and Guardian id spawns
+  ok   each has a def or a stand-in ()
+  ok   every one spawns ()
+  ok   5-1's warm-up list holds only real bodies (glutton, imp, larder_rat, drowning_soul, mired_soul, lost_soul, madame_usury)
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   the party goes down to 5-5 together; the rules run on Bob's PC too
+  ok   Bob's hero stands on the host's floor
+  ok   Stain on a guest reaches his PC ({ "fouled": 0.0, "rooted": false, "souls": 13.0, "stain": 3.0, "water": 0.0 })
+  ok   a hand under Bob grabs him on his PC ({ "fouled": 0.0, "rooted": true, "souls": 13.0, "stain": 4.0, "water": 0.0 })
+  ok   the water Bob sees is the host's ({ "fouled": 0.0, "rooted": true, "souls": 13.0, "stain": 4.0, "water": 0.5 })
+  ok   a pool fouled on the host is fouled for Bob
+  ok   a Drowning Soul shows on Bob's screen
+  FAIL Bob pulls it out: the host's soul climbs out, Humanity counts it (0 -> 0)
+  FAIL and it is gone from Bob's screen
+Fifth Circle: the Crossing
+  ok   the ride's souls and Argenti are mobs every PC knows (their own scripts)
+  ok   both wear Tripo bodies (the climbers Mired Soul, Argenti the Oathless Knight's)
+  ok   the Styx is the floors' own water shader, its pattern shifted by the way gone
+  ok   no Crossing without a game (wants)
+  ok   the hull's ends are the skiff model's own (bow -5.17, stern 4.25 m)
+  ok   5-3's way on goes by the Crossing
+  ok   5-3 has its Signal Tower: 3 signal fires, cold until the key (the exit's own bowls)
+  ok   the ride starts (spared: Phlegyas rows)
+  ok   the hero stands on the deck, free to move (the ride's own grid, the floor still ready)
+  ok   Phlegyas stands at the stern
+  ok   the skiff goes (2.10 m/s, 6.0 m)
+  ok   the black water goes by under it ((4.235098, -4.235098))
+  ok   banks, posts, reeds and the drowned line the way (70)
+  ok   a hero pushed over the side is back on the deck
+  ok   a soul rises out of the Styx beside the hull (climbing, in the water, open to a blow)
+  ok   one blow knocks it back under: dead, no body left on the water
+  ok   it sinks and is gone
+  ok   a soul left alone climbs over the rim onto the deck
+  ok   on the deck it fights (chase)
+  ok   killed on the deck, its body lies on the boards
+  ok   the way gone brings a wave of souls (4 made)
+  ok   half way over, Filippo Argenti grabs the side
+  ok   his name on the bar (Filippo Argenti)
+  ok   the skiff stops while he holds it
+  ok   he holds the side, off the deck, unmoved
+  ok   beaten down, he lets go (his bar goes)
+  ok   the souls rise round him to tear him under (5)
+  ok   and the skiff goes on
+  ok   he is gone under
+  ok   the far bank: the skiff runs aground
+  ok   the party steps off: the next floor loads
+  ok   5-3's Crossing leads to 5-4 (floor 27)
+  ok   the floor's own grid, minimap and camera are back
+  ok   finished: no boatman, his pole at the stern
+  ok   unpoled, the skiff only drifts (0.55 m/s)
+  ok   a hero holding Interact at the stern poles it (1.75 m/s, the pole in his hands)
+  ok   let go, it drifts again; his weapon back in hand
+  ok   poling is slower and brings more souls (31 vs 24)
+  ok   a ride that goes (a death, the Hall) gives the floor back (its grid, minimap, camera)
+  ok   a room for the tower test ([P: (36, 23), S: (7, 7)])
+  ok   the tower room's pieces: three signal fires, the jetty, the mooring
+  ok   before the key the fires can't be lit
+  ok   with the key, each fire waits for a torch
+  ok   the way on stays shut until the boatman is called
+  ok   c5story's spot by the tower is walkable
+  ok   two fires lit: not yet
+  ok   the last fire: the tower answers, the skiff comes down the lane
+  ok   the skiff is in at the jetty
+  ok   the jetty is the way on now (the party gathers there; Board the skiff)
+  ok   it lies in the lane alongside the jetty's planks, along the lane (3.47 m off its keel)
+Fifth Circle: the Crossing in co-op
+  ok   1 players join and are ready
+  ok   the host starts
+  ok   Bob is playing
+  ok   the host starts the ride
+  ok   the guest is aboard too (his hero on the same deck)
+  ok   the host runs the ride (4.3 m)
+  ok   the guest sees the host's climbing soul
+  ok   the guest's blow knocks the host's soul back under
+  ok   knocked under, it is gone on the guest's screen too
+  ok   Argenti grabs the side on both screens
+  ok   torn under on both
+  ok   the far bank: the host goes on
+  ok   and the guest with him (floor 27)
+  ok   the party goes down to 5-3 together
+  ok   5-3's Signal Tower stands on the host's floor (1 fires)
+  ok   the key in hand: the party's stairs wait for the fires (no gather yet)
+  ok   both at the stairs before the fires: nothing gathers
+  ok   the host lights the fires: the boatman is called
+  ok   the skiff is in: the way on opens for the party
+  ok   both at the jetty: the party gathers (At the stairs: 1/2. Everyone stands here, then Hostia picks.)
+  ok   the party's way on is the Crossing (the host)
+  ok   and the guest is aboard with him
+  ok   (on to the far bank)
+  ok   both step off on 5-4
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+FAILED: 2
+memcap c5cross_t_c5: peak 4.3 GB of cap 5.0 GB, rc 1
