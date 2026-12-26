@@ -96,3 +96,7 @@ c4-dx12 at **826f65f2** (pushed). Diff from next-build c6e0c0fc, without .import
 - The a49aff1c rerun (fourth_circle non-co-op, olivier*, mob_models): 797/1. The one fail is a vfx_olivier Judgement-weight timing flake; that group alone passes 41/0.
 
 **Merge:** the trial merge of 826f65f2 onto morning-round is clean on 562a24be (tree 7047ed97) and on 49363716 (checked by the coordinator).
+
+## Later round (gold retune, a49aff1c): notes
+1. scripts/world/cursed_altar.gd: fix the comment by `light_volumetric_fog_energy = 0.0`. It blames the altar light for F11's red column, which was the loot beams.
+2. fourth_look.gild: check that Lighting.config() is loaded before the first gild on Forward+. If it isn't, fp = 1 and the OpenGL look is cached in `_gilt` for the whole session. Consider gating on `Lighting.rd()` instead of `_fp_exposure() > 1`.
