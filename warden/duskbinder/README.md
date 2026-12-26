@@ -2,8 +2,8 @@
 
 Branch `warden-fx` of DepthsOfHell.
 
-> **This is dusk3** (2026-12-26 ~03:05Z, filmed on a take-only tree: next-build 0cde79b6 + warden-fx f90235ee, with
-> the head's own finish). **Two hand-off faults were found in it and are being fixed** (see "Found in dusk3"): the
+> **This is dusk3** (2026-12-26 ~03:05Z, filmed on a take-only tree: an older next-build with dx12-swing 0cde79b6
+> merged, but not next-build c6e0c0fc, + warden-fx f90235ee, with the head's own finish). **Two hand-off faults were found in it and are being fixed** (see "Found in dusk3"): the
 > whole weapon blinks out for one frame as it is drawn, and his other hand snaps to his belly in one frame as it is
 > put away. A short re-shoot of the hand-offs follows the fix.
 
@@ -31,6 +31,7 @@ Its light combo does about 1.13x a greatsword's damage a second, inside the othe
 - On the floor: lying flat, its chain laid out in a curve.
 
 ## Found in dusk3, being fixed
+- **The light blows' wide pale fan**: Duskbinder's own trail, see below.
 - **The draw: the whole Duskbinder is missing for one frame.** The frame after it goes into his hand (movie frame
   1492, `closeups/handoff/draw_p01.png`) has no haft, chain or head anywhere; the frames either side
   (`draw_p00`, `draw_p02`) have it where it should be. A blink, not a jump.
@@ -66,11 +67,13 @@ Cinematic the whole frame's middles are washed violet by the room's Moon (being 
 Cinematic work), which is what still hides the dark head against his dark leg.
 
 ## Known, not Duskbinder's
-- **The orange pool with flames at the rush** appears the instant he dashes (movie frame 967), centred where the
-  dash starts. dusk3 sockets no gems and none of Duskbinder's moves draws fire, so it is not the weapon's (nor the
-  Fireball gem's, as dusk2's notes guessed): it comes with the dash in this build.
-- **Pale fans on the swings on D3D12** (e.g. movie frames 785, 800): the shared swing arc and blade trail, the same
-  for every weapon. Still pale on this next-build base.
-- **Small pale cream patches on the floor where the skeleton was struck**: the shared hit marks, not the weapon's.
+- **The orange pool with flames at the rush** (movie frame 967) is the starter boots' **Fire Dash** (its gem drops a
+  2 m fire pool where he dashes), as designed: the take swaps only his weapon, so the starter boots stay on.
+  `--gems=none` strips only Duskbinder's own sockets. Not the Fireball gem, as dusk2's notes guessed.
+- **The wide pale fan on the light blows** (e.g. movie frames 785, 800) **is Duskbinder's own trail**: the stock
+  WeaponTrail spanning its whole chain (from the first link to the head), so a light blow's outer share of it was a
+  wide fan. Being fixed with the hand-offs: the trail now starts at the sixth link, a ribbon near the head.
+- **Small pale cream patches on the floor where the skeleton was struck**: the shared hit marks, not the weapon's
+  (with the effects work). 1:1 crops with their movie frame numbers in `shared_finds/`.
 - **The gold beam over it on the floor** is the shared drop beam.
 - **Small orange squares drifting in the air** are the Cinematic embers (untextured quads; passed to their owner).
