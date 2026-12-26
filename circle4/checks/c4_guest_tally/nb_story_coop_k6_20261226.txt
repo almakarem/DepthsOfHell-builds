@@ -1,0 +1,54 @@
+
+=== run_job k6_story_coop try 1 Sat Dec 26 08:00:37 2026: ['C:/Godot/Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'E:/doh_work/c4_guest_tally/nb', 'res://tests/run_tests.tscn', '--', '--only=story_coop,story_coop_pieces']
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+story: co-op quests are the host's
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_bob)
+       (joiners' games up after 11.2 s)
+  ok   1 players join and are ready
+       (joiners in after 12.1 s)
+  ok   the host starts
+  ok   Bob is playing
+  ok   on the host: the floor counts for quests, its story pieces stay solo
+  ok   kills on the host's floor count for the host's quest (3 of 3)
+  ok   the joiner's journal shows the host's quest and its count
+  ok   it's on the joiner's tracker; the keepers' marks (and talk) are the host's alone
+story: co-op, the host's story pieces for the whole party
+WARNING: Unable to set TCP no delay option.
+   at: set_tcp_no_delay_enabled (drivers/windows/net_socket_winsock.cpp:545)
+   GDScript backtrace (most recent call first):
+       [0] open (res://scripts/net/relay_client.gd:60)
+       [1] _register_relay (res://scripts/net/net.gd:552)
+       [2] host (res://scripts/net/net.gd:307)
+       [3] _open_host (res://scripts/ui/coop_lobby.gd:420)
+       [4] _net_host (res://tests/run_tests.gd:17150)
+       [5] _idle (res://tests/run_tests.gd:123)
+  (spawn gate passed for c_quill)
+       (joiners' games up after 13.1 s)
+  ok   1 players join and are ready
+       (joiners in after 13.9 s)
+  ok   the host starts
+  ok   Quill is playing
+  ok   on the host: the floor holds the party's story pieces (not the solo ones)
+  ok   its sealed door's task is one a party can share (prisoner)
+  ok   the joiner sees the same sealed door and task
+  ok   a holy shard on the host's floor shows on the joiner's too
+  ok   the joiner picks it up: it is the host's shard
+  ok   and it is gone from the joiner's floor
+    (items on the joiner's floor before the Test relic: 1)
+  ok   a quest item shows for the joiner (the Test relic itself, not another item of the floor)
+  ok   the joiner takes it: found in the host's story (acts done on the host: 2)
+  ok   an Unwept soul shows for the joiner
+  ok   the joiner frees it: the token is the host's
+  ok   all tests ran to the end
+  ok   every game script compiles (a GDScript parse error fails the run, never ALL TESTS PASSED)
+ALL TESTS PASSED
