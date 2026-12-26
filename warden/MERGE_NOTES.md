@@ -28,6 +28,8 @@
 | 977ba082 | warden-nb's own commit: warden_fight.gd:182 `WkFight.env_pit()` -> `WkFight.env_pit(true)` (needs the Pit's env_pit(all_dark); not on warden-fight, which has no env_pit). If the branches are merged separately: line 182 must become `m._apply_env(WkFight.env_pit(true))` once both are in | n/a |
 | d74ee64e | warden-fx be3dd15d (boss_gems/duskbinder tests on game time, _until_game; Duskbinder head_pos from a paused follower; take-only --handoff) | none |
 | 263b5eb2 | wk-pit-fwdplus-nb 0babfb60 (env_pit(true): the all-dark Pit's falloff 1.0, picked from the Warden stand-still bracket against GL) | none |
+| 9406d6ef | wk-pit-fwdplus-nb 26d9f589 (env_pit(true) on Cinematic: a warm ambient for the all-dark Pit; --pit-amb sweep flag) | none |
+| 07b04480 | warden-fx 2d02216a (the Duskbinder head's own finish: metallic head surface, rust tips by vertex colour, no emission; weapons.json duskbinder pair[0] "head"; item_looks pair_part "head"; take-only --still_only) | none |
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
