@@ -60,6 +60,13 @@ In progress (numbers so far, every 60 fps frame, vs shipped):
 - limb_gate: 0 failing frames on all 12 clips (shipped death: arm_l>trunk on 62 frames, worst 2.9 cm).
 - arm audit, death right wrist: 6 frames over the deviation limit, max 26.3 deg (shipped 19 frames, 31.3 deg); total 27.8 (shipped 28.3).
 - abgate, slide, prop, pops: run, rc 0; their diffs vs shipped come with gate_diff / sum_diff after the set.
+- **How ub3's sum.txt was put together:** the gate set was stopped between its holds (the co-op rule until 06:00Z) and re-run
+  from facegate (GATES_FROM=fg), which writes only the facegate / curves / rules lines. The abgate, slide, limb, prop and pops
+  lines (everything before `RC po 0`) were written in by hand with gates.sh's own post-set commands (the same greps, and
+  pgsum.py for prop) from those scripts' logs of holds 1-2 (04:32-05:32Z+3): agf_ub3.log, sl_ub3.log, lg_ub3.log,
+  prop_ub3.log, po_ub3.log, each followed by `RC <script> 0`. The logs are kept unchanged beside it in
+  gates/ub3/sum_src_holds1-2/ (with md5.txt, the run_order lines and the exact commands in NOTE.txt), so the gate_diff /
+  sum_diff verdict traces back to the real runs.
 
 ## Music
 music_circle_4 and music_olivier_1-3 (the files the release already has) are on the branch, so Circle 4 and Olivier no longer
