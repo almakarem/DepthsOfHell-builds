@@ -1,0 +1,97 @@
+diff --git a/data/mob_models.json b/data/mob_models.json
+index 8211f665..6a13da33 100644
+--- a/data/mob_models.json
++++ b/data/mob_models.json
+@@ -1780,7 +1780,7 @@
+  "gilt_knight": {
+   "notes": "Guardian: the Gilt Knight (Circle 4, 4-5). His own Tripo rig (gate A) and his own clips (gate B: idle, walk, run, charge, block, hit, roar, combo, bash, leaf, death): the gold mace in his right hand, the tower shield strapped on his left forearm (its grip in his fist, the board out past the back of his forearm, turned 40 deg off it and set 3 cm out so the vambrace clears its back, the grip 24 cm up its back so its top stays under his collarbone in his guard).",
+   "tripo": {"glb": "res://assets/characters/guardians/gilt_knight/gilt_knight_tripo.glb", "rig": "Rig_Medium", "scale": 1.0, "ground": {"walk": 0.84, "run": 2.52},
+-   "body": {"albedo": [1.5, 1.55, 1.03]},
++   "body": {"albedo": [1.5, 1.55, 1.03], "forward_plus": {"albedo": [1.7, 1.66, 1.04], "metallic": 0.35, "roughness": 0.45, "specular": 0.6}},
+    "held": [{"glb": "res://assets/models/guardian_weapons/fourth/knight_mace.glb", "bone": "handslot.r", "pos": [0.0146, -0.0007, 0.0137], "rot": [0, 0, 0], "scale": 1.0, "metallic": 0.25, "albedo": 1.45},
+             {"glb": "res://assets/models/guardian_weapons/fourth/knight_shield.glb", "bone": "handslot.l", "pos": [-0.0368, -0.24, -0.1273], "rot": [0, -40, 0], "scale": 1.0, "metallic": 0.2, "roughness": 0.6, "albedo": 1.45}]}
+  },
+@@ -2023,7 +2023,7 @@
+    "scale": 1.0,
+    "offset": [0, 0, -0.05],
+    "tint": null,
+-   "body": {"albedo": [1.5, 1.55, 1.03], "mask": "res://assets/characters/guardians/golden_calf/golden_calf_body_mask.png", "mask_albedo": [0.45, 0.4, 0.36]},
++   "body": {"albedo": [1.5, 1.55, 1.03], "mask": "res://assets/characters/guardians/golden_calf/golden_calf_body_mask.png", "mask_albedo": [0.45, 0.4, 0.36], "forward_plus": {"albedo": [1.7, 1.66, 1.04], "metallic": 0.35, "roughness": 0.45, "specular": 0.6}},
+    "clips": null,
+    "_comment": "Gate B (calf_b, 2026-12-21): his own clips on his own rig; the stand-in's own/* clips stay with the classic look only.",
+    "anims": {
+diff --git a/scripts/world/cursed_altar.gd b/scripts/world/cursed_altar.gd
+index 7f4742fa..05d9adf0 100644
+--- a/scripts/world/cursed_altar.gd
++++ b/scripts/world/cursed_altar.gd
+@@ -111,6 +111,10 @@ func _build_sigil() -> void:
+ 	_light.light_energy = 2.2
+ 	_light.omni_range = 6.5
+ 	_light.position.y = 1.9
++	# No haze from it: on Forward+ (cinematic volumetric fog) its red lit the
++	# fog round it into a red column over the altar (d3d12_recheck F11).
++	# OpenGL draws no volumetric fog, so nothing changes there.
++	_light.light_volumetric_fog_energy = 0.0
+ 	add_child(_light)
+ 	# A pentagram burned into the floor around it.
+ 	_glyph = MeshInstance3D.new()
+diff --git a/scripts/world/fourth_look.gd b/scripts/world/fourth_look.gd
+index f79b4237..9e20f11d 100644
+--- a/scripts/world/fourth_look.gd
++++ b/scripts/world/fourth_look.gd
+@@ -52,6 +52,15 @@ const GILD := {
+ 	"wood_grimy": [Color(1.5, 1.35, 1.2), 0.0, 0.85, 0.06, Color(0.8, 0.65, 0.5)],
+ }
+ static var _gilt := {}
++## How much of the GILD lift a piece keeps on Forward+ (see gild).
++const RD_LIFT := 0.35
++
++
++## The exposure Forward+ draws at (data/render.json "forward_plus"), 1 on OpenGL.
++static func _fp_exposure() -> float:
++	if not Lighting.rd():
++		return 1.0
++	return maxf(float((Lighting.config().get("forward_plus", {}) as Dictionary).get("exposure", 1.0)), 1.0)
+ 
+ 
+ ## Lifts the gold of a treasure piece `mesh_name` (GILDED) placed as `inst`.
+@@ -70,13 +79,21 @@ static func gild(inst: Node, mesh_name: String) -> int:
+ 				var g: Array = GILD[String(src.resource_name)]
+ 				var m := (src as StandardMaterial3D).duplicate() as StandardMaterial3D
+ 				var c: Color = g[0]
++				# Forward+ (DX12/Vulkan): its exposure lifts the whole room, so
++				# the lift and the emission floor tuned for OpenGL blew the
++				# piles into flat yellow blobs and the red wood into pale pink
++				# (d3d12_recheck F1/F2): a part of the lift, the floor taken
++				# back by the exposure.
++				var fp := _fp_exposure()
++				if fp > 1.0:
++					c = Color(1, 1, 1).lerp(c, RD_LIFT)
+ 				m.albedo_color = Color(m.albedo_color.r * c.r, m.albedo_color.g * c.g, m.albedo_color.b * c.b, m.albedo_color.a)
+ 				m.metallic = float(g[1])
+ 				m.roughness = float(g[2])
+ 				m.emission_enabled = true
+ 				m.emission = g[4] if g.size() > 4 else Color(1.0, 0.78, 0.4)
+ 				m.emission_texture = m.albedo_texture
+-				m.emission_energy_multiplier = float(g[3])
++				m.emission_energy_multiplier = float(g[3]) / fp if fp > 1.0 else float(g[3])
+ 				m.set_meta("gilt", true)
+ 				_gilt[src] = m
+ 			mi.set_surface_override_material(i, _gilt[src])
+diff --git a/scripts/world/mob_models.gd b/scripts/world/mob_models.gd
+index 86600633..b30baf0f 100644
+--- a/scripts/world/mob_models.gd
++++ b/scripts/world/mob_models.gd
+@@ -417,6 +417,12 @@ static func _tune_metal(node: Node3D, h: Dictionary, tint: Variant = null) -> vo
+ ## "metallic", "roughness", "specular" set those; "rim" / "rim_tint" a lit
+ ## rim (shaded, never emission: bodies never glow).
+ static func _tune_body(model: CharacterModel, b: Dictionary) -> void:
++	# "forward_plus": keys that replace these on Forward+ (DX12/Vulkan), whose
++	# darker linear light left the gold bodies tuned under OpenGL a dull
++	# bronze-brown (d3d12_recheck: the Golden Calf, the Gilt Knight).
++	var fpv: Variant = b.get("forward_plus", null)
++	if fpv is Dictionary and Lighting.rd():
++		b = b.merged(fpv, true)
+ 	var mask: Texture2D = null
+ 	if b.has("mask") and ResourceLoader.exists(String(b.mask)):
+ 		mask = load(String(b.mask))

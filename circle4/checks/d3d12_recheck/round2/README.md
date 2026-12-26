@@ -70,3 +70,29 @@ Columns: next-build (a8bb5238) | dx12-vcol (6ec6ed91) | route, file:line.
 - SCRIPT ERROR / Parse Error: 0 in every round-2 log (18 take logs plus the import).
 - The only ERROR lines are "N resources still in use at exit" when a movie run quits (gA takes, all renderers).
 - godot.reaped.log: there is one entry for d3d12_recheck, at 21:29:15. The keeper killed the first one-hold attempt (vcall_multi) during its import, because the import's log was on a native file descriptor, so the keeper saw no output (silent 622 s). That hold had produced no takes. Fixed with a heartbeat feeder (hbwatch.sh) for later holds.
+
+## Hand-over (826f65f2)
+c4-dx12 at **826f65f2** (pushed). Diff from next-build c6e0c0fc, without .import/.uid: `c4-dx12_c6e0c0fc..826f65f2.diff`.
+
+**What it changes:**
+- **Gild per renderer** (scripts/world/fourth_look.gd). On Forward+, the gold piles and red-wood chests keep only part of the OpenGL lift (RD_LIFT), and the emission floor is divided by the Forward+ exposure. OpenGL is unchanged.
+- **Knight and Calf bodies on Forward+.** The gilt_knight and gilded_calf tripo bodies get a `forward_plus` override in data/mob_models.json (albedo, metallic 0.35, roughness 0.45, specular 0.6, no emission), applied by mob_models.gd `_tune_body` when `Lighting.rd()`.
+- **Cursed altar light** (scripts/world/cursed_altar.gd): light_volumetric_fog_energy is 0, so there's no haze column from the altar light.
+
+**Boards that prove it:**
+- wayon v1: builds c7e587a (round2/boards/wayon).
+- knight_close / calf_close: builds 731e0a5. The body materials there are byte-identical to 826f65f2. The room is brighter than 826f65f2 alone would give, because the trial also carried dx12-c4light (afadedea), which is not in 826f65f2.
+
+**F11 is open, and not ours.** The columns are pickup.gd:386 loot beams (loot_beam.gdshader, blend_add, fx_gain_add): saturated on D3D12 default, faint on GL. 826f65f2's altar fog change doesn't affect them. The drops/effects thread owns them. The pass target: D3D12 beams as faint as GL. Board: round2/boards/olivier/F11_column_crop_ba.png (433f1c7).
+
+**Gold retune, for a later round:**
+- v2 (80368eba) overcorrected: near-black purple piles (d38e512).
+- v3 (a49aff1c): the chests pass (oxblood with grain), but the gold reads as copper (069f7bd).
+- a49aff1c is local only, not pushed. Next step: a small Forward+ emission floor (~0.02).
+
+**Tests:**
+- 826f65f2 full non-co-op run: ok 876 / fail 9 under load, 0 SCRIPT ERROR.
+- 8 of the 9 pass when their groups run alone (123/1). The one left is guardian_tuning "Lilith starts 9 casts (8 before)". The base check of that group on plain c6e0c0fc is pending.
+- The a49aff1c rerun (fourth_circle non-co-op, olivier*, mob_models): 797/1. The one fail is a vfx_olivier Judgement-weight timing flake; that group alone passes 41/0.
+
+**Merge:** the trial merge of 826f65f2 onto morning-round is clean on 562a24be (tree 7047ed97) and on 49363716 (checked by the coordinator).
