@@ -1,6 +1,6 @@
 # Whole Knight Pit on Forward+, round 2
 
-Built 2026-12-26 02:50Z.
+Built 2026-12-26 03:02Z.
 
 ## Branches
 - `wk-pit-fwdplus` 8fad27eb (story-systems based)
@@ -28,10 +28,10 @@ Built 2026-12-26 02:50Z.
 ## Stills (rcb = before, rca = after; time shot)
 | shot | before | after |
 |---|---|---|
-| C4 recheck, D3D12 Cinematic | 00:20Z | 22:43Z (pre-final: fill 1.0 / old waves) |
-| C4 recheck, D3D12 Standard | 00:23Z | 22:48Z (pre-final: fill 1.0 / old waves) |
+| C4 recheck, D3D12 Cinematic | 00:20Z | 02:57Z |
+| C4 recheck, D3D12 Standard | 00:23Z | 02:58Z |
 | C4 recheck, OpenGL | 00:24Z | 22:49Z |
-| Twilight Oath disc held, D3D12 Cinematic | 00:31Z | 22:51Z (pre-final: fill 1.0 / old waves) |
+| Twilight Oath disc held, D3D12 Cinematic | 00:31Z | 03:00Z |
 | Twilight Oath disc held, OpenGL | 00:37Z | 22:52Z |
 | shafts (hero 4,-3 zoom 8), D3D12 Cinematic | **MISSING** | 22:53Z (pre-final: fill 1.0 / old waves) |
 | WK waves + gap marks held, D3D12 Cinematic | **MISSING** | 22:54Z (pre-final: fill 1.0 / old waves) |
@@ -41,7 +41,7 @@ Sheets: stills/ (before|after), crops/ (1:1), oath/, fx/, shaft/, light_sweep/ (
 
 ## Numbers
 - light_sweep/numbers.txt: seed-52 floor V. Mid-floor by the hero: GL 37, Cinematic no keys 36 (purple-black), keys alone 47, keys + fill 1.0 92 (hence 0.25).
-- numbers.json: ellipse / dark floor and shaft / light floor, before vs after per renderer: {"s52_d3d_cin": {"ellipse/dark floor": [2.52, 1.13], "shaft/light floor": [0.65, 0.89]}, "s52_d3d_std": {"ellipse/dark floor": [2.12, 1.19], "shaft/light floor": [0.68, 0.9]}, "s52_gl": {"ellipse/dark floor": [0.51, 0.52], "shaft/light floor": [0.63, 0.64]}}
+- numbers.json: ellipse / dark floor and shaft / light floor, before vs after per renderer: {"s52_d3d_cin": {"ellipse/dark floor": [2.52, 0.88], "shaft/light floor": [0.65, 0.81]}, "s52_d3d_std": {"ellipse/dark floor": [2.12, 0.93], "shaft/light floor": [0.68, 0.74]}, "s52_gl": {"ellipse/dark floor": [0.51, 0.52], "shaft/light floor": [0.63, 0.64]}}
 - OpenGL before vs after: {"gl_compare_s52": {"max": 246, "pct_gt8": 5.656, "mean": 3.285}, "gl_compare_burst": {"max": 231, "pct_gt8": 20.386, "mean": 4.262}}. The differing pixels sit in the brazier's flicker pool, the line's pulse band and the embers (time-varying, see gl_compare/diff_*.png); the stone, disc and fighters match. Proof against run-to-run noise below.
 
 ## The Warden's Pit (warden_fight's stand still, D3D12 Cinematic vs OpenGL)

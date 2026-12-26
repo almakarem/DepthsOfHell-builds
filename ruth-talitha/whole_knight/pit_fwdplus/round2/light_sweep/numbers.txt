@@ -1,6 +1,10 @@
-OpenGL (target)                                              dark-half stone V(med)  47.0 rgb [69.3  2.9  8.3] | light-half V(med) 187.0 rgb [181.1 114.   41. ]
-D3D12 Cinematic BEFORE (-nb f637be39, no fill)               dark-half stone V(med)  45.0 rgb [44.4  6.8 19.3] | light-half V(med) 100.0 rgb [101.2  65.5  35.9]
-D3D12 Cinematic AFTER (-nb: haze 0.3, falloff 0.4, fill 1.0) dark-half stone V(med)  87.0 rgb [88.4 18.2 14.2] | light-half V(med) 158.0 rgb [156.7 111.4  45. ]
-D3D12 Standard BEFORE                                        dark-half stone V(med)  61.0 rgb [69.2 21.4 24.6] | light-half V(med) 142.0 rgb [141.9  98.6  53.7]
-D3D12 Standard AFTER (fill 1.0)                              dark-half stone V(med)  90.0 rgb [94.9 28.2 26.3] | light-half V(med) 145.0 rgb [143.7  99.2  54. ]
-OpenGL AFTER (-nb; GL unchanged)                             dark-half stone V(med)  47.0 rgb [69.1  2.7  8.2] | light-half V(med) 188.0 rgb [180.8 113.4  40.4]
+seed 52, wk_pit --still. V = median of max(R,G,B). Boxes: dark half stone away from the hero, the mid-floor beside the hero (dark side of the seam; BEFORE includes the cream ellipse), light half stone.
+
+OpenGL (target)                                                    dark V  47.0 rgb [68.6  3.   8.3] | by the hero V  37.0 rgb [36.2  8.6 12.3] | light V 189.0 rgb [182.2 114.8  41. ]
+D3D12 Cinematic BEFORE (plain next-build c6e0c0fc)                 dark V  46.0 rgb [44.4  6.9 19.3] | by the hero V  81.0 rgb [81.7 53.2 44.1] | light V 110.0 rgb [112.5  78.2  44.4]
+D3D12 Cinematic AFTER, final (haze 0.3, falloff 0.4, fill 0.25)    dark V  73.0 rgb [72.6 13.8 13.4] | by the hero V  61.0 rgb [65.7 16.5 22. ] | light V 155.0 rgb [154.3 109.6  44.5]
+D3D12 Standard BEFORE                                              dark V  63.0 rgb [70.3 21.9 24.7] | by the hero V 116.0 rgb [110.9  82.3  61.6] | light V 157.0 rgb [160.9 121.9  73.2]
+D3D12 Standard AFTER, final (no fill, no keys)                     dark V  61.0 rgb [69.  21.2 24.5] | by the hero V  54.0 rgb [62.1 25.4 34.7] | light V 142.0 rgb [141.6  98.4  53.6]
+Cinematic keys alone, no fill (sweep)                              dark V  71.0 rgb [66.8 12.7 13.1] | by the hero V  47.0 rgb [52.8 12.7 21.2] | light V 155.0 rgb [153.5 109.3  44.3]
+
+Sweep (rca before the final values, fill-free unless named): mid-floor by the hero V: GL 37; Cinematic no keys 36 (purple-black); keys alone 47; keys + fill 1.0 92 (too bright, dropped); final keys + fill 0.25 above.
