@@ -3,7 +3,7 @@
 Circle 5's story moments as they play in the game: the Merchant's back room after Gressil, Talitha's drawing,
 A Fallen Feather on 5-4, the holy shards' hiding places, the four sealed rooms and the Unwept.
 Game work: branch `c5g-story` (from next-build c6e0c0fc, with circle-five 3fd79d89 merged in).
-Commit: see the READY line in handoff/c5_merge_queue.md.
+Commit: c5g-story 0b283bd6 (pushed).
 
 ## Renderer (every shot)
 
@@ -67,7 +67,10 @@ window (handoff/c5_status.md, "Waiting for the render window", c5story).
 ## Tests
 
 Headless, the c5 APPDATA sandbox: groups `fifth_circle_story`, `fifth_circle_story_floors`, `fifth_story_coop`
-(`tests/fifth_story_tests.gd`). Result: see the READY line.
+(`tests/fifth_story_tests.gd`). Run r5 on c5g-story 0b283bd6: headless import parse-clean, 76 checks ok, 0 FAIL,
+ALL TESTS PASSED (peak 2.2 GB of 5). Among them: the back room after a later descent's Gressil fall, the co-op wing
+sent through CoopStory (one wing per PC, solid, no prompt), and a teammate's copy of a drowned-bell shard.
+Two independent Opus reviews; every high and medium finding is fixed.
 
 ## Open
 
