@@ -168,7 +168,10 @@ rig_a.py as it is (untouched) are IDENTICAL to their old builds and to c3's a239
 c4's on 3347 of 47405 vertices, all at z 0.19-0.90 (the robe); its rest positions and joints are c4's.
 c5 = branch `c5-rig-gressil` f16b5c02 (rig_c5_gressil.py only), built 2026-12-26 05:27Z in one Blender hold
 (05:27-05:35Z: build, proof, gate sheets for the legs / robe springs / upper arms, hip, skirt and knee pages; peak
-1.2 GB under memcap 8). Body glb `r2/b/c5/gressil_tripo.glb` sha1 1f74d5301b9b (not tracked).
+1.2 GB under memcap 8). Body glb `r2/b/c5/gressil_tripo.glb` 12610240 bytes, md5 3e28e3b08a588a06e4d4f6ab039c9512
+(sha1 1f74d5301b9b; not tracked). Pushed to `c5-rig-gressil` 06:2xZ after the parse check of the whole worktree
+(headless import, c5 APPDATA, Godot under memcap 5): rc 0, 0 parse / compile errors (06:18:39Z); Godot's .import
+rewrites restored from HEAD.
 
 ## What changed since round 1
 1. The shoulders (the round-1 fault): the sleeve is parted from the vest along the vest's armhole, the mesh ripped
