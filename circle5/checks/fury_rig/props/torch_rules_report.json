@@ -1,0 +1,1021 @@
+{
+ "gid": "fury",
+ "glb": "E:/DoH_Projects/DoH_c5_fury/assets/characters/guardians/fury/fury_tripo.glb",
+ "bones": {
+  "page.p_elbow.l": [
+   {
+    "pose": "elbow 60 (measured, arm hanging)",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_out.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 60,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.l": 60
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "elbow 90 (measured, arm hanging)",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_out.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 90,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.l": 90,
+     "forearm_rise.l": 16
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "elbow 130 (measured, arm hanging)",
+    "max_stretch": 4.45,
+    "edges_bad": 53,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 12,
+     "shoulder_out.l": 12,
+     "shoulder_back.l": 3,
+     "elbow.l": 130,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.l": 130,
+     "forearm_rise.l": 54
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "elbow 120 (measured), upper arm fwd 20",
+    "max_stretch": 6.25,
+    "edges_bad": 76,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 21,
+     "elbow.l": 120,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 68
+    },
+    "past_cap": [
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.828,
+     "axe-body": 0.001
+    }
+   },
+   {
+    "pose": "elbow 130 (measured), upper arm fwd 20",
+    "max_stretch": 7.4,
+    "edges_bad": 82,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 21,
+     "elbow.l": 130,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "forearm_roll.r": 120,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 77
+    },
+    "past_cap": [
+     "forearm_roll.r 120>60"
+    ],
+    "skull_clear": {
+     "axe": 0.806,
+     "axe-body": 0.016
+    }
+   },
+   {
+    "pose": "elbow 130 (measured), upper arm out 20",
+    "max_stretch": 4.45,
+    "edges_bad": 53,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 21,
+     "shoulder_out.l": 21,
+     "elbow.l": 130,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 58
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "elbow 130 (measured), hanging, forearm swung out 35",
+    "max_stretch": 4.45,
+    "edges_bad": 56,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 8,
+     "shoulder_out.l": 8,
+     "elbow.l": 130,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.l": 130,
+     "forearm_rise.l": 66
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   }
+  ],
+  "page.p_elbow.r": [
+   {
+    "pose": "elbow 60 (measured, arm hanging)",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 60,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 60
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.205,
+     "axe-body": 0.122
+    }
+   },
+   {
+    "pose": "elbow 90 (measured, arm hanging) (roll -90: the axe's clip rule)",
+    "max_stretch": 6.22,
+    "edges_bad": 66,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 90,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 90,
+     "forearm_rise.r": 16
+    },
+    "past_cap": [
+     "elbow.r 90>65",
+     "forearm_rise.r 16>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.448,
+     "axe-body": 0.017
+    }
+   },
+   {
+    "pose": "elbow 65 (measured, arm hanging)",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 65,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 65
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.15,
+     "axe-body": 0.13
+    }
+   },
+   {
+    "pose": "elbow 120 (measured), upper arm fwd 20 (roll -90: the axe's clip rule)",
+    "max_stretch": 6.21,
+    "edges_bad": 70,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "elbow.r": 120,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 68
+    },
+    "past_cap": [
+     "elbow.r 120>65",
+     "forearm_rise.r 68>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.194,
+     "axe-body": 0.061
+    }
+   },
+   {
+    "pose": "elbow 65 (measured), upper arm fwd 20",
+    "max_stretch": 4.45,
+    "edges_bad": 51,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "elbow.r": 65,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 14
+    },
+    "past_cap": [
+     "forearm_rise.r 14>10"
+    ],
+    "skull_clear": {
+     "axe": 0.082,
+     "axe-body": 0.083
+    }
+   },
+   {
+    "pose": "elbow 65 (measured), upper arm out 20",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "shoulder_out.r": 21,
+     "elbow.r": 65,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.119,
+     "axe-body": 0.11
+    }
+   },
+   {
+    "pose": "elbow 65 (measured), hanging, forearm swung out 35",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 8,
+     "shoulder_out.r": 8,
+     "elbow.r": 65,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 1
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.235,
+     "axe-body": 0.209
+    }
+   }
+  ],
+  "page.p_props": [
+   {
+    "pose": "r out 110 (flagged)",
+    "max_stretch": 5.63,
+    "edges_bad": 182,
+    "worst_at": [
+     -0.19,
+     0.048,
+     1.613
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 110,
+     "shoulder_out.r": 110,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.568,
+     "axe-body": 0.387
+    }
+   },
+   {
+    "pose": "r up 140 (flagged)",
+    "max_stretch": 7.22,
+    "edges_bad": 327,
+    "worst_at": [
+     -0.19,
+     0.048,
+     1.613
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 140,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.319,
+     "axe-body": 0.319
+    }
+   },
+   {
+    "pose": "r across 60 (flagged)",
+    "max_stretch": 5.47,
+    "edges_bad": 166,
+    "worst_at": [
+     -0.255,
+     0.1,
+     1.572
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 90,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "arm_across.r": 41,
+     "arm_in.r": 60
+    },
+    "past_cap": [
+     "arm_across.r 41>30",
+     "arm_in.r 60>30"
+    ],
+    "skull_clear": {
+     "axe": 0.334,
+     "axe-body": 0.307
+    }
+   },
+   {
+    "pose": "l up 140 (flagged)",
+    "max_stretch": 22.07,
+    "edges_bad": 278,
+    "worst_at": [
+     0.196,
+     0.065,
+     1.652
+    ],
+    "angles": {
+     "shoulder_raise.l": 140,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "l out 160 (flagged)",
+    "max_stretch": 23.09,
+    "edges_bad": 299,
+    "worst_at": [
+     0.196,
+     0.065,
+     1.652
+    ],
+    "angles": {
+     "shoulder_raise.l": 159,
+     "shoulder_out.l": 159,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [
+     "shoulder_raise.l 159>140"
+    ],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "r elbow aim 120, roll 0 (never keyed: rule 2)",
+    "max_stretch": 4.45,
+    "edges_bad": 50,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 101,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 101,
+     "forearm_rise.r": 27
+    },
+    "past_cap": [
+     "elbow.r 101>65",
+     "forearm_rise.r 27>10"
+    ],
+    "skull_clear": {
+     "axe": 0.0,
+     "axe-body": 0.001
+    }
+   },
+   {
+    "pose": "r elbow aim 120, roll -90 (rule)",
+    "max_stretch": 6.22,
+    "edges_bad": 66,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 101,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 101,
+     "forearm_rise.r": 27
+    },
+    "past_cap": [
+     "elbow.r 101>65",
+     "forearm_rise.r 27>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.377,
+     "axe-body": 0.026
+    }
+   },
+   {
+    "pose": "r elbow aim 150, roll -90 (rule)",
+    "max_stretch": 6.21,
+    "edges_bad": 69,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 12,
+     "shoulder_out.r": 12,
+     "shoulder_back.r": 3,
+     "elbow.r": 131,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "elbow_low.r": 131,
+     "forearm_rise.r": 56
+    },
+    "past_cap": [
+     "elbow.r 131>65",
+     "forearm_rise.r 56>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.196,
+     "axe-body": 0.002
+    }
+   },
+   {
+    "pose": "r up 110 bent 70, roll -90 (rule)",
+    "max_stretch": 6.24,
+    "edges_bad": 258,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 110,
+     "elbow.r": 51,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 84
+    },
+    "past_cap": [
+     "forearm_rise.r 84>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.337,
+     "axe-body": 0.337
+    }
+   },
+   {
+    "pose": "l up 110 bent 70, roll -90 (rule)",
+    "max_stretch": 17.07,
+    "edges_bad": 222,
+    "worst_at": [
+     0.196,
+     0.065,
+     1.652
+    ],
+    "angles": {
+     "shoulder_raise.l": 110,
+     "elbow.l": 51,
+     "wrist.l": 22,
+     "forearm_roll.l": 90,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 84
+    },
+    "past_cap": [
+     "forearm_roll.l 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "r elbow aim 135, upper arm fwd 20, roll 0 (never keyed: rule 2)",
+    "max_stretch": 4.45,
+    "edges_bad": 53,
+    "worst_at": [
+     -0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "elbow.r": 116,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 64
+    },
+    "past_cap": [
+     "elbow.r 116>65",
+     "forearm_rise.r 64>10"
+    ],
+    "skull_clear": {
+     "axe": 0.001,
+     "axe-body": 0.001
+    }
+   },
+   {
+    "pose": "l elbow aim 135, upper arm out 20",
+    "max_stretch": 4.45,
+    "edges_bad": 51,
+    "worst_at": [
+     0.501,
+     -0.034,
+     1.208
+    ],
+    "angles": {
+     "shoulder_raise.l": 21,
+     "shoulder_out.l": 21,
+     "elbow.l": 116,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 47
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   },
+   {
+    "pose": "r up 110 bent 70, roll 0 (never keyed: rule 4)",
+    "max_stretch": 5.7,
+    "edges_bad": 243,
+    "worst_at": [
+     -0.19,
+     0.048,
+     1.613
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 110,
+     "elbow.r": 51,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 84
+    },
+    "past_cap": [
+     "forearm_rise.r 84>10"
+    ],
+    "skull_clear": {
+     "axe": 0.003,
+     "axe-body": 0.003
+    }
+   },
+   {
+    "pose": "r up 140 (measured: clear)",
+    "max_stretch": 7.22,
+    "edges_bad": 327,
+    "worst_at": [
+     -0.19,
+     0.048,
+     1.613
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 140,
+     "wrist.r": 22,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.319,
+     "axe-body": 0.319
+    }
+   },
+   {
+    "pose": "r elbow aim 157 (meas. 135), fwd 20, roll -90 (never keyed: rule 2 wants -120)",
+    "max_stretch": 6.21,
+    "edges_bad": 73,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "elbow.r": 138,
+     "wrist.r": 22,
+     "forearm_roll.r": 90,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 83
+    },
+    "past_cap": [
+     "elbow.r 138>65",
+     "forearm_rise.r 83>10",
+     "forearm_roll.r 90>60"
+    ],
+    "skull_clear": {
+     "axe": 0.093,
+     "axe-body": 0.001
+    }
+   },
+   {
+    "pose": "r elbow aim 157 (meas. 135), fwd 20, roll -120 (rule 2)",
+    "max_stretch": 7.36,
+    "edges_bad": 78,
+    "worst_at": [
+     -0.384,
+     -0.019,
+     1.373
+    ],
+    "angles": {
+     "shoulder_raise.l": 26,
+     "shoulder_out.l": 26,
+     "shoulder_back.l": 1,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 21,
+     "elbow.r": 138,
+     "wrist.r": 22,
+     "forearm_roll.r": 120,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.r": 83
+    },
+    "past_cap": [
+     "elbow.r 138>65",
+     "forearm_rise.r 83>10",
+     "forearm_roll.r 120>60"
+    ],
+    "skull_clear": {
+     "axe": 0.138,
+     "axe-body": 0.046
+    }
+   },
+   {
+    "pose": "l up 110 bent 70 (shield)",
+    "max_stretch": 17.07,
+    "edges_bad": 209,
+    "worst_at": [
+     0.196,
+     0.065,
+     1.652
+    ],
+    "angles": {
+     "shoulder_raise.l": 110,
+     "elbow.l": 51,
+     "wrist.l": 22,
+     "hip_forward.l": 4,
+     "hip_out.l": 7,
+     "shin_back.l": 7,
+     "shoulder_raise.r": 26,
+     "shoulder_out.r": 26,
+     "shoulder_back.r": 1,
+     "hip_forward.r": 4,
+     "hip_out.r": 7,
+     "shin_back.r": 7,
+     "forearm_rise.l": 84
+    },
+    "past_cap": [],
+    "skull_clear": {
+     "axe": 0.799,
+     "axe-body": 0.211
+    }
+   }
+  ]
+ }
+}
