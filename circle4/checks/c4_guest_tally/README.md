@@ -287,3 +287,7 @@ below.
 **Known follow-ups (low severity; final review of 07d6d9b7: SHIP)**
 1. `CoopWorld._ready` sets `StoryTally.guest = not _hosted` (coop_world.gd:105-106). If Net were already reset during `_begin_coop` (link lost mid-start), a host or solo PC would be marked a guest until the scene reloads. Possible later fix: `Net.in_game() and not Net.is_host()`.
 2. `_exit_tree`'s `StoryTally.clear_coop_view()` (coop_world.gd:115) runs unconditionally. That only matters if a co-op world were ever made again mid-game, which doesn't happen today (only `CoopWorld.attach`, main.gd:661 / coop_infinite.gd:86, once per game).
+
+| run | groups | result | log |
+|---|---|---|---|
+| q1 base | coop_play, coop_sync, coop_bosses on **plain next-build c6e0c0fc** (base tree, fixed spawn gate) | 174 ok, 0 FAIL; the portal to the Hall checks pass. 303 SCRIPT ERROR / 619 ERROR lines, all missing resources from the base tree's copied .godot (null `instantiate` at floor_pieces.gd:37, spike_trap.gd:31, character_model.gd:100/604): a stale import there, not code | base_c6e0c0fc_coop_play_sync_bosses_q1_20261226.txt |
