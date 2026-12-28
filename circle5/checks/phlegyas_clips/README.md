@@ -72,3 +72,10 @@
 5. **Kneel foot slide:** 0.38 cm.
 6. **Vault hover:** 7.7 mm, on 10 frames.
 7. **Takes are 720p:** Movie Maker records the project viewport, 1280x720, so the takes are not 1080p.
+8. **Vault f54, hands read open:** at f54 the gate-B close-up shows both hands looking open, with the pole across the palm. The fingers are keyed closed in all 229 frames of the vault and never change: the mean finger angle stays 86 deg (left) and 78 deg (right).
+   - `stills/vault_hands_f40_66.jpg` steps through f40-66 every 2 frames at the game camera, right hand on top and left below. The fingers wrap the haft in every frame.
+   - The open look comes from the close camera on the palm side during the plant, about f52-56 (5 frames or fewer), where the curled fingertips sit behind the haft.
+   - Close-up only. A deeper curl at the plant is for the next touch-up; no rebake now.
+9. **Roar f96/f98, back:** two small dark diamond spots show on the coat's lower back, just above the belt, about 0.1 m each side of the spine. They are not there at f79/f80.
+   - They are a poke-through, not paint. He is one Tripo shell, coat and shirt together. While he hunches (f87-f104) an inner-layer triangle (tri 25215) that sits about 1.2 cm under the coat at rest comes up to the surface. A lining triangle facing forward (tri 14452) also turns into view from behind and draws its dark back face.
+   - Close-up only: it is on his back, only while he hunches, a few pixels at the game camera. No rebake.
