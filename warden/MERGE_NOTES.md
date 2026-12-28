@@ -1,6 +1,6 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25.
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build ef955360 and the warm Moon since 2026-12-28.
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
 - The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
@@ -41,6 +41,17 @@
 | 0cd437e5 | warden-audio 7de96fea (tests only, by warden_fight for main: warden_sound waits on game time and never under the clock (_until_game); _clear_duck before each duck check) | none |
 | db94ecf3 | wk-pit-fwdplus-nb 4c59a226 (wk_fx.gd: the WK hellfire wave/gap marks keep their alpha on Forward+; pit_ground.gdshader: holy gleam x fp_gleam 0.25 on Forward+) | none |
 | 776b4caa | warden-fight da8dc8c3 (take-only --nohud in warden_fight_take.gd: the joint sets shoot with no HUD or subtitles) | none |
+| 280f48bf | warden-fight 5b1ae97a (take-only then.dodge in warden_fight_take.gd: the Sinking Step rise clear of the hero; compiled in j_b2's run) | none |
+| 91e7f8e5 | next-build ef955360 (the Pit's merge acdba8fa; dx12-court's shared Moon keys cine_moon / moon_haze in main.gd, ENV_COURT cine_moon 3.0) | none |
+| 7f88ae88 | wk-pit-warm-moon-nb 3a286895 (PitLook._tend_moon: the warm Moon (0.8,0.6,0.45) with no Twilight on Cinematic, put back on every way out; wk_pit_moon test; wmt4 272 ok) | tests/run_tests.gd group list: ours, with "wk_pit_moon" added after "wk_pit_d3d_lint" (the only change against our side). |
+| 37540c93 | warden-nb's own commit: warden_fight.gd's Pit env through the shared keys on Cinematic: ENV_PIT moon 0.1 x cine_moon PIT_MOON_LIFT 0.8 = 0.08, moon_haze 0.8 (env_pit(true) steps aside when cine_moon is set). Same energy as the warm Moon's 0.08; the colour stays the warm Moon's. Needs next-build's keys, so not on warden-fight. | - |
+| 3e06367c | warden-nb's own commit: WardenFight.pit_env() (the env above, one place); wk_pit_moon puts the Warden's Pit up through it and checks main.env_now() carries moon 0.1 / cine_moon 0.8 / moon_haze 0.8 | - |
+| 7640f445 | warden-nb's own commit: wk_pit_moon runs its full warm/restore set on WardenFight.pit_env() and a warm-then-restore pair on the Whole Knight's own WkFight.env_pit(true) (0.08, lift back to 1), one dark_env helper | - |
+| d41b6c8f | warden-fight fce1ac54 (take-only --fxdump / --fxhide in warden_fight_take.gd: the drawn effects near the hero, and a still with named ones hidden) | none |
+
+## Shared particle_mix on GL (pending warden-nb commit, for next-build)
+- On Compatibility and Mobile, a mixed puff fades over 0.25 m above the floor plane, **y 0 only** (patches/particle_mix_glfloor.gdshader). It goes in once fx_gl proves it, with GL before/after stills of the unbind disc and a Behemoth stomp's dust, plus the effects/particle/dust/combat_fx test groups. Forward+ keeps its own soft particles, unchanged.
+- **Follow-up, not a blocker:** the fade is tied to y 0, so puffs on raised floors (stairs, platforms, bridges) still get the hard cut on GL. A per-room floor height (a global uniform, or a per-material floor_y) would cover them.
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
