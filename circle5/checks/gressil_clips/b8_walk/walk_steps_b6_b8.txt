@@ -1,0 +1,16 @@
+== b6
+head         max step 0.37 at f6->f7 | seam 0.17
+upperarm.r   max step 2.85 at f17->f18 | seam 2.24
+elbow_h.r    max step 7.57 at f16->f17 | seam 5.16
+lowerarm.r   max step 14.31 at f16->f17 | seam 9.77
+hand.r       max step 10.55 at f12->f13 | seam 0.46
+upperarm_tw.r max step 0.42 at f12->f13 | seam 0.00
+largest seam jump against neighbours: 3.43 deg on lowerarm.r (seam 9.77, before 6.23, after 6.47)
+== b8
+head         max step 0.37 at f6->f7 | seam 0.17
+upperarm.r   max step 1.02 at f16->f17 | seam 0.78
+elbow_h.r    max step 1.37 at f15->f16 | seam 0.68
+lowerarm.r   max step 2.59 at f15->f16 | seam 1.29
+hand.r       max step 2.34 at f5->f6 | seam 0.33
+upperarm_tw.r max step 0.32 at f33->f0 | seam 0.32
+largest seam jump against neighbours: 0.53 deg on upperleg.l (seam 2.56, before 0.97, after 3.10)

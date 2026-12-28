@@ -82,3 +82,31 @@ In game, the robe springs lift the hem at the fast turn (the calves show) and it
 
 - The walk loop seam has a 9.8-degree step at the head. It was the same in b4 and is inside the gate.
 - c5_checked is not set; that waits on the coordinator's word.
+
+## b8: the walk loop closed (coordinator follow-up, after gate B passed b6)
+
+- Game commit `88ffc18b` on `c5-rig-gressil-clips` (pushed). Clips md5 `7220c19e401639c6e1cc6c13bf0f01bf`. Body unchanged.
+- **The twitch.** The 9.8° seam step the gate reported was on **lowerarm.r** (the aspergillum forearm), not the head. The gate's "at: head" belongs to its max_joint field, which is 0. The head moves at most 0.37° a frame.
+  - The walk's grip is solved on 17 keys. The forearm roll hopped between branches from key to key, so the hand rolled while its target barely moved.
+  - b6 steps: lowerarm.r 9.8 at the seam and 14.3 at f16-17; hand.r 10.6 at f12-13 and 9.5 at f6-7.
+- **The fix** (`walk_arm_loop` in `final_pass`, walk only): upperarm.r, lowerarm.r and hand.r are smoothed round the loop (gaussian, σ 3.2 frames, wrapping the seam), then the helpers are driven again. b7 used σ 2.5 and left 3.37/3.06, so b8 uses 3.2.
+- **Numbers** (`b8_walk/walk_steps_b6_b8.txt`, max step per frame over the whole cycle, b6 → b8):
+
+| channel | b6 | b8 |
+|---|---|---|
+| lowerarm.r | 14.31 | 2.59 |
+| hand.r | 10.55 | 2.34 |
+| elbow_h.r | 7.57 | 1.37 |
+| upperarm.r | 2.85 | 1.02 |
+| head | 0.37 | 0.37 |
+
+  - Legs, measured as continuity: the largest seam step against the mean of its neighbouring frames' steps is 0.53° (upperleg.l). The gait is not slowed.
+  - Body reversals 6 → 0. Gate PASS 20/20 (`b8_walk/b8_verdict.txt`, `b8_check.json`).
+  - Torso clearance 0.183 → 0.198 m. Foot slide 0.01 cm.
+- **Identity** (`b8_walk/animdiff_b6_b8.txt`): the 19 other clips are channel-identical to b6; only gressil_walk differs.
+- **Strip** (`b8_walk/ba_gB_walk_p0*.jpg`): b6 against b8 at the game camera (shoulder, right hand, legs) at f1, f2, f4, f16, f17, f26, f28 and f30-34 (f34 = f0, the seam). The fist stays closed on the shaft, and b6's knuckle roll at f16-17 and f30-33 is gone.
+- **Seam page** (`b8_walk/seam_b6_b8_game.jpg`): the walk across the loop seam in order, at the game camera (yaw 45, pitch 38): f28, f30, f31, f32, f33, f34 (= f0), then f1, f2, f4. b6 is on the left and b8 on the right, with the shoulder, the right hand and the legs per side. The rows are the same Blender renders as the strip pages, restacked in seam order; there was no extra render.
+- **In game** (`b8_walk/game/`): the spring take of b8 on Forward+ D3D12, with the robe and wing springs live. Views: game camera facing (`game0.mp4`) and side-on (`game90.mp4`). Sections: walk 2.04 m/s (rate 1) for 4 s (about 7 loops across the seam), then strafe 2.44 m/s (walk rate 1.19). `*_walk_seam_sheet.jpg` shows every 3rd frame of f100-135 (about two loops). The aspergillum stays ball down in the fist with no snap at the seam.
+  - The take's import was the parse check: rc 0, 0 errors.
+  - SCRIPT ERROR lines: 0 in `simport_s8`, `spring_s8_game0` and `spring_s8_game90`. The s5 take logs and the parse logs behind 9b903597 were also 0.
+  - `md5.txt` lists the c5 body `3e28e3b0` and the b8 clips `7220c19e`.
