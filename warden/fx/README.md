@@ -44,9 +44,11 @@ Each move, in take order, and what it should show at zoom 8 (take in brackets).
 
 **Always on, and phase 1** (fx_a)
 - Burden: slow, heavy ash falling round him, with a faint dark haze on the floor marking its reach. On the hero,
-  ash settles and a dark weight of shadow grows under his feet. Hollow Hunger: a thread of the mage's mana
-  pulled from her chest into Duskbinder's head, cooling from blue to ember. The head then smoulders hotter
-  as it feeds.
+  ash settles and a dark weight of shadow grows under his feet. Hollow Hunger (reworked 12-28, after the takes
+  below): in pulses, about once every 1.4 s per hero while it drains, a stream of ember motes with short
+  tails leaves the hero's chest and is pulled into Duskbinder's head. They have dark iron rims, with no light
+  on the hero. The head then smoulders hotter as it feeds. (The takes still show the old smooth pink-to-blue
+  thread, re-laid every 0.35 s so it looked always on. See `hunger/` for before and after stills.)
 - Unhallowed: scorched ground, charred stone with embers in its cracks and low flames.
 - Torches: a torch hanging on a chain from the dark, with a soft warm pool of light on the stone (no ring).
 - Broken Oath: three swings, each path a heavy soot smear with an ember edge. The third is held up long, the

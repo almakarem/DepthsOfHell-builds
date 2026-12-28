@@ -30,7 +30,22 @@ Its light combo does about 1.13x a greatsword's damage a second, inside the othe
 - Drawn and put away over the right shoulder, the chain hanging the whole way.
 - On the floor: lying flat, its chain laid out in a curve.
 
-## Found in dusk3, being fixed
+## Fixes since dusk3 (warden-fx, headless-tested; new pictures wait for a filming slot)
+- **The draw's one-frame blink (draw_p01):** the chain is hung straight down from the haft's head every frame of
+  the draw. Just after the grab the haft points nearly straight up, so turning it "the shortest way to down" was
+  unstable, and the first links flipped sides frame to frame (drawn off behind his arm). Each hang now keeps the
+  chain's twist from the last one. Needs the hand-off re-shoot (hof6) to confirm in pictures.
+- **The haft turning over 50 degrees in a frame at the grab:** the draw now eases the weapon into his hand over
+  0.22 s, like the Twilight Oath's. Visual only: an attack still ends the draw at once.
+- **His fist and the head jumping 0.69 m at the end of that ease** (found by the headless check, never filmed):
+  while the weapon glided in, his hands read its place in the world as its place in the hand. They now read it
+  where the hand will hold it.
+- **His other hand snapping from the haft to his belly (sheathe_p00):** it now goes on and off the haft over 0.3 s.
+- **The light blows' wide pale fan:** the trail now runs from the chain's middle to the head, not the haft.
+- New checks guard each of these: the head never pops, the fist never jumps, the other hand never snaps, the haft
+  never turns over 30 degrees a 60th of a second.
+
+## Found in dusk3 (kept for the record; fixes above)
 - **The light blows' wide pale fan**: Duskbinder's own trail, see below.
 - **The draw: the whole Duskbinder is missing for one frame.** The frame after it goes into his hand (movie frame
   1492, `closeups/handoff/draw_p01.png`) has no haft, chain or head anywhere; the frames either side
