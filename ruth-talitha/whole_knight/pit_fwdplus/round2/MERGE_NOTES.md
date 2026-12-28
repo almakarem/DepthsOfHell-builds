@@ -76,3 +76,25 @@ Follow-ups after the merge (none of them blocking)
   - Main's builder is `$View/Viewport/World/Level` (main.gd:273), which builds every floor (main.gd:964).
   - A guest plays in the same main.tscn: the co-op run starts in main.gd:697-717, and `CoopWorld.attach(self)` is at main.gd:717. So the walk-up reaches Main there too.
   - The infinite mode's segment builders (segment_chain.gd:185) never build a "wk" layout.
+
+The warm Moon for warden-nb (branch wk-pit-warm-moon-nb, on top of -nb acdba8fa; NOT for -nb)
+- Commits:
+  - d2486121, cherry-picked: PitLook._tend_moon turns the Moon warm in the all-dark Pit on Cinematic.
+  - c96007ae: the Moon is found through the Main the Pit was built in, not current_scene.
+  - The wk_pit_moon test and its hardening.
+- Test wk_pit_moon (tests/wk_pit_tests.gd): headless, with Lighting.force_rd as the test hook.
+  - Every restore check first proves the Moon went warm in that same step.
+  - The checks: Graphics: Standard, a Twilight back, death and Rise, the Pit freed mid-fight, won and on to the next floor (colour and that floor's energy), and a reloaded scene.
+  - Quit to menu, a loaded save and a co-op host leaving all reload main.tscn; the paths are cited above.
+- Bug the test caught (wmt):
+  - The lookup went through current_scene, which under the tests is the runner. So the Moon never turned warm there.
+  - In the game current_scene is main, so the pdg_w stills were right. The lookup was still fragile; c96007ae fixes it.
+- How fast the colour turns warm (wmt3), counted in physics ticks: [6, 1, 0, 1, 8].
+  - The 6 and 8 are right after a fresh enter. That frame rebuilds the arena, and the physics then catches up several ticks before the next drawn frame.
+  - The Moon is found on the first lookup, with no latch problem.
+  - The energy is set at once in _apply_env. The colour is set on PitLook's next _process.
+  - The strict check now counts drawn frames and allows at most 2 (wmt4).
+- wmt4 (3a286895), wk_ groups: ALL TESTS PASSED, 272 ok.
+  - wk_pit_moon passes all its checks. Each restore check first proved the Moon went warm in that same step.
+  - Drawn frames to warm after each dark step: [2, 2, 0, 2, 2]. Physics ticks: 6, 0, 0, 0, 8.
+  - The warm colour is up within 2 drawn frames of the Pit going dark.
