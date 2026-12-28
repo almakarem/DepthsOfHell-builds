@@ -4,7 +4,149 @@ AMSA, build 1876: "Gideon's model is an old trash model stand in, was never fixe
 animations they are so messed up." It came right after his note that Ajvar glides in the opening.
 
 Branch `gideon-story-model`, based on next-build c6e0c0fc. Code lives in the DepthsOfHell repo.
-Status: code pushed (gideon-story-model ffa2b28a; game code unchanged since 3968b9d6, the last commit only fixes the take tool), headless tests green, D3D12 before/after takes below.
+Status (12-28, late): follow-up 3 below: branch at 728bd85c, the prologue idle freeze and the Talitha exit fade fixed. Earlier: "Follow-up 2".
+
+## Follow-up 3 (2026-12-28, late): the two new breaks from the 48aa861b review
+
+Full write-up, strips and takes: `round2/gideon_story_model/followup3/README.md`.
+
+1. **Prologue: Ajvar froze mid-stride through the talk, then popped to his idle.**
+   - Cause: a line pauses the tree, so the walk-to-idle blend froze.
+   - Fix: every shot move now lets go of the hook and hands back to the exact idle his locomotion picks, over 0.2 s, waited out before the next step.
+   - Checked at each move's end: on the idle, playing, not paused.
+2. **Talitha: Gideon's exit fade was not whole.**
+   - Causes: the plate pass set ALPHA outright, and the fade ran beside the wait, so the rest was freed in one frame.
+   - Fix: `ALPHA *= m` in the plate shader (unchanged at transparency 0). `Talitha.fade_whole()` fades every part, every pass and his light after the wait, with a depth-only lining drawn after the floor's own layers.
+3. **Tests:** 98/0 (96/2 once, the known Talitha flake, also on base). 0 SCRIPT ERROR, 0 ERROR:. Per group: Talitha 43, memory 19, Ruth 16, prologue 20 (base 16 + 4 new).
+4. **Merge:** the whole branch merges cleanly onto next-build 1b80bde0. ffa2b28a is not in next-build; the base c6e0c0fc is. The 6 new commits do not cherry-pick alone: they build on the branch's earlier talitha.gd, prologue.gd and test changes, and take.gd is not in next-build at all.
+
+## Follow-up 2 (2026-12-28): rebuilt branch, the two FAILs, Talitha's light, the strike re-stage
+
+**Branch.** The unpushed commits were cherry-picked onto the pushed ffa2b28a without the diagnostic c42827e3
+(story_prologue printed its ERROR count per stage). It fast-forwards from ffa2b28a. Old local head kept as
+branch `gsm-old-0a607cc0`. New on top: 3677b6ab (take tool `--aura-diag`), 9e6d15c0 + 48aa861b (Talitha
+light), 33789a07 (prologue test on the set's ground), b95f880c (strike yaw 24).
+
+**"no ERROR line on the way (1)": caused by this branch's own new test, now fixed (not pre-existing).**
+- The line: `ERROR: Parameter "material" is null` at `material_get_instance_shader_parameters`
+  (servers/rendering/dummy/storage/material_storage.cpp:264). It is printed in the prologue's teardown, after the
+  Merchant step. Headless (dummy renderer) only; the D3D12 prologue takes print no such line.
+- Not on ffa2b28a: story_prologue alone 18/0 with 0 ERROR lines; all 4 groups 94/0 with 0 ERROR lines.
+- On the branch: story_prologue alone 18 ok / 1 FAIL, 1 ERROR line. Variant runs (hold5.sh, var_err*.log):
+
+  | variant | result |
+  |---|---|
+  | branch as is | 1 ERROR |
+  | without the new mid-move check (60a12779) | 0 ERROR |
+  | without `stop_once()` (63b60e75) | 1 ERROR, and the mid-move check FAILs (stop_once is needed) |
+  | mid-move check + zeroed velocity before the teleport back | 1 ERROR |
+  | mid-move check on the shot's own ground (`_build_props`) | 0 ERROR, 19/0 (run twice) |
+
+- Cause: the mid-move check walked Ajvar at the memory stage (0, 0, 900) after Prologue.run had freed its set, so he
+  walked over nothing. No new GeometryInstance3D came from the walk (checked).
+- Fix (33789a07): the check builds the shot's ground first (`pro.scene = {}; pro._build_props()`), as the real
+  cutscene does. The check itself is unchanged.
+
+**"Ser Gideon waits part-way": pre-existing flake, not from this branch.**
+- The check, `_place_gideon`'s placement and `_gideon_tick`'s "waiting" -> "met" rule (her within 7 m) are the same
+  on c6e0c0fc and ffa2b28a. This branch only changed his light and his follow while "with".
+- Her floor's layout differs from run to run (the seed string is fixed; the layout is not: handprint at
+  (30.5, 91.8) in one run, (97.0, 34.5) in another).
+- The test parks her at "a calm room further on". When that room lies within 7 m of Gideon's room, he meets her
+  before the check.
+- Caught with a state watch (gwatch.patch, var_gw_r11.log): `with p=(97.0, 0.0, 35.1) g=(100.0, 0.0, 42.0) d=7.5`,
+  her at the calm-room checkpoint. That was 1 run in 12 on the branch.
+- The other Talitha FAILs seen are pre-existing flakes in the same group, and ffa2b28a shows them too:
+  - "what hunted her loses her" + "hidden, her heart slows fast";
+  - "a blow that would kill: she faints instead";
+  - "she faints and wakes in the niche";
+  - "a held wall opens again".
+- Counts, story_talitha only:
+  - ffa2b28a: 2 of 4 runs fail (rep_btal_*.log);
+  - branch: 1 of 4 (rep_tal_*) and 2 of 12 (var_gw_*);
+  - all 4 groups under memory pressure (tests_final.log): 5 of these FAILs in one run.
+- Per-group check counts match ffa2b28a, so no test stopped early:
+  - Talitha 43 = 43;
+  - memory rooms 19 = 19;
+  - Ruth 16 = 16;
+  - prologue 17 = 16 + the new mid-move check.
+
+**Final tests (4 groups, 3 runs each, the same hour, rep_fin_*.log / rep_bfin_*.log):**
+
+| Head | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| 48aa861b (pushed) | 94 ok / 1 FAIL ("she faints instead", the flake above) | 95/0 | 95/0 |
+| ffa2b28a | 94/0 | 94/0 | 94/0 |
+
+Every run: 0 SCRIPT ERROR and 0 "ERROR:" lines.
+
+**Talitha's floor, Gideon's light on Forward+ (fixed).** The 12-26 re-takes still showed the problem
+(`talitha_light_1226_disc_teeth.png`): a flat mustard disc with a hard rim and saw-tooth teeth.
+- `--aura-diag` stepped the take through disc+light / no disc / no light / none (`talitha_aura_diag_disc_light.png`).
+  The teeth and the plate come from the disc alone. The light alone gives a soft warm pool with no rim.
+- 9e6d15c0: on Forward+ the disc draws nothing (`_aura.mesh = null`; the node stays, its `visible` still gates the burn).
+  OpenGL is unchanged.
+- The next re-take showed his own light, in his chest, lighting his cape from inside a flat yellow seen from behind
+  (`talitha_cape_lit_by_own_light_before.png`).
+- 48aa861b: his body goes on `GideonArcs.CHAR_LAYER` (the existing helper `keep_off`), and the light's cull mask is
+  `GideonArcs.LIGHT_MASK`. The floor, Talitha, his sword and his shield stay lit. The world's lights still light him.
+- After (`talitha_light_now_game_20s.png`, `talitha_light_now_close_29s.png`): no disc, no rim, and he does not glow.
+  The warm light falls on the floor and wall round him.
+
+**Prologue strike re-stage.** The take tool's `--take=strike` played 12 stagings. Each is
+clip : Gideon's yaw toward the camera : spacing (m) : Ajvar's yaw : Ajvar's chop lead (s). Every frame from 0.6 s
+before to 0.8 s after the hit counts the 16 blade samples drawn over Ajvar with nothing nearer covering them,
+at the game IsoCamera (38 degrees, zoom 8).
+Gate: at least 3 frames with at least 4 of 16 visible, and a body gap of at least 2 cm.
+
+| # | staging | frames with >= 4/16 (of 42) | best | min body gap | gate |
+|---|---|---|---|---|---|
+| 0 | thrust:8:2.0:0:0 (12-26 staging) | 13 | 8 | 26.8 cm | pass |
+| 1 | thrust:16:2.0:0:0 | 14 | 11 | 14.1 cm | pass |
+| **2** | **thrust:24:2.0:0:0 (chosen)** | **16** | **13** | **9.0 cm** | **pass** |
+| 3 | thrust:16:2.0:-30:0 | 12 | 5 | 35.5 cm | pass |
+| 4 | thrust:8:2.0:0:0.7 | 12 | 7 | 34.9 cm | pass |
+| 5 | thrust:16:2.0:-30:0.7 | 11 | 5 | 38.9 cm | pass |
+| 6 | oath:0:2.0:0:0 | 1 | 8 | 45.0 cm | fail |
+| 7 | oath:0:1.8:-30:0 | 1 | 8 | 29.1 cm | fail |
+| 8 | oath:10:1.8:-30:0 | 1 | 9 | 26.0 cm | fail |
+| 9 | oath:-10:1.8:-30:0 | 3 | 4 | 31.9 cm | pass (barely) |
+| 10 | oath:0:1.8:-30:0.7 | 0 | 2 | 52.3 cm | fail |
+| 11 | oath:0:1.6:-45:0.7 | 2 | 6 | 31.7 cm | fail |
+
+- b95f880c sets the story's thrust to yaw 24 (data/story_systems.json); the spacing is unchanged.
+- In the real prologue take the contact-frame gate (STRIKE line) reads:
+
+  | | game | close |
+  |---|---|---|
+  | body gap | 10.0 cm | 10.0 cm |
+  | blade samples over Ajvar, in front of him | 10/13 | 5/13 |
+  | result | PASS | PASS |
+
+- Checked by eye at full size (`strike_contact_game.png`, `_zoom`, `strike_contact_close.png`): his lunge drives
+  the blade across Ajvar's waist, drawn in front of him. It reads as a hit, with no prop over a face.
+
+**Takes (D3D12 Forward+, 1280x720, 30 fps, hidden desktop, own APPDATA; none suspended by memguard):**
+
+| take | frames | end |
+|---|---|---|
+| after_prologue_game | 1787 | TAKE done prologue game 59.2 s |
+| after_prologue_close | 1787 | TAKE done prologue close 59.2 s |
+| after_talitha_game | 1696 | TAKE done talitha game 55.5 s |
+| after_talitha_close | 1625 | TAKE done talitha close 53.1 s |
+
+- All four takes: 0 script errors.
+- after_talitha_game: this layout's "way grinds shut" twist kept her from the shop, so his stop is not in it.
+- after_talitha_close holds his stop, his line and his fade.
+- Two earlier Talitha attempts are not used:
+  - takes_fail/: one layout left her on a lava island;
+  - one take was suspended by memguard (invalid, killed).
+- The lava-island take's log also has 3 lines of `ERROR: Lambda capture at index 0 was freed`, after
+  "TalithaDemo: tour gideon". No other take shows them. Not pinned: they come from the take tool's tour or from
+  the floor, in that layout only.
+
+**Next-build:** `git merge-tree --write-tree` against ef955360 and against the current origin/next-build
+(4d444db1) is clean.
 
 ## Audit: every in-engine place that shows Gideon (next-build df93ae41, rechecked on c6e0c0fc)
 
