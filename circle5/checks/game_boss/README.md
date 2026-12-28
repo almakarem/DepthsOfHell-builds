@@ -46,3 +46,33 @@ Earlier: f8 (d2928c98) 161 ok / 5 FAIL, every cause fixed (see notes). Two engin
 - c5gressil5 (c5-rig-gressil-clips): his own clips in assets/characters/guardians/gressil/gressil_clips.glb: gressil_idle, _walk (strafe, at ground.walk), _run (the chase at 5.42 m/s, at ground.run, never the walk stretched), _death, _roar, _hit (0.6 s), _phase, _rise, _drown_hold (looped by gressil.gd) and per move _swing, _spray, _tide, _rush, _drown, _sprinkle, _baptism, _wings, _fouling, _touch, _sink. Plus "ground": {walk, run} (m/s at rate 1) in his mob_models entry.
 - c5-rig-gressil: the final body (mob_models gressil "tripo"); until then his gate-A stand-in body by data (standin_body).
 - c5story: journal_gressil text and the Talitha meeting after it (the hook order is in c5_contracts.md).
+
+## Real body, 12-28 (c5boss2)
+Branch c5g-boss on circle-five (6a6cc40b, then 4ab686a1 merged as 0b6b4885): Gressil on his own b6 body and clips (body md5 3e28e3b0..., clips 243c2b99...; gate B passed 12-28 13:11Z). The NEEDs above are met.
+
+**Tests** (headless, c5 APPDATA): r1 (a0e746d6) and r3 (f3768287): import 0 errors, PARSE_ALL 493/0, 16 Gressil groups + fifth_circle_mire: ok 169, FAIL 0, SCRIPT ERROR 0 (both runs). gressil_coop: see the merge queue line (queued on the 8 GB co-op gate).
+
+**Fixed on the real body**
+- A move's clip ended on the run he came in with, so he ran in place for up to 0.6 s of every recover (k1 takes). Now his base goes to his idle in a recover or a stagger. In k2: 0 run starts in a recover or stagger, over all 4 takes.
+- A broken Drown kept a guest rooted up to 0.5 s: Player.unroot() is forwarded to the guest's PC (test in gressil_coop).
+- His aggro lines were never said: Gressil.activate says one. gressil_kit checks that all 63 lines have their recordings and does a short listen.
+- "is" before is_instance_valid (93ee8417's line, plus 4 more like it in gressil_fx, gressil_link, mire_fight).
+- Ground speeds checked against the glb: the walk's planted feet move at exactly 1.41 u/s (= mob_models), the run has no planted contact, and both scale by 1.45 (2.045 / 5.42 m/s). The data was right.
+
+**Takes** (`real_body_1228/`; tools/gressil_takes.gd --only=fight: his own AI fights a hero walking a loop; phase 2 at 30%, phase 3 at 55%, the kill at 85%). Forward+ D3D12, --fixed-fps 60, 1280x720, with audio. Video t = log t + 2.52 s (VIDEO_T0 frame 151).
+- fight_game.mp4 (game camera, yaw 45, zoom 12, 110 s); fight_q / fight_side / fight_back (close camera at his quarter / side / back, 80 s each, different seeds).
+- fight_*.events.txt: CLIP (clip, rate), ST (state/move), VOICE (lines heard), FOOT (per second).
+- All 11 moves come from the fight itself across the 4 takes: swing 25, spray 27, tide 25, sprinkle 17, baptism 15, drown 8, fouling 8, touch 9, rush 7, wings 6, sink 4.
+- Voices heard: aggro, every move shout, phase, spring_fouled, brawler_hit, the last words, the journal.
+
+**What I looked at** (full-size crops in look/; brightened x2 for the look only): the chase run (8 frames over one loop), tide, swing, drown, sink and rise, the death and him lying after it. The k1 game camera: the death and the run-in-place frames.
+- Run: wing-borne, robe and wings moving, no planted step to slide.
+- Tide, swing and drown: the aspergillum is in his right hand throughout, and his feet stay on the floor through the windup.
+- Sink: he goes under and comes up at the spring.
+- Death: the aspergillum let go first, then he topples onto his face, wings flat on the floor.
+
+**Open (minor)**
+- His phase-3 line can be lost when it lands while a move shout is still speaking (say() gives way after 0.6 s).
+- His walk (the strafe) did not show in 4 fights: a move was always ready after a chase.
+- Brawlers stand inside him at times (their collision, not his).
+- The Mire is dark at the game camera (lighting, not him).

@@ -1,0 +1,389 @@
+VIDEO_T0 frame=151
+CLIP f=0 t=0.00 gressil_roar rate=1.000 speed=0.00
+ST f=0 t=0.00 chase// phase=1
+VOICE f=42 t=0.70 voice_gressil_shout_aggro_2.mp3
+FOOT t=1 clip=gressil_roar planted_slide_max=3.07 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=80 t=1.33  rate=1.000 speed=0.00
+CLIP f=81 t=1.35 gressil_run rate=1.000 speed=5.42
+FOOT t=2 clip=gressil_run planted_slide_max=6.71 m/s lowest_toe=0.040 m speed=5.42
+CLIP f=129 t=2.15 gressil_spray rate=1.000 speed=5.42
+ST f=129 t=2.15 windup//gressil_spray phase=1
+ST f=177 t=2.95 recover//gressil_spray phase=1
+FOOT t=3 clip=gressil_spray planted_slide_max=3.22 m/s lowest_toe=0.042 m speed=0.00
+CLIP f=212 t=3.53 gressil_idle rate=1.000 speed=0.00
+ST f=219 t=3.65 chase//gressil_spray phase=1
+CLIP f=220 t=3.67 gressil_fouling rate=2.400 speed=0.00
+ST f=220 t=3.67 windup//gressil_fouling phase=1
+FOOT t=4 clip=gressil_fouling planted_slide_max=22.19 m/s lowest_toe=0.037 m speed=0.00
+ST f=251 t=4.18 active/gr_foul_walk/gressil_fouling phase=1
+FOOT t=5 clip=gressil_fouling planted_slide_max=7.07 m/s lowest_toe=0.043 m speed=4.88
+CLIP f=301 t=5.02 gressil_run rate=1.000 speed=4.88
+FOOT t=6 clip=gressil_run planted_slide_max=6.29 m/s lowest_toe=0.040 m speed=4.88
+CLIP f=413 t=6.88 gressil_fouling rate=1.000 speed=0.00
+ST f=413 t=6.88 active/gr_foul/gressil_fouling phase=1
+FOOT t=7 clip=gressil_fouling planted_slide_max=2.29 m/s lowest_toe=0.043 m speed=0.00
+FOOT t=8 clip=gressil_fouling planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=487 t=8.12  rate=1.000 speed=0.00
+FOOT t=9 clip= planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=594 t=9.90 gressil_idle rate=1.000 speed=0.00
+ST f=594 t=9.90 recover//gressil_fouling phase=1
+VOICE f=594 t=9.90 voice_gressil_shout_spring_fouled_0.mp3
+FOOT t=10 clip=gressil_idle planted_slide_max=2.23 m/s lowest_toe=0.036 m speed=0.00
+ST f=630 t=10.50 chase//gressil_fouling phase=1
+CLIP f=631 t=10.52 gressil_run rate=1.000 speed=5.42
+FOOT t=11 clip=gressil_run planted_slide_max=36.43 m/s lowest_toe=0.058 m speed=4.60
+FOOT t=12 clip=gressil_run planted_slide_max=0.00 m/s lowest_toe=0.100 m speed=5.42
+CLIP f=740 t=12.33 gressil_tide rate=0.999 speed=5.42
+ST f=740 t=12.33 windup//gressil_tide phase=1
+FOOT t=13 clip=gressil_tide planted_slide_max=1.55 m/s lowest_toe=0.043 m speed=0.00
+ST f=800 t=13.33 recover//gressil_tide phase=1
+CLIP f=836 t=13.93 gressil_idle rate=1.000 speed=0.00
+FOOT t=14 clip=gressil_idle planted_slide_max=0.65 m/s lowest_toe=0.039 m speed=0.00
+ST f=854 t=14.23 chase//gressil_tide phase=1
+CLIP f=855 t=14.25 gressil_spray rate=1.000 speed=0.00
+ST f=855 t=14.25 windup//gressil_spray phase=1
+FOOT t=15 clip=gressil_spray planted_slide_max=7.00 m/s lowest_toe=0.037 m speed=0.00
+ST f=903 t=15.05 recover//gressil_spray phase=1
+CLIP f=938 t=15.63 gressil_idle rate=1.000 speed=0.00
+ST f=945 t=15.75 chase//gressil_spray phase=1
+CLIP f=946 t=15.77 gressil_sprinkle rate=0.997 speed=0.00
+ST f=946 t=15.77 windup//gressil_sprinkle phase=1
+VOICE f=946 t=15.77 voice_gressil_shout_sprinkle_0.mp3
+FOOT t=16 clip=gressil_sprinkle planted_slide_max=35.70 m/s lowest_toe=0.037 m speed=0.00
+FOOT t=17 clip=gressil_sprinkle planted_slide_max=35.46 m/s lowest_toe=0.043 m speed=2.93
+ST f=1026 t=17.10 recover//gressil_sprinkle phase=1
+CLIP f=1038 t=17.30 gressil_idle rate=1.000 speed=0.00
+ST f=1074 t=17.90 chase//gressil_sprinkle phase=1
+CLIP f=1075 t=17.92 gressil_touch rate=1.000 speed=0.00
+ST f=1075 t=17.92 windup//gressil_touch phase=1
+FOOT t=18 clip=gressil_touch planted_slide_max=11.13 m/s lowest_toe=0.037 m speed=0.00
+ST f=1103 t=18.38 recover//gressil_touch phase=1
+CLIP f=1126 t=18.77 gressil_idle rate=1.000 speed=0.00
+ST f=1134 t=18.90 chase//gressil_touch phase=1
+CLIP f=1135 t=18.92 gressil_swing rate=1.000 speed=0.00
+ST f=1135 t=18.92 windup//gressil_swing phase=1
+FOOT t=19 clip=gressil_swing planted_slide_max=1.46 m/s lowest_toe=0.037 m speed=0.00
+ST f=1199 t=19.98 recover//gressil_swing phase=1
+FOOT t=20 clip=gressil_swing planted_slide_max=11.53 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1221 t=20.35 gressil_idle rate=1.000 speed=0.00
+ST f=1233 t=20.55 chase//gressil_swing phase=1
+CLIP f=1234 t=20.57 gressil_sprinkle rate=0.997 speed=0.00
+ST f=1234 t=20.57 windup//gressil_sprinkle phase=1
+FOOT t=21 clip=gressil_sprinkle planted_slide_max=2.08 m/s lowest_toe=0.037 m speed=0.00
+ST f=1314 t=21.90 recover//gressil_sprinkle phase=1
+FOOT t=22 clip=gressil_sprinkle planted_slide_max=18.82 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1326 t=22.10 gressil_idle rate=1.000 speed=0.00
+ST f=1362 t=22.70 chase//gressil_sprinkle phase=1
+CLIP f=1363 t=22.72 gressil_tide rate=0.999 speed=0.00
+ST f=1363 t=22.72 windup//gressil_tide phase=1
+FOOT t=23 clip=gressil_tide planted_slide_max=14.97 m/s lowest_toe=0.037 m speed=0.00
+ST f=1423 t=23.72 recover//gressil_tide phase=1
+FOOT t=24 clip=gressil_tide planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1459 t=24.32 gressil_idle rate=1.000 speed=0.00
+ST f=1477 t=24.62 chase//gressil_tide phase=1
+CLIP f=1478 t=24.63 gressil_fouling rate=2.400 speed=0.00
+ST f=1478 t=24.63 windup//gressil_fouling phase=1
+VOICE f=1478 t=24.63 voice_gressil_shout_fouling_1.mp3
+FOOT t=25 clip=gressil_fouling planted_slide_max=9.94 m/s lowest_toe=0.037 m speed=0.00
+ST f=1509 t=25.15 active/gr_foul_walk/gressil_fouling phase=1
+CLIP f=1559 t=25.98 gressil_run rate=1.000 speed=4.88
+FOOT t=26 clip=gressil_run planted_slide_max=16.51 m/s lowest_toe=0.043 m speed=4.88
+FOOT t=27 clip=gressil_run planted_slide_max=6.29 m/s lowest_toe=0.040 m speed=4.88
+CLIP f=1640 t=27.33 gressil_fouling rate=1.000 speed=0.00
+ST f=1640 t=27.33 active/gr_foul/gressil_fouling phase=1
+FOOT t=28 clip=gressil_fouling planted_slide_max=2.27 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1714 t=28.57  rate=1.000 speed=0.00
+FOOT t=29 clip= planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+FOOT t=30 clip= planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1821 t=30.35 gressil_idle rate=1.000 speed=0.00
+ST f=1821 t=30.35 recover//gressil_fouling phase=1
+VOICE f=1821 t=30.35 voice_gressil_shout_spring_fouled_2.mp3
+ST f=1857 t=30.95 chase//gressil_fouling phase=1
+CLIP f=1858 t=30.97 gressil_spray rate=1.000 speed=0.00
+ST f=1858 t=30.97 windup//gressil_spray phase=1
+FOOT t=31 clip=gressil_spray planted_slide_max=57.74 m/s lowest_toe=0.036 m speed=0.00
+ST f=1906 t=31.77 recover//gressil_spray phase=1
+FOOT t=32 clip=gressil_spray planted_slide_max=1.39 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=1941 t=32.35 gressil_idle rate=1.000 speed=0.00
+ST f=1948 t=32.47 chase//gressil_spray phase=1
+CLIP f=1949 t=32.48 gressil_tide rate=0.999 speed=0.00
+ST f=1949 t=32.48 windup//gressil_tide phase=1
+FOOT t=33 clip=gressil_tide planted_slide_max=1.44 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=1980 t=33.00 gressil_phase rate=1.000 speed=0.00
+VOICE f=1999 t=33.32 voice_gressil_shout_phase_2.mp3
+ST f=2000 t=33.33 recover//gressil_tide phase=2
+FOOT t=34 clip=gressil_phase planted_slide_max=0.01 m/s lowest_toe=0.043 m speed=0.00
+ST f=2054 t=34.23 chase//gressil_tide phase=2
+CLIP f=2055 t=34.25 gressil_run rate=1.000 speed=6.50
+CLIP f=2066 t=34.43 gressil_baptism rate=1.176 speed=5.53
+ST f=2066 t=34.43 windup//gressil_baptism phase=2
+FOOT t=35 clip=gressil_baptism planted_slide_max=9.36 m/s lowest_toe=0.040 m speed=0.00
+ST f=2123 t=35.38 recover//gressil_baptism phase=2
+CLIP f=2154 t=35.90 gressil_idle rate=1.000 speed=0.00
+FOOT t=36 clip=gressil_idle planted_slide_max=0.65 m/s lowest_toe=0.038 m speed=0.00
+ST f=2171 t=36.18 chase//gressil_baptism phase=2
+CLIP f=2172 t=36.20 gressil_rush rate=1.176 speed=0.00
+ST f=2172 t=36.20 windup//gressil_rush phase=2
+ST f=2218 t=36.97 recover//gressil_rush phase=2
+FOOT t=37 clip=gressil_rush planted_slide_max=2.32 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=2244 t=37.40 gressil_idle rate=1.000 speed=0.00
+ST f=2260 t=37.67 chase//gressil_rush phase=2
+CLIP f=2261 t=37.68 gressil_run rate=1.000 speed=5.53
+FOOT t=38 clip=gressil_run planted_slide_max=5.74 m/s lowest_toe=0.037 m speed=5.53
+CLIP f=2315 t=38.58 gressil_spray rate=1.176 speed=5.53
+ST f=2315 t=38.58 windup//gressil_spray phase=2
+FOOT t=39 clip=gressil_spray planted_slide_max=4.50 m/s lowest_toe=0.041 m speed=0.00
+ST f=2356 t=39.27 recover//gressil_spray phase=2
+CLIP f=2391 t=39.85 gressil_idle rate=1.000 speed=0.00
+ST f=2398 t=39.97 chase//gressil_spray phase=2
+CLIP f=2399 t=39.98 gressil_tide rate=1.175 speed=0.00
+ST f=2399 t=39.98 windup//gressil_tide phase=2
+FOOT t=40 clip=gressil_tide planted_slide_max=11.60 m/s lowest_toe=0.037 m speed=0.00
+VOICE f=2399 t=39.98 voice_gressil_shout_tide_0.mp3
+ST f=2450 t=40.83 recover//gressil_tide phase=2
+FOOT t=41 clip=gressil_tide planted_slide_max=1.76 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=2486 t=41.43 gressil_idle rate=1.000 speed=0.00
+ST f=2504 t=41.73 chase//gressil_tide phase=2
+CLIP f=2505 t=41.75 gressil_swing rate=1.176 speed=0.00
+ST f=2505 t=41.75 windup//gressil_swing phase=2
+FOOT t=42 clip=gressil_swing planted_slide_max=31.03 m/s lowest_toe=0.037 m speed=0.00
+ST f=2560 t=42.67 recover//gressil_swing phase=2
+FOOT t=43 clip=gressil_swing planted_slide_max=11.61 m/s lowest_toe=0.043 m speed=0.00
+ST f=2580 t=43.00 chase//gressil_swing phase=2
+CLIP f=2581 t=43.02 gressil_drown rate=1.176 speed=0.00
+ST f=2581 t=43.02 windup//gressil_drown phase=2
+ST f=2620 t=43.67 recover//gressil_drown phase=2
+FOOT t=44 clip=gressil_drown planted_slide_max=0.56 m/s lowest_toe=0.042 m speed=0.00
+CLIP f=2659 t=44.32 gressil_idle rate=1.000 speed=0.00
+ST f=2668 t=44.47 chase//gressil_drown phase=2
+CLIP f=2669 t=44.48 gressil_swing rate=1.176 speed=0.00
+ST f=2669 t=44.48 windup//gressil_swing phase=2
+VOICE f=2669 t=44.48 voice_gressil_shout_swing_0.mp3
+FOOT t=45 clip=gressil_swing planted_slide_max=1.79 m/s lowest_toe=0.037 m speed=0.00
+ST f=2724 t=45.40 recover//gressil_swing phase=2
+ST f=2744 t=45.73 chase//gressil_swing phase=2
+CLIP f=2745 t=45.75 gressil_touch rate=1.176 speed=0.00
+ST f=2745 t=45.75 windup//gressil_touch phase=2
+FOOT t=46 clip=gressil_touch planted_slide_max=9.00 m/s lowest_toe=0.042 m speed=0.00
+ST f=2768 t=46.13 recover//gressil_touch phase=2
+ST f=2787 t=46.45 chase//gressil_touch phase=2
+CLIP f=2788 t=46.47 gressil_swing rate=1.176 speed=0.00
+ST f=2788 t=46.47 windup//gressil_swing phase=2
+FOOT t=47 clip=gressil_swing planted_slide_max=8.76 m/s lowest_toe=0.043 m speed=0.00
+ST f=2843 t=47.38 recover//gressil_swing phase=2
+ST f=2863 t=47.72 chase//gressil_swing phase=2
+CLIP f=2864 t=47.73 gressil_spray rate=1.176 speed=0.00
+ST f=2864 t=47.73 windup//gressil_spray phase=2
+VOICE f=2864 t=47.73 voice_gressil_shout_spray_1.mp3
+FOOT t=48 clip=gressil_spray planted_slide_max=14.39 m/s lowest_toe=0.042 m speed=0.00
+ST f=2905 t=48.42 recover//gressil_spray phase=2
+FOOT t=49 clip=gressil_spray planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=2940 t=49.00 gressil_idle rate=1.000 speed=0.00
+ST f=2947 t=49.12 chase//gressil_spray phase=2
+CLIP f=2948 t=49.13 gressil_baptism rate=1.176 speed=0.00
+ST f=2948 t=49.13 windup//gressil_baptism phase=2
+FOOT t=50 clip=gressil_baptism planted_slide_max=11.19 m/s lowest_toe=0.037 m speed=0.00
+ST f=3005 t=50.08 recover//gressil_baptism phase=2
+CLIP f=3036 t=50.60 gressil_idle rate=1.000 speed=0.00
+ST f=3053 t=50.88 chase//gressil_baptism phase=2
+CLIP f=3054 t=50.90 gressil_tide rate=1.175 speed=0.00
+ST f=3054 t=50.90 windup//gressil_tide phase=2
+VOICE f=3054 t=50.90 voice_gressil_shout_tide_0.mp3
+FOOT t=51 clip=gressil_tide planted_slide_max=3.98 m/s lowest_toe=0.037 m speed=0.00
+ST f=3105 t=51.75 recover//gressil_tide phase=2
+FOOT t=52 clip=gressil_tide planted_slide_max=1.61 m/s lowest_toe=0.038 m speed=0.00
+CLIP f=3141 t=52.35 gressil_idle rate=1.000 speed=0.00
+ST f=3159 t=52.65 chase//gressil_tide phase=2
+CLIP f=3160 t=52.67 gressil_spray rate=1.176 speed=0.00
+ST f=3160 t=52.67 windup//gressil_spray phase=2
+FOOT t=53 clip=gressil_spray planted_slide_max=5.29 m/s lowest_toe=0.037 m speed=0.00
+ST f=3201 t=53.35 recover//gressil_spray phase=2
+CLIP f=3236 t=53.93 gressil_idle rate=1.000 speed=0.00
+FOOT t=54 clip=gressil_idle planted_slide_max=0.65 m/s lowest_toe=0.039 m speed=0.00
+ST f=3243 t=54.05 chase//gressil_spray phase=2
+CLIP f=3244 t=54.07 gressil_sprinkle rate=1.173 speed=0.00
+ST f=3244 t=54.07 windup//gressil_sprinkle phase=2
+VOICE f=3270 t=54.50 voice_gressil_shout_sprinkle_2.mp3
+FOOT t=55 clip=gressil_sprinkle planted_slide_max=20.42 m/s lowest_toe=0.037 m speed=0.00
+ST f=3312 t=55.20 recover//gressil_sprinkle phase=2
+CLIP f=3324 t=55.40 gressil_idle rate=1.000 speed=0.00
+ST f=3341 t=55.68 chase//gressil_sprinkle phase=2
+CLIP f=3342 t=55.70 gressil_touch rate=1.176 speed=0.00
+ST f=3342 t=55.70 windup//gressil_touch phase=2
+FOOT t=56 clip=gressil_touch planted_slide_max=32.07 m/s lowest_toe=0.037 m speed=0.00
+ST f=3365 t=56.08 recover//gressil_touch phase=2
+ST f=3384 t=56.40 chase//gressil_touch phase=2
+CLIP f=3385 t=56.42 gressil_spray rate=1.176 speed=0.00
+ST f=3385 t=56.42 windup//gressil_spray phase=2
+FOOT t=57 clip=gressil_spray planted_slide_max=0.12 m/s lowest_toe=0.043 m speed=0.00
+ST f=3426 t=57.10 recover//gressil_spray phase=2
+CLIP f=3461 t=57.68 gressil_idle rate=1.000 speed=0.00
+ST f=3468 t=57.80 chase//gressil_spray phase=2
+CLIP f=3469 t=57.82 gressil_swing rate=1.176 speed=0.00
+ST f=3469 t=57.82 windup//gressil_swing phase=2
+VOICE f=3469 t=57.82 voice_gressil_shout_swing_0.mp3
+FOOT t=58 clip=gressil_swing planted_slide_max=1.76 m/s lowest_toe=0.037 m speed=0.00
+ST f=3524 t=58.73 recover//gressil_swing phase=2
+FOOT t=59 clip=gressil_swing planted_slide_max=9.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=3544 t=59.07 chase//gressil_swing phase=2
+CLIP f=3545 t=59.08 gressil_sprinkle rate=1.173 speed=0.00
+ST f=3545 t=59.08 windup//gressil_sprinkle phase=2
+FOOT t=60 clip=gressil_sprinkle planted_slide_max=16.13 m/s lowest_toe=0.042 m speed=7.27
+ST f=3613 t=60.22 recover//gressil_sprinkle phase=2
+CLIP f=3625 t=60.42 gressil_idle rate=1.000 speed=0.00
+CLIP f=3630 t=60.50 gressil_phase rate=1.000 speed=0.00
+ST f=3642 t=60.70 chase//gressil_sprinkle phase=3
+CLIP f=3643 t=60.72 gressil_spray rate=1.176 speed=0.00
+ST f=3643 t=60.72 windup//gressil_spray phase=3
+VOICE f=3649 t=60.82 voice_gressil_shout_phase3_0.mp3
+FOOT t=61 clip=gressil_spray planted_slide_max=9.06 m/s lowest_toe=0.037 m speed=0.00
+ST f=3684 t=61.40 recover//gressil_spray phase=3
+CLIP f=3719 t=61.98 gressil_idle rate=1.000 speed=0.00
+FOOT t=62 clip=gressil_idle planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=3726 t=62.10 chase//gressil_spray phase=3
+CLIP f=3727 t=62.12 gressil_tide rate=1.175 speed=0.00
+ST f=3727 t=62.12 windup//gressil_tide phase=3
+ST f=3778 t=62.97 recover//gressil_tide phase=3
+FOOT t=63 clip=gressil_tide planted_slide_max=12.17 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=3814 t=63.57 gressil_idle rate=1.000 speed=0.00
+ST f=3832 t=63.87 chase//gressil_tide phase=3
+CLIP f=3833 t=63.88 gressil_rush rate=1.176 speed=0.00
+ST f=3833 t=63.88 windup//gressil_rush phase=3
+FOOT t=64 clip=gressil_rush planted_slide_max=4.16 m/s lowest_toe=0.037 m speed=0.00
+ST f=3879 t=64.65 recover//gressil_rush phase=3
+FOOT t=65 clip=gressil_rush planted_slide_max=1.56 m/s lowest_toe=0.041 m speed=0.00
+CLIP f=3905 t=65.08 gressil_idle rate=1.000 speed=0.00
+ST f=3921 t=65.35 chase//gressil_rush phase=3
+CLIP f=3922 t=65.37 gressil_wings rate=1.175 speed=0.00
+ST f=3922 t=65.37 windup//gressil_wings phase=3
+FOOT t=66 clip=gressil_wings planted_slide_max=1.67 m/s lowest_toe=0.037 m speed=0.00
+VOICE f=3961 t=66.02 voice_gressil_shout_wings_2.mp3
+ST f=3973 t=66.22 recover//gressil_wings phase=3
+CLIP f=4009 t=66.82 gressil_idle rate=1.000 speed=0.00
+FOOT t=67 clip=gressil_idle planted_slide_max=0.65 m/s lowest_toe=0.037 m speed=0.00
+ST f=4027 t=67.12 chase//gressil_wings phase=3
+CLIP f=4028 t=67.13 gressil_sprinkle rate=1.173 speed=0.00
+ST f=4028 t=67.13 windup//gressil_sprinkle phase=3
+FOOT t=68 clip=gressil_sprinkle planted_slide_max=15.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=4096 t=68.27 recover//gressil_sprinkle phase=3
+CLIP f=4108 t=68.47 gressil_idle rate=1.000 speed=0.00
+VOICE f=4119 t=68.65 voice_ajvar_phase_0.mp3
+ST f=4125 t=68.75 chase//gressil_sprinkle phase=3
+CLIP f=4126 t=68.77 gressil_swing rate=1.176 speed=0.00
+ST f=4126 t=68.77 windup//gressil_swing phase=3
+FOOT t=69 clip=gressil_swing planted_slide_max=22.16 m/s lowest_toe=0.037 m speed=0.00
+ST f=4181 t=69.68 recover//gressil_swing phase=3
+FOOT t=70 clip=gressil_swing planted_slide_max=9.06 m/s lowest_toe=0.043 m speed=0.00
+ST f=4201 t=70.02 chase//gressil_swing phase=3
+CLIP f=4202 t=70.03 gressil_touch rate=1.176 speed=0.00
+ST f=4202 t=70.03 windup//gressil_touch phase=3
+ST f=4225 t=70.42 recover//gressil_touch phase=3
+ST f=4244 t=70.73 chase//gressil_touch phase=3
+CLIP f=4245 t=70.75 gressil_swing rate=1.176 speed=0.00
+ST f=4245 t=70.75 windup//gressil_swing phase=3
+FOOT t=71 clip=gressil_swing planted_slide_max=0.56 m/s lowest_toe=0.042 m speed=0.00
+ST f=4300 t=71.67 recover//gressil_swing phase=3
+FOOT t=72 clip=gressil_swing planted_slide_max=9.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=4320 t=72.00 chase//gressil_swing phase=3
+CLIP f=4321 t=72.02 gressil_sprinkle rate=1.173 speed=0.00
+ST f=4321 t=72.02 windup//gressil_sprinkle phase=3
+VOICE f=4321 t=72.02 voice_gressil_shout_sprinkle_1.mp3
+FOOT t=73 clip=gressil_sprinkle planted_slide_max=14.56 m/s lowest_toe=0.042 m speed=5.53
+ST f=4389 t=73.15 recover//gressil_sprinkle phase=3
+CLIP f=4401 t=73.35 gressil_idle rate=1.000 speed=0.00
+ST f=4418 t=73.63 chase//gressil_sprinkle phase=3
+CLIP f=4419 t=73.65 gressil_swing rate=1.176 speed=0.00
+ST f=4419 t=73.65 windup//gressil_swing phase=3
+FOOT t=74 clip=gressil_swing planted_slide_max=17.78 m/s lowest_toe=0.037 m speed=0.00
+ST f=4474 t=74.57 recover//gressil_swing phase=3
+ST f=4494 t=74.90 chase//gressil_swing phase=3
+CLIP f=4495 t=74.92 gressil_sprinkle rate=1.173 speed=0.00
+ST f=4495 t=74.92 windup//gressil_sprinkle phase=3
+FOOT t=75 clip=gressil_sprinkle planted_slide_max=11.24 m/s lowest_toe=0.042 m speed=0.00
+FOOT t=76 clip=gressil_sprinkle planted_slide_max=9.31 m/s lowest_toe=0.043 m speed=2.93
+ST f=4563 t=76.05 recover//gressil_sprinkle phase=3
+CLIP f=4575 t=76.25 gressil_idle rate=1.000 speed=0.00
+ST f=4592 t=76.53 chase//gressil_sprinkle phase=3
+CLIP f=4593 t=76.55 gressil_spray rate=1.176 speed=0.00
+ST f=4593 t=76.55 windup//gressil_spray phase=3
+FOOT t=77 clip=gressil_spray planted_slide_max=2.50 m/s lowest_toe=0.037 m speed=0.00
+ST f=4634 t=77.23 recover//gressil_spray phase=3
+CLIP f=4669 t=77.82 gressil_idle rate=1.000 speed=0.00
+ST f=4676 t=77.93 chase//gressil_spray phase=3
+CLIP f=4677 t=77.95 gressil_swing rate=1.176 speed=0.00
+ST f=4677 t=77.95 windup//gressil_swing phase=3
+VOICE f=4677 t=77.95 voice_gressil_shout_swing_1.mp3
+FOOT t=78 clip=gressil_swing planted_slide_max=1.76 m/s lowest_toe=0.037 m speed=0.00
+ST f=4732 t=78.87 recover//gressil_swing phase=3
+FOOT t=79 clip=gressil_swing planted_slide_max=16.41 m/s lowest_toe=0.040 m speed=0.00
+ST f=4752 t=79.20 chase//gressil_swing phase=3
+CLIP f=4753 t=79.22 gressil_touch rate=1.176 speed=0.00
+ST f=4753 t=79.22 windup//gressil_touch phase=3
+ST f=4776 t=79.60 recover//gressil_touch phase=3
+ST f=4795 t=79.92 chase//gressil_touch phase=3
+CLIP f=4796 t=79.93 gressil_swing rate=1.176 speed=0.00
+ST f=4796 t=79.93 windup//gressil_swing phase=3
+FOOT t=80 clip=gressil_swing planted_slide_max=29.52 m/s lowest_toe=0.042 m speed=0.00
+ST f=4851 t=80.85 recover//gressil_swing phase=3
+FOOT t=81 clip=gressil_swing planted_slide_max=11.88 m/s lowest_toe=0.043 m speed=0.00
+ST f=4871 t=81.18 chase//gressil_swing phase=3
+CLIP f=4872 t=81.20 gressil_drown rate=1.176 speed=0.00
+ST f=4872 t=81.20 windup//gressil_drown phase=3
+VOICE f=4872 t=81.20 voice_gressil_shout_drown_2.mp3
+ST f=4911 t=81.85 recover//gressil_drown phase=3
+FOOT t=82 clip=gressil_drown planted_slide_max=8.81 m/s lowest_toe=0.042 m speed=0.00
+CLIP f=4950 t=82.50 gressil_idle rate=1.000 speed=0.00
+ST f=4959 t=82.65 chase//gressil_drown phase=3
+CLIP f=4960 t=82.67 gressil_wings rate=1.175 speed=0.00
+ST f=4960 t=82.67 windup//gressil_wings phase=3
+FOOT t=83 clip=gressil_wings planted_slide_max=10.08 m/s lowest_toe=0.037 m speed=0.00
+ST f=5011 t=83.52 recover//gressil_wings phase=3
+FOOT t=84 clip=gressil_wings planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=5047 t=84.12 gressil_idle rate=1.000 speed=0.00
+ST f=5065 t=84.42 chase//gressil_wings phase=3
+CLIP f=5066 t=84.43 gressil_spray rate=1.176 speed=0.00
+ST f=5066 t=84.43 windup//gressil_spray phase=3
+VOICE f=5066 t=84.43 voice_gressil_shout_spray_0.mp3
+FOOT t=85 clip=gressil_spray planted_slide_max=1.67 m/s lowest_toe=0.037 m speed=0.00
+ST f=5107 t=85.12 recover//gressil_spray phase=3
+CLIP f=5142 t=85.70 gressil_idle rate=1.000 speed=0.00
+ST f=5149 t=85.82 chase//gressil_spray phase=3
+CLIP f=5150 t=85.83 gressil_baptism rate=1.176 speed=0.00
+ST f=5150 t=85.83 windup//gressil_baptism phase=3
+FOOT t=86 clip=gressil_baptism planted_slide_max=1.76 m/s lowest_toe=0.037 m speed=0.00
+ST f=5207 t=86.78 recover//gressil_baptism phase=3
+FOOT t=87 clip=gressil_baptism planted_slide_max=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=5238 t=87.30 gressil_idle rate=1.000 speed=0.00
+ST f=5255 t=87.58 chase//gressil_baptism phase=3
+CLIP f=5256 t=87.60 gressil_swing rate=1.176 speed=0.00
+ST f=5256 t=87.60 windup//gressil_swing phase=3
+FOOT t=88 clip=gressil_swing planted_slide_max=6.62 m/s lowest_toe=0.037 m speed=0.00
+ST f=5311 t=88.52 recover//gressil_swing phase=3
+ST f=5331 t=88.85 chase//gressil_swing phase=3
+CLIP f=5332 t=88.87 gressil_drown rate=1.176 speed=0.00
+ST f=5332 t=88.87 windup//gressil_drown phase=3
+VOICE f=5332 t=88.87 voice_gressil_shout_drown_2.mp3
+FOOT t=89 clip=gressil_drown planted_slide_max=16.68 m/s lowest_toe=0.042 m speed=0.00
+ST f=5371 t=89.52 recover//gressil_drown phase=3
+FOOT t=90 clip=gressil_drown planted_slide_max=0.51 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=5410 t=90.17 gressil_idle rate=1.000 speed=0.00
+ST f=5419 t=90.32 chase//gressil_drown phase=3
+CLIP f=5420 t=90.33 gressil_swing rate=1.176 speed=0.00
+ST f=5420 t=90.33 windup//gressil_swing phase=3
+FOOT t=91 clip=gressil_swing planted_slide_max=9.00 m/s lowest_toe=0.037 m speed=0.51
+ST f=5475 t=91.25 recover//gressil_swing phase=3
+ST f=5495 t=91.58 chase//gressil_swing phase=3
+CLIP f=5496 t=91.60 gressil_touch rate=1.176 speed=0.00
+ST f=5496 t=91.60 windup//gressil_touch phase=3
+ST f=5519 t=91.98 recover//gressil_touch phase=3
+FOOT t=92 clip=gressil_touch planted_slide_max=16.79 m/s lowest_toe=0.042 m speed=0.00
+ST f=5538 t=92.30 chase//gressil_touch phase=3
+CLIP f=5539 t=92.32 gressil_swing rate=1.176 speed=0.00
+ST f=5539 t=92.32 windup//gressil_swing phase=3
+VOICE f=5539 t=92.32 voice_gressil_shout_swing_1.mp3
+FOOT t=93 clip=gressil_swing planted_slide_max=12.13 m/s lowest_toe=0.043 m speed=6.83
+ST f=5594 t=93.23 recover//gressil_swing phase=3
+CLIP f=5610 t=93.50 gressil_death rate=1.400 speed=0.00
+ST f=5610 t=93.50 dead//gressil_swing phase=3
+VOICE f=5610 t=93.50 voice_gressil_defeat_0.mp3
+ST f=5611 t=93.52 dead
