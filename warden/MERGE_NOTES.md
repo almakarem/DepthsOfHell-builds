@@ -1,8 +1,8 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 1b80bde0 (through effects-origin-nb) and the warm Moon since 2026-12-28 (tip f3937f71).
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 1b80bde0 (through effects-origin-nb) and the warm Moon since 2026-12-28 (tip 579de88f).
 - **SHARED change for the build thread:** `shaders/particle_mix.gdshader`, a GL/Mobile-only floor fade for every mixed puff in the game. Forward+ is identical. See the section "SHARED change" below.
-- **SHARED change 2, for the effects thread (review) and then the build thread:** branch `effects-origin-nb` e4293a39, on next-build 1b80bde0 alone, so it can be taken by itself. Every shared particle effect is placed before it enters the tree; before, each left a stray particle at its parent's origin (a room's middle). See "SHARED change 2" below.
+- **SHARED change 2, for the effects thread (review) and then the build thread:** branch `effects-origin-nb` e4293a39 + follow-up c6d1d793, on next-build 1b80bde0 alone, so it can be taken by itself. Every shared particle effect is placed before it enters the tree; before, each left a stray particle at its parent's origin (a room's middle). See "SHARED change 2" below.
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
 - The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
@@ -64,6 +64,8 @@
 | b57a570d | warden-fx 71528df5 (link_burst placed before it enters the tree) | none |
 | db3680cd | **effects-origin-nb e4293a39** (next-build 1b80bde0 + SHARED change 2) | tests/run_tests.gd, 2 blocks, see SHARED change 2 |
 | f3937f71 | warden-fight d18e8095 (take tool only: then.far, shared dust and a burst made on the world 6 m off the hero) | none |
+| 2c5c64f0 | warden-fx 0686a812 (BurdenWeight's falling ash passes Vector3.ZERO; floor_drop's note) | none |
+| 579de88f | **effects-origin-nb c6d1d793** (the ZERO callers: motion.gd x4, dawn_arc.gd, pickup.gd, player.gd, effects.gd doc). **Pushed 2026-12-28** after t55 (effects_origin, props, olivier_kit_fx, stamina_casting, gideon_drops, clarity, vfx_olivier, vfx_inquisitor, warden_fx_*, warden_hooks, warden_bar2, warden_win): ALL TESTS PASSED, 567 ok, 0 script errors | none (player.gd auto-merged) |
 
 ## SHARED change: shaders/particle_mix.gdshader (warden-nb ece1a473 + 68935283), for the build thread
 
@@ -86,7 +88,11 @@
 
 ## SHARED change 2: Effects placed before they enter the tree (effects-origin-nb e4293a39), for the effects and build threads
 
-- **Branch:** `effects-origin-nb` e4293a39, one commit on next-build 1b80bde0. Merged into warden-nb as db3680cd.
+- **Branch:** `effects-origin-nb`, on next-build 1b80bde0. Merged into warden-nb as db3680cd and 579de88f.
+  - e4293a39: the fix and the test.
+  - **c6d1d793, a follow-up:** callers that place the node on its parent themselves pass Vector3.ZERO (see below).
+- **Review:** e4293a39 was reviewed and passed by the effects thread (add_at and the ZERO carrier path both OK; 193 ok on its own tree), and handed to the build thread by them. **warden-nb carries it until next-build has it.**
+  - The follow-up c6d1d793 came after their pass, from a fresh review here. It needs the same path: the effects thread, then the build thread.
 - **Cause:** a CPUParticles3D that enters the tree emitting fires its first particles at once (its NOTIFICATION_ENTER_TREE runs `_update_internal()` when time is 0), wherever it stands then.
   - The shared Effects called `parent.add_child(p)` and only then set `p.global_position`.
   - So every burst, dust, sparks, debris, flame and embers made on the world left a stray particle at the world's origin, a room's middle.
@@ -99,6 +105,13 @@
 - **Vector3.ZERO keeps the old path.** Many callers pass ZERO and place the node on its parent themselves right after: Effects.trail, hand flames, orbs, ElementFx's pulls and rings, BuffAuras, SwingPose, FlameBody, MadeleineLook, and Effects.embers/flame on a hand.
   - Placed at the world's origin first, those would have **gained** a stray there.
   - So `_particles` with pos == ZERO adds the node first, as before, and it enters on its parent's origin.
+- **c6d1d793:** seven callers passed a spot in the parent's own space and then set `p.position` to it: Motion.splash (drops and mist), wax_beads, wax_drops, DawnArc.charge_glint, Pickup's cursed falling embers, and the player's charge embers (player.gd:1227).
+  - With add_at that spot is read as world space, so the node entered near the world's origin and its first particle was born there.
+  - wax_drops was the bad case: its only drop, lasting 4 s, landed in the room's middle.
+  - They pass Vector3.ZERO now, which is the old path. `_particles` documents the rule.
+  - Found with a scan for any `Effects._particles/embers/flame/debris/trail` result that is re-placed within 15 lines with a non-ZERO spot.
+  - The rest of the scan's hits pass a true world spot (luvart_look.gd:550, sins.gd:789/797, player.gd:2577), so they are fine.
+  - On warden-fx, BurdenWeight's ash (warden_fx.gd:1741) is fixed the same way (0686a812).
 - **Sites fixed (all with the add-then-place order):**
   - effects.gd: `_particles`, `debris`;
   - aria_fx.gd:350;
