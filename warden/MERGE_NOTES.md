@@ -1,6 +1,6 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build ef955360 and the warm Moon since 2026-12-28.
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 7b3546f3 and the warm Moon since 2026-12-28 (tip caf1d0d6).
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
 - The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
@@ -48,6 +48,11 @@
 | 3e06367c | warden-nb's own commit: WardenFight.pit_env() (the env above, one place); wk_pit_moon puts the Warden's Pit up through it and checks main.env_now() carries moon 0.1 / cine_moon 0.8 / moon_haze 0.8 | - |
 | 7640f445 | warden-nb's own commit: wk_pit_moon runs its full warm/restore set on WardenFight.pit_env() and a warm-then-restore pair on the Whole Knight's own WkFight.env_pit(true) (0.08, lift back to 1), one dark_env helper | - |
 | d41b6c8f | warden-fight fce1ac54 (take-only --fxdump / --fxhide in warden_fight_take.gd: the drawn effects near the hero, and a still with named ones hidden) | none |
+| aaa6a331 | warden-fight 5e2a2eeb (take-only then.puff: a Behemoth slam's shared Effects.dust beside the hero). **Pushed 2026-12-28** after tnb (warden,wk_,eclipse,oath_ on the take tree): 692 ok, 0 FAIL, no SCRIPT ERROR or Parse Error; wk_pit_moon on both envs ok; D3D12 lint 0 hits | none |
+| 7ed4608b | warden-fight f1e61a2c (Iron Rain's cage shatter and a thrown trophy's end bound to their own nodes: `timeout.connect(Callable(node, "shatter"))`, `timeout.connect(n3.queue_free)`; a lambda holding a freed node printed "Lambda capture at index 0 was freed") | none |
+| 9a0b970e | next-build 7b3546f3 (the Gideon HoH reveal crash fix, hoh-reveal-crash) | none |
+| bfe955f9 | warden-fight d3b111e5 (the Warden stand-in's ember trail, crater dust and shadow creep timers hold the world by weakref) | none |
+| caf1d0d6 | warden-fx f7133b6a (33 commits: the SwingPose hand-read fix 75b4ef15, Duskbinder's 0.22 s draw ease, the shared HeroSprings change a607e1a4/86af3792, Hollow Hunger as ember pulses, the boss_gems [0] guards). **Pushed 2026-12-28** after tnb2 (warden,wk_,eclipse,oath_ on the take tree): 694 ok, 0 FAIL, no SCRIPT ERROR or Parse Error, Godot rc 0 with no crash line; one "Lambda capture" line is left (gideon_hoh_fx:884, a late Gideon HoH timer, the Polish thread's gideon-lambda), down from 13. The other 12 were traced by a debug copy with site prints (tools/py/dbginst.py, never committed) to warden_pit:1475 and warden_fight_standin:1133. | none |
 
 ## Shared particle_mix on GL (pending warden-nb commit, for next-build)
 - On Compatibility and Mobile, a mixed puff fades over 0.25 m above the floor plane, **y 0 only** (patches/particle_mix_glfloor.gdshader). It goes in once fx_gl proves it, with GL before/after stills of the unbind disc and a Behemoth stomp's dust, plus the effects/particle/dust/combat_fx test groups. Forward+ keeps its own soft particles, unchanged.
