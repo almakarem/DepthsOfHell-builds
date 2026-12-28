@@ -4,7 +4,18 @@ AMSA, build 1876: "Gideon's model is an old trash model stand in, was never fixe
 animations they are so messed up." It came right after his note that Ajvar glides in the opening.
 
 Branch `gideon-story-model`, based on next-build c6e0c0fc. Code lives in the DepthsOfHell repo.
-Status (12-28, late): follow-up 3 below: branch at 728bd85c, the prologue idle freeze and the Talitha exit fade fixed. Earlier: "Follow-up 2".
+Status (12-28, late): follow-up 4 below (branch at 8e740bf5: the meet turn eased); follow-up 3 (728bd85c) and 2 under it.
+
+## Follow-up 4 (2026-12-28, late): Gideon's meet turn, every instant turn eased
+
+Full write-up and strips: `round2/gideon_story_model/followup4/README.md`. Branch at **8e740bf5**.
+- **Fix:** `Prologue.turn_to()` eases a turn the shortest way round; a half turn takes 0.4 s.
+- **Where it applies:**
+  - Gideon turns to Talitha as he stops for the meet, before the line opens. It was a ~180° flip in one frame.
+  - He turns into each leg of his walk to her.
+  - He follows her facing at a turn's pace.
+  - Prologue moves turn the figure as it sets off (was `look_at` at once).
+- **Tests:** 99/0, 99/0, 97/2 (pre-existing Talitha flakes). 0 SCRIPT ERROR, 0 ERROR:. Per group: Talitha 43, memory 19, Ruth 16, prologue 21 (+1 turn check).
 
 ## Follow-up 3 (2026-12-28, late): the two new breaks from the 48aa861b review
 
