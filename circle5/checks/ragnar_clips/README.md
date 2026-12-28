@@ -4,7 +4,7 @@ Branch `c5-rig-ragnar`, commit `e2882095`. Clips file `assets/characters/guardia
 (bake c6), with its `ragnar_clips.glb.import` (animation/fps=60, optimizer off) committed beside it. Rig b11t (gate A, commit 1d6f677a,
 `ragnar_tripo.glb` md5 `4112729a73555a7b4a0366bed31f01cd`). Axes are the c5-props v3/t6 `ragnar_axe_l` (e50f290c) and `ragnar_axe_r` (b4c03079).
 
-**Status (2026-12-26 05:26Z): bake c6 is pushed (e2882095) with its gates and pictures. One fault is open; round c7 is under way for it.**
+**Status (2026-12-28): rig c7 (pelt re-weight) is pushed as WIP on `c5-rig-ragnar-c7` (34b16843) and closes the leap strip; see "Round c7". It waits for the coordinator. Before that (2026-12-26 05:26Z): bake c6 is pushed (e2882095) with its gates and pictures. One fault is open; round c7 is under way for it.**
 - c6 = c5, plus the pelt's cape springs keyed (c5 had dropped their keys), plus the left wrist chain's first keys eased in
   (at f0 of the one-shots it jumped 30-35 deg in one frame: `before_after/chain_pop_*`).
 - **Open:** from straight behind, in the leap's smash and rise (f66-108), a strip of his lower back shows between the
@@ -15,6 +15,66 @@ Branch `c5-rig-ragnar`, commit `e2882095`. Clips file `assets/characters/guardia
 Pictures decide; the numbers only point at frames to look at. Every clip was stepped through all its frames by the
 gates below. Every extreme frame was rendered as a full-size close-up from front, back and the game camera, and every
 clip was played in the running game at the game camera from the front, the three-quarter, the side and (c3) from behind.
+
+## Round c7 (2026-12-28, c5ragnar5): the pelt re-weighted, the lower-back strip closed
+
+**Verdict: c7 closes the strip from straight behind in the leap's smash and rise. I found no new fault.**
+
+- What changed: the rig only, and only the weights. `tools/character_fit/pelt_torso_c5_ragnar.py` (v2: alpha 0.8,
+  ramp 0.43-0.55 m, at the sides 0.31-0.43 m) runs after `rig_c5_ragnar.final()`'s export (switch
+  `RAGNAR_PELTTORSO=off`). Each pelt vertex below the hump takes part of its weight from the torso's back bands
+  (hips/spine/chest), so it stretches with his back in the bow. glbdiff: only the pelt's JOINTS/WEIGHTS values changed.
+- Files: rig `ragnar_tripo.glb` md5 `42c396478b6ba1cd4ae0ce487c8c7734` (c6 rig `4112729a73555a7b4a0366bed31f01cd`).
+  Clips unchanged: `ragnar_clips.glb` md5 `444958e5e4c7fa5e2b81646b9864ff93` (bake c6), so `ragnar_clips.glb.import` is unchanged.
+- Numbers: in the smash the hem rides +5.3 cm (c6 +23, c5 +42). 0 vertices go into the back.
+  - Gate A, c6 rig vs c7 rig, same poses. Cape poses: equal or better, e.g. cape_r_1 swing fwd 3.4x/5 bad edges -> 2.1x/0.
+    Chest poses: max stretch 1.4-1.7 -> 1.7-2.1, with 0 edges over 2.2.
+    Spring dead check: 18 spring sheets, 0 dead.
+  - Gate B: identical to c6. Motion gate: skin worst stretch identical in all ten clips.
+  - Prop gate: 42 frames under the floor, the same death frames as c3/c6, not new.
+- Parse check (headless import of the worktree with rig c7, 2026-12-28 12:2xZ): PARSE_CLEAN, 0 errors.
+- Pushed as WIP to branch `c5-rig-ragnar-c7`, commit `34b16843` (rig + pelt_torso + rig_c5_ragnar.final hook + tools/probe/ragnar_take).
+  `c5-rig-ragnar` stays at c6 (`e2882095`) until the coordinator passes c7.
+
+### What is in `c7/`
+| Folder | What |
+|---|---|
+| `behind/leap_c5_c6_c7_f66-86_c180.jpg`, `..._f88-110_c180.jpg` | the leap from straight behind at game pitch, every 2nd frame f66-110. Rows c5 / c6 / c7, Blender, 1:1 |
+| `behind/leap_pelt_c5_c6_c7_*` | the same frames (f62-108) in pairs: game pitch from behind + close behind, c5 / c6 / c7 |
+| `behind/leap_c6_left_c7_right_f66_f74_close_x2.jpg` | close behind x2: c6 left, c7 right |
+| `behind/run_*`, `behind/idle_*` | run and idle, c6 top, c7 bottom, from behind (c180) and close behind. No change, as expected |
+| `behind/twinwhirl_coil_*`, `behind/roar_close_behind_*` | c7 only: the twinwhirl coil (the thinner c6 strip is closed) and the roar from behind |
+| `gateA/` | gate A on rig c7 (`c7_*.jpg`: hips, spine, chest, the six cape springs, combined), `report_c7.json`. `gA_*`: c6 top vs c7 bottom, 1:1 |
+| `ingame/take_*_v6v7*.jpg` | in game (Forward+ D3D12, game camera, x2 or x4 nearest neighbour), v6 = rig c6 top, v7 = rig c7 bottom, same clip frames: leap 180 / 90 / 45, roar 180, death 45 / 180, twinwhirl 45 |
+| `leftovers/` | the two leftovers, at full size: `1_flank_triangles_*` (leap f66-78 close behind, c6 vs c7 at 1:1, and the waist x2) and `2_chest_bendback15_*` (gate A cell, c6 left, c7 right, 1:1, back + game camera) |
+| `ingame/v7_sheets/` | every 6th frame of all v7 views: back 180 (leap, roar, death, run, idle), q 45 (all ten), front 0 (seven one-shots), side 90 (twinwhirl, leap, death) |
+
+### What I looked at (full size)
+- **Leap f62-110 from straight behind:**
+  - c6: a band of bare back between the hem and the belt. In game (`take_leap180_v6v7_*`) it shows plainly at f66-98.
+  - c7: the hem reaches the belt in the middle and overlaps it. In game the band is gone at every frame.
+  - Close up in Blender, two small triangles of flank still show beside the hem's point at f66-78, above the belt.
+    They are much smaller than c6's. I can't see them in game from behind.
+- **Leap from the side (90) and the q 45:** c6's pelt flares off his back at f74-98 and shows the strip under it. c7's
+  pelt stays along the back. No new clipping.
+- **Death:** a side gain. From behind (180), c6's pelt rides up off the lower back as he falls (f84-96); c7 keeps it
+  covered. From the game camera (45), c6's pelt sticks up in a spike off his back while lying (f84-108); c7 lies flatter.
+- **Roar from behind:** v6 and v7 look the same in game, x4. The dark flap at his left flank is in c6 too.
+- **Run, idle, walk, hit, throw, headbutt, twinwhirl:** the same as c6 at the game camera. The pixel diff of the
+  game-camera pages and the q 45 takes is small and lies on the pelt; I opened the largest ones.
+- **Gate A:**
+  - Spine and chest bend forward: c7 covers the lower back, where c6 showed the belt strip.
+  - Twist and side bends: clean.
+  - Chest bend back 15, from behind: c7's lower-left pelt flap looks flatter, with a hard edge (`gA_chest_bendback.jpg`).
+    It shows only in that isolated gate pose; the roar, the clip that bends back, shows no difference in game.
+  - Cape swings: no tearing, fewer stretched edges than c6.
+
+### Open (c7)
+- Close behind in Blender, the leap f66-78: small flank triangles above the belt beside the hem's point (above).
+  The hem is still 5.3 cm over rest. I can't see it at the game camera.
+- Gate A chest bend back 15: the flatter lower-left pelt flap (above). It does not show in any clip.
+- Everything under "Open faults" below still holds, except the leap's lower-back strip and the twinwhirl coil's
+  thinner strip, which c7 closes.
 
 ## Renderers
 
