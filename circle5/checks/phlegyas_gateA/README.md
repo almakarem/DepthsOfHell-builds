@@ -1,9 +1,9 @@
 # Phlegyas, the Boatman (G5-3) - gate A
 
 Gate A checkpoint for Phlegyas, the Boatman, Guardian of floor 5-3 (code G5-3, rig id "phlegyas"). He is a heavy old ferryman, 2.4 m tall.
-No clips are keyed. This pack waits for the owner's gate A review.
+This pack is the gate A record. Clips are keyed in code inside these caps (builder `gmoves_c5_phlegyas.py`); they are checked in their own pack `phlegyas_clips`.
 
-**Status: WORK IN PROGRESS (paused 2026-12-25 19:22Z: no rendering while AMSA is at the PC).** These are the gate A4 sheets (round b4, the glb on the branch). Round b5 re-solves three pole poses (the vault, the Tow Hook thrust and poling, below under Gate A5) and is not rendered yet; the Godot shots of the A4 glb also wait for the render window. The self-review and the independent review come after them.
+**Status: gate A complete for review (2026-12-28, c5phlegyas5).** The glb is round b4 (md5 dfb3b38d, unchanged since). The pole sheets 95 / 96 / 98 and `bar__98` are now gate A5 (round b5: the same glb, only the gate's pole poses re-solved; rendered 2026-12-26 08:32Z). The Godot shots of the b4 glb (`godot_b4__*`, 33 shots) are in. The coordinator's word decides gate A.
 
 - Rig: `assets/characters/guardians/phlegyas/phlegyas_tripo.glb` on branch `c5-rig-phlegyas` (commit 43823da2, WIP). It is built by `tools/character_fit/rig_a.py` with his module `tools/character_fit/rig_c5_phlegyas.py`.
 - Raw model: `tripo-models/characters/c5_phlegyas_tex.glb` (the fin6b texture with its new uv). It is untouched; every build starts from it.
@@ -108,15 +108,24 @@ No clips are keyed. This pack waits for the owner's gate A review.
     - Poling: the left fist stopped 5.2 cm short of the pole, an open hand against it (plain in the front view).
     - The vault's left forearm still crossed under his mouth from the front.
     - Thrust arm_in.r was still 41.
-- **Gate A5 (b5, b4's glb; only the gate's pole poses changed; NOT RENDERED YET, waiting for the render window)**:
+- **Gate A5 (b5, b4's glb; only the gate's pole poses changed; rendered 2026-12-26 08:32Z, sheets 95 / 96 / 98 + bar 98, numbers in `report_A5.json`)**:
   - The fist's turn about the pole is now chosen by the excess over both caps (roll 76, wrist 32, 24 turns), then held to the wrist cap as the gate reads it.
   - The vault, the thrust and poling each search their own variants: trunk turn, right fist, pole line and the left fist's reach (24 / 12 / 27).
     - Each variant is scored by how far each fist is off the pole, the degrees past any cap, any arm, fist or pole crossing his face (front, game camera, game camera mirrored), and the pole's clearance of his skull.
     - The designed pose is kept unless a variant is clearly better. Each search's pick is printed in the gate log ("phlegyas pose search").
 
-## Open faults (A4 sheets) and what is accepted
+  - A5 results (looked at full size by c5phlegyas5: every tile of 98 front/back/side/game, every fist tile of 95 and 96):
+    - No pose past a cap (`past_cap` empty in every pose). Wrists 1-4 in every pole pose (A4: 38-53). Thrust arm_in.r 29 (cap 30; A4 41). Vault left roll 59, poling right roll 23.
+    - The search's picks: vault the designed fists with the pole turned (cost 2.0 vs 5.7: face overlap 0.037 -> 0); thrust the right fist 10 cm further back, turned 60 (caps 2 -> 0); poling turned 45 (caps 15 -> 0, face 0.060 -> 0).
+    - Vault: the left forearm now passes under the beard from the front, the mouth clear; at the game camera the face is clear. Pole 25.5 cm off the skull.
+    - Sweep wind-up / follow-through, tow thrust / pull: both fists closed on the pole, the fists lower (c5phlegyas4's armpit fix: fist z 1.13-1.21), the pole clear of the body.
+    - Poling: the left grip is on the pole's line (1.0 cm off) but its fingers stay straight: an OPEN left hand against the pole (front and game close-ups). The vault's left hand is a loose cup with the pole across its fingers. The right fist is closed in every pose. See open faults.
+    - The pole planted at rest: wrist.r 36 as the gate reads it (cap 35, under the gate's 1-degree tolerance; unchanged since A4).
 
-- To be fixed in b5 (above): the left wrist past its cap in five pole poses, the open left hand in poling, the vault's left forearm under his mouth from the front, and the thrust's arm_in.r 41.
+## Open faults (A4 + A5 sheets) and what is accepted
+
+- Fixed in b5 (above): the left wrist past its cap in five pole poses, the vault's left forearm under his mouth from the front, the thrust's arm_in.r 41.
+- Open (gate page only, the rig is not at fault): the gate page's left fingers stay straight in poling and loose in the vault (the right fist and the left in the sweep and tow close fine, so the finger rig closes). The clips key their own finger curl; the gate B pages check every left hand on the pole.
 - Accepted minor (close-up only; judged at the game camera they do not show):
   - Raise 140, both arms: a glossy stretched band down the coat's side under the armpit (edges past 2.2: left 381, right 383). It is clean at the game camera (bar sheets 25 / 30).
   - Out 90, right: a small dark notch at the top of the armpit.
@@ -129,7 +138,11 @@ No clips are keyed. This pack waits for the owner's gate A review.
 
 ## Godot check (the game's own renderer)
 
-- The A3 glb was posed in Godot 4.7 (Forward+, D3D12) with the same bone turns (`godot_b3__*`). The A4 glb's shots (g2: the wrist band at roll 80, flex 35 and side 30, the armpits) wait for the render window.
+- The A3 glb was posed in Godot 4.7 (Forward+, D3D12) with the same bone turns (`godot_b3__*`).
+- The A4 (b4) glb, the glb on the branch: `godot_b4__*` (g2, 33 shots, 2026-12-26 06:46Z; import rc 0, shots rc 0). Looked at full size (c5phlegyas4 all 33; c5phlegyas5 re-checked r_out110_front and l_roll80_out):
+  - backs at rest and with the left arm bent: the light/dark zig-zags on the coat's upper back are the texture's own paint (the same at rest), not deformation;
+  - armpits out 90 / 110 / up 140: the left folds naturally; the right coat under the armpit is a smooth pale stretched band in the FRONT close-up only; clean at the game camera;
+  - the wrist band at roll 80 / flex 35 / side 30 (0.28 m close-ups): layered flaps with ragged rims and small rim spikes (the band's own wrapped geometry; the same at rest in Blender). A few pixels at the game camera. Accepted minor.
 - The coat's back with the arm bent is clean in Godot. The dark wedges and blotches in some posed Blender back views are Workbench's studio specular on Blender's normals. The `diag_b3__*` renders show the same pose three ways in Blender:
   - with the imported normals: patches;
   - with the normals cleared: facets;
@@ -378,5 +391,39 @@ No clips are keyed. This pack waits for the owner's gate A review.
 - godot_b3__12_r_out110_game.jpg
 - godot_b3__13_r_up140_front.jpg
 - godot_b3__14_r_up140_game.jpg
+- godot_b4__00_rest_back.jpg
+- godot_b4__01_bentL_back.jpg
+- godot_b4__02_bentL_game.jpg
+- godot_b4__03_l_out90_front.jpg
+- godot_b4__04_l_out90_game.jpg
+- godot_b4__05_l_out110_front.jpg
+- godot_b4__06_l_out110_game.jpg
+- godot_b4__07_l_up140_front.jpg
+- godot_b4__08_l_up140_game.jpg
+- godot_b4__09_r_out90_front.jpg
+- godot_b4__10_r_out90_game.jpg
+- godot_b4__11_r_out110_front.jpg
+- godot_b4__12_r_out110_game.jpg
+- godot_b4__13_r_up140_front.jpg
+- godot_b4__14_r_up140_game.jpg
+- godot_b4__15_l_roll80_out.jpg
+- godot_b4__16_l_roll80_back.jpg
+- godot_b4__17_l_roll80_front.jpg
+- godot_b4__18_l_flex35_out.jpg
+- godot_b4__19_l_flex35_back.jpg
+- godot_b4__20_l_flex35_front.jpg
+- godot_b4__21_l_side30_out.jpg
+- godot_b4__22_l_side30_back.jpg
+- godot_b4__23_l_side30_front.jpg
+- godot_b4__24_r_roll80_out.jpg
+- godot_b4__25_r_roll80_back.jpg
+- godot_b4__26_r_roll80_front.jpg
+- godot_b4__27_r_flex35_out.jpg
+- godot_b4__28_r_flex35_back.jpg
+- godot_b4__29_r_flex35_front.jpg
+- godot_b4__30_r_side30_out.jpg
+- godot_b4__31_r_side30_back.jpg
+- godot_b4__32_r_side30_front.jpg
+- report_A5.json
 - wg__94_zz_weapon.jpg
 - wg__97_zz_gait.jpg
