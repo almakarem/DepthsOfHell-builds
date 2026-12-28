@@ -1,7 +1,8 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 1b80bde0 (through effects-origin-nb) and the warm Moon since 2026-12-28 (tip 579de88f).
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build **c6d1d793** (next-build fast-forwarded to effects-origin-nb's tip on 12-28; warden-nb 579de88f already contains it, checked with merge-base --is-ancestor, so no new merge) and the warm Moon since 2026-12-28 (tip 579de88f; the pre-READY review fixes on top, tip 0b7af19b, pushed).
 - **SHARED change for the build thread:** `shaders/particle_mix.gdshader`, a GL/Mobile-only floor fade for every mixed puff in the game. Forward+ is identical. See the section "SHARED change" below.
+- **SHARED changes 3 and 4 (12-28, the pre-READY review), for the build thread:** one line in `scripts/combat/combat.gd` (Duskbinder's extra Break, on warden-fx 5e7b5863) and one case in `scripts/combat/boss_gem_fx.gd` (his drops' colour, warden-nb 9666db73). The GL floor fade (SHARED change) is narrowed to the quad's own size (warden-nb 1d25da98). See those sections.
 - **SHARED change 2, for the effects thread (review) and then the build thread:** branch `effects-origin-nb` e4293a39 + follow-up c6d1d793, on next-build 1b80bde0 alone, so it can be taken by itself. Every shared particle effect is placed before it enters the tree; before, each left a stray particle at its parent's origin (a room's middle). See "SHARED change 2" below.
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
@@ -66,6 +67,12 @@
 | f3937f71 | warden-fight d18e8095 (take tool only: then.far, shared dust and a burst made on the world 6 m off the hero) | none |
 | 2c5c64f0 | warden-fx 0686a812 (BurdenWeight's falling ash passes Vector3.ZERO; floor_drop's note) | none |
 | 579de88f | **effects-origin-nb c6d1d793** (the ZERO callers: motion.gd x4, dawn_arc.gd, pickup.gd, player.gd, effects.gd doc). **Pushed 2026-12-28** after t55 (effects_origin, props, olivier_kit_fx, stamina_casting, gideon_drops, clarity, vfx_olivier, vfx_inquisitor, warden_fx_*, warden_hooks, warden_bar2, warden_win): ALL TESTS PASSED, 567 ok, 0 script errors | none (player.gd auto-merged) |
+| 40454ec0 | warden-fight e3d44364 (pre-READY review fixes: spoils claimed before the Hall, Duskbinder given on claim; no second torch per Dark; creeps cut; one set of Swallows islands; one Pit Charge furrow and its drag stopped; the Balance levels off and goes; scheduled blows called off by end_moves or a set piece; lethal bursts held under the Swallows and Tithe lines; a failed Tithe ends Fallen Oath; co-op: Face the Warden and console warden off, remote copies idle; tests warden_review) | tests/run_tests.gd group list: ours, with "warden_review" added after "warden_keepers" |
+| dbc9171f | warden-fx 5e7b5863 (review fixes: the bitten Binding Chain reeled home; the thrown Balance tips, no second model; emitters placed before they enter; BurdenWeight's ash amount at steps; weakrefs in Cage and hook_back; DarkOfPit scan every 0.5 s; his Gideon cracks in his group; Duskbinder floor_foe on valid states only; **SHARED change 3** in combat.gd) | none |
+| 1d25da98 | warden-nb's own commit: particle_mix's GL fade over min(0.25, the quad's half-height) (SHARED change, narrowed) | - |
+| 9666db73 | warden-nb's own commit: **SHARED change 4**, BossGemFx.boss_color warden_pit | - |
+| 18dae5f1 | warden-fight f6cd83e7 (spoils with no room in the bag or the stash come along and lie beside him in the Hall; never held in the Pit) | none |
+| 0b7af19b | warden-fight cc766217 (warden_review: a bitten Binding Chain is his chain plus the Bound's floor tether, 2 each cast). **Pushed 2026-12-28.** Results:<br>- t58a on 18dae5f1 (warden, duskbinder): 1 FAIL, in the test's count only (fixed by cc766217), 0 script errors.<br>- t58b on 18dae5f1 (wk_, boss, break_meter, slams, stagger, miniboss, effects_origin, combat_fx, coop_rules): ALL TESTS PASSED, 0 script errors, Godot exited with no crash line.<br>- t59a on 0b7af19b (warden_review, warden_drops, warden_win): ALL TESTS PASSED.<br>- Stills (builds d0dda553, warden/final/review_*): GL and D3D12 crater puff and abyss, GL before at dbc9171f (fx_gl6b, fx_ab6b), the D3D12 bar-2 game-camera set (Dark, Snuff, Tithe, win); no SHADER/SCRIPT ERROR.<br>- rj_* joint sets reviewed full size (39 sheets): no faults. | none |
 
 ## SHARED change: shaders/particle_mix.gdshader (warden-nb ece1a473 + 68935283), for the build thread
 
@@ -84,6 +91,7 @@
   - D3D12 fx_dx3 (unchanged);
   - no SHADER ERROR on GL or D3D12;
   - headless effects groups: no new failures (see the ece1a473, 68935283 row).
+- **Narrowed 12-28 (warden-nb 1d25da98, the pre-READY review):** the fade runs over the smaller of 0.25 m and the quad's own half-height (`floor_fs = clamp(abs(VERTEX.y) * length(MODEL_MATRIX[1].xyz), 0.005, FLOOR_SOFT)`, a varying; `soft = smoothstep(0.0, floor_fs, floor_h)`). A small spark or ember near the floor (a few cm across) had kept only a sliver of its alpha over the full 0.25 m; a big puff fades as before. GL only, like the rest. Proof: GL and D3D12 crater (fx_gl6, fx_dx6) and abyss (fx_ab6, fx_abd6) stills, and the same GL stills before it at dbc9171f (fx_gl6b, fx_ab6b).
 - **Warden-only, corrected 12-28:** the near-black blob beside the hero at the unbind on GL was **not** the crater dust and not this shader. It was the floor drop's ten Effects.dust, each leaving its first puff at the Pit's middle (see SHARED change 2). The crater-dust change once noted here was dropped and never pushed. warden-fx 3a8fbd28 makes the floor drop's emitters on holders that already stand at their spots.
 
 ## SHARED change 2: Effects placed before they enter the tree (effects-origin-nb e4293a39), for the effects and build threads
@@ -91,6 +99,7 @@
 - **Branch:** `effects-origin-nb`, on next-build 1b80bde0. Merged into warden-nb as db3680cd and 579de88f.
   - e4293a39: the fix and the test.
   - **c6d1d793, a follow-up:** callers that place the node on its parent themselves pass Vector3.ZERO (see below).
+- **In next-build:** next-build is c6d1d793 (both commits; 289 ok, 0 FAIL on the build thread's side).
 - **Review:** e4293a39 was reviewed and passed by the effects thread (add_at and the ZERO carrier path both OK; 193 ok on its own tree), and handed to the build thread by them. **warden-nb carries it until next-build has it.**
   - The follow-up c6d1d793 came after their pass, from a fresh review here. It needs the same path: the effects thread, then the build thread.
 - **Cause:** a CPUParticles3D that enters the tree emitting fires its first particles at once (its NOTIFICATION_ENTER_TREE runs `_update_internal()` when time is 0), wherever it stands then.
@@ -112,6 +121,13 @@
   - Found with a scan for any `Effects._particles/embers/flame/debris/trail` result that is re-placed within 15 lines with a non-ZERO spot.
   - The rest of the scan's hits pass a true world spot (luvart_look.gd:550, sins.gd:789/797, player.gd:2577), so they are fine.
   - On warden-fx, BurdenWeight's ash (warden_fx.gd:1741) is fixed the same way (0686a812).
+- **Follow-ups, open:**
+  - **Make the Warden fight co-op aware (warden-fight, next round).** For now "Face the Warden" (WardenFight.can_challenge) and the console's `warden` are off while co-op is live, and a guest's copy of him (WardenPit.remote) runs none of his fight, only its clip events to the looks. Still to do: the party into the Pit together, the set pieces' checks over every hero (most already loop Coop.heroes), his reset on a co-op wipe, his drops through CoopLoot.
+  - **Co-op guests' Duskbinder "down" (warden-fx + shared net).** A guest's down blow throws only the guest's own copy of the mob; the host's mob is not floored and gets no extra Break. Forwarding it needs a new field in CoopEnemies.hit_react's "r" row (the down time and the boss_break share), a handler in `_on_react` on the host, and the flag in Combat.hit's info for the guest's blow: three files, two of them shared, so it is not in this round.
+  - **WardenSound.stop_events can't cancel a line already handed to Sfx.say** (warden-audio + shared Sfx). Its own delayed lines are cancelled (`_epoch`), but Sfx.say waits up to 4 s for another voice to finish and then speaks regardless. A cancel in Sfx.say (an epoch it checks after its waits) would fix it for everyone; warden_sound's tests lean on Sfx._said, so it is left to the audio thread. The stand-in has the same limit.
+  - **Console `kill` on the Warden now steps through his set pieces:** The Pit Swallows, then the Unbound, then the Blood Tithe, then the kneel (each lethal burst is held under the next set piece's line until it has begun). Main accepted this.
+  - **The first particle has default settings.** At ENTER_TREE it is born before the caller sets one_shot, shape and velocities, so it uses the defaults. It is in the right spot now. A central guard is offered to the effects and build threads, their call: `speed_scale = 0` before add_child, restored on `tree_entered` (one-shot). The first particles then come one frame later, with the caller's final position and settings, whatever the caller's convention.
+  - **Warden-only (warden-fx floor_drop):** its spot holders and the WardenDropDust ring are not in WardenFx.GROUP. A stop_all (restart) within about 1.2 s of the unbind leaves the ring's dust visible for at most about 1 s; the holders free themselves by 2.3 s. Left as is: adding them to the group changes the `_live` counts the warden_fx tests read.
 - **Sites fixed (all with the add-then-place order):**
   - effects.gd: `_particles`, `debris`;
   - aria_fx.gd:350;
@@ -151,6 +167,20 @@
     - Exit leak warnings "2 ObjectDB instances / 1 resource": the same in the earlier tfx run.
   - **twfx3** (warden_fx_*, warden_hooks, warden_bar2, warden_win): ALL TESTS PASSED, 128 ok, 0 errors.
 - **Not run:** effects-origin-nb on its own tree. Taking the take tree off warden-nb would mean two full imports. Its 9 files are byte-identical in warden-nb, except run_tests.gd's merge resolution above.
+
+## SHARED change 3: scripts/combat/combat.gd, Duskbinder's extra Break (warden-fx 5e7b5863), for the build thread
+
+- **The one line** (Combat.hit, the hook warden-fx added for Duskbinder):
+  - was `Duskbinder.on_hit(player, w, enemy, opts)`
+  - now `Duskbinder.on_hit(player, w, enemy, opts.merged({"stagger": points}, true))`
+- **Effect:** a Duskbinder "down" blow on a Guardian or boss (which is never thrown down) fills its Break meter by `boss_break - 1` (0.5) times the points Combat.hit just added: those include the crit multiplier and the forge's Sundering bonus. Before, the extra was a share of the move's bare points, so a crit or a forged Duskbinder gave less extra Break than its own blow. Nothing else reads the merged dictionary; `opts` itself is unchanged.
+- **Scope:** only Duskbinder's blows (the line sits under `if w.def.has("duskbinder")`). No other weapon, no other path.
+- **Test:** duskbinder_moves checks the extra on a Break meter (`StaggerMeter` on the dummy: value == 10 x (boss_break - 1)) and that combat.gd hands on `points`. Run with the boss/break groups (t58b: boss, break_meter, slams, stagger, miniboss).
+
+## SHARED change 4: scripts/combat/boss_gem_fx.gd, the Warden's drops in his own colour (warden-nb 9666db73)
+
+- `BossGemFx.boss_color` gains `"warden_pit": return EMBER.darkened(0.35)`. His gem drop's glory (the ray, the ring, the sparks: BossGems.spawn_drops) was the holy gold every boss without a case falls back to (HOLY). No other boss changes.
+- On warden-nb, not warden-fx: boss_gem_fx.gd is next-build's file and warden-fx's copy of it is older.
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
@@ -395,6 +425,7 @@ The rest merged cleanly: warden_pit.gd (the fist throw), warden_fight_take.gd, t
 - **Python:** guardian_events.py parses.
 
 ## Changelog
+- 2026-12-28: the pre-READY review fixes. warden-fight e3d44364 + f6cd83e7, warden-fx 5e7b5863, merged as 40454ec0 / dbc9171f / 18dae5f1 (one conflict: run_tests.gd's group list, ours kept and "warden_review" added after "warden_keepers"); warden-nb's own 1d25da98 (particle_mix narrowed) and 9666db73 (SHARED change 4). SHARED change 3 rides in with warden-fx. Follow-ups above: co-op aware fight, guests' Duskbinder down, WardenSound and Sfx.say, console kill.
 - 2026-12-25: merges 1-7 (this file's first version).
 - 2026-12-25: merges 8 (warden-body READY b586131f) and 9 (warden-fight 628a8d2f).
 - 2026-12-25: merges 10-11 (warden-fight 2687c535, 72401dda), no conflicts.
