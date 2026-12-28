@@ -1,6 +1,6 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 7b3546f3 and the warm Moon since 2026-12-28 (tip caf1d0d6).
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 7b3546f3 and the warm Moon since 2026-12-28 (tip 085754d5).
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
 - The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
@@ -53,9 +53,13 @@
 | 9a0b970e | next-build 7b3546f3 (the Gideon HoH reveal crash fix, hoh-reveal-crash) | none |
 | bfe955f9 | warden-fight d3b111e5 (the Warden stand-in's ember trail, crater dust and shadow creep timers hold the world by weakref) | none |
 | caf1d0d6 | warden-fx f7133b6a (33 commits: the SwingPose hand-read fix 75b4ef15, Duskbinder's 0.22 s draw ease, the shared HeroSprings change a607e1a4/86af3792, Hollow Hunger as ember pulses, the boss_gems [0] guards). **Pushed 2026-12-28** after tnb2 (warden,wk_,eclipse,oath_ on the take tree): 694 ok, 0 FAIL, no SCRIPT ERROR or Parse Error, Godot rc 0 with no crash line; one "Lambda capture" line is left (gideon_hoh_fx:884, a late Gideon HoH timer, the Polish thread's gideon-lambda), down from 13. The other 12 were traced by a debug copy with site prints (tools/py/dbginst.py, never committed) to warden_pit:1475 and warden_fight_standin:1133. | none |
+| 990e9982 | warden-fight 5c786c6e (take tool only: --fxdump/--fxhide walk into the 3D world under View, a SubViewportContainer; only the HUD's CanvasLayer is skipped). No conflicts. **Pushed 2026-12-28** with 085754d5. |
+| ece1a473, 68935283 | (commits on warden-nb, **shared shader for next-build**) shaders/particle_mix.gdshader: on Compatibility and Mobile a mixed puff fades out over 0.25 m of world height above the floor plane (y 0), passed from the vertex, so a puff centred at the floor no longer shows a hard straight cut where the floor hides its lower half (the GL dark disc at the Warden's unbind: his crater dust, WardenPool_crater, 0.5 m puffs at y 0.2). Only for a particle whose own centre (MODEL_MATRIX[3].y, per particle) is above -0.3 m; below -0.5 m full alpha (eased between), so dust or ash falling past the Pit's rim doesn't vanish at floor level. Forward+ keeps its soft-particle path, unchanged. Proof (builds warden/final/fx_glfade_*): GL before fx_gl2 / after fx_gl3, the abyss puff fx_ab (floor hidden), D3D12 fx_dx3; no SHADER ERROR on GL or D3D12. Headless combat_fx,vfx_,particle,dust,effects: 450 ok, 2 FAIL, both not from this change: vfx_ravus's hidden-mark check passes alone on base and tip; vfx_abbess's trail check (farthest <= 0.65 m) is timing-flaky, failing on the base 990e9982 too (0.80, 0.84 m; one base pass at 0.63). |
+| 085754d5 | warden-fight bd3839d7 (take tool only: then.abyss, the slam dust with its centre 2 m under the floor). No conflicts. **Pushed 2026-12-28.** |
 
-## Shared particle_mix on GL (pending warden-nb commit, for next-build)
-- On Compatibility and Mobile, a mixed puff fades over 0.25 m above the floor plane, **y 0 only** (patches/particle_mix_glfloor.gdshader). It goes in once fx_gl proves it, with GL before/after stills of the unbind disc and a Behemoth stomp's dust, plus the effects/particle/dust/combat_fx test groups. Forward+ keeps its own soft particles, unchanged.
+## Shared particle_mix on GL (in warden-nb ece1a473 + 68935283, for next-build)
+- On Compatibility and Mobile, a mixed puff fades over 0.25 m above the floor plane, **y 0 only**, and only while its own centre is above -0.3 m (see the rows above). Forward+ keeps its own soft particles, unchanged.
+- The crater dust is still a dark cluster on both renderers (its look: ASH at 0.6, 18 puffs). Only its hard GL cut is gone; its bottom now fades like D3D12's (about 16 px at zoom 8).
 - **Follow-up, not a blocker:** the fade is tied to y 0, so puffs on raised floors (stairs, platforms, bridges) still get the hard cut on GL. A per-room floor height (a global uniform, or a per-material floor_y) would cover them.
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
