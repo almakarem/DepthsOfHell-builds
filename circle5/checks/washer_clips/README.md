@@ -1,5 +1,7 @@
 # The Washer (Circle 5, G5-1): her own clips, gate B, numeric part
 
+**Latest: round 8, see `r8/README.md` (2026-12-28). This page is the round-4 numeric pack.**
+
 - Game branch: `c5-rig-washer`, round 4 commit `d1e753d1`.
 - Clips file: `assets/characters/guardians/washer/washer_clips.glb` (round 4, md5 `1082be34`).
 - The shroud is keyed per clip (`held_washer_<clip>`) in `washer_shroud.glb`.

@@ -1,0 +1,104 @@
+{
+ "boil": {
+  "body_min": 0.0,
+  "beater_min": 0.384,
+  "floor_min": 0.264,
+  "len_err": 0.033,
+  "seam_cm": 0.0,
+  "hang_max_deg": 36.6,
+  "body_min_at": "f85 p52",
+  "beater_min_at": "f41 p15"
+ },
+ "death": {
+  "body_min": 0.003,
+  "beater_min": 0.714,
+  "floor_min": 0.0,
+  "len_err": 0.036,
+  "seam_cm": 0.0,
+  "hang_max_deg": 95.7,
+  "body_min_at": "f6 p20",
+  "beater_min_at": "f4 p9"
+ },
+ "hit": {
+  "body_min": 0.0,
+  "beater_min": 0.192,
+  "floor_min": 0.315,
+  "len_err": 0.046,
+  "seam_cm": 0.0,
+  "hang_max_deg": 53.9,
+  "body_min_at": "f30 p42",
+  "beater_min_at": "f25 p45"
+ },
+ "idle": {
+  "body_min": 0.001,
+  "beater_min": 0.058,
+  "floor_min": 0.35,
+  "len_err": 0.021,
+  "seam_cm": 7.6,
+  "hang_max_deg": 41.0,
+  "body_min_at": "f163 p15",
+  "beater_min_at": "f101 p16",
+  "seam_key_deg": 0.0
+ },
+ "lash": {
+  "body_min": 0.0,
+  "beater_min": 0.489,
+  "floor_min": 0.07,
+  "len_err": 0.031,
+  "seam_cm": 0.0,
+  "hang_max_deg": 37.7,
+  "body_min_at": "f48 p41",
+  "beater_min_at": "f46 p21"
+ },
+ "roar": {
+  "body_min": 0.003,
+  "beater_min": 0.664,
+  "floor_min": 0.241,
+  "len_err": 0.03,
+  "seam_cm": 0.0,
+  "hang_max_deg": 23.0,
+  "body_min_at": "f130 p13",
+  "beater_min_at": "f0 p14"
+ },
+ "slam": {
+  "body_min": 0.0,
+  "beater_min": 0.438,
+  "floor_min": 0.09,
+  "len_err": 0.077,
+  "seam_cm": 0.0,
+  "hang_max_deg": 108.8,
+  "body_min_at": "f63 p48",
+  "beater_min_at": "f20 p35"
+ },
+ "throw": {
+  "body_min": 0.0,
+  "beater_min": 0.617,
+  "floor_min": 0.009,
+  "len_err": 0.102,
+  "seam_cm": 0.0,
+  "hang_max_deg": 145.1,
+  "body_min_at": "f57 p36",
+  "beater_min_at": "f105 p19"
+ },
+ "walk": {
+  "body_min": 0.017,
+  "beater_min": 0.673,
+  "floor_min": 0.342,
+  "len_err": 0.028,
+  "seam_cm": 1.1,
+  "hang_max_deg": 13.9,
+  "body_min_at": "f4 p54",
+  "beater_min_at": "f37 p54",
+  "seam_key_deg": 0.1
+ },
+ "wrap": {
+  "body_min": 0.0,
+  "beater_min": 0.008,
+  "floor_min": 0.252,
+  "len_err": 0.051,
+  "seam_cm": 0.0,
+  "hang_max_deg": 68.6,
+  "body_min_at": "f120 p50",
+  "beater_min_at": "f92 p50"
+ }
+}
