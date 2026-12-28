@@ -1,0 +1,15 @@
+death      181 fr | flex max l  89.7 r  89.7 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 7/21/21 r 8/21/21 | pole 15.5
+grumble    133 fr | flex max l  67.9 r  70.6 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 0/1/1 r 0/0/0 | pole 0.4
+hit         37 fr | flex max l  66.4 r  62.8 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 5/10/8 r 5/5/5 | pole 5.2
+idle       217 fr | flex max l  67.5 r  64.7 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 0/0/0 r 0/0/0 | pole 0.0
+kneel      145 fr | flex max l  78.3 r  81.0 | roll l [-0.0, 0.0] r [0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 9/8/7 r 8/10/10 | pole 1.9
+ram         73 fr | flex max l  48.7 r  51.1 | roll l [-0.0, 0.0] r [0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 0/1/1 r 1/0/0 | pole 0.2
+roar       169 fr | flex max l 116.7 r 126.2 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 28/22/49 r 3/6/10 | pole 7.2
+row        145 fr | flex max l  43.6 r  75.4 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 0/0/0 r 1/1/2 | pole 4.1
+run         44 fr | flex max l  81.3 r  75.4 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 1/1/1 r 1/1/1 | pole 0.2
+sweep      121 fr | flex max l  73.7 r  86.5 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 5/5/4 r 3/3/4 | pole 3.1
+tow        115 fr | flex max l  69.6 r  93.8 | roll l [-0.0, 0.0] r [0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 6/4/3 r 9/9/9 | pole 3.8
+vault      229 fr | flex max l 112.1 r 127.7 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 10/21/49 r 6/7/20 | pole 6.2
+walk        73 fr | flex max l  72.5 r  66.5 | roll l [-0.0, 0.0] r [-0.0, 0.0] | flex>110 & |roll|>60: l 0 r 0 | roll step l 0.0 r 0.0 | turn/frame l 0/1/1 r 1/1/1 | pole 0.0
+wrote E:/doh_work/c5/c5phlegyas5/out/b16_arm.json
+memcap c5phlegyas5_b16arm: peak 0.5 GB of cap 4.0 GB, rc 0

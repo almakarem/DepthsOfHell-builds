@@ -1,0 +1,1189 @@
+{
+ "death": {
+  "frames": 181,
+  "l": {
+   "flex_max": 89.7,
+   "flex_at": 84,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 79,
+   "wrist_roll_range": [
+    -55.2,
+    4.1
+   ],
+   "wrist_roll_step_max": 12.2,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 7.0,
+     "at": 13,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 20.9,
+     "at": 89,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 20.8,
+     "at": 89,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 89.7,
+   "flex_at": 84,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 2,
+   "wrist_roll_range": [
+    -58.4,
+    9.2
+   ],
+   "wrist_roll_step_max": 13.7,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 7.9,
+     "at": 13,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 20.9,
+     "at": 89,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 20.8,
+     "at": 89,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 15.5,
+   "at": 13,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "grumble": {
+  "frames": 133,
+  "l": {
+   "flex_max": 67.9,
+   "flex_at": 63,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 37,
+   "wrist_roll_range": [
+    -9.5,
+    -0.0
+   ],
+   "wrist_roll_step_max": 8.3,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.5,
+     "at": 78,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.6,
+     "at": 81,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.6,
+     "at": 81,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 70.6,
+   "flex_at": 19,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 64,
+   "wrist_roll_range": [
+    165.6,
+    166.9
+   ],
+   "wrist_roll_step_max": 0.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.2,
+     "at": 75,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.4,
+     "at": 75,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.4,
+     "at": 75,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 0.4,
+   "at": 75,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "hit": {
+  "frames": 37,
+  "l": {
+   "flex_max": 66.4,
+   "flex_at": 36,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 15,
+   "wrist_roll_range": [
+    -53.9,
+    -49.1
+   ],
+   "wrist_roll_step_max": 1.5,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 5.3,
+     "at": 16,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 9.5,
+     "at": 2,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 8.5,
+     "at": 2,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 62.8,
+   "flex_at": 36,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 1,
+   "wrist_roll_range": [
+    -50.2,
+    -28.5
+   ],
+   "wrist_roll_step_max": 5.2,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 5.1,
+     "at": 1,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 5.0,
+     "at": 2,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 5.0,
+     "at": 2,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 5.2,
+   "at": 2,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "idle": {
+  "frames": 217,
+  "l": {
+   "flex_max": 67.5,
+   "flex_at": 46,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 29,
+   "wrist_roll_range": [
+    -50.6,
+    -49.5
+   ],
+   "wrist_roll_step_max": 0.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.4,
+     "at": 7,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.1,
+     "at": 168,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.1,
+     "at": 46,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 64.7,
+   "flex_at": 53,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 9,
+   "wrist_roll_range": [
+    -28.9,
+    -27.7
+   ],
+   "wrist_roll_step_max": 0.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.1,
+     "at": 208,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.0,
+     "at": 208,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.0,
+     "at": 208,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 0.0,
+   "at": 212,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "kneel": {
+  "frames": 145,
+  "l": {
+   "flex_max": 78.3,
+   "flex_at": 43,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 20,
+   "wrist_roll_range": [
+    -78.6,
+    -45.1
+   ],
+   "wrist_roll_step_max": 2.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 9.2,
+     "at": 51,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 8.2,
+     "at": 61,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 6.7,
+     "at": 51,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 81.0,
+   "flex_at": 43,
+   "roll_range": [
+    0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 42,
+   "wrist_roll_range": [
+    -77.9,
+    -28.5
+   ],
+   "wrist_roll_step_max": 3.0,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 8.2,
+     "at": 62,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 10.5,
+     "at": 62,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 10.3,
+     "at": 62,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 1.9,
+   "at": 64,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "ram": {
+  "frames": 73,
+  "l": {
+   "flex_max": 48.7,
+   "flex_at": 18,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 49,
+   "wrist_roll_range": [
+    -58.5,
+    -57.1
+   ],
+   "wrist_roll_step_max": 0.2,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.4,
+     "at": 3,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.7,
+     "at": 27,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.7,
+     "at": 27,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 51.1,
+   "flex_at": 42,
+   "roll_range": [
+    0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 70,
+   "wrist_roll_range": [
+    -50.7,
+    -48.4
+   ],
+   "wrist_roll_step_max": 0.5,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.6,
+     "at": 9,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.5,
+     "at": 9,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.3,
+     "at": 8,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 0.2,
+   "at": 2,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "roar": {
+  "frames": 169,
+  "l": {
+   "flex_max": 116.7,
+   "flex_at": 26,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": 0.0,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 122,
+   "wrist_roll_range": [
+    -178.4,
+    179.0
+   ],
+   "wrist_roll_step_max": 357.2,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 28.4,
+     "at": 26,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": [
+      26
+     ]
+    },
+    "forearm": {
+     "max_deg_frame": 21.8,
+     "at": 127,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 48.6,
+     "at": 127,
+     "over45": 1,
+     "over30": 4,
+     "turn_back_spikes": [
+      26
+     ]
+    }
+   }
+  },
+  "r": {
+   "flex_max": 126.2,
+   "flex_at": 40,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": 0.0,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 63,
+   "wrist_roll_range": [
+    -136.4,
+    -20.7
+   ],
+   "wrist_roll_step_max": 5.6,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 2.8,
+     "at": 89,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 6.2,
+     "at": 125,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 9.5,
+     "at": 90,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 7.2,
+   "at": 129,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "row": {
+  "frames": 145,
+  "l": {
+   "flex_max": 43.6,
+   "flex_at": 4,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 11,
+   "wrist_roll_range": [
+    -8.3,
+    -7.1
+   ],
+   "wrist_roll_step_max": 0.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.2,
+     "at": 87,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.2,
+     "at": 90,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.2,
+     "at": 90,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 75.4,
+   "flex_at": 80,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 82,
+   "wrist_roll_range": [
+    123.1,
+    168.4
+   ],
+   "wrist_roll_step_max": 3.8,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 1.0,
+     "at": 138,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.6,
+     "at": 121,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 2.4,
+     "at": 138,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 4.1,
+   "at": 138,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "run": {
+  "frames": 44,
+  "l": {
+   "flex_max": 81.3,
+   "flex_at": 21,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 23,
+   "wrist_roll_range": [
+    -51.7,
+    -48.8
+   ],
+   "wrist_roll_step_max": 0.5,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.9,
+     "at": 12,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.8,
+     "at": 25,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.8,
+     "at": 25,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 75.4,
+   "flex_at": 21,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 16,
+   "wrist_roll_range": [
+    -22.6,
+    -17.0
+   ],
+   "wrist_roll_step_max": 1.0,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.9,
+     "at": 39,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.7,
+     "at": 15,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.6,
+     "at": 15,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 0.2,
+   "at": 42,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "sweep": {
+  "frames": 121,
+  "l": {
+   "flex_max": 73.7,
+   "flex_at": 67,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 108,
+   "wrist_roll_range": [
+    -72.8,
+    -28.8
+   ],
+   "wrist_roll_step_max": 3.1,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 5.4,
+     "at": 59,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 5.1,
+     "at": 11,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 4.0,
+     "at": 50,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 86.5,
+   "flex_at": 67,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 80,
+   "wrist_roll_range": [
+    -55.1,
+    -20.2
+   ],
+   "wrist_roll_step_max": 2.4,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 3.1,
+     "at": 59,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 3.1,
+     "at": 60,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 3.6,
+     "at": 60,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 3.1,
+   "at": 59,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "tow": {
+  "frames": 115,
+  "l": {
+   "flex_max": 69.6,
+   "flex_at": 92,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 94,
+   "wrist_roll_range": [
+    -57.8,
+    -49.1
+   ],
+   "wrist_roll_step_max": 1.3,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 6.3,
+     "at": 45,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 3.9,
+     "at": 110,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 3.1,
+     "at": 44,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 93.8,
+   "flex_at": 92,
+   "roll_range": [
+    0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 94,
+   "wrist_roll_range": [
+    -52.8,
+    -16.2
+   ],
+   "wrist_roll_step_max": 5.6,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 8.7,
+     "at": 45,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 9.1,
+     "at": 45,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 8.7,
+     "at": 45,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 3.8,
+   "at": 44,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "vault": {
+  "frames": 229,
+  "l": {
+   "flex_max": 112.1,
+   "flex_at": 128,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": 0.0,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 13,
+   "wrist_roll_range": [
+    -166.4,
+    53.4
+   ],
+   "wrist_roll_step_max": 219.9,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 10.1,
+     "at": 93,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 21.3,
+     "at": 128,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 49.0,
+     "at": 128,
+     "over45": 1,
+     "over30": 2,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 127.7,
+   "flex_at": 68,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": 0.0,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 203,
+   "wrist_roll_range": [
+    -136.3,
+    -18.7
+   ],
+   "wrist_roll_step_max": 5.6,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 5.9,
+     "at": 92,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 7.4,
+     "at": 58,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 19.8,
+     "at": 92,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 6.2,
+   "at": 92,
+   "over45": 0,
+   "over30": 0
+  }
+ },
+ "walk": {
+  "frames": 73,
+  "l": {
+   "flex_max": 72.5,
+   "flex_at": 38,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 48,
+   "wrist_roll_range": [
+    -51.3,
+    -49.8
+   ],
+   "wrist_roll_step_max": 0.3,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 0.5,
+     "at": 38,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 0.6,
+     "at": 43,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.6,
+     "at": 43,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "r": {
+   "flex_max": 66.5,
+   "flex_at": 32,
+   "roll_range": [
+    -0.0,
+    0.0
+   ],
+   "roll_at_flex110_max": null,
+   "frames_flex110_roll60": 0,
+   "first_bad": [],
+   "roll_step_max": 0.0,
+   "roll_step_at": 30,
+   "wrist_roll_range": [
+    -28.9,
+    -26.4
+   ],
+   "wrist_roll_step_max": 0.4,
+   "turns": {
+    "upperarm": {
+     "max_deg_frame": 1.2,
+     "at": 65,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "forearm": {
+     "max_deg_frame": 1.2,
+     "at": 42,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    },
+    "hand": {
+     "max_deg_frame": 0.8,
+     "at": 24,
+     "over45": 0,
+     "over30": 0,
+     "turn_back_spikes": []
+    }
+   }
+  },
+  "pole_line": {
+   "max_deg_frame": 0.0,
+   "at": 41,
+   "over45": 0,
+   "over30": 0
+  }
+ }
+}

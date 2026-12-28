@@ -1,0 +1,34 @@
+rig nodes 91, skinned primitives 2, verts 53017
+pole: 4094 pts, shaft axis at x 0.004 z 0.000, 4 hook capsules
+  face death: band (haft + forearms) least gap 0.122 @f85 yaw -60 | haft over eyes/nose/mouth least gap 1.138 @f144 yaw -15
+phlegyas_death: 181 fr, body rev 85 dead 61 | spring rev 0 | stretch 9.946 flips 462 | skull iron 0.965 pole 0.535 | body-pole -0.033 (kilt_rb_lo) | left off-axis 5.28 cm, palm gap l 2.3 r 1.66 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover {'max_m': 0.0052, 'at': 57, 'frames_over_5mm': 1} | seam None
+  face grumble: band (haft + forearms) least gap -0.081 @f15 yaw -45 | haft over eyes/nose/mouth least gap -0.042 @f28 yaw -45
+  xcam grumble: 0: 0.0% worst f19 0.067 hull 0.1  5: 0.0% worst f19 0.093 hull 0.134  8: 0.0% worst f19 0.108 hull 0.131  10: 0.0% worst f19 0.118 hull 0.06  15: 0.0% worst f18 0.142 hull 0.027  port: 0.0% worst f0 9.0 hull 0.1
+  skiff grumble: iron push max -0.42 (soles), under water >= 0.014, dy jump 0.0009 @83, out of hull >= 0.712 | pole-hull 0.134 @132 (0 fr in) | body-wall 0.165 @4 foot.r | boot rim 0.323 wall 0.165 | lowest skin vs board 0.002
+phlegyas_grumble: 133 fr, body rev 3 dead 1 | spring rev 0 | stretch 10.826 flips 560 | skull iron 1.998 pole 0.178 | body-pole 0.178 (head) | left off-axis None cm, palm gap l None r -2.7 | face x 93 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover None | seam None
+  face hit: band (haft + forearms) least gap 0.52 @f4 yaw -75 | haft over eyes/nose/mouth least gap 0.634 @f36 yaw 15
+phlegyas_hit: 37 fr, body rev 23 dead 20 | spring rev 0 | stretch 10.054 flips 458 | skull iron 0.966 pole 0.535 | body-pole -0.032 (kilt_r) | left off-axis 1.42 cm, palm gap l -1.31 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover {'max_m': 0.002, 'at': 36, 'frames_over_5mm': 0} | seam None
+  face idle: band (haft + forearms) least gap 0.545 @f30 yaw 15 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_idle: 217 fr, body rev 8 dead 36 | spring rev 0 | stretch 10.132 flips 450 | skull iron 0.96 pole 0.53 | body-pole 0.03 (hips) | left off-axis 0.77 cm, palm gap l -2.86 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.0037 | hover {'max_m': 0.0044, 'at': 82, 'frames_over_5mm': 0} | seam {'max_joint_deg': 0.0, 'at': 'kilt_b_lo', 'hips_mm': 0.0}
+  face kneel: band (haft + forearms) least gap 0.251 @f68 yaw -60 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_kneel: 145 fr, body rev 61 dead 49 | spring rev 0 | stretch 10.393 flips 594 | skull iron 0.965 pole 0.461 | body-pole -0.018 (hips) | left off-axis 1.94 cm, palm gap l -1.31 r -2.7 | face x 0 | feet slide l 0.38 r 0.38 cm | floor 0.002 | hover {'max_m': 0.002, 'at': 143, 'frames_over_5mm': 0} | seam None
+  face ram: band (haft + forearms) least gap 0.397 @f14 yaw -75 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_ram: 73 fr, body rev 6 dead 17 | spring rev 0 | stretch 8.959 flips 461 | skull iron 1.249 pole 0.669 | body-pole 0.02 (kilt_r) | left off-axis 1.15 cm, palm gap l -2.83 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.0033 | hover {'max_m': 0.0048, 'at': 56, 'frames_over_5mm': 0} | seam {'max_joint_deg': 0.0, 'at': 'kilt_r_lo', 'hips_mm': 0.0}
+  face roar: band (haft + forearms) least gap -0.109 @f79 yaw -60 | haft over eyes/nose/mouth least gap -0.043 @f78 yaw -60
+phlegyas_roar: 169 fr, body rev 61 dead 90 | spring rev 0 | stretch 15.505 flips 608 | skull iron 0.591 pole 0.243 | body-pole -0.031 (spine) | left off-axis 1.5 cm, palm gap l -2.11 r -2.7 | face x 9 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover {'max_m': 0.002, 'at': 168, 'frames_over_5mm': 0} | seam None
+  face row: band (haft + forearms) least gap -0.075 @f142 yaw -30 | haft over eyes/nose/mouth least gap -0.043 @f76 yaw -45
+  xcam row: 0: 0.0% worst f78 0.054 hull 0.092  5: 0.0% worst f78 0.079 hull 0.075  8: 0.0% worst f78 0.093 hull 0.059  10: 0.0% worst f78 0.103 hull 0.022  15: 0.0% worst f78 0.126 hull 0.007  port: 0.0% worst f0 9.0 hull 0.092
+  skiff row: iron push max -0.451 (soles), under water >= 0.045, dy jump 0.073 @137, out of hull >= 0.663 | pole-hull 0.075 @54 (0 fr in) | body-wall 0.063 @144 kilt_r_lo | boot rim 0.278 wall 0.12 | lowest skin vs board 0.004
+phlegyas_row: 145 fr, body rev 1 dead 27 | spring rev 0 | stretch 11.474 flips 561 | skull iron 1.998 pole 0.102 | body-pole 0.102 (head) | left off-axis None cm, palm gap l None r -2.7 | face x 95 | feet slide l 0.0 r 0.0 cm | floor 0.004 | hover None | seam {'max_joint_deg': 0.0, 'at': 'kilt_r_lo', 'hips_mm': 0.0}
+  face run: band (haft + forearms) least gap 0.459 @f22 yaw 15 | haft over eyes/nose/mouth least gap 0.577 @f0 yaw 0
+phlegyas_run: 44 fr, body rev 50 dead 20 | spring rev 0 | stretch 10.204 flips 449 | skull iron 0.881 pole 0.442 | body-pole -0.009 (kilt_r) | left off-axis 0.79 cm, palm gap l -2.82 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor -0.0028 | hover None | seam {'max_joint_deg': 0.0, 'at': 'kilt_b_lo', 'hips_mm': 0.0}
+  face sweep: band (haft + forearms) least gap 0.304 @f67 yaw -60 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_sweep: 121 fr, body rev 103 dead 69 | spring rev 0 | stretch 9.99 flips 479 | skull iron 0.946 pole 0.52 | body-pole -0.033 (kilt_fl) | left off-axis 1.2 cm, palm gap l -2.88 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover None | seam None
+  face tow: band (haft + forearms) least gap 0.379 @f50 yaw -75 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_tow: 115 fr, body rev 54 dead 74 | spring rev 0 | stretch 10.508 flips 461 | skull iron 0.965 pole 0.534 | body-pole -0.033 (kilt_fr) | left off-axis 1.15 cm, palm gap l -2.64 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover {'max_m': 0.002, 'at': 114, 'frames_over_5mm': 0} | seam None
+  face vault: band (haft + forearms) least gap -0.01 @f87 yaw -60 | haft over eyes/nose/mouth least gap -0.007 @f38 yaw -60
+phlegyas_vault: 229 fr, body rev 125 dead 129 | spring rev 0 | stretch 15.495 flips 595 | skull iron 0.688 pole 0.192 | body-pole -0.033 (kilt_l_lo) | left off-axis 2.57 cm, palm gap l -1.97 r -2.7 | face x 7 | feet slide l 0.0 r 0.0 cm | floor 0.002 | hover {'max_m': 0.0077, 'at': 50, 'frames_over_5mm': 10} | seam None
+  face walk: band (haft + forearms) least gap 0.527 @f40 yaw 30 | haft over eyes/nose/mouth least gap 9.0 @f-1 yaw None
+phlegyas_walk: 73 fr, body rev 91 dead 37 | spring rev 0 | stretch 8.91 flips 451 | skull iron 0.937 pole 0.51 | body-pole -0.0 (kilt_r) | left off-axis 0.82 cm, palm gap l -2.81 r -2.7 | face x 0 | feet slide l 0.0 r 0.0 cm | floor -0.0045 | hover None | seam {'max_joint_deg': 0.0, 'at': 'lowerleg.l', 'hips_mm': 0.0}
+wrote E:/doh_work/c5/c5phlegyas5/out/b16_check.json
+memcap c5phlegyas5_b16gate: peak 0.7 GB of cap 4.0 GB, rc 0
