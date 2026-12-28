@@ -1,0 +1,968 @@
+TURN_RATE 0
+VIDEO_T0 frame=151
+CLIP f=0 t=0.00 gressil_roar rate=1.000 speed=0.00
+ST f=0 t=0.00 chase// phase=1
+VOICE f=42 t=0.70 voice_gressil_shout_aggro_1.mp3
+FOOT t=1 clip=gressil_roar planted_slide_l=2.77 planted_slide_r=1.60 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=80 t=1.33  rate=1.000 speed=0.00
+CLIP f=81 t=1.35 gressil_run rate=1.000 speed=5.42
+SPIKE f=81 clip=gressil_run toe=toes.l v=5.68 m/s yaw_d=-1.2 deg/frame root_d=0.090 m/frame toe_in_body=0.00 m/s playhead 0.000->0.000 (clip changed)
+SPIKE f=81 clip=gressil_run toe=toes.r v=5.21 m/s yaw_d=-1.2 deg/frame root_d=0.090 m/frame toe_in_body=0.00 m/s playhead 0.000->0.000 (clip changed)
+SPIKE f=82 clip=gressil_run toe=toes.l v=5.57 m/s yaw_d=-0.8 deg/frame root_d=0.090 m/frame toe_in_body=0.00 m/s playhead 0.000->0.000
+SPIKE f=82 clip=gressil_run toe=toes.r v=5.28 m/s yaw_d=-0.8 deg/frame root_d=0.090 m/frame toe_in_body=0.00 m/s playhead 0.000->0.000
+SPIKE f=83 clip=gressil_run toe=toes.l v=4.01 m/s yaw_d=-0.7 deg/frame root_d=0.090 m/frame toe_in_body=1.13 m/s playhead 0.000->0.017
+SPIKE f=84 clip=gressil_run toe=toes.l v=3.98 m/s yaw_d=-0.5 deg/frame root_d=0.090 m/frame toe_in_body=1.13 m/s playhead 0.017->0.033
+SPIKE f=85 clip=gressil_run toe=toes.l v=4.05 m/s yaw_d=-0.5 deg/frame root_d=0.090 m/frame toe_in_body=1.09 m/s playhead 0.033->0.050
+SPIKE f=86 clip=gressil_run toe=toes.l v=4.11 m/s yaw_d=-0.3 deg/frame root_d=0.090 m/frame toe_in_body=1.04 m/s playhead 0.050->0.067
+FOOT t=2 clip=gressil_run planted_slide_l=5.68 planted_slide_r=5.28 m/s lowest_toe=0.040 m speed=5.42
+CLIP f=138 t=2.30 gressil_fouling rate=2.400 speed=5.42
+ST f=138 t=2.30 windup//gressil_fouling phase=1
+ST f=169 t=2.82 active/gr_foul_walk/gressil_fouling phase=1
+BLOW f=169 t=2.82 move=gressil_fouling drawn_vs_aim=0.0 deg
+SPIKE f=170 clip=gressil_fouling toe=toes.l v=5.48 m/s yaw_d=5.7 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.240->1.263
+SPIKE f=170 clip=gressil_fouling toe=toes.r v=6.23 m/s yaw_d=5.7 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.240->1.263
+SPIKE f=171 clip=gressil_fouling toe=toes.l v=5.11 m/s yaw_d=4.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.263->1.287
+SPIKE f=171 clip=gressil_fouling toe=toes.r v=5.93 m/s yaw_d=4.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.263->1.287
+SPIKE f=172 clip=gressil_fouling toe=toes.l v=4.89 m/s yaw_d=3.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.287->1.310
+SPIKE f=172 clip=gressil_fouling toe=toes.r v=5.70 m/s yaw_d=3.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.287->1.310
+SPIKE f=173 clip=gressil_fouling toe=toes.l v=4.78 m/s yaw_d=2.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.310->1.333
+SPIKE f=173 clip=gressil_fouling toe=toes.r v=5.51 m/s yaw_d=2.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.310->1.333
+SPIKE f=174 clip=gressil_fouling toe=toes.l v=4.73 m/s yaw_d=2.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.333->1.357
+SPIKE f=174 clip=gressil_fouling toe=toes.r v=5.37 m/s yaw_d=2.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.333->1.357
+SPIKE f=175 clip=gressil_fouling toe=toes.l v=4.71 m/s yaw_d=1.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.357->1.380
+SPIKE f=175 clip=gressil_fouling toe=toes.r v=5.26 m/s yaw_d=1.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.357->1.380
+SPIKE f=176 clip=gressil_fouling toe=toes.l v=4.71 m/s yaw_d=1.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.380->1.403
+SPIKE f=176 clip=gressil_fouling toe=toes.r v=5.18 m/s yaw_d=1.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.380->1.403
+SPIKE f=177 clip=gressil_fouling toe=toes.l v=4.73 m/s yaw_d=1.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.403->1.427
+SPIKE f=177 clip=gressil_fouling toe=toes.r v=5.11 m/s yaw_d=1.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.403->1.427
+SPIKE f=178 clip=gressil_fouling toe=toes.l v=4.75 m/s yaw_d=1.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.427->1.450
+SPIKE f=178 clip=gressil_fouling toe=toes.r v=5.06 m/s yaw_d=1.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.427->1.450
+SPIKE f=179 clip=gressil_fouling toe=toes.l v=4.76 m/s yaw_d=0.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.450->1.473
+SPIKE f=179 clip=gressil_fouling toe=toes.r v=5.02 m/s yaw_d=0.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.450->1.473
+FOOT t=3 clip=gressil_fouling planted_slide_l=5.48 planted_slide_r=6.23 m/s lowest_toe=0.041 m speed=4.87
+SPIKE f=180 clip=gressil_fouling toe=toes.l v=4.78 m/s yaw_d=0.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.473->1.497
+SPIKE f=180 clip=gressil_fouling toe=toes.r v=4.99 m/s yaw_d=0.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.473->1.497
+SPIKE f=181 clip=gressil_fouling toe=toes.l v=4.80 m/s yaw_d=0.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.497->1.520
+SPIKE f=181 clip=gressil_fouling toe=toes.r v=4.97 m/s yaw_d=0.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.497->1.520
+SPIKE f=182 clip=gressil_fouling toe=toes.l v=4.81 m/s yaw_d=0.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.520->1.543
+SPIKE f=182 clip=gressil_fouling toe=toes.r v=4.95 m/s yaw_d=0.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.520->1.543
+SPIKE f=183 clip=gressil_fouling toe=toes.l v=4.82 m/s yaw_d=0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.543->1.567
+SPIKE f=183 clip=gressil_fouling toe=toes.r v=4.93 m/s yaw_d=0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.543->1.567
+SPIKE f=184 clip=gressil_fouling toe=toes.l v=4.83 m/s yaw_d=0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.567->1.590
+SPIKE f=184 clip=gressil_fouling toe=toes.r v=4.92 m/s yaw_d=0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.567->1.590
+SPIKE f=185 clip=gressil_fouling toe=toes.l v=4.84 m/s yaw_d=0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.590->1.613
+SPIKE f=185 clip=gressil_fouling toe=toes.r v=4.91 m/s yaw_d=0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.590->1.613
+SPIKE f=186 clip=gressil_fouling toe=toes.l v=4.85 m/s yaw_d=0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.613->1.637
+SPIKE f=186 clip=gressil_fouling toe=toes.r v=4.90 m/s yaw_d=0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.613->1.637
+SPIKE f=187 clip=gressil_fouling toe=toes.l v=4.85 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.637->1.660
+SPIKE f=187 clip=gressil_fouling toe=toes.r v=4.90 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.637->1.660
+SPIKE f=188 clip=gressil_fouling toe=toes.l v=4.86 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.660->1.683
+SPIKE f=188 clip=gressil_fouling toe=toes.r v=4.89 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.660->1.683
+SPIKE f=189 clip=gressil_fouling toe=toes.l v=4.86 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.683->1.707
+SPIKE f=189 clip=gressil_fouling toe=toes.r v=4.89 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.683->1.707
+SPIKE f=190 clip=gressil_fouling toe=toes.l v=4.86 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.707->1.730
+SPIKE f=190 clip=gressil_fouling toe=toes.r v=4.89 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.707->1.730
+SPIKE f=191 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.730->1.753
+SPIKE f=191 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.730->1.753
+SPIKE f=192 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.753->1.777
+SPIKE f=192 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.753->1.777
+SPIKE f=193 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.777->1.800
+SPIKE f=193 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.777->1.800
+SPIKE f=194 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.800->1.823
+SPIKE f=194 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.800->1.823
+SPIKE f=195 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.823->1.847
+SPIKE f=195 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.823->1.847
+SPIKE f=196 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.847->1.870
+SPIKE f=196 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.847->1.870
+SPIKE f=197 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.870->1.893
+SPIKE f=197 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.870->1.893
+SPIKE f=198 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.893->1.917
+SPIKE f=198 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.893->1.917
+SPIKE f=199 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.917->1.940
+SPIKE f=199 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.917->1.940
+SPIKE f=200 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.940->1.963
+SPIKE f=200 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.940->1.963
+SPIKE f=201 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.963->1.987
+SPIKE f=201 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.963->1.987
+SPIKE f=202 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.987->2.010
+SPIKE f=202 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.987->2.010
+SPIKE f=203 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.010->2.033
+SPIKE f=203 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.010->2.033
+SPIKE f=204 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.033->2.057
+SPIKE f=204 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.033->2.057
+SPIKE f=205 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.057->2.080
+SPIKE f=205 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.057->2.080
+SPIKE f=206 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.080->2.103
+SPIKE f=206 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.080->2.103
+SPIKE f=207 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.103->2.127
+SPIKE f=207 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.103->2.127
+SPIKE f=208 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.127->2.150
+SPIKE f=208 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.127->2.150
+SPIKE f=209 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.150->2.173
+SPIKE f=209 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.150->2.173
+SPIKE f=210 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.173->2.197
+SPIKE f=210 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.173->2.197
+SPIKE f=211 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.197->2.220
+SPIKE f=211 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.197->2.220
+SPIKE f=212 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.220->2.243
+SPIKE f=212 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.220->2.243
+SPIKE f=213 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.243->2.267
+SPIKE f=213 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.243->2.267
+SPIKE f=214 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.267->2.290
+SPIKE f=214 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.267->2.290
+SPIKE f=215 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.290->2.313
+SPIKE f=215 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.290->2.313
+SPIKE f=216 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.313->2.337
+SPIKE f=216 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.313->2.337
+SPIKE f=217 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.337->2.360
+SPIKE f=217 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.337->2.360
+SPIKE f=218 clip=gressil_fouling toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.360->2.383
+SPIKE f=218 clip=gressil_fouling toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.360->2.383
+CLIP f=219 t=3.65 gressil_run rate=1.000 speed=4.88
+SPIKE f=219 clip=gressil_run toe=toes.l v=4.87 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.383->0.000 (clip changed)
+SPIKE f=219 clip=gressil_run toe=toes.r v=4.88 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.383->0.000 (clip changed)
+SPIKE f=220 clip=gressil_run toe=toes.l v=3.38 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.13 m/s playhead 0.000->0.015
+SPIKE f=221 clip=gressil_run toe=toes.l v=3.38 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.13 m/s playhead 0.015->0.030
+SPIKE f=222 clip=gressil_run toe=toes.l v=3.41 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.11 m/s playhead 0.030->0.045
+SPIKE f=223 clip=gressil_run toe=toes.l v=3.48 m/s yaw_d=0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.06 m/s playhead 0.045->0.060
+FOOT t=4 clip=gressil_run planted_slide_l=4.88 planted_slide_r=4.99 m/s lowest_toe=0.040 m speed=4.88
+FOOT t=5 clip=gressil_run planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.100 m speed=4.87
+CLIP f=325 t=5.42 gressil_fouling rate=1.000 speed=0.00
+ST f=325 t=5.42 active/gr_foul/gressil_fouling phase=1
+FOOT t=6 clip=gressil_fouling planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=399 t=6.65  rate=1.000 speed=0.00
+FOOT t=7 clip= planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+FOOT t=8 clip= planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=506 t=8.43 gressil_idle rate=1.000 speed=0.00
+ST f=506 t=8.43 recover//gressil_fouling phase=1
+FOOT t=9 clip=gressil_idle planted_slide_l=2.19 planted_slide_r=0.04 m/s lowest_toe=0.036 m speed=0.00
+ST f=542 t=9.03 chase//gressil_fouling phase=1
+CLIP f=543 t=9.05 gressil_run rate=1.000 speed=5.42
+CLIP f=596 t=9.93 gressil_tide rate=0.999 speed=4.60
+ST f=596 t=9.93 windup//gressil_tide phase=1
+FOOT t=10 clip=gressil_tide planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.058 m speed=0.00
+ST f=656 t=10.93 recover//gressil_tide phase=1
+BLOW f=656 t=10.93 move=gressil_tide drawn_vs_aim=0.0 deg
+FOOT t=11 clip=gressil_tide planted_slide_l=2.68 planted_slide_r=0.00 m/s lowest_toe=0.042 m speed=0.00
+CLIP f=692 t=11.53 gressil_idle rate=1.000 speed=0.00
+ST f=710 t=11.83 chase//gressil_tide phase=1
+CLIP f=711 t=11.85 gressil_run rate=1.000 speed=4.60
+FOOT t=12 clip=gressil_run planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=4.60
+CLIP f=723 t=12.05 gressil_spray rate=1.000 speed=4.60
+ST f=723 t=12.05 windup//gressil_spray phase=1
+ST f=771 t=12.85 recover//gressil_spray phase=1
+BLOW f=771 t=12.85 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=13 clip=gressil_spray planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=806 t=13.43 gressil_idle rate=1.000 speed=0.00
+ST f=813 t=13.55 chase//gressil_spray phase=1
+CLIP f=814 t=13.57 gressil_run rate=1.000 speed=4.60
+SPIKE f=814 clip=gressil_run toe=toes.l v=4.54 m/s yaw_d=-0.0 deg/frame root_d=0.077 m/frame toe_in_body=0.44 m/s playhead 0.117->0.000 (clip changed)
+SPIKE f=814 clip=gressil_run toe=toes.r v=4.60 m/s yaw_d=-0.0 deg/frame root_d=0.077 m/frame toe_in_body=0.03 m/s playhead 0.117->0.000 (clip changed)
+SPIKE f=815 clip=gressil_run toe=toes.l v=4.54 m/s yaw_d=-0.0 deg/frame root_d=0.077 m/frame toe_in_body=0.05 m/s playhead 0.000->0.000
+FOOT t=14 clip=gressil_run planted_slide_l=4.54 planted_slide_r=4.60 m/s lowest_toe=0.037 m speed=4.60
+CLIP f=842 t=14.03 gressil_sprinkle rate=0.997 speed=4.60
+ST f=842 t=14.03 windup//gressil_sprinkle phase=1
+SPIKE f=880 clip=gressil_sprinkle toe=toes.l v=15.17 m/s yaw_d=35.4 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.615->0.631
+SPIKE f=880 clip=gressil_sprinkle toe=toes.r v=13.35 m/s yaw_d=35.4 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.615->0.631
+SPIKE f=881 clip=gressil_sprinkle toe=toes.l v=4.55 m/s yaw_d=0.1 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.631->0.650
+SPIKE f=881 clip=gressil_sprinkle toe=toes.r v=4.58 m/s yaw_d=0.1 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.631->0.650
+SPIKE f=882 clip=gressil_sprinkle toe=toes.l v=4.11 m/s yaw_d=0.1 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.650->0.668
+SPIKE f=882 clip=gressil_sprinkle toe=toes.r v=4.16 m/s yaw_d=0.1 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.650->0.668
+SPIKE f=883 clip=gressil_sprinkle toe=toes.l v=3.67 m/s yaw_d=0.2 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.668->0.687
+SPIKE f=883 clip=gressil_sprinkle toe=toes.r v=3.73 m/s yaw_d=0.2 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.668->0.687
+SPIKE f=884 clip=gressil_sprinkle toe=toes.l v=3.23 m/s yaw_d=0.2 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.687->0.705
+SPIKE f=884 clip=gressil_sprinkle toe=toes.r v=3.31 m/s yaw_d=0.2 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.687->0.705
+FOOT t=15 clip=gressil_sprinkle planted_slide_l=15.17 planted_slide_r=13.35 m/s lowest_toe=0.043 m speed=0.00
+SPIKE f=901 clip=gressil_sprinkle toe=toes.l v=8.57 m/s yaw_d=10.1 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 1.000->1.019
+SPIKE f=901 clip=gressil_sprinkle toe=toes.r v=11.08 m/s yaw_d=10.1 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 1.000->1.019
+SPIKE f=902 clip=gressil_sprinkle toe=toes.l v=8.56 m/s yaw_d=0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.019->1.039
+SPIKE f=902 clip=gressil_sprinkle toe=toes.r v=8.57 m/s yaw_d=0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.019->1.039
+SPIKE f=903 clip=gressil_sprinkle toe=toes.l v=8.13 m/s yaw_d=0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.039->1.059
+SPIKE f=903 clip=gressil_sprinkle toe=toes.r v=8.14 m/s yaw_d=0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.039->1.059
+SPIKE f=904 clip=gressil_sprinkle toe=toes.l v=7.69 m/s yaw_d=0.0 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.059->1.079
+SPIKE f=904 clip=gressil_sprinkle toe=toes.r v=7.71 m/s yaw_d=0.0 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.059->1.079
+SPIKE f=905 clip=gressil_sprinkle toe=toes.l v=7.26 m/s yaw_d=0.1 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.079->1.099
+SPIKE f=905 clip=gressil_sprinkle toe=toes.r v=7.28 m/s yaw_d=0.1 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.079->1.099
+SPIKE f=906 clip=gressil_sprinkle toe=toes.l v=6.82 m/s yaw_d=0.1 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.099->1.120
+SPIKE f=906 clip=gressil_sprinkle toe=toes.r v=6.84 m/s yaw_d=0.1 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.099->1.120
+SPIKE f=907 clip=gressil_sprinkle toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.120->1.140
+SPIKE f=907 clip=gressil_sprinkle toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.120->1.140
+SPIKE f=908 clip=gressil_sprinkle toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.140->1.160
+SPIKE f=908 clip=gressil_sprinkle toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.140->1.160
+SPIKE f=909 clip=gressil_sprinkle toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.160->1.180
+SPIKE f=909 clip=gressil_sprinkle toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.160->1.180
+SPIKE f=910 clip=gressil_sprinkle toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.180->1.200
+SPIKE f=910 clip=gressil_sprinkle toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.180->1.200
+SPIKE f=911 clip=gressil_sprinkle toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.200->1.220
+SPIKE f=911 clip=gressil_sprinkle toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.200->1.220
+SPIKE f=912 clip=gressil_sprinkle toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.220->1.240
+SPIKE f=912 clip=gressil_sprinkle toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.220->1.240
+SPIKE f=913 clip=gressil_sprinkle toe=toes.l v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 1.240->1.261
+SPIKE f=913 clip=gressil_sprinkle toe=toes.r v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 1.240->1.261
+SPIKE f=914 clip=gressil_sprinkle toe=toes.l v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.261->1.281
+SPIKE f=914 clip=gressil_sprinkle toe=toes.r v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.261->1.281
+ST f=922 t=15.37 recover//gressil_sprinkle phase=1
+BLOW f=922 t=15.37 move=gressil_sprinkle drawn_vs_aim=0.0 deg
+CLIP f=934 t=15.57 gressil_idle rate=1.000 speed=0.00
+FOOT t=16 clip=gressil_idle planted_slide_l=8.57 planted_slide_r=11.08 m/s lowest_toe=0.037 m speed=0.00
+ST f=970 t=16.17 chase//gressil_sprinkle phase=1
+CLIP f=971 t=16.18 gressil_run rate=1.000 speed=5.42
+CLIP f=975 t=16.25 gressil_tide rate=0.999 speed=5.42
+ST f=975 t=16.25 windup//gressil_tide phase=1
+FOOT t=17 clip=gressil_tide planted_slide_l=0.78 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=1035 t=17.25 recover//gressil_tide phase=1
+BLOW f=1035 t=17.25 move=gressil_tide drawn_vs_aim=0.0 deg
+CLIP f=1071 t=17.85 gressil_idle rate=1.000 speed=0.00
+FOOT t=18 clip=gressil_idle planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.038 m speed=0.00
+ST f=1094 t=18.23 chase//gressil_tide phase=1
+CLIP f=1095 t=18.25 gressil_fouling rate=2.400 speed=0.00
+ST f=1095 t=18.25 windup//gressil_fouling phase=1
+ST f=1126 t=18.77 active/gr_foul_walk/gressil_fouling phase=1
+BLOW f=1126 t=18.77 move=gressil_fouling drawn_vs_aim=0.0 deg
+SPIKE f=1127 clip=gressil_fouling toe=toes.l v=14.89 m/s yaw_d=-28.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.240->1.263
+SPIKE f=1127 clip=gressil_fouling toe=toes.r v=11.71 m/s yaw_d=-28.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.240->1.263
+SPIKE f=1128 clip=gressil_fouling toe=toes.l v=13.81 m/s yaw_d=-22.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.263->1.287
+SPIKE f=1128 clip=gressil_fouling toe=toes.r v=9.90 m/s yaw_d=-22.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.263->1.287
+SPIKE f=1129 clip=gressil_fouling toe=toes.l v=12.43 m/s yaw_d=-17.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.287->1.310
+SPIKE f=1129 clip=gressil_fouling toe=toes.r v=8.22 m/s yaw_d=-17.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.287->1.310
+SPIKE f=1130 clip=gressil_fouling toe=toes.l v=11.01 m/s yaw_d=-14.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.310->1.333
+SPIKE f=1130 clip=gressil_fouling toe=toes.r v=6.86 m/s yaw_d=-14.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.310->1.333
+SPIKE f=1131 clip=gressil_fouling toe=toes.l v=9.72 m/s yaw_d=-11.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.333->1.357
+SPIKE f=1131 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-11.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.333->1.357
+SPIKE f=1132 clip=gressil_fouling toe=toes.l v=8.62 m/s yaw_d=-9.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.357->1.380
+SPIKE f=1132 clip=gressil_fouling toe=toes.r v=5.19 m/s yaw_d=-9.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.357->1.380
+SPIKE f=1133 clip=gressil_fouling toe=toes.l v=7.73 m/s yaw_d=-7.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.380->1.403
+SPIKE f=1133 clip=gressil_fouling toe=toes.r v=4.79 m/s yaw_d=-7.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.380->1.403
+SPIKE f=1134 clip=gressil_fouling toe=toes.l v=7.02 m/s yaw_d=-5.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.403->1.427
+SPIKE f=1134 clip=gressil_fouling toe=toes.r v=4.58 m/s yaw_d=-5.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.403->1.427
+SPIKE f=1135 clip=gressil_fouling toe=toes.l v=6.48 m/s yaw_d=-4.7 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.427->1.450
+SPIKE f=1135 clip=gressil_fouling toe=toes.r v=4.50 m/s yaw_d=-4.7 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.427->1.450
+SPIKE f=1136 clip=gressil_fouling toe=toes.l v=6.07 m/s yaw_d=-3.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.450->1.473
+SPIKE f=1136 clip=gressil_fouling toe=toes.r v=4.49 m/s yaw_d=-3.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.450->1.473
+SPIKE f=1137 clip=gressil_fouling toe=toes.l v=5.77 m/s yaw_d=-3.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.473->1.497
+SPIKE f=1137 clip=gressil_fouling toe=toes.r v=4.51 m/s yaw_d=-3.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.473->1.497
+SPIKE f=1138 clip=gressil_fouling toe=toes.l v=5.54 m/s yaw_d=-2.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.497->1.520
+SPIKE f=1138 clip=gressil_fouling toe=toes.r v=4.55 m/s yaw_d=-2.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.497->1.520
+SPIKE f=1139 clip=gressil_fouling toe=toes.l v=5.38 m/s yaw_d=-1.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.520->1.543
+SPIKE f=1139 clip=gressil_fouling toe=toes.r v=4.60 m/s yaw_d=-1.9 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.520->1.543
+FOOT t=19 clip=gressil_fouling planted_slide_l=14.89 planted_slide_r=11.71 m/s lowest_toe=0.037 m speed=4.87
+SPIKE f=1140 clip=gressil_fouling toe=toes.l v=5.25 m/s yaw_d=-1.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.543->1.567
+SPIKE f=1140 clip=gressil_fouling toe=toes.r v=4.64 m/s yaw_d=-1.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.543->1.567
+SPIKE f=1141 clip=gressil_fouling toe=toes.l v=5.16 m/s yaw_d=-1.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.567->1.590
+SPIKE f=1141 clip=gressil_fouling toe=toes.r v=4.68 m/s yaw_d=-1.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.567->1.590
+SPIKE f=1142 clip=gressil_fouling toe=toes.l v=5.10 m/s yaw_d=-1.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.590->1.613
+SPIKE f=1142 clip=gressil_fouling toe=toes.r v=4.71 m/s yaw_d=-1.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.590->1.613
+SPIKE f=1143 clip=gressil_fouling toe=toes.l v=5.04 m/s yaw_d=-0.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.613->1.637
+SPIKE f=1143 clip=gressil_fouling toe=toes.r v=4.74 m/s yaw_d=-0.8 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.613->1.637
+SPIKE f=1144 clip=gressil_fouling toe=toes.l v=5.01 m/s yaw_d=-0.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.637->1.660
+SPIKE f=1144 clip=gressil_fouling toe=toes.r v=4.77 m/s yaw_d=-0.6 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.637->1.660
+SPIKE f=1145 clip=gressil_fouling toe=toes.l v=4.98 m/s yaw_d=-0.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.660->1.683
+SPIKE f=1145 clip=gressil_fouling toe=toes.r v=4.79 m/s yaw_d=-0.5 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.660->1.683
+SPIKE f=1146 clip=gressil_fouling toe=toes.l v=4.96 m/s yaw_d=-0.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.683->1.707
+SPIKE f=1146 clip=gressil_fouling toe=toes.r v=4.80 m/s yaw_d=-0.4 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.683->1.707
+SPIKE f=1147 clip=gressil_fouling toe=toes.l v=4.94 m/s yaw_d=-0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.707->1.730
+SPIKE f=1147 clip=gressil_fouling toe=toes.r v=4.82 m/s yaw_d=-0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.707->1.730
+SPIKE f=1148 clip=gressil_fouling toe=toes.l v=4.92 m/s yaw_d=-0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.730->1.753
+SPIKE f=1148 clip=gressil_fouling toe=toes.r v=4.83 m/s yaw_d=-0.3 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.730->1.753
+SPIKE f=1149 clip=gressil_fouling toe=toes.l v=4.91 m/s yaw_d=-0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.753->1.777
+SPIKE f=1149 clip=gressil_fouling toe=toes.r v=4.84 m/s yaw_d=-0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.753->1.777
+SPIKE f=1150 clip=gressil_fouling toe=toes.l v=4.91 m/s yaw_d=-0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.777->1.800
+SPIKE f=1150 clip=gressil_fouling toe=toes.r v=4.85 m/s yaw_d=-0.2 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.777->1.800
+SPIKE f=1151 clip=gressil_fouling toe=toes.l v=4.90 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.800->1.823
+SPIKE f=1151 clip=gressil_fouling toe=toes.r v=4.85 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.800->1.823
+SPIKE f=1152 clip=gressil_fouling toe=toes.l v=4.89 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.823->1.847
+SPIKE f=1152 clip=gressil_fouling toe=toes.r v=4.86 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.823->1.847
+SPIKE f=1153 clip=gressil_fouling toe=toes.l v=4.89 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.847->1.870
+SPIKE f=1153 clip=gressil_fouling toe=toes.r v=4.86 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.847->1.870
+SPIKE f=1154 clip=gressil_fouling toe=toes.l v=4.89 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.870->1.893
+SPIKE f=1154 clip=gressil_fouling toe=toes.r v=4.86 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.870->1.893
+SPIKE f=1155 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.893->1.917
+SPIKE f=1155 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.1 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.893->1.917
+SPIKE f=1156 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.917->1.940
+SPIKE f=1156 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.917->1.940
+SPIKE f=1157 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.940->1.963
+SPIKE f=1157 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.940->1.963
+SPIKE f=1158 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.963->1.987
+SPIKE f=1158 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.963->1.987
+SPIKE f=1159 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.987->2.010
+SPIKE f=1159 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 1.987->2.010
+SPIKE f=1160 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.010->2.033
+SPIKE f=1160 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.010->2.033
+SPIKE f=1161 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.033->2.057
+SPIKE f=1161 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.033->2.057
+SPIKE f=1162 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.057->2.080
+SPIKE f=1162 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.057->2.080
+SPIKE f=1163 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.080->2.103
+SPIKE f=1163 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.080->2.103
+SPIKE f=1164 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.103->2.127
+SPIKE f=1164 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.103->2.127
+SPIKE f=1165 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.127->2.150
+SPIKE f=1165 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.127->2.150
+SPIKE f=1166 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.150->2.173
+SPIKE f=1166 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.150->2.173
+SPIKE f=1167 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.173->2.197
+SPIKE f=1167 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.173->2.197
+SPIKE f=1168 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.197->2.220
+SPIKE f=1168 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.197->2.220
+SPIKE f=1169 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.220->2.243
+SPIKE f=1169 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.220->2.243
+SPIKE f=1170 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.243->2.267
+SPIKE f=1170 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.243->2.267
+SPIKE f=1171 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.267->2.290
+SPIKE f=1171 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.267->2.290
+SPIKE f=1172 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.290->2.313
+SPIKE f=1172 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.290->2.313
+SPIKE f=1173 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.313->2.337
+SPIKE f=1173 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.313->2.337
+SPIKE f=1174 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.337->2.360
+SPIKE f=1174 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.337->2.360
+SPIKE f=1175 clip=gressil_fouling toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.360->2.383
+SPIKE f=1175 clip=gressil_fouling toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.360->2.383
+CLIP f=1176 t=19.60 gressil_run rate=1.000 speed=4.88
+SPIKE f=1176 clip=gressil_run toe=toes.l v=4.88 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.383->0.000 (clip changed)
+SPIKE f=1176 clip=gressil_run toe=toes.r v=4.87 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=0.00 m/s playhead 2.383->0.000 (clip changed)
+SPIKE f=1177 clip=gressil_run toe=toes.l v=3.38 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.13 m/s playhead 0.000->0.015
+SPIKE f=1178 clip=gressil_run toe=toes.l v=3.38 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.13 m/s playhead 0.015->0.030
+SPIKE f=1179 clip=gressil_run toe=toes.l v=3.41 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.11 m/s playhead 0.030->0.045
+SPIKE f=1180 clip=gressil_run toe=toes.l v=3.48 m/s yaw_d=-0.0 deg/frame root_d=0.081 m/frame toe_in_body=1.06 m/s playhead 0.045->0.060
+FOOT t=20 clip=gressil_run planted_slide_l=5.25 planted_slide_r=4.87 m/s lowest_toe=0.040 m speed=4.88
+FOOT t=21 clip=gressil_run planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.100 m speed=4.88
+CLIP f=1282 t=21.37 gressil_fouling rate=1.000 speed=0.00
+ST f=1282 t=21.37 active/gr_foul/gressil_fouling phase=1
+FOOT t=22 clip=gressil_fouling planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1356 t=22.60  rate=1.000 speed=0.00
+FOOT t=23 clip= planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+FOOT t=24 clip= planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=1463 t=24.38 gressil_idle rate=1.000 speed=0.00
+ST f=1463 t=24.38 recover//gressil_fouling phase=1
+ST f=1499 t=24.98 chase//gressil_fouling phase=1
+FOOT t=25 clip=gressil_idle planted_slide_l=2.19 planted_slide_r=0.04 m/s lowest_toe=0.036 m speed=0.00
+CLIP f=1500 t=25.00 gressil_run rate=1.000 speed=5.42
+CLIP f=1505 t=25.08 gressil_tide rate=0.999 speed=4.60
+ST f=1505 t=25.08 windup//gressil_tide phase=1
+FOOT t=26 clip=gressil_tide planted_slide_l=0.78 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=1565 t=26.08 recover//gressil_tide phase=1
+BLOW f=1565 t=26.08 move=gressil_tide drawn_vs_aim=0.0 deg
+CLIP f=1608 t=26.80 gressil_idle rate=1.000 speed=0.00
+FOOT t=27 clip=gressil_idle planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=1627 t=27.12 chase//gressil_tide phase=1
+CLIP f=1628 t=27.13 gressil_run rate=1.000 speed=4.60
+FOOT t=28 clip=gressil_run planted_slide_l=0.63 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=4.60
+CLIP f=1684 t=28.07 gressil_spray rate=1.000 speed=4.60
+ST f=1684 t=28.07 windup//gressil_spray phase=1
+SPIKE f=1693 clip=gressil_spray toe=toes.l v=3.01 m/s yaw_d=0.0 deg/frame root_d=0.000 m/frame toe_in_body=2.08 m/s playhead 0.133->0.150
+ST f=1732 t=28.87 recover//gressil_spray phase=1
+BLOW f=1732 t=28.87 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=29 clip=gressil_spray planted_slide_l=3.01 planted_slide_r=0.00 m/s lowest_toe=0.042 m speed=0.00
+CLIP f=1767 t=29.45 gressil_idle rate=1.000 speed=0.00
+ST f=1774 t=29.57 chase//gressil_spray phase=1
+CLIP f=1775 t=29.58 gressil_run rate=1.000 speed=4.60
+SPIKE f=1775 clip=gressil_run toe=toes.l v=11.81 m/s yaw_d=-16.9 deg/frame root_d=0.077 m/frame toe_in_body=0.44 m/s playhead 0.117->0.000 (clip changed)
+SPIKE f=1775 clip=gressil_run toe=toes.r v=5.75 m/s yaw_d=-16.9 deg/frame root_d=0.077 m/frame toe_in_body=0.03 m/s playhead 0.117->0.000 (clip changed)
+SPIKE f=1776 clip=gressil_run toe=toes.l v=9.36 m/s yaw_d=-11.0 deg/frame root_d=0.077 m/frame toe_in_body=0.05 m/s playhead 0.000->0.000
+SPIKE f=1777 clip=gressil_run toe=toes.l v=4.18 m/s yaw_d=-7.2 deg/frame root_d=0.077 m/frame toe_in_body=2.69 m/s playhead 0.000->0.014
+FOOT t=30 clip=gressil_run planted_slide_l=11.81 planted_slide_r=5.75 m/s lowest_toe=0.037 m speed=4.60
+FOOT t=31 clip=gressil_run planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.100 m speed=5.42
+CLIP f=1881 t=31.35 gressil_sprinkle rate=0.997 speed=5.42
+ST f=1881 t=31.35 windup//gressil_sprinkle phase=1
+SPIKE f=1919 clip=gressil_sprinkle toe=toes.l v=5.00 m/s yaw_d=0.0 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.615->0.631
+SPIKE f=1919 clip=gressil_sprinkle toe=toes.r v=5.00 m/s yaw_d=0.0 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.615->0.631
+FOOT t=32 clip=gressil_sprinkle planted_slide_l=5.00 planted_slide_r=5.00 m/s lowest_toe=0.043 m speed=5.00
+SPIKE f=1920 clip=gressil_sprinkle toe=toes.l v=4.57 m/s yaw_d=0.0 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.631->0.650
+SPIKE f=1920 clip=gressil_sprinkle toe=toes.r v=4.57 m/s yaw_d=0.0 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.631->0.650
+SPIKE f=1921 clip=gressil_sprinkle toe=toes.l v=4.13 m/s yaw_d=0.0 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.650->0.668
+SPIKE f=1921 clip=gressil_sprinkle toe=toes.r v=4.13 m/s yaw_d=0.0 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.650->0.668
+SPIKE f=1922 clip=gressil_sprinkle toe=toes.l v=3.70 m/s yaw_d=0.0 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.668->0.687
+SPIKE f=1922 clip=gressil_sprinkle toe=toes.r v=3.70 m/s yaw_d=0.0 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.668->0.687
+SPIKE f=1923 clip=gressil_sprinkle toe=toes.l v=3.27 m/s yaw_d=0.0 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.687->0.705
+SPIKE f=1923 clip=gressil_sprinkle toe=toes.r v=3.27 m/s yaw_d=0.0 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.687->0.705
+SPIKE f=1940 clip=gressil_sprinkle toe=toes.l v=9.00 m/s yaw_d=0.0 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 1.000->1.019
+SPIKE f=1940 clip=gressil_sprinkle toe=toes.r v=9.00 m/s yaw_d=0.0 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 1.000->1.019
+SPIKE f=1941 clip=gressil_sprinkle toe=toes.l v=8.57 m/s yaw_d=0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.019->1.039
+SPIKE f=1941 clip=gressil_sprinkle toe=toes.r v=8.57 m/s yaw_d=0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.019->1.039
+SPIKE f=1942 clip=gressil_sprinkle toe=toes.l v=8.13 m/s yaw_d=0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.039->1.059
+SPIKE f=1942 clip=gressil_sprinkle toe=toes.r v=8.13 m/s yaw_d=0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.039->1.059
+SPIKE f=1943 clip=gressil_sprinkle toe=toes.l v=7.70 m/s yaw_d=0.0 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.059->1.079
+SPIKE f=1943 clip=gressil_sprinkle toe=toes.r v=7.70 m/s yaw_d=0.0 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.059->1.079
+SPIKE f=1944 clip=gressil_sprinkle toe=toes.l v=7.27 m/s yaw_d=0.0 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.079->1.099
+SPIKE f=1944 clip=gressil_sprinkle toe=toes.r v=7.27 m/s yaw_d=0.0 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.079->1.099
+SPIKE f=1945 clip=gressil_sprinkle toe=toes.l v=6.83 m/s yaw_d=0.0 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.099->1.120
+SPIKE f=1945 clip=gressil_sprinkle toe=toes.r v=6.83 m/s yaw_d=0.0 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.099->1.120
+SPIKE f=1946 clip=gressil_sprinkle toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.120->1.140
+SPIKE f=1946 clip=gressil_sprinkle toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.120->1.140
+SPIKE f=1947 clip=gressil_sprinkle toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.140->1.160
+SPIKE f=1947 clip=gressil_sprinkle toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.140->1.160
+SPIKE f=1948 clip=gressil_sprinkle toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.160->1.180
+SPIKE f=1948 clip=gressil_sprinkle toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.160->1.180
+SPIKE f=1949 clip=gressil_sprinkle toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.180->1.200
+SPIKE f=1949 clip=gressil_sprinkle toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.180->1.200
+SPIKE f=1950 clip=gressil_sprinkle toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.200->1.220
+SPIKE f=1950 clip=gressil_sprinkle toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.200->1.220
+SPIKE f=1951 clip=gressil_sprinkle toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.220->1.240
+SPIKE f=1951 clip=gressil_sprinkle toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.220->1.240
+ST f=1961 t=32.68 recover//gressil_sprinkle phase=1
+BLOW f=1961 t=32.68 move=gressil_sprinkle drawn_vs_aim=0.0 deg
+CLIP f=1973 t=32.88 gressil_idle rate=1.000 speed=0.00
+FOOT t=33 clip=gressil_idle planted_slide_l=9.00 planted_slide_r=9.00 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=1980 t=33.00 gressil_phase rate=1.000 speed=0.00
+VOICE f=1999 t=33.32 voice_gressil_shout_phase_0.mp3
+ST f=2009 t=33.48 chase//gressil_sprinkle phase=2
+CLIP f=2010 t=33.50 gressil_swing rate=1.176 speed=0.00
+ST f=2010 t=33.50 windup//gressil_swing phase=2
+SPIKE f=2010 clip=gressil_swing toe=toes.l v=48.35 m/s yaw_d=-159.1 deg/frame root_d=0.000 m/frame toe_in_body=0.00 m/s playhead 0.483->0.000 (clip changed)
+SPIKE f=2010 clip=gressil_swing toe=toes.r v=27.99 m/s yaw_d=-159.1 deg/frame root_d=0.000 m/frame toe_in_body=0.00 m/s playhead 0.483->0.000 (clip changed)
+FOOT t=34 clip=gressil_swing planted_slide_l=48.35 planted_slide_r=27.99 m/s lowest_toe=0.037 m speed=0.00
+SPIKE f=2045 clip=gressil_swing toe=toes.l v=14.01 m/s yaw_d=-16.1 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=2045 clip=gressil_swing toe=toes.r v=7.22 m/s yaw_d=-16.1 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=2046 clip=gressil_swing toe=toes.l v=8.58 m/s yaw_d=-0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=2046 clip=gressil_swing toe=toes.r v=8.56 m/s yaw_d=-0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=2047 clip=gressil_swing toe=toes.l v=8.15 m/s yaw_d=-0.1 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=2047 clip=gressil_swing toe=toes.r v=8.12 m/s yaw_d=-0.1 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=2048 clip=gressil_swing toe=toes.l v=7.72 m/s yaw_d=-0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=2048 clip=gressil_swing toe=toes.r v=7.68 m/s yaw_d=-0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=2049 clip=gressil_swing toe=toes.l v=7.30 m/s yaw_d=-0.2 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=2049 clip=gressil_swing toe=toes.r v=7.24 m/s yaw_d=-0.2 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=2050 clip=gressil_swing toe=toes.l v=6.87 m/s yaw_d=-0.2 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+SPIKE f=2050 clip=gressil_swing toe=toes.r v=6.80 m/s yaw_d=-0.2 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+SPIKE f=2051 clip=gressil_swing toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=2051 clip=gressil_swing toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=2052 clip=gressil_swing toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=2052 clip=gressil_swing toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=2053 clip=gressil_swing toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=2053 clip=gressil_swing toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=2054 clip=gressil_swing toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=2054 clip=gressil_swing toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=2055 clip=gressil_swing toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=2055 clip=gressil_swing toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=2056 clip=gressil_swing toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=2056 clip=gressil_swing toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=2057 clip=gressil_swing toe=toes.l v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=2057 clip=gressil_swing toe=toes.r v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=2058 clip=gressil_swing toe=toes.l v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+SPIKE f=2058 clip=gressil_swing toe=toes.r v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+ST f=2065 t=34.42 recover//gressil_swing phase=2
+BLOW f=2065 t=34.42 move=gressil_swing drawn_vs_aim=0.0 deg
+ST f=2085 t=34.75 chase//gressil_swing phase=2
+CLIP f=2086 t=34.77 gressil_tide rate=1.175 speed=0.00
+ST f=2086 t=34.77 windup//gressil_tide phase=2
+SPIKE f=2086 clip=gressil_tide toe=toes.l v=9.50 m/s yaw_d=-23.3 deg/frame root_d=0.000 m/frame toe_in_body=0.39 m/s playhead 1.688->0.000 (clip changed)
+SPIKE f=2086 clip=gressil_tide toe=toes.r v=5.76 m/s yaw_d=-23.3 deg/frame root_d=0.000 m/frame toe_in_body=0.03 m/s playhead 1.688->0.000 (clip changed)
+FOOT t=35 clip=gressil_tide planted_slide_l=14.01 planted_slide_r=8.56 m/s lowest_toe=0.042 m speed=0.00
+ST f=2137 t=35.62 recover//gressil_tide phase=2
+BLOW f=2137 t=35.62 move=gressil_tide drawn_vs_aim=0.0 deg
+FOOT t=36 clip=gressil_tide planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=2173 t=36.22 gressil_idle rate=1.000 speed=0.00
+ST f=2191 t=36.52 chase//gressil_tide phase=2
+CLIP f=2192 t=36.53 gressil_fouling rate=2.500 speed=0.00
+ST f=2192 t=36.53 windup//gressil_fouling phase=2
+ST f=2218 t=36.97 active/gr_foul_walk/gressil_fouling phase=2
+BLOW f=2218 t=36.97 move=gressil_fouling drawn_vs_aim=0.0 deg
+SPIKE f=2219 clip=gressil_fouling toe=toes.l v=15.61 m/s yaw_d=-28.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.083->1.107
+SPIKE f=2219 clip=gressil_fouling toe=toes.r v=12.72 m/s yaw_d=-28.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.083->1.107
+FOOT t=37 clip=gressil_fouling planted_slide_l=15.61 planted_slide_r=12.72 m/s lowest_toe=0.037 m speed=5.85
+SPIKE f=2220 clip=gressil_fouling toe=toes.l v=14.73 m/s yaw_d=-22.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.107->1.130
+SPIKE f=2220 clip=gressil_fouling toe=toes.r v=10.87 m/s yaw_d=-22.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.107->1.130
+SPIKE f=2221 clip=gressil_fouling toe=toes.l v=13.42 m/s yaw_d=-18.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.130->1.153
+SPIKE f=2221 clip=gressil_fouling toe=toes.r v=9.14 m/s yaw_d=-18.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.130->1.153
+SPIKE f=2222 clip=gressil_fouling toe=toes.l v=12.02 m/s yaw_d=-14.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.153->1.177
+SPIKE f=2222 clip=gressil_fouling toe=toes.r v=7.75 m/s yaw_d=-14.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.153->1.177
+SPIKE f=2223 clip=gressil_fouling toe=toes.l v=10.72 m/s yaw_d=-11.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.177->1.200
+SPIKE f=2223 clip=gressil_fouling toe=toes.r v=6.74 m/s yaw_d=-11.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.177->1.200
+SPIKE f=2224 clip=gressil_fouling toe=toes.l v=9.60 m/s yaw_d=-9.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.200->1.223
+SPIKE f=2224 clip=gressil_fouling toe=toes.r v=6.09 m/s yaw_d=-9.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.200->1.223
+SPIKE f=2225 clip=gressil_fouling toe=toes.l v=8.70 m/s yaw_d=-7.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.223->1.247
+SPIKE f=2225 clip=gressil_fouling toe=toes.r v=5.71 m/s yaw_d=-7.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.223->1.247
+SPIKE f=2226 clip=gressil_fouling toe=toes.l v=7.99 m/s yaw_d=-5.9 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.247->1.270
+SPIKE f=2226 clip=gressil_fouling toe=toes.r v=5.52 m/s yaw_d=-5.9 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.247->1.270
+SPIKE f=2227 clip=gressil_fouling toe=toes.l v=7.44 m/s yaw_d=-4.7 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.270->1.293
+SPIKE f=2227 clip=gressil_fouling toe=toes.r v=5.45 m/s yaw_d=-4.7 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.270->1.293
+SPIKE f=2228 clip=gressil_fouling toe=toes.l v=7.04 m/s yaw_d=-3.8 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.293->1.317
+SPIKE f=2228 clip=gressil_fouling toe=toes.r v=5.45 m/s yaw_d=-3.8 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.293->1.317
+SPIKE f=2229 clip=gressil_fouling toe=toes.l v=6.73 m/s yaw_d=-3.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.317->1.340
+SPIKE f=2229 clip=gressil_fouling toe=toes.r v=5.48 m/s yaw_d=-3.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.317->1.340
+SPIKE f=2230 clip=gressil_fouling toe=toes.l v=6.51 m/s yaw_d=-2.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.340->1.363
+SPIKE f=2230 clip=gressil_fouling toe=toes.r v=5.52 m/s yaw_d=-2.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.340->1.363
+SPIKE f=2231 clip=gressil_fouling toe=toes.l v=6.35 m/s yaw_d=-1.9 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.363->1.387
+SPIKE f=2231 clip=gressil_fouling toe=toes.r v=5.57 m/s yaw_d=-1.9 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.363->1.387
+SPIKE f=2232 clip=gressil_fouling toe=toes.l v=6.23 m/s yaw_d=-1.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.387->1.410
+SPIKE f=2232 clip=gressil_fouling toe=toes.r v=5.61 m/s yaw_d=-1.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.387->1.410
+SPIKE f=2233 clip=gressil_fouling toe=toes.l v=6.14 m/s yaw_d=-1.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.410->1.433
+SPIKE f=2233 clip=gressil_fouling toe=toes.r v=5.65 m/s yaw_d=-1.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.410->1.433
+SPIKE f=2234 clip=gressil_fouling toe=toes.l v=6.07 m/s yaw_d=-1.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.433->1.457
+SPIKE f=2234 clip=gressil_fouling toe=toes.r v=5.69 m/s yaw_d=-1.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.433->1.457
+SPIKE f=2235 clip=gressil_fouling toe=toes.l v=6.02 m/s yaw_d=-0.8 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.457->1.480
+SPIKE f=2235 clip=gressil_fouling toe=toes.r v=5.72 m/s yaw_d=-0.8 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.457->1.480
+SPIKE f=2236 clip=gressil_fouling toe=toes.l v=5.98 m/s yaw_d=-0.6 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.480->1.503
+SPIKE f=2236 clip=gressil_fouling toe=toes.r v=5.74 m/s yaw_d=-0.6 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.480->1.503
+SPIKE f=2237 clip=gressil_fouling toe=toes.l v=5.95 m/s yaw_d=-0.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.503->1.527
+SPIKE f=2237 clip=gressil_fouling toe=toes.r v=5.76 m/s yaw_d=-0.5 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.503->1.527
+SPIKE f=2238 clip=gressil_fouling toe=toes.l v=5.93 m/s yaw_d=-0.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.527->1.550
+SPIKE f=2238 clip=gressil_fouling toe=toes.r v=5.78 m/s yaw_d=-0.4 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.527->1.550
+SPIKE f=2239 clip=gressil_fouling toe=toes.l v=5.91 m/s yaw_d=-0.3 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.550->1.573
+SPIKE f=2239 clip=gressil_fouling toe=toes.r v=5.79 m/s yaw_d=-0.3 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.550->1.573
+SPIKE f=2240 clip=gressil_fouling toe=toes.l v=5.90 m/s yaw_d=-0.3 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.573->1.597
+SPIKE f=2240 clip=gressil_fouling toe=toes.r v=5.80 m/s yaw_d=-0.3 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.573->1.597
+SPIKE f=2241 clip=gressil_fouling toe=toes.l v=5.89 m/s yaw_d=-0.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.597->1.620
+SPIKE f=2241 clip=gressil_fouling toe=toes.r v=5.81 m/s yaw_d=-0.2 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.597->1.620
+SPIKE f=2242 clip=gressil_fouling toe=toes.l v=5.88 m/s yaw_d=-0.2 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.620->1.643
+SPIKE f=2242 clip=gressil_fouling toe=toes.r v=5.82 m/s yaw_d=-0.2 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.620->1.643
+SPIKE f=2243 clip=gressil_fouling toe=toes.l v=5.87 m/s yaw_d=-0.1 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.643->1.667
+SPIKE f=2243 clip=gressil_fouling toe=toes.r v=5.83 m/s yaw_d=-0.1 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.643->1.667
+SPIKE f=2244 clip=gressil_fouling toe=toes.l v=5.87 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.667->1.690
+SPIKE f=2244 clip=gressil_fouling toe=toes.r v=5.83 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.667->1.690
+SPIKE f=2245 clip=gressil_fouling toe=toes.l v=5.87 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.690->1.713
+SPIKE f=2245 clip=gressil_fouling toe=toes.r v=5.83 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.690->1.713
+SPIKE f=2246 clip=gressil_fouling toe=toes.l v=5.86 m/s yaw_d=-0.1 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.713->1.737
+SPIKE f=2246 clip=gressil_fouling toe=toes.r v=5.84 m/s yaw_d=-0.1 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.713->1.737
+SPIKE f=2247 clip=gressil_fouling toe=toes.l v=5.86 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.737->1.760
+SPIKE f=2247 clip=gressil_fouling toe=toes.r v=5.84 m/s yaw_d=-0.1 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.737->1.760
+SPIKE f=2248 clip=gressil_fouling toe=toes.l v=5.86 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.760->1.783
+SPIKE f=2248 clip=gressil_fouling toe=toes.r v=5.84 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.760->1.783
+SPIKE f=2249 clip=gressil_fouling toe=toes.l v=5.86 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.783->1.807
+SPIKE f=2249 clip=gressil_fouling toe=toes.r v=5.84 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.783->1.807
+SPIKE f=2250 clip=gressil_fouling toe=toes.l v=5.86 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.807->1.830
+SPIKE f=2250 clip=gressil_fouling toe=toes.r v=5.84 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.807->1.830
+SPIKE f=2251 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.830->1.853
+SPIKE f=2251 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.830->1.853
+SPIKE f=2252 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.853->1.877
+SPIKE f=2252 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.853->1.877
+SPIKE f=2253 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.877->1.900
+SPIKE f=2253 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.097 m/frame toe_in_body=0.00 m/s playhead 1.877->1.900
+SPIKE f=2254 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.900->1.923
+SPIKE f=2254 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.900->1.923
+SPIKE f=2255 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.923->1.947
+SPIKE f=2255 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.923->1.947
+SPIKE f=2256 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.947->1.970
+SPIKE f=2256 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.947->1.970
+SPIKE f=2257 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.970->1.993
+SPIKE f=2257 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.970->1.993
+SPIKE f=2258 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.993->2.017
+SPIKE f=2258 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.993->2.017
+SPIKE f=2259 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.017->2.040
+SPIKE f=2259 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.017->2.040
+SPIKE f=2260 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.040->2.063
+SPIKE f=2260 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.040->2.063
+SPIKE f=2261 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.063->2.087
+SPIKE f=2261 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.063->2.087
+SPIKE f=2262 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.087->2.110
+SPIKE f=2262 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.087->2.110
+SPIKE f=2263 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.110->2.133
+SPIKE f=2263 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.110->2.133
+SPIKE f=2264 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.133->2.157
+SPIKE f=2264 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.133->2.157
+SPIKE f=2265 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.157->2.180
+SPIKE f=2265 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.157->2.180
+SPIKE f=2266 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.180->2.203
+SPIKE f=2266 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.180->2.203
+SPIKE f=2267 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.203->2.227
+SPIKE f=2267 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.203->2.227
+SPIKE f=2268 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.227->2.250
+SPIKE f=2268 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.227->2.250
+SPIKE f=2269 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.250->2.273
+SPIKE f=2269 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.250->2.273
+SPIKE f=2270 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.273->2.297
+SPIKE f=2270 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.273->2.297
+SPIKE f=2271 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.297->2.320
+SPIKE f=2271 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.297->2.320
+SPIKE f=2272 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.320->2.343
+SPIKE f=2272 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.320->2.343
+SPIKE f=2273 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.343->2.367
+SPIKE f=2273 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.343->2.367
+SPIKE f=2274 clip=gressil_fouling toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.367->2.390
+SPIKE f=2274 clip=gressil_fouling toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.367->2.390
+CLIP f=2275 t=37.92 gressil_run rate=1.000 speed=5.85
+SPIKE f=2275 clip=gressil_run toe=toes.l v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.390->0.000 (clip changed)
+SPIKE f=2275 clip=gressil_run toe=toes.r v=5.85 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 2.390->0.000 (clip changed)
+SPIKE f=2276 clip=gressil_run toe=toes.l v=4.34 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=1.13 m/s playhead 0.000->0.018
+SPIKE f=2277 clip=gressil_run toe=toes.l v=4.36 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=1.12 m/s playhead 0.018->0.036
+SPIKE f=2278 clip=gressil_run toe=toes.l v=4.42 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=1.08 m/s playhead 0.036->0.054
+SPIKE f=2279 clip=gressil_run toe=toes.l v=4.53 m/s yaw_d=-0.0 deg/frame root_d=0.098 m/frame toe_in_body=1.02 m/s playhead 0.054->0.072
+FOOT t=38 clip=gressil_run planted_slide_l=14.73 planted_slide_r=10.87 m/s lowest_toe=0.040 m speed=5.85
+CLIP f=2326 t=38.77 gressil_fouling rate=1.000 speed=0.00
+ST f=2326 t=38.77 active/gr_foul/gressil_fouling phase=2
+FOOT t=39 clip=gressil_fouling planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.040 m speed=0.00
+FOOT t=40 clip=gressil_fouling planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=2400 t=40.00  rate=1.000 speed=0.00
+FOOT t=41 clip= planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=2507 t=41.78 gressil_idle rate=1.000 speed=0.00
+ST f=2507 t=41.78 recover//gressil_fouling phase=2
+FOOT t=42 clip=gressil_idle planted_slide_l=2.19 planted_slide_r=0.04 m/s lowest_toe=0.036 m speed=0.00
+ST f=2529 t=42.15 chase//gressil_fouling phase=2
+CLIP f=2530 t=42.17 gressil_spray rate=1.176 speed=0.00
+ST f=2530 t=42.17 windup//gressil_spray phase=2
+ST f=2571 t=42.85 recover//gressil_spray phase=2
+BLOW f=2571 t=42.85 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=43 clip=gressil_spray planted_slide_l=1.65 planted_slide_r=0.02 m/s lowest_toe=0.038 m speed=0.00
+CLIP f=2606 t=43.43 gressil_idle rate=1.000 speed=0.00
+ST f=2613 t=43.55 chase//gressil_spray phase=2
+CLIP f=2614 t=43.57 gressil_rush rate=1.176 speed=0.00
+ST f=2614 t=43.57 windup//gressil_rush phase=2
+SPIKE f=2614 clip=gressil_rush toe=toes.l v=5.03 m/s yaw_d=9.2 deg/frame root_d=0.000 m/frame toe_in_body=0.52 m/s playhead 0.117->0.000 (clip changed)
+FOOT t=44 clip=gressil_rush planted_slide_l=5.03 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=2660 t=44.33 recover//gressil_rush phase=2
+BLOW f=2660 t=44.33 move=gressil_rush drawn_vs_aim=0.0 deg
+CLIP f=2686 t=44.77 gressil_idle rate=1.000 speed=0.00
+FOOT t=45 clip=gressil_idle planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=2702 t=45.03 chase//gressil_rush phase=2
+CLIP f=2703 t=45.05 gressil_baptism rate=1.176 speed=0.00
+ST f=2703 t=45.05 windup//gressil_baptism phase=2
+FOOT t=46 clip=gressil_baptism planted_slide_l=1.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=2760 t=46.00 recover//gressil_baptism phase=2
+BLOW f=2760 t=46.00 move=gressil_baptism drawn_vs_aim=0.0 deg
+CLIP f=2791 t=46.52 gressil_idle rate=1.000 speed=0.00
+ST f=2808 t=46.80 chase//gressil_baptism phase=2
+CLIP f=2809 t=46.82 gressil_run rate=1.000 speed=6.50
+FOOT t=47 clip=gressil_run planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=5.53
+CLIP f=2824 t=47.07 gressil_tide rate=1.175 speed=5.53
+ST f=2824 t=47.07 windup//gressil_tide phase=2
+ST f=2875 t=47.92 recover//gressil_tide phase=2
+BLOW f=2875 t=47.92 move=gressil_tide drawn_vs_aim=0.0 deg
+FOOT t=48 clip=gressil_tide planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=2911 t=48.52 gressil_idle rate=1.000 speed=0.00
+ST f=2929 t=48.82 chase//gressil_tide phase=2
+CLIP f=2930 t=48.83 gressil_run rate=1.000 speed=5.52
+FOOT t=49 clip=gressil_run planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=5.53
+FOOT t=50 clip=gressil_run planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.100 m speed=6.50
+CLIP f=3009 t=50.15 gressil_spray rate=1.176 speed=6.50
+ST f=3009 t=50.15 windup//gressil_spray phase=2
+ST f=3050 t=50.83 recover//gressil_spray phase=2
+BLOW f=3050 t=50.83 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=51 clip=gressil_spray planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=3085 t=51.42 gressil_idle rate=1.000 speed=0.00
+ST f=3092 t=51.53 chase//gressil_spray phase=2
+CLIP f=3093 t=51.55 gressil_baptism rate=1.176 speed=0.00
+ST f=3093 t=51.55 windup//gressil_baptism phase=2
+FOOT t=52 clip=gressil_baptism planted_slide_l=1.76 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=3150 t=52.50 recover//gressil_baptism phase=2
+BLOW f=3150 t=52.50 move=gressil_baptism drawn_vs_aim=0.0 deg
+FOOT t=53 clip=gressil_baptism planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=3181 t=53.02 gressil_idle rate=1.000 speed=0.00
+ST f=3198 t=53.30 chase//gressil_baptism phase=2
+CLIP f=3199 t=53.32 gressil_swing rate=1.176 speed=0.00
+ST f=3199 t=53.32 windup//gressil_swing phase=2
+SPIKE f=3234 clip=gressil_swing toe=toes.l v=21.33 m/s yaw_d=46.9 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=3234 clip=gressil_swing toe=toes.r v=20.03 m/s yaw_d=46.9 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=3235 clip=gressil_swing toe=toes.l v=8.55 m/s yaw_d=0.1 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=3235 clip=gressil_swing toe=toes.r v=8.58 m/s yaw_d=0.1 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=3236 clip=gressil_swing toe=toes.l v=8.10 m/s yaw_d=0.2 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=3236 clip=gressil_swing toe=toes.r v=8.17 m/s yaw_d=0.2 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=3237 clip=gressil_swing toe=toes.l v=7.65 m/s yaw_d=0.3 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=3237 clip=gressil_swing toe=toes.r v=7.75 m/s yaw_d=0.3 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=3238 clip=gressil_swing toe=toes.l v=7.20 m/s yaw_d=0.3 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=3238 clip=gressil_swing toe=toes.r v=7.33 m/s yaw_d=0.3 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=3239 clip=gressil_swing toe=toes.l v=6.76 m/s yaw_d=0.4 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+SPIKE f=3239 clip=gressil_swing toe=toes.r v=6.91 m/s yaw_d=0.4 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+FOOT t=54 clip=gressil_swing planted_slide_l=21.33 planted_slide_r=20.03 m/s lowest_toe=0.037 m speed=6.83
+SPIKE f=3240 clip=gressil_swing toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=3240 clip=gressil_swing toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=3241 clip=gressil_swing toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=3241 clip=gressil_swing toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=3242 clip=gressil_swing toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=3242 clip=gressil_swing toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=3243 clip=gressil_swing toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=3243 clip=gressil_swing toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=3244 clip=gressil_swing toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=3244 clip=gressil_swing toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=3245 clip=gressil_swing toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=3245 clip=gressil_swing toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=3246 clip=gressil_swing toe=toes.l v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=3246 clip=gressil_swing toe=toes.r v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=3247 clip=gressil_swing toe=toes.l v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+SPIKE f=3247 clip=gressil_swing toe=toes.r v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+ST f=3254 t=54.23 recover//gressil_swing phase=2
+BLOW f=3254 t=54.23 move=gressil_swing drawn_vs_aim=0.0 deg
+ST f=3274 t=54.57 chase//gressil_swing phase=2
+CLIP f=3275 t=54.58 gressil_sprinkle rate=1.173 speed=0.00
+ST f=3275 t=54.58 windup//gressil_sprinkle phase=2
+SPIKE f=3275 clip=gressil_sprinkle toe=toes.l v=7.64 m/s yaw_d=16.6 deg/frame root_d=0.000 m/frame toe_in_body=0.39 m/s playhead 1.688->0.000 (clip changed)
+SPIKE f=3275 clip=gressil_sprinkle toe=toes.r v=4.11 m/s yaw_d=16.6 deg/frame root_d=0.000 m/frame toe_in_body=0.03 m/s playhead 1.688->0.000 (clip changed)
+FOOT t=55 clip=gressil_sprinkle planted_slide_l=7.64 planted_slide_r=6.40 m/s lowest_toe=0.042 m speed=0.00
+SPIKE f=3307 clip=gressil_sprinkle toe=toes.l v=7.69 m/s yaw_d=-9.1 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.606->0.625
+SPIKE f=3307 clip=gressil_sprinkle toe=toes.r v=3.87 m/s yaw_d=-9.1 deg/frame root_d=0.083 m/frame toe_in_body=0.00 m/s playhead 0.606->0.625
+SPIKE f=3308 clip=gressil_sprinkle toe=toes.l v=4.58 m/s yaw_d=-0.1 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.625->0.647
+SPIKE f=3308 clip=gressil_sprinkle toe=toes.r v=4.56 m/s yaw_d=-0.1 deg/frame root_d=0.076 m/frame toe_in_body=0.00 m/s playhead 0.625->0.647
+SPIKE f=3309 clip=gressil_sprinkle toe=toes.l v=4.15 m/s yaw_d=-0.1 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.647->0.669
+SPIKE f=3309 clip=gressil_sprinkle toe=toes.r v=4.12 m/s yaw_d=-0.1 deg/frame root_d=0.069 m/frame toe_in_body=0.00 m/s playhead 0.647->0.669
+SPIKE f=3310 clip=gressil_sprinkle toe=toes.l v=3.73 m/s yaw_d=-0.1 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.669->0.691
+SPIKE f=3310 clip=gressil_sprinkle toe=toes.r v=3.67 m/s yaw_d=-0.1 deg/frame root_d=0.062 m/frame toe_in_body=0.00 m/s playhead 0.669->0.691
+SPIKE f=3311 clip=gressil_sprinkle toe=toes.l v=3.30 m/s yaw_d=-0.2 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.691->0.712
+SPIKE f=3311 clip=gressil_sprinkle toe=toes.r v=3.23 m/s yaw_d=-0.2 deg/frame root_d=0.054 m/frame toe_in_body=0.00 m/s playhead 0.691->0.712
+SPIKE f=3325 clip=gressil_sprinkle toe=toes.l v=11.46 m/s yaw_d=-9.2 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.995->1.016
+SPIKE f=3325 clip=gressil_sprinkle toe=toes.r v=7.66 m/s yaw_d=-9.2 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.995->1.016
+SPIKE f=3326 clip=gressil_sprinkle toe=toes.l v=8.57 m/s yaw_d=-0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.016->1.040
+SPIKE f=3326 clip=gressil_sprinkle toe=toes.r v=8.56 m/s yaw_d=-0.0 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 1.016->1.040
+SPIKE f=3327 clip=gressil_sprinkle toe=toes.l v=8.14 m/s yaw_d=-0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.040->1.064
+SPIKE f=3327 clip=gressil_sprinkle toe=toes.r v=8.13 m/s yaw_d=-0.0 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 1.040->1.064
+SPIKE f=3328 clip=gressil_sprinkle toe=toes.l v=7.71 m/s yaw_d=-0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.064->1.087
+SPIKE f=3328 clip=gressil_sprinkle toe=toes.r v=7.69 m/s yaw_d=-0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 1.064->1.087
+SPIKE f=3329 clip=gressil_sprinkle toe=toes.l v=7.28 m/s yaw_d=-0.1 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.087->1.111
+SPIKE f=3329 clip=gressil_sprinkle toe=toes.r v=7.26 m/s yaw_d=-0.1 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 1.087->1.111
+SPIKE f=3330 clip=gressil_sprinkle toe=toes.l v=6.83 m/s yaw_d=0.0 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.111->1.135
+SPIKE f=3330 clip=gressil_sprinkle toe=toes.r v=6.83 m/s yaw_d=0.0 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 1.111->1.135
+SPIKE f=3331 clip=gressil_sprinkle toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.135->1.158
+SPIKE f=3331 clip=gressil_sprinkle toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 1.135->1.158
+SPIKE f=3332 clip=gressil_sprinkle toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.158->1.182
+SPIKE f=3332 clip=gressil_sprinkle toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 1.158->1.182
+SPIKE f=3333 clip=gressil_sprinkle toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.182->1.206
+SPIKE f=3333 clip=gressil_sprinkle toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 1.182->1.206
+SPIKE f=3334 clip=gressil_sprinkle toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.206->1.230
+SPIKE f=3334 clip=gressil_sprinkle toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 1.206->1.230
+SPIKE f=3335 clip=gressil_sprinkle toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.230->1.253
+SPIKE f=3335 clip=gressil_sprinkle toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 1.230->1.253
+SPIKE f=3336 clip=gressil_sprinkle toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.253->1.277
+SPIKE f=3336 clip=gressil_sprinkle toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 1.253->1.277
+SPIKE f=3337 clip=gressil_sprinkle toe=toes.l v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 1.277->1.301
+SPIKE f=3337 clip=gressil_sprinkle toe=toes.r v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 1.277->1.301
+SPIKE f=3338 clip=gressil_sprinkle toe=toes.l v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.301->1.324
+SPIKE f=3338 clip=gressil_sprinkle toe=toes.r v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.301->1.324
+ST f=3343 t=55.72 recover//gressil_sprinkle phase=2
+BLOW f=3343 t=55.72 move=gressil_sprinkle drawn_vs_aim=0.0 deg
+CLIP f=3355 t=55.92 gressil_idle rate=1.000 speed=0.00
+FOOT t=56 clip=gressil_idle planted_slide_l=11.46 planted_slide_r=8.56 m/s lowest_toe=0.038 m speed=0.00
+ST f=3372 t=56.20 chase//gressil_sprinkle phase=2
+CLIP f=3373 t=56.22 gressil_spray rate=1.176 speed=0.00
+ST f=3373 t=56.22 windup//gressil_spray phase=2
+ST f=3414 t=56.90 recover//gressil_spray phase=2
+BLOW f=3414 t=56.90 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=57 clip=gressil_spray planted_slide_l=1.65 planted_slide_r=0.02 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=3449 t=57.48 gressil_idle rate=1.000 speed=0.00
+ST f=3456 t=57.60 chase//gressil_spray phase=2
+CLIP f=3457 t=57.62 gressil_wings rate=1.175 speed=0.00
+ST f=3457 t=57.62 windup//gressil_wings phase=2
+FOOT t=58 clip=gressil_wings planted_slide_l=1.76 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=3508 t=58.47 recover//gressil_wings phase=2
+BLOW f=3508 t=58.47 move=gressil_wings drawn_vs_aim=0.0 deg
+FOOT t=59 clip=gressil_wings planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=3544 t=59.07 gressil_idle rate=1.000 speed=0.00
+ST f=3562 t=59.37 chase//gressil_wings phase=2
+CLIP f=3563 t=59.38 gressil_tide rate=1.175 speed=0.00
+ST f=3563 t=59.38 windup//gressil_tide phase=2
+FOOT t=60 clip=gressil_tide planted_slide_l=1.64 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=3614 t=60.23 recover//gressil_tide phase=2
+BLOW f=3614 t=60.23 move=gressil_tide drawn_vs_aim=0.0 deg
+CLIP f=3630 t=60.50 gressil_phase rate=1.000 speed=0.00
+VOICE f=3649 t=60.82 voice_gressil_shout_phase3_2.mp3
+FOOT t=61 clip=gressil_phase planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=3668 t=61.13 chase//gressil_tide phase=3
+CLIP f=3669 t=61.15 gressil_baptism rate=1.176 speed=0.00
+ST f=3669 t=61.15 windup//gressil_baptism phase=3
+SPIKE f=3669 clip=gressil_baptism toe=toes.l v=22.27 m/s yaw_d=-53.9 deg/frame root_d=0.000 m/frame toe_in_body=0.00 m/s playhead 0.633->0.000 (clip changed)
+SPIKE f=3669 clip=gressil_baptism toe=toes.r v=12.89 m/s yaw_d=-53.9 deg/frame root_d=0.000 m/frame toe_in_body=0.00 m/s playhead 0.633->0.000 (clip changed)
+FOOT t=62 clip=gressil_baptism planted_slide_l=22.27 planted_slide_r=12.89 m/s lowest_toe=0.043 m speed=0.00
+ST f=3726 t=62.10 recover//gressil_baptism phase=3
+BLOW f=3726 t=62.10 move=gressil_baptism drawn_vs_aim=0.0 deg
+CLIP f=3757 t=62.62 gressil_idle rate=1.000 speed=0.00
+ST f=3774 t=62.90 chase//gressil_baptism phase=3
+CLIP f=3775 t=62.92 gressil_spray rate=1.176 speed=0.00
+ST f=3775 t=62.92 windup//gressil_spray phase=3
+FOOT t=63 clip=gressil_spray planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=3816 t=63.60 recover//gressil_spray phase=3
+BLOW f=3816 t=63.60 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=64 clip=gressil_spray planted_slide_l=1.65 planted_slide_r=0.02 m/s lowest_toe=0.038 m speed=0.00
+CLIP f=3851 t=64.18 gressil_idle rate=1.000 speed=0.00
+ST f=3858 t=64.30 chase//gressil_spray phase=3
+CLIP f=3859 t=64.32 gressil_sink rate=1.176 speed=0.00
+ST f=3859 t=64.32 windup//gressil_sink phase=3
+ST f=3890 t=64.83 active/gr_sink/gressil_sink phase=3
+BLOW f=3890 t=64.83 move=gressil_sink drawn_vs_aim=0.0 deg
+FOOT t=65 clip=gressil_sink planted_slide_l=1.00 planted_slide_r=0.01 m/s lowest_toe=-2.671 m speed=0.00
+CLIP f=3916 t=65.27 gressil_idle rate=1.000 speed=0.00
+FOOT t=66 clip=gressil_idle planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=-7.120 m speed=0.00
+CLIP f=3999 t=66.65 gressil_rise rate=1.000 speed=0.00
+ST f=3999 t=66.65 recover//gressil_sink phase=3
+FOOT t=67 clip=gressil_rise planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=-3.712 m speed=0.00
+ST f=4032 t=67.20 chase//gressil_sink phase=3
+CLIP f=4033 t=67.22 gressil_rush rate=1.176 speed=0.00
+ST f=4033 t=67.22 windup//gressil_rush phase=3
+ST f=4079 t=67.98 recover//gressil_rush phase=3
+BLOW f=4079 t=67.98 move=gressil_rush drawn_vs_aim=0.0 deg
+FOOT t=68 clip=gressil_rush planted_slide_l=1.65 planted_slide_r=0.02 m/s lowest_toe=0.036 m speed=0.00
+CLIP f=4105 t=68.42 gressil_idle rate=1.000 speed=0.00
+ST f=4121 t=68.68 chase//gressil_rush phase=3
+CLIP f=4122 t=68.70 gressil_run rate=1.000 speed=6.50
+CLIP f=4135 t=68.92 gressil_baptism rate=1.176 speed=6.50
+ST f=4135 t=68.92 windup//gressil_baptism phase=3
+FOOT t=69 clip=gressil_baptism planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=4192 t=69.87 recover//gressil_baptism phase=3
+BLOW f=4192 t=69.87 move=gressil_baptism drawn_vs_aim=0.0 deg
+FOOT t=70 clip=gressil_baptism planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=4223 t=70.38 gressil_idle rate=1.000 speed=0.00
+ST f=4240 t=70.67 chase//gressil_baptism phase=3
+CLIP f=4241 t=70.68 gressil_run rate=1.000 speed=6.50
+FOOT t=71 clip=gressil_run planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=5.52
+CLIP f=4272 t=71.20 gressil_tide rate=1.175 speed=6.50
+ST f=4272 t=71.20 windup//gressil_tide phase=3
+FOOT t=72 clip=gressil_tide planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=4323 t=72.05 recover//gressil_tide phase=3
+BLOW f=4323 t=72.05 move=gressil_tide drawn_vs_aim=0.0 deg
+CLIP f=4359 t=72.65 gressil_idle rate=1.000 speed=0.00
+ST f=4377 t=72.95 chase//gressil_tide phase=3
+CLIP f=4378 t=72.97 gressil_run rate=1.000 speed=5.52
+FOOT t=73 clip=gressil_run planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=5.53
+CLIP f=4391 t=73.18 gressil_spray rate=1.176 speed=5.52
+ST f=4391 t=73.18 windup//gressil_spray phase=3
+ST f=4432 t=73.87 recover//gressil_spray phase=3
+BLOW f=4432 t=73.87 move=gressil_spray drawn_vs_aim=0.0 deg
+FOOT t=74 clip=gressil_spray planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+CLIP f=4467 t=74.45 gressil_idle rate=1.000 speed=0.00
+ST f=4474 t=74.57 chase//gressil_spray phase=3
+CLIP f=4475 t=74.58 gressil_sink rate=1.176 speed=0.00
+ST f=4475 t=74.58 windup//gressil_sink phase=3
+FOOT t=75 clip=gressil_sink planted_slide_l=1.00 planted_slide_r=0.01 m/s lowest_toe=-0.087 m speed=0.00
+ST f=4506 t=75.10 active/gr_sink/gressil_sink phase=3
+BLOW f=4506 t=75.10 move=gressil_sink drawn_vs_aim=0.0 deg
+CLIP f=4532 t=75.53 gressil_idle rate=1.000 speed=0.00
+FOOT t=76 clip=gressil_idle planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=-7.120 m speed=0.00
+CLIP f=4615 t=76.92 gressil_rise rate=1.000 speed=0.00
+ST f=4615 t=76.92 recover//gressil_sink phase=3
+FOOT t=77 clip=gressil_rise planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=-3.712 m speed=0.51
+ST f=4648 t=77.47 chase//gressil_sink phase=3
+CLIP f=4649 t=77.48 gressil_drown rate=1.176 speed=0.00
+ST f=4649 t=77.48 windup//gressil_drown phase=3
+FOOT t=78 clip=gressil_drown planted_slide_l=1.65 planted_slide_r=0.02 m/s lowest_toe=-1.076 m speed=0.00
+ST f=4688 t=78.13 recover//gressil_drown phase=3
+BLOW f=4688 t=78.13 move=gressil_drown drawn_vs_aim=0.0 deg
+CLIP f=4727 t=78.78 gressil_idle rate=1.000 speed=0.00
+ST f=4736 t=78.93 chase//gressil_drown phase=3
+CLIP f=4737 t=78.95 gressil_baptism rate=1.176 speed=0.00
+ST f=4737 t=78.95 windup//gressil_baptism phase=3
+SPIKE f=4737 clip=gressil_baptism toe=toes.l v=19.97 m/s yaw_d=-44.2 deg/frame root_d=0.000 m/frame toe_in_body=0.48 m/s playhead 0.150->0.000 (clip changed)
+FOOT t=79 clip=gressil_baptism planted_slide_l=19.97 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=4794 t=79.90 recover//gressil_baptism phase=3
+BLOW f=4794 t=79.90 move=gressil_baptism drawn_vs_aim=0.0 deg
+FOOT t=80 clip=gressil_baptism planted_slide_l=1.75 planted_slide_r=0.01 m/s lowest_toe=0.038 m speed=0.00
+CLIP f=4825 t=80.42 gressil_idle rate=1.000 speed=0.00
+ST f=4842 t=80.70 chase//gressil_baptism phase=3
+CLIP f=4843 t=80.72 gressil_spray rate=1.176 speed=0.00
+ST f=4843 t=80.72 windup//gressil_spray phase=3
+FOOT t=81 clip=gressil_spray planted_slide_l=1.65 planted_slide_r=0.51 m/s lowest_toe=0.037 m speed=0.00
+ST f=4884 t=81.40 recover//gressil_spray phase=3
+BLOW f=4884 t=81.40 move=gressil_spray drawn_vs_aim=0.0 deg
+CLIP f=4919 t=81.98 gressil_idle rate=1.000 speed=0.00
+FOOT t=82 clip=gressil_idle planted_slide_l=0.00 planted_slide_r=0.00 m/s lowest_toe=0.043 m speed=0.00
+ST f=4926 t=82.10 chase//gressil_spray phase=3
+CLIP f=4927 t=82.12 gressil_tide rate=1.175 speed=0.00
+ST f=4927 t=82.12 windup//gressil_tide phase=3
+SPIKE f=4927 clip=gressil_tide toe=toes.l v=14.18 m/s yaw_d=-32.2 deg/frame root_d=0.000 m/frame toe_in_body=0.52 m/s playhead 0.117->0.000 (clip changed)
+ST f=4978 t=82.97 recover//gressil_tide phase=3
+BLOW f=4978 t=82.97 move=gressil_tide drawn_vs_aim=0.0 deg
+FOOT t=83 clip=gressil_tide planted_slide_l=14.18 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=5014 t=83.57 gressil_idle rate=1.000 speed=0.00
+ST f=5032 t=83.87 chase//gressil_tide phase=3
+CLIP f=5033 t=83.88 gressil_wings rate=1.175 speed=0.00
+ST f=5033 t=83.88 windup//gressil_wings phase=3
+FOOT t=84 clip=gressil_wings planted_slide_l=1.64 planted_slide_r=0.51 m/s lowest_toe=0.037 m speed=0.00
+ST f=5084 t=84.73 recover//gressil_wings phase=3
+BLOW f=5084 t=84.73 move=gressil_wings drawn_vs_aim=0.0 deg
+FOOT t=85 clip=gressil_wings planted_slide_l=1.56 planted_slide_r=0.51 m/s lowest_toe=0.041 m speed=0.00
+CLIP f=5120 t=85.33 gressil_idle rate=1.000 speed=0.00
+ST f=5138 t=85.63 chase//gressil_wings phase=3
+CLIP f=5139 t=85.65 gressil_drown rate=1.176 speed=0.00
+ST f=5139 t=85.65 windup//gressil_drown phase=3
+FOOT t=86 clip=gressil_drown planted_slide_l=1.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=5178 t=86.30 recover//gressil_drown phase=3
+BLOW f=5178 t=86.30 move=gressil_drown drawn_vs_aim=0.0 deg
+CLIP f=5217 t=86.95 gressil_idle rate=1.000 speed=0.00
+FOOT t=87 clip=gressil_idle planted_slide_l=0.65 planted_slide_r=0.51 m/s lowest_toe=0.040 m speed=0.00
+ST f=5226 t=87.10 chase//gressil_drown phase=3
+CLIP f=5227 t=87.12 gressil_swing rate=1.176 speed=0.00
+ST f=5227 t=87.12 windup//gressil_swing phase=3
+SPIKE f=5227 clip=gressil_swing toe=toes.l v=21.72 m/s yaw_d=45.5 deg/frame root_d=0.000 m/frame toe_in_body=0.48 m/s playhead 0.150->0.000 (clip changed)
+SPIKE f=5262 clip=gressil_swing toe=toes.l v=11.26 m/s yaw_d=21.8 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=5262 clip=gressil_swing toe=toes.r v=13.84 m/s yaw_d=21.8 deg/frame root_d=0.150 m/frame toe_in_body=0.00 m/s playhead 0.667->0.686
+SPIKE f=5263 clip=gressil_swing toe=toes.l v=8.56 m/s yaw_d=0.1 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=5263 clip=gressil_swing toe=toes.r v=8.58 m/s yaw_d=0.1 deg/frame root_d=0.143 m/frame toe_in_body=0.00 m/s playhead 0.686->0.713
+SPIKE f=5264 clip=gressil_swing toe=toes.l v=8.12 m/s yaw_d=0.1 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=5264 clip=gressil_swing toe=toes.r v=8.15 m/s yaw_d=0.1 deg/frame root_d=0.136 m/frame toe_in_body=0.00 m/s playhead 0.713->0.740
+SPIKE f=5265 clip=gressil_swing toe=toes.l v=7.67 m/s yaw_d=0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=5265 clip=gressil_swing toe=toes.r v=7.73 m/s yaw_d=0.1 deg/frame root_d=0.128 m/frame toe_in_body=0.00 m/s playhead 0.740->0.766
+SPIKE f=5266 clip=gressil_swing toe=toes.l v=7.23 m/s yaw_d=0.2 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=5266 clip=gressil_swing toe=toes.r v=7.30 m/s yaw_d=0.2 deg/frame root_d=0.121 m/frame toe_in_body=0.00 m/s playhead 0.766->0.793
+SPIKE f=5267 clip=gressil_swing toe=toes.l v=6.79 m/s yaw_d=0.2 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+SPIKE f=5267 clip=gressil_swing toe=toes.r v=6.88 m/s yaw_d=0.2 deg/frame root_d=0.114 m/frame toe_in_body=0.00 m/s playhead 0.793->0.820
+SPIKE f=5268 clip=gressil_swing toe=toes.l v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=5268 clip=gressil_swing toe=toes.r v=6.40 m/s yaw_d=0.0 deg/frame root_d=0.107 m/frame toe_in_body=0.00 m/s playhead 0.820->0.847
+SPIKE f=5269 clip=gressil_swing toe=toes.l v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=5269 clip=gressil_swing toe=toes.r v=5.97 m/s yaw_d=0.0 deg/frame root_d=0.099 m/frame toe_in_body=0.00 m/s playhead 0.847->0.873
+SPIKE f=5270 clip=gressil_swing toe=toes.l v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=5270 clip=gressil_swing toe=toes.r v=5.53 m/s yaw_d=0.0 deg/frame root_d=0.092 m/frame toe_in_body=0.00 m/s playhead 0.873->0.900
+SPIKE f=5271 clip=gressil_swing toe=toes.l v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=5271 clip=gressil_swing toe=toes.r v=5.10 m/s yaw_d=0.0 deg/frame root_d=0.085 m/frame toe_in_body=0.00 m/s playhead 0.900->0.927
+SPIKE f=5272 clip=gressil_swing toe=toes.l v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=5272 clip=gressil_swing toe=toes.r v=4.67 m/s yaw_d=0.0 deg/frame root_d=0.078 m/frame toe_in_body=0.00 m/s playhead 0.927->0.954
+SPIKE f=5273 clip=gressil_swing toe=toes.l v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=5273 clip=gressil_swing toe=toes.r v=4.23 m/s yaw_d=0.0 deg/frame root_d=0.071 m/frame toe_in_body=0.00 m/s playhead 0.954->0.980
+SPIKE f=5274 clip=gressil_swing toe=toes.l v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=5274 clip=gressil_swing toe=toes.r v=3.80 m/s yaw_d=0.0 deg/frame root_d=0.063 m/frame toe_in_body=0.00 m/s playhead 0.980->1.007
+SPIKE f=5275 clip=gressil_swing toe=toes.l v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+SPIKE f=5275 clip=gressil_swing toe=toes.r v=3.37 m/s yaw_d=0.0 deg/frame root_d=0.056 m/frame toe_in_body=0.00 m/s playhead 1.007->1.034
+FOOT t=88 clip=gressil_swing planted_slide_l=21.72 planted_slide_r=13.84 m/s lowest_toe=0.037 m speed=1.63
+SPIKE f=5280 clip=gressil_swing toe=toes.l v=7.24 m/s yaw_d=0.0 deg/frame root_d=0.121 m/frame toe_in_body=0.01 m/s playhead 1.141->1.168
+SPIKE f=5280 clip=gressil_swing toe=toes.r v=7.24 m/s yaw_d=0.0 deg/frame root_d=0.121 m/frame toe_in_body=0.01 m/s playhead 1.141->1.168
+SPIKE f=5281 clip=gressil_swing toe=toes.l v=11.79 m/s yaw_d=0.0 deg/frame root_d=0.196 m/frame toe_in_body=0.00 m/s playhead 1.168->1.194
+SPIKE f=5281 clip=gressil_swing toe=toes.r v=11.79 m/s yaw_d=0.0 deg/frame root_d=0.196 m/frame toe_in_body=0.00 m/s playhead 1.168->1.194
+ST f=5282 t=88.03 recover//gressil_swing phase=3
+BLOW f=5282 t=88.03 move=gressil_swing drawn_vs_aim=0.0 deg
+SPIKE f=5282 clip=gressil_swing toe=toes.l v=10.72 m/s yaw_d=0.0 deg/frame root_d=0.179 m/frame toe_in_body=0.00 m/s playhead 1.194->1.221
+SPIKE f=5282 clip=gressil_swing toe=toes.r v=10.72 m/s yaw_d=0.0 deg/frame root_d=0.179 m/frame toe_in_body=0.00 m/s playhead 1.194->1.221
+SPIKE f=5283 clip=gressil_swing toe=toes.l v=8.22 m/s yaw_d=0.0 deg/frame root_d=0.137 m/frame toe_in_body=0.00 m/s playhead 1.221->1.244
+SPIKE f=5283 clip=gressil_swing toe=toes.r v=8.22 m/s yaw_d=0.0 deg/frame root_d=0.137 m/frame toe_in_body=0.00 m/s playhead 1.221->1.244
+SPIKE f=5284 clip=gressil_swing toe=toes.l v=7.76 m/s yaw_d=0.0 deg/frame root_d=0.129 m/frame toe_in_body=0.00 m/s playhead 1.244->1.268
+SPIKE f=5284 clip=gressil_swing toe=toes.r v=7.76 m/s yaw_d=0.0 deg/frame root_d=0.129 m/frame toe_in_body=0.00 m/s playhead 1.244->1.268
+SPIKE f=5285 clip=gressil_swing toe=toes.l v=5.86 m/s yaw_d=0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.268->1.291
+SPIKE f=5285 clip=gressil_swing toe=toes.r v=5.86 m/s yaw_d=0.0 deg/frame root_d=0.098 m/frame toe_in_body=0.00 m/s playhead 1.268->1.291
+SPIKE f=5286 clip=gressil_swing toe=toes.l v=3.51 m/s yaw_d=0.0 deg/frame root_d=0.058 m/frame toe_in_body=0.00 m/s playhead 1.291->1.314
+SPIKE f=5286 clip=gressil_swing toe=toes.r v=3.51 m/s yaw_d=0.0 deg/frame root_d=0.058 m/frame toe_in_body=0.00 m/s playhead 1.291->1.314
+ST f=5302 t=88.37 chase//gressil_swing phase=3
+CLIP f=5303 t=88.38 gressil_tide rate=1.175 speed=0.00
+ST f=5303 t=88.38 windup//gressil_tide phase=3
+SPIKE f=5303 clip=gressil_tide toe=toes.l v=11.26 m/s yaw_d=25.2 deg/frame root_d=0.000 m/frame toe_in_body=0.39 m/s playhead 1.688->0.000 (clip changed)
+SPIKE f=5303 clip=gressil_tide toe=toes.r v=6.20 m/s yaw_d=25.2 deg/frame root_d=0.000 m/frame toe_in_body=0.03 m/s playhead 1.688->0.000 (clip changed)
+FOOT t=89 clip=gressil_tide planted_slide_l=11.79 planted_slide_r=11.79 m/s lowest_toe=0.042 m speed=0.00
+ST f=5354 t=89.23 recover//gressil_tide phase=3
+BLOW f=5354 t=89.23 move=gressil_tide drawn_vs_aim=0.0 deg
+CLIP f=5390 t=89.83 gressil_idle rate=1.000 speed=0.00
+FOOT t=90 clip=gressil_idle planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=5408 t=90.13 chase//gressil_tide phase=3
+CLIP f=5409 t=90.15 gressil_baptism rate=1.176 speed=0.00
+ST f=5409 t=90.15 windup//gressil_baptism phase=3
+FOOT t=91 clip=gressil_baptism planted_slide_l=1.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=5466 t=91.10 recover//gressil_baptism phase=3
+BLOW f=5466 t=91.10 move=gressil_baptism drawn_vs_aim=0.0 deg
+CLIP f=5497 t=91.62 gressil_idle rate=1.000 speed=0.00
+ST f=5514 t=91.90 chase//gressil_baptism phase=3
+CLIP f=5515 t=91.92 gressil_wings rate=1.175 speed=0.00
+ST f=5515 t=91.92 windup//gressil_wings phase=3
+VOICE f=5515 t=91.92 voice_gressil_shout_wings_0.mp3
+FOOT t=92 clip=gressil_wings planted_slide_l=0.65 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+ST f=5566 t=92.77 recover//gressil_wings phase=3
+BLOW f=5566 t=92.77 move=gressil_wings drawn_vs_aim=0.0 deg
+FOOT t=93 clip=gressil_wings planted_slide_l=1.64 planted_slide_r=0.01 m/s lowest_toe=0.037 m speed=0.00
+CLIP f=5602 t=93.37 gressil_idle rate=1.000 speed=0.00
+CLIP f=5610 t=93.50 gressil_death rate=1.000 speed=0.00
+ST f=5610 t=93.50 dead//gressil_wings phase=3
+VOICE f=5610 t=93.50 voice_gressil_defeat_0.mp3
+ST f=5611 t=93.52 dead
+BLOWS 41, over 20 deg: 0
+BLOWWORST BLOW f=2875 t=47.92 move=gressil_tide drawn_vs_aim=0.0 deg
+BLOWWORST BLOW f=771 t=12.85 move=gressil_spray drawn_vs_aim=0.0 deg
+BLOWWORST BLOW f=3343 t=55.72 move=gressil_sprinkle drawn_vs_aim=0.0 deg
+BLOWWORST BLOW f=4192 t=69.87 move=gressil_baptism drawn_vs_aim=0.0 deg
+BLOWWORST BLOW f=4323 t=72.05 move=gressil_tide drawn_vs_aim=0.0 deg
+FOOTCLIP clip=gressil_roar planted_slide_max_l=2.77 planted_slide_max_r=1.60 m/s planted_frames=156
+FOOTCLIP clip= planted_slide_max_l=0.13 planted_slide_max_r=0.08 m/s planted_frames=644
+FOOTCLIP clip=gressil_run planted_slide_max_l=11.81 planted_slide_max_r=5.85 m/s planted_frames=34
+FOOTCLIP clip=gressil_fouling planted_slide_max_l=15.61 planted_slide_max_r=12.72 m/s planted_frames=854
+FOOTCLIP clip=gressil_idle planted_slide_max_l=2.19 planted_slide_max_r=0.04 m/s planted_frames=962
+FOOTCLIP clip=gressil_tide planted_slide_max_l=14.18 planted_slide_max_r=6.20 m/s planted_frames=1505
+FOOTCLIP clip=gressil_spray planted_slide_max_l=3.01 planted_slide_max_r=0.02 m/s planted_frames=1124
+FOOTCLIP clip=gressil_sprinkle planted_slide_max_l=15.17 planted_slide_max_r=13.35 m/s planted_frames=486
+FOOTCLIP clip=gressil_phase planted_slide_max_l=1.43 planted_slide_max_r=0.07 m/s planted_frames=138
+FOOTCLIP clip=gressil_swing planted_slide_max_l=48.35 planted_slide_max_r=27.99 m/s planted_frames=442
+FOOTCLIP clip=gressil_rush planted_slide_max_l=5.03 planted_slide_max_r=0.02 m/s planted_frames=275
+FOOTCLIP clip=gressil_baptism planted_slide_max_l=22.27 planted_slide_max_r=12.89 m/s planted_frames=1011
+FOOTCLIP clip=gressil_wings planted_slide_max_l=1.76 planted_slide_max_r=0.51 m/s planted_frames=498
+FOOTCLIP clip=gressil_sink planted_slide_max_l=1.00 planted_slide_max_r=0.00 m/s planted_frames=10
+FOOTCLIP clip=gressil_rise planted_slide_max_l=0.00 planted_slide_max_r=0.00 m/s planted_frames=0
+FOOTCLIP clip=gressil_drown planted_slide_max_l=1.65 planted_slide_max_r=0.51 m/s planted_frames=290
+FOOTCLIP clip=gressil_death planted_slide_max_l=0.64 planted_slide_max_r=0.01 m/s planted_frames=2

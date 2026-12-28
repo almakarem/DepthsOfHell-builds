@@ -1,0 +1,26 @@
+== free: 564 spikes
+  root moves (body slide): 512
+  clip change/loop: 26
+  yaw>15/frame: 20
+  yaw 3-15/frame: 4
+  toe moves in body (clip): 2
+  spikes >10 m/s: 34; of them yaw>15: 25, toe_in_body>0.6v: 0, clipchange: 9
+  yaw_d at spikes: median 0.0, max 159.1 deg/frame; >15: 35
+   top (2010, 'gressil_swing', 'toes.l', 48.35, 159.1, 0.0, 0.0, 0.483, 0.0, True)
+   top (2010, 'gressil_swing', 'toes.r', 27.99, 159.1, 0.0, 0.0, 0.483, 0.0, True)
+   top (3669, 'gressil_baptism', 'toes.l', 22.27, 53.9, 0.0, 0.0, 0.633, 0.0, True)
+   top (5227, 'gressil_swing', 'toes.l', 21.72, 45.5, 0.0, 0.48, 0.15, 0.0, True)
+   top (3234, 'gressil_swing', 'toes.l', 21.33, 46.9, 0.15, 0.0, 0.667, 0.686, False)
+   top (3234, 'gressil_swing', 'toes.r', 20.03, 46.9, 0.15, 0.0, 0.667, 0.686, False)
+== limit: 683 spikes
+  root moves (body slide): 550
+  yaw 3-15/frame: 102
+  clip change/loop: 31
+  spikes >10 m/s: 21; of them yaw>15: 0, toe_in_body>0.6v: 0, clipchange: 1
+  yaw_d at spikes: median 0.4, max 9.0 deg/frame; >15: 0
+   top (2506, 'gressil_swing', 'toes.l', 13.23, 9.0, 0.158, 0.0, 0.894, 0.0, True)
+   top (3262, 'gressil_swing', 'toes.l', 12.44, 9.0, 0.15, 0.0, 0.667, 0.686, False)
+   top (2504, 'gressil_touch', 'toes.l', 11.84, 0.0, 0.197, 0.0, 0.848, 0.871, False)
+   top (2504, 'gressil_touch', 'toes.r', 11.84, 0.0, 0.197, 0.0, 0.848, 0.871, False)
+   top (3263, 'gressil_swing', 'toes.l', 11.75, 9.0, 0.143, 0.0, 0.686, 0.713, False)
+   top (4511, 'gressil_sprinkle', 'toes.l', 11.74, 9.0, 0.15, 0.0, 0.995, 1.016, False)
