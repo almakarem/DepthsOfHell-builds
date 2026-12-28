@@ -1,0 +1,183 @@
+{
+ "rest": {
+  "bell_depth": 0.0124,
+  "bell_gap": 0.0123,
+  "hand_depth": 0.0
+ },
+ "bubbleburst": {
+  "frames": 121,
+  "bell_in_max": [
+   -0.002,
+   43
+  ],
+  "bell_gap_min": [
+   0.002,
+   105
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "choircall": {
+  "frames": 145,
+  "bell_in_max": [
+   -0.0057,
+   121
+  ],
+  "bell_gap_min": [
+   0.0019,
+   134
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "death": {
+  "frames": 181,
+  "bell_in_max": [
+   0.0064,
+   52
+  ],
+  "bell_gap_min": [
+   0.0018,
+   51
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": -0.1644
+ },
+ "dragunder": {
+  "frames": 157,
+  "bell_in_max": [
+   0.0004,
+   136
+  ],
+  "bell_gap_min": [
+   0.0027,
+   146
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "hit": {
+  "frames": 43,
+  "bell_in_max": [
+   -0.0066,
+   1
+  ],
+  "bell_gap_min": [
+   0.0038,
+   0
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "hymn": {
+  "frames": 241,
+  "bell_in_max": [
+   -0.0078,
+   0
+  ],
+  "bell_gap_min": [
+   0.0063,
+   235
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "idle": {
+  "frames": 241,
+  "bell_in_max": [
+   -0.0066,
+   205
+  ],
+  "bell_gap_min": [
+   0.0023,
+   233
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.004
+ },
+ "mudwave": {
+  "frames": 145,
+  "bell_in_max": [
+   -0.0028,
+   35
+  ],
+  "bell_gap_min": [
+   0.0015,
+   126
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "roar": {
+  "frames": 157,
+  "bell_in_max": [
+   -0.0036,
+   135
+  ],
+  "bell_gap_min": [
+   0.0023,
+   144
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "surface": {
+  "frames": 181,
+  "bell_in_max": [
+   -0.0077,
+   180
+  ],
+  "bell_gap_min": [
+   0.0024,
+   173
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.002
+ },
+ "walk": {
+  "frames": 91,
+  "bell_in_max": [
+   -0.0067,
+   68
+  ],
+  "bell_gap_min": [
+   0.0006,
+   55
+  ],
+  "hand_in_max": [
+   0.0,
+   0
+  ],
+  "floor_min": 0.0026
+ }
+}
