@@ -1,0 +1,1095 @@
+{
+ "avenge": {
+  "f0": 0,
+  "frames": 103,
+  "len_s": 1.7,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    102
+   ],
+   "r": [
+    20.4,
+    31
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 1.034,
+  "head_min": {
+   "l": 9,
+   "r": 0.388
+  },
+  "face": {
+   "f-45": [
+    0.043,
+    37,
+    "r"
+   ]
+  },
+  "turn_max": {
+   "upperarm.l": [
+    15.5,
+    37
+   ],
+   "lowerarm.l": [
+    17.8,
+    41
+   ],
+   "upperarm.r": [
+    19.1,
+    41
+   ],
+   "lowerarm.r": [
+    19.9,
+    41
+   ],
+   "axe.r": [
+    17.4,
+    41
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "chest": {
+    "median": 0.52,
+    "n": 4,
+    "worst": [
+     7.3,
+     37
+    ]
+   },
+   "upperarm.l": {
+    "median": 1.0,
+    "n": 7,
+    "worst": [
+     16.1,
+     37
+    ]
+   },
+   "lowerarm.l": {
+    "median": 0.85,
+    "n": 6,
+    "worst": [
+     18.7,
+     41
+    ]
+   },
+   "hand.l": {
+    "median": 0.81,
+    "n": 7,
+    "worst": [
+     18.8,
+     41
+    ]
+   },
+   "upperarm.r": {
+    "median": 1.67,
+    "n": 8,
+    "worst": [
+     21.7,
+     41
+    ]
+   },
+   "lowerarm.r": {
+    "median": 1.64,
+    "n": 8,
+    "worst": [
+     22.7,
+     41
+    ]
+   },
+   "hand.r": {
+    "median": 1.48,
+    "n": 8,
+    "worst": [
+     24.4,
+     41
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 2,
+    "drift_cm": 0.0,
+    "at": 41,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 89
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "call": {
+  "f0": 0,
+  "frames": 121,
+  "len_s": 2.0,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    120
+   ],
+   "r": [
+    30.9,
+    73
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 1.027,
+  "head_min": {
+   "l": 9,
+   "r": 0.374
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    7.2,
+    35
+   ],
+   "lowerarm.l": [
+    12.0,
+    102
+   ],
+   "upperarm.r": [
+    1.4,
+    32
+   ],
+   "lowerarm.r": [
+    3.3,
+    32
+   ],
+   "axe.r": [
+    2.7,
+    32
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "upperarm.l": {
+    "median": 1.5,
+    "n": 11,
+    "worst": [
+     7.2,
+     36
+    ]
+   },
+   "lowerarm.l": {
+    "median": 3.73,
+    "n": 10,
+    "worst": [
+     13.9,
+     102
+    ]
+   },
+   "hand.l": {
+    "median": 3.76,
+    "n": 10,
+    "worst": [
+     14.0,
+     102
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 112
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "death": {
+  "f0": 0,
+  "frames": 157,
+  "len_s": 2.6,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    32.3,
+    120
+   ],
+   "r": [
+    32.3,
+    120
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 0.166,
+  "head_min": {
+   "l": 9,
+   "r": 0.226
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    5.7,
+    4
+   ],
+   "lowerarm.l": [
+    7.7,
+    3
+   ],
+   "upperarm.r": [
+    4.0,
+    77
+   ],
+   "lowerarm.r": [
+    4.4,
+    97
+   ],
+   "axe.r": [
+    8.2,
+    96
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "upperarm.l": {
+    "median": 1.49,
+    "n": 3,
+    "worst": [
+     6.5,
+     4
+    ]
+   },
+   "lowerarm.l": {
+    "median": 1.85,
+    "n": 4,
+    "worst": [
+     8.5,
+     4
+    ]
+   },
+   "hand.l": {
+    "median": 1.79,
+    "n": 18,
+    "worst": [
+     13.3,
+     96
+    ]
+   },
+   "upperleg.l": {
+    "median": 0.84,
+    "n": 1,
+    "worst": [
+     18.0,
+     43
+    ]
+   },
+   "hand.r": {
+    "median": 1.45,
+    "n": 11,
+    "worst": [
+     8.9,
+     97
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   }
+  },
+  "air": 107,
+  "head_min_f": {
+   "r": 109
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "idle": {
+  "f0": 0,
+  "frames": 181,
+  "len_s": 3.0,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    180
+   ],
+   "r": [
+    16.7,
+    150
+   ]
+  },
+  "floor_body": 0.004,
+  "floor_axe": 1.178,
+  "head_min": {
+   "l": 9,
+   "r": 0.332
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    0.1,
+    97
+   ],
+   "lowerarm.l": [
+    0.2,
+    180
+   ],
+   "upperarm.r": [
+    0.0,
+    180
+   ],
+   "lowerarm.r": [
+    0.3,
+    1
+   ],
+   "axe.r": [
+    0.2,
+    1
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {},
+  "feet": {
+   "l": {
+    "runs": 1,
+    "drift_cm": 0.0,
+    "at": 51,
+    "speed_mps": 0.0
+   },
+   "r": {
+    "runs": 1,
+    "drift_cm": 0.0,
+    "at": 83,
+    "speed_mps": 0.0
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 35
+  },
+  "seam_deg": 0.0,
+  "seam_vel_deg": 0.01,
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "lash": {
+  "f0": 0,
+  "frames": 97,
+  "len_s": 1.6,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    96
+   ],
+   "r": [
+    16.4,
+    86
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 1.071,
+  "head_min": {
+   "l": 9,
+   "r": 0.382
+  },
+  "face": {
+   "f-45": [
+    0.246,
+    28,
+    "r"
+   ],
+   "f0": [
+    0.002,
+    35,
+    "r"
+   ]
+  },
+  "turn_max": {
+   "upperarm.l": [
+    9.2,
+    35
+   ],
+   "lowerarm.l": [
+    9.8,
+    38
+   ],
+   "upperarm.r": [
+    8.3,
+    35
+   ],
+   "lowerarm.r": [
+    7.0,
+    39
+   ],
+   "axe.r": [
+    8.6,
+    38
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "chest": {
+    "median": 0.54,
+    "n": 3,
+    "worst": [
+     8.5,
+     35
+    ]
+   },
+   "head": {
+    "median": 0.54,
+    "n": 2,
+    "worst": [
+     7.2,
+     35
+    ]
+   },
+   "upperarm.l": {
+    "median": 0.52,
+    "n": 3,
+    "worst": [
+     9.8,
+     35
+    ]
+   },
+   "lowerarm.l": {
+    "median": 1.15,
+    "n": 6,
+    "worst": [
+     11.0,
+     38
+    ]
+   },
+   "hand.l": {
+    "median": 1.15,
+    "n": 8,
+    "worst": [
+     10.9,
+     38
+    ]
+   },
+   "upperarm.r": {
+    "median": 1.76,
+    "n": 6,
+    "worst": [
+     9.8,
+     35
+    ]
+   },
+   "lowerarm.r": {
+    "median": 1.57,
+    "n": 4,
+    "worst": [
+     9.6,
+     39
+    ]
+   },
+   "hand.r": {
+    "median": 1.43,
+    "n": 7,
+    "worst": [
+     9.7,
+     38
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 2,
+    "drift_cm": 0.0,
+    "at": 81,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 87
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "leap": {
+  "f0": 0,
+  "frames": 145,
+  "len_s": 2.4,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    144
+   ],
+   "r": [
+    24.2,
+    108
+   ]
+  },
+  "floor_body": 0.003,
+  "floor_axe": 0.715,
+  "head_min": {
+   "l": 9,
+   "r": 0.373
+  },
+  "face": {
+   "f-45": [
+    0.246,
+    40,
+    "r"
+   ],
+   "f0": [
+    0.002,
+    53,
+    "r"
+   ]
+  },
+  "turn_max": {
+   "upperarm.l": [
+    23.1,
+    60
+   ],
+   "lowerarm.l": [
+    38.9,
+    60
+   ],
+   "upperarm.r": [
+    15.9,
+    60
+   ],
+   "lowerarm.r": [
+    23.7,
+    35
+   ],
+   "axe.r": [
+    21.7,
+    35
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "chest": {
+    "median": 0.58,
+    "n": 3,
+    "worst": [
+     11.8,
+     60
+    ]
+   },
+   "upperarm.l": {
+    "median": 0.63,
+    "n": 8,
+    "worst": [
+     23.1,
+     60
+    ]
+   },
+   "lowerarm.l": {
+    "median": 0.56,
+    "n": 9,
+    "worst": [
+     40.4,
+     60
+    ]
+   },
+   "hand.l": {
+    "median": 0.64,
+    "n": 9,
+    "worst": [
+     39.6,
+     60
+    ]
+   },
+   "upperleg.l": {
+    "median": 0.45,
+    "n": 2,
+    "worst": [
+     9.4,
+     60
+    ]
+   },
+   "upperarm.r": {
+    "median": 1.04,
+    "n": 16,
+    "worst": [
+     16.3,
+     60
+    ]
+   },
+   "lowerarm.r": {
+    "median": 0.99,
+    "n": 16,
+    "worst": [
+     23.8,
+     35
+    ]
+   },
+   "hand.r": {
+    "median": 1.01,
+    "n": 18,
+    "worst": [
+     24.5,
+     35
+    ]
+   },
+   "upperleg.r": {
+    "median": 0.41,
+    "n": 1,
+    "worst": [
+     8.6,
+     60
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 2,
+    "drift_cm": 0.9,
+    "at": 132,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 2,
+    "drift_cm": 0.9,
+    "at": 72,
+    "speed_mps": null
+   }
+  },
+  "air": 22,
+  "head_min_f": {
+   "r": 132
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "roar": {
+  "f0": 0,
+  "frames": 133,
+  "len_s": 2.2,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    132
+   ],
+   "r": [
+    27.0,
+    53
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 0.993,
+  "head_min": {
+   "l": 9,
+   "r": 0.332
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    2.9,
+    31
+   ],
+   "lowerarm.l": [
+    5.3,
+    32
+   ],
+   "upperarm.r": [
+    3.0,
+    31
+   ],
+   "lowerarm.r": [
+    2.9,
+    44
+   ],
+   "axe.r": [
+    4.1,
+    35
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {},
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 25
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "swing": {
+  "f0": 0,
+  "frames": 97,
+  "len_s": 1.6,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    96
+   ],
+   "r": [
+    22.4,
+    35
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 1.052,
+  "head_min": {
+   "l": 9,
+   "r": 0.315
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    13.5,
+    39
+   ],
+   "lowerarm.l": [
+    18.1,
+    39
+   ],
+   "upperarm.r": [
+    36.5,
+    39
+   ],
+   "lowerarm.r": [
+    28.7,
+    39
+   ],
+   "axe.r": [
+    24.3,
+    39
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "spine": {
+    "median": 0.64,
+    "n": 3,
+    "worst": [
+     8.4,
+     39
+    ]
+   },
+   "chest": {
+    "median": 0.93,
+    "n": 6,
+    "worst": [
+     12.0,
+     39
+    ]
+   },
+   "upperarm.l": {
+    "median": 1.45,
+    "n": 7,
+    "worst": [
+     14.9,
+     39
+    ]
+   },
+   "lowerarm.l": {
+    "median": 1.54,
+    "n": 8,
+    "worst": [
+     19.6,
+     39
+    ]
+   },
+   "hand.l": {
+    "median": 1.56,
+    "n": 9,
+    "worst": [
+     19.6,
+     39
+    ]
+   },
+   "upperarm.r": {
+    "median": 1.6,
+    "n": 13,
+    "worst": [
+     36.5,
+     39
+    ]
+   },
+   "lowerarm.r": {
+    "median": 3.07,
+    "n": 8,
+    "worst": [
+     30.7,
+     39
+    ]
+   },
+   "hand.r": {
+    "median": 3.41,
+    "n": 8,
+    "worst": [
+     38.6,
+     39
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 2,
+    "drift_cm": 0.0,
+    "at": 43,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 7
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "throw": {
+  "f0": 0,
+  "frames": 109,
+  "len_s": 1.8,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    108
+   ],
+   "r": [
+    21.2,
+    12
+   ]
+  },
+  "floor_body": 0.002,
+  "floor_axe": 0.907,
+  "head_min": {
+   "l": 9,
+   "r": 0.384
+  },
+  "face": {
+   "f0": [
+    0.032,
+    47,
+    "r"
+   ]
+  },
+  "turn_max": {
+   "upperarm.l": [
+    13.1,
+    39
+   ],
+   "lowerarm.l": [
+    15.8,
+    43
+   ],
+   "upperarm.r": [
+    13.2,
+    43
+   ],
+   "lowerarm.r": [
+    23.5,
+    44
+   ],
+   "axe.r": [
+    16.5,
+    43
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {
+   "upperarm.l": {
+    "median": 1.21,
+    "n": 7,
+    "worst": [
+     13.1,
+     39
+    ]
+   },
+   "lowerarm.l": {
+    "median": 1.14,
+    "n": 8,
+    "worst": [
+     17.8,
+     44
+    ]
+   },
+   "hand.l": {
+    "median": 1.15,
+    "n": 9,
+    "worst": [
+     17.7,
+     44
+    ]
+   },
+   "upperarm.r": {
+    "median": 1.32,
+    "n": 9,
+    "worst": [
+     13.7,
+     43
+    ]
+   },
+   "lowerarm.r": {
+    "median": 1.89,
+    "n": 10,
+    "worst": [
+     23.9,
+     43
+    ]
+   },
+   "hand.r": {
+    "median": 1.34,
+    "n": 9,
+    "worst": [
+     21.8,
+     44
+    ]
+   }
+  },
+  "feet": {
+   "l": {
+    "runs": 0,
+    "drift_cm": 0.0,
+    "at": -1,
+    "speed_mps": null
+   },
+   "r": {
+    "runs": 2,
+    "drift_cm": 0.0,
+    "at": 43,
+    "speed_mps": null
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 99
+  },
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ },
+ "walk": {
+  "f0": 0,
+  "frames": 67,
+  "len_s": 1.1,
+  "caps_over": {},
+  "elbow_rule": [],
+  "wrist_max": {
+   "l": [
+    22.2,
+    66
+   ],
+   "r": [
+    16.6,
+    53
+   ]
+  },
+  "floor_body": 0.0,
+  "floor_axe": 1.13,
+  "head_min": {
+   "l": 9,
+   "r": 0.32
+  },
+  "face": {},
+  "turn_max": {
+   "upperarm.l": [
+    1.2,
+    17
+   ],
+   "lowerarm.l": [
+    0.8,
+    17
+   ],
+   "upperarm.r": [
+    0.9,
+    36
+   ],
+   "lowerarm.r": [
+    1.2,
+    31
+   ],
+   "axe.r": [
+    0.7,
+    31
+   ]
+  },
+  "turn_fast": [],
+  "spikes": {},
+  "feet": {
+   "l": {
+    "runs": 1,
+    "drift_cm": 0.6,
+    "at": 1,
+    "speed_mps": 0.831
+   },
+   "r": {
+    "runs": 1,
+    "drift_cm": 0.6,
+    "at": 34,
+    "speed_mps": 0.831
+   }
+  },
+  "air": 0,
+  "head_min_f": {
+   "r": 29
+  },
+  "seam_deg": 0.0,
+  "seam_vel_deg": 0.86,
+  "turn_fast_n": 0,
+  "elbow_rule_n": 0
+ }
+}
