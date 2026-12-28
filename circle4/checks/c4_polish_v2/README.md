@@ -1,17 +1,22 @@
 # c4_polish v2 (branch c4-polish of DepthsOfHell)
 
-**Status (2026-12-26 03:30Z).**
+**Status (2026-12-28 12:2xZ, a new worker took over after the 12:00Z reboot).**
 
-- **Done, on c4-polish (pushed, NOT merged):** the tools (2c99ed9f, e100ce64, d3c61159, 46f3e24e, 43a86ec6) and the Circle 4 /
-  Olivier music hook-up.
-- **In progress:** Usury's ub3 is baked; its gates are running (aa, ab, flipscan, abgate, slide, limb, prop, pops done;
-  facegate, curves, rules and gate_diff / sum_diff / clip_diff to come). The in-game BEFORE takes (s11, game + g22 views,
-  D3D12 through hiddesk) started at 02:35Z after the render clearance. Until 06:00Z the merge-critical tests go first and
-  no Blender job of mine runs beside a queued or running co-op run, so this round moves slowly until then.
-- **Pending, in this order:** u3_post (ub3 + rig r1 into c4-polish: import, the test groups, commit; after the BEFORE takes,
-  which read the worktree); the Knight's full bake kfull (hit1 + the five attacks + the C carry) and its full gate set;
-  s13 (kfull into c4-polish, import, tests, commit); the AFTER takes, the extreme-frame stills (~450 px, upper body), the
-  in-game crops and the B | C | A joint sheets.
+- **Done, on c4-polish (pushed, NOT merged):** the tools (up to c57f5e18, and 969fcd38: the daytime Blender rules) and the
+  Circle 4 / Olivier music hook-up.
+- **Usury ub3's gates are complete** (12-26 07:05Z; numbers below). gate_diff shows 2 marginal right-wrist "total" lines
+  (contract f61-62, 90 deg vs shipped 89; foreclose f76 / f95, a new 85 at the 85 limit). The coordinator accepts them
+  **provisionally**: contract f61-62 and foreclose f76 / f95 are to be judged at full size once rendering is allowed.
+- **Rendered 12-26, not yet reviewed** (none of these is in this pack yet):
+  - the in-game BEFORE takes (s11): Knight and Usury, game and g22 views, two takes each, 1080p Forward+ D3D12 through
+    hiddesk, every end check ok, 0 SCRIPT ERROR lines;
+  - the B | C | A carry sheets: charge, walk, run, hit, and idle (shipped | NEW idle);
+  - the two wrist-total spots above (to crop: contract f61-62, foreclose f76 / f95).
+- **Now (daytime, AMSA may be at the PC):** Blender baking and numeric gates only, BelowNormal, started only under 62%
+  commit. Next: the Knight's full bake kfull (hit1 + the five attacks + the C carry), then its full gate set (s12g).
+- **Held until rendering / Godot is allowed again:** u3_post (ub3 + rig r1 into c4-polish: import, the test groups,
+  commit); s13 (kfull into c4-polish, import, tests, commit); the AFTER takes, the extreme-frame stills (~450 px, upper
+  body), the in-game crops, the attack and shield-arm sheets against kfull.
 - Nothing is merged: these clips go into a merge only after the takes have been opened at full size.
 
 What changed, for the Gilt Knight's mace arm and Madame Usury's arms, and how it was checked. Every gate runs on every
@@ -55,11 +60,18 @@ Pending: kfull (kbC's attacks and carry + hit1) is baked next, then the full gat
   Minor: an f100 dark notch under the sleeve, an f126 one-frame white speck on the bodice by the elbow.
 
 ### Gates (ub3 vs shipped)
-In progress (numbers so far, every 60 fps frame, vs shipped):
+Complete (12-26 07:05Z, every 60 fps frame, vs shipped; every script rc 0):
 
 - limb_gate: 0 failing frames on all 12 clips (shipped death: arm_l>trunk on 62 frames, worst 2.9 cm).
 - arm audit, death right wrist: 6 frames over the deviation limit, max 26.3 deg (shipped 19 frames, 31.3 deg); total 27.8 (shipped 28.3).
-- abgate, slide, prop, pops: run, rc 0; their diffs vs shipped come with gate_diff / sum_diff after the set.
+- facegate: 0 frames over 0.02 on every clip. rules: rule1 0, no shoulder over 85, no hanging elbow, on every clip.
+- sum_diff PASS (0 failing numbers). clip_diff PASS (133 changed channels).
+- gate_diff FAIL on 2 lines, 32 fixed, 111 frame rules that fail in shipped too:
+  - WORSE contract r wrist total f61-62: 90 deg vs shipped 89 (limit 85);
+  - NEW foreclose r wrist total f76, f95: worst 85 (limit 85).
+  Accepted provisionally by the coordinator; judged at full size when rendering is allowed.
+- Files on the PC: E:/doh_work/c4_polish/gates/ub3/ (sum.txt, gate_diff.txt, sum_diff.txt, clip_diff.txt); the run's log
+  E:/doh_work/c4_polish/drive/drive_laneU3G-1226084352.log.
 - **How ub3's sum.txt was put together:** the gate set was stopped between its holds (the co-op rule until 06:00Z) and re-run
   from facegate (GATES_FROM=fg), which writes only the facegate / curves / rules lines. The abgate, slide, limb, prop and pops
   lines (everything before `RC po 0`) were written in by hand with gates.sh's own post-set commands (the same greps, and
