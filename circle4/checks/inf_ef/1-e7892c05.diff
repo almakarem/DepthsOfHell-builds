@@ -1,0 +1,64 @@
+diff --git a/scripts/enemies/flagellant.gd b/scripts/enemies/flagellant.gd
+index 8bc2e04b..78c92fdb 100644
+--- a/scripts/enemies/flagellant.gd
++++ b/scripts/enemies/flagellant.gd
+@@ -72,18 +72,23 @@ static func zeal(e: Enemy, time: float, dmg: float, spd: float) -> void:
+ 
+ 
+ static func _zeal_end(e: Enemy, time: float) -> void:
++	# (a weak ref, not e itself: a mob freed while driven (a segment of Infinite freed
++	# behind the hero, a floor closed) left a lambda capturing it, and the timer then
++	# printed "Lambda capture at index 0 was freed" when it went off)
++	var ew: WeakRef = weakref(e)
+ 	e.get_tree().create_timer(time, false).timeout.connect(func():
+-		if not is_instance_valid(e) or not e.has_meta("zeal_until"):
++		var d := ew.get_ref() as Enemy
++		if d == null or not d.has_meta("zeal_until"):
+ 			return
+-		var left := int(e.get_meta("zeal_until")) - Time.get_ticks_msec()
++		var left := int(d.get_meta("zeal_until")) - Time.get_ticks_msec()
+ 		if left > 50:
+-			_zeal_end(e, left / 1000.0)
++			_zeal_end(d, left / 1000.0)
+ 			return
+-		var m: Array = e.get_meta("zeal_mult")
+-		e.damage /= float(m[0])
+-		e.speed /= float(m[1])
+-		e.remove_meta("zeal_until")
+-		e.remove_meta("zeal_mult"))
++		var m: Array = d.get_meta("zeal_mult")
++		d.damage /= float(m[0])
++		d.speed /= float(m[1])
++		d.remove_meta("zeal_until")
++		d.remove_meta("zeal_mult"))
+ 
+ 
+ ## Whether `e` is driven by a Flagellant's zeal now.
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 03be929d..56a1f833 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -16089,6 +16089,23 @@ func _test_third_circle_mobs() -> void:
+ 	fl._begin_attack(sc)
+ 	await _until(func(): return fl.state != "windup", 3.0)
+ 	_check(Flagellant.zealous(kin) and is_equal_approx(kin.damage, dmg0 * float(fl.def.zeal_damage)) and fl.health.hp < hp0, "a Flagellant's scourge costs him blood and drives the others on (%.1f -> %.1f)" % [dmg0, kin.damage])
++	# (inf-c34, 12-26) A mob freed while driven: its zeal's end holds it by a weak ref, so the
++	# timer logs nothing when it goes off ("Lambda capture at index 0 was freed" once per
++	# look in Infinite, whose segments behind the hero are freed); a mob still up calms down.
++	var zlog := _own_log()
++	var doomed := _spawn_near(main, "skel_minion", Vector3(6, 0, -2)) as Enemy
++	var calm := _spawn_near(main, "skel_minion", Vector3(4, 0, -2)) as Enemy
++	await get_tree().create_timer(1.0, false).timeout  # (what the checks above left pending goes off first)
++	var z0 := _log_lines(zlog)
++	var calm0 := calm.damage
++	Flagellant.zeal(doomed, 0.3, 1.5, 1.2)
++	Flagellant.zeal(calm, 0.3, 1.5, 1.2)
++	var driven := is_equal_approx(calm.damage, calm0 * 1.5)
++	doomed.queue_free()
++	await get_tree().create_timer(0.7, false).timeout
++	await _frames(2)
++	var caps := _log_count(zlog, z0, "Lambda capture")
++	_check(z0 > 0 and caps == 0 and driven and not Flagellant.zealous(calm) and is_equal_approx(calm.damage, calm0), "a mob freed while driven by zeal leaves no freed lambda capture behind (%d in the log), and one still up calms down (%.1f)" % [caps, calm.damage])
+ 	# Glutton: bursts into sludge that slows.
+ 	_clear_enemies(main)
+ 	p.shake_off()

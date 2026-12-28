@@ -1,0 +1,2895 @@
+diff --git a/scripts/enemies/behemoth.gd b/scripts/enemies/behemoth.gd
+index 12400c46..327117b2 100644
+--- a/scripts/enemies/behemoth.gd
++++ b/scripts/enemies/behemoth.gd
+@@ -456,6 +456,8 @@ func _process(delta: float) -> void:
+ 
+ func _physics_process(delta: float) -> void:
+ 	if coop_tick(delta):  # [co-op] a client's copy follows the host's
++		if remote:
++			_update_lantern(delta)  # (its light with the lantern, in his fist or on the floor)
+ 		return
+ 	_update_lantern(delta)
+ 	if state == "waiting":
+@@ -667,12 +669,12 @@ func _begin_attack(a: Dictionary) -> void:
+ 			_lantern_glow(8.0, Color(1.0, 0.8, 0.4))
+ 		"horn_rush":
+ 			Sfx.play_at("boss_roar", self, -8.0, 0.0, 1.3)
+-			Sfx.say("behemoth_rush", 12.0, 0.6)
++			say_shared("behemoth_rush", 12.0, 0.6)
+ 		"kitchen_inferno":
+ 			Sfx.play_at("boss_roar", self, -2.0, 0.0, 0.8)
+-			Sfx.say("behemoth_inferno", 10.0)
++			say_shared("behemoth_inferno", 10.0)
+ 			IsoCamera.shake_screen(0.4)
+-			Effects.floating_text(get_parent(), global_position + Vector3(0, 6.5, 0), "THE KITCHEN ROARS", Color(1, 0.55, 0.15), true)
++			callout(global_position + Vector3(0, 6.5, 0), "THE KITCHEN ROARS", Color(1, 0.55, 0.15), true)
+ 			for b in braziers:
+ 				if is_instance_valid(b):
+ 					Effects.burst(get_parent(), b.global_position + Vector3(0, 1.4, 0), Color(1, 0.5, 0.1), 16, 4.0, 0.4, 0.5, 1.0)
+@@ -1075,7 +1077,7 @@ func _douse_braziers() -> void:
+ 
+ func _throw_fork() -> void:
+ 	var a := _cur
+-	Sfx.say("behemoth_fork_throw", 14.0, 0.6)
++	say_shared("behemoth_fork_throw", 14.0, 0.6)
+ 	_fork.visible = false
+ 	_machete.visible = true
+ 	var dir := _aim
+@@ -1163,7 +1165,7 @@ func _weapon_projectile(from: Vector3, dir: Vector3) -> Projectile:
+ ## in from anywhere in the dark, wherever he really is; each shows only as
+ ## a line as it leaves his hand. Then he comes back in at a run.
+ func _start_hunt() -> void:
+-	Sfx.say("ajvar_dark", 30.0, 1.0, 2.0)
++	say_shared("ajvar_dark", 30.0, 1.0, 2.0)
+ 	_hunt_left = int(_tune("hunt_throws", 6))
+ 	_hunt_cd = float(_tune("hunt_every", 16.0))
+ 	_hunt_next = 0.9
+@@ -1388,7 +1390,7 @@ func _fetch_urge(to_p: Vector3, dist: float) -> float:
+ func _fetch_fork(delta: float, to_p: Vector3, dist: float, mm: float) -> void:
+ 	_walk_t += delta
+ 	if _walk_t > 0.8:
+-		Sfx.say("behemoth_fork_fetch", 18.0)
++		say_shared("behemoth_fork_fetch", 18.0)
+ 	if _stuck_fork == null:
+ 		# Still flying.
+ 		velocity = Vector3.ZERO
+@@ -1753,8 +1755,8 @@ func _wall_break_points() -> float:
+ ## Broken mid-move: the flame goes out, the flip comes down, the fork
+ ## stays in his hand.
+ func _stagger_break() -> void:
+-	Sfx.say("behemoth_hurt", 8.0)
+-	Sfx.say("ajvar_break", 15.0, 1.0, 0.9)
++	say_shared("behemoth_hurt", 8.0)
++	say_shared("ajvar_break", 15.0, 1.0, 0.9)
+ 	_end_breath_beam()
+ 	if is_instance_valid(_breath_fx):
+ 		_breath_fx.emitting = false
+@@ -1776,7 +1778,7 @@ func _wall_stunned(time: float) -> void:
+ 	Effects.dust(get_parent(), hit, 2.2, Color(0.4, 0.33, 0.3, 0.7), 18)
+ 	Effects.ground_cracks(get_parent(), global_position + _aim * 0.8, 2.6)
+ 	_no_chain = false
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.5, 0), "PUNISH!", Color(1, 0.9, 0.3), true)
++	callout(global_position + Vector3(0, 3.5, 0), "PUNISH!", Color(1, 0.9, 0.3), true)
+ 
+ 
+ # --- Phases, getting hit, dying --------------------------------------------------
+@@ -1893,6 +1895,9 @@ func _drop_lantern() -> void:
+ 	spot.y = 0.0
+ 	if nav and not nav.is_walkable(spot):
+ 		spot = nav.nearest_walkable(spot)
++	if _coop_lantern_at != Vector3.INF:
++		spot = _coop_lantern_at  # [co-op] a guest's copy: where the host's fell
++	_lantern_spot = spot
+ 	var start := _lantern.global_position
+ 	_lantern.get_parent().remove_child(_lantern)
+ 	world.add_child(_lantern)
+@@ -1912,6 +1917,105 @@ func _drop_lantern() -> void:
+ 	_atk.lantern_fire_breath["chance"] = 0.0
+ 
+ 
++# --- [co-op] His phases on every PC (inf_luvart 2026-12-23) ---------------------------------------
++# The host's Behemoth says on his row (coop_look, CoopEnemies._row) his
++# phase, whether he hunts in the dark, whether the kitchen is ablaze and
++# where his lantern fell. A guest's copy shows the same (_coop_shown): the
++# roar and its shock, THE COOK GROWS HUNGRY, berserk (red-hot, bigger, the
++# lantern burning red), the lantern thrown down where the host's lies, the
++# room going dark (Main's lights too, by phase_changed), the braziers lit
++# and doused, his embers out while he hunts. No rules run here.
++
++var _lantern_spot := Vector3.INF
++var _coop_lantern_at := Vector3.INF
++var _coop_lit := false
++
++
++## phase|hunting|kitchen ablaze|lantern x,z (0.1 m, once it fell)
++func coop_look() -> String:
++	var lp := ""
++	if _lantern_dropped and _lantern_spot != Vector3.INF:
++		lp = "%d,%d" % [roundi(_lantern_spot.x * 10.0), roundi(_lantern_spot.z * 10.0)]
++	return "%d|%d|%d|%s" % [phase, 1 if _hidden else 0, 1 if _lit_t > 0.0 else 0, lp]
++
++
++## What this copy shows (tests): phase|berserk|lantern down|ablaze|hunting.
++func coop_visual() -> String:
++	return "%d|%s|%s|%s|%s" % [phase, "berserk" if enraged else "", "dropped" if _lantern_dropped else "",
++		"lit" if _coop_lit else "", "hidden" if _hidden else ""]
++
++
++func _coop_shown(was: String, now: String) -> void:
++	var n := now.split("|")
++	while n.size() < 4:
++		n.append("")
++	var first := was == ""
++	var w := was.split("|") if not first else PackedStringArray(["1", "0", "0", ""])
++	while w.size() < 4:
++		w.append("")
++	for q in range(maxi(1, int(w[0])) + 1, maxi(1, int(n[0])) + 1):
++		_coop_phase_up(q, first)
++	phase = maxi(1, int(n[0]))
++	if n[3] != "" and not _lantern_dropped:
++		var b := n[3].split(",")
++		if b.size() == 2:
++			_coop_lantern_at = Vector3(float(b[0]) / 10.0, 0.0, float(b[1]) / 10.0)
++			_drop_lantern()
++	var lit := n[2] == "1"
++	if lit != _coop_lit or first:
++		_coop_lit = lit
++		if lit:
++			for b in braziers:
++				if is_instance_valid(b) and b.has_method("ignite"):
++					b.ignite()
++			if not first:
++				Effects.floating_text(get_parent(), global_position + Vector3(0, 3, 0), "The kitchen is ablaze!", Color(1, 0.6, 0.2), true)
++		elif not first:
++			_douse_braziers()
++	var hid := n[1] == "1"
++	if hid != _hidden:
++		_hidden = hid
++		for e in _embers:
++			if is_instance_valid(e):
++				e.emitting = not hid
++		if not first:
++			Effects.dust(get_parent(), global_position, 2.4, Color(0.08, 0.06, 0.06, 0.8), 24)
++
++
++## His phase `q` on the host (_phase_up): the roar, its heat and shock, the
++## ground cracking; THE COOK GROWS HUNGRY (2) or berserk (3). `quiet`: one
++## joining mid-fight, the look only.
++func _coop_phase_up(q: int, quiet: bool) -> void:
++	phase = q
++	stagger.berserk = q >= 3
++	var world := get_parent()
++	if not quiet:
++		Sfx.play_at("boss_roar", self, 2.0)
++		IsoCamera.shake_screen(0.7)
++		Haptics.play("roar")
++		if not _efk("VFX_Boss_Berserk_Roar", global_position, 2.6 if q >= 3 else 2.2, _aim):
++			Effects.shockwave(world, global_position, 9.0, Color(1, 0.3, 0.1))
++			Effects.dust(world, global_position, 6.0, Color(0.4, 0.3, 0.28, 0.7), 30)
++		Effects.ground_cracks(world, global_position, 6.0, Color(1.0, 0.3, 0.05), 9.0)
++		Effects.light_flash(world, global_position, Color(1, 0.3, 0.1), 8.0, 30.0, 1.2)
++		Sfx.stop_voice()
++		Sfx.say("behemoth_phase_2" if q == 2 else "behemoth_berserk", 0.0)
++		if q == 2:
++			Effects.floating_text(world, global_position + Vector3(0, 6.5, 0), "THE COOK GROWS HUNGRY", Color(1, 0.5, 0.2), true)
++	if q >= 3:
++		enraged = true
++		model.tint(Color(1.0, 0.62, 0.55))
++		_lantern_light.light_color = Color(1.0, 0.3, 0.1)
++		_lantern_light.omni_range += 3.0
++		_embers.append(Effects.embers(model, model.to_global(Vector3(0, 1.0, 0)), Vector3(0.5, 0.9, 0.4), Color(1, 0.2, 0.05), 18))
++		var tw := model.create_tween()
++		tw.tween_property(model, "scale", model.scale * 1.08, 0.6 if not quiet else 0.01).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
++		if not quiet:
++			Effects.floating_text(world, global_position + Vector3(0, 6.5, 0), "BERSERK!", Color(1, 0.2, 0.1), true)
++		_dim_room(true)
++	phase_changed.emit(q)
++
++
+ ## The torches and the cauldron fire go out (berserk) or come back (dead).
+ func _dim_room(dark: bool) -> void:
+ 	for n in room_lights:
+diff --git a/scripts/enemies/enemy.gd b/scripts/enemies/enemy.gd
+index d6b10fff..6f4af72b 100644
+--- a/scripts/enemies/enemy.gd
++++ b/scripts/enemies/enemy.gd
+@@ -626,6 +626,169 @@ func _cull_tick(delta: float) -> void:
+ 		model.set_culled(hide)
+ 
+ 
++## [co-op] A boss's phase look (inf_luvart 2026-12-23: "guests don't see boss
++## phase visuals"). The host's copy says what its phase looks like now in a
++## short string (coop_look, "" for a plain mob); it rides on the mob's row
++## (CoopEnemies._row) and every guest's copy shows it (coop_show ->
++## _coop_shown, which plays the same visuals the host's phase change did,
++## without its rules: no damage, no spawns). `coop_seen`: the look a guest's
++## copy shows now ("" before the first).
++var coop_seen := ""
++
++
++## The host's: this one's phase look ("" for none).
++func coop_look() -> String:
++	return ""
++
++
++## A guest's: the host's look `look` arrived; shown once when it changes.
++func coop_show(look: String) -> void:
++	if look == coop_seen:
++		return
++	var was := coop_seen
++	coop_seen = look
++	_coop_shown(was, look)
++
++
++## A guest's copy goes from look `was` ("" the first time: put it straight
++## into that look, no show) to `now`. Each boss its own.
++func _coop_shown(_was: String, _now: String) -> void:
++	pass
++
++
++## Tests (a PC joining mid-fight): the host's look again as a first look.
++func coop_fresh() -> void:
++	var now := coop_seen
++	coop_seen = ""
++	if now != "":
++		coop_show(now)
++
++
++## A guest's: what this copy's phase visuals are showing now, for tests
++## (CoopEnemies' probe report; "" for none).
++func coop_visual() -> String:
++	return ""
++
++
++## A guest's: the host's mob `type_id` came at `at` and this boss (a guest's
++## copy) builds the right body for it (Luvart's Anchors); null: not one of its.
++func coop_copy(_type_id: String, _at: Vector3) -> Enemy:
++	return null
++
++
++## [co-op] What a boss says (inf_luvart 2026-12-23 job 3: "guests get the
++## barks"): his lines (kind "s", the text his `spoke` says), voices ("v":
++## Sfx.say; "a": Sfx.say_any) and callouts ("f": a floating word over the
++## fight) said on the host go on his row too (CoopEnemies._row, after the
++## look) for COOP_BARK_KEEP_MS, each with its number; a guest's copy plays
++## each number once (coop_hear). One a guest's copy said itself a moment ago
++## (its own blow, a phase it showed) isn't said twice (_coop_local).
++const COOP_BARK_KEEP_MS := 2500
++var _coop_barks: Array = []  # host: [msec, "n~kind~a~b~c"]
++var _coop_bark_n := 0
++## A guest's: the last number played (spawn_info "hs" starts it past the old ones).
++var coop_heard := -1
++## A guest's: the last few played, "kind:a" (tests: NetProbe's report).
++var coop_heard_log: Array = []
++var _coop_local := {}  # a guest's: "kind:a" -> [msec said here]
++var _coop_echo := false  # a guest's: saying the host's now (not its own)
++
++
++## The host's: `kind` was said (see above); a guest's own: noted, so the
++## host's same one doesn't come twice.
++func coop_bark(kind: String, a: String, b := "", c := "") -> void:
++	if a == "" or _coop_echo or not Coop.live():
++		return
++	var said := _coop_clean(a.left(110))
++	if remote or not Net.is_host():
++		var key := kind + ":" + said
++		var at: Array = _coop_local.get(key, [])
++		at.append(Time.get_ticks_msec())
++		_coop_local[key] = at
++		return
++	_coop_bark_n += 1
++	_coop_barks.append([Time.get_ticks_msec(), "~".join(PackedStringArray([str(_coop_bark_n), kind, said, _coop_clean(b), _coop_clean(c)]))])
++	while _coop_barks.size() > 3:
++		_coop_barks.pop_front()
++
++
++static func _coop_clean(w: String) -> String:
++	return w.replace("~", "-").replace("^", " ").replace("|", "/")
++
++
++## The host's: what was said lately, for the row ("" for nothing).
++func coop_barks() -> String:
++	if _coop_barks.is_empty():
++		return ""
++	var now := Time.get_ticks_msec()
++	while not _coop_barks.is_empty() and now - int(_coop_barks[0][0]) > COOP_BARK_KEEP_MS:
++		_coop_barks.pop_front()
++	var out := PackedStringArray()
++	for b: Array in _coop_barks:
++		out.append(String(b[1]))
++	return "^".join(out)
++
++
++## The host's: the number of the last thing said (spawn_info).
++func coop_bark_seq() -> int:
++	return _coop_bark_n
++
++
++## A guest's: the host's lately-said `s` arrived; each new one is said here.
++func coop_hear(s: String) -> void:
++	for entry: String in s.split("^", false):
++		var f: PackedStringArray = entry.split("~")
++		if f.size() < 5 or int(f[0]) <= coop_heard:
++			continue
++		coop_heard = int(f[0])
++		var key := f[1] + ":" + f[2]
++		var mine: Array = _coop_local.get(key, [])
++		var now := Time.get_ticks_msec()
++		while not mine.is_empty() and now - int(mine[0]) > 2500:
++			mine.pop_front()
++		if not mine.is_empty():
++			mine.pop_front()  # said here already
++			continue
++		coop_heard_log.append(key)
++		while coop_heard_log.size() > 8:
++			coop_heard_log.pop_front()
++		_coop_echo = true
++		_coop_said(f[1], f[2], f[3], f[4])
++		_coop_echo = false
++
++
++## A guest's copy says what the host's did: no rules, only the words.
++func _coop_said(kind: String, a: String, b: String, c: String) -> void:
++	match kind:
++		"s":
++			if has_signal("spoke"):
++				emit_signal("spoke", a)
++		"v":
++			Sfx.say(a, float(b), 1.0, float(c))
++		"a":
++			Sfx.say_any(a, float(b), 1.0, float(c))
++		"f":
++			var p: PackedStringArray = b.split(",")
++			if p.size() >= 3 and is_inside_tree():
++				Effects.floating_text(get_parent(), Vector3(float(p[0]), float(p[1]), float(p[2])) / 10.0, a,
++					Color.html(c.trim_suffix("!")) if Color.html_is_valid(c.trim_suffix("!")) else Color.WHITE, c.ends_with("!"))
++
++
++## A voice line every PC hears (Sfx.say; the chance rolled once, here, and
++## only one that's really said goes: not one still cooling down).
++func say_shared(line: String, cooldown := 0.0, chance := 1.0, delay := 0.0) -> void:
++	if not Sfx.has_sound("voice_" + line) or Time.get_ticks_msec() / 1000.0 < float(Sfx._said.get(line, -1000.0)) or randf() > chance:
++		return
++	Sfx.say(line, cooldown, 1.0, delay)
++	coop_bark("v", line, str(cooldown), str(delay))
++
++
++## A floating word every PC sees (Effects.floating_text).
++func callout(at: Vector3, text: String, color: Color, big := false) -> void:
++	Effects.floating_text(get_parent(), at, text, color, big)
++	coop_bark("f", text, "%d,%d,%d" % [roundi(at.x * 10.0), roundi(at.y * 10.0), roundi(at.z * 10.0)], color.to_html(false) + ("!" if big else ""))
++
++
+ ## [co-op] Each tick, before anything else: a client's copy follows the
+ ## host (true: nothing more to do); the host's looks again every so often
+ ## for the hero to go after (never mid-blow, so an aimed swing stays aimed).
+@@ -2064,7 +2227,7 @@ func _break_look() -> void:
+ 	model.flash(Color.WHITE, 0.25)
+ 	var world := get_parent()
+ 	var head := global_position + Vector3(0, 2.4 * _scale, 0)
+-	Effects.floating_text(world, head, "BROKEN!", Color(0.55, 0.8, 1.0), true)
++	callout(head, "BROKEN!", Color(0.55, 0.8, 1.0), true)  # [co-op] the word on every PC
+ 	Effects.ring(world, global_position, 2.2 * _scale, Color(0.55, 0.8, 1.0), 0.45)
+ 	Effects.dust(world, global_position, 1.4 * _scale, Color(0.4, 0.35, 0.33, 0.6), 18)
+ 	Effects.sparks(world, head, Vector3.UP, Color(0.7, 0.85, 1.0), 16)
+diff --git a/scripts/enemies/luvart.gd b/scripts/enemies/luvart.gd
+index 6cd7ef08..d745fbcf 100644
+--- a/scripts/enemies/luvart.gd
++++ b/scripts/enemies/luvart.gd
+@@ -155,6 +155,8 @@ func _ready() -> void:
+ 	def = def.duplicate(true)
+ 	super._ready()
+ 	add_to_group("bosses")
++	# [co-op] His lines reach every PC (Enemy.coop_bark).
++	spoke.connect(func(text: String): coop_bark("s", text))
+ 	display_name = def.get("name", "Luvart")
+ 	title = def.get("title", "")
+ 	var pools: Array = def.get("phase_hp", [def.get("hp", 30000)])
+@@ -264,7 +266,7 @@ func bind(m: Madeleine, c: Chapel) -> void:
+ func is_targetable() -> bool:
+ 	if state in ["waiting", "dead"] or health.dead or stage in ["ascend", "falling"]:
+ 		return false
+-	if hidden_in != null:
++	if hidden_in != null or _coop_hidden:
+ 		return false
+ 	return super.is_targetable()
+ 
+@@ -330,6 +332,8 @@ func activate() -> void:
+ 
+ func _physics_process(delta: float) -> void:
+ 	if coop_tick(delta):  # [co-op] a client's copy follows the host's
++		if remote:
++			_coop_frame(delta)
+ 		return
+ 	_update_waves(delta)
+ 	_update_clouds(delta)
+@@ -506,7 +510,7 @@ func chunk(share: float, why: String) -> float:
+ 	_chunking = true
+ 	var dealt := health.take_hit(a, false, true)
+ 	_chunking = false
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.6 * body_scale() * 0.5 + 1.0, 0), "%s  -%d%%" % [why.to_upper(), roundi(share * (0.5 if phase >= 3 else 1.0) * 100.0)], GOLD, true)
++	callout(global_position + Vector3(0, 3.6 * body_scale() * 0.5 + 1.0, 0), "%s  -%d%%" % [why.to_upper(), roundi(share * (0.5 if phase >= 3 else 1.0) * 100.0)], GOLD, true)
+ 	return dealt
+ 
+ 
+@@ -629,7 +633,7 @@ func tether_hit(t: Node, amount: float, info: Dictionary) -> float:
+ 	_chunking = false
+ 	if t.cap_left <= 0.5 and t.is_open():
+ 		t.snap()
+-		Sfx.say("ajvar_cut_strings", 20.0, 0.8)
++		say_shared("ajvar_cut_strings", 20.0, 0.8)
+ 		window_cuts += 1
+ 		if window_cuts >= tethers.size() and window_open:
+ 			# All three in one window: he staggers, and tears.
+@@ -942,7 +946,7 @@ func eat_sister(s: Node) -> void:
+ 	var heal := float(cfg("sisters", "heal", 0.03)) * health.max_hp
+ 	health.hp = minf(top, health.hp + heal)
+ 	health.damaged.emit(0.0, false)
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.4, 0), "HE FEEDS  +%d%%" % roundi(float(cfg("sisters", "heal", 0.03)) * 100.0), Color(0.6, 0.9, 0.55), true)
++	callout(global_position + Vector3(0, 3.4, 0), "HE FEEDS  +%d%%" % roundi(float(cfg("sisters", "heal", 0.03)) * 100.0), Color(0.6, 0.9, 0.55), true)
+ 	Effects.burst(get_parent(), global_position + Vector3(0, 2.0, 0), Color(0.5, 0.05, 0.08), 20, 4.0, 0.3, 0.7, -4.0)
+ 	if s is Enemy:
+ 		(s as Enemy).crumble()
+@@ -1011,7 +1015,7 @@ func throw_out() -> void:
+ 		Effects.shockwave(get_parent(), a.global_position, 3.0, PALE)
+ 	model.visible = true
+ 	_hide_t = float(cfg("anchors", "exposed", 10.0))
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 6.0, 0), "THROWN OUT", HOLY, true)
++	callout(global_position + Vector3(0, 6.0, 0), "THROWN OUT", HOLY, true)
+ 
+ 
+ ## An Anchor broke: its chain whips up into him, she drops lower, and the
+@@ -1155,7 +1159,7 @@ func hijack_tap(h: Player) -> void:
+ 		var mask: Node = _masks.get(hid)
+ 		if mask and is_instance_valid(mask):
+ 			get_tree().create_timer(left, false).timeout.connect(mask.queue_free)
+-		Effects.floating_text(get_parent(), h.global_position + Vector3(0, 2.4, 0), "SHAKEN OFF", Color(0.9, 0.95, 1.0))
++		callout(h.global_position + Vector3(0, 2.4, 0), "SHAKEN OFF", Color(0.9, 0.95, 1.0))
+ 
+ 
+ # --- Phase changes ------------------------------------------------------------------------------
+@@ -1426,17 +1430,24 @@ func _release_burst() -> void:
+ 	var b: Dictionary = def.get("release", {})
+ 	var at := Vector3(global_position.x, 0, global_position.z)
+ 	var r := float(b.get("radius", 10.0)) * arena_scale
++	_release_look(at, r)
++	for h: Player in Coop.heroes(get_tree()):
++		var away := h.global_position - at
++		away.y = 0.0
++		if away.length() < r * 0.6:
++			h.drag(h.global_position + away.normalized() * 30.0, float(b.get("push", 8.0)), 0.0, 0.35)
++
++
++## The release's look and sound (a co-op guest's copy shows only this):
++## the ring of light, the pews smashed as it reaches them.
++func _release_look(at: Vector3, r: float) -> void:
++	var b: Dictionary = def.get("release", {})
+ 	LuvartLook.release_burst(get_parent(), at, r)
+ 	_efk("VFX_Boss_Light_Burst", at, minf(r / 4.0, 3.0), _aim)
+ 	ElementFx.juice(int(b.get("hitstop", 80)), float(b.get("shake", 0.7)))
+ 	Haptics.play("roar")
+ 	Sfx.play_at("impact_holy", at, 2.0, 0.0, 0.6)
+ 	Sfx.play_at("ground_slam", at, 0.0, 0.0, 0.55)
+-	for h: Player in Coop.heroes(get_tree()):
+-		var away := h.global_position - at
+-		away.y = 0.0
+-		if away.length() < r * 0.6:
+-			h.drag(h.global_position + away.normalized() * 30.0, float(b.get("push", 8.0)), 0.0, 0.35)
+ 	if chapel:
+ 		chapel.shatter_pews(at, float(b.get("speed", 22.0)))
+ 	cue("shockwave")
+@@ -1664,7 +1675,7 @@ func _cleave_madeleine(a: Dictionary) -> void:
+ 	for h: Player in Coop.heroes(get_tree()):
+ 		for t in _tele:
+ 			if is_instance_valid(t) and t.contains(h.global_position):
+-				Effects.floating_text(get_parent(), h.global_position + Vector3(0, 2.2, 0), "SHIELDED HER", HOLY)
++				callout(h.global_position + Vector3(0, 2.2, 0), "SHIELDED HER", HOLY)
+ 				return
+ 	madeleine.hurt_life(float(cfg("madeleine", "life_cleave", 0.22)) * madeleine.life_max * (float(def.get("enrage", {}).get("size", 1.3)) if fate == "died" else 1.0))
+ 
+@@ -1758,6 +1769,389 @@ func _update_threads() -> void:
+ 		t.place(from, mid, to)
+ 
+ 
++# --- [co-op] His phases on every PC -------------------------------------------------------------
++# (inf_luvart 2026-12-23) The host's Luvart says what his phase looks like on
++# his row (coop_look, CoopEnemies._row); a guest's copy plays the same
++# visuals when it changes (_coop_shown): the ascension, the crash, the
++# Falling Light and its shadows, shedding the vessel, the threads' window,
++# her fate; the HUD's rules read the same numbers. No rules run here: no
++# damage, no pushes, no spawns (the Anchors are the host's: coop_copy).
++
++## Hidden in an Anchor on the host (a guest's copy: nothing to hit).
++var _coop_hidden := false
++## A guest's: the heroes Hijacked on the host (peer -> true), to show it once.
++var _coop_hj := {}
++
++
++## phase|stage|window (0.1 s)|shield %|shield locked|ward|gate s|her life %|fate|hidden|
++## pews (Chapel.Pew.coop_state, in pew order)|chandeliers (Chandelier.coop_state)|
++## incense clouds (x,z,r in 0.1 m; ...)|Possession in phase 2 (peer:% :hijacked; ...)
++func coop_look() -> String:
++	var her := -1
++	if madeleine and is_instance_valid(madeleine) and madeleine.life_max > 0.0:
++		her = roundi(madeleine.life / madeleine.life_max * 100.0)
++	var pews := ""
++	var chand := ""
++	if chapel:
++		for pew in chapel.pews:
++			pews += str(pew.coop_state())
++		for ch in chapel.chandeliers:
++			chand += str(ch.coop_state())
++	var clouds := PackedStringArray()
++	for c in _clouds:
++		clouds.append("%d,%d,%d" % [roundi(c.at.x * 10.0), roundi(c.at.z * 10.0), roundi(float(c.r) * 10.0)])
++	var poss := PackedStringArray()
++	if phase == 2:
++		for h: Player in _heroes():
++			poss.append("%d:%d:%d" % [h.peer if h.puppet else Net.my_id(), roundi(possession_of(h)), 1 if h.has_buff("hijacked") else 0])
++	return "%d|%s|%d|%d|%d|%d|%d|%d|%s|%d|%s|%s|%s|%s" % [phase, stage, roundi(window_left * 10.0) if window_open else 0,
++		roundi(clampf(shield / maxf(shield_max, 1.0), 0.0, 1.0) * 100.0), 1 if shield_lock > 0.0 else 0, 1 if ward_shown > 0.0 else 0,
++		ceili(maxf(0.0, gate_min() - phase_clock)) if gate_held else -1, her, fate, 1 if hidden_in != null else 0, pews,
++		chand, ";".join(clouds), ";".join(poss)]
++
++
++static func _look_of(s: String) -> Dictionary:
++	var f := s.split("|")
++	while f.size() < 14:
++		f.append("")
++	return {"phase": maxi(1, int(f[0])), "stage": f[1], "window": float(f[2]) / 10.0, "shield": float(f[3]) / 100.0,
++		"locked": f[4] == "1", "ward": f[5] == "1", "gate": int(f[6]) if f[6] != "" else -1, "her": int(f[7]) if f[7] != "" else -1,
++		"fate": f[8], "hidden": f[9] == "1", "pews": f[10], "chand": f[11], "clouds": f[12], "poss": f[13]}
++
++
++## What this copy shows (tests): phase|stage|ghost or whole|threads lit|Anchors|light|
++## pews here|chandeliers here|clouds here|"pos<n>" this PC's own Possession %|"hj" when its hero is Hijacked.
++func coop_visual() -> String:
++	var lit := tethers.filter(func(t): return is_instance_valid(t) and t.is_open()).size()
++	var standing := anchors.filter(func(a): return is_instance_valid(a) and a.standing()).size()
++	var whole := is_equal_approx(_ghost_alpha, 1.0) and (parts.get("scythes", []) as Array).any(func(s): return is_instance_valid(s) and s.visible)
++	var pews := ""
++	var chand := ""
++	if chapel:
++		for pew in chapel.pews:
++			pews += str(pew.coop_state())
++		for ch in chapel.chandeliers:
++			chand += str(ch.coop_state())
++	var me := _coop_hero(Net.my_id())
++	return "%d|%s|%s|%d|%d|%s|%s|%s|%d|pos%d|%s" % [phase, stage, "whole" if whole else "ghost", lit, standing,
++		"light" if chapel and not chapel._light_fx.is_empty() else "", pews, chand,
++		_clouds.filter(func(c): return is_instance_valid(c.node)).size(),
++		roundi(possession_of(me)) if me and phase == 2 else -1, "hj" if me and me.has_buff("hijacked") else ""]
++
++
++func _coop_shown(was: String, now: String) -> void:
++	var n := _look_of(now)
++	var first := was == ""
++	var w := _look_of(was) if not first else {"phase": 1, "stage": "", "window": 0.0, "fate": "", "hidden": false}
++	# The HUD's numbers (LuvartHud reads them off this copy).
++	window_left = float(n.window)
++	shield_max = 1.0
++	shield = float(n.shield)
++	shield_lock = 1.0 if n.locked else 0.0
++	ward_shown = 1.0 if n.ward else 0.0
++	if madeleine and is_instance_valid(madeleine) and int(n.her) >= 0:
++		madeleine.life = madeleine.life_max * float(n.her) / 100.0
++	_coop_hidden = bool(n.hidden)
++	if n.hidden and not w.hidden and not first:
++		cue("hide")
++	if first:
++		# Joining mid-fight: straight into the look he has now, no show.
++		phase = int(n.phase)
++		stage = String(n.stage)
++		_coop_settle(String(n.pews))
++	else:
++		for p in range(int(w.phase) + 1, int(n.phase) + 1):
++			_coop_phase_up(p, String(n.stage) if p == int(n.phase) else "", String(n.pews))
++		if int(n.phase) == int(w.phase) and n.stage != w.stage:
++			_coop_stage(String(w.stage), String(n.stage), String(n.pews))
++		phase = int(n.phase)
++		stage = String(n.stage)
++	gate_held = int(n.gate) >= 0
++	if gate_held:
++		phase_clock = gate_min() - float(n.gate)
++	var open := float(n.window) > 0.0
++	if open != window_open:
++		_coop_window(open, first)
++	if n.fate != w.fate and not first:
++		_coop_fate(String(n.fate))
++	fate = String(n.fate)
++	# The nave as the host's is: pews and chandeliers, the incense, each
++	# hero's own Possession (a late joiner finds it all so, no show).
++	if chapel:
++		_coop_arena(String(n.pews), String(n.chand), first)
++	_coop_clouds(String(n.clouds))
++	_coop_possession(String(n.poss), first)
++
++
++## A guest's copy each frame: the threads laid between the two of them, the
++## light gathering into him.
++func _coop_frame(delta: float) -> void:
++	_update_threads()
++	# Hijacked here (the host's word, _coop_possession): dash taps shake it off.
++	var me := _coop_hero(Net.my_id())
++	if me and me.has_buff("hijacked") and (Input.is_action_just_pressed("dash") or Input.is_action_just_pressed("dodge")):
++		hijack_tap(me)
++	if stage == "falling" and _charge_fx and is_instance_valid(_charge_fx):
++		_stage_t -= delta
++		var total := float(cfg("falling_light", "time", 10.0))
++		_charge_fx.k = clampf(1.0 - _stage_t / maxf(total, 0.1), 0.0, 1.0)
++
++
++## A late joiner's copy: the look of phase `phase` / stage `stage` at once.
++func _coop_settle(pews: String) -> void:
++	if phase >= 3 and stage == "falling":
++		_coop_falling(true, pews)
++	elif phase >= 3:
++		_ghost_alpha = 1.0
++		set_ghost(false)
++		LuvartLook.arm(parts, true)
++		LuvartLook.set_wings(parts, 1.0)
++	if phase >= 3:
++		for t in tethers:
++			if is_instance_valid(t):
++				t.sever_for_good()
++
++
++## His phase `p` begins on the host (_phase_up): the roar and the bell, the
++## used pews back, then the ascension (2) or the Falling Light (3);
++## `now_stage` the stage he's in by now ("" when the host skipped it).
++func _coop_phase_up(p: int, now_stage: String, pews: String) -> void:
++	phase = p
++	Sfx.play_at("boss_roar", self, 0.0, 0.0, 1.2)
++	Sfx.play_at(BELL, self, 0.0, 0.0, 0.6)
++	IsoCamera.shake_screen(0.6)
++	Haptics.play("roar")
++	if window_open:
++		_coop_window(false, false)
++	clear_clouds()
++	if chapel:
++		chapel.regrow()
++	var lines: Array = def.get("phase_lines", [])
++	if p - 1 < lines.size():
++		spoke.emit(String(lines[p - 1]))
++	if p == 2:
++		stage = "ascend"
++		if chapel:
++			chapel.restore_chandeliers()
++		Effects.floating_text(get_parent(), arena_center() + Vector3(0, 5.0, 0), "FORCED ASCENSION", HOLY, true)
++		cue("anchors")
++		cue("possession")
++	elif p == 3:
++		_coop_falling(true, pews)
++		if now_stage != "falling":
++			_coop_falling(false, pews)
++	phase_changed.emit(p)
++
++
++## A stage change inside a phase: the crash (her fall in phase 2) or the
++## end of the Falling Light (he sheds the vessel).
++func _coop_stage(from: String, to: String, pews: String) -> void:
++	if to == "crash":
++		var at := madeleine.global_position if madeleine and is_instance_valid(madeleine) else arena_center()
++		Effects.shockwave(get_parent(), at, 7.0, HOLY)
++		Effects.dust(get_parent(), at, 5.0, Color(0.4, 0.42, 0.46, 0.7), 30)
++		Effects.ground_cracks(get_parent(), at, 4.0, Color(0.5, 0.45, 0.35), 5.0)
++		IsoCamera.shake_screen(0.7)
++		Sfx.play_at("ground_slam", at, 0.0, 0.0, 0.7)
++	elif to == "falling":
++		_coop_falling(true, pews)
++	elif from == "falling":
++		_coop_falling(false, pews)
++
++
++## The Falling Light starts (`on`: the Anchors crumble, the threads go, the
++## light rains through the roof but for the shadows, he gathers it and takes
++## his shape) or ends (off: he sheds the vessel, the release).
++func _coop_falling(on: bool, pews: String) -> void:
++	if on:
++		stage = "falling"
++		_stage_t = float(cfg("falling_light", "time", 10.0))
++		for a in anchors:
++			if is_instance_valid(a):
++				a.crumble_away()
++		for t in tethers:
++			if is_instance_valid(t):
++				t.sever_for_good()
++		LuvartLook.fold_to(parts, self, 1.0, _stage_t * 0.9)
++		if chapel:
++			_shadows = chapel.shadow_spots(pews)
++			chapel.falling_light(true, _shadows)
++		Effects.floating_text(get_parent(), arena_center() + Vector3(0, 5.0, 0), "FALLING LIGHT  ·  HIDE IN THE SHADOWS", HOLY, true)
++		cue("falling")
++		_stop_charge()
++		_charge_fx = LuvartLook.charge(self, float(cfg("falling_light", "charge_height", 3.2)))
++		if _shape_tw and _shape_tw.is_valid():
++			_shape_tw.kill()
++		_shape_tw = create_tween()
++		_shape_tw.tween_method(func(v: float):
++			_ghost_alpha = lerpf(0.5, 1.0, v)
++			if v < 0.98:
++				set_ghost(true)
++				model.scale = Vector3.ONE * _scale * look_scale() * lerpf(float(def.get("ghost_scale", 0.68)), 1.0, v), 0.0, 1.0, _stage_t * 0.9)
++		return
++	stage = ""
++	_stop_charge()
++	if _shape_tw and _shape_tw.is_valid():
++		_shape_tw.kill()
++	_shape_tw = null
++	if chapel:
++		chapel.falling_light(false, [])
++	_shadows.clear()
++	_ghost_alpha = 1.0
++	set_ghost(false)
++	LuvartLook.arm(parts, true)
++	LuvartLook.set_wings(parts, 1.0)
++	LuvartLook.flap(parts, self, 0.3, 0.16)
++	Effects.floating_text(get_parent(), global_position + Vector3(0, 6.0, 0), "SHEDDING THE VESSEL", HOLY, true)
++	Sfx.play_at("boss_roar", self, 2.0, 0.0, 0.8)
++	var b: Dictionary = def.get("release", {})
++	_release_look(Vector3(global_position.x, 0, global_position.z), float(b.get("radius", 10.0)) * arena_scale)
++	for id in ["phase3", "protect", "fate"]:
++		cue(id)
++
++
++## Her shield broke on the host (`open`): his threads glow (their own looks)
++## and he strains, half seen; or the window shut.
++func _coop_window(open: bool, quiet: bool) -> void:
++	window_open = open
++	if open:
++		_ghost_alpha = 0.72
++		set_ghost(true)
++		if not quiet:
++			Effects.floating_text(get_parent(), global_position + Vector3(0, 4.0, 0), "SEVER THE STRINGS", GOLD, true)
++			Sfx.play_at("break_metal", self, -2.0, 0.0, 1.3)
++			IsoCamera.shake_screen(0.3)
++			cue("crash" if stage == "crash" else "threads")
++		return
++	window_left = 0.0
++	_ghost_alpha = 0.5
++	if phase <= 2:
++		set_ghost(true)
++	if phase == 1 and stage == "" and not quiet:
++		Effects.floating_text(get_parent(), madeleine.global_position + Vector3(0, 3.0, 0) if madeleine else global_position, "THE SHIELD REFORMS", PALE, true)
++
++
++## Her fate on the host: he drank her life ("died") or she prays ("lived").
++func _coop_fate(f: String) -> void:
++	if f == "died":
++		LuvartLook.flap(parts, self, 0.3, 0.16)
++		Effects.floating_text(get_parent(), global_position + Vector3(0, 6.0, 0), "HE DRINKS HER LIFE  +%d%%" % roundi(float(cfg("madeleine", "heal", 0.15)) * 100.0), Color(1.0, 0.4, 0.35), true)
++		Effects.burst(get_parent(), global_position + Vector3(0, 3.0, 0), Color(0.7, 0.05, 0.1), 40, 6.0, 0.4, 1.0, 0.0)
++		Sfx.play_at("boss_roar", self, 3.0, 0.0, 0.7)
++		Sfx.say("madeleine_dies", 0.0, 1.0, 0.5, 8.0)
++		cue("rage")
++		madeleine_fate.emit(false)
++	elif f == "lived":
++		Effects.floating_text(get_parent(), global_position + Vector3(0, 6.0, 0), "BOUND BY HER PRAYER", HOLY, true)
++		Sfx.say("madeleine_bind", 0.0, 1.0, 0.5, 8.0)
++		cue("bound")
++		madeleine_fate.emit(true)
++
++
++## The host's pews and chandeliers (Chapel.Pew / Chandelier.coop_state):
++## each of this chapel's goes to its state (broken, smashed for good, fallen,
++## hung again), only the look. `quiet`: joining mid-fight.
++func _coop_arena(pews: String, chand: String, quiet: bool) -> void:
++	if pews.length() == chapel.pews.size():
++		for i in chapel.pews.size():
++			chapel.pews[i].coop_set(int(pews[i]), quiet, global_position)
++	if chand.length() == chapel.chandeliers.size():
++		for i in chapel.chandeliers.size():
++			chapel.chandeliers[i].coop_set(int(chand[i]), quiet)
++
++
++## The host's incense (x,z,r in 0.1 m; ...): a cloud of it here for each,
++## blown away when it's gone there. Only the smoke: its sting is the host's.
++func _coop_clouds(s: String) -> void:
++	var want := {}
++	for k: String in s.split(";", false):
++		want[k] = true
++	for c in _clouds.duplicate():
++		var k := String(c.get("k", ""))
++		if want.has(k):
++			want.erase(k)
++			continue
++		if is_instance_valid(c.node):
++			LuvartLook.blow_away(c.node, Vector3.ZERO)
++		_clouds.erase(c)
++	for k: String in want:
++		var p: PackedStringArray = k.split(",")
++		if p.size() < 3:
++			continue
++		add_cloud(Vector3(float(p[0]) / 10.0, 0.0, float(p[1]) / 10.0), float(p[2]) / 10.0, 9999.0)
++		_clouds[-1]["k"] = k
++
++
++## Phase 2's Possession on the host (peer:%:hijacked; ...): each PC's HUD
++## shows its own hero's (hud_info reads `possession` for the viewer), and a
++## hero Hijacked there is Hijacked here: his mask on its face, and on this
++## PC's own hero its controls turned around (Player.move_dir) till the time's
++## up or dash taps shake it off (_coop_frame).
++func _coop_possession(s: String, quiet: bool) -> void:
++	possession.clear()
++	var seen := {}
++	for e: String in s.split(";", false):
++		var f: PackedStringArray = e.split(":")
++		if f.size() < 3:
++			continue
++		var peer := int(f[0])
++		var h := _coop_hero(peer)
++		if h == null:
++			continue
++		possession[h.get_instance_id()] = float(f[1])
++		seen[peer] = f[2] == "1"
++		if seen[peer] and not bool(_coop_hj.get(peer, false)) and not quiet:
++			_coop_hijack(h)
++	_coop_hj = seen
++
++
++## The hero of `peer` on this PC: its own, or a teammate's.
++func _coop_hero(peer: int) -> Player:
++	if peer == Net.my_id():
++		return get_tree().get_first_node_in_group("player") as Player
++	for p in get_tree().get_nodes_in_group("teammates"):
++		if p is Player and int(p.peer) == peer:
++			return p
++	return null
++
++
++## The host Hijacked hero `h` (hijack): the same look here; this PC's own
++## hero is Hijacked for real (the host's line comes on his row, coop_hear).
++func _coop_hijack(h: Player) -> void:
++	var t := float(cfg("possession", "hijack", 3.0))
++	if not h.puppet:
++		h.add_buff("hijacked", t)
++		_taps[h.get_instance_id()] = [0, clock]
++	var mask := LuvartLook.hero_mask(h)
++	_masks[h.get_instance_id()] = mask
++	get_tree().create_timer(t, false).timeout.connect(mask.queue_free)
++	Effects.floating_text(get_parent(), h.global_position + Vector3(0, 2.6, 0), "HIJACKED", Color(0.9, 0.75, 1.0), true)
++	Sfx.play("curse_up", -4.0, 0.0, 0.7)
++	cue("hijacked")
++
++
++## Tests (a PC joining mid-fight): this copy's nave as it was built, then the
++## host's look again as a first look (its pews, chandeliers, incense).
++func coop_fresh() -> void:
++	if chapel:
++		for pew in chapel.pews:
++			pew.coop_fresh()
++		for ch in chapel.chandeliers:
++			ch.coop_fresh()
++	clear_clouds()
++	super.coop_fresh()
++
++
++## The host's Anchor `type_id` came at `at`: a guest's copy builds it (one
++## of his, its own look; ReliquaryAnchor shows its states).
++func coop_copy(type_id: String, at: Vector3) -> Enemy:
++	if type_id != "reliquary_anchor" or not remote:
++		return null
++	var a := ReliquaryAnchor.place(get_parent(), self, at)
++	anchors.append(a)
++	return a
++
++
+ # --- Dying ---------------------------------------------------------------------------------------
+ 
+ func _die() -> void:
+@@ -1835,6 +2229,6 @@ func hud_info(viewer: Node) -> Dictionary:
+ 		"madeleine": madeleine.life / madeleine.life_max if phase == 3 and madeleine and is_instance_valid(madeleine) else -1.0,
+ 		"fate": fate,
+ 		"anchors": anchors.filter(func(a): return is_instance_valid(a) and a.standing()).size(),
+-		"hidden": hidden_in != null,
++		"hidden": hidden_in != null or _coop_hidden,
+ 		"falling": stage == "falling", "shadow": h != null and in_shadow(h.global_position),
+ 	}
+diff --git a/scripts/enemies/luvart_tether.gd b/scripts/enemies/luvart_tether.gd
+index ab32035a..80c37f3c 100644
+--- a/scripts/enemies/luvart_tether.gd
++++ b/scripts/enemies/luvart_tether.gd
+@@ -12,6 +12,7 @@ const LIT := Color(1.0, 0.82, 0.4, 0.95)
+ var cap_left := 0.0
+ var _open := false
+ var _gone := false
++var _cut := false
+ var _segs: Array[MeshInstance3D] = []
+ var _mat: StandardMaterial3D
+ var _from := Vector3.ZERO
+@@ -61,6 +62,7 @@ func open(cap: float) -> void:
+ 	if _gone:
+ 		return
+ 	_open = true
++	_cut = false
+ 	cap_left = cap
+ 	_mat.albedo_color = LIT
+ 	for m in _segs:
+@@ -71,6 +73,7 @@ func open(cap: float) -> void:
+ 
+ func close() -> void:
+ 	_open = false
++	_cut = false
+ 	if _gone:
+ 		return
+ 	_mat.albedo_color = FAINT
+@@ -82,6 +85,7 @@ func close() -> void:
+ ## Cut through: it goes dark until the window closes.
+ func snap() -> void:
+ 	_open = false
++	_cut = true
+ 	for m in _segs:
+ 		m.visible = false
+ 	var world := get_parent()
+@@ -101,6 +105,36 @@ func sever_for_good() -> void:
+ 			m.visible = false
+ 
+ 
++# --- [co-op] (inf_luvart 2026-12-23) Its state on every PC: "c" faint, "o" glowing
++# (the window), "x" cut until the window shuts, "g" gone for good. A guest's
++# copy shows the host's (its place is laid by the guest's Luvart each frame).
++
++func coop_look() -> String:
++	return "g" if _gone else ("o" if _open else ("x" if _cut else "c"))
++
++
++func coop_visual() -> String:
++	return coop_look()
++
++
++func _coop_shown(was: String, now: String) -> void:
++	match now:
++		"o":
++			open(1.0)
++		"c":
++			close()
++		"x":
++			if was == "":
++				_open = false
++				_cut = true
++				for m in _segs:
++					m.visible = false
++			else:
++				snap()
++		"g":
++			sever_for_good()
++
++
+ func _struck(amount: float, info: Dictionary) -> float:
+ 	if luvart and is_instance_valid(luvart):
+ 		luvart.tether_hit(self, amount, info)
+diff --git a/scripts/enemies/madeleine.gd b/scripts/enemies/madeleine.gd
+index bc7e1990..0f20d130 100644
+--- a/scripts/enemies/madeleine.gd
++++ b/scripts/enemies/madeleine.gd
+@@ -330,7 +330,7 @@ func _update_sweep(delta: float) -> void:
+ 		h.take_damage(damage * float(a.get("mult", 0.5)), global_position, 0.0, true)
+ 		h.add_buff("silenced", float(a.get("silence", 4.0)))
+ 		h.drag(global_position, float(a.get("pull", 5.0)), 2.0, 0.6)
+-		Effects.floating_text(get_parent(), h.global_position + Vector3(0, 2.4, 0), "SILENCED", Color(0.85, 0.8, 1.0), true)
++		callout(h.global_position + Vector3(0, 2.4, 0), "SILENCED", Color(0.85, 0.8, 1.0), true)
+ 	if state != "active":
+ 		_end_choir()
+ 
+@@ -499,7 +499,7 @@ func hurt_life(a: float) -> void:
+ 	life = maxf(0.0, life - a)
+ 	model.flash(Color(1.0, 0.4, 0.4), 0.15)
+ 	Effects.burst(get_parent(), global_position + Vector3(0, 0.4, 0), Color(0.6, 0.05, 0.08), 12, 2.5, 0.2, 0.5, -4.0)
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 1.6, 0), "MADELEINE  -%d%%" % roundi(a / life_max * 100.0), Color(1.0, 0.5, 0.45))
++	callout(global_position + Vector3(0, 1.6, 0), "MADELEINE  -%d%%" % roundi(a / life_max * 100.0), Color(1.0, 0.5, 0.45))
+ 	if life <= 0.0:
+ 		stop_choir()
+ 		mode = "dead"
+diff --git a/scripts/enemies/olivier.gd b/scripts/enemies/olivier.gd
+index 503a7946..1041ceb1 100644
+--- a/scripts/enemies/olivier.gd
++++ b/scripts/enemies/olivier.gd
+@@ -1131,7 +1131,7 @@ func _break_look() -> void:
+ 	robe_tint(BREAK_TINT, 2.6)
+ 	var world := get_parent() as Node3D
+ 	var head := global_position + Vector3(0, 2.4 * _scale, 0)
+-	Effects.floating_text(world, head, "BROKEN!", BREAK_TEXT, true)
++	callout(head, "BROKEN!", BREAK_TEXT, true)
+ 	OlivierKitFx.break_look(world, global_position, global_position + Vector3(0, 1.3 * _scale, 0), clampf(_scale, 0.8, 1.4))
+ 	Effects.dust(world, global_position, 1.4 * _scale, Color(0.30, 0.19, 0.09, 0.6), 18)
+ 	_halo_dim(true)
+@@ -2156,3 +2156,141 @@ func bankrupt_balanced() -> void:
+ 		stagger.value = stagger.capacity()
+ 		if _can_break():
+ 			_stagger_break()
++
++# --- [co-op] His phases on every PC (inf_luvart 2026-12-23) ---------------------------------------
++# The host's Olivier says on his row (coop_look, CoopEnemies._row) his phase,
++# his enrage, and the wing dive in the air with the spot it marks. A guest's
++# copy shows the same (_coop_shown): the phase clip's stamp (its ink, brass
++# and shake; the clip itself rides on the row), the halo whole, cracked,
++# broken, his line and music (phase_changed), the wing dive's own 3D mark
++# following the hero, and its landing. The cursed form comes with his spawn
++# (CoopEnemies.spawn_info "cursed"). No rules run here: no shove, no blow.
++
++var _coop_mark: Node3D = null
++var _coop_mark_at := Vector3.ZERO
++
++
++## phase|enraged|wing dive stage (1 aloft, 2 diving)|its spot x,z,radius (0.01 m)
++func coop_look() -> String:
++	var ws := ""
++	var spot := ""
++	if not wing_dive.is_empty() and int(wing_dive.get("stage", 0)) in [1, 2] and wing_dive.get("spot", Vector3.INF) != Vector3.INF:
++		ws = str(int(wing_dive.stage))
++		var s: Vector3 = wing_dive.spot
++		var r := float((wing_dive.a as Dictionary).get("wings", {}).get("radius", 2.2))
++		spot = "%d,%d,%d" % [roundi(s.x * 100.0), roundi(s.z * 100.0), roundi(r * 100.0)]
++	return "%d|%d|%s|%s" % [phase, 1 if enraged else 0, ws, spot]
++
++
++## What this copy shows (tests): phase|enraged|halo stage|wing mark.
++func coop_visual() -> String:
++	var hs := int(halo.get_meta("stage", 0)) if halo and is_instance_valid(halo) else 0
++	return "%d|%s|%d|%s" % [phase, "enraged" if enraged else "", hs, "mark" if _coop_mark and is_instance_valid(_coop_mark) else ""]
++
++
++func _coop_shown(was: String, now: String) -> void:
++	var n := now.split("|")
++	while n.size() < 4:
++		n.append("")
++	var first := was == ""
++	var w := was.split("|") if not first else PackedStringArray(["1", "0", "", ""])
++	while w.size() < 4:
++		w.append("")
++	var np := maxi(1, int(n[0]))
++	if first:
++		phase = np
++		enraged = enraged or n[1] == "1"
++		_halo()
++	else:
++		for q in range(maxi(1, int(w[0])) + 1, np + 1):
++			_coop_phase(q)
++		if n[1] == "1" and not enraged:
++			enraged = true
++		phase = np
++	# The wing dive: its mark on the hero, then the landing.
++	if n[2] != "" and n[3] != "":
++		var b := n[3].split(",")
++		if b.size() == 3:
++			_coop_mark_at = Vector3(float(b[0]) / 100.0, 0.0, float(b[1]) / 100.0)
++			var world := get_parent() as Node3D
++			if (_coop_mark == null or not is_instance_valid(_coop_mark)) and world:
++				_coop_mark = _wing_mark(world, _coop_mark_at, float(b[2]) / 100.0)
++				if not first:
++					Effects.dust(world, global_position, 1.4 * _scale, Color(0.30, 0.19, 0.09, 0.55), 16)
++					Sfx.play_at("gd_olivier_wing", self, -1.0, 0.0, 0.8)
++			if _coop_mark and is_instance_valid(_coop_mark):
++				_coop_mark.global_position = _coop_mark_at
++	elif w[2] != "" or (_coop_mark and is_instance_valid(_coop_mark)):
++		if _coop_mark and is_instance_valid(_coop_mark):
++			_coop_mark.queue_free()
++		_coop_mark = null
++		if w[2] == "2" and not first:
++			_coop_landing(_coop_mark_at)
++
++
++## His phase `q` on the host (_enter_phase): P2 his enrage (the phase clip's
++## stamp), P3 (or any phase of the cursed form) the clip again with its own
++## line; the halo's stage; his line on the HUD and his music.
++func _coop_phase(q: int) -> void:
++	phase = q
++	if q == 2 and not enraged:
++		enraged = true
++		if OlivierFx.on() and model.has(PHASE_CLIP):
++			_coop_stamp("phase")
++		else:
++			_coop_enrage_look()
++	if q >= 3 or cursed:
++		var ph: Array = kit().get("phases", [])
++		_coop_stamp(String(ph[q - 1].get("shout", "phase")) if q - 1 < ph.size() and ph[q - 1] is Dictionary else "phase")
++	if Sfx.music_boss == "olivier":
++		Sfx.boss_theme("olivier", q, 1.0, false)
++	_halo()
++	phase_changed.emit(q)
++
++
++## The phase clip's stamp (_phase_show/_phase_stamp's look): his line, then
++## the ledger's ink and brass at PHASE_FRAC of the clip, the shake.
++func _coop_stamp(shout: String) -> void:
++	_shout(shout, true, 0.4)
++	if not (OlivierFx.on() and model.has(PHASE_CLIP)):
++		return
++	var me: WeakRef = weakref(self)
++	get_tree().create_timer(model.length_of(PHASE_CLIP) * PHASE_FRAC, false).timeout.connect(func():
++		var o := me.get_ref() as Olivier
++		if o != null and o.state != "dead":
++			OlivierFx.phase(o)
++			IsoCamera.shake_screen(0.35)
++			Haptics.play("roar", 0.6))
++
++
++## The stock loud enrage's look (MiniBoss._enrage), for a build without his clip.
++func _coop_enrage_look() -> void:
++	model.blush(enrage_blush(), ENRAGE_BLUSH_TIME)
++	var world := get_parent()
++	Effects.shockwave(world, global_position, 5.0, Color(1, 0.2, 0.1))
++	Effects.burst(world, global_position + Vector3(0, 1.5 * _scale, 0), Color(1, 0.25, 0.1), 40, 8.0, 0.4, 0.7, 0.0)
++	Effects.light_flash(world, global_position, Color(1, 0.2, 0.1), 6.0, 12.0, 0.8)
++	Effects.floating_text(world, global_position + Vector3(0, _scale, 0), "ENRAGED", Color(1, 0.3, 0.2), true)
++	Sfx.play_at("miniboss_roar", self, -10.0 if voiced("roar") else 0.0, 0.0, 0.85)
++	_shout("enrage", true, 1.8)
++	IsoCamera.shake_screen(0.45)
++	Haptics.play("roar", 0.7)
++	Effects.embers(model, model.to_global(Vector3(0, 1.2, 0)), Vector3(0.5, 0.8, 0.5), Color(1, 0.3, 0.1), 14)
++
++
++## The wing dive lands on `spot` (_wings_land's look): the wax seal, the
++## ruled ink, the coins, the dust and the slam.
++func _coop_landing(spot: Vector3) -> void:
++	var world := get_parent() as Node3D
++	if world == null:
++		return
++	var r := 2.2
++	var me := Vector3(global_position.x, 0, global_position.z)
++	OlivierKitFx.seal(world, spot, 1.0, 1.4)
++	OlivierKitFx.ruled(world, spot, _aim, 8, r * 1.4, 360.0, 0.3, 1.4, 0.14, 0.9)
++	OlivierKitFx.spill(world, me + Vector3(0, 0.4, 0), _aim, 2.6, 300.0, 8, 1.0, 0.5)
++	Effects.dust(world, me, 2.0 * _scale, Color(0.30, 0.19, 0.09, 0.6), 22)
++	Sfx.play_at("ground_slam", spot, -2.0)
++	Sfx.play_at("ol_dive_impact", spot, -2.0)
++	Sfx.play_at("ol_seal_stamp", spot, -6.0)
++	IsoCamera.shake_screen(0.3)
+diff --git a/scripts/enemies/reliquary_anchor.gd b/scripts/enemies/reliquary_anchor.gd
+index 6a4a9ce7..51aaaff9 100644
+--- a/scripts/enemies/reliquary_anchor.gd
++++ b/scripts/enemies/reliquary_anchor.gd
+@@ -49,6 +49,8 @@ func _built() -> void:
+ 		Effects.ground_cracks(world, global_position, 2.4, Color(0.4, 0.36, 0.3), 6.0)
+ 		Sfx.play_at("ground_slam", global_position, -2.0, 0.0, 0.8)
+ 		IsoCamera.shake_screen(0.35)
++		if remote:  # [co-op] a guest's copy only shows it: the host's lands the blow
++			return
+ 		for h: Player in Coop.heroes(get_tree()):
+ 			if Vector2(h.global_position.x - global_position.x, h.global_position.z - global_position.z).length() < 2.4:
+ 				h.take_damage(luvart.damage * 0.8 if luvart else 20.0, global_position, 10.0))
+@@ -167,6 +169,79 @@ func rise_again() -> void:
+ 	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.0, 0), "THE ANCHOR RISES AGAIN", Color(0.85, 0.8, 0.7), true)
+ 
+ 
++# --- [co-op] Its states on every PC (inf_luvart 2026-12-23) ---------------------------------------
++# A guest's copy (built by the guest's Luvart: Luvart.coop_copy) shows the
++# host's: "s" standing, "o" he hides in it, "b" broken; a ward's seconds
++# after (the hit numbers). Only the look: the chain's whip, his chunk and
++# her drop are the host's.
++
++func coop_look() -> String:
++	var s := "b" if _down else ("o" if occupied else "s")
++	return s + (str(ceili(ward_left)) if ward_left > 0.0 and not _down else "")
++
++
++func coop_visual() -> String:
++	return "b" if _down else ("o" if occupied else "s")
++
++
++func _coop_shown(was: String, now: String) -> void:
++	var s := now.left(1)
++	var before := was.left(1) if was != "" else "s"
++	ward_left = float(now.substr(1)) if now.length() > 1 else 0.0
++	if s == before and was != "":
++		return
++	match s:
++		"o":
++			if before == "b":
++				_coop_rise()
++			set_occupied(true)
++		"s":
++			if before == "b":
++				_coop_rise()
++			else:
++				if occupied and was != "":
++					Effects.shockwave(get_parent(), global_position, 3.0, Luvart.PALE)
++				set_occupied(false)
++		"b":
++			if _down:
++				return
++			_down = true
++			set_occupied(false)
++			remove_from_group("enemies")
++			if was == "":
++				# (joined after it broke: just its wreck)
++				if _look:
++					_look.visible = false
++			else:
++				LuvartLook.shatter_anchor(self, _look)
++				Sfx.play_at("break_metal", global_position, 0.0, 0.0, 0.7)
++				IsoCamera.shake_screen(0.4)
++				if luvart and is_instance_valid(luvart) and luvart.madeleine and is_instance_valid(luvart.madeleine):
++					var m := luvart.madeleine
++					LuvartLook.chain_whip(get_parent(), global_position, m.global_position + Vector3(0, m.hover_y(), 0))
++			if _chain:
++				_chain.visible = false
++			for c in get_children():
++				if c is CollisionShape3D:
++					c.set_deferred("disabled", true)
++
++
++## A guest's copy: the host raised it again (its look only).
++func _coop_rise() -> void:
++	_down = false
++	add_to_group("enemies")
++	if _look:
++		_look.queue_free()
++	_look = LuvartLook.anchor(self)
++	if _chain:
++		_chain.visible = true
++	for c in get_children():
++		if c is CollisionShape3D:
++			c.set_deferred("disabled", false)
++	Effects.burst(get_parent(), global_position + Vector3(0, 1.0, 0), Color(0.3, 0.28, 0.3), 24, 3.0, 0.4, 0.8, 2.0)
++	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.0, 0), "THE ANCHOR RISES AGAIN", Color(0.85, 0.8, 0.7), true)
++
++
+ ## Phase 3 (or his death): it goes for good.
+ func crumble_away() -> void:
+ 	_down = true
+diff --git a/scripts/enemies/verrier.gd b/scripts/enemies/verrier.gd
+index 8095a296..412e14d9 100644
+--- a/scripts/enemies/verrier.gd
++++ b/scripts/enemies/verrier.gd
+@@ -130,6 +130,8 @@ func _ready() -> void:
+ 	def = def.duplicate(true)
+ 	super._ready()
+ 	add_to_group("bosses")
++	# [co-op] His lines reach every PC (Enemy.coop_bark).
++	spoke.connect(func(text: String): coop_bark("s", text))
+ 	display_name = def.get("name", "Verrier")
+ 	title = def.get("title", "")
+ 	var pools: Array = def.get("phase_hp", [def.get("hp", 16000)])
+@@ -332,6 +334,8 @@ func _ensure_court() -> void:
+ 
+ func _physics_process(delta: float) -> void:
+ 	if coop_tick(delta):  # [co-op] a client's copy follows the host's
++		if remote and _shadow and is_instance_valid(_shadow) and _coop_shadow_at != Vector3.INF:
++			_shadow.global_position = _shadow.global_position.lerp(_coop_shadow_at, clampf(delta * 12.0, 0.0, 1.0))
+ 		return
+ 	_update_waves(delta)
+ 	if state == "waiting" or state == "dead":
+@@ -977,7 +981,7 @@ func _on_player_acted(kind: String, who: Player = null) -> void:
+ ## grows. The Edict stays (it can catch you again after a moment).
+ func _player_broke(law: Dictionary, who: Player = null) -> void:
+ 	var breaker: Player = who if who != null and is_instance_valid(who) else player
+-	Sfx.say("ajvar_edict_break", 25.0, 0.7, 0.3)
++	say_shared("ajvar_edict_break", 25.0, 0.7, 0.3)
+ 	law.cool = float(def.get("punish_cooldown", 2.5))
+ 	law.breaks += 1
+ 	if law.bound:
+@@ -991,7 +995,7 @@ func _player_broke(law: Dictionary, who: Player = null) -> void:
+ 	at.y = 0.0
+ 	var world := get_parent()
+ 	Sfx.play_at(BELL, at, -6.0, 0.0, 1.3)
+-	Effects.floating_text(world, at + Vector3(0, 2.2, 0), "%s BROKEN" % String(law.name).to_upper(), GOLD, true)
++	callout(at + Vector3(0, 2.2, 0), "%s BROKEN" % String(law.name).to_upper(), GOLD, true)
+ 	if seal_inlay and is_instance_valid(seal_inlay):
+ 		seal_inlay.ripple(at)
+ 	add_defiance(_d("broken", 5.0))
+@@ -1049,7 +1053,7 @@ func _he_broke(law: Dictionary) -> void:
+ 				model.release_pose(0.3))
+ 		add_stagger(float(_tune("self_break_points", 40)), "self")
+ 		add_defiance(-_d("drain_self", 10.0))
+-		Effects.floating_text(world, at + Vector3(0, 4.4, 0), "HE BREAKS HIS OWN LAW", GOLD, true)
++		callout(at + Vector3(0, 4.4, 0), "HE BREAKS HIS OWN LAW", GOLD, true)
+ 		IsoCamera.shake_screen(0.4))
+ 
+ 
+@@ -1141,7 +1145,7 @@ func _order_done() -> void:
+ 				var drop := float(def.get("guard_drop", 2.6))
+ 				model.release_pose(0.2)
+ 				add_stagger(float(def.get("guard_break", 30)), "guard")
+-				Effects.floating_text(get_parent(), global_position + Vector3(0, 4.2, 0), "HIS GUARD FALLS", Color(0.6, 0.85, 1.0), true)
++				callout(global_position + Vector3(0, 4.2, 0), "HIS GUARD FALLS", Color(0.6, 0.85, 1.0), true)
+ 				Sfx.play_at("hit_block", self, -2.0, 0.0, 0.6)
+ 				order = {}
+ 				_order_t = randf_range(float(_tune("order_min", 18.0)), float(_tune("order_max", 22.0)))
+@@ -1184,7 +1188,7 @@ func _spikes_behind() -> void:
+ func _gain_gold(line: String) -> void:
+ 	var gain := health.max_hp * float(def.get("gold_gain", 0.035))
+ 	gold = minf(gold + gain, health.max_hp * float(def.get("gold_max", 0.12)))
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 4.0, 0), "+GOLD", Color(1.0, 0.82, 0.3), true)
++	callout(global_position + Vector3(0, 4.0, 0), "+GOLD", Color(1.0, 0.82, 0.3), true)
+ 	Effects.burst(get_parent(), global_position + Vector3(0, 2.0, 0), Color(1.0, 0.8, 0.35), 18, 2.5, 0.25, 0.7, 0.5)
+ 	model.flash(Color(1.0, 0.8, 0.35), 0.3)
+ 	Sfx.play_at("drop_rare", self, -4.0, 0.0, 0.8)
+@@ -1315,7 +1319,7 @@ func condemn(who: Player = null) -> void:
+ 	condemned += 1
+ 	_apply_phase()
+ 	var world := get_parent()
+-	Effects.floating_text(world, hero.global_position + Vector3(0, 2.6, 0), "CONDEMNED %d" % condemned, Color(1.0, 0.35, 0.25), true)
++	callout(hero.global_position + Vector3(0, 2.6, 0), "CONDEMNED %d" % condemned, Color(1.0, 0.35, 0.25), true)
+ 	Effects.burst(world, hero.global_position + Vector3(0, 0.3, 0), Color(1.0, 0.3, 0.15), 12, 3.0, 0.25, 0.6, 2.0, 25.0)
+ 	hero.model.flash(Color(1.0, 0.25, 0.15), 0.25)
+ 	Sfx.play("curse_up", -6.0, 0.0, 1.2)
+@@ -1645,7 +1649,7 @@ func oath_hit(_by: Enemy) -> void:
+ 		return
+ 	add_defiance(_d("oath_hit", 4.0))
+ 	model.flash(Color(1.0, 0.35, 0.25), 0.15)
+-	Effects.floating_text(get_parent(), global_position + Vector3(0, 3.6, 0), "DEFIANCE +%d" % roundi(_d("oath_hit", 4.0)), Color(1.0, 0.45, 0.35))
++	callout(global_position + Vector3(0, 3.6, 0), "DEFIANCE +%d" % roundi(_d("oath_hit", 4.0)), Color(1.0, 0.45, 0.35))
+ 	Effects.burst(get_parent(), global_position + Vector3(0, 1.8, 0), Color(0.8, 0.2, 0.15), 10, 2.5, 0.25, 0.5, 1.0)
+ 
+ 
+@@ -1674,7 +1678,7 @@ func _on_damaged(amount: float, crit: bool) -> void:
+ 		gold -= back
+ 		health.hp = minf(health.max_hp, health.hp + back)
+ 		if gold <= 0.0:
+-			Effects.floating_text(get_parent(), global_position + Vector3(0, 3.8, 0), "GOLD SHATTERS", Color(1.0, 0.8, 0.35))
++			callout(global_position + Vector3(0, 3.8, 0), "GOLD SHATTERS", Color(1.0, 0.8, 0.35))
+ 	super._on_damaged(amount, crit)
+ 	if health.dead or phase - 1 >= _marks.size():
+ 		return
+@@ -1746,8 +1750,243 @@ func _phase_up(p: int) -> void:
+ 	phase_changed.emit(p)
+ 
+ 
++# --- [co-op] His phases on every PC (inf_luvart 2026-12-23) ---------------------------------------
++# The host's Verrier says on his row what his court looks like (coop_look,
++# CoopEnemies._row): his phase, the dive or the tempest and its shadow, his
++# wings, the Edicts and the order in force, the toll, his Defiance and the
++# rune, the Condemned stacks, the gold. A guest's copy shows the same
++# (_coop_shown): the roar and the halo cracking, NON SERVIAM's wings, the
++# shadow where he'll land, the HUD's Edicts and Defiance, the rune growing,
++# charging and glowing. No rules run here (the host keeps every law).
++
++var _coop_shadow_at := Vector3.INF
++
++const _COOP_FIELDS := 13
++
++
++## phase|aloft mode|shadow x,z,size,alpha (0.01)|wings (0.1)|edicts id:s left:sworn;..|order id:left (0.1 s)|toll|defiance|rune level|rune mode[:charge 0.1]|condemned|gold|judged
++func coop_look() -> String:
++	var sh := ""
++	if _shadow and is_instance_valid(_shadow):
++		var m := _shadow.material_override as StandardMaterial3D
++		sh = "%d,%d,%d,%d" % [roundi(_shadow.global_position.x * 100.0), roundi(_shadow.global_position.z * 100.0),
++			roundi(_shadow.scale.x * 100.0), roundi(m.albedo_color.a * 100.0) if m else 0]
++	var ed := PackedStringArray()
++	for l in laws:
++		ed.append("%s:%d:%d" % [l.id, ceili(float(l.left)), 1 if l.bound else 0])
++	var od := "%s:%d" % [order.id, ceili(float(order.left) * 10.0)] if not order.is_empty() else ""
++	var rm := _rune_mode
++	if _rune_mode == "charge":
++		rm += ":%d" % roundi(clampf(1.0 - _rune_left / maxf(float(_tune("rune_charge", 1.2)), 0.01), 0.0, 1.0) * 10.0)
++	return "%d|%s|%s|%d|%s|%s|%s|%d|%d|%s|%d|%d|%d" % [phase, _mode if _hidden else "", sh, roundi(_wings * 10.0),
++		";".join(ed), od, toll, roundi(defiance), _rune_level, rm, condemned, roundi(gold), 1 if _judged else 0]
++
++
++static func _vlook(s: String) -> PackedStringArray:
++	var f := s.split("|")
++	while f.size() < _COOP_FIELDS:
++		f.append("")
++	return f
++
++
++## What this copy shows (tests): phase|wings open|halo cracked|aloft|Edicts|rune level.
++func coop_visual() -> String:
++	return "%d|%s|%s|%s|%d|%d" % [phase, "wings" if _wings >= 0.99 else "", "cracked" if _halo_cracked else "",
++		"aloft" if _shadow and is_instance_valid(_shadow) else "", laws.size(), _rune_level]
++
++
++var _halo_cracked := false
++
++
++func _coop_shown(was: String, now: String) -> void:
++	var n := _vlook(now)
++	var first := was == ""
++	var w := _vlook(was) if not first else _vlook("1")
++	if rune == null or not is_instance_valid(rune):
++		var at := arena_center
++		if seal_inlay and is_instance_valid(seal_inlay):
++			at = (seal_inlay as Node3D).global_position
++		rune = DefianceRune.create(get_parent(), at, _rune_radius(int(n[8])))
++	if first and int(n[0]) >= 3:
++		# Joining mid-fight: his phase 3 look at once.
++		phase = int(n[0])
++		stagger.berserk = true
++		_crack_halo()
++		_wings = 1.0
++		VerrierLook.set_wings(parts, 1.0)
++		enraged = true
++	else:
++		for q in range(maxi(1, int(w[0])) + 1, maxi(1, int(n[0])) + 1):
++			_coop_phase_up(q)
++	phase = maxi(1, int(n[0]))
++	if n[1] != w[1]:
++		_coop_aloft(w[1], n[1], first)
++	_coop_shadow(n[2])
++	if phase < 3 and n[1] == "":
++		_wings = float(n[3]) / 10.0
++	# The Edicts and the order in force (the HUD's list); one laid down: its name.
++	var table: Dictionary = def.get("edicts", {})
++	var had := laws.map(func(l): return l.id)
++	laws.clear()
++	for e: String in n[4].split(";", false):
++		var bits: PackedStringArray = e.split(":")
++		var id: String = bits[0]
++		var info: Dictionary = table.get(id, {})
++		var time := float(def.get("edict_time", 60.0))
++		laws.append({"id": id, "name": info.get("name", id), "rule": info.get("rule", ""), "toll": bool(info.get("toll", false)),
++			"time": time, "left": float(bits[1]) if bits.size() > 1 else time, "bound": bits.size() > 2 and bits[2] == "1", "marks": []})
++		if not first and id not in had:
++			Effects.floating_text(get_parent(), global_position + Vector3(0, 4.6, 0), String(info.get("name", id)).to_upper(), GOLD, true)
++	var had_order := String(order.get("id", ""))
++	order = {}
++	if n[5] != "":
++		var ob: PackedStringArray = n[5].split(":")
++		var oinfo: Dictionary = def.get("orders", {}).get(ob[0], {})
++		var otime := float(_tune("order_time", 3.5))
++		order = {"id": ob[0], "name": oinfo.get("name", ob[0]), "rule": oinfo.get("rule", ""), "time": otime,
++			"left": float(ob[1]) / 10.0 if ob.size() > 1 else otime}
++		if not first and ob[0] != had_order:
++			Effects.floating_text(get_parent(), global_position + Vector3(0, 4.6, 0), String(order.name).to_upper(), GOLD, true)
++	if seal_inlay and is_instance_valid(seal_inlay):
++		var gold_on := not laws.is_empty() or not order.is_empty()
++		if gold_on != (not w[4].is_empty() or not w[5].is_empty()) or first:
++			seal_inlay.set_gold(1.0 if gold_on else 0.0)
++	# The toll for the tolled Edicts: the bell tells, then it holds.
++	toll = n[6]
++	if not first and n[6] != w[6]:
++		if n[6] == "tell":
++			Sfx.play_at(BELL, self, 2.0, 0.0, 0.75)
++			if seal_inlay and is_instance_valid(seal_inlay):
++				seal_inlay.ripple((seal_inlay as Node3D).global_position)
++		elif n[6] == "now":
++			Sfx.play_at(BELL, self, 0.0, 0.0, 0.55)
++			var names := laws.filter(func(l): return l.toll).map(func(l): return String(l.name).to_upper())
++			if is_instance_valid(player):
++				Effects.floating_text(get_parent(), player.global_position + Vector3(0, 2.8, 0), " / ".join(PackedStringArray(names)), GOLD, true)
++	# Defiance, the rune and the Condemned stacks (the HUD's meter).
++	defiance = float(n[7])
++	condemned = int(n[10])
++	gold = float(n[11])
++	var level := int(n[8])
++	if level != _rune_level:
++		var grew := level > _rune_level
++		_rune_level = level
++		rune.grow_to(_rune_radius(level), 1.2 if grew else 0.8)
++		if grew and not first:
++			Effects.floating_text(get_parent(), rune.global_position + Vector3(0, 1.5, 0), "THE RUNE GROWS", Color(1.0, 0.4, 0.25), true)
++			Effects.shockwave(get_parent(), rune.global_position, _rune_radius(level), Color(1.0, 0.35, 0.2))
++			Sfx.play_at("curse_up", rune.global_position, 0.0, 0.0, 0.6)
++			IsoCamera.shake_screen(0.3)
++	rune.set_warn(1.0 if defiance >= _d("warn", 88.0) else 0.0)
++	var rm: PackedStringArray = n[9].split(":")
++	var was_mode := _rune_mode
++	_rune_mode = rm[0] if rm.size() > 0 else ""
++	if _rune_mode == "charge":
++		rune.set_charge(float(rm[1]) / 10.0 if rm.size() > 1 else 0.0)
++		if was_mode != "charge" and not first:
++			Sfx.play_at("boss_charge", rune.global_position, -6.0, 0.0, 0.7)
++	elif _rune_mode == "glow" and was_mode != "glow":
++		rune.set_charge(0.0)
++		rune.set_glow(1.0)
++		if not first:
++			Sfx.play_at("cast_void", rune.global_position, -4.0, 0.0, 0.7)
++	elif _rune_mode == "" and was_mode == "glow":
++		var tw := rune.create_tween()
++		tw.tween_method(rune.set_glow, 1.0, 0.0, 0.5)
++	var judged := n[12] == "1"
++	if judged != _judged:
++		_judged = judged
++		if judged:
++			if not first and is_instance_valid(player):
++				Effects.floating_text(get_parent(), player.global_position + Vector3(0, 3.0, 0), "JUDGEMENT", Color(1.0, 0.3, 0.2), true)
++				Sfx.play_at(BELL, self, 4.0, 0.0, 0.45)
++			rune.set_glow(1.0)
++			rune.grow_to(zone_reach() + 4.0, 1.6)
++		else:
++			rune.grow_to(_rune_radius(_rune_level), 0.8)
++			rune.set_glow(0.0)
++
++
++## His phase `q` on the host (_phase_up): the roar, the wings of gold
++## feathers, the shock; the Commandments (2) or Non Serviam (3: the halo
++## cracks, the wings open for good).
++func _coop_phase_up(q: int) -> void:
++	phase = q
++	stagger.berserk = q >= 3
++	Sfx.play_at("boss_roar", self, 0.0, 0.0, 1.1)
++	Sfx.play_at(BELL, self, 0.0, 0.0, 0.6)
++	IsoCamera.shake_screen(0.6)
++	Haptics.play("roar")
++	var world := get_parent()
++	_efk("VFX_Boss_Wings_Spread", global_position, 1.4, _aim)
++	Effects.shockwave(world, global_position, 9.0, Color(0.9, 0.75, 0.45))
++	Effects.dust(world, global_position, 6.0, Color(0.45, 0.4, 0.38, 0.7), 30)
++	var lines: Array = def.get("phase_lines", [])
++	if q - 1 < lines.size():
++		spoke.emit(String(lines[q - 1]))
++	if q == 2:
++		Effects.floating_text(world, global_position + Vector3(0, 5.0, 0), "THE COMMANDMENTS", Color(1.0, 0.8, 0.4), true)
++	else:
++		Effects.floating_text(world, global_position + Vector3(0, 5.0, 0), "NON SERVIAM", Color(0.85, 0.85, 1.0), true)
++		_crack_halo()
++		var tw := create_tween()
++		tw.tween_method(func(v):
++			_wings = v
++			VerrierLook.set_wings(parts, v), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
++		enraged = true
++	phase_changed.emit(q)
++
++
++## Into the air or back down (the dive: rise, track, fall; the tempest:
++## lift, storm, descend): the dust as he goes up, his wings for the storm,
++## the slam as he lands.
++func _coop_aloft(from: String, to: String, quiet: bool) -> void:
++	var world := get_parent()
++	if from == "" and to == "rise" and not quiet:
++		Effects.dust(world, global_position, 2.5, Color(0.45, 0.4, 0.38, 0.7), 20)
++		Sfx.play_at("dash", self, 0.0, 0.0, 0.5)
++	elif from == "" and to == "lift" and not quiet:
++		Effects.dust(world, global_position, 3.0, Color(0.45, 0.4, 0.38, 0.7), 24)
++		Sfx.play_at("impact_wind", self, 0.0, 0.0, 0.6)
++	if to in ["lift", "storm", "descend"] and _wings < 1.0:
++		VerrierLook.set_wings(parts, 1.0)
++	if to == "":
++		if phase < 3 and _wings < 1.0:
++			VerrierLook.set_wings(parts, _wings)
++		if quiet:
++			return
++		if from == "fall":
++			_slam_fx(float(_atk.get("dive", {}).get("radius", 3.4)))
++		elif from == "descend":
++			var r := float(_atk.get("tempest", {}).get("land_radius", 4.0))
++			_slam_fx(r, "VFX_Boss_Tempest_Land", r / 4.0)
++
++
++## The shadow under him in the air (where the dive lands, the tempest's
++## disc): "x,z,size,alpha" in hundredths, "" for none.
++func _coop_shadow(s: String) -> void:
++	if s == "":
++		_coop_shadow_at = Vector3.INF
++		if _shadow and is_instance_valid(_shadow):
++			_shadow.queue_free()
++		_shadow = null
++		return
++	var b := s.split(",")
++	if b.size() < 4:
++		return
++	var at := Vector3(float(b[0]) / 100.0, 0.04, float(b[1]) / 100.0)
++	if _shadow == null or not is_instance_valid(_shadow):
++		_make_shadow()
++		_shadow.global_position = at
++	_coop_shadow_at = at
++	var k := float(b[2]) / 100.0
++	_shadow.scale = Vector3(k, 1, k)
++	(_shadow.material_override as StandardMaterial3D).albedo_color.a = float(b[3]) / 100.0
++
++
+ ## The iron halo cracks in two and its halves drift apart.
+ func _crack_halo() -> void:
++	_halo_cracked = true
+ 	var halo: Node3D = parts.get("halo")
+ 	if halo == null:
+ 		return
+diff --git a/scripts/infinite/infinite_mode.gd b/scripts/infinite/infinite_mode.gd
+index ed1751d4..d1fb2200 100644
+--- a/scripts/infinite/infinite_mode.gd
++++ b/scripts/infinite/infinite_mode.gd
+@@ -40,7 +40,7 @@ signal ended(summary: Dictionary)
+ 
+ const HALL_A := Color(0.1, 0.3, 0.85)
+ const HALL_B := Color(0.75, 0.52, 0.2)
+-const LAIR_COLORS := {"behemoth": [Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3)], "verrier": [Color(0.75, 0.8, 1.0), Color(1.0, 0.88, 0.5)], "luvart": [Color(0.85, 0.88, 1.0), Color(1.0, 0.82, 0.38)], "olivier": [Color(0.95, 0.74, 0.32), Color(0.55, 0.36, 0.14)]}
++const LAIR_COLORS := {"behemoth": [Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3)], "verrier": [Color(0.75, 0.8, 1.0), Color(1.0, 0.88, 0.5)], "luvart": [Color(0.95, 0.68, 0.25), Color(0.5, 0.6, 1.0)], "olivier": [Color(0.95, 0.74, 0.32), Color(0.55, 0.36, 0.14)]}
+ const RIFT_A := Color(0.85, 0.15, 0.25)
+ const RIFT_B := Color(0.6, 0.25, 1.0)
+ 
+@@ -1649,9 +1649,19 @@ static func scenario(m: Main, which: String) -> float:
+ 		"inf_lair":
+ 			for en in m.get_tree().get_nodes_in_group("enemies"):
+ 				en.queue_free()
+-			var portal := InfinitePortal.create(m.entities, p.global_position + Vector3(-2.5, 0, -4.0), "lair", "Enter Behemoth's lair", Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3))
+-			portal.rotation.y = PI / 4.0
+-			return 1.2
++			# --boss=<id>: that boss's portal; with --lair=fight or altar, his lair
++			# itself (--threat=N, default 20): the fight under way, or him beaten
++			# with his altar and the way on (Luvart's fight takes ChapelFight's
++			# own flags: --phase, --calm, --cast, --x, --z, --zoom...).
++			var boss := m._flag("--boss", "behemoth")
++			var cols: Array = LAIR_COLORS.get(boss, [RIFT_A, RIFT_B])
++			var stage := m._flag("--lair", "portal")
++			if stage == "portal":
++				var portal := InfinitePortal.create(m.entities, p.global_position + Vector3(-2.5, 0, -4.0), "lair", "Enter %s's lair" % _boss_name(boss), cols[0], cols[1])
++				portal.rotation.y = PI / 4.0
++				# (its opening flash done: as it stands when the hero comes to it)
++				return 2.8
++			return await inf._lair_scenario(boss, stage)
+ 		"inf_olivier":
+ 			return await _olivier_scenario(m, inf, String(m._flag("--stage", "fight")))
+ 	return 1.0
+@@ -1725,3 +1735,65 @@ static func _still_spot(m: Main, at: Vector3, want: Vector3) -> Vector3:
+ 		away = away.normalized() if away.length() > 0.5 else Vector3.BACK
+ 		spot = at + away * want.length()
+ 	return m.nav.nearest_walkable(spot)
++
++
++## Screenshots (--scenario=inf_lair --boss=<id> --lair=fight|altar): into
++## the boss's lair at --threat, then the fight (Luvart's set up as the
++## chapel's --scenario=chapel does it) or the boss beaten, his loot down,
++## his altar up and the way on open. Returns how long to wait.
++func _lair_scenario(boss: String, stage: String) -> float:
++	jump_threat(int(main._flag("--threat", "20")))
++	enter_lair(boss)
++	for i in 600:
++		if state == "lair" and main._floor_ready:
++			break
++		await get_tree().process_frame
++	await get_tree().create_timer(0.9).timeout
++	main.screens.hide_banner()
++	var p := main.player
++	p.stats.hp = 99999
++	if stage == "fight" and boss == "luvart":
++		return await main._chapel().scenario(false, float(main._flag("--delay", "2.5")))
++	var b := lair_boss
++	if b == null or not is_instance_valid(b):
++		return 1.0
++	DevConsole._god = true
++	p.global_position = main.nav.nearest_walkable(b.global_position + Vector3(0, 0, 6.0))
++	main.camera.snap_to_target()
++	main.builder.close_boss_gate()
++	if b is Luvart:
++		var l := b as Luvart
++		main._chapel().intro_done = true
++		l.activate()
++		l.force_phase(3)
++		# (he falls in the aisle, clear of the pillars, so his altar is in view)
++		l.global_position = main.nav.nearest_walkable(Vector3(0, 0, -7.0 * main.builder.arena_scale / 1.5))
++		l.health.hp = l.health.max_hp * 0.05
++		l._woke = true
++		l._chunking = true
++		l.health.take_hit(l.health.hp + 1.0, false, true)
++		l._chunking = false
++	else:
++		if b.has_method("activate"):
++			b.call("activate")
++		for i in 6:
++			if b.health.dead:
++				break
++			b.health.take_hit(b.health.max_hp * 2.0, false, true)
++			await get_tree().create_timer(0.4).timeout
++	for i in 1200:
++		if is_instance_valid(main._altar) and main.builder._portal_open:
++			break
++		await get_tree().process_frame
++	await get_tree().create_timer(0.8).timeout
++	# The altar and what he left, between the hero and the way on.
++	if is_instance_valid(main._altar):
++		var a := main._altar.global_position
++		p.global_position = main.nav.nearest_walkable(a + Vector3(2.0, 0, 3.0))
++		main.camera.focus_point = a
++		main.camera.focus_weight = 0.35
++	main.camera.zoom_target = float(main._flag("--zoom", "22"))
++	main.camera.snap_to_target()
++	for msg in main.hud._messages.get_children():
++		msg.queue_free()
++	return float(main._flag("--wait", "1.0"))
+diff --git a/scripts/main.gd b/scripts/main.gd
+index 514c7eec..173ca82e 100644
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -7464,7 +7464,7 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 			screens.hide_banner()
+ 			await _combatfx_shot(path)
+ 			delay = 0.0
+-		"coop_host", "coop_join", "coop_floor", "coop_fight", "coop_vote", "coop_spirit", "coop_revive", "coop_inf_client", "coop_inf_lair", "coop_inf_summary":
++		"coop_host", "coop_join", "coop_floor", "coop_fight", "coop_vote", "coop_spirit", "coop_revive", "coop_inf_client", "coop_inf_lair", "coop_inf_summary", "coop_boss_phase":
+ 			# [co-op] The lobby and a shared floor, the others played by real
+ 			# copies of the game started here (NetProbe).
+ 			delay = await load("res://scripts/net/net_probe.gd").scenario(self, scenario)
+diff --git a/scripts/net/coop_enemies.gd b/scripts/net/coop_enemies.gd
+index 5f97a6df..a6856373 100644
+--- a/scripts/net/coop_enemies.gd
++++ b/scripts/net/coop_enemies.gd
+@@ -189,6 +189,10 @@ func _host_tick(delta: float) -> void:
+ 	# messages are not split up on the way). Always to everyone, even with
+ 	# one away: a fast message to one peer never reaches the third PC.
+ 	var t := Time.get_ticks_msec()
++	# A boss's row with words on it (Enemy.coop_barks) goes on its own.
++	for row: Array in rows.filter(func(r: Array): return r.size() > 16):
++		Net.send("e_snap", {"t": t, "r": [row]}, 0, true)
++	rows = rows.filter(func(r: Array): return r.size() <= 16)
+ 	for i in range(0, rows.size(), ROWS_PER_SNAP):
+ 		Net.send("e_snap", {"t": t, "r": rows.slice(i, i + ROWS_PER_SNAP)}, 0, true)
+ 
+@@ -235,8 +239,10 @@ func interesting(e: Enemy, heroes: Array, reach2: float) -> bool:
+ 
+ ## What a client needs to draw a mob this moment: [nid, x, z, facing, lift,
+ ## loop clip, loop speed, one-shot clip, its count, its speed, rate, hp,
+-## max hp, state, shown]. Lengths, angles and speeds go in hundredths, as
+-## whole numbers (smaller on the wire).
++## max hp, state, shown] and, for a boss, its phase look (Enemy.coop_look)
++## and what it said lately (Enemy.coop_barks: lines, voices, callouts).
++## Lengths, angles and speeds go in hundredths, as whole numbers (smaller on
++## the wire).
+ func _row(e: Enemy) -> Array:
+ 	var m := e.model
+ 	var a: Array = _anim.get(e.nid, ["", 0.0, 0])
+@@ -247,10 +253,17 @@ func _row(e: Enemy) -> Array:
+ 	a[0] = once
+ 	a[1] = left
+ 	_anim[e.nid] = a
+-	return [e.nid, _c(e.global_position.x), _c(e.global_position.z), _c(m.rotation.y if m else 0.0),
++	var row := [e.nid, _c(e.global_position.x), _c(e.global_position.z), _c(m.rotation.y if m else 0.0),
+ 		_c(m.position.y if m else 0.0), m.base_anim if m else "", _c(m.base_speed) if m else 100,
+ 		once, int(a[2]), _c(m.anim.get_playing_speed()) if m and m.anim else 100, _c(m.anim.speed_scale) if m and m.anim else 100,
+ 		roundi(e.health.hp), roundi(e.health.max_hp), e.state, e.visible and (m == null or m.visible)]
++	var look := e.coop_look()
++	var said := e.coop_barks()
++	if look != "" or said != "":
++		row.append(look)
++	if said != "":
++		row.append(said)
++	return row
+ 
+ 
+ ## The mob every PC knows as `n`, or null when there is none or it is gone
+@@ -333,7 +346,7 @@ func spawn_info(e: Enemy) -> Dictionary:
+ 	return {"n": e.nid, "type": e.id, "x": e.global_position.x, "z": e.global_position.z, "r": e.model.rotation.y if e.model else 0.0,
+ 		"f": e.floor_index, "lf": e.look_floor, "hp": e.health.hp, "mhp": e.health.max_hp, "state": e.state, "elite": e.elite, "name": e.display_name,
+ 		"title": e.title, "summoned": e.summoner != null, "cursed": bool(e.get("cursed")) if "cursed" in e else false,
+-		"gd": main.hud.minimap.marker_guardian == e}
++		"gd": main.hud.minimap.marker_guardian == e, "lk": e.coop_look(), "hs": e.coop_bark_seq()}
+ 
+ 
+ ## A mob of the host's died: the others see it fall; the kill and the XP
+@@ -504,6 +517,13 @@ func _apply_row(e: Enemy, row: Array) -> void:
+ 		if m.anim and String(row[7]) != "":
+ 			m.anim.speed_scale = float(row[10]) / 100.0
+ 	e.health.max_hp = float(row[12])
++	# A boss's phase look: the same visuals as on the host (Enemy.coop_show).
++	if row.size() > 15 and String(row[15]) != "":
++		e.coop_show(String(row[15]))
++	# What it said lately on the host (each new one once, after its look: a
++	# phase's line it showed just now isn't said twice).
++	if row.size() > 16:
++		e.coop_hear(String(row[16]))
+ 	# The host's word on its health (a blow of ours still on its way keeps the dip).
+ 	var host_hp := float(row[11])
+ 	var dipping := e.has_meta("dip_t") and Time.get_ticks_msec() - int(e.get_meta("dip_t")) < 400
+@@ -534,6 +554,13 @@ func _on_spawn(d: Dictionary, own: Variant = null) -> void:
+ 			if dist < best:
+ 				best = dist
+ 				e = c
++	# A piece of a boss's (Luvart's Anchors): the boss's copy here builds it.
++	if e == null:
++		for b in get_tree().get_nodes_in_group("bosses"):
++			if b is Enemy and (b as Enemy).remote and is_instance_valid(b):
++				e = (b as Enemy).coop_copy(String(d.type), pos)
++				if e != null:
++					break
+ 	if e == null:
+ 		e = Enemy.create(String(d.type), GameData.mob(String(d.type)))
+ 		e.remote = true
+@@ -568,6 +595,11 @@ func _on_spawn(d: Dictionary, own: Variant = null) -> void:
+ 		e.health.max_hp = float(d.get("mhp", e.health.max_hp))
+ 		e.health.hp = float(d.get("hp", e.health.max_hp))
+ 	by_id[n] = e
++	# What it said before this PC knew it stays unsaid here.
++	e.coop_heard = int(d.get("hs", -1))
++	# Its phase look as it is now (one joining mid-fight sees the phase it's in).
++	if String(d.get("lk", "")) != "":
++		e.coop_show(String(d.lk))
+ 	if bool(d.get("gd", false)):  # the floor's Guardian: on the minimap
+ 		main.hud.minimap.marker_guardian = e
+ 	_count("e_spawn")
+diff --git a/scripts/net/net_probe.gd b/scripts/net/net_probe.gd
+index 549b2f77..faed7272 100644
+--- a/scripts/net/net_probe.gd
++++ b/scripts/net/net_probe.gd
+@@ -88,6 +88,8 @@ func _run() -> void:
+ 			await get_tree().process_frame
+ 		await get_tree().create_timer(0.5).timeout
+ 		lobby._host_start()
++		if arg("--net-lair") != "":
++			_lair_plan.call_deferred()
+ 	elif plan == "join":
+ 		var code := arg("--net-code")
+ 		var err := ""
+@@ -254,6 +256,12 @@ func _on_probe(d: Dictionary) -> void:
+ 		"heal":
+ 			p.stats.hp = p.stats.max_hp()
+ 			p.stats.changed.emit()
++		"fresh_look":
++			# [co-op boss phases] As if this PC came onto the floor now: copy
++			# `n`'s arena as built, then the host's look as a first look.
++			var e := _enemy(int(d.get("n", 0)))
++			if e:
++				e.coop_fresh()
+ 		# [co-op Infinite]
+ 		"inf_vote":
+ 			w.inf.answer(bool(d.y))
+@@ -411,7 +419,8 @@ func report() -> Dictionary:
+ 			if e is Enemy and (e as Enemy).remote:
+ 				if not e.health.dead:
+ 					remote.append({"n": e.nid, "id": e.id, "x": e.global_position.x, "z": e.global_position.z, "hp": e.health.hp, "mhp": e.health.max_hp, "s": e.state,
+-						"tg": e.is_targetable(), "ly": e.collision_layer, "lf": e.look_floor})
++						"tg": e.is_targetable(), "ly": e.collision_layer, "lf": e.look_floor, "lk": (e as Enemy).coop_seen, "vis": (e as Enemy).coop_visual(),
++						"hd": (e as Enemy).coop_heard_log.duplicate()})
+ 			else:
+ 				own += 1
+ 		r.enemies = own
+@@ -453,6 +462,9 @@ func report() -> Dictionary:
+ 		r.boss_bar_id = String(m.hud.boss.id) if r.boss_bar else ""
+ 		r.guardian_mark = m.hud.minimap.marker_guardian != null and is_instance_valid(m.hud.minimap.marker_guardian)
+ 		r.dialog_index = m.dialog._index
++		# The bark on this screen now (a boss's line), "" for none.
++		var dl := m.dialog
++		r.bark = String((dl._lines[dl._index] as Dictionary).get("text", "")) if dl._active and dl._is_bark and dl._index < dl._lines.size() else ""
+ 		r.secret_walls = m.builder.secret_walls.filter(func(x): return is_instance_valid(x) and not x.is_queued_for_deletion()).size()
+ 		r.marks = Coop.teammate_marks().size()
+ 		r.save_name = String(SaveGame.peek(Net.my_slot).data.get("name", "")) if Net.my_slot >= 0 else ""
+@@ -604,6 +616,114 @@ static func user_env(xdg: String) -> Dictionary:
+ 	return env
+ 
+ 
++## [co-op boss phases] (inf_luvart 2026-12-23) A host copy that takes the
++## party into a boss's lair and puts him in a phase (--net-lair=<boss>
++## --net-phase=<n> --net-sub=<what>, see boss_phase): the guest's screen
++## (main.gd --scenario=coop_boss_phase, the copy that started this one) is
++## the shot. The guest says yes to the lair's pop-up itself.
++func _lair_plan() -> void:
++	var boss := arg("--net-lair")
++	# The guest's shot is taken and it quits: this copy goes too, so the
++	# co-op port is free for the next still (not after --net-quit-after).
++	Net.teammate_left.connect(func(_peer: int, _who: String): _quit())
++	var t0 := Time.get_ticks_msec()
++	while not (main.infinite and main.infinite.state == "segment" and main._floor_ready and Coop.live() and Coop.world and Coop.world.inf):
++		if Time.get_ticks_msec() - t0 > 90000:
++			last_message = "lair plan: no run"
++			return
++		await get_tree().process_frame
++	await get_tree().create_timer(3.0).timeout
++	DevConsole._god = true
++	Coop.world.inf.ask("lair", boss)
++	t0 = Time.get_ticks_msec()
++	while not (main.infinite.state == "lair" and main._floor_ready and is_instance_valid(main.infinite.lair_boss)):
++		if Time.get_ticks_msec() - t0 > 60000:
++			last_message = "lair plan: never in the lair"
++			return
++		await get_tree().process_frame
++	var b: Enemy = main.infinite.lair_boss
++	await get_tree().create_timer(4.0).timeout  # the guest comes in, the boss's copy is claimed
++	if not is_instance_valid(b):
++		return
++	wake_boss(main, b)
++	await get_tree().create_timer(1.5).timeout
++	if is_instance_valid(b):
++		await boss_phase(main, b, int(arg("--net-phase", "1")), arg("--net-sub"))
++	last_message = "lair plan: %s phase %s %s" % [boss, arg("--net-phase", "1"), arg("--net-sub")]
++	# Calm, so the guest's shot is of the phase, not of a blow.
++	while is_instance_valid(b) and not b.health.dead:
++		for h: Player in Coop.heroes(get_tree()):
++			h.stats.hp = maxf(h.stats.hp, h.stats.max_hp() * 0.8)
++		await get_tree().create_timer(0.5).timeout
++
++
++## A lair's boss starts his fight (what walking into his arena does).
++static func wake_boss(m: Main, b: Enemy) -> void:
++	if b is Olivier:
++		if b.state == "waiting":
++			b.process_mode = Node.PROCESS_MODE_INHERIT
++			b.state = "idle"
++			b.alert()
++	elif b.has_method("activate") and b.state == "waiting":
++		b.activate()
++
++
++## Puts boss `b` (the host's) in phase `p`, the way his own fight gets there,
++## and `sub`: Luvart "window" (phase 1, the threads open), "falling" (phase 3,
++## the Falling Light before he sheds the vessel); Behemoth "hunt" (berserk,
++## gone into the dark); Verrier "edict" (an Edict laid down), "tempest" (in
++## the air over the rune). For the co-op boss phase tests and stills.
++static func boss_phase(m: Main, b: Enemy, p: int, sub := "") -> void:
++	var tree := b.get_tree()
++	if b is Luvart:
++		var l := b as Luvart
++		if p >= 2:
++			l.force_phase(2)
++		if p >= 3:
++			l.force_phase(3, sub != "falling")
++		for id in l._timers:
++			l._timers[id] = 999.0
++		if sub == "window" and p == 1:
++			l.open_window(8.0)
++		if sub == "nave" and l.chapel:
++			# (job 3) The nave mid-fight: pews broken, a chandelier down, her
++			# incense over the quarter the guests stand in.
++			for i in range(0, l.chapel.pews.size(), 2):
++				l.chapel.pews[i].smash()
++			if not l.chapel.chandeliers.is_empty():
++				l.chapel.chandeliers[0].drop()
++			var heroes := Coop.heroes(tree)
++			var at: Vector3 = heroes[-1].global_position if not heroes.is_empty() else l.arena_center()
++			l.add_cloud(l.chapel.quarter_of(at), l.chapel.quarter_radius(), 999.0)
++	elif b is Behemoth:
++		var be := b as Behemoth
++		be._hunt_cd = 999.0
++		for q in range(be.phase + 1, p + 1):
++			be.health.hp = be.health.max_hp * (0.6 if q == 2 else 0.3)
++			be._phase_up(q)
++			await tree.create_timer(1.5).timeout
++		if sub == "hunt" and be.phase >= 3 and is_instance_valid(be):
++			be._start_hunt()
++	elif b is Verrier:
++		var v := b as Verrier
++		for q in range(v.phase + 1, p + 1):
++			v.health.hp = v.health.max_hp * (0.6 if q == 2 else 0.3)
++			v._phase_up(q)
++			await tree.create_timer(2.2).timeout
++		if not is_instance_valid(v):
++			return
++		if sub == "edict":
++			v._start_law("edict")
++		elif sub == "tempest":
++			v.state = "chase"
++			v._begin_attack(v._atk.tempest)
++	elif b is Olivier:
++		var o := b as Olivier
++		for q in range(o.phase + 1, p + 1):
++			o._enter_phase(q)
++			await tree.create_timer(1.0).timeout
++
++
+ ## A report a spawned copy wrote ({} until it has).
+ static func read_report(path: String) -> Dictionary:
+ 	if not FileAccess.file_exists(path):
+@@ -755,6 +875,60 @@ static func scenario(m: Main, which: String) -> float:
+ 					m.camera.snap_to_target()
+ 			await tree.create_timer(5.0).timeout
+ 			return 0.3
++		"coop_boss_phase":
++			# [co-op boss phases] (inf_luvart 2026-12-23) A guest's screen in a
++			# boss's Infinite lair: Mira (another copy) hosts, takes the party in
++			# and puts the boss in his phase (--boss, --phase, --sub: _lair_plan,
++			# boss_phase); this copy shows what the host's phase looks like here.
++			var boss := String(m._flag("--boss", "luvart"))
++			var want := int(m._flag("--phase", "1"))
++			InfiniteProfile.reset()
++			Net.my_character = InfiniteProfile.add_character("Ajvar", "easy").duplicate()
++			m.player.stats.level = 1
++			m.player.stats.hp = m.player.stats.max_hp()
++			spawn(["--net-probe=host", "--net-name=Mira", "--net-inf", "--net-mode=infinite", "--net-players=2", "--net-quit-after=240", "--net-walk=0",
++				"--net-lair=" + boss, "--net-phase=%d" % want, "--net-sub=" + String(m._flag("--sub", ""))], dir.path_join("xdg_mira"))
++			await tree.create_timer(4.0).timeout
++			var err: String = await Net.join_address("127.0.0.1", int(Net.cfg.get("game_port", 24610)), lobby.my_profile())
++			if err != "":
++				return 0.5
++			lobby.show_page("lobby")
++			await tree.create_timer(0.5).timeout
++			Net.set_profile(lobby.my_profile())
++			await tree.create_timer(0.3).timeout
++			Net.set_ready(true)
++			await until.call(func(): return Net.in_game(), 60.0)
++			await m._begin_coop(Net.start_info)
++			m.screens.hide_banner()
++			DevConsole._god = true
++			var w: CoopWorld = Coop.world
++			# The host's lair pop-up: yes.
++			await until.call(func(): return w.inf.vote_seen.get("dest", "") == "lair", 60.0)
++			await tree.create_timer(0.5).timeout
++			w.inf.answer(true)
++			await until.call(func(): return m.infinite.state == "lair" and m._floor_ready, 40.0)
++			# His copy here, in the host's phase.
++			var found := []  # (a lambda can't set a local: the copy goes in here)
++			await until.call(func():
++				found.clear()
++				for e in tree.get_nodes_in_group("enemies"):
++					if e is Enemy and e.remote and e.id == boss:
++						found.append(e)
++				return not found.is_empty() and found[0].coop_seen != "" and int(found[0].coop_seen.split("|")[0]) >= want, 60.0)
++			if found.is_empty() or not is_instance_valid(found[0]):
++				return 0.5
++			var me: Enemy = found[0]
++			# What the phase does takes a moment (the Anchors slam down, the light
++			# falls, he takes to the air); then the shot, near him.
++			await tree.create_timer(float(m._flag("--settle", "3.0"))).timeout
++			m.screens.hide_banner()
++			var off := Vector3(float(m._flag("--x", "3.5")), 0, float(m._flag("--z", "4.5")))
++			m.player.global_position = m.nav.nearest_walkable(me.global_position + off) if m.nav else me.global_position + off
++			m.camera.zoom_target = float(m._flag("--zoom", "22"))
++			m.camera.snap_to_target()
++			m.player.stats.hp = m.player.stats.max_hp()
++			await tree.create_timer(0.8).timeout
++			return 0.2
+ 		"coop_inf_lair", "coop_inf_summary":
+ 			# [co-op Infinite] The host's screen: the lair portal asking the
+ 			# party, or the party's run summary after a wipe.
+diff --git a/scripts/world/chapel.gd b/scripts/world/chapel.gd
+index c87d40d4..deb2fead 100644
+--- a/scripts/world/chapel.gd
++++ b/scripts/world/chapel.gd
+@@ -246,6 +246,7 @@ func shatter_pews(from: Vector3, speed := 22.0) -> void:
+ 		if d / maxf(speed, 1.0) < 0.02:
+ 			pew.shatter(dir, loud)
+ 		else:
++			pew.due_ms = Time.get_ticks_msec() + int(d / maxf(speed, 1.0) * 1000.0)
+ 			get_tree().create_timer(d / maxf(speed, 1.0), false).timeout.connect(pew.shatter.bind(dir, loud))
+ 
+ 
+@@ -257,13 +258,17 @@ func restore_chandeliers() -> void:
+ 
+ ## The shadows the falling light can't reach: behind pillars, pews and
+ ## fonts, away from the light. [{at, dir (Vector3), length, width}].
+-func shadow_spots() -> Array:
++## `standing`: [co-op] the host's pews, "1" standing / "0" broken in pew
++## order (Luvart.coop_look), so a guest's shadows are the host's ("": this
++## chapel's own).
++func shadow_spots(standing := "") -> Array:
+ 	var out := []
+ 	var d := Vector3(LIGHT_DIR.x, 0, LIGHT_DIR.y).normalized()
+ 	for at: Vector3 in pillars:
+ 		out.append({"at": at, "dir": d, "length": 4.2, "width": 1.9})
+-	for pew in pews:
+-		if pew.alive:
++	for i in pews.size():
++		var pew = pews[i]
++		if (pew.alive if standing.length() != pews.size() else standing[i] == "1"):
+ 			out.append({"at": pew.global_position, "dir": d, "length": 2.0, "width": pew.length * 0.75})
+ 	for f in fonts:
+ 		out.append({"at": f.global_position, "dir": d, "length": 2.6, "width": 1.6})
+@@ -609,6 +614,18 @@ class Chandelier extends Node3D:
+ 		tw.tween_callback(_land.bind(r))
+ 
+ 	func _land(r: float) -> void:
++		_land_look(r)
++		var at := global_position
++		# Mobs under it are crushed.
++		for e in get_tree().get_nodes_in_group("enemies"):
++			if e is Enemy and not (e is ChapelHittable) and not e.is_in_group("bosses") and not (e is Madeleine) and not e.health.dead:
++				if Vector2(e.global_position.x - at.x, e.global_position.z - at.z).length() <= r + e.hit_radius():
++					e.crumble()
++		if chapel.luvart and is_instance_valid(chapel.luvart):
++			chapel.luvart.on_chandelier(at, r)
++
++	## It lands: the crash, the candles out, the wreck (only the look).
++	func _land_look(r: float) -> void:
+ 		falling = false
+ 		used = true
+ 		var world := chapel.get_parent()
+@@ -624,13 +641,6 @@ class Chandelier extends Node3D:
+ 		IsoCamera.shake_screen(0.4)
+ 		Haptics.play("stomp", 0.7)
+ 		ChapelLook.crumple(_look)
+-		# Mobs under it are crushed.
+-		for e in get_tree().get_nodes_in_group("enemies"):
+-			if e is Enemy and not (e is ChapelHittable) and not e.is_in_group("bosses") and not (e is Madeleine) and not e.health.dead:
+-				if Vector2(e.global_position.x - at.x, e.global_position.z - at.z).length() <= r + e.hit_radius():
+-					e.crumble()
+-		if chapel.luvart and is_instance_valid(chapel.luvart):
+-			chapel.luvart.on_chandelier(at, r)
+ 
+ 	## Phase 2: a used one is hung again, once.
+ 	func restore() -> void:
+@@ -649,6 +659,58 @@ class Chandelier extends Node3D:
+ 		var tw := create_tween()
+ 		tw.tween_property(_look, "position:y", HIGH, 1.2).set_trans(Tween.TRANS_SINE)
+ 
++	## [co-op] Its state for the guests (Luvart.coop_look): 0 hung, 1 down
++	## (or coming down), 2 hung again (phase 2), 3 down again.
++	func coop_state() -> int:
++		return (2 if restored else 0) + (1 if used or falling else 0)
++
++	## [co-op] A guest's chandelier goes to the host's state `s`: only the
++	## look (nothing is crushed here, the host's Luvart isn't told);
++	## `quiet`: one joining mid-fight finds it so, no fall, no crash.
++	func coop_set(s: int, quiet: bool) -> void:
++		if s == coop_state():
++			return
++		if s >= 2 and not restored:
++			if not used:
++				_coop_down(true)
++			falling = false
++			restore()
++			if quiet and _look:
++				_look.position.y = HIGH
++		if s % 2 == 1 and not (used or falling):
++			_coop_down(quiet)
++
++	func _coop_down(quiet: bool) -> void:
++		var r := float(Chapel.cfg().get("chandelier_radius", 2.4))
++		if not quiet and _look:
++			falling = true
++			Sfx.play_at("break_metal", self, -2.0, 0.0, 1.4)
++			var tw := create_tween()
++			tw.tween_property(_look, "position:y", 0.35, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
++			tw.tween_callback(_land_look.bind(r))
++			return
++		used = true
++		falling = false
++		for l in _lights:
++			if is_instance_valid(l):
++				l.visible = false
++		if _look:
++			_look.position.y = 0.35
++			ChapelLook.crumple(_look)
++
++	## Tests (a PC joining mid-fight): hung as the chapel was built.
++	func coop_fresh() -> void:
++		if _look:
++			_look.queue_free()
++		for l in _lights:
++			if is_instance_valid(l):
++				l.queue_free()
++		_lights.clear()
++		used = false
++		restored = false
++		falling = false
++		_hang()
++
+ 
+ ## A confession booth on a side wall: step inside to hide from her aura.
+ class Booth extends Node3D:
+@@ -694,6 +756,8 @@ class Pew extends Node3D:
+ 	## Smashed for good by Luvart's release (phase 3): it doesn't regrow.
+ 	var shattered := false
+ 	var _wreck: Node3D
++	## When Luvart's release reaches it (its shatter is on a timer till then).
++	var due_ms := 0
+ 	var length := 6.0
+ 	var _look: Node3D
+ 	var _body: StaticBody3D
+@@ -774,3 +838,51 @@ class Pew extends Node3D:
+ 		for c in _body.get_children():
+ 			if c is CollisionShape3D:
+ 				c.set_deferred("disabled", false)
++
++	## [co-op] Its state for the guests (Luvart.coop_look): 1 standing,
++	## 0 broken (it grows back between phases), 2 smashed for good.
++	func coop_state() -> int:
++		return 2 if shattered else (1 if alive else 0)
++
++	## [co-op] A guest's pew goes to the host's state `s` (only the look;
++	## `from`: where the blow came from). `quiet`: one joining mid-fight
++	## finds it so. A pew the release is still on its way to waits for it.
++	func coop_set(s: int, quiet: bool, from: Vector3) -> void:
++		if s == coop_state() or Time.get_ticks_msec() < due_ms + 400:
++			return
++		if s == 1:
++			restore()
++		elif s == 0:
++			if quiet:
++				_coop_gone(false)
++			else:
++				smash()
++		elif alive and not quiet:
++			shatter(Vector3(global_position.x - from.x, 0, global_position.z - from.z).normalized(), true)
++		else:
++			_coop_gone(true)
++
++	func _coop_gone(wreck: bool) -> void:
++		var had := alive
++		alive = false
++		shattered = shattered or wreck
++		_look.visible = false
++		for c in _body.get_children():
++			if c is CollisionShape3D:
++				c.set_deferred("disabled", true)
++		if wreck and had and _wreck == null and is_inside_tree():
++			_wreck = ChapelLook.pew_wreck(chapel, global_position, rotation.y, length, Vector3(cos(rotation.y), 0, -sin(rotation.y)))
++
++	## Tests (a PC joining mid-fight): standing as the chapel was built.
++	func coop_fresh() -> void:
++		alive = true
++		shattered = false
++		due_ms = 0
++		_look.visible = true
++		_look.scale.y = 1.0
++		for c in _body.get_children():
++			if c is CollisionShape3D:
++				c.set_deferred("disabled", false)
++		if _wreck and is_instance_valid(_wreck):
++			_wreck.queue_free()
++		_wreck = null
+diff --git a/tests/coop_boss_phases_tests.gd b/tests/coop_boss_phases_tests.gd
+new file mode 100644
+index 00000000..69222da0
+--- /dev/null
++++ b/tests/coop_boss_phases_tests.gd
+@@ -0,0 +1,285 @@
++extends RefCounted
++## Co-op: the bosses' phases on a guest's screen (inf_luvart 2026-12-23,
++## "guests don't see boss phase visuals in co-op"). A host and a guest (Bob,
++## a real copy of the game) in a co-op Infinite run go into each boss's lair:
++## Behemoth, Verrier, Luvart and Olivier. Each phase is forced on the host
++## (NetProbe.boss_phase, the way his fight gets there) and Bob's copy of the
++## boss must show the same phase within 1 s: the phase look it was sent on
++## its row (Enemy.coop_look / coop_show) and what its visuals show
++## (Enemy.coop_visual: berserk, the lantern down, the halo cracked, the
++## wings, the Anchors, the Falling Light, shedding the vessel, ...). Job 3
++## (the same fight on both screens): each boss's words reach Bob within 1 s
++## (a line on his screen, a voice, a callout: Enemy.coop_bark), and in
++## Luvart's chapel the incense, the pews and chandeliers (also for one
++## coming onto the floor mid-fight: NetProbe "fresh_look") and Bob's OWN
++## Possession on his HUD, Hijacked on his PC too. Bob's own log must have no
++## script errors. Run by tests/run_tests.gd (group coop_boss_phases), loaded
++## by path.
++
++var r: Node
++
++
++func _check(cond: bool, label: String) -> void:
++	r._check(cond, label)
++
++
++func _tree() -> SceneTree:
++	return r.get_tree()
++
++
++func _wait(t: float) -> void:
++	await _tree().create_timer(t).timeout
++
++
++## Bob's copy of mob `nid` in his report ({} when he has none).
++func _bobs(rp: Dictionary, nid: int) -> Dictionary:
++	for e in rp.get("remote", []):
++		if int(e.get("n", -1)) == nid:
++			return e
++	return {}
++
++
++## Waits (up to `secs`) for Bob's copy of `b` to show phase look field 0 =
++## the host's phase and every token of `want` in what its visuals show.
++## Returns how long it took (-1: never).
++func _bob_sees(b: Enemy, want: Array, secs := 1.0) -> float:
++	var t0 := Time.get_ticks_msec()
++	var host_phase := String(b.coop_look()).split("|")[0]
++	var ok: bool = await r._net_until("p_bob", func(rp):
++		var e := _bobs(rp, b.nid)
++		if e.is_empty() or String(e.get("lk", "")).split("|")[0] != host_phase:
++			return false
++		var vis := String(e.get("vis", "")).split("|")
++		for tok in want:
++			if not String(tok) in vis:
++				return false
++		return true, secs)
++	return (Time.get_ticks_msec() - t0) / 1000.0 if ok else -1.0
++
++
++## Waits (up to `secs`) for Bob's copy of `b` to have played `key` (its
++## coop_heard_log: "s:<line>", "v:<voice>", "f:<callout>") and, for a line,
++## to show it on his screen (his report's "bark"). True when it did.
++func _bob_heard(b: Enemy, key: String, secs := 1.0) -> bool:
++	var line := key.substr(2) if key.begins_with("s:") else ""
++	return await r._net_until("p_bob", func(rp):
++		var e := _bobs(rp, b.nid)
++		return not e.is_empty() and key in (e.get("hd", []) as Array) and (line == "" or String(rp.get("bark", "")) == line), secs)
++
++
++## Bob's copy of `b`: field `i` of what its visuals show ("" for none).
++func _bob_vis(b: Enemy, i: int) -> String:
++	var v := String(_bobs(r._net_report("p_bob"), b.nid).get("vis", "")).split("|")
++	return v[i] if i < v.size() else ""
++
++
++func _say(b: Enemy, what: String, took: float) -> String:
++	var e := _bobs(r._net_report("p_bob"), b.nid)
++	return "%s: Bob's %s shows it within 1 s (%s; host %s, Bob %s / %s)" % [what, b.id, ("%.2f s" % took) if took >= 0.0 else "never",
++		b.coop_look().left(40), String(e.get("lk", "-")).left(40), String(e.get("vis", "-"))]
++
++
++func coop_boss_phases() -> void:
++	print("coop_boss_phases")
++	InfiniteProfile.path = "user://test_coop_boss_phases.json"
++	InfiniteProfile.reset()
++	InfiniteStart.set_record(0)
++	var hm: Array = await r._net_host()
++	var main: Main = hm[0]
++	var lobby: CoopLobby = hm[1]
++	Net.my_character = InfiniteProfile.add_character("Hostia", "easy").duplicate()
++	lobby.set_mode("infinite")
++	var addr := "--net-addr=127.0.0.1:%d" % Net.host_port()
++	r._net_spawn("p_bob", ["--net-probe=join", addr, "--net-name=Bob", "--net-inf", "--net-walk=0", "--net-quit-after=900"])
++	_check(await r._until(func(): return Net.players() == 2 and Net.can_start(), 60.0), "Bob joins with an Infinite character of his own")
++	lobby._host_start()
++	_check(await r._until(func(): return main.infinite != null and main._floor_ready and main.has_node("CoopWorld") and not _tree().paused, 30.0), "the host starts the party's run")
++	var w: CoopWorld = main.get_node_or_null("CoopWorld")
++	var inf := main.infinite
++	var bob: int = r._coop_peer("Bob")
++	_check(w != null and inf != null and await r._net_until("p_bob", func(rp): return rp.has("inf") and rp.inf.state == "segment", 60.0), "Bob's run starts")
++	if w == null or inf == null:
++		Net.leave()
++		await r._close(main)
++		r._net_cleanup()
++		return
++	r._inf_calm(main)
++	DevConsole._god = true
++	for boss in ["behemoth", "verrier", "luvart", "olivier"]:
++		if not await _lair(main, w, inf, bob, boss):
++			break
++	DevConsole._god = false
++	Net.leave()
++	await _wait(4.0)
++	# Bob's own log: not one script error on the guest's side.
++	var logs := []
++	for sub in ["Godot/app_userdata/Depths of Hell/logs", "godot/app_userdata/Depths of Hell/logs"]:
++		var d: String = r._net_dir().path_join("xdg_p_bob").path_join(sub).path_join("godot.log")
++		if FileAccess.file_exists(d):
++			logs.append(d)
++	if logs.is_empty():
++		print("  note: Bob's godot.log not found under %s (grep his log by hand)" % r._net_dir().path_join("xdg_p_bob"))
++	else:
++		var text := FileAccess.get_file_as_string(logs[0])
++		var errs := text.count("SCRIPT ERROR") + text.count("Parse Error")
++		_check(errs == 0, "Bob's log has no script errors (%d; %s)" % [errs, logs[0]])
++	await r._close(main)
++	r._net_cleanup()
++
++
++## One boss's lair: in together, each phase forced on the host and seen on
++## Bob's screen, then out again. False: the party never got in.
++func _lair(main: Main, w: CoopWorld, inf: InfiniteMode, bob: int, boss: String) -> bool:
++	r._probe(bob, {"c": "heal"})
++	await _wait(1.2)
++	w.inf.ask("lair", boss)
++	_check(await r._net_until("p_bob", func(rp): return rp.has("inf") and rp.inf.vote_box and String(rp.inf.vote.get("dest", "")) == "lair" and String(rp.inf.vote.get("b", "")) == boss), "%s's lair: Bob gets the pop-up" % boss)
++	r._probe(bob, {"c": "inf_vote", "y": true})
++	var want_floor: int = {"verrier": Main.COURT_FLOOR, "luvart": Main.CHAPEL_FLOOR, "olivier": Main.COUNTING_FLOOR}.get(boss, Main.BOSS_FLOOR)
++	_check(await r._until(func(): return inf.state == "lair" and main._floor_ready and main.floor_index == want_floor and is_instance_valid(inf.lair_boss), 25.0), "both say yes: the host is in %s's lair" % boss)
++	_check(await r._net_until("p_bob", func(rp): return rp.has("inf") and rp.inf.state == "lair" and int(rp.inf.floor_index) == want_floor and rp.get("floor_ready", false), 30.0), "and Bob with him")
++	var b: Enemy = inf.lair_boss
++	if b == null or not is_instance_valid(b):
++		return false
++	_check(await r._net_until("p_bob", func(rp): return not _bobs(rp, b.nid).is_empty(), 20.0), "Bob's %s is the host's (#%d)" % [boss, b.nid])
++	NetProbe.wake_boss(main, b)
++	await _wait(1.0)
++	main.player.stats.hp = main.player.stats.max_hp()
++	r._probe(bob, {"c": "heal"})
++	match boss:
++		"behemoth":
++			var be := b as Behemoth
++			_check(await _bob_sees(b, ["1"], 3.0) >= 0.0, _say(b, "phase 1", 0.0))
++			await NetProbe.boss_phase(main, b, 2)
++			_check(be.phase == 2, "the host's Behemoth is in phase 2")
++			var t: float = await _bob_sees(b, ["2", "lit"])
++			_check(t >= 0.0, _say(b, "phase 2 (THE COOK GROWS HUNGRY, the kitchen ablaze)", t))
++			be.health.hp = be.health.max_hp * 0.3
++			be._phase_up(3)
++			t = await _bob_sees(b, ["3", "berserk", "dropped"])
++			_check(t >= 0.0, _say(b, "phase 3 (berserk: red-hot, the lantern thrown down)", t))
++			await _wait(1.6)
++			be._start_hunt()
++			t = await _bob_sees(b, ["3", "hidden"])
++			_check(t >= 0.0, _say(b, "the dark hunt (gone into the dark)", t))
++			# Words (job 3): the hero's voice as the dark comes, a callout.
++			if Sfx.has_sound("voice_ajvar_dark"):
++				_check(await _bob_heard(b, "v:ajvar_dark"), "the dark hunt's voice line plays on Bob's PC within 1 s (%s)" % str(_bobs(r._net_report("p_bob"), b.nid).get("hd", [])))
++			be._end_hunt()
++			be._wall_stunned(1.0)
++			_check(await _bob_heard(b, "f:PUNISH!"), "his callout (PUNISH!) is on Bob's screen within 1 s (%s)" % str(_bobs(r._net_report("p_bob"), b.nid).get("hd", [])))
++		"verrier":
++			var v := b as Verrier
++			_check(await _bob_sees(b, ["1"], 3.0) >= 0.0, _say(b, "phase 1", 0.0))
++			v.health.hp = v.health.max_hp * 0.6
++			v._phase_up(2)
++			var t: float = await _bob_sees(b, ["2"])
++			_check(t >= 0.0, _say(b, "phase 2 (THE COMMANDMENTS)", t))
++			await _wait(2.2)
++			var said: Array = []
++			v.spoke.connect(func(text: String): said.append(text))
++			v._start_law("edict")
++			var n := v.laws.size()
++			var line := String(said[-1]) if not said.is_empty() else ""
++			_check(line != "" and await _bob_heard(b, "s:" + line), "his Edict's line is on Bob's screen within 1 s (%s; Bob: %s)" % [line, String(r._net_report("p_bob").get("bark", "-"))])
++			t = await _bob_sees(b, ["2", str(n)])
++			_check(n >= 1 and t >= 0.0, _say(b, "an Edict laid down (%d in force)" % n, t))
++			v.health.hp = v.health.max_hp * 0.3
++			v._phase_up(3)
++			t = await _bob_sees(b, ["3", "wings", "cracked"], 1.6)
++			_check(t >= 0.0, _say(b, "phase 3 (NON SERVIAM: the halo cracks, the wings open; the wings' 0.9 s tween)", t))
++			await _wait(2.2)
++			v.state = "chase"
++			v._begin_attack(v._atk.tempest)
++			var up: bool = await r._until(func(): return v._hidden and v._shadow != null and is_instance_valid(v._shadow), 8.0)
++			t = -1.0
++			if up:
++				t = await _bob_sees(b, ["3", "aloft"])
++			_check(up and t >= 0.0, _say(b, "the tempest (in the air, his shadow on the court)", t))
++		"luvart":
++			var l := b as Luvart
++			_check(await _bob_sees(b, ["1", "ghost"], 3.0) >= 0.0, _say(b, "phase 1 (a ghost behind her)", 0.0))
++			var said: Array = []
++			l.spoke.connect(func(text: String): said.append(text))
++			l.open_window(8.0)
++			var t: float = await _bob_sees(b, ["1", "ghost", "3"])
++			_check(t >= 0.0, _say(b, "her shield broken: the threads glow (3 lit)", t))
++			var line := String(said[-1]) if not said.is_empty() else ""
++			_check(line != "" and await _bob_heard(b, "s:" + line), "his line is on Bob's screen within 1 s (%s; Bob: %s)" % [line, String(r._net_report("p_bob").get("bark", "-"))])
++			l.close_window()
++			await _wait(0.6)
++			# Her incense (job 3): a cloud of it on Bob's screen, and gone again.
++			var c := l.add_cloud(l.chapel.quarter_of(main.player.global_position), l.chapel.quarter_radius(), 9.0)
++			_check(c != null and await r._net_until("p_bob", func(rp): return _bob_vis(b, 8) == "1", 1.0), "her incense cloud is on Bob's screen within 1 s (%s)" % _bob_vis(b, 8))
++			l.clear_clouds()
++			_check(await r._net_until("p_bob", func(rp): return _bob_vis(b, 8) == "0", 1.0), "and blown away there too when it goes (%s)" % _bob_vis(b, 8))
++			l.force_phase(2)
++			var stood := l.anchors.filter(func(a): return is_instance_valid(a) and a.standing()).size()
++			t = await _bob_sees(b, ["2", str(stood)], 2.0)
++			_check(stood >= 4 and t >= 0.0, _say(b, "phase 2 (the forced ascension: his %d Anchors down; their spawns too, 2 s)" % stood, t))
++			var e: Dictionary = _bobs(r._net_report("p_bob"), l.anchors[0].nid) if not l.anchors.is_empty() and is_instance_valid(l.anchors[0]) else {}
++			_check(String(e.get("vis", "")) == "s" and String(e.get("id", "")) == "reliquary_anchor", "Bob's Anchors are real ones, standing (%s)" % String(e.get("vis", "-")))
++			# Possession (job 3): Bob's HUD shows HIS meter, not the host's.
++			var rh: RemoteHero = w.heroes.get(bob)
++			var bp: Player = rh.hero if rh else null
++			_check(bp != null, "the host has Bob's hero")
++			if bp:
++				l.possession[main.player.get_instance_id()] = 5.0
++				l.possession[bp.get_instance_id()] = 60.0
++				var shows := func() -> bool:
++					var pos := int(_bob_vis(b, 9).trim_prefix("pos"))
++					return absf(pos - l.possession_of(bp)) <= 6.0 and absf(pos - l.possession_of(main.player)) > 20.0
++				_check(await r._net_until("p_bob", func(rp): return shows.call(), 1.0), "Bob's HUD shows his own Possession within 1 s (Bob %s; host's for Bob %d, the host's own %d)" % [_bob_vis(b, 9), roundi(l.possession_of(bp)), roundi(l.possession_of(main.player))])
++				l.possession[bp.get_instance_id()] = 99.9
++				_check(await r._net_until("p_bob", func(rp): return _bob_vis(b, 10) == "hj", 1.0), "full: Bob is Hijacked on his own PC within 1 s (%s)" % _bob_vis(b, 10))
++				l.possession[main.player.get_instance_id()] = 0.0
++			# The nave (job 3): broken pews and a fallen chandelier on Bob's
++			# screen, and for one coming onto the floor now (a fresh copy).
++			l.chapel.pews[0].smash()
++			l.chapel.pews[2].smash()
++			l.chapel.chandeliers[0].drop()
++			await _wait(0.8)
++			var host_nave := func() -> String:
++				var p := ""
++				var ch := ""
++				for pew in l.chapel.pews:
++					p += str(pew.coop_state())
++				for x in l.chapel.chandeliers:
++					ch += str(x.coop_state())
++				return p + "/" + ch
++			var bob_nave := func() -> String: return _bob_vis(b, 6) + "/" + _bob_vis(b, 7)
++			_check(await r._net_until("p_bob", func(rp): return bob_nave.call() == host_nave.call(), 1.0), "the broken pews and the fallen chandelier are Bob's too within 1 s (host %s, Bob %s)" % [host_nave.call(), bob_nave.call()])
++			r._probe(bob, {"c": "fresh_look", "n": l.nid})
++			await _wait(0.3)
++			_check(await r._net_until("p_bob", func(rp): return bob_nave.call() == host_nave.call(), 1.0) and "0" in host_nave.call(), "one coming onto the floor mid-fight finds the same nave (host %s, Bob %s)" % [host_nave.call(), bob_nave.call()])
++			l.force_phase(3, false)
++			t = await _bob_sees(b, ["3", "falling", "light"])
++			_check(t >= 0.0, _say(b, "phase 3 begins (the Falling Light and its shadows)", t))
++			l._stage_t = 0.0  # (the ten seconds over)
++			await r._until(func(): return l.stage == "", 2.0)
++			t = await _bob_sees(b, ["3", "whole"])
++			_check(t >= 0.0, _say(b, "shedding the vessel (his full shape, the scythes)", t))
++		"olivier":
++			var o := b as Olivier
++			_check(await _bob_sees(b, ["1"], 3.0) >= 0.0, _say(b, "phase 1", 0.0))
++			o._enter_phase(2)
++			var hs := int(o.halo.get_meta("stage", 0)) if o.halo and is_instance_valid(o.halo) else 0
++			var t: float = await _bob_sees(b, ["2", "enraged", str(hs)])
++			_check(t >= 0.0, _say(b, "phase 2 (the Weights: enraged, his halo at stage %d)" % hs, t))
++			await _wait(1.0)
++			o._enter_phase(3)
++			hs = int(o.halo.get_meta("stage", 0)) if o.halo and is_instance_valid(o.halo) else 0
++			t = await _bob_sees(b, ["3", "enraged", str(hs)])
++			_check(t >= 0.0, _say(b, "phase 3 (No Mercy: his halo at stage %d)" % hs, t))
++			o._break_look()
++			_check(await _bob_heard(b, "f:BROKEN!"), "his callout (BROKEN!) is on Bob's screen within 1 s (%s)" % str(_bobs(r._net_report("p_bob"), b.nid).get("hd", [])))
++	# Out together, on into the depths.
++	var seg := inf.run.segment
++	await _wait(1.2)
++	w.inf.ask("on")
++	await _wait(0.5)
++	r._probe(bob, {"c": "inf_vote", "y": true})
++	var out: bool = await r._until(func(): return inf.state == "segment" and main._floor_ready and inf.run.segment == seg + 1, 25.0)
++	_check(out and await r._net_until("p_bob", func(rp): return rp.has("inf") and rp.get("floor_ready", false) and rp.inf.state == "segment", 30.0), "out of %s's lair together" % boss)
++	r._inf_calm(main)
++	return out
+diff --git a/tests/infinite_luvart_tests.gd b/tests/infinite_luvart_tests.gd
+new file mode 100644
+index 00000000..5c901528
+--- /dev/null
++++ b/tests/infinite_luvart_tests.gd
+@@ -0,0 +1,375 @@
++extends RefCounted
++## Luvart's lair in Infinite (inf_luvart 2026-12-23): the Third Circle's boss
++## as one of Infinite's boss lairs, the way Behemoth's and Verrier's are. Run
++## by tests/run_tests.gd: infinite_luvart (solo) and coop_inf_lair (a
++## host and a guest). Loaded by path (no class_name: nothing to import).
++##  - a lair segment whose pool is his ends in his portal; through it, his
++##    flooded chapel with Madeleine, the fight scaled by the Threat (his HP
++##    and damage recorded at Threat 0, 20 and 50);
++##  - all three phases and the chapel's pieces work in the lair;
++##  - beaten: the lair's loot (infinite.json "lair"), the cursed altar, the
++##    way on; nothing of the story's (no key, no journal, no relics, no
++##    THIRD CIRCLE CLEARED, Story untouched); his cursed rematch; back down;
++##  - the dev console's "lair luvart" takes you there.
++
++var r: Node
++
++
++func _check(cond: bool, label: String) -> void:
++	r._check(cond, label)
++
++
++func _tree() -> SceneTree:
++	return r.get_tree()
++
++
++func _wait(t: float) -> void:
++	await _tree().create_timer(t).timeout
++
++
++## Infinite's Threat set to `t` (the dev console's jump).
++func _threat(inf: InfiniteMode, t: int) -> void:
++	inf.jump_threat(t - inf.run.threat())
++
++
++## Story-free numbers: Luvart's HP and damage, and one of his Sisters' HP,
++## as a lair at Threat `t` makes them (spawned beside the arena, then gone).
++func _measure(main: Main, inf: InfiniteMode, t: int) -> Dictionary:
++	_threat(inf, t)
++	var at := Vector3(0, 0, float(main.layout.get("half_z", 24.0)) + 30.0)
++	var l := Enemy.spawn(main.entities, "luvart", at, main.player, main.nav, Main.CHAPEL_FLOOR) as Luvart
++	var s := Enemy.spawn(main.entities, "penitent_sister_summon", at + Vector3(3, 0, 0), main.player, main.nav, Main.CHAPEL_FLOOR)
++	var out := {"t": inf.run.threat(), "hp": l.health.max_hp, "dmg": l._base_damage, "sister_hp": s.health.max_hp, "sister_dmg": s.damage}
++	l.free()
++	s.free()
++	return out
++
++
++## His kill, as the luvart tests do it: phase 3, then one blow through his
++## rules for the last of his HP (each phase's gate and the per-hit cap would
++## otherwise hold a test's blow).
++func _beat(l: Luvart) -> void:
++	if l.phase < 3:
++		l.force_phase(3)
++	for id in l._timers.keys():
++		l._timers[id] = 9999.0
++	l.health.hp = l.health.max_hp * 0.05
++	l._woke = true
++	l._chunking = true
++	l.health.take_hit(l.health.hp + 1.0, false, true)
++	l._chunking = false
++
++
++func _unlock_console() -> void:
++	var real_hash = GameData.build.get("admin_code_sha256", "")
++	GameData.build["admin_code_sha256"] = "test-only-code".sha256_text()
++	DevConsole.try_code("test-only-code")
++	GameData.build["admin_code_sha256"] = real_hash
++
++
++const STORY_ONLY := ["luvarts_tether", "broken_halo", "censer_of_louviers", "madeleines_rosary"]
++
++
++# --- infinite_luvart --------------------------------------------------------------------------
++
++func infinite_luvart() -> void:
++	print("infinite: Luvart's lair")
++	_check(InfiniteMode._boss_name("luvart") == "Luvart" and InfiniteMode.LAIR_COLORS.has("luvart"), "Luvart has a lair's name and portal colours")
++	# A run whose lairs are all his (the pool line in data/infinite.json is
++	# merged by hand): the dungeon's own way in, a portal in the last room.
++	var ev: Dictionary = GameData.infinite.events
++	var pool: Array = (ev.lair_bosses as Array).duplicate()
++	ev["lair_bosses"] = ["luvart"]
++	Chapel.Bell.require_held = false
++	var main: Main = await r._inf_main(31)
++	var inf := main.infinite
++	var p := main.player
++	p.stats.hp = 99999.0
++	r._clear_enemies(main)
++	var ls: SegmentChain.Segment = await r._inf_seek(inf, func(sg): return String(sg.plan.lair) != "", 40)
++	ev["lair_bosses"] = pool
++	_check(ls != null and String(ls.plan.lair) == "luvart" and not ls.has_exit() and is_instance_valid(inf.lair_portal), "his lair's segment ends in a portal, not a way on")
++	if ls == null or not is_instance_valid(inf.lair_portal):
++		Chapel.Bell.require_held = true
++		await r._close(main)
++		return
++	if inf.chain.current != ls:
++		p.global_position = inf.chain.start_spot(ls)
++		inf._check_hero_segment()
++	_check(inf.lair_portal.prompt_text == "Enter Luvart's lair" and ls.layout.cells.has(DungeonGenerator.world_to_cell(inf.lair_portal.global_position)), "in its last room: \"%s\"" % inf.lair_portal.prompt_text)
++	_check(inf.objective().contains("Luvart's lair"), "the objective says whose lair it is (%s)" % inf.objective())
++	r._clear_enemies(main)
++	_threat(inf, 20)
++	inf.lair_portal.interact(p)
++	_check(await r._until(func(): return inf.state == "lair" and main._floor_ready, 10.0), "through it: into the lair")
++	var l: Luvart = inf.lair_boss as Luvart
++	var c: Chapel = main.builder.chapel
++	_check(main.floor_index == Main.CHAPEL_FLOOR and c != null and main.builder.water != null and inf.chain.segments.is_empty(), "his own arena: the flooded Chapel of Louviers, the segments gone")
++	_check(c != null and c.bells.size() == 3 and c.fonts.size() == 2 and c.chandeliers.size() == 3 and c.booths.size() == 4 and c.anchor_spots.size() >= 4, "with its bells, fonts, chandeliers, booths and Anchor spots")
++	_check(l != null and main.luvart == l and l.state == "waiting" and is_instance_valid(l.madeleine) and l.tethers.size() == 3 and l.chapel == c, "Luvart waits behind Sister Madeleine, tied to her by three threads")
++	_check(inf.title() == "Luvart's Lair", "the heading: %s" % inf.title())
++	if l == null:
++		Chapel.Bell.require_held = true
++		await r._close(main)
++		return
++
++	# The Threat: his HP and damage (and his Sisters') grow with it, like the others'.
++	var lair_hp := l.health.max_hp
++	var lair_t := inf.run.threat()
++	var m0 := _measure(main, inf, 0)
++	var m20 := _measure(main, inf, 20)
++	var m50 := _measure(main, inf, 50)
++	_threat(inf, lair_t)
++	var def: Dictionary = GameData.mob("luvart")
++	var base := 0.0
++	for v in def.get("phase_hp", [def.get("hp", 30000)]):
++		base += float(v)
++	var mode := GameState.mode()
++	# At Threat 0 he is his story self (his chapel's floor, this difficulty);
++	# each Threat level on top: x1.05 health, x1.03 damage (infinite.json).
++	var home_hp := base * FloorCurve.boss_mult("hp", "luvart", Main.CHAPEL_FLOOR) * float(mode.get("boss_hp", 1.0))
++	var home_dmg := float(def.get("damage", 60)) * FloorCurve.boss_mult("damage", "luvart", Main.CHAPEL_FLOOR) * float(mode.get("boss_damage", 1.0))
++	var g: Dictionary = GameData.infinite.threat
++	var ghp := float(g.get("boss_hp_growth", 1.05))
++	var gdmg := float(g.get("boss_damage_growth", 1.03))
++	var gmob := float(g.get("enemy_hp_growth", 1.05))
++	var hp_ok := true
++	var dmg_ok := true
++	for m in [m0, m20, m50]:
++		var t := int(m.t)
++		hp_ok = hp_ok and absf(float(m.hp) / (home_hp * pow(ghp, t)) - 1.0) < 0.001
++		dmg_ok = dmg_ok and absf(float(m.dmg) / (home_dmg * pow(gdmg, t)) - 1.0) < 0.001
++	print("  [inf_luvart] %s difficulty, Luvart HP / damage / a Sister's HP: Threat 0: %d / %.1f / %d; Threat 20: %d / %.1f / %d; Threat 50: %d / %.1f / %d" % [GameState.difficulty,
++		m0.hp, m0.dmg, m0.sister_hp, m20.hp, m20.dmg, m20.sister_hp, m50.hp, m50.dmg, m50.sister_hp])
++	_check(int(m0.t) == 0 and int(m20.t) == 20 and int(m50.t) == 50 and hp_ok, "his HP grows %.2fx a Threat level from his story strength (%d, %d, %d at Threat 0, 20, 50)" % [ghp, m0.hp, m20.hp, m50.hp])
++	_check(dmg_ok, "his damage %.2fx a level (%.1f, %.1f, %.1f)" % [gdmg, m0.dmg, m20.dmg, m50.dmg])
++	_check(absf(float(m20.sister_hp) / float(m0.sister_hp) / pow(gmob, 20) - 1.0) < 0.01 and absf(float(m50.sister_hp) / float(m0.sister_hp) / pow(gmob, 50) - 1.0) < 0.01, "his Penitent Sisters grow as mobs do (%d, %d, %d)" % [m0.sister_hp, m20.sister_hp, m50.sister_hp])
++	_check(lair_t == 20 and absf(lair_hp - float(m20.hp)) < 1.0, "the lair's Luvart came in at Threat %d with that health (%d)" % [lair_t, lair_hp])
++	_check(is_equal_approx(l.madeleine.damage, l.damage * float(l.cfg("madeleine", "damage", 0.8))), "Madeleine's blows are sized to his")
++
++	# Walking into the nave starts it: no story conversation, only a bark.
++	var story_before := Story.to_dict()
++	var tally_before := [StoryTally.humanity, StoryTally.blood]
++	var next_before := main.next_floor
++	var talked := [false]
++	p.global_position = Vector3(0, 0, float(main.layout.gate_z) - 5.4)
++	var woke: bool = await r._until(func():
++		talked[0] = talked[0] or main.dialog.is_open()
++		return l.state != "waiting", 8.0)
++	if not woke:
++		main._on_boss_arena_entered()
++		woke = await r._until(func():
++			talked[0] = talked[0] or main.dialog.is_open()
++			return l.state != "waiting", 8.0)
++	_check(woke and main.builder._boss_gate_block != null and not main.builder._boss_gate_block.disabled, "walking into the nave: the gate falls and the fight begins")
++	_check(not talked[0], "no story conversation in a lair (the story's long introduction stays the story's)")
++	_check(main.hud.boss == l and main.hud._luvart_hud != null, "his bar, with his rules under it")
++	DevConsole._god = true
++	p.stats.level = 60
++	p.stats.hp = p.stats.max_hp()
++
++	# Phase 1: her shield, the threads' window, his Sisters.
++	_check(l.phase == 1 and l.shield > 0.0 and not l.tethers.any(func(t): return t.is_targetable()), "phase 1: Madeleine's shield holds, the threads can't be struck")
++	l.open_window(6.0)
++	_check(l.window_open and l.tethers.all(func(t): return t.is_open()), "her shield broken, the threads glow")
++	var share0 := l.health.hp / l.health.max_hp
++	for t in l.tethers:
++		for i in 40:
++			if not t.is_open():
++				break
++			Combat.hit(p, t, 0.0, {"flat": 99999.0, "kind": "light", "knock": 0.0})
++	_check(l.health.hp / l.health.max_hp < share0 - 0.05, "cutting them tears his HP (%.0f%% -> %.0f%%)" % [share0 * 100.0, l.health.hp / l.health.max_hp * 100.0])
++	var sisters := l.summon_sisters()
++	_check(not sisters.is_empty() and sisters.all(func(s): return is_instance_valid(s) and s.summoner == l and absf(s.health.max_hp - float(m20.sister_hp)) < 1.0), "he calls his Penitent Sisters, at the Threat's strength (%d)" % sisters.size())
++	for s in sisters:
++		if is_instance_valid(s) and not s.health.dead:
++			s.health.take_hit(s.health.hp + 1.0, false, true)
++
++	# Phase 2: Forced Ascension, the Anchors, a bell throws him out.
++	l.force_phase(2, false)
++	_check(l.stage == "ascend" and l.invulnerable(), "phase 2: he rips her into the air")
++	_check(await r._until(func(): return l.stage == "" and l.anchors.size() == l.anchor_count(), 9.0), "and slams his Reliquary Anchors down at the chapel's edges (%d)" % l.anchors.size())
++	_check(l.madeleine.mode == "lifted", "Madeleine hangs over the nave")
++	l.hide_in_anchor()
++	var home: Node = l.hidden_in
++	_check(home != null and not l.is_targetable(), "he hides in an Anchor")
++	var bell: Chapel.Bell = c.bells[0]
++	p.global_position = bell.global_position + Vector3(0, 0, 0.5)
++	bell.rest = 0.0
++	bell.toll()
++	_check(l.hidden_in == null, "a bell's toll throws him out")
++	l.possession[p.get_instance_id()] = 0.0
++	for off in [Vector3(0, 0, 8.0), Vector3(5.0, 0, 4.0), Vector3(-5.0, 0, 4.0), Vector3(0, 0, -4.0)]:
++		p.global_position = c.center + off
++		if c.booth_at(p.global_position) == null and c.font_at(p.global_position) == null:
++			break
++	l._update_possession(1.0)
++	_check(l.possession_of(p) > 0.0, "her aura fills the hero's Possession meter (%.1f)" % l.possession_of(p))
++	l.possession[p.get_instance_id()] = 0.0
++
++	# The Falling Light, then phase 3: Shedding the Vessel.
++	l.force_phase(3, false)
++	_check(l.stage == "falling" and l.madeleine.mode == "unconscious", "at 20%: the Falling Light, Madeleine down in the middle")
++	_check(not c.shadow_spots().is_empty(), "the chapel's pillars throw shadows to hide in")
++	_check(await r._until(func(): return l.stage == "", 13.0), "after it, his full shape (phase 3)")
++	_check(l.phase == 3 and l.is_targetable() and l.parts.scythes.all(func(s): return s.visible), "twin halo scythes, and he can be struck")
++
++	# He falls: the lair's loot, the altar, the way on; nothing of the story's.
++	var had := {}
++	for n in main.entities.get_children():
++		had[n] = true
++	# (the hero stands off, so nothing he drops drifts into the bag before it's counted)
++	p.input_enabled = false
++	p.global_position = main.nav.nearest_walkable(l.global_position + Vector3(0, 0, 14.0))
++	_beat(l)
++	_check(l.health.dead and l.fate in ["lived", "died"], "he falls (Madeleine %s)" % l.fate)
++	_check(await r._until(func(): return is_instance_valid(main._altar) and main.builder._portal_open, 12.0), "beaten: his cursed altar rises and a way on opens")
++	var drops := main.entities.get_children().filter(func(n): return n is Pickup and not had.has(n))
++	var items := drops.filter(func(n): return n.type == Pickup.Type.ITEM and n.item != null)
++	var crystals := drops.filter(func(n): return n.type == Pickup.Type.CRYSTALS)
++	var ids: Array = items.map(func(n): return n.item.id)
++	var cfg: Dictionary = InfiniteRun.config("lair")
++	_check(inf.run.bosses.has("luvart") and items.size() >= int(cfg.loot) - 1 and crystals.size() >= int(cfg.crystals), "the lair's loot: %d items, %d crystal piles (infinite.json lair: %d / %d)" % [items.size(), crystals.size(), int(cfg.loot), int(cfg.crystals)])
++	_check(not drops.any(func(n): return n.type in [Pickup.Type.KEY, Pickup.Type.JOURNAL]), "no Fourth Circle Key and no journal (the story's)")
++	_check(not ids.any(func(i): return i in STORY_ONLY), "none of the chapel's own relics (Tether, Halo, Censer, Rosary): %s" % ", ".join(PackedStringArray(ids)))
++	_check(main._altar.guardian_id == "luvart" and main._altar.boss, "the altar is his (a cursed rematch)")
++	_check(not main.screens._banner_title.text.contains("CIRCLE") and main.screens._banner_title.text.contains("LUVART FALLS"), "the banner: %s" % main.screens._banner_title.text)
++	_check(Story.to_dict() == story_before and [StoryTally.humanity, StoryTally.blood] == tally_before and main.next_floor == next_before, "the story is untouched: no resident, no prince's card, no tally, no circle cleared")
++	_check(inf.objective() == "The way on has opened. Step into the portal." and not main.hud._objective.text.contains("Fourth"), "the objective is the lair's: %s" % main.hud._objective.text)
++
++	# His cursed rematch, in the lair too.
++	var altar: CursedAltar = main._altar
++	p.input_enabled = true
++	main._on_altar_touched(altar)
++	main._on_altar_choice(ChoiceBox.FIGHT, altar)
++	var cl: Luvart = main._cursed_boss as Luvart
++	_check(cl != null and cl.cursed and is_instance_valid(cl.madeleine) and main.luvart == cl, "the cursed altar raises a cursed Luvart with his vessel")
++	if cl:
++		var want := lair_hp * float(GameData.mobs.cursed_altar.cursed_boss.get("hp", 1.8))
++		_check(absf(cl.health.max_hp / want - 1.0) < 0.001, "cursed and at the Threat's strength (%d)" % cl.health.max_hp)
++		_check(await r._until(func(): return cl.state != "waiting", 5.0) and main.builder.exit_locked, "the fight starts at once, the way on shut again")
++		_beat(cl)
++		_check(await r._until(func(): return main._cursed_boss == null and not main.builder.exit_locked, 8.0), "beaten: the curse breaks, the way on opens again")
++		_check(main.hud._objective.text == inf.objective() and not main.hud._objective.text.contains("Fourth"), "the objective stays the lair's (%s)" % main.hud._objective.text)
++	_check(Story.to_dict().get("residents", {}) == story_before.get("residents", {}) and Story.to_dict().get("princes", {}) == story_before.get("princes", {}), "still no resident and no prince's card")
++
++	# On: back into the depths, nothing of his left behind.
++	var seg_before := inf.run.segment
++	main._on_exit_reached(0)
++	_check(await r._until(func(): return inf.state == "segment" and main._floor_ready, 10.0), "through the way on")
++	await r._frames(3)
++	var left := _tree().get_nodes_in_group("enemies").filter(func(e): return is_instance_valid(e) and not e.is_queued_for_deletion() and (e is Luvart or e is Madeleine or e is ReliquaryAnchor))
++	_check(inf.run.segment == seg_before + 1 and main.floor_index == 0 and main.luvart == null and left.is_empty(), "a fresh segment (depth %d), no Luvart, Madeleine or Anchor left" % (inf.run.segment + 1))
++	_check(main.hud.boss == null or not is_instance_valid(main.hud.boss) or not main.hud._boss_box.visible, "his bar is gone")
++	_check(main.hud._luvart_hud == null, "and his rules' lines")
++	_check(GameState.infinite and not GameState.threat_scaling.is_empty(), "still the Infinite run, its Threat on")
++
++	# The dev console: lair luvart.
++	_unlock_console()
++	r._clear_enemies(main)
++	_check(DevConsole.run(main, "lair luvart") == "Into Luvart's lair.", "the console's lair luvart")
++	_check(await r._until(func(): return inf.state == "lair" and main._floor_ready and main.floor_index == Main.CHAPEL_FLOOR, 10.0) and inf.lair_boss is Luvart, "takes you into his lair")
++	_check(DevConsole.run(main, "luvart window") == "The threads are open.", "and his own console commands work there")
++	DevConsole.lock()
++	DevConsole._god = false
++	Chapel.Bell.require_held = true
++	await r._close(main)
++	_check(not GameState.infinite and GameState.threat_scaling.is_empty(), "leaving the run clears Infinite's state")
++
++
++# --- coop_inf_lair: a host and a guest in his lair ----------------------------------------------
++
++## The host here and one copy (Bob, with an Infinite character of his own):
++## the lair's pop-up, both of them in his chapel, the guest's Luvart and
++## Madeleine the host's, the fight started by the guest's walk in, the kill
++## on the host, his loot voted on and shared, the way on and out together.
++func coop_inf_lair() -> void:
++	print("coop_inf_lair")
++	InfiniteProfile.path = "user://test_coop_inf_lair.json"
++	InfiniteProfile.reset()
++	InfiniteStart.set_record(0)
++	var hm: Array = await r._net_host()
++	var main: Main = hm[0]
++	var lobby: CoopLobby = hm[1]
++	Net.my_character = InfiniteProfile.add_character("Hostia", "easy").duplicate()
++	lobby.set_mode("infinite")
++	var addr := "--net-addr=127.0.0.1:%d" % Net.host_port()
++	r._net_spawn("l_bob", ["--net-probe=join", addr, "--net-name=Bob", "--net-inf", "--net-walk=0", "--net-quit-after=600"])
++	_check(await r._until(func(): return Net.players() == 2 and Net.can_start(), 60.0), "Bob joins with an Infinite character of his own")
++	lobby._host_start()
++	_check(await r._until(func(): return main.infinite != null and main._floor_ready and main.has_node("CoopWorld") and not _tree().paused, 30.0), "the host starts the party's run")
++	var w: CoopWorld = main.get_node_or_null("CoopWorld")
++	var inf := main.infinite
++	var bob: int = r._coop_peer("Bob")
++	_check(w != null and inf != null and await r._net_until("l_bob", func(rp): return rp.has("inf") and rp.inf.state == "segment", 60.0), "Bob's run starts")
++	if w == null or inf == null:
++		Net.leave()
++		await r._close(main)
++		r._net_cleanup()
++		return
++	r._inf_calm(main)
++	_probe_heal(bob)
++	# The lair's pop-up: both say yes.
++	w.inf.ask("lair", "luvart")
++	_check(await r._net_until("l_bob", func(rp): return rp.has("inf") and rp.inf.vote_box and String(rp.inf.vote.get("dest", "")) == "lair"), "Luvart's lair portal: Bob gets the pop-up")
++	r._probe(bob, {"c": "inf_vote", "y": true})
++	_check(await r._until(func(): return inf.state == "lair" and main._floor_ready and main.floor_index == Main.CHAPEL_FLOOR, 25.0), "both say yes: the host is in Luvart's chapel")
++	_check(await r._net_until("l_bob", func(rp): return rp.has("inf") and rp.inf.state == "lair" and int(rp.inf.floor_index) == Main.CHAPEL_FLOOR and rp.get("floor_ready", false), 30.0), "and Bob with him")
++	var l: Luvart = inf.lair_boss as Luvart
++	_check(l != null and is_equal_approx(main.builder.arena_scale, DungeonGenerator.arena_scale(2)), "a two-player chapel (x%.1f)" % main.builder.arena_scale)
++	if l == null:
++		Net.leave()
++		await r._close(main)
++		r._net_cleanup()
++		return
++	var her := l.madeleine
++	_check(await r._net_until("l_bob", func(rp): return rp.get("remote", []).any(func(e): return e.id == "luvart" and int(e.n) == l.nid) and rp.get("remote", []).any(func(e): return e.id == "madeleine" and int(e.n) == her.nid)), "Bob's Luvart and Madeleine are the host's (#%d, #%d)" % [l.nid, her.nid])
++	_check(int(r._net_report("l_bob").get("enemies", -1)) == 0, "Bob's PC runs none of its own")
++	var bob_hp_lair := 0.0
++	for e in r._net_report("l_bob").get("remote", []):
++		if e.id == "luvart":
++			bob_hp_lair = float(e.mhp)
++	_check(absf(bob_hp_lair - l.health.max_hp) < 1.0, "his health on Bob's screen is the host's, scaled for two (%d)" % l.health.max_hp)
++	# Bob walks into the nave: the fight starts for both.
++	r._probe(bob, {"c": "arena_walk"})
++	_check(await r._until(func(): return l.state != "waiting", 15.0), "Bob walks into the nave: Luvart wakes on the host")
++	_check(await r._net_until("l_bob", func(rp): return rp.boss_bar and rp.boss_bar_id == "luvart" and rp.gate_closed, 20.0), "Bob sees his bar, the gate shut behind him")
++	_check(main.player.global_position.z < float(main.layout.get("gate_z", 22.4)) - 6.0, "the host is pulled in behind the gate")
++	# Beaten on the host (his rules hold a test's blows: see _beat).
++	DevConsole._god = true
++	var xp0 := float(r._net_report("l_bob").get("xp", 0.0))
++	var lvl0 := int(r._net_report("l_bob").get("level", 0))
++	var won0 := int(r._net_report("l_bob").get("items_won", 0))
++	var cry0 := int(r._net_report("l_bob").get("crystals_won", 0))
++	_probe_heal(bob)
++	_beat(l)
++	_check(l.health.dead, "Luvart falls on the host")
++	_check(await r._net_until("l_bob", func(rp): return not rp.get("remote", []).any(func(e): return e.id == "luvart")), "and on Bob's screen")
++	_check(await r._net_until("l_bob", func(rp): return float(rp.get("xp", 0.0)) > xp0 or int(rp.get("level", 0)) > lvl0), "Bob gets his XP too")
++	_check(await r._until(func(): return w.loot.vote_box != null and is_instance_valid(w.loot.vote_box), 15.0), "his loot comes up for the party's Want / Pass vote")
++	_check(await r._net_until("l_bob", func(rp): return rp.vote), "on Bob's screen too")
++	if w.loot.vote_box and is_instance_valid(w.loot.vote_box):
++		for n in w.loot.vote_box._rows.keys():
++			w.loot.vote_box._pick(n, false)
++			r._probe(bob, {"c": "want", "n": n, "w": true})
++	_check(await r._until(func(): return w.loot.vote.is_empty(), 15.0), "settled")
++	_check(await r._net_until("l_bob", func(rp): return int(rp.get("items_won", 0)) > won0, 20.0), "Bob takes the items he wanted (%d)" % (int(r._net_report("l_bob").get("items_won", 0)) - won0))
++	_check(await r._net_until("l_bob", func(rp): return int(rp.get("crystals_won", 0)) > cry0, 20.0), "and his share of the crystals")
++	_check(await r._until(func(): return is_instance_valid(main._altar) and main._altar.guardian_id == "luvart", 10.0), "his cursed altar rises (the host's)")
++	_check(await r._until(func(): return main.builder._portal_open, 15.0) and await r._net_until("l_bob", func(rp): return rp.portal_open), "the way on opens on both screens")
++	_check(inf.run.bosses.has("luvart"), "the party's run counts him")
++	# Out together.
++	var seg_before := inf.run.segment
++	w.inf.ask("on")
++	r._probe(bob, {"c": "inf_vote", "y": true})
++	_check(await r._until(func(): return inf.state == "segment" and main._floor_ready and inf.run.segment == seg_before + 1, 25.0), "both say yes: out of the lair, on into the depths")
++	_check(await r._net_until("l_bob", func(rp): return rp.has("inf") and rp.get("floor_ready", false) and rp.inf.state == "segment" and int(rp.inf.cur) == inf.run.segment and not rp.get("remote", []).any(func(e): return e.id in ["luvart", "madeleine"]), 30.0), "Bob too, nothing of the chapel's left on his screen")
++	DevConsole._god = false
++	Net.leave()
++	await _wait(2.0)
++	await r._close(main)
++	r._net_cleanup()
++
++
++func _probe_heal(peer: int) -> void:
++	r._probe(peer, {"c": "heal"})
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 40af7448..9a659aa8 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -63,11 +63,11 @@ func _run() -> void:
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+ 			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "warmup_casts", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+-			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_olivier", "infinite_rematches", "infinite_bodies", "ossuary_bodies",
++			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_luvart", "infinite_olivier", "infinite_rematches", "infinite_bodies", "ossuary_bodies",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "combat_fairness", "circle1_feedback", "stamina_casting", "sprint", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_infinite_counting", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
++			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_inf_lair", "coop_boss_phases", "coop_infinite_counting", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_portal", "fourth_circle_labels", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+@@ -77,6 +77,16 @@ func _run() -> void:
+ 			await _fresh_state()
+ 			if has_method("_test_" + t):
+ 				await call("_test_" + t)
++			elif t in ["infinite_luvart", "coop_inf_lair"]:
++				# Luvart's Infinite lair (tests/infinite_luvart_tests.gd, loaded by path)
++				var lt: RefCounted = load("res://tests/infinite_luvart_tests.gd").new()
++				lt.set("r", self)
++				await lt.call(t)
++			elif t == "coop_boss_phases":
++				# The bosses' phases on a guest's screen (tests/coop_boss_phases_tests.gd, loaded by path)
++				var bt: RefCounted = load("res://tests/coop_boss_phases_tests.gd").new()
++				bt.set("r", self)
++				await bt.call(t)
+ 			elif t == "boss_gems":
+ 				await BossGemsTests.run(self, t)
+ 			elif t.begins_with("fourth_circle") or t == "olivier_floor":

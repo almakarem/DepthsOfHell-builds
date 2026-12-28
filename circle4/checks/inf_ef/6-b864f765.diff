@@ -1,0 +1,144 @@
+diff --git a/scripts/autoload/game_data.gd b/scripts/autoload/game_data.gd
+index 6681828d..6c9be682 100644
+--- a/scripts/autoload/game_data.gd
++++ b/scripts/autoload/game_data.gd
+@@ -156,9 +156,18 @@ func load_test_mob(id: String) -> bool:
+ 		for k in d.get(group, {}):
+ 			if not mobs[group].has(k):
+ 				mobs[group][k] = d[group][k]
++				if group != "abilities":
++					test_mob_ids[k] = true
+ 	return not mob(id).is_empty()
+ 
+ 
++## The mobs and Guardians load_test_mob added this session (a story fight's,
++## a take's: the Whole Knight and his Warden half, Gideon...): story-only
++## bodies with no mobs.json def, so nothing rolls them by chance
++## (InfiniteRun.guardian_pool).
++var test_mob_ids := {}
++
++
+ ## A miniboss/boss ability from data/mobs.json, with its id filled in.
+ func ability(id: String) -> Dictionary:
+ 	var a: Dictionary = mobs.get("abilities", {}).get(id, {}).duplicate()
+diff --git a/scripts/infinite/infinite_mode.gd b/scripts/infinite/infinite_mode.gd
+index d1fb2200..b23efb26 100644
+--- a/scripts/infinite/infinite_mode.gd
++++ b/scripts/infinite/infinite_mode.gd
+@@ -1418,8 +1418,7 @@ func force_event(kind: String, arg := "") -> String:
+ 			_spawn_merchant(at, -PI / 4.0, chain.current)
+ 			return "The Lost Merchant is here."
+ 		"guardian":
+-			var ids: Array = GameData.mobs.get("minibosses", {}).keys().filter(func(i): return not String(i).begins_with("_") and not GameData.mob(i).get("circle_boss", false) and not GameData.mob(i).has("partner_of"))
+-			var id := arg if ids.has(arg) else String(ids[_rng.randi_range(0, ids.size() - 1)])
++			var id := InfiniteRun.console_guardian(arg, _rng)
+ 			var at := chain.nav.nearest_walkable(p.global_position + Vector3(0, 0, -6))
+ 			var g := _spawn(id, at, chain.current)
+ 			g.engaged.connect(main._on_guardian_engaged)
+diff --git a/scripts/infinite/infinite_run.gd b/scripts/infinite/infinite_run.gd
+index 1b5efaa6..1e8354f6 100644
+--- a/scripts/infinite/infinite_run.gd
++++ b/scripts/infinite/infinite_run.gd
+@@ -204,13 +204,32 @@ func _plan_next(k: int) -> Dictionary:
+ 	p["vault"] = p.lair == "" and bool(seg_cfg.get("vaults", true)) and rng.randf() < float(seg_cfg.get("vault_chance", 0.3))
+ 	if p.lair == "" and k >= int(ev.get("guardian_from", 1)) and k - _last_guardian > int(ev.get("guardian_gap", 1)) \
+ 			and rng.randf() < float(ev.get("guardian_chance", 0.4)):
+-		var ids: Array = GameData.mobs.get("minibosses", {}).keys().filter(func(i): return not String(i).begins_with("_") and not GameData.mob(i).get("circle_boss", false) and not GameData.mob(i).has("partner_of"))
++		var ids := guardian_pool()
+ 		if not ids.is_empty():
+ 			p.guardian = String(ids[rng.randi_range(0, ids.size() - 1)])
+ 			_last_guardian = k
+ 	return p
+ 
+ 
++## The Guardians a segment can roll: data/mobs.json's minibosses, less the
++## circles' bosses, a pair's second half and the story-only ones a story event
++## or a take loaded this session (GameData.test_mob_ids: the Whole Knight,
++## his Warden half, Gideon, Gideon of the HoH...), which have no Infinite
++## fight of their own.
++static func guardian_pool() -> Array:
++	return GameData.mobs.get("minibosses", {}).keys().filter(func(i): return not String(i).begins_with("_") and not GameData.mob(i).get("circle_boss", false) \
++			and not GameData.mob(i).has("partner_of") and not GameData.test_mob_ids.has(i))
++
++
++## The dev console's `guardian [id]`: `arg` if it is any Guardian (a
++## story-only one too, asked for by name), else one from guardian_pool().
++static func console_guardian(arg: String, rng: RandomNumberGenerator) -> String:
++	if arg != "" and GameData.mobs.get("minibosses", {}).has(arg) and not arg.begins_with("_"):
++		return arg
++	var ids := guardian_pool()
++	return String(ids[rng.randi_range(0, ids.size() - 1)]) if not ids.is_empty() else ""
++
++
+ ## The story floor whose look and mob mix segment `k` uses: every
+ ## theme_every segments (a seeded 3 or 4) the next of
+ ## DungeonGenerator.generated_floors() (1-1..1-5, then the Second Circle's
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 9a659aa8..aba9e7ec 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -63,7 +63,7 @@ func _run() -> void:
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+ 			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "warmup_casts", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+-			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_luvart", "infinite_olivier", "infinite_rematches", "infinite_bodies", "ossuary_bodies",
++			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_luvart", "infinite_olivier", "infinite_rematches", "infinite_bodies", "infinite_guardpick", "ossuary_bodies",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "combat_fairness", "circle1_feedback", "stamina_casting", "sprint", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+@@ -16042,6 +16042,55 @@ func _test_ossuary_bodies() -> void:
+ 	_check(bad.is_empty(), "the Risen Ossuary in each circle: its seven dead wear that circle's Tripo skeleton, lying in their own death clip, and what gets up climbs out of the floor in a Tripo body; no KayKit body in it (%s) %s" % [", ".join(PackedStringArray(seen)), ", ".join(PackedStringArray(bad))])
+ 
+ 
++## (inf-guardpick, 12-28) Story-only Guardians (the ones load_test_mob adds:
++## the Whole Knight and his Warden half after his fight, Gideon after his door,
++## Gideon of the HoH) never come up as an Infinite segment's Guardian, however
++## many segments; the mobs.json Guardians still do. The dev console's
++## `guardian <id>` still takes one by name.
++func _test_infinite_guardpick() -> void:
++	print("infinite: guardian pick")
++	var story_only := []
++	for f in ["whole_knight", "gideon", "gideon_hoh"]:
++		GameData.load_test_mob(f)
++	for id in GameData.test_mob_ids:
++		if GameData.mobs.get("minibosses", {}).has(id):
++			story_only.append(String(id))
++	_check(story_only.has("whole_knight") and story_only.has("wk_warden") and story_only.has("gideon") and story_only.has("gideon_hoh"),
++		"(setup) the story's fights loaded their Guardians as a story run would: %s" % str(story_only))
++	var want: Array = GameData.mobs.get("minibosses", {}).keys().filter(func(i): return not String(i).begins_with("_") and not GameData.mob(i).get("circle_boss", false) \
++			and not GameData.mob(i).has("partner_of") and not story_only.has(String(i)))
++	var pool := InfiniteRun.guardian_pool()
++	_check(pool == want and not pool.is_empty() and not pool.any(func(i): return story_only.has(String(i))),
++		"the pick's pool is mobs.json's %d Guardians, none of the story-only ones" % pool.size())
++	var seen := {}
++	var picks := 0
++	var bad := []
++	for sd in [11, 222, 3333]:
++		var r := InfiniteRun.create({"id": "g", "name": "G", "difficulty": "easy"}, sd)
++		var k := 1
++		var mine := 0
++		while mine < 170 and k < 20000:
++			var g := String(r.plan(k).guardian)
++			if g != "":
++				mine += 1
++				picks += 1
++				seen[g] = true
++				if story_only.has(g) or not pool.has(g):
++					bad.append(g)
++			k += 1
++	_check(picks >= 500 and bad.is_empty(), "%d Guardian picks over 3 runs: none story-only or off the pool %s" % [picks, str(bad)])
++	_check(seen.size() >= maxi(1, int(pool.size() * 0.75)), "and the pool still comes up: %d of its %d Guardians seen" % [seen.size(), pool.size()])
++	var rng := RandomNumberGenerator.new()
++	rng.seed = 5
++	var con_bad := []
++	for i in 300:
++		var c := InfiniteRun.console_guardian("", rng)
++		if story_only.has(c) or not pool.has(c):
++			con_bad.append(c)
++	_check(con_bad.is_empty() and InfiniteRun.console_guardian("whole_knight", rng) == "whole_knight" and InfiniteRun.console_guardian("nobody", rng) in pool,
++		"the dev console's guardian: a random one never story-only %s, one asked for by name comes" % str(con_bad))
++
++
+ func _test_infinite_threat() -> void:
+ 	print("infinite: threat")
+ 	var r := InfiniteRun.create({"id": "x", "name": "T", "difficulty": "easy"}, 5)

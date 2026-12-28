@@ -1,0 +1,1615 @@
+diff --git a/data/infinite.json b/data/infinite.json
+index dc51f817..787901ee 100644
+--- a/data/infinite.json
++++ b/data/infinite.json
+@@ -50,7 +50,7 @@
+     "alive_cap": 26
+   },
+ 
+-  "_segments": "The dungeon is built in seeded segments of `rooms` rooms (min, max) inside a square of box x box cells (a cell is 4 m). Only three exist at once: the one crumbling behind, the one you're in and the one ahead. Every theme_every segments (min, max) the look and the mob mix change to the next floor theme the generator knows (DungeonGenerator.THEME_WEIGHTS / MOB_TABLES), in order, wrapping round. vaults: whether segments get the story's timed vaults (only themes whose floor has a clock in vaults.json), and vault_chance the share of segments (never a lair's) that get one.",
++  "_segments": "The dungeon is built in seeded segments of `rooms` rooms (min, max) inside a square of box x box cells (a cell is 4 m). Only three exist at once: the one crumbling behind, the one you're in and the one ahead. Every theme_every segments (min, max) the look and the mob mix change to the next floor theme the generator knows (DungeonGenerator.THEME_WEIGHTS / MOB_TABLES), in order, wrapping round: 1-1..1-5, 2-1..2-5, 3-1..3-5 and 4-1..4-5, twenty looks (about 70 segments a lap). A run from a Third or Fourth Circle save (matched to it, or the story hero's) starts at its circle's first look, 3-1 or 4-1, and goes on from there in the same order (InfiniteRun.first_look). A segment borrows its floor's rooms, dressing and hazards, its circle's corridor paint and room light, and its mobs wear that floor's looks, but keeps Infinite's numbers: its mobs and the Fourth Circle's rolling weights and burning stalls hit as 1-1 times the Threat, and the Third Circle's chilling rain stays a story rule (it falls, it chills nobody). vaults: whether segments get the story's timed vaults (only themes whose floor has a clock in vaults.json), and vault_chance the share of segments (never a lair's) that get one.",
+   "segments": {
+     "box": 22,
+     "rooms": [4, 6],
+diff --git a/scripts/bonus/bonus_stage.gd b/scripts/bonus/bonus_stage.gd
+index da88b396..5be9b668 100644
+--- a/scripts/bonus/bonus_stage.gd
++++ b/scripts/bonus/bonus_stage.gd
+@@ -50,6 +50,9 @@ static var _saw_meshes := {}
+ 
+ var player: Player
+ var floor_i := 0
++## The floor whose look its mobs wear (MobModels.skeleton_for): -1, floor_i's.
++## In Infinite, the floor the rift's segment borrows its look from.
++var look_floor := -1
+ var rift_id := "dev"
+ ## The tier picked at the portal ("easy", "normal", "hard", "pain").
+ var tier_id := "easy"
+@@ -469,7 +472,9 @@ func _make_mob(h: Dictionary) -> PlatformMob:
+ 	var m: PlatformMob
+ 	match String(h.kind):
+ 		"skeleton":
+-			m = PlatformMob.skeleton(self, float(h.from), float(h.to), float(h.y), 0.0)
++			m = PlatformMob.skeleton(self, float(h.from), float(h.to), float(h.y), 0.0, look_floor if look_floor >= 0 else floor_i)
++			# (Its walk paced to the course's: none when it stands on a spot.)
++			m.walk_at(float(h.get("v", 2.0)) * course.speed if float(h.to) - float(h.from) > 0.01 else 0.0)
+ 		"wisp":
+ 			m = PlatformMob.wisp(self, Vector3((h.c as Vector2).x, (h.c as Vector2).y, 0), float(h.amp), course.cycle(h), 0.0)
+ 		_:
+diff --git a/scripts/bonus/platform_mob.gd b/scripts/bonus/platform_mob.gd
+index 113b2ec9..e5c58884 100644
+--- a/scripts/bonus/platform_mob.gd
++++ b/scripts/bonus/platform_mob.gd
+@@ -10,6 +10,11 @@ enum Kind { SKELETON, WISP, FIRE }
+ 
+ ## How long the fire is out of the lava on each leap.
+ const LEAP := 1.15
++## (inf_themes round 3, AMSA 2026-12-23: no old looks anywhere) The
++## skeleton wears its circle's skeleton (MobModels.wear_skeleton: the Damned
++## Minion, the Skeleton Warrior, the Ossuary Swarm at a skeleton's size, the
++## Gilded Skeleton), playing that body's own clips. The KayKit skeleton is
++## only a fallback for a build without them.
+ 
+ var kind := Kind.SKELETON
+ var dead := false
+@@ -21,6 +26,8 @@ var dir := 1.0
+ var period := 2.4
+ var amp := 1.5
+ var model: CharacterModel
++## Its body's entry (MobModels.wear_skeleton; {} on the KayKit fallback).
++var look := {}
+ var _t := 0.0
+ ## Posed from outside (pose()) instead of moving by itself.
+ var driven := false
+@@ -32,7 +39,8 @@ var _nudge := 0.0
+ 
+ ## A skeleton walking back and forth between `from_x` and `to_x` on a
+ ## platform whose top is at `y`. `start` (0-1) is where it begins.
+-static func skeleton(parent: Node, from_x: float, to_x: float, y: float, start: float) -> PlatformMob:
++## `floor_index`: whose circle's skeleton it is (MobModels.skeleton_for).
++static func skeleton(parent: Node, from_x: float, to_x: float, y: float, start: float, floor_index := -1) -> PlatformMob:
+ 	var m := PlatformMob.new()
+ 	m.kind = Kind.SKELETON
+ 	m.x0 = from_x
+@@ -43,15 +51,34 @@ static func skeleton(parent: Node, from_x: float, to_x: float, y: float, start:
+ 	m.position = m.base
+ 	m.model = CharacterModel.new()
+ 	m.add_child(m.model)
+-	# The skeleton mobs' own body and blade (MobModels "skel_minion"), not
+-	# the old KayKit one; at its pace it trots, its run slowed to keep its
+-	# feet on the platform.
+-	var look := MobModels.wear(m.model, "skel_minion", true)
+-	m.model.loop("Running_A", GraveAlly.run_rate(look, m.model, m.speed))
++	# The skeleton mobs' own body and blade, not the old KayKit one; at its
++	# pace it trots, its run slowed to keep its feet on the platform
++	# (walk_at). (inf_themes) In a later circle its circle's skeleton, in the
++	# floor's variant (MobModels.wear_skeleton).
++	m.look = MobModels.wear_skeleton(m.model, floor_index)
++	if m.look.is_empty():
++		m.model.setup("res://assets/kaykit/characters/Skeleton_Minion.glb")
++		m.model.attach("handslot.r", CharacterModel.weapon_scene("Skeleton_Blade"))
++	m.walk_at(m.speed)
+ 	m.model.rotation.y = atan2(m.dir, 0.35)
+ 	return m
+ 
+ 
++## Its pace for `ground_speed` metres a second (0: it stands): on its Tripo
++## body it trots, its own run slowed to that speed (GraveAlly.run_rate: no
++## faster than x1.5, no slower than x0.6).
++func walk_at(ground_speed: float) -> void:
++	if model == null:
++		return
++	if look.is_empty():
++		model.loop("Walking_D_Skeletons", 1.25)
++		return
++	if ground_speed <= 0.05:
++		model.loop("Idle")
++		return
++	model.loop("Running_A", GraveAlly.run_rate(look, model, ground_speed))
++
++
+ ## A wisp bobbing up and down `amplitude` around `center`, once per `cycle`
+ ## seconds, starting `phase` (0-1) of the way through.
+ static func wisp(parent: Node, center: Vector3, amplitude: float, cycle: float, phase: float) -> PlatformMob:
+diff --git a/scripts/combat/grave_ally.gd b/scripts/combat/grave_ally.gd
+index bf3137cf..d6c3dc15 100644
+--- a/scripts/combat/grave_ally.gd
++++ b/scripts/combat/grave_ally.gd
+@@ -5,11 +5,19 @@ extends CharacterBody3D
+ ## out, then falls back to dust. Its blows are the hero's (Combat.hit), so
+ ## kills, XP and gem XP count as usual. Enemies don't aim at it and nothing
+ ## bumps into it.
++##
++## (inf_themes round 3, AMSA 2026-12-23) In the variant of the floor it
++## rises on if its body has one (MobModels.wear_floor, look_floor: in
++## Infinite the look of the segment it stands in), and its slash lands where
++## a mob's does (Enemy.HIT_FRAC). The KayKit skeleton (MODEL) is only for the
++## --kaykit before stills (MobModels.kaykit_only) or a build without the body.
+ 
+ ## Its body: the skeleton mobs' own (MobModels "skel_minion": the Tripo
+ ## skeleton with its rusted blade), not the old KayKit one (AMSA: only the
+ ## new models anywhere in the game).
+ const BODY := "skel_minion"
++const MODEL := "res://assets/kaykit/characters/Skeleton_Minion.glb"
++const SLASH := "1H_Melee_Attack_Slice_Diagonal"
+ const SPEED := 6.0
+ const REACH := 2.0
+ const SEEK := 12.0
+@@ -29,8 +37,9 @@ var _swing_t := 0.0
+ var _hit_at := -1.0
+ var _age := 0.0
+ var _gone := false
+-## Its body's MobModels entry (its clips' ground speeds).
+-var _look: Dictionary = {}
++## Its body's MobModels entry (its clips' ground speeds; {} on the KayKit
++## fallback).
++var look := {}
+ 
+ 
+ static func raise(p: Player, pos: Vector3, damage_mult: float, seconds: float) -> GraveAlly:
+@@ -57,19 +66,37 @@ static func raise(p: Player, pos: Vector3, damage_mult: float, seconds: float) -
+ 	a.global_position = Vector3(at.x, 0.0, at.z)
+ 	a.model = CharacterModel.new()
+ 	a.add_child(a.model)
+-	a._look = MobModels.wear(a.model, BODY, true)
++	a.look = {} if MobModels.kaykit_only else MobModels.wear_floor(a.model, BODY, look_floor(main as Main, a.global_position), true)
++	if a.look.is_empty():
++		a.model.setup(MODEL)
++		a.model.attach("handslot.r", CharacterModel.weapon_scene("Skeleton_Blade"))
+ 	a.model.tint(Color(0.7, 0.95, 0.85), Color(0.1, 0.55, 0.35), 0.7)
+ 	a.model.rotation.y = atan2(p.aim_direction().x, p.aim_direction().z)
+-	# It has no clip of its own for climbing out: it rises up out of the
+-	# floor, standing, in a cloud of grave dust.
+-	a.model.loop("Idle")
+-	a.model.position.y = -SINK
+-	a.create_tween().tween_property(a.model, "position:y", 0.0, RISE * 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
++	if a.look.is_empty() and a.model.has("Spawn_Ground_Skeletons"):
++		a.model.play_once("Spawn_Ground_Skeletons", 1.6)
++	else:
++		# It has no clip of its own for climbing out: it rises up out of the
++		# floor, standing, in a cloud of grave dust.
++		a.model.loop("Idle")
++		a.model.position.y = -SINK
++		a.create_tween().tween_property(a.model, "position:y", 0.0, RISE * 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+ 	Effects.dust(a.get_parent(), a.global_position, 1.1, Color(0.3, 0.45, 0.35, 0.7), 14)
+ 	Effects.burst(a.get_parent(), a.global_position + Vector3(0, 0.3, 0), COLOR, 12, 3.0, 0.25, 0.6, 1.0)
+ 	return a
+ 
+ 
++## The floor whose look a body standing at `at` wears: in Infinite the one
++## its segment borrows, else the floor's own (-1: none known).
++static func look_floor(main: Main, at: Vector3) -> int:
++	if main == null:
++		return -1
++	if main.infinite != null and main.infinite.chain != null:
++		var seg := main.infinite.chain.segment_at(at)
++		if seg != null:
++			return int(seg.layout.floor)
++	return main.floor_index
++
++
+ func _physics_process(delta: float) -> void:
+ 	if _gone:
+ 		return
+@@ -106,14 +133,19 @@ func _physics_process(delta: float) -> void:
+ 		velocity = to / dist * SPEED
+ 		move_and_slide()
+ 		global_position.y = 0.0
+-		model.loop("Running_C", run_rate(_look, model, SPEED))
++		if look.is_empty():
++			model.loop("Running_C" if model.has("Running_C") else "Running_A", 1.2)
++		else:
++			model.loop("Running_C", run_rate(look, model, SPEED))
+ 	else:
+ 		velocity = Vector3.ZERO
+ 		model.loop("Idle_Combat" if model.has("Idle_Combat") else "Idle")
+ 		if _alive(_target) and dist <= REACH and _swing_t <= 0.0:
+ 			_swing_t = SWING_EVERY
+-			_hit_at = 0.25
+-			model.play_once("1H_Melee_Attack_Slice_Diagonal", 1.3)
++			# (Its swing done before the next: a longer clip of its own plays faster.)
++			var rate := maxf(1.3, model.length_of(SLASH) / SWING_EVERY)
++			_hit_at = model.length_of(SLASH) * Enemy.HIT_FRAC / rate if model.has(SLASH) else 0.25
++			model.play_once(SLASH, rate)
+ 
+ 
+ func _strike() -> void:
+diff --git a/scripts/enemies/avarice_twin.gd b/scripts/enemies/avarice_twin.gd
+index d4378b82..6fe51d01 100644
+--- a/scripts/enemies/avarice_twin.gd
++++ b/scripts/enemies/avarice_twin.gd
+@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
+ func _bring_partner() -> void:
+ 	var side := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * 3.0
+ 	var at := walkable_near(global_position + side, global_position)
+-	partner = Enemy.spawn(get_parent(), String(def.partner), at, player, nav, floor_index) as AvariceTwin
++	partner = Enemy.spawn(get_parent(), String(def.partner), at, player, nav, floor_index, look_floor) as AvariceTwin
+ 	if partner == null:
+ 		return
+ 	partner.partner = self
+diff --git a/scripts/enemies/enemy.gd b/scripts/enemies/enemy.gd
+index 228a7ff3..b3d558ed 100644
+--- a/scripts/enemies/enemy.gd
++++ b/scripts/enemies/enemy.gd
+@@ -33,6 +33,11 @@ var model: CharacterModel
+ var player: Player
+ var nav: Navigator
+ var floor_index := 0
++## The floor whose look it wears when that isn't floor_index (-1: the same):
++## an Infinite segment's mobs keep 1-1's numbers (the Threat carries the
++## depth) but wear the floor variant of the story floor the segment borrows
++## its look from (MobModels.entry; inf_themes 2026-12-23).
++var look_floor := -1
+ var damage := 8.0
+ var speed := 4.0
+ var aggro_range := 14.0
+@@ -233,8 +238,9 @@ static func create(type_id: String, data: Dictionary) -> Enemy:
+ 	return e
+ 
+ 
+-## Builds and places a mob. `floor_i` (0-5) scales its stats.
+-static func spawn(parent: Node, type_id: String, pos: Vector3, p: Player, navigator: Navigator, floor_i: int) -> Enemy:
++## Builds and places a mob. `floor_i` (0-5) scales its stats; `look_at_floor`
++## (look_floor) picks its floor variant when that's another floor's.
++static func spawn(parent: Node, type_id: String, pos: Vector3, p: Player, navigator: Navigator, floor_i: int, look_at_floor := -1) -> Enemy:
+ 	var data := GameData.mob(type_id)
+ 	if data.is_empty():
+ 		push_error("Enemy: unknown mob '%s'" % type_id)
+@@ -243,6 +249,7 @@ static func spawn(parent: Node, type_id: String, pos: Vector3, p: Player, naviga
+ 	e.player = p
+ 	e.nav = navigator
+ 	e.floor_index = floor_i
++	e.look_floor = look_at_floor
+ 	parent.add_child(e)
+ 	# Never inside a wall, a table, a chest or a barrel (AMSA 2026-11-30):
+ 	# the nearest spot its body fits, if this one doesn't. "body_radius": a
+@@ -332,7 +339,7 @@ func _build_body() -> void:
+ 	model = CharacterModel.new()
+ 	add_child(model)
+ 	# (Its floor's variant, if its entry has one: floor_index is set before _ready.)
+-	custom_look = MobModels.entry(id, floor_index)
++	custom_look = MobModels.entry(id, look_floor if look_floor >= 0 else floor_index)
+ 	new_look = custom_look.is_empty() and def.has("new_model") and ResourceLoader.exists(def.new_model)
+ 	if not custom_look.is_empty():
+ 		model.setup(String(custom_look.glb))
+@@ -1709,7 +1716,7 @@ func _summon(a: Dictionary) -> void:
+ 		var p := global_position + Vector3(cos(ang), 0, sin(ang)) * randf_range(2.5, 4.0)
+ 		if nav and not nav.is_walkable(p):
+ 			p = global_position + Vector3(cos(ang), 0, sin(ang)) * 1.5
+-		var e := Enemy.spawn(get_parent(), a.get("mob", "skel_minion"), p, player, nav, floor_index)
++		var e := Enemy.spawn(get_parent(), a.get("mob", "skel_minion"), p, player, nav, floor_index, look_floor)
+ 		e.summoner = self
+ 		e.drop_loot = false
+ 		e.xp = maxi(1, e.xp / 3)
+diff --git a/scripts/infinite/infinite_mode.gd b/scripts/infinite/infinite_mode.gd
+index 00305acb..3f414ffa 100644
+--- a/scripts/infinite/infinite_mode.gd
++++ b/scripts/infinite/infinite_mode.gd
+@@ -217,9 +217,8 @@ func _enter_segments(k: int, first := false) -> void:
+ 	main.camera.focus_point = null
+ 	main.camera.zoom_target = 22.0
+ 	main.camera.snap_to_target()
+-	main._apply_env(Main.ENV_NORMAL)
+ 	main._setup_vault()
+-	_on_entered(seg, true)
++	_on_entered(seg, true)  # (its look's light too)
+ 	Sfx.music_circle = 0  # Infinite plays the general floors track
+ 	Sfx.music("ambient_dungeon")
+ 	main._floor_ready = true
+@@ -298,6 +297,9 @@ func _on_entered(seg: SegmentChain.Segment, fresh := false) -> void:
+ 	if fresh or theme_changed:
+ 		var floors: Array = GameData.story.get("floors", [])
+ 		var theme := int(seg.layout.floor)
++		# (inf_themes) the room light of the circle whose look it borrows, as
++		# on that story floor (the Third's cold grey, the Fourth's tarnish)
++		main._apply_env(main._circle_env(theme))
+ 		var look := String(floors[theme].get("name", "")) if theme < floors.size() else ""
+ 		main.screens.banner("Depth %d" % (seg.index + 1), look, 2.4, "", "Threat %d" % run.threat())
+ 	else:
+@@ -386,8 +388,10 @@ func _portal_used(kind: String, boss := "") -> void:
+ 		enter_lair(boss)
+ 
+ 
++## A mob of `seg`: 1-1's numbers (the Threat carries the depth), the look
++## of the story floor the segment borrows (its floor variant, Enemy.look_floor).
+ func _spawn(type: String, pos: Vector3, seg: SegmentChain.Segment) -> Enemy:
+-	var e := Enemy.spawn(main.entities, type, pos, main.player, chain.nav, 0)
++	var e := Enemy.spawn(main.entities, type, pos, main.player, chain.nav, 0, int(seg.layout.floor) if seg else -1)
+ 	e.set_meta("segment", seg.index if seg else -1)
+ 	e.killed.connect(main._on_enemy_killed)
+ 	return e
+@@ -686,6 +690,12 @@ func _rift_tick() -> void:
+ 		rift._finish(false, 0, "The ground gave way under the rift. It threw you out, with what you'd gathered.")
+ 
+ 
++## The floor whose look the rift's mobs wear: the one the segment it was
++## entered from borrows (-1: none known, a dev rift).
++func rift_look_floor() -> int:
++	return int(_rift_seg.layout.floor) if _rift_seg != null else -1
++
++
+ ## Seconds until the segment the rift was entered from is gone.
+ func rift_time_left() -> float:
+ 	if _rift_seg == null or _rift_seg.falling:
+@@ -1310,17 +1320,70 @@ func force_event(kind: String, arg := "") -> String:
+ 			main.camera.snap_to_target()
+ 			_check_hero_segment()
+ 			return "On to depth %d." % (ahead.index + 1)
+-	return "Events: hall, merchant, guardian [id], lair [behemoth|verrier|luvart], reviver, linger, next."
++		"look":
++			# (inf_themes) on into a fresh segment, it and the next in floor
++			# `arg`'s look and mob mix ("3-1"), as if back from the Hall
++			if coop():
++				return "Not in co-op (the party's segments are the host's plans)."
++			var f := DevConsole.floor_arg(arg) if arg != "" else -1
++			if not f in DungeonGenerator.generated_floors():
++				return "Looks: " + ", ".join(PackedStringArray(DungeonGenerator.generated_floors().map(func(i): return String(GameData.story.floors[i].id)))) + "."
++			var k := run.segment + 1
++			for j in [k, k + 1]:
++				var pl := run.plan(j)
++				pl.floor = f
++				pl.lair = ""
++			_enter_segments(k)
++			return "On to depth %d, in the look of %s." % [k + 1, InfiniteStart.floor_text(f)]
++	return "Events: hall, merchant, guardian [id], lair [behemoth|verrier|luvart|olivier], reviver, linger, next, look <floor>."
+ 
+ 
+ # --- Screenshots ---------------------------------------------------------------------------------------
+ 
++## (inf_themes v2) Prints a BODY line for every character body in the scene:
++## whose it is (a mob's id and look floor, the hero's look, an NPC or what
++## holds it), the .glb it wears and where it stands on screen ("off" when
++## behind the camera), for checking a shot for old KayKit bodies.
++static func print_bodies(m: Main) -> void:
++	var cam := m.get_viewport().get_camera_3d()
++	var stack: Array[Node] = [m]
++	while not stack.is_empty():
++		var n: Node = stack.pop_back()
++		stack.append_array(n.get_children())
++		if not n is CharacterModel:
++			continue
++		var cm := n as CharacterModel
++		var body := ""
++		for c in cm.get_children():
++			if c.scene_file_path != "":
++				body = c.scene_file_path
++				break
++		var who := "%s" % cm.get_parent().name
++		var up: Node = cm.get_parent()
++		while up and up != m:
++			if up is Enemy:
++				var en := up as Enemy
++				who = "mob %s lf%d tripo %s" % [en.id, en.look_floor, bool(en.custom_look.get("tripo", false))]
++				break
++			if up is Player:
++				who = "hero look %s" % String((up as Player)._look)
++				break
++			if up is Npc:
++				who = "npc %s" % up.name
++				break
++			up = up.get_parent()
++		var at := cm.global_position
++		var px := cam.unproject_position(at) if cam and not cam.is_position_behind(at) else Vector2(-1, -1)
++		print("BODY %s | %s | screen %d,%d | %s" % [who, body, px.x, px.y, "shown" if cm.is_visible_in_tree() else "hidden"])
++
++
+ ## Main's --scenario=inf_*: sets the scene up and returns how long to wait
+ ## before the shot. inf_crumble: a segment with the floor behind cracking
+ ## and falling away; inf_hud: the Threat panel at a high Threat in a fight;
+ ## inf_hall_portal: the Hall portal open by the hero; inf_reviver: the
+ ## Reviver's offer; inf_summary: the run summary; inf_menu: the Infinite
+-## menu; inf_lair: a lair's portal.
++## menu; inf_lair: a lair's portal; inf_theme: a segment in one floor's look
++## (--theme=4-2).
+ static func scenario(m: Main, which: String) -> float:
+ 	if which == "inf_menu":
+ 		InfiniteProfile.path = "user://shot_infinite.json"
+@@ -1418,6 +1481,45 @@ static func scenario(m: Main, which: String) -> float:
+ 			for i in 16:
+ 				await m.get_tree().process_frame
+ 			return 0.3
++		"inf_theme":
++			# (inf_themes) a segment in one floor's look (--theme=3-1), the hero
++			# at the edge of its busiest room, its mobs about (--alert: coming)
++			inf.force_event("look", m._flag("--theme", "3-1"))
++			await m.get_tree().process_frame
++			m.screens.hide_banner()
++			var seg := inf.chain.current
++			var best: Dictionary = seg.layout.rooms[0]
++			var most := -1
++			for room in seg.layout.rooms:
++				var n: int = seg.layout.spawns.filter(func(s): return int(s.room) == int(room.id)).size()
++				if n > most:
++					most = n
++					best = room
++			var c := DungeonGenerator.room_center(best.rect)
++			var off := Vector3(float(m._flag("--dx", "2.5")), 0, float(m._flag("--dz", "3.0")))
++			p.global_position = inf.chain.nav.nearest_walkable(c + off)
++			p.pivot.rotation.y = atan2(-off.x, -off.z)
++			m.camera.snap_to_target()
++			if "--alert" in OS.get_cmdline_user_args():
++				for en in m.get_tree().get_nodes_in_group("enemies"):
++					if en is Enemy and en.global_position.distance_to(p.global_position) < 14.0:
++						en.alert()
++			# (inf_themes round 3) --ally: Grave Call's risen skeletons by the
++			# hero, the mobs about cleared (--kaykit: the old KayKit ones, for a
++			# before and after)
++			if "--ally" in OS.get_cmdline_user_args():
++				MobModels.kaykit_only = "--kaykit" in OS.get_cmdline_user_args()
++				for en in m.get_tree().get_nodes_in_group("enemies"):
++					if en.global_position.distance_to(p.global_position) < 18.0:
++						en.queue_free()
++				for side in [-1.0, 1.0]:
++					GraveAlly.raise(p, p.global_position + Vector3(side * 1.6, 0, 1.2), 0.5, 60.0)
++			# (inf_themes v2) --bodies: a BODY line for every character body in
++			# the shot (whose, the .glb, where on screen)
++			if "--bodies" in OS.get_cmdline_user_args():
++				await m.get_tree().process_frame
++				print_bodies(m)
++			return float(m._flag("--wait", "2.2" if "--ally" in OS.get_cmdline_user_args() else "1.5"))
+ 		"inf_lair":
+ 			for en in m.get_tree().get_nodes_in_group("enemies"):
+ 				en.queue_free()
+diff --git a/scripts/infinite/infinite_run.gd b/scripts/infinite/infinite_run.gd
+index 10f73137..1b5efaa6 100644
+--- a/scripts/infinite/infinite_run.gd
++++ b/scripts/infinite/infinite_run.gd
+@@ -26,6 +26,11 @@ var threat_bonus := 0
+ var start_floor := 0
+ var start_threat := 0
+ var item_level_bonus := 0
++## The story floor whose look the run's first segments wear (look_start of
++## the floor it was matched to, or of a story hero's save): a run from a Third
++## or Fourth Circle save starts in its circle's look, 3-1 or 4-1, not 1-1
++## (AMSA 2026-12-23), and the cycle goes on from there in story order.
++var first_look := 0
+ ## The segment the hero is in, and the deepest reached (index 0 is the first).
+ var segment := 0
+ var deepest := 0
+@@ -209,14 +214,16 @@ func _plan_next(k: int) -> Dictionary:
+ ## The story floor whose look and mob mix segment `k` uses: every
+ ## theme_every segments (a seeded 3 or 4) the next of
+ ## DungeonGenerator.generated_floors() (1-1..1-5, then the Second Circle's
+-## 2-1..2-5), wrapping round.
++## 2-1..2-5, the Third's 3-1..3-5 and the Fourth's 4-1..4-5, in story
++## order), wrapping round: twenty looks, so a lap is about 70 segments. It
++## starts at first_look (1-1, or 3-1 / 4-1 for a run from a deep save).
+ func theme_of(k: int) -> int:
+ 	var rng := rng_for("themes")
+ 	var span: Array = config("segments").get("theme_every", [3, 4])
+ 	var floors := DungeonGenerator.generated_floors()
+ 	var count := maxi(1, floors.size())
+ 	var at := 0
+-	var t := 0
++	var t := maxi(0, floors.find(first_look))
+ 	while true:
+ 		var length := rng.randi_range(int(span[0]), int(span[1]))
+ 		if k < at + length:
+@@ -226,6 +233,18 @@ func theme_of(k: int) -> int:
+ 	return 0
+ 
+ 
++## The look a run matched to story floor `f` starts in: the first look of
++## its circle for the Third and Fourth Circles (3-1, 4-1), else 1-1 (0).
++static func look_start(f: int) -> int:
++	var c := DungeonGenerator.circle_of(clampi(f, 0, Main.LAST_FLOOR))
++	if c < 3:
++		return 0
++	for g in DungeonGenerator.generated_floors():
++		if DungeonGenerator.circle_of(g) == c:
++			return g
++	return 0
++
++
+ ## Rolls when the next Hall portal opens: hall_every seconds of run time
+ ## from now (the first one too).
+ func schedule_hall() -> void:
+@@ -296,7 +315,7 @@ func to_dict() -> Dictionary:
+ 	return {
+ 		"run_seed": run_seed, "character": character, "name": hero_name, "difficulty": difficulty, "clock": clock,
+ 		"threat_bonus": threat_bonus, "start_floor": start_floor, "start_threat": start_threat,
+-		"item_level_bonus": item_level_bonus, "segment": segment, "deepest": deepest, "kills": kills, "bosses": bosses.duplicate(),
++		"item_level_bonus": item_level_bonus, "first_look": first_look, "segment": segment, "deepest": deepest, "kills": kills, "bosses": bosses.duplicate(),
+ 		"guardians": guardians, "revives": revives, "deaths": deaths, "hall_visits": hall_visits, "next_hall": next_hall,
+ 		"planned": _planned, "plans": _plans.duplicate(true), "next_lair": _next_lair, "next_merchant": _next_merchant,
+ 		"last_guardian": _last_guardian, "rng_state": _rng.state,
+@@ -314,6 +333,7 @@ static func from_dict(d: Dictionary) -> InfiniteRun:
+ 	r.start_floor = int(d.get("start_floor", 0))
+ 	r.start_threat = int(d.get("start_threat", 0))
+ 	r.item_level_bonus = int(d.get("item_level_bonus", 0))
++	r.first_look = int(d.get("first_look", 0))
+ 	r.segment = int(d.get("segment", 0))
+ 	r.deepest = int(d.get("deepest", 0))
+ 	r.kills = int(d.get("kills", 0))
+diff --git a/scripts/infinite/infinite_start.gd b/scripts/infinite/infinite_start.gd
+index 9c6e6932..feaa3c12 100644
+--- a/scripts/infinite/infinite_start.gd
++++ b/scripts/infinite/infinite_start.gd
+@@ -170,11 +170,13 @@ static func party_line(f: int) -> String:
+ # --- Starting a run --------------------------------------------------------------------------
+ 
+ ## Matches new run `run` and its hero `p` (fresh: level 1, the starter kit)
+-## to floor `f`. Floor 0 leaves both as they are.
++## to floor `f`. Floor 0 leaves both as they are. A Third or Fourth Circle
++## floor's run starts in that circle's look (InfiniteRun.look_start).
+ static func apply(run: InfiniteRun, p: Player, f: int) -> void:
+ 	var m := matched(f)
+ 	run.start_floor = m.floor
+ 	run.start_threat = m.threat
++	run.first_look = InfiniteRun.look_start(m.floor)
+ 	run.item_level_bonus = 0
+ 	if m.floor <= 0:
+ 		return
+diff --git a/scripts/main.gd b/scripts/main.gd
+index 464a46ce..ebbe2a35 100644
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -1280,6 +1280,8 @@ func enter_rift(portal: BonusPortal = null, dev_id := "", tier := "easy", only:
+ 	_show_dungeon(false)
+ 	_rift = BonusStage.new().setup(player, floor_index, id, $HUD, tier)
+ 	_rift.only = only
++	if infinite != null:
++		_rift.look_floor = infinite.rift_look_floor()
+ 	world.add_child(_rift)
+ 	_rift.finished.connect(_on_rift_finished, CONNECT_ONE_SHOT)
+ 	_env_before = env_now()
+@@ -2413,7 +2415,10 @@ func _begin_story_infinite(st: Dictionary) -> void:
+ 	infinite = InfiniteMode.new()
+ 	infinite.story_hero = true
+ 	add_child(infinite)
+-	infinite.start(self, InfiniteRun.create({"id": "", "name": player_name, "difficulty": GameState.difficulty}, GameState.run_seed))
++	var run := InfiniteRun.create({"id": "", "name": player_name, "difficulty": GameState.difficulty}, GameState.run_seed)
++	# (inf_themes v2) from a Third or Fourth Circle save: its circle's look first (3-1, 4-1)
++	run.first_look = InfiniteRun.look_start(maxi(int(data.get("deepest", 0)), int(data.get("floor", 0))))
++	infinite.start(self, run)
+ 
+ 
+ ## The story hero's descent ended (a fall, or giving up): back to the Hall
+@@ -4201,7 +4206,7 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 					if "--map" in OS.get_cmdline_user_args():
+ 						hud.minimap.reveal_all()
+ 						hud.toggle_big_map(true)
+-		"inf_crumble", "inf_hud", "inf_hall_portal", "inf_reviver", "inf_summary", "inf_menu", "inf_lair":
++		"inf_crumble", "inf_hud", "inf_hall_portal", "inf_reviver", "inf_summary", "inf_menu", "inf_lair", "inf_theme":
+ 			# Infinite (InfiniteMode.scenario sets it up and says how long to wait).
+ 			delay = await InfiniteMode.scenario(self, scenario)
+ 		"talitha_floor":
+@@ -4952,7 +4957,9 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 			delay = 2.6
+ 		"event":
+ 			# --event=black_mass|blood_fountain|risen_ossuary|pilgrims_shade|wandering_merchant
+-			# --floor=N; --go walks in (starts the event); --zoom=N
++			# --floor=N; --go walks in (starts the event); --zoom=N; --kaykit:
++			# the Risen Ossuary's dead the old KayKit skeletons (a before and after)
++			MobModels.kaykit_only = "--kaykit" in OS.get_cmdline_user_args()
+ 			DungeonGenerator.force_event = _flag("--event", "black_mass")
+ 			_begin_run(int(_flag("--floor", "1")))
+ 			await get_tree().create_timer(0.8).timeout
+@@ -5409,6 +5416,8 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 				m.queue_free()
+ 			player.stats.hp = 99999
+ 			var only: Array = [] if _flag("--section") == "" else Array(_flag("--section").split(","))
++			# (--kaykit: its skeletons the old KayKit ones, for a before and after)
++			MobModels.kaykit_only = "--kaykit" in OS.get_cmdline_user_args()
+ 			enter_rift(null, _flag("--rift", "shot"), _flag("--tier", "normal"), only)
+ 			await get_tree().create_timer(1.5).timeout
+ 			var at := float(_flag("--at", "0"))
+@@ -5449,6 +5458,10 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 			if _flag("--clock") != "":
+ 				# Holds the hazards at that moment (stills).
+ 				_rift.hold_clock = float(_flag("--clock"))
++			if "--skeleton" in OS.get_cmdline_user_args():
++				# (inf_themes round 3) A platform skeleton pacing just ahead of
++				# the hero on his foothold (its circle's body: --floor's).
++				_rift.spawn_mob({"kind": "skeleton", "w": float(_flag("--span", "2.0"))}, _rift.hero.position.x + float(_flag("--ahead", "2.2")), _rift.hero.position.y - 0.05)
+ 			if _flag("--spear-at") != "":
+ 				# Holds the clock where the spear nearest the hero is that far
+ 				# along its flight (0..1), or, failing that, where the most
+diff --git a/scripts/net/coop_enemies.gd b/scripts/net/coop_enemies.gd
+index 49b8e191..5f97a6df 100644
+--- a/scripts/net/coop_enemies.gd
++++ b/scripts/net/coop_enemies.gd
+@@ -331,7 +331,7 @@ func _on_boss(d: Dictionary) -> void:
+ 
+ func spawn_info(e: Enemy) -> Dictionary:
+ 	return {"n": e.nid, "type": e.id, "x": e.global_position.x, "z": e.global_position.z, "r": e.model.rotation.y if e.model else 0.0,
+-		"f": e.floor_index, "hp": e.health.hp, "mhp": e.health.max_hp, "state": e.state, "elite": e.elite, "name": e.display_name,
++		"f": e.floor_index, "lf": e.look_floor, "hp": e.health.hp, "mhp": e.health.max_hp, "state": e.state, "elite": e.elite, "name": e.display_name,
+ 		"title": e.title, "summoned": e.summoner != null, "cursed": bool(e.get("cursed")) if "cursed" in e else false,
+ 		"gd": main.hud.minimap.marker_guardian == e}
+ 
+@@ -540,6 +540,7 @@ func _on_spawn(d: Dictionary, own: Variant = null) -> void:
+ 		e.player = main.player
+ 		e.nav = main.nav
+ 		e.floor_index = int(d.get("f", main.floor_index))
++		e.look_floor = int(d.get("lf", -1))  # (an Infinite segment's look: Enemy.look_floor)
+ 		e.drop_loot = false
+ 		main.entities.add_child(e)
+ 		e.global_position = pos
+diff --git a/scripts/net/net_probe.gd b/scripts/net/net_probe.gd
+index 1165307a..549b2f77 100644
+--- a/scripts/net/net_probe.gd
++++ b/scripts/net/net_probe.gd
+@@ -411,7 +411,7 @@ func report() -> Dictionary:
+ 			if e is Enemy and (e as Enemy).remote:
+ 				if not e.health.dead:
+ 					remote.append({"n": e.nid, "id": e.id, "x": e.global_position.x, "z": e.global_position.z, "hp": e.health.hp, "mhp": e.health.max_hp, "s": e.state,
+-						"tg": e.is_targetable(), "ly": e.collision_layer})
++						"tg": e.is_targetable(), "ly": e.collision_layer, "lf": e.look_floor})
+ 			else:
+ 				own += 1
+ 		r.enemies = own
+@@ -533,7 +533,7 @@ static func infinite_report(m: Main) -> Dictionary:
+ 	var segs := []
+ 	if inf.chain:
+ 		for seg in inf.chain.segments:
+-			segs.append({"k": seg.index, "sig": layout_sig(seg.layout), "crumble": seg.crumble, "falling": seg.falling, "linger": seg.linger, "front": seg.front})
++			segs.append({"k": seg.index, "sig": layout_sig(seg.layout), "theme": int(seg.layout.get("floor", 0)), "crumble": seg.crumble, "falling": seg.falling, "linger": seg.linger, "front": seg.front})
+ 	var w: CoopWorld = m.get_node_or_null("CoopWorld")
+ 	var ci: CoopInfinite = w.inf if w else null
+ 	var best: Dictionary = InfiniteProfile.character(run.character).get("best", {})
+diff --git a/scripts/ui/dev_console.gd b/scripts/ui/dev_console.gd
+index b516a34a..3ad0f504 100644
+--- a/scripts/ui/dev_console.gd
++++ b/scripts/ui/dev_console.gd
+@@ -332,7 +332,7 @@ static func run(m: Main, line: String) -> String:
+ 				return "Threat %d." % m.infinite.run.threat()
+ 			if what == "event":
+ 				return m.infinite.force_event(String(args[1]) if args.size() > 1 else "", String(args[2]) if args.size() > 2 else "")
+-			return "infinite threat <n>  |  infinite event <hall|merchant|guardian|lair|reviver|linger|next> [arg]"
++			return "infinite threat <n>  |  infinite event <hall|merchant|guardian|lair|reviver|linger|next|look> [arg]  (look 4-2: on in 4-2's look)"
+ 		"gem":
+ 			if args.is_empty():
+ 				return "gem <id|all> [level] [count]"
+diff --git a/scripts/world/dungeon_builder.gd b/scripts/world/dungeon_builder.gd
+index e74d1384..390fc819 100644
+--- a/scripts/world/dungeon_builder.gd
++++ b/scripts/world/dungeon_builder.gd
+@@ -244,7 +244,8 @@ func build(l: Dictionary, rng: RandomNumberGenerator) -> void:
+ 	add_child(_walls)
+ 	_build_floor(rng)
+ 	_build_walls(rng)
+-	if layout.get("circle", 1) == 2 and not layout.get("boss", false):
++	# (Not in an Infinite segment: nothing there throws the storm's bolts.)
++	if layout.get("circle", 1) == 2 and not layout.get("boss", false) and not layout.get("segment", false):
+ 		_storm_light = DirectionalLight3D.new()
+ 		_storm_light.light_color = Storm.BOLT_COLOR
+ 		_storm_light.light_energy = 0.0
+diff --git a/scripts/world/dungeon_generator.gd b/scripts/world/dungeon_generator.gd
+index 832623b6..19a1ab1b 100644
+--- a/scripts/world/dungeon_generator.gd
++++ b/scripts/world/dungeon_generator.gd
+@@ -1708,7 +1708,14 @@ static func segment(rng: RandomNumberGenerator, opts: Dictionary) -> Dictionary:
+ 		"segment": true, "origin": origin, "box": box, "bounds": Rect2i(origin + Vector2i.ONE, Vector2i(box - 2, box - 2)),
+ 		"entry": entry if has_entry else Vector2i.MAX, "entry_dir": entry_dir, "exit_door": exit_door, "exit_dir": exit_dir,
+ 		"open_edges": open_edges, "start": start_cell, "exit": Vector2i.MAX,
++		# (inf_themes) the story floor's own keys too: its circle (the Third and Fourth
++		# Circles' arena dressing and columns read it), its corridor, start and arena
++		# paint, and the water a cloister, mire or crypt floods (it wrote into a key
++		# that wasn't there: a SCRIPT ERROR and a half-dressed room in Infinite)
++		"circle": circle_of(floor_i), "water": {},
+ 	}
++	if circle_of(floor_i) >= 2:
++		layout.paint = ([SECOND_PAINT, THIRD_PAINT, FOURTH_PAINT][clampi(circle_of(floor_i) - 2, 0, 2)] as Dictionary).duplicate()
+ 	var first := bool(opts.get("first", false))
+ 	for i in rooms.size():
+ 		var room: Dictionary = rooms[i]
+diff --git a/scripts/world/fourth_hazards.gd b/scripts/world/fourth_hazards.gd
+index e61b0a90..b290a743 100644
+--- a/scripts/world/fourth_hazards.gd
++++ b/scripts/world/fourth_hazards.gd
+@@ -56,6 +56,20 @@ static func _cfg(key: String) -> Dictionary:
+ 	return Greed.cfg().get(key, {})
+ 
+ 
++## The blow a ramp's weight and a stall's fire are a share of, on the floor
++## `builder` built: a skeleton minion's, grown by the story's floor curve
++## there. In an Infinite segment (inf_themes) Infinite's own rule instead:
++## 1-1's numbers times the Threat, as its mobs are, not the story floor
++## whose look the segment borrows (4-x's curve with no Threat on top).
++static func blow(builder: Node) -> float:
++	var l: Variant = builder.get("layout") if builder else null
++	var lay: Dictionary = l if l is Dictionary else {}
++	var base := float(GameData.mob("skel_minion").damage)
++	if bool(lay.get("segment", false)):
++		return base * FloorCurve.mult("damage", 0) * GameState.threat_bonus("enemy_damage", 1.0)
++	return base * FloorCurve.mult("damage", int(lay.get("floor", 18)))
++
++
+ ## The coin drifts: one MultiMesh of coins heaped over the cells, and the
+ ## wading rules.
+ class Drifts:
+@@ -160,8 +174,7 @@ class Ramp:
+ 
+ 	func roll() -> RollingWeight:
+ 		var cfg := FourthHazards._cfg("weights")
+-		var f := int(get_parent().get("layout").get("floor", 18)) if get_parent().get("layout") is Dictionary else 18
+-		var dmg := float(cfg.get("damage", 1.4)) * float(GameData.mob("skel_minion").damage) * FloorCurve.mult("damage", f)
++		var dmg := float(cfg.get("damage", 1.4)) * FourthHazards.blow(get_parent())
+ 		var w := RollingWeight.roll(get_parent(), at + dir * 1.4, dir, dmg, null)
+ 		w.cells = cells
+ 		return w
+@@ -187,8 +200,7 @@ class StallFire:
+ 			return
+ 		_tick = 0.5
+ 		var cfg := FourthHazards._cfg("stalls")
+-		var f := int(get_parent().get("layout").get("floor", 18)) if get_parent().get("layout") is Dictionary else 18
+-		var dmg := float(cfg.get("dps", 0.35)) * 0.5 * float(GameData.mob("skel_minion").damage) * FloorCurve.mult("damage", f)
++		var dmg := float(cfg.get("dps", 0.35)) * 0.5 * FourthHazards.blow(get_parent())
+ 		for h: Player in Coop.heroes(get_tree()):
+ 			if Vector2(h.global_position.x - global_position.x, h.global_position.z - global_position.z).length() < float(cfg.get("radius", 1.6)) + 0.4:
+ 				h.take_fire(dmg, global_position, 2.0)
+diff --git a/scripts/world/mob_models.gd b/scripts/world/mob_models.gd
+index b30baf0f..22a8992f 100644
+--- a/scripts/world/mob_models.gd
++++ b/scripts/world/mob_models.gd
+@@ -550,6 +550,108 @@ static func plain_body(id: String) -> String:
+ 	return Enemy.MODEL_DIR % def.model if def.has("model") else ""
+ 
+ 
++## (inf_themes round 5) wear() in mob `id`'s variant for floor `floor_index`
++## (its tripo "floors" block for that circle or floor: AMSA's Second and Third
++## Circle colours, say): set up, dressed, held and scaled the way wear() does
++## it, from entry(id, floor_index). With no variant there (or `floor_index`
++## -1) it is wear() itself. (wear() stays as it is: no-kaykit's.)
++static func wear_floor(model: CharacterModel, id: String, floor_index: int, held := false) -> Dictionary:
++	if not has_floor_variant(id, floor_index):
++		return wear(model, id, held)
++	var e := entry(id, floor_index)
++	if e.is_empty() or not e.get("tripo", false):
++		return {}
++	model.setup(String(e.glb))
++	dress(model, e)
++	if held:
++		hold(model, e)
++	model.lock_joints(e.get("free_scale", []))
++	model.own_prefix = String(e.get("own_prefix", id + "_"))
++	if model.anim:
++		model.anim.stop()
++	model.scale = Vector3.ONE * float(GameData.mob(id).get("scale", 1.0)) * float(e.get("scale", 1.0))
++	return e
++
++
++## Whether mob `id`'s Tripo body has a variant for floor `floor_index` (a
++## "floors" block for its circle, "c2", or the floor, "2-5").
++static func has_floor_variant(id: String, floor_index: int) -> bool:
++	var e: Variant = GameData.mob_models.get(id)
++	var t: Variant = e.get("tripo") if e is Dictionary else null
++	var floors: Variant = t.get("floors") if t is Dictionary else null
++	if not floors is Dictionary:
++		return false
++	for k in floor_keys(floor_index):
++		if (floors as Dictionary).has(k):
++			return true
++	return false
++
++
++## (inf_themes, AMSA 2026-12-23: no old looks anywhere) Each circle's
++## skeleton: the Tripo body (all on the MB1 skeleton) that a skeleton which is
++## no fighting mob of its own wears there (wear_skeleton): a rift's platform
++## skeleton, the Risen Ossuary's heap. First to Fourth Circle: the Damned
++## Minion, the Skeleton Warrior, the Ossuary Swarm, the Gilded Skeleton.
++const SKELETONS := ["skel_minion", "skel_warrior", "ossuary_swarm", "gilded_skeleton"]
++## Screenshots only (--kaykit): wear_skeleton() and Grave Call's skeleton put
++## nothing on, so the old KayKit body shows, for a before and after.
++static var kaykit_only := false
++
++
++## The mob whose body is floor `floor_index`'s skeleton (SKELETONS; -1: the
++## First Circle's).
++static func skeleton_for(floor_index: int) -> String:
++	var c := DungeonGenerator.circle_of(maxi(0, floor_index))
++	return String(SKELETONS[clampi(c - 1, 0, SKELETONS.size() - 1)])
++
++
++## Puts floor `floor_index`'s skeleton (skeleton_for) on `model` in that
++## floor's variant (wear_floor: the Skeleton Warrior's Second Circle colours),
++## with what it holds, at its body's own size (a skeleton's, not the Ossuary
++## Swarm's small mobs.json one). {} (and nothing done) when it has no body.
++static func wear_skeleton(model: CharacterModel, floor_index: int) -> Dictionary:
++	if kaykit_only:
++		return {}
++	var e := wear_floor(model, skeleton_for(floor_index), floor_index, true)
++	if not e.is_empty():
++		model.scale = Vector3.ONE * float(e.get("scale", 1.0))
++	return e
++
++
++## A body with no rise clip of its own climbing up out of the floor over
++## `seconds` (Grave Call's skeleton, the Risen Ossuary's risen): sunk nearly
++## its whole height under where it stands (its meshes' box), eased up.
++static func climb_out(model: CharacterModel, seconds: float) -> void:
++	var tall := 0.0
++	for mi in model.meshes:
++		if is_instance_valid(mi) and mi.mesh != null and mi.is_inside_tree():
++			tall = maxf(tall, (mi.global_transform * mi.get_aabb()).size.y)
++	if tall <= 0.0:
++		tall = 2.0 * model.scale.y
++	var rest := model.position.y
++	model.position.y = rest - tall * 0.9
++	model.create_tween().tween_property(model, "position:y", rest, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
++
++
++## The rate a worn body's own walk or run plays at to cover `ground_speed`
++## metres a second without its feet sliding (its entry's "ground", as
++## Enemy._loop_move), and that clip: [clip, rate]. ["", 0] when the entry
++## says nothing of the ground.
++static func pace(model: CharacterModel, e: Dictionary, ground_speed: float, stock_walk := "Walking_A") -> Array:
++	var g: Variant = e.get("ground")
++	if not g is Dictionary or model.own_prefix == "":
++		return ["", 0.0]
++	var k := model.scale.x
++	var walk := float(g.get("walk", 0.0)) * k
++	var run := float(g.get("run", 0.0)) * k
++	var run_clip := String(g.get("run_clip", model.own_prefix + "run"))
++	if run > 0.0 and model.has(run_clip) and (walk <= 0.0 or ground_speed > walk * float(g.get("run_from", 1.7))):
++		return [run_clip, clampf(ground_speed / run, 0.6, 2.0)]
++	if walk > 0.0 and model.has(stock_walk):
++		return [stock_walk, clampf(ground_speed / walk, 0.6, 1.7)]
++	return ["", 0.0]
++
++
+ ## Applies an entry's placement to a model that was set up from its .glb:
+ ## "offset" moves the model inside its node (so a float's bob still adds
+ ## on), "clips" adds its own keyframed clips (a <id>_clips.glb that
+diff --git a/scripts/world/room_event.gd b/scripts/world/room_event.gd
+index a4392ab5..787ca67e 100644
+--- a/scripts/world/room_event.gd
++++ b/scripts/world/room_event.gd
+@@ -254,17 +254,47 @@ func _summon_elite() -> void:
+ 
+ # --- Risen Ossuary ------------------------------------------------------------------
+ 
++## (inf_themes round 4, AMSA 2026-12-23: no old looks anywhere) The heap's
++## seven dead wear their circle's skeleton (MobModels.skeleton_for: the
++## Damned Minion, the Skeleton Warrior, the Ossuary Swarm, the Gilded
++## Skeleton), lying as their own death clip leaves them. What gets up when the
++## chest is opened climbs out of the floor (_raise, MobModels.climb_out) when
++## its body has no rise clip of its own. The KayKit skeleton is only a fallback
++## for a build without those bodies.
+ func _build_ossuary() -> void:
+ 	_chest = Chest.create(main.entities, center, rot, true)
+ 	var rng := GameState.rng_for("ossuary_%d" % main.floor_index)
+ 	for k in 7:
+ 		var a := TAU * k / 7.0 + rng.randf_range(-0.3, 0.3)
+ 		# The skeleton mobs' own body lying where it fell (the old KayKit
+-		# skeleton was an old model, AMSA 2026-12-25).
++		# skeleton was an old model, AMSA 2026-12-25), laid out as
++		# DungeonBuilder.remains lays one; (inf_themes) its circle's skeleton
++		# in the floor's variant (MobModels.skeleton_for, wear_floor).
+ 		var at := center + Vector3(cos(a), 0, sin(a)) * rng.randf_range(1.4, 2.4)
+-		var bones := DungeonBuilder.remains(self, Vector3.ZERO, rng.randf() * TAU)
+-		if bones:
+-			bones.global_position = at
++		var turn := rng.randf() * TAU
++		var bones := CharacterModel.new()
++		bones.name = "Remains"
++		add_child(bones)
++		var sk := MobModels.skeleton_for(main.floor_index)
++		# (The Damned Minion lies bare-handed, as DungeonBuilder.remains has it;
++		# a later circle's skeleton keeps what it wears: the Skeleton Warrior's
++		# helm and pauldron, its Second Circle collar.)
++		var worn := {} if MobModels.kaykit_only else MobModels.wear_floor(bones, sk, main.floor_index, sk != "skel_minion")
++		if not worn.is_empty():
++			# (a skeleton's size, not the Ossuary Swarm's small mobs.json one)
++			bones.scale = Vector3.ONE * float(worn.get("scale", 1.0))
++			if not bones.lay_dead("Death_A"):
++				bones.queue_free()
++				continue
++			bones.tint(Color(0.82, 0.78, 0.72))
++		else:
++			# (the --kaykit before stills only)
++			bones.setup("res://assets/kaykit/characters/Skeleton_Minion.glb")
++			bones.play_death("Death_C_Pose" if k % 2 == 0 else "Death_A_Pose")
++			bones.anim.seek(10.0, true)
++			bones.tint(Color(0.78, 0.72, 0.64))
++		bones.global_position = at
++		bones.rotation.y = turn
+ 	if SetPiece.use("bone_heap"):
+ 		# AMSA's bone heaps (P21) piled behind and beside the chest.
+ 		for k in 3:
+@@ -311,6 +341,11 @@ func _raise(type: String, at: Vector3) -> void:
+ 	var e := Enemy.spawn(main.entities, type, pos, player(), main.nav, main.floor_index)
+ 	e.killed.connect(main._on_enemy_killed)
+ 	e.emerge()
++	# A body with no rise clip of its own climbs up out of the floor (as
++	# Grave Call's skeleton does) while it gets up; a floating one rises as it
++	# floats.
++	if not e._float and not e.model.has("Spawn_Ground_Skeletons") and not e.model.has("Spawn_Ground"):
++		MobModels.climb_out(e.model, 1.0)
+ 
+ 
+ # --- Pilgrim's Shade ----------------------------------------------------------------
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index 56a1f833..aeae40cd 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -63,7 +63,7 @@ func _run() -> void:
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+ 			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "warmup_casts", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+-			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start",
++			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_bodies", "ossuary_bodies",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "combat_fairness", "circle1_feedback", "stamina_casting", "sprint", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+@@ -15448,6 +15448,7 @@ func _test_infinite_segments() -> void:
+ 	_check(ok_t and themes.size() >= 3, "the look changes every few segments, through the generator's themes (%d seen)" % themes.size())
+ 	_check(DungeonGenerator.generated_floors() == [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22], "Infinite's looks are every circle's x-1..x-5 (1-1 to 4-5)")
+ 	_check(themes.keys().any(func(t): return DungeonGenerator.circle_of(t) == 2), "the Second Circle's looks come round in a long run")
++	_inf_theme_cycle(inf.run)
+ 	# A Guardian's room in a segment seals (b382 log: Main's own builder has
+ 	# no cells in Infinite, and seal_room broke on every frame).
+ 	var g_room: Dictionary = {}
+@@ -15466,6 +15467,532 @@ func _test_infinite_segments() -> void:
+ 		main._watch_seal()
+ 	await _close(main)
+ 	_check(not GameState.infinite and GameState.threat_scaling.is_empty(), "leaving the run clears Infinite's state")
++	await _inf_c34_played()
++
++
++## (inf_themes 2026-12-23) The Third and Fourth Circles in Infinite's cycle: a
++## long run's looks come in story order (1-1..4-5) and wrap round; each C3/C4
++## look's segments are its floor's: room themes, mob mix, circle, paint, water.
++func _inf_theme_cycle(r: InfiniteRun) -> void:
++	var order := []
++	var lap_end := -1
++	for k in 160:
++		var th := r.theme_of(k)
++		if not th in order:
++			order.append(th)
++		if lap_end < 0 and th == 22 and r.theme_of(k + 1) != 22:
++			lap_end = k
++	_check(order == DungeonGenerator.generated_floors(), "a long run's looks come in story order, 1-1 to 4-5 (%s)" % str(order))
++	var c3 := order.filter(func(t): return DungeonGenerator.circle_of(t) == 3)
++	var c4 := order.filter(func(t): return DungeonGenerator.circle_of(t) == 4)
++	_check(c3 == [12, 13, 14, 15, 16] and c4 == [18, 19, 20, 21, 22], "the Third Circle's 3-1..3-5 and the Fourth's 4-1..4-5 are in it (%s, %s)" % [str(c3), str(c4)])
++	_check(lap_end > 0 and r.theme_of(lap_end + 1) == 0, "after 4-5 (to depth %d) it wraps round to 1-1" % (lap_end + 1))
++	var ok := true
++	var why := ""
++	for f in c3 + c4:
++		var fid := String(GameData.story.floors[f].id)
++		var table := DungeonGenerator.mob_table(f)
++		var seen := {}
++		for sd in 12:
++			var rng := RandomNumberGenerator.new()
++			rng.seed = 7001 + sd * 31 + f
++			var origin := Vector2i(22, -44)
++			var l := DungeonGenerator.segment(rng, {"origin": origin, "box": 22, "floor": f, "rooms": 5 + sd % 2, "entry": origin + Vector2i(0, 11), "entry_dir": Vector2i(1, 0), "exit_dir": Vector2i(0, -1)})
++			for s in l.spawns:
++				seen[String(s.type)] = true
++				if not table.has(String(s.type)):
++					ok = false
++					why = "%s: a %s, not of its mix" % [fid, s.type]
++			for room in l.rooms:
++				if not (DungeonGenerator.theme_weights(f).has(room.theme) or room.theme in ["start", "arena"]):
++					ok = false
++					why = "%s: a room themed %s" % [fid, room.theme]
++			var paint: Dictionary = DungeonGenerator.THIRD_PAINT if DungeonGenerator.circle_of(f) == 3 else DungeonGenerator.FOURTH_PAINT
++			if int(l.get("floor", -1)) != f or int(l.get("circle", 0)) != DungeonGenerator.circle_of(f) or l.get("paint", {}) != paint or not l.get("water") is Dictionary:
++				ok = false
++				why = "%s: floor %s, circle %s, paint %s" % [fid, l.get("floor"), l.get("circle"), l.get("paint")]
++		var missing := table.keys().filter(func(id): return not seen.has(id))
++		if not missing.is_empty():
++			ok = false
++			why = "%s: never spawned %s" % [fid, str(missing)]
++	_check(ok, "each Third and Fourth Circle look's segments are its floor's: its room themes, its whole mob mix and nothing else, its circle's paint %s" % why)
++
++
++## (inf_themes 2026-12-23) Every Third and Fourth Circle look played in a run
++## matched to 4-1: on into a fresh segment of each (the dev console's "look"),
++## built, its mobs out (the floor's mix, 1-1's numbers, the floor's looks), its
++## circle's room light, a mob rift, a little fighting, its mobs killed. The
++## Third Circle's rain stays a story rule; the Fourth's hazards hit as Infinite's
++## mobs do (1-1 x the Threat).
++func _inf_c34_played() -> void:
++	var main := await _inf_main(13, "easy", 18)
++	await _until(func(): return main.infinite != null and main._floor_ready, 10.0)
++	var inf := main.infinite
++	var p := main.player
++	p.stats.hp = 99999.0
++	inf._rift_t = 9999.0
++	_check(inf.run.start_threat == InfiniteStart.matched(18).threat and inf.run.start_threat > 20, "a run matched to 4-1 starts at Threat %d" % inf.run.start_threat)
++	var minion := float(GameData.mob("skel_minion").damage)
++	var built_ok := true
++	var mobs_ok := true
++	var light_ok := true
++	var rain_ok := true
++	var rift_ok := true
++	var hazard_ok := true
++	var why := {}
++	var counts := []
++	for f in [12, 13, 14, 15, 16, 18, 19, 20, 21, 22]:
++		var fid := String(GameData.story.floors[f].id)
++		var said := inf.force_event("look", fid)
++		await _frames(3)
++		var seg := inf.chain.current
++		if seg == null or int(seg.layout.floor) != f or not is_instance_valid(seg.builder):
++			built_ok = false
++			why.built = "%s: %s" % [fid, said]
++			continue
++		var lay := seg.layout
++		p.stats.hp = 99999.0
++		if int(lay.circle) != DungeonGenerator.circle_of(f) or seg.builder.get_child_count() < 4 or not String(GameData.story.floors[f].name) in inf.title() \
++				or seg.builder.get_node_or_null("Walls") == null:
++			built_ok = false
++			why.built = "%s: circle %s, %d nodes, title %s" % [fid, lay.circle, seg.builder.get_child_count(), inf.title()]
++		if not (lay.get("water", {}) as Dictionary).is_empty() and seg.builder.water == null:
++			built_ok = false
++			why.built = "%s: its water isn't built" % fid
++		if not (lay.get("coins", {}) as Dictionary).is_empty() and seg.builder.find_children("CoinDrifts", "", false, false).is_empty():
++			built_ok = false
++			why.built = "%s: its coin drifts aren't built" % fid
++		# Its mobs: one for every spawn, of the floor's mix, Infinite's numbers, the floor's looks.
++		var table := DungeonGenerator.mob_table(f)
++		var mine := main.get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and not e.is_queued_for_deletion() \
++				and int(e.get_meta("segment", -99)) == seg.index and not GameData.mobs.get("minibosses", {}).has(e.id))
++		counts.append("%s %d" % [fid, mine.size()])
++		var bad := mine.filter(func(e): return not table.has(e.id) or e.floor_index != 0 or e.look_floor != f)
++		if mine.size() < lay.spawns.size() or lay.spawns.is_empty() or not bad.is_empty():
++			mobs_ok = false
++			why.mobs = "%s: %d mobs for %d spawns, %s" % [fid, mine.size(), lay.spawns.size(), str(bad.map(func(e): return "%s f%d lf%d" % [e.id, e.floor_index, e.look_floor]))]
++		if not mine.all(func(e): return String(e.custom_look.get("glb", "")) == String(MobModels.entry(e.id, f).get("glb", "")) and e.custom_look.get("paint") == MobModels.entry(e.id, f).get("paint")):
++			mobs_ok = false
++			why.mobs = "%s: a mob not in its floor's look" % fid
++		if main._env_color != main._circle_env(f).ambient:
++			light_ok = false
++			why.light = "%s: %s" % [fid, main._env_color]
++		# (Its open rooms' falling rain is only a look: a prop named Rain, no Rain rule node.)
++		if seg.builder.get_children().any(func(c): return c is Rain) or (is_instance_valid(Rain.current) and seg.builder.is_ancestor_of(Rain.current)):
++			rain_ok = false
++			why.rain = fid
++		if DungeonGenerator.circle_of(f) == 4:
++			var want := minion * FloorCurve.mult("damage", 0) * float(GameState.threat_scaling.enemy_damage)
++			if not is_equal_approx(FourthHazards.blow(seg.builder), want):
++				hazard_ok = false
++				why.hazard = "%s: %.1f, not %.1f" % [fid, FourthHazards.blow(seg.builder), want]
++			for ramp in seg.builder.get_children().filter(func(c): return c is FourthHazards.Ramp).slice(0, 2):
++				var w: RollingWeight = ramp.roll()
++				if not is_equal_approx(w.damage, float(Greed.cfg().get("weights", {}).get("damage", 1.4)) * want):
++					hazard_ok = false
++					why.hazard = "%s: a ramp's weight hits %.1f" % [fid, w.damage]
++		# In among them a moment (their attacks and the floor's pieces run), then a mob rift.
++		var busy: Dictionary = lay.rooms[0]
++		var most := -1
++		for room in lay.rooms:
++			var n: int = lay.spawns.filter(func(s): return int(s.room) == int(room.id)).size()
++			if n > most:
++				most = n
++				busy = room
++		p.global_position = inf.chain.nav.nearest_walkable(DungeonGenerator.room_center(busy.rect) + Vector3(1.5, 0, 1.5))
++		for e in mine:
++			if is_instance_valid(e) and e.global_position.distance_to(p.global_position) < 16.0:
++				e.alert()
++		await _secs(1.2)
++		var at := inf._rift_spot()
++		if at != Vector3.INF:
++			var before := {}
++			for e in main.get_tree().get_nodes_in_group("enemies"):
++				before[e.get_instance_id()] = true
++			inf.open_mob_rift(at, 3)
++			await _secs(float(GameData.infinite.mob_rifts.warn) + 0.4)
++			# (The rift's own: new, a segment's mob, not a summon; quick ones are already off after the hero.)
++			var out := main.get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and not before.has(e.get_instance_id()) \
++					and e.summoner == null and e.has_meta("segment"))
++			if out.size() < 3 or not out.all(func(e): return table.has(e.id) and e.look_floor == f):
++				rift_ok = false
++				why.rift = "%s: %s" % [fid, str(out.map(func(e): return e.id))]
++		else:
++			rift_ok = false
++			why.rift = "%s: no spot for a rift" % fid
++		# Killed: their deaths, drops and spills run too.
++		for e in main.get_tree().get_nodes_in_group("enemies"):
++			if e is Enemy and not e.health.dead and e != main.guardian:
++				e.health.take_hit(e.health.hp + 1.0, false, true)
++		await _secs(0.6)
++		inf._rift_t = 9999.0
++	_check(built_ok, "a fresh segment in each Third and Fourth Circle look builds: its circle, its rooms, water and coin drifts %s" % why.get("built", ""))
++	_check(mobs_ok, "its mobs come out, one for each spawn, of the floor's mix, at 1-1's numbers, in that floor's looks (%s) %s" % [", ".join(PackedStringArray(counts)), why.get("mobs", "")])
++	_check(light_ok, "with the room light of its circle %s" % why.get("light", ""))
++	_check(rain_ok, "the Third Circle's rain stays a story rule there (its open rooms only look rainy) %s" % why.get("rain", ""))
++	_check(hazard_ok, "the Fourth Circle's weights and stalls hit as Infinite's mobs do (1-1 x the Threat) %s" % why.get("hazard", ""))
++	_check(rift_ok, "and the mob rifts bring that floor's mobs %s" % why.get("rift", ""))
++	# 3-1's tormentors and lost souls wear their 3-1 variant there (MobModels floors).
++	inf.force_event("look", "3-1")
++	await _frames(2)
++	var tm := inf._spawn("tormentor", p.global_position + Vector3(3, 0, 0), inf.chain.current)
++	var v31 := MobModels.entry("tormentor", 12)
++	_check(v31 != MobModels.entry("tormentor", 0) and String(tm.custom_look.get("glb", "")) == String(v31.get("glb", "")) and tm.custom_look.get("paint") == v31.get("paint"), "a tormentor in a 3-1 segment wears its 3-1 look")
++	await _close(main)
++
++
++## The looks run `r`'s first `n` segments go through, in order (one entry
++## each time the look changes).
++func _inf_look_order(r: InfiniteRun, n: int) -> Array:
++	var out := []
++	for k in n:
++		var th := r.theme_of(k)
++		if out.is_empty() or int(out.back()) != th:
++			out.append(th)
++	return out
++
++
++## The mobs mob `id` brings in itself: its abilities' calls and summons
++## ("mob", "call": a hound's howl, a bell, the Calf's worship, a Guardian's
++## summons) and a partner that comes with it (partner_of: the Waster).
++func _calls_of(id: String) -> Array:
++	var out := []
++	var def := GameData.mob(id)
++	for a in (def.get("abilities", []) as Array) + (def.get("enrage_abilities", []) as Array):
++		var ab := GameData.ability(String(a))
++		for k in ["mob", "call"]:
++			if ab.has(k):
++				out.append(String(ab[k]))
++	for m in GameData.mobs.get("minibosses", {}):
++		if String(GameData.mob(String(m)).get("partner_of", "")) == id:
++			out.append(String(m))
++	return out
++
++
++## The .glb a character body wears ("" for none).
++func _body_glb(m: CharacterModel) -> String:
++	if m == null:
++		return ""
++	for c in m.get_children():
++		if c.scene_file_path != "":
++			return c.scene_file_path
++	return ""
++
++
++## Whether body `glb` is one of the new ones (AMSA's Tripo bodies and the new
++## Ajvar, all under assets/characters), not an old KayKit character
++## (assets/kaykit, kaykit2) or a Blender-built stand-in (assets/models).
++func _new_body(glb: String) -> bool:
++	return glb.begins_with("res://assets/characters/")
++
++
++## (inf_themes v2, AMSA 2026-12-23: no old or Classic looks anywhere) The
++## Third and Fourth Circle looks in Infinite (only the new looks remain: no
++## Hero, Mob or Guardian look option to pick Classic): every mob a segment of 3-1..3-5 or 4-1..4-5 can
++## bring (its floor's mix, which its secret rooms' guards, elite packs and mob
++## rifts draw from too, the Guardians a segment can hold, and what they all call
++## in) wears its Tripo body there, never a KayKit or Blender-built stand-in;
++## then in a segment of each look for real, with every body standing in it.
++## (Round 3) And what else a player meets there: a rift's platform skeleton in
++## each look (its circle's Tripo skeleton, MobModels.SKELETONS), Grave Call's
++## risen skeleton (the Damned Minion's), both on their own clips only and at a
++## skeleton's size; a rift entered from a segment dresses its skeletons in that
++## segment's look; no room event (the Risen Ossuary's KayKit bones) comes up.
++func _test_infinite_bodies() -> void:
++	print("infinite: bodies")
++	_check(not Settings.DEFAULTS.has("hero_look") and not Settings.DEFAULTS.has("mob_look") and not Settings.DEFAULTS.has("guardian_look"), "no Hero, Mob or Guardian look option is left to pick Classic")
++	var guardians: Array = GameData.mobs.get("minibosses", {}).keys().filter(func(i): return not String(i).begins_with("_") \
++			and not GameData.mob(String(i)).get("circle_boss", false) and not GameData.mob(String(i)).has("partner_of"))
++	var looks: Array = DungeonGenerator.generated_floors().filter(func(f): return DungeonGenerator.circle_of(f) >= 3)
++	var pools := {}
++	var old := []
++	for f in looks:
++		var ids := {}
++		for id in DungeonGenerator.mob_table(f):
++			ids[String(id)] = true
++		for g in guardians:
++			ids[String(g)] = true
++		var more := true
++		while more:
++			more = false
++			for id in ids.keys():
++				for called in _calls_of(id):
++					if not ids.has(called):
++						ids[called] = true
++						more = true
++		pools[f] = ids
++		for id in ids:
++			var e := MobModels.entry(id, f)
++			var glb := String(e.get("glb", ""))
++			if not (bool(e.get("tripo", false)) and _new_body(glb) and ResourceLoader.exists(glb)):
++				old.append("%s on %s (%s)" % [id, GameData.story.floors[f].id, glb.get_file() if glb != "" else "its mobs.json look"])
++	var kinds := {}
++	for f in pools:
++		kinds.merge(pools[f])
++	_check(pools.size() == 10 and old.is_empty(), "every mob a 3-1..3-5 or 4-1..4-5 segment can bring (%d kinds: the floors' mixes, %d Guardians, what they call in) has its Tripo body on each of those floors (old: %s)" \
++			% [kinds.size(), guardians.size(), ", ".join(PackedStringArray(old))])
++
++	# For real: a fresh segment of each look in a run from a 4-4 save, every one of its pool spawned there.
++	var main := await _inf_main(17, "easy", 21)
++	await _until(func(): return main.infinite != null and main._floor_ready, 10.0)
++	var inf := main.infinite
++	var p := main.player
++	inf._rift_t = 9999.0
++	var hero_body := _body_glb(p.model)
++	_check(hero_body == Player.AJVAR_PATH, "the hero is the new Ajvar (%s)" % hero_body.get_file())
++	var worn := []
++	var stand := []
++	var counts := []
++	var plat := []
++	for i in looks.size():
++		var f: int = looks[i]
++		var fid := String(GameData.story.floors[f].id)
++		inf.force_event("look", fid)
++		await _frames(3)
++		var seg := inf.chain.current
++		if seg == null or int(seg.layout.floor) != f:
++			worn.append("%s: no segment" % fid)
++			continue
++		p.stats.hp = 99999.0
++		# Its own spawns are out; the rest of its pool goes in beside them (a share of the Guardians each look).
++		var have := {}
++		for e in main.get_tree().get_nodes_in_group("enemies"):
++			if e is Enemy:
++				have[e.id] = true
++		var k := 0
++		for id in pools[f]:
++			if have.has(id) or (id in guardians and guardians.find(id) % looks.size() != i) or GameData.mob(id).has("partner_of"):
++				continue
++			var a := TAU * k / 9.0
++			k += 1
++			var at := inf.chain.nav.nearest_walkable(p.global_position + Vector3(cos(a), 0, sin(a)) * (7.0 + (k % 3) * 2.5))
++			inf._spawn(id, at, seg)
++		await _frames(2)
++		var mobs := main.get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and not e.is_queued_for_deletion())
++		counts.append("%s %d" % [fid, mobs.size()])
++		for e: Enemy in mobs:
++			var want := String(MobModels.entry(e.id, f).get("glb", ""))
++			var body := _body_glb(e.model)
++			if not (bool(e.custom_look.get("tripo", false)) and body == want and _new_body(body)):
++				worn.append("%s on %s wears %s" % [e.id, fid, body.get_file()])
++		# And nothing else standing there wears an old body (the hero, NPCs, anyone).
++		var stack: Array[Node] = [main]
++		while not stack.is_empty():
++			var n: Node = stack.pop_back()
++			stack.append_array(n.get_children())
++			var cm := n as CharacterModel
++			if cm and not cm.dead and not _new_body(_body_glb(cm)):
++				stand.append("%s on %s: %s" % [cm.get_parent().name, fid, _body_glb(cm).get_file()])
++		# A rift's platform skeleton in this look: walking, then cut down.
++		var pm := PlatformMob.skeleton(main.world, 0.0, 3.0, 0.0, 0.5, f)
++		pm.position = p.global_position + Vector3(40, 0, 40)
++		pm.walk_at(2.4)
++		var plat_clips := {}
++		for t in 8:
++			await get_tree().physics_frame
++			plat_clips[String(pm.model.anim.current_animation)] = true
++		var plat_glb := _body_glb(pm.model)
++		var plat_h := _body_height(pm.model)
++		pm.kill()
++		for t in 4:
++			await get_tree().physics_frame
++			plat_clips[String(pm.model.anim.current_animation)] = true
++		var plat_want := String(MobModels.entry(MobModels.skeleton_for(f)).get("glb", ""))
++		if not (plat_glb == plat_want and _new_body(plat_glb) and not pm.look.is_empty()):
++			plat.append("%s: %s" % [fid, plat_glb.get_file()])
++		if plat_h < 1.5 or plat_h > 2.4:
++			plat.append("%s: %.2f m tall" % [fid, plat_h])
++		var plat_own := plat_clips.keys().filter(func(c): return c != "")
++		if plat_own.is_empty() or not plat_own.all(func(c): return String(c).begins_with(pm.model.own_prefix)) or not plat_clips.has("own/Death"):
++			plat.append("%s clips %s" % [fid, plat_own])
++		pm.queue_free()
++		_clear_enemies(main)
++		await _frames(2)
++	_check(worn.is_empty(), "spawned in a segment of each look, every one wears its Tripo body (%s) %s" % [", ".join(PackedStringArray(counts)), ", ".join(PackedStringArray(worn))])
++	_check(stand.is_empty(), "and no body standing in any of them is an old KayKit or stand-in one %s" % ", ".join(PackedStringArray(stand)))
++	_check(plat.is_empty(), "a rift's platform skeleton in each look wears its circle's Tripo skeleton, on its own walk, run and death, 1.5-2.4 m tall %s" % ", ".join(PackedStringArray(plat)))
++	# (round 5) A Second Circle rift's skeleton wears the Skeleton Warrior's Second Circle variant (MobModels.wear_floor).
++	var pm2 := PlatformMob.skeleton(main.world, 0.0, 3.0, 0.0, 0.5, 7)
++	await _frames(2)
++	_check(MobModels.skeleton_for(7) == "skel_warrior" and _wears_floor_variant(pm2.model, "skel_warrior", 7) and not _wears_floor_variant(pm2.model, "skel_warrior", 13),
++		"a Second Circle rift's skeleton wears the Skeleton Warrior's Second Circle colours (its bone paint and collar)")
++	pm2.queue_free()
++	_check(main.room_event == null, "no room event comes up in Infinite (the Risen Ossuary's old bones stay on story floors)")
++	# Grave Call's risen skeleton, at a held foe of this look.
++	var seg_now := inf.chain.current
++	var foe := inf._spawn("skel_warrior", inf.chain.nav.nearest_walkable(p.global_position + Vector3(3.0, 0, 0)), seg_now)
++	foe.health.max_hp = 99999
++	foe.health.reset()
++	foe.state = "stagger"
++	foe._t = 999.0
++	var minion := inf._spawn("skel_minion", inf.chain.nav.nearest_walkable(p.global_position + Vector3(-6.0, 0, 6.0)), seg_now)
++	minion.make_dormant()
++	await _frames(2)
++	var ally := GraveAlly.raise(p, p.global_position + Vector3(-1.5, 0, 0), 0.5, 6.0)
++	var ally_glb := _body_glb(ally.model)
++	_check(not ally.look.is_empty() and ally_glb == String(MobModels.entry(GraveAlly.BODY).get("glb", "")) and _new_body(ally_glb),
++		"Grave Call raises the Damned Minion's Tripo skeleton (%s), not the KayKit one" % ally_glb.get_file())
++	var ally_h := _body_height(ally.model)
++	var minion_h := _body_height(minion.model)
++	_check(minion_h > 0.0 and absf(ally_h - minion_h) / minion_h < 0.05 and is_equal_approx(ally.model.scale.x, minion.model.scale.x),
++		"the size of a Damned Minion on the floor (%.2f m, the mob %.2f m)" % [ally_h, minion_h])
++	var hp0 := foe.health.hp
++	var ally_clips := {}
++	var t_end := Time.get_ticks_msec() + 3000
++	while Time.get_ticks_msec() < t_end and is_instance_valid(ally):
++		await get_tree().physics_frame
++		ally_clips[String(ally.model.anim.current_animation)] = true
++	ally.life = 0.05
++	for t in 12:
++		await get_tree().physics_frame
++		if is_instance_valid(ally):
++			ally_clips[String(ally.model.anim.current_animation)] = true
++	var ally_own := ally_clips.keys().filter(func(c): return c != "")
++	_check(not ally_own.is_empty() and ally_own.all(func(c): return String(c).begins_with("own/")) and ally_clips.has("own/Slash") and ally_clips.has("own/Death"),
++		"it climbs out, hacks at the foe and crumbles on its own clips only %s" % [ally_own])
++	_check(foe.health.hp < hp0, "and its blows land (%d)" % (hp0 - foe.health.hp))
++	_clear_enemies(main)
++	await _frames(2)
++	# A rift entered from this segment: its skeletons wear this look's circle's.
++	var lf := int(seg_now.layout.floor)
++	inf._rift_seg = seg_now
++	main.enter_rift(null, "", "easy")
++	await _until(func(): return main._rift != null and is_instance_valid(main._rift) and main._rift.course != null, 6.0)
++	await _frames(3)
++	var rift: BonusStage = main._rift
++	if rift:
++		rift.spawn_mob({"kind": "skeleton", "w": 2.0}, rift.spawn.x + 30.0, rift.spawn.y)
++		await _frames(3)
++		var rift_bodies := []
++		for mm in rift._mobs:
++			var rpm := mm.node as PlatformMob
++			if is_instance_valid(rpm) and rpm.kind == PlatformMob.Kind.SKELETON:
++				rift_bodies.append(_body_glb(rpm.model).get_file())
++		var want_rift := String(MobModels.entry(MobModels.skeleton_for(lf)).get("glb", "")).get_file()
++		_check(rift.look_floor == lf and not rift_bodies.is_empty() and rift_bodies.all(func(b): return b == want_rift),
++			"a rift entered from a segment of %s: its skeletons are the %s's Tripo body (%s)" % [GameData.story.floors[lf].id, MobModels.skeleton_for(lf), ", ".join(PackedStringArray(rift_bodies))])
++		rift._finish(false, 0, "test over")
++		await _until(func(): return main._rift == null and main._floor_ready, 8.0)
++	else:
++		_check(false, "a rift entered from a segment opens")
++	await _close(main)
++
++
++## Whether body `m` shows mob `id`'s variant for floor `floor_index` (its
++## tripo "floors" blocks for that circle and floor): every "paint" texture on a
++## surface of it and every "held_add" prop on it. False when there is none.
++func _wears_floor_variant(m: CharacterModel, id: String, floor_index: int) -> bool:
++	var e: Variant = GameData.mob_models.get(id)
++	var t: Variant = e.get("tripo") if e is Dictionary else null
++	var floors: Variant = t.get("floors") if t is Dictionary else null
++	if not floors is Dictionary:
++		return false
++	var want_tex := []
++	var want_glb := []
++	for k in MobModels.floor_keys(floor_index):
++		var b: Variant = (floors as Dictionary).get(k)
++		if not b is Dictionary:
++			continue
++		var pt: Variant = b.get("paint")
++		if pt is Dictionary:
++			for v in (pt as Dictionary).values():
++				want_tex.append(String(v))
++		var add: Variant = b.get("held_add")
++		if add is Array:
++			for h in add:
++				want_glb.append(String(h.get("glb", "")))
++	if want_tex.is_empty() and want_glb.is_empty():
++		return false
++	var tex := {}
++	for mi in m.meshes:
++		if is_instance_valid(mi) and mi.mesh != null:
++			for i in mi.mesh.get_surface_count():
++				var mat := mi.get_surface_override_material(i) as BaseMaterial3D
++				if mat and mat.albedo_texture:
++					tex[mat.albedo_texture.resource_path] = true
++	var glbs := {}
++	for n in m.find_children("*", "Node3D", true, false):
++		if n.scene_file_path != "":
++			glbs[n.scene_file_path] = true
++	return want_tex.all(func(x): return tex.has(x)) and want_glb.all(func(x): return glbs.has(x))
++
++
++## A body's height in metres as it stands (its meshes' boxes, in the world).
++func _body_height(m: CharacterModel) -> float:
++	var top := -INF
++	var low := INF
++	for mi in m.meshes:
++		if is_instance_valid(mi) and mi.mesh != null:
++			var b: AABB = mi.global_transform * mi.get_aabb()
++			top = maxf(top, b.end.y)
++			low = minf(low, b.position.y)
++	return top - low if top > low else 0.0
++
++
++## (inf_themes round 4, AMSA 2026-12-23: no old looks anywhere) The Risen
++## Ossuary on a story floor of each circle: its seven dead wear that circle's
++## Tripo skeleton (MobModels.SKELETONS), lying as their own death clip leaves
++## them; opened, what gets up climbs out of the floor in a Tripo body; no
++## KayKit body in the event, before or after.
++func _test_ossuary_bodies() -> void:
++	print("ossuary: bodies")
++	var bad := []
++	var seen := []
++	for f in [1, 7, 13, 19]:
++		DungeonGenerator.force_event = "risen_ossuary"
++		var main := await _main(f)
++		await _frames(3)
++		var fid := String(GameData.story.floors[f].id)
++		var ev: RoomEvent = main.room_event
++		if ev == null or ev.id != "risen_ossuary":
++			bad.append("%s: no Risen Ossuary" % fid)
++			await _close(main)
++			continue
++		var p := main.player
++		p.input_enabled = false
++		p.stats.hp = 99999.0
++		var want := String(MobModels.entry(MobModels.skeleton_for(f)).get("glb", ""))
++		var lying := ev.get_children().filter(func(c): return c is CharacterModel)
++		for cm: CharacterModel in lying:
++			var glb := _body_glb(cm)
++			var clip := String(cm.anim.assigned_animation) if cm.anim else ""
++			if glb != want or not _new_body(glb) or not cm.dead or not clip.begins_with("own/"):
++				bad.append("%s dead: %s %s" % [fid, glb.get_file(), clip])
++			# (round 5) the Second Circle's wear its Second Circle colours (MobModels.wear_floor)
++			if MobModels.has_floor_variant(MobModels.skeleton_for(f), f) and not _wears_floor_variant(cm, MobModels.skeleton_for(f), f):
++				bad.append("%s dead: not in its floor's variant" % fid)
++		seen.append("%s %d x %s%s" % [fid, lying.size(), MobModels.skeleton_for(f), " (its floor's variant)" if MobModels.has_floor_variant(MobModels.skeleton_for(f), f) else ""])
++		if lying.size() != 7:
++			bad.append("%s: %d dead" % [fid, lying.size()])
++		var before := {}
++		for e in get_tree().get_nodes_in_group("enemies"):
++			before[e] = true
++		ev._chest.interact(p)
++		# (The event raises them in its _process: wait for that rendered frame,
++		# not for physics ticks, several of which can pass in one slow frame.)
++		await _until(func(): return ev.state != "waiting", 3.0)
++		await _frames(1)
++		var risen := get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and not before.has(e))
++		var climbing := 0
++		for e: Enemy in risen:
++			var glb := _body_glb(e.model)
++			if not (bool(e.custom_look.get("tripo", false)) and _new_body(glb)):
++				bad.append("%s risen %s: %s" % [fid, e.id, glb.get_file()])
++			if e.model.position.y < -0.3:
++				climbing += 1
++		if risen.size() < 4 or climbing < 4:
++			bad.append("%s: %d risen, %d climbing out of the floor" % [fid, risen.size(), climbing])
++		# Nothing in the event, or standing near it, wears a KayKit body.
++		var stack: Array[Node] = [main]
++		while not stack.is_empty():
++			var n: Node = stack.pop_back()
++			stack.append_array(n.get_children())
++			var cm := n as CharacterModel
++			if cm and cm.is_inside_tree() and (cm.get_parent() == ev or cm.global_position.distance_to(ev.center) < 8.0) and not _new_body(_body_glb(cm)):
++				bad.append("%s near the event: %s" % [fid, _body_glb(cm).get_file()])
++		await _close(main)
++	DungeonGenerator.force_event = ""
++	_check(bad.is_empty(), "the Risen Ossuary in each circle: its seven dead wear that circle's Tripo skeleton, lying in their own death clip, and what gets up climbs out of the floor in a Tripo body; no KayKit body in it (%s) %s" % [", ".join(PackedStringArray(seen)), ", ".join(PackedStringArray(bad))])
+ 
+ 
+ func _test_infinite_threat() -> void:
+@@ -15763,11 +16290,27 @@ func _test_infinite_start() -> void:
+ 	var hp_story := FloorCurve.mult("hp", deep, 1.0) / FloorCurve.mult("hp", 0, 1.0)
+ 	var dmg_story := FloorCurve.mult("damage", deep, 1.0) / FloorCurve.mult("damage", 0, 1.0)
+ 	var sc := InfiniteRun.scaling(md.threat)
++	var deep_id := String(GameData.story.floors[deep].id)
+ 	_check(absf(sc.enemy_hp / hp_story - 1.0) < 0.15 and absf(sc.enemy_damage / dmg_story - 1.0) < 0.15,
+-		"3-6: Threat %d gives mobs about 3-6's health (x%.2f vs x%.2f) and damage (x%.2f vs x%.2f)" % [md.threat, sc.enemy_hp, hp_story, sc.enemy_damage, dmg_story])
++		"%s: Threat %d gives mobs about %s's health (x%.2f vs x%.2f) and damage (x%.2f vs x%.2f)" % [deep_id, md.threat, deep_id, sc.enemy_hp, hp_story, sc.enemy_damage, dmg_story])
+ 	_check(md.threat == roundi(deep * InfiniteStart.threat_per_floor()) and md.threat > 0, "Threat = floor x threat_per_floor (%.2f a floor)" % InfiniteStart.threat_per_floor())
+-	_check(md.level == int(st.hero_level[deep]) and md.item_level == deep + 1, "3-6: hero level %d (data), gear of item level %d (3-6's drops)" % [md.level, md.item_level])
++	_check(md.level == int(st.hero_level[deep]) and md.item_level == deep + 1, "%s: hero level %d (data), gear of item level %d (%s's drops)" % [deep_id, md.level, md.item_level, deep_id])
+ 	_check(InfiniteStart.matched(Main.BOSS_FLOOR).threat < InfiniteStart.matched(Main.COURT_FLOOR).threat and InfiniteStart.matched(Main.COURT_FLOOR).threat < md.threat, "deeper floors start higher")
++	# (inf_themes) The Fourth Circle's floors (4-1..4-6, 18-23; 3-6 isn't the end any more).
++	_check(Main.LAST_FLOOR == 23 and (st.hero_level as Array).size() >= Main.LAST_FLOOR + 1, "the hero level list covers every story floor to %s (%d of %d)" % [deep_id, (st.hero_level as Array).size(), Main.LAST_FLOOR + 1])
++	var c4_ok := true
++	var c4_rows := []
++	var prev := InfiniteStart.matched(Main.CHAPEL_FLOOR)
++	for f in range(18, 24):
++		var mf := InfiniteStart.matched(f)
++		var r_hp: float = InfiniteRun.scaling(mf.threat).enemy_hp / (FloorCurve.mult("hp", f, 1.0) / FloorCurve.mult("hp", 0, 1.0))
++		c4_rows.append("%s T%d L%d i%d" % [GameData.story.floors[f].id, mf.threat, mf.level, mf.item_level])
++		c4_ok = c4_ok and mf.floor == f and mf.threat > prev.threat and mf.level >= prev.level and mf.level == int(st.hero_level[f]) \
++				and mf.item_level == f + 1 and mf.item_level <= mf.level + int(Damage.m2("equip_level_gap", 5)) and absf(r_hp - 1.0) < 0.15 \
++				and InfiniteStart.floor_text(f).begins_with("4-%d" % (f - 17)) and ("Threat %d" % mf.threat) in InfiniteStart.party_line(f)
++		prev = mf
++	_check(c4_ok, "4-1 to 4-6 each start deeper than the floor before, with the story's hero level, its drops' item level and its mobs' health (%s)" % ", ".join(PackedStringArray(c4_rows)))
++	_check(InfiniteStart.matched(40).floor == Main.LAST_FLOOR and InfiniteStart.matched(40).threat == md.threat, "a record past the last floor counts as %s" % deep_id)
+ 
+ 	# The record: filled from the save slots on the first read, then raised as floors are reached.
+ 	for id in range(SaveGame.AUTOSAVE, SaveGame.count() + 1):
+@@ -15787,8 +16330,15 @@ func _test_infinite_start() -> void:
+ 	var story := await _main(7)
+ 	_check(InfiniteStart.deepest_story_floor() == 7, "a story floor loaded counts (2-2: %d)" % InfiniteStart.deepest_story_floor())
+ 	await _close(story)
++	# A save that reached the Fourth Circle (4-4) fills the record with it.
++	SaveGame.write_slot(4, {"name": "Deep", "difficulty": "normal", "floor": 20, "deepest": 21}, "manual", SaveGame.now())
++	Profile.data.stats.erase(InfiniteStart.STAT)
++	Profile.data.stats.erase(InfiniteStart.FILLED)
++	_check(InfiniteStart.deepest_story_floor() == 21 and "4-4" in InfiniteStart.menu_line(21), "a save that reached 4-4 fills the record (%d): %s" % [InfiniteStart.deepest_story_floor(), InfiniteStart.menu_line(21)])
++	SaveGame.erase(4)
++	InfiniteStart.set_record(0)
+ 
+-	# A new run matched to 3-6: the Threat, the hero, the kit.
++	# A new run matched to the last floor (4-6): the Threat, the hero, the kit.
+ 	var main := await _inf_main(31, "easy", deep)
+ 	await _until(func(): return main.infinite != null and main._floor_ready, 10.0)
+ 	var inf := main.infinite
+@@ -15822,8 +16372,63 @@ func _test_infinite_start() -> void:
+ 	var lv := p.stats.level
+ 	inf.tick(0.01)
+ 	_check(p.stats.level == lv and inf.run.start_threat == md.threat, "and nothing is applied again as it goes on")
++	# (inf_themes v2, AMSA 2026-12-23) From a Fourth Circle save: 4-1's look first, its mobs 4-1's.
++	var gen := DungeonGenerator.generated_floors()
++	var first_mobs := main.get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and int(e.get_meta("segment", -99)) == inf.chain.current.index \
++			and not GameData.mobs.get("minibosses", {}).has(e.id))
++	_check(inf.run.first_look == 18 and inf.run.theme_of(0) == 18 and int(inf.chain.current.layout.floor) == 18 and String(GameData.story.floors[18].name) in inf.title(),
++			"this run from %s starts in 4-1's look (%s)" % [deep_id, inf.title()])
++	_check(not first_mobs.is_empty() and first_mobs.all(func(e): return DungeonGenerator.mob_table(18).has(e.id) and e.look_floor == 18),
++			"its first segment's mobs are 4-1's, in 4-1's looks (%d: %s)" % [first_mobs.size(), ", ".join(PackedStringArray(first_mobs.slice(0, 8).map(func(e): return e.id)))])
++	_check(copy.first_look == 18 and copy.theme_of(0) == 18, "a run carried over keeps where its looks started")
+ 	await _close(main)
+ 
++	# From a Third Circle save (3-6): 3-1's look first, then on in story order to 4-5, round through 1-1 and back to 3-1.
++	var r3 := InfiniteRun.create({"id": "d", "name": "Deep", "difficulty": "easy"}, 40)
++	InfiniteStart.apply(r3, null, 17)
++	var from3: Array = gen.slice(gen.find(12)) + gen.slice(0, gen.find(12)) + [12]
++	var order3 := _inf_look_order(r3, 240)
++	_check(r3.first_look == 12 and r3.theme_of(0) == 12 and order3.slice(0, from3.size()) == from3,
++			"a run matched to 3-6 starts in 3-1's look, then on in story order to 4-5, round through 1-1 and back to 3-1 (%s)" % str(order3.slice(0, from3.size())))
++
++	# From a Fourth Circle save (4-4, and 4-6): 4-1's look first, then 4-2..4-5 and round to 1-1.
++	var r4 := InfiniteRun.create({"id": "d", "name": "Deep", "difficulty": "easy"}, 41)
++	InfiniteStart.apply(r4, null, 21)
++	var order4 := _inf_look_order(r4, 240)
++	var r6 := InfiniteRun.create({"id": "d", "name": "Deep", "difficulty": "easy"}, 42)
++	InfiniteStart.apply(r6, null, Main.LAST_FLOOR)
++	_check(r4.first_look == 18 and r4.theme_of(0) == 18 and order4.slice(0, 8) == [18, 19, 20, 21, 22, 0, 1, 2] and r6.theme_of(0) == 18,
++			"a run matched to 4-4 (or 4-6) starts in 4-1's look, then 4-2..4-5 and round to 1-1 (%s)" % str(order4.slice(0, 8)))
++	var starts_ok := true
++	var starts_why := ""
++	for f in Main.LAST_FLOOR + 1:
++		var want := 0 if f < 12 else (12 if f < 18 else 18)
++		var r := InfiniteRun.create({"id": "d", "name": "Deep", "difficulty": "easy"}, 50 + f)
++		InfiniteStart.apply(r, null, f)
++		if InfiniteRun.look_start(f) != want or r.theme_of(0) != want:
++			starts_ok = false
++			starts_why = "%s starts at %d" % [GameData.story.floors[f].id, r.theme_of(0)]
++	_check(starts_ok, "runs matched to the First and Second Circles start at 1-1 as before, the Third's at 3-1, the Fourth's at 4-1 %s" % starts_why)
++
++	# The story hero from a Fourth Circle save goes down into 4-1's look (at Threat 0, as before).
++	var sm := await _main(20)
++	await _until(func(): return sm._floor_ready, 10.0)
++	var st_data := sm._run_data()
++	st_data["floor"] = 20
++	st_data["deepest"] = 21
++	st_data["hub"] = true
++	await _close(sm)
++	Main.autostart_floor = -1
++	Main.story_infinite = {"enter": true, "data": st_data}
++	var hm: Main = load("res://scenes/main.tscn").instantiate()
++	get_tree().root.add_child(hm)
++	await _until(func(): return hm.infinite != null and hm._floor_ready, 15.0)
++	var hinf := hm.infinite
++	_check(hinf != null and hinf.story_hero and hinf.run.first_look == 18 and int(hinf.chain.current.layout.floor) == 18 and hinf.run.threat() == 0,
++			"the story hero from a 4-3 save (deepest 4-4) goes down into 4-1's look, at Threat %d (%s)" % [hinf.run.threat() if hinf else -1, hinf.title() if hinf else "no run"])
++	Main.story_infinite = {}
++	await _close(hm)
++
+ 	# "Start from Threat 0": the old way.
+ 	main = await _inf_main(32, "easy", deep, true)
+ 	await _until(func(): return main.infinite != null and main._floor_ready, 10.0)
+@@ -20187,12 +20792,27 @@ func _test_coop_infinite() -> void:
+ 	for peer in [bob, cid]:
+ 		_probe(peer, {"c": "goto", "x": main.hub.gate.global_position.x + (1.0 if peer == bob else -1.0), "z": main.hub.gate.global_position.z + 2.0})
+ 	await get_tree().create_timer(1.0).timeout
++	# (inf_themes) The way down leads into the Fourth Circle's look (4-3):
++	# the host's plans say so, and every PC builds it from them.
++	for j in [inf.run.segment + 1, inf.run.segment + 2]:
++		var pl := inf.run.plan(j)
++		pl.floor = 20
++		pl.lair = ""
++		pl.guardian = ""
+ 	main._leave_hub(false)
+ 	_check(await _until(func(): return inf.state == "segment" and main._floor_ready, 20.0), "everyone at the Gates: back down")
+ 	for x in who:
+ 		_check(await _net_until(x, func(r): return r.has("inf") and r.inf.state == "segment" and int(r.inf.cur) == inf.run.segment, 30.0), "%s too" % x)
+ 	await get_tree().create_timer(1.5).timeout
+ 	_check(inf.run.clock > c0 + 0.5, "the run goes on (%.1f)" % inf.run.clock)
++	var c4_sigs := _inf_sigs(inf)
++	var c4_table := DungeonGenerator.mob_table(20)
++	var c4_mobs := main.get_tree().get_nodes_in_group("enemies").filter(func(e): return e is Enemy and not e.health.dead and c4_table.has(e.id))
++	_check(int(inf.chain.current.layout.floor) == 20 and main._env_color == Main.ENV_FOURTH.ambient and c4_mobs.size() >= 3, "down into 4-3's look, in the Fourth Circle's light, its mobs about (%d)" % c4_mobs.size())
++	for x in who:
++		_check(await _net_until(x, func(r): return r.inf.segs.map(func(s): return s.sig) == c4_sigs and r.inf.segs.all(func(s): return int(s.get("theme", -1)) == 20) \
++				and r.remote.filter(func(e): return c4_table.has(String(e.id)) and int(e.get("lf", -1)) == 20).size() >= 3, 20.0),
++				"%s builds the same 4-3 segments from the host's plans, its mobs in their 4-3 looks" % x)
+ 	_inf_calm(main)
+ 
+ 	# A fall, a spirit, and the Reviver, paid by a teammate.

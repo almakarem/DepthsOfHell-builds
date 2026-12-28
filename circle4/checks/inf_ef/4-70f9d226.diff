@@ -1,0 +1,51 @@
+diff --git a/tests/infinite_rematch_tests.gd b/tests/infinite_rematch_tests.gd
+index 6546e3d2..d03c8083 100644
+--- a/tests/infinite_rematch_tests.gd
++++ b/tests/infinite_rematch_tests.gd
+@@ -138,6 +138,10 @@ func _rematch(id: String, seed_value: int) -> void:
+ 	for n in main.entities.get_children():
+ 		had[n] = true
+ 	var crystals0: int = p.inventory.crystals
++	var bag0 := {}
++	for it in p.inventory.slots:
++		if it:
++			bag0[it] = true
+ 	main._start_cursed_boss(main._altar)
+ 	var c := main._cursed_boss
+ 	_check(c != null and c.id == id and bool(c.get("cursed")) and not Enemy.kill_writes_story(), "%s: the altar raises his cursed form" % id)
+@@ -170,13 +174,30 @@ func _rematch(id: String, seed_value: int) -> void:
+ 	_check(got >= lo and got <= hi and got < story_lo, "%s: his crystals are the run's (%d; %d-%d at Threat %d, his story floor's would be %d or more)" % [id, got, lo, hi, inf.run.threat(), story_lo])
+ 	# His gear: at the run's level, his own legendary too; nothing of the story's.
+ 	var lv := ItemFactory.drop_level(0)
+-	var gear: Array = fresh.filter(func(pk): return pk.item != null and pk.item.kind in [Item.Kind.WEAPON, Item.Kind.ARMOR, Item.Kind.JEWELRY])
+-	var levels: Array = gear.map(func(pk): return "%s %d" % [pk.item.id, pk.item.level])
+-	_check(gear.size() >= 3 and gear.all(func(pk): return pk.item.level == lv), "%s: his gear at the run's level %d, not his story floor's %d (%s)" % [id, lv, ItemFactory.drop_level(InfiniteMode.lair_floor(id)), ", ".join(PackedStringArray(levels))])
++	var kinds := [Item.Kind.WEAPON, Item.Kind.ARMOR, Item.Kind.JEWELRY]
++	var gear: Array = fresh.filter(func(pk): return pk.item != null and pk.item.kind in kinds).map(func(pk): return pk.item)
++	var where := {}
++	for it in gear:
++		where[it] = "floor"
++	# (12-26) and what fell in the hero's reach, now in his bag, as the crystals above: a boss
++	# that charges him (Behemoth) can fall at his feet, and loot is picked up on touch
++	for it in p.inventory.slots:
++		if it and not bag0.has(it) and not where.has(it) and it.kind in kinds:
++			gear.append(it)
++			where[it] = "bag"
++	# The altar's rewards (cursed_altar.rewards.boss, a cursed piece each): where each one went, floor
++	# or bag; one not found is MISSING (a fault in the game, not in this count)
++	var want: Array = GameData.mobs.get("cursed_altar", {}).get("rewards", {}).get("boss", [])
++	var cursed: Array = gear.filter(func(it): return it.rarity == "cursed")
++	var told: Array = []
++	for i in maxi(want.size(), cursed.size()):
++		told.append(("%s %d on the %s" % [cursed[i].id, cursed[i].level, where[cursed[i]]]) if i < cursed.size() else "MISSING")
++	var others: Array = gear.filter(func(it): return it.rarity != "cursed").map(func(it): return "%s %d on the %s" % [it.id, it.level, where[it]])
++	_check(cursed.size() == want.size() and gear.all(func(it): return it.level == lv), "%s: his gear at the run's level %d, not his story floor's %d (his %d rewards %s: %s%s)" % [id, lv, ItemFactory.drop_level(InfiniteMode.lair_floor(id)), want.size(), str(want), ", ".join(PackedStringArray(told)), ("; besides: " + ", ".join(PackedStringArray(others))) if not others.is_empty() else ""])
+ 	var own := {"verrier": "sceptre_of_rule", "olivier": "olivier_balance"}
+ 	if own.has(id):
+-		var sig: Array = gear.filter(func(pk): return pk.item.id == own[id])
+-		_check(sig.size() == 1 and sig[0].item.rarity == "legendary" and sig[0].item.level == lv, "%s: his own legendary (%s), at the run's level" % [id, own[id]])
++		var sig: Array = gear.filter(func(it): return it.id == own[id])
++		_check(sig.size() == 1 and sig[0].rarity == "legendary" and sig[0].level == lv, "%s: his own legendary (%s), at the run's level" % [id, own[id]])
+ 	var story_drops: Array = fresh.filter(func(pk): return pk.type in [Pickup.Type.KEY, Pickup.Type.JOURNAL])
+ 	_check(story_drops.is_empty(), "%s: no key, no journal page" % id)
+ 	# Nothing for the story; the Profile's notes as anywhere.

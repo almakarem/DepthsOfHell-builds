@@ -1,0 +1,1114 @@
+diff --git a/data/infinite.json b/data/infinite.json
+index 787901ee..f9a6fde0 100644
+--- a/data/infinite.json
++++ b/data/infinite.json
+@@ -102,6 +102,11 @@
+     "portal_after": 3.5
+   },
+ 
++  "_lair_olivier": "Olivier's lair (inf-olivier 2026-12-23; InfiniteMode.olivier_lair_mults). Behemoth and Verrier keep their own floor's numbers in a lair (1-6, 2-6) and the Threat goes on top. Olivier's are 4-6's (difficulty.json floor_overrides.olivier, the end of the game), far too much on top of the Threat early on, so they are ridden back down the story's floor curve to floor index numbers_floor first (5 = 1-6, where Behemoth's come from: a fight of Behemoth's size at any Threat; 11 = 2-6 would make it Verrier's floor, 23 his full 4-6 numbers). Then his kind's difficulty multipliers, the bosses' Threat growth and the party's, as for every lair boss. He fights on Infinite's own floor (0): his adds, his defence and his own drop are Infinite's, as every mob's. His altar's rematch pays Olivier's Balance at the run's gear level. His fall's texts come one at a time, as on 4-6: his last words, the banner (high, over his drops' ring), the altar, the way on.",
++  "lair_olivier": {
++    "numbers_floor": 5
++  },
++
+   "_reviver": "On death, with `chance`, the Wandering Reviver drifts in and offers to bring you back for cost Soul Crystals (cost_start + cost_per_level x Threat, times cost_growth for each revive already bought this run), plus cost_per_hero_level x the level of the hero he brings back (AMSA 2026-11-18). Revived, you stand at heal of your health, untouchable for iframes seconds. look: how he looks (Npc.keeper).",
+   "reviver": {
+     "chance": 0.3,
+diff --git a/scripts/enemies/enemy.gd b/scripts/enemies/enemy.gd
+index b3d558ed..d6b10fff 100644
+--- a/scripts/enemies/enemy.gd
++++ b/scripts/enemies/enemy.gd
+@@ -426,6 +426,18 @@ func is_targetable() -> bool:
+ 	return state not in ["dormant", "dead", "spawning"] and not health.dead
+ 
+ 
++## ONE rule for every kill in Infinite (inf-olivier), plain or cursed, boss or Guardian,
++## host or co-op guest: it writes no STORY progress, the story's counts ("cursed", the
++## Warden's chain; Main's cursed Guardian and boss check here) and the per-save records
++## story content reads (the story director's own writes are its story_floor's and
++## quest_floor's, off in Infinite). The Profile is NOT part of it: an Infinite kill notes
++## its "kills" and "cursed" exactly as anywhere (the Codex, the deeds and their unlocks,
++## the Hall's trophies, the death talk, the Infinite gate, the stats): an Infinite
++## Behemoth counts toward the Cleaver as one on 1-5 does.
++static func kill_writes_story() -> bool:
++	return not GameState.infinite
++
++
+ ## Where the mob heads and aims: the player, or a double taunting it.
+ func target_position() -> Vector3:
+ 	if is_instance_valid(taunted_by):
+diff --git a/scripts/enemies/olivier_beggar.gd b/scripts/enemies/olivier_beggar.gd
+index 333d3f01..635c1a5d 100644
+--- a/scripts/enemies/olivier_beggar.gd
++++ b/scripts/enemies/olivier_beggar.gd
+@@ -8,7 +8,8 @@ extends Enemy
+ ## Harmless; he ignores them. Killing one gives `kill_crystals` and Blood
+ ## (StoryTally, "olivier_beggar_killed"); each still standing when he falls,
+ ## or when `leave_after` s pass, walks away and gives Humanity
+-## ("olivier_beggar_spared"). The choice is the story's: no HUD says so.
++## ("olivier_beggar_spared"). The choice is the story's: no HUD says so, and
++## in Infinite (his lair) the crystals stay but the tally isn't touched.
+ 
+ const DEF := {"name": "Beggar Soul", "model": "Mage", "scale": 0.75, "tint": "#8e8a84",
+ 	"hp": 20, "damage": 0, "speed": 38, "aggro": 99, "xp": 0, "poise": 0, "material": "flesh",
+@@ -210,7 +211,8 @@ func leave() -> void:
+ 		return
+ 	spared = true
+ 	var cfg: Dictionary = mercy()
+-	StoryTally.add_humanity(int(cfg.get("spare_humanity", 1)), tally_tag + "_spared")
++	if not GameState.infinite:  # (inf-olivier) the tally is the story's: an Infinite run never adds to it
++		StoryTally.add_humanity(int(cfg.get("spare_humanity", 1)), tally_tag + "_spared")
+ 	if is_instance_valid(boss) and boss.has_method("_shout"):
+ 		boss._shout("beggar_spared", false, 0.3)
+ 	remove_from_group("enemies")
+@@ -225,7 +227,8 @@ func _die() -> void:
+ 		var cfg: Dictionary = mercy()
+ 		if is_instance_valid(player) and player.inventory:
+ 			player.inventory.add_crystals(int(cfg.get("kill_crystals", 25)))
+-		StoryTally.add_blood(int(cfg.get("kill_blood", 1)), tally_tag + "_killed")
++		if not GameState.infinite:
++			StoryTally.add_blood(int(cfg.get("kill_blood", 1)), tally_tag + "_killed")
+ 		if is_instance_valid(boss) and boss.has_method("_shout"):
+ 			boss._shout("beggar_killed", false, 0.3)
+ 		if get_parent() is Node3D:
+diff --git a/scripts/infinite/infinite_mode.gd b/scripts/infinite/infinite_mode.gd
+index 3f414ffa..ed1751d4 100644
+--- a/scripts/infinite/infinite_mode.gd
++++ b/scripts/infinite/infinite_mode.gd
+@@ -22,8 +22,8 @@ extends Node
+ ##    Crystals grow, and mobs come through small rifts between rooms
+ ##    faster and faster.
+ ##  - Events: a boss's lair every few segments (a portal into Behemoth's
+-##    kitchen or Verrier's court, scaled to the Threat, with the cursed
+-##    rematch altar after, then a portal on); Guardians in elite rooms with
++##    kitchen, Verrier's court or Olivier's Counting House, scaled to the
++##    Threat, with the cursed rematch altar after, then a portal on); Guardians in elite rooms with
+ ##    their altars; the Lost Merchant in a side room every few segments; a
+ ##    portal to the Summoning Hall now and then, open 45 s, where the run
+ ##    clock waits while you mend, forge and trade.
+@@ -40,7 +40,7 @@ signal ended(summary: Dictionary)
+ 
+ const HALL_A := Color(0.1, 0.3, 0.85)
+ const HALL_B := Color(0.75, 0.52, 0.2)
+-const LAIR_COLORS := {"behemoth": [Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3)], "verrier": [Color(0.75, 0.8, 1.0), Color(1.0, 0.88, 0.5)], "luvart": [Color(0.85, 0.88, 1.0), Color(1.0, 0.82, 0.38)]}
++const LAIR_COLORS := {"behemoth": [Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3)], "verrier": [Color(0.75, 0.8, 1.0), Color(1.0, 0.88, 0.5)], "luvart": [Color(0.85, 0.88, 1.0), Color(1.0, 0.82, 0.38)], "olivier": [Color(0.95, 0.74, 0.32), Color(0.55, 0.36, 0.14)]}
+ const RIFT_A := Color(0.85, 0.15, 0.25)
+ const RIFT_B := Color(0.6, 0.25, 1.0)
+ 
+@@ -902,8 +902,83 @@ static func _boss_name(id: String) -> String:
+ 	return String(GameData.mob(id).get("name", id.capitalize())).split(",")[0]
+ 
+ 
+-## Through the lair's portal: the boss's own arena (Main.BOSS_FLOOR's or
+-## Main.COURT_FLOOR's), the boss scaled to the Threat. `fell`: dropped in
++## Olivier's numbers in a lair (inf-olivier 2026-12-23), before the
++## difficulty, the Threat and the party: x health, y damage, z XP. Behemoth
++## and Verrier keep their own floor's numbers in a lair (1-6, 2-6) and the
++## Threat goes on top. Olivier's own are 4-6's (difficulty.json
++## floor_overrides.olivier, the end of the game: 26,827 health on Easy), and
++## the Threat on top of those would put a 44k-health Olivier hitting 170 in
++## front of a Threat 10 hero. So his 4-6 numbers are ridden back down the
++## story's floor curve to infinite.json lair_olivier.numbers_floor (5 = 1-6,
++## where Behemoth's come from) first: a fight of Behemoth's size at any
++## Threat (about 6.7k health on Easy at Threat 0, 53 a blow).
++static func olivier_lair_mults(base_hp: float) -> Vector3:
++	var f := Main.COUNTING_FLOOR
++	var to := clampi(int(InfiniteRun.config("lair_olivier").get("numbers_floor", 5)), 0, f)
++	var ov := FloorCurve.floor_override("olivier", f)
++	var home := FloorCurve.override_mults(ov, base_hp, f) if not ov.is_empty() else Vector2(FloorCurve.guardian_mult("hp", "olivier", f), FloorCurve.guardian_mult("damage", "olivier", f))
++	return Vector3(home.x * FloorCurve.mult("hp", to) / FloorCurve.mult("hp", f), home.y * FloorCurve.mult("damage", to) / FloorCurve.mult("damage", f), FloorCurve.mult("xp", to))
++
++
++## Olivier for a lair or its cursed altar: on Infinite's own floor (0), so
++## his Debt Collectors, Misers, Wasters and beggars, his defence and his own
++## drop are Infinite's 1-1 numbers with the Threat, as every Infinite mob's;
++## his own health, damage and XP from olivier_lair_mults.
++func spawn_lair_olivier(at: Vector3) -> Olivier:
++	var o := Enemy.spawn(main.entities, "olivier", at, main.player, main.nav, 0) as Olivier
++	if o:
++		fit_lair_olivier(o)
++	return o
++
++
++## Sets a lair Olivier's numbers: his kind's difficulty multipliers (a
++## Guardian's, as on 4-6), the bosses' Threat growth (infinite.json threat
++## boss_hp_growth / boss_damage_growth, as Behemoth's and Verrier's), the party's.
++static func fit_lair_olivier(o: Enemy) -> void:
++	var m := olivier_lair_mults(float(o.def.get("hp", 30)))
++	var mode := GameState.mode()
++	o.health.max_hp = float(o.def.get("hp", 30)) * m.x * float(mode.get("enemy_hp", 1.0)) * GameState.threat_bonus("boss_hp", 1.0) * Coop.party_mult("enemy_hp")
++	o.health.reset()
++	o.damage = float(o.def.get("damage", 8)) * m.y * float(mode.get("enemy_damage", 1.0)) * GameState.threat_bonus("boss_damage", 1.0) * Coop.party_mult("enemy_damage")
++	o.xp = maxi(1, int(float(o.def.get("xp", 10)) * m.z * GameState.diff("xp")))
++
++
++## (inf-olivier) The way on's spot in a lair (DungeonBuilder.open_boss_portal) and how far
++## off it Olivier's drops ring: his desk stands on it, and picking up a drop inside the
++## portal's reach would walk the hero out of the lair (its trigger 1.8 m, its rune ring
++## 2.2 m, his drops' ring 2.5 m: the nearest lies 4 m off, well outside it).
++const LAIR_WAY_AT := Vector3(0, 0, -9.0)
++const LAIR_WAY_CLEAR := 6.5
++
++
++## Where Olivier's drops ring in his lair: where he fell, or, when that is by the way
++## on, the spot LAIR_WAY_CLEAR m off it on his side (into the hall when right on it).
++func drops_spot(pos: Vector3) -> Vector3:
++	var off := Vector3(pos.x - LAIR_WAY_AT.x, 0, pos.z - LAIR_WAY_AT.z)
++	if off.length() >= LAIR_WAY_CLEAR:
++		return pos
++	if off.length() < 0.5:
++		off = Vector3.BACK
++	var at := LAIR_WAY_AT + off.normalized() * LAIR_WAY_CLEAR
++	return main.nav.nearest_walkable(at) if main.nav else at
++
++
++## The story floor whose arena boss `boss_id`'s lair is (Main's floor_index there):
++## Behemoth's hall, Verrier's court, Luvart's chapel, Olivier's Counting House.
++static func lair_floor(boss_id: String) -> int:
++	match boss_id:
++		"verrier":
++			return Main.COURT_FLOOR
++		"luvart":
++			return Main.CHAPEL_FLOOR
++		"olivier":
++			return Main.COUNTING_FLOOR
++	return Main.BOSS_FLOOR
++
++
++## Through the lair's portal: the boss's own arena (lair_floor: Main.BOSS_FLOOR's,
++## Main.COURT_FLOOR's, Main.CHAPEL_FLOOR's or Main.COUNTING_FLOOR's), the boss scaled
++## to the Threat (Olivier: spawn_lair_olivier). `fell`: dropped in
+ ## from a collapsing dead end.
+ func enter_lair(boss_id: String, fell := false, party := false) -> void:
+ 	if coop() and not party:  # [co-op] the party's pop-up first
+@@ -928,7 +1003,7 @@ func enter_lair(boss_id: String, fell := false, party := false) -> void:
+ 	var court := boss_id == "verrier"
+ 	var chapel := boss_id == "luvart"
+ 	var counting := boss_id == "olivier"
+-	main.floor_index = Main.CHAPEL_FLOOR if chapel else (Main.COUNTING_FLOOR if counting else (Main.COURT_FLOOR if court else Main.BOSS_FLOOR))
++	main.floor_index = lair_floor(boss_id)
+ 	main._floor_serial += 1
+ 	# [co-op] A party fights in a wider arena (arena_scale; solo as before).
+ 	var scale := DungeonGenerator.arena_scale(Coop.party)
+@@ -953,7 +1028,7 @@ func enter_lair(boss_id: String, fell := false, party := false) -> void:
+ 	main._counting_intro_done = true
+ 	if counting:
+ 		# Olivier at his desk; walking into the hall starts it (Main's gate).
+-		var o := Enemy.spawn(main.entities, "olivier", main.nav.nearest_walkable(Vector3(0, 0, -float(layout.get("half_z", 24.0)) * 0.45)), p, main.nav, Main.COUNTING_FLOOR) as Olivier
++		var o := spawn_lair_olivier(main.nav.nearest_walkable(Vector3(0, 0, -float(layout.get("half_z", 24.0)) * 0.45)))
+ 		o.model.rotation.y = 0.0
+ 		o.state = "waiting"
+ 		o.process_mode = Node.PROCESS_MODE_DISABLED
+@@ -1012,13 +1087,18 @@ func _on_lair_won(b: Enemy) -> void:
+ 	if coop():  # [co-op] it falls on every screen
+ 		Net.send("inf_won", {"b": b.id})
+ 	lair_won_here(b.id)
++	var id := b.id
++	var olivier := b is Olivier
+ 	var pos := b.global_position
+ 	var serial := main._floor_serial
+ 	await get_tree().create_timer(2.5, false).timeout
+ 	if serial != main._floor_serial:
+ 		return
+ 	var cfg: Dictionary = InfiniteRun.config("lair")
+-	var rng := run.rng_for(["lair_loot", run.segment, b.id])
++	var rng := run.rng_for(["lair_loot", run.segment, id])
++	var had := {}
++	for n in main.entities.get_children():
++		had[n] = true
+ 	CoopLoot.begin()  # [co-op] crystals split, bag items voted on (CoopLoot)
+ 	for i in int(cfg.get("loot", 3)):
+ 		var item := ItemFactory.roll_loot("miniboss", rng, 0)
+@@ -1028,18 +1108,35 @@ func _on_lair_won(b: Enemy) -> void:
+ 		Pickup.spawn(main.entities, pos, ItemFactory.crystal_drop("guardian", rng, 0))
+ 	for extra in Loot.forge_drops("boss", rng):
+ 		Pickup.spawn(main.entities, pos, extra)
+-	BossGems.spawn_drops(b.id, main.entities, pos, rng)  # the lair boss's own gems, now and then
++	BossGems.spawn_drops(id, main.entities, pos, rng)  # the lair boss's own gems, now and then
++	var ring_at := drops_spot(pos) if olivier else pos
++	if olivier:
++		# (inf-olivier) as on 4-6: his drops (and what fell from him as he died) on a
++		# ring round where he fell, so their labels part, clear of the way on (drops_spot);
++		# no burst over him (olivier_r2's rule: nothing lights his body)
++		main.ring_boss_drops(main.entities.get_children().filter(func(n): return n is Pickup and (not had.has(n) \
++			or Vector2(n.global_position.x - pos.x, n.global_position.z - pos.z).length() < 3.0)), ring_at)
+ 	CoopLoot.end(pos)
+-	Effects.burst(main.world, pos + Vector3(0, 1.5, 0), Color(1, 0.6, 0.3), 30, 6.0, 0.4, 1.0, -3.0)
++	if not olivier:
++		Effects.burst(main.world, pos + Vector3(0, 1.5, 0), Color(1, 0.6, 0.3), 30, 6.0, 0.4, 1.0, -3.0)
+ 	main.hud.set_objective("Claim the spoils.")
+-	get_tree().create_timer(1.6, false).timeout.connect(main._raise_boss_altar.bind(b.id, pos, serial))
+-	get_tree().create_timer(float(cfg.get("portal_after", 3.5)), false).timeout.connect(func():
++	# (inf-olivier) Olivier's altar and way on wait for his banner to pass (lair_won_here),
++	# one text at a time as on 4-6 (AMSA 2026-12-22)
++	var altar_t := (Main.OLIVIER_BANNER_S * Settings.read_time_scale() + 0.4) if olivier else 1.6
++	var portal_t := altar_t + 2.0 if olivier else float(cfg.get("portal_after", 3.5))
++	get_tree().create_timer(altar_t, false).timeout.connect(func():
++		main._raise_boss_altar(id, ring_at, serial)
++		if olivier and serial == main._floor_serial and is_instance_valid(main._altar):
++			main._olivier_text("altar"))
++	get_tree().create_timer(portal_t, false).timeout.connect(func():
+ 		if serial == main._floor_serial and state == "lair":
+ 			main.builder.open_boss_portal()
+ 			if coop():  # [co-op]
+ 				Net.send("inf_lair_open")
+ 			restore_objective()
+-			main.hud.show_message("A way on has opened."))
++			main.hud.show_message("A way on has opened.")
++			if olivier:
++				main._olivier_text("way"))
+ 
+ 
+ ## A lair's boss fell (the host's word, on every PC [co-op]): the bark,
+@@ -1054,11 +1151,39 @@ func lair_won_here(id: String) -> void:
+ 	Profile.note("mobs", id, "seen")
+ 	Sfx.music("music_victory", 0.5)
+ 	var defeat: Array = GameData.story.get("%s_defeat" % id, [])
++	if id == "olivier":
++		_olivier_fell(String(defeat[0].text) if not defeat.is_empty() else "")
++		return
+ 	if not defeat.is_empty():
+ 		main.dialog.bark(id, String(defeat[0].text))
+ 	main.screens.banner("%s FALLS" % _boss_name(id).to_upper(), "Threat %d" % run.threat(), 3.0)
+ 
+ 
++## (inf-olivier) Olivier's fall in a lair, as on 4-6 (AMSA 2026-12-22: his
++## texts all landed on top of each other there): his recorded last words
++## first, then the banner, high, above the ring of his drops' labels, the
++## altar's and the way on's lines up there with it for a while
++## (Main.olivier_text_log: "line", "banner", then the host's "altar", "way").
++func _olivier_fell(words: String) -> void:
++	main.olivier_text_log.clear()
++	main._olivier_dead_at = Time.get_ticks_msec()
++	if words != "":
++		main.dialog.bark("olivier", words, _boss_name("olivier"))
++	main._olivier_text("line")
++	var serial := main._floor_serial
++	var threat := run.threat()
++	await get_tree().create_timer(Main.OLIVIER_LINE_S, false).timeout
++	if serial != main._floor_serial or state != "lair":
++		return
++	main.dialog.end_bark()
++	main.screens.banner("OLIVIER FALLS", "Threat %d" % threat, Main.OLIVIER_BANNER_S, "", "", Main.OLIVIER_TEXT_TOP)
++	main.hud.messages_top(Main.OLIVIER_TEXT_TOP + 12.0)
++	main._olivier_text("banner")
++	await get_tree().create_timer(Main.OLIVIER_BANNER_S * Settings.read_time_scale() + 7.0, false).timeout
++	if is_instance_valid(main.hud):
++		main.hud.messages_top()
++
++
+ ## Main's exit_reached (the lair's portal on): back into the depths.
+ func on_exit_reached() -> void:
+ 	if state != "lair" or not main._floor_ready:
+@@ -1273,7 +1398,7 @@ func _note() -> String:
+ # --- Dev console -------------------------------------------------------------------------------------
+ 
+ ## Makes an event happen now: hall, merchant, guardian, lair [behemoth|
+-## verrier], reviver (the next death brings him), linger (the floor starts
++## verrier|luvart|olivier], reviver (the next death brings him), linger (the floor starts
+ ## giving way), next (on to the segment ahead). Returns what happened.
+ func force_event(kind: String, arg := "") -> String:
+ 	if state != "segment" and kind != "reviver":
+@@ -1383,7 +1508,8 @@ static func print_bodies(m: Main) -> void:
+ ## inf_hall_portal: the Hall portal open by the hero; inf_reviver: the
+ ## Reviver's offer; inf_summary: the run summary; inf_menu: the Infinite
+ ## menu; inf_lair: a lair's portal; inf_theme: a segment in one floor's look
+-## (--theme=4-2).
++## (--theme=4-2); inf_olivier: Olivier's lair (--stage=fight, cursed or
++## altar; --threat=N, --phase=N for the fight).
+ static func scenario(m: Main, which: String) -> float:
+ 	if which == "inf_menu":
+ 		InfiniteProfile.path = "user://shot_infinite.json"
+@@ -1526,4 +1652,76 @@ static func scenario(m: Main, which: String) -> float:
+ 			var portal := InfinitePortal.create(m.entities, p.global_position + Vector3(-2.5, 0, -4.0), "lair", "Enter Behemoth's lair", Color(1.0, 0.35, 0.12), Color(1.0, 0.75, 0.3))
+ 			portal.rotation.y = PI / 4.0
+ 			return 1.2
++		"inf_olivier":
++			return await _olivier_scenario(m, inf, String(m._flag("--stage", "fight")))
+ 	return 1.0
++
++
++## (inf-olivier) Stills of Olivier's lair at the game's own camera: his fight
++## (the hero a few steps in front of him), his cursed form off the altar, or
++## the altar risen over his drops' ring with the way on open.
++static func _olivier_scenario(m: Main, inf: InfiniteMode, stage: String) -> float:
++	var p := m.player
++	for en in m.get_tree().get_nodes_in_group("enemies"):
++		en.queue_free()
++	inf._rift_t = 9999.0
++	inf.jump_threat(int(m._flag("--threat", "8")))
++	inf.enter_lair("olivier")
++	for i in 600:
++		if inf.state == "lair" and m._floor_ready and is_instance_valid(m.olivier):
++			break
++		await m.get_tree().process_frame
++	var o := m.olivier
++	p.stats.hp = 99999
++	p.global_position = m.nav.nearest_walkable(o.global_position + Vector3(0.6, 0, float(m._flag("--close", "6.5"))))
++	m.camera.snap_to_target()
++	m._on_boss_arena_entered()
++	for i in 600:
++		if o.state != "waiting" and o.process_mode != Node.PROCESS_MODE_DISABLED:
++			break
++		await m.get_tree().process_frame
++	m.dialog.end_bark()
++	if stage == "fight":
++		var ph := int(m._flag("--phase", "1"))
++		if ph > 1:
++			o._enter_phase(ph)
++		return float(m._flag("--wait", "2.5"))
++	# His fall: the hero back a little, so his crystals don't fly straight in.
++	p.global_position = m.nav.nearest_walkable(o.global_position + Vector3(0.6, 0, 7.5))
++	o.health.take_hit(o.health.hp + 1.0, false, true)
++	for i in 2000:
++		if is_instance_valid(m._altar) and m.builder._portal_open:
++			break
++		await m.get_tree().process_frame
++	m.dialog.end_bark()
++	if stage == "altar":
++		p.global_position = _still_spot(m, m._altar.global_position, Vector3(-1.5, 0, 4.5))
++		p.pivot.rotation.y = 0.0
++		m.camera.snap_to_target()
++		return float(m._flag("--wait", "1.2"))
++	# (the hero takes his drops first, as one would before touching the altar)
++	for n in m.entities.get_children():
++		if n is Pickup and not n.is_queued_for_deletion():
++			n._delay = 0.0
++			if n.manual:
++				n.interact(p)
++			else:
++				n._on_body_entered(p)
++	m._start_cursed_boss(m._altar)
++	var c := m._cursed_boss
++	if c:
++		p.global_position = _still_spot(m, c.global_position, Vector3(0.6, 0, float(m._flag("--close", "6.5"))))
++		m.camera.snap_to_target()
++	return float(m._flag("--wait", "2.5"))
++
++
++## (stills) Where the hero stands for a still: `want` off `at`, unless that is on or by
++## the lair's way on (his desk's spot), where he would step through it (or, shut, stand
++## hidden in its column); then as far off `at` on its side away from the way on.
++static func _still_spot(m: Main, at: Vector3, want: Vector3) -> Vector3:
++	var spot := at + want
++	if Vector2(spot.x - LAIR_WAY_AT.x, spot.z - LAIR_WAY_AT.z).length() < 4.0:
++		var away := Vector3(at.x - LAIR_WAY_AT.x, 0, at.z - LAIR_WAY_AT.z)
++		away = away.normalized() if away.length() > 0.5 else Vector3.BACK
++		spot = at + away * want.length()
++	return m.nav.nearest_walkable(spot)
+diff --git a/scripts/main.gd b/scripts/main.gd
+index ebbe2a35..514c7eec 100644
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -1695,7 +1695,8 @@ func _start_cursed_fight(altar: CursedAltar) -> void:
+ 
+ 
+ func _on_cursed_defeated(g: Enemy) -> void:
+-	Story.count("cursed")  # the Warden's chain
++	if Enemy.kill_writes_story():  # (never in Infinite: its rule; the Profile note below, always)
++		Story.count("cursed")  # the Warden's chain
+ 	hud.hide_boss()
+ 	_cursed = null
+ 	builder.lock_exit(false)
+@@ -1800,7 +1801,8 @@ func _start_cursed_boss(altar: CursedAltar) -> void:
+ 	var at := _open_spot(a, [a, player.global_position], 5.0)
+ 	var c: Enemy
+ 	if altar.guardian_id == "olivier":
+-		var o := Enemy.spawn(entities, "olivier", at, player, nav, COUNTING_FLOOR) as Olivier
++		# (inf-olivier) in an Infinite lair, the lair's Olivier (InfiniteMode.spawn_lair_olivier), cursed
++		var o := (infinite.spawn_lair_olivier(at) if infinite else Enemy.spawn(entities, "olivier", at, player, nav, COUNTING_FLOOR)) as Olivier
+ 		if o == null:
+ 			return
+ 		o.become_cursed()
+@@ -1868,8 +1870,16 @@ func _start_cursed_boss(altar: CursedAltar) -> void:
+ 				c.activate())
+ 
+ 
++## A boss's cursed form beaten (its altar's rematch). In Infinite, whichever boss (any
++## lair's), the rematch is the run's, not the story's (inf-olivier): no story count
++## (Enemy.kill_writes_story, the rule for every Infinite kill; the Profile's note stays),
++## and its crystals and gear (Verrier's Sceptre, Olivier's Balance) at the run's level,
++## the Threat's, never at its story floor's (the lair's arena keeps that floor's number).
+ func _on_cursed_boss_defeated(b: Enemy) -> void:
+-	Story.count("cursed")  # the Warden's chain
++	var story_run := infinite == null
++	var loot_floor := floor_index if story_run else 0
++	if Enemy.kill_writes_story():  # (never in Infinite: its rule)
++		Story.count("cursed")  # the Warden's chain
+ 	var had := {}
+ 	for n in entities.get_children():
+ 		had[n] = true
+@@ -1885,21 +1895,23 @@ func _on_cursed_boss_defeated(b: Enemy) -> void:
+ 		pos = off_way_on(pos)  # (the way on is open: his drops' ring stands off it)
+ 	var rng := GameState.rng_for("cursed_boss_%s" % b.id)
+ 	CoopLoot.begin()  # [co-op]
+-	_pay_cursed("boss", pos, rng)
++	_pay_cursed("boss", pos, rng, loot_floor)
+ 	if b is Verrier:
+-		# The rematch always pays the Sceptre of Rule.
+-		var sceptre := ItemFactory.weapon("sceptre_of_rule", "legendary", rng, ItemFactory.drop_level(COURT_FLOOR))
++		# The rematch always pays the Sceptre of Rule (in Infinite at the run's level).
++		var sceptre := ItemFactory.weapon("sceptre_of_rule", "legendary", rng, ItemFactory.drop_level(COURT_FLOOR if story_run else 0))
+ 		if sceptre:
+ 			Pickup.spawn(entities, pos + Vector3(1.2, 0, 1.2), sceptre)
+ 	elif b is Olivier:
+-		# The rematch always pays Olivier's Balance (as Verrier's the Sceptre).
+-		var bal := ItemFactory.weapon("olivier_balance", "legendary", rng, ItemFactory.drop_level(COUNTING_FLOOR))
++		# The rematch always pays Olivier's Balance (as Verrier's the Sceptre); in
++		# Infinite at the run's gear level (the Threat's), not 4-6's (inf-olivier)
++		var bal := ItemFactory.weapon("olivier_balance", "legendary", rng, ItemFactory.drop_level(COUNTING_FLOOR if story_run else 0))
+ 		if bal:
+ 			Pickup.spawn(entities, pos + Vector3(1.2, 0, 1.2), bal)
+ 	for i in int(GameData.mobs.get("cursed_altar", {}).get("cursed_boss", {}).get("crystals", 3)):
+-		Pickup.spawn(entities, pos, ItemFactory.crystal_drop("guardian", rng, floor_index))
++		Pickup.spawn(entities, pos, ItemFactory.crystal_drop("guardian", rng, loot_floor))
+ 	BossGems.spawn_drops(b.id, entities, pos, rng)  # the cursed boss's own gems, now and then
+-	ring_boss_drops(entities.get_children().filter(func(n): return n is Pickup and not had.has(n)), pos)
++	# (inf-olivier) in his Infinite lair, clear of the way on (InfiniteMode.drops_spot)
++	ring_boss_drops(entities.get_children().filter(func(n): return n is Pickup and not had.has(n)), infinite.drops_spot(pos) if infinite and b is Olivier else pos)
+ 	CoopLoot.end(pos)
+ 	Sfx.music("music_victory", 0.5)
+ 	if b is Olivier:
+@@ -1928,11 +1940,12 @@ func _on_cursed_boss_defeated(b: Enemy) -> void:
+ 
+ 
+ ## Drops the cursed gear the altar promised for `which` ("fight",
+-## "trial" or "boss"; mobs.json "cursed_altar.rewards").
++## "trial" or "boss"; mobs.json "cursed_altar.rewards"), at sub-floor
++## `floor_i`'s level (-1: this floor's, GameState.floor_index).
+ 
+-func _pay_cursed(which: String, pos: Vector3, rng: RandomNumberGenerator) -> void:
++func _pay_cursed(which: String, pos: Vector3, rng: RandomNumberGenerator, floor_i := -1) -> void:
+ 	for kind in GameData.mobs.get("cursed_altar", {}).get("rewards", {}).get(which, []):
+-		Pickup.spawn(entities, pos, ItemFactory.cursed(kind, rng))
++		Pickup.spawn(entities, pos, ItemFactory.cursed(kind, rng, floor_i))
+ 	Effects.burst(world, pos + Vector3(0, 1.2, 0), CursedAltar.PURPLE, 36, 6.0, 0.4, 1.0, -2.0)
+ 	Effects.ring(world, pos, 2.5, CursedAltar.RED, 0.7)
+ 	Sfx.play("curse_up", -4.0)
+@@ -4206,7 +4219,7 @@ func _run_scenario(scenario: String, path: String) -> void:
+ 					if "--map" in OS.get_cmdline_user_args():
+ 						hud.minimap.reveal_all()
+ 						hud.toggle_big_map(true)
+-		"inf_crumble", "inf_hud", "inf_hall_portal", "inf_reviver", "inf_summary", "inf_menu", "inf_lair", "inf_theme":
++		"inf_crumble", "inf_hud", "inf_hall_portal", "inf_reviver", "inf_summary", "inf_menu", "inf_lair", "inf_theme", "inf_olivier":
+ 			# Infinite (InfiniteMode.scenario sets it up and says how long to wait).
+ 			delay = await InfiniteMode.scenario(self, scenario)
+ 		"talitha_floor":
+diff --git a/tests/infinite_rematch_tests.gd b/tests/infinite_rematch_tests.gd
+new file mode 100644
+index 00000000..6546e3d2
+--- /dev/null
++++ b/tests/infinite_rematch_tests.gd
+@@ -0,0 +1,190 @@
++extends RefCounted
++## Infinite's kills and cursed rematches (inf-olivier). The one rule for every
++## Infinite kill (Enemy.kill_writes_story), plain or cursed, boss or Guardian (or a
++## mob): no story progress, while the Profile's kill and cursed notes count as they do
++## anywhere (the Codex, the deeds, the trophies). And in a lair,
++## whichever circle boss (Behemoth, Verrier, Luvart, Olivier), his altar's rematch is
++## the run's: the run's crystals and gear, at the Threat's level and never his story
++## floor's, and nothing of the story's. Run by tests/run_tests.gd (the group
++## "infinite_rematches"; loaded by path, no class_name, so no class cache to refresh);
++## the lair helpers (_inf_main, _inf_seek, _inf_wake_lair, _inf_fell) are the runner's.
++
++const BOSSES := ["behemoth", "verrier", "luvart", "olivier"]
++
++var r: Node
++
++
++func _check(cond: bool, label: String) -> void:
++	r._check(cond, label)
++
++
++func _test_infinite_rematches() -> void:
++	print("infinite: no kill writes story progress (the Profile's notes count); the lairs' cursed rematches are the run's")
++	await _guardian()
++	for k in BOSSES.size():
++		await _rematch(String(BOSSES[k]), 61 + k)
++
++
++## What an Infinite kill must never write (Enemy.kill_writes_story): the story's
++## state and its tally.
++func _story() -> Dictionary:
++	return {"story": Story.to_dict(), "tally": [StoryTally.humanity, StoryTally.blood]}
++
++
++## The Profile's notes on mob `id`, which an Infinite kill writes as anywhere:
++## [its kills, its cursed forms beaten].
++func _notes(id: String) -> Array:
++	return [Profile.count("mobs", id, "kills"), Profile.count("mobs", id, "cursed")]
++
++
++## A segment's mob and Guardian killed, then the Guardian's cursed form: none of it
++## reaches the story; the Profile notes each, as anywhere.
++func _guardian() -> void:
++	var main: Main = await r._inf_main(60, "easy", 0, true)
++	var inf := main.infinite
++	var p := main.player
++	await r._until(func(): return inf.state == "segment" and main._floor_ready, 15.0)
++	inf._rift_t = 9999.0
++	DevConsole._god = true
++	p.stats.hp = 99999.0
++	var gs = await r._inf_seek(inf, func(sg): return String(sg.plan.guardian) != "")
++	_check(gs != null and is_instance_valid(main.guardian), "a Guardian holds a segment")
++	if gs == null or not is_instance_valid(main.guardian):
++		await _done(main)
++		return
++	var g: Enemy = main.guardian
++	var mob: Enemy = null
++	for e in main.get_tree().get_nodes_in_group("enemies"):
++		if e is Enemy and e != g and not e is MiniBoss and not e.health.dead and e.player != null and not e.no_rewards:
++			mob = e
++			break
++	var gid := g.id
++	var mid := mob.id if mob else ""
++	var before := _story()
++	var g0 := _notes(gid)
++	var m0 := _notes(mid) if mob else [0, 0]
++	if mob:
++		mob.health.take_hit(mob.health.hp + 1.0, false, true)
++	p.global_position = main.nav.nearest_walkable(g.global_position + Vector3(3, 0, 0))
++	inf._check_hero_segment()
++	# (Lazarus gets back up once: hit until it stays down)
++	for i in 4:
++		if inf.run.guardians > 0 or not is_instance_valid(g):
++			break
++		if not g.health.dead:
++			g.health.take_hit(999999, false, true)
++		await r._secs(2.0)
++	var raised: bool = await r._until(func(): return is_instance_valid(main._altar), 6.0)
++	_check(inf.run.guardians == 1 and raised and (mob == null or not is_instance_valid(mob) or mob.health.dead), "the Guardian (%s)%s killed, its altar up" % [gid, (" and a mob (%s)" % mid) if mid != "" else ""])
++	_check(_story() == before, "plain kills write no story progress")
++	var g1 := _notes(gid)
++	_check(g1[0] > g0[0] and g1[1] == g0[1] and (mob == null or _notes(mid)[0] > m0[0]), "the Profile notes them as anywhere: the Guardian's kills %d -> %d%s" % [g0[0], g1[0], (", the %s's %d -> %d" % [mid, m0[0], _notes(mid)[0]]) if mid != "" else ""])
++	if not raised:
++		await _done(main)
++		return
++	main._start_cursed_fight(main._altar)
++	var c: Enemy = main._cursed
++	_check(c != null and bool(c.get("cursed")), "its altar raises its cursed form")
++	if c:
++		await r._until(func(): return not is_instance_valid(c) or c.state != "waiting", 3.0)
++		for i in 4:
++			if main._cursed == null or not is_instance_valid(c):
++				break
++			if not c.health.dead:
++				c.health.take_hit(999999, false, true)
++			await r._secs(2.0)
++	_check(await r._until(func(): return main._cursed == null, 8.0), "the cursed Guardian falls")
++	_check(_story() == before, "nor its cursed form: no story count of cursed forms")
++	_check(_notes(gid)[1] == g1[1] + 1 and _notes(gid)[0] > g1[0], "the Profile notes its cursed form beaten as anywhere (%d -> %d)" % [g1[1], _notes(gid)[1]])
++	await _done(main)
++
++
++## Into `id`'s lair, his fight won, then his altar's cursed form beaten.
++func _rematch(id: String, seed_value: int) -> void:
++	var main: Main = await r._inf_main(seed_value, "easy", 0, true)
++	var inf := main.infinite
++	var p := main.player
++	await r._until(func(): return inf.state == "segment" and main._floor_ready, 15.0)
++	r._clear_enemies(main)
++	inf._rift_t = 9999.0
++	inf.jump_threat(10)
++	DevConsole._god = true
++	p.stats.hp = 99999.0
++	inf.enter_lair(id)
++	var up: bool = await r._until(func(): return inf.state == "lair" and main._floor_ready and is_instance_valid(inf.lair_boss), 10.0)
++	_check(up and main.floor_index == InfiniteMode.lair_floor(id) and inf.lair_boss.id == id, "%s: into his lair (his story floor's arena, %d)" % [id, main.floor_index])
++	if not up:
++		await _done(main)
++		return
++	var b := inf.lair_boss
++	var before := _story()
++	var n0 := _notes(id)
++	await r._inf_wake_lair(main, b)
++	await r._inf_fell(b)
++	var raised: bool = await r._until(func(): return is_instance_valid(main._altar) and main.builder._portal_open, 16.0)
++	_check(raised and inf.run.bosses.has(id) and main._altar.guardian_id == id, "%s: his lair won, his altar rises" % id)
++	_check(_story() == before, "%s: his kill writes no story progress" % id)
++	var n1 := _notes(id)
++	_check(n1[0] > n0[0] and n1[1] == n0[1], "%s: the Profile notes his kill as anywhere (%d -> %d; the deeds, the Codex)" % [id, n0[0], n1[0]])
++	if not raised:
++		await _done(main)
++		return
++	# (the lair's own drops cleared away: only the rematch's are counted)
++	for n in main.entities.get_children():
++		if n is Pickup:
++			n.queue_free()
++	await r._frames(2)
++	var had := {}
++	for n in main.entities.get_children():
++		had[n] = true
++	var crystals0: int = p.inventory.crystals
++	main._start_cursed_boss(main._altar)
++	var c := main._cursed_boss
++	_check(c != null and c.id == id and bool(c.get("cursed")) and not Enemy.kill_writes_story(), "%s: the altar raises his cursed form" % id)
++	if c == null:
++		await _done(main)
++		return
++	# (the hero well off, out of the crystals' reach as they fall, and off the way on's
++	# spot: shut while the curse holds, open again the moment it breaks)
++	for off in [Vector3(0, 0, 10.0), Vector3(10.0, 0, 0), Vector3(-10.0, 0, 0), Vector3(0, 0, -10.0)]:
++		var q: Vector3 = main.nav.nearest_walkable(c.global_position + off)
++		if q.distance_to(c.global_position) >= 6.0 and Vector2(q.x - InfiniteMode.LAIR_WAY_AT.x, q.z - InfiniteMode.LAIR_WAY_AT.z).length() >= 4.0:
++			p.global_position = q
++			break
++	await r._until(func(): return not is_instance_valid(c) or c.state != "waiting", 4.0)
++	await r._inf_fell(c)
++	_check(await r._until(func(): return main._cursed_boss == null, 10.0), "%s: his cursed form falls" % id)
++	await r._frames(3)
++	var fresh: Array = main.entities.get_children().filter(func(n): return n is Pickup and not had.has(n) and not n.is_queued_for_deletion())
++	# His crystals: the run's piles (Infinite's floor 0, the Threat's bonus), never his story floor's.
++	var piles := int(GameData.mobs.get("cursed_altar", {}).get("cursed_boss", {}).get("crystals", 3))
++	var range_: Array = GameData.items.get("crystals", {}).get("guardian", [25, 40])
++	var tb := GameState.threat_bonus("crystals", 1.0)
++	var got: int = p.inventory.crystals - crystals0
++	for pk in fresh:
++		if pk.type == Pickup.Type.CRYSTALS and pk.item:
++			got += pk.item.count
++	var lo := piles * roundi(float(range_[0]) * tb) - piles
++	var hi := piles * roundi(float(range_[1]) * tb) + piles
++	var story_lo := roundi(piles * float(range_[0]) * (1.0 + float(GameData.items.crystals.get("per_floor", 0.3)) * InfiniteMode.lair_floor(id)) * tb)
++	_check(got >= lo and got <= hi and got < story_lo, "%s: his crystals are the run's (%d; %d-%d at Threat %d, his story floor's would be %d or more)" % [id, got, lo, hi, inf.run.threat(), story_lo])
++	# His gear: at the run's level, his own legendary too; nothing of the story's.
++	var lv := ItemFactory.drop_level(0)
++	var gear: Array = fresh.filter(func(pk): return pk.item != null and pk.item.kind in [Item.Kind.WEAPON, Item.Kind.ARMOR, Item.Kind.JEWELRY])
++	var levels: Array = gear.map(func(pk): return "%s %d" % [pk.item.id, pk.item.level])
++	_check(gear.size() >= 3 and gear.all(func(pk): return pk.item.level == lv), "%s: his gear at the run's level %d, not his story floor's %d (%s)" % [id, lv, ItemFactory.drop_level(InfiniteMode.lair_floor(id)), ", ".join(PackedStringArray(levels))])
++	var own := {"verrier": "sceptre_of_rule", "olivier": "olivier_balance"}
++	if own.has(id):
++		var sig: Array = gear.filter(func(pk): return pk.item.id == own[id])
++		_check(sig.size() == 1 and sig[0].item.rarity == "legendary" and sig[0].item.level == lv, "%s: his own legendary (%s), at the run's level" % [id, own[id]])
++	var story_drops: Array = fresh.filter(func(pk): return pk.type in [Pickup.Type.KEY, Pickup.Type.JOURNAL])
++	_check(story_drops.is_empty(), "%s: no key, no journal page" % id)
++	# Nothing for the story; the Profile's notes as anywhere.
++	_check(_story() == before, "%s: nor his cursed form's: no story count of cursed forms" % id)
++	_check(_notes(id)[1] == n1[1] + 1 and _notes(id)[0] > n1[0], "%s: the Profile notes his cursed form beaten as anywhere (%d -> %d)" % [id, n1[1], _notes(id)[1]])
++	await _done(main)
++
++
++func _done(main: Main) -> void:
++	DevConsole._god = false
++	await r._close(main)
+diff --git a/tests/run_tests.gd b/tests/run_tests.gd
+index aeae40cd..40af7448 100644
+--- a/tests/run_tests.gd
++++ b/tests/run_tests.gd
+@@ -63,11 +63,11 @@ func _run() -> void:
+ 			"synergy_rules", "synergy_fusion", "synergy_skills", "synergy_ui", "synergy_codex", "vaults_generator", "vaults",
+ 			"combat_fx", "weapon_feel", "variety", "item_models", "item_models_goods", "crash_reports", "perf_ui", "warmup", "warmup_props", "warmup_mobs", "warmup_casts", "ui_frames", "title_clear", "updates", "launcher",
+ 			"verrier_court", "verrier_edicts", "verrier_rune", "verrier_moves", "verrier_hazards", "verrier_orders", "verrier_phase3", "verrier_flow", "arena_scale", "boss_altars", "quiet_windups", "vfx_effects", "vfx_evelyn", "vfx_evjudged", "skinning", "mob_models",
+-			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_bodies", "ossuary_bodies",
++			"infinite_segments", "infinite_threat", "infinite_events", "infinite_flow", "infinite_start", "infinite_olivier", "infinite_rematches", "infinite_bodies", "ossuary_bodies",
+ 			"luvart_chapel", "luvart_chapel_clarity", "luvart_vessel", "luvart_ascension", "luvart_shedding", "luvart_caps", "luvart_flow", "verrier_luvart_vfx",
+ 			"second_circle_floors", "second_circle_mobs", "first_circle_guardians", "guardian_tuning", "combat_fairness", "circle1_feedback", "stamina_casting", "sprint", "second_circle_guardians", "second_circle_movesets", "third_circle_movesets", "third_circle_way",
+ 			"third_circle_floors", "third_circle_mobs", "third_circle_guardians", "third_circle_rain",
+-			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
++			"coop_rules", "coop_upkeep", "net_lobby", "net_session", "net_relay", "coop_play", "coop_bosses", "coop_journal", "coop_infinite", "coop_infinite_counting", "coop_sync", "coop_portal", "feedback_1122", "feedback_r4", "worn_synergies", "weapon_coats", "boss_gems", "combat_polish", "ajvar_rig", "guardian_tripo", "joint_lock", "held_stow", "pan_springs", "own_clips_only", "guardian_clip_import", "mob_tex_shared", "tripo_ghost", "clip_events", "guardian_death_props", "spring_jumps", "wall_debris", "vfx_lilith", "vfx_malakar", "vfx_lazarus", "vfx_lazchained", "vfx_ravus", "vfx_aria", "vfx_bellringer", "vfx_gorger", "vfx_cerberus", "vfx_lucia", "vfx_inquisitor", "vfx_abbess", "vfx_olivier", "olivier_kit", "olivier_kit_fx", "story_tally", "olivier_debt", "olivier_vaults", "olivier_scales", "olivier_worth", "olivier_collectors", "olivier_mercy", "olivier_weights", "olivier_break", "olivier_collateral", "olivier_toll", "olivier_twinpans", "olivier_foreclose", "olivier_garnish", "olivier_audit", "olivier_noglow", "olivier_wings", "olivier_bankrupt", "vfx_gideon", "gideon_kit", "gideon_r2_attacks", "gideon_handoff", "gideon_r2_looks", "gideon_transition", "floor_variants",
+ 			"status_bar", "fourth_circle_way", "fourth_circle_mobs", "fourth_circle_bodies", "fourth_circle_voices", "fourth_circle_hazards", "fourth_circle_guardians", "fourth_circle_extras", "fourth_circle_portal", "fourth_circle_labels", "fourth_circle_coop", "olivier_floor",
+ 			"story_state", "story_seals", "story_seal_tasks", "story_memories", "story_shards", "story_keepers",
+ 			"story_merchant", "story_quest_talk", "story_journal", "story_hall", "story_choices", "story_mercy_death", "story_hollow", "story_endings", "story_console", "story_talitha", "story_prologue", "story_death_talk",
+@@ -89,6 +89,11 @@ func _run() -> void:
+ 				await WkFightTests.run(self, t)
+ 			elif t.begins_with("oath_"):
+ 				await TwilightOathTests.run(self, t)
++			elif t == "infinite_rematches":
++				# (its own file, loaded by path: tests/infinite_rematch_tests.gd)
++				var tr: Object = load("res://tests/infinite_rematch_tests.gd").new()
++				tr.set("r", self)
++				await tr.call("_test_" + t)
+ 			elif t.begins_with("story_") and t != "story_tally":
+ 				await StoryTests.run(self, t)
+ 			elif t == "gideon_drops":
+@@ -15330,6 +15335,38 @@ func _inf_seek(inf: InfiniteMode, test: Callable, limit := 30) -> SegmentChain.S
+ 	return null
+ 
+ 
++## Walks into lair boss `b`'s arena (Main's gate, whichever boss: Behemoth's hall,
++## Verrier's court, Luvart's chapel, Olivier's Counting House): his fight starts. A
++## boss still waiting after it is woken as a boss is. True once he's up.
++func _inf_wake_lair(main: Main, b: Enemy) -> bool:
++	main._on_boss_arena_entered()
++	if not await _until(func(): return not is_instance_valid(b) or b.state != "waiting", 8.0):
++		if is_instance_valid(b) and b.has_method("activate"):
++			b.activate()
++	return is_instance_valid(b) and b.state != "waiting"
++
++
++## Fells boss `b` (a lair's, or the cursed form his altar raises), whichever boss: each
++## phase's pool on its own; Luvart as his own tests fell him (his last phase, then a
++## blow through his chunked pools: LuvartTests.luvart_flow).
++func _inf_fell(b: Enemy) -> void:
++	for i in 6:
++		if not is_instance_valid(b) or b.health.dead:
++			return
++		if b is Luvart:
++			var l := b as Luvart
++			l.force_phase(3)
++			l.health.hp = l.health.max_hp * 0.05
++			l._woke = true
++			l._chunking = true
++			l.health.take_hit(l.health.hp + 1.0, false, true)
++			if is_instance_valid(l):
++				l._chunking = false
++		else:
++			b.health.take_hit(maxf(b.health.hp + 1.0, 9999999.0), false, true)
++		await _secs(2.4)
++
++
+ func _test_infinite_segments() -> void:
+ 	print("infinite: segments")
+ 	# The generator's segments: rooms inside the square, every cell reachable
+@@ -16131,21 +16168,17 @@ func _test_infinite_events() -> void:
+ 	_clear_enemies(main)
+ 	inf.lair_portal.interact(p)
+ 	await _until(func(): return inf.state == "lair" and main._floor_ready, 8.0)
+-	var want_floor := Main.COURT_FLOOR if boss_id == "verrier" else Main.BOSS_FLOOR
++	# (whichever boss the seed's lair holds: Behemoth, Verrier, Luvart or Olivier)
++	var want_floor := InfiniteMode.lair_floor(boss_id)
+ 	var boss := inf.lair_boss
+ 	_check(main.floor_index == want_floor and is_instance_valid(boss) and boss.id == boss_id and inf.chain.segments.is_empty(), "through it: %s's own arena, the segments gone" % boss_id)
+ 	_check(boss.health.max_hp > 0.0 and GameState.threat_scaling.boss_hp > 1.5, "the boss is scaled to the Threat (x%.2f health)" % GameState.threat_scaling.boss_hp)
+ 	var seg_before := inf.run.segment
+ 	DevConsole._god = true
+-	boss.activate()
+-	# (each phase's pool is beaten on its own)
+-	for i in 5:
+-		if inf.run.bosses.has(boss_id) or not is_instance_valid(boss):
+-			break
+-		if not boss.health.dead:
+-			boss.health.take_hit(9999999, false, true)
+-		await _secs(2.4)
+-	await _until(func(): return is_instance_valid(main._altar) and main.builder._portal_open, 10.0)
++	await _inf_wake_lair(main, boss)
++	await _inf_fell(boss)
++	# (Olivier's altar and way on come after his last words and banner, ~10 s)
++	await _until(func(): return is_instance_valid(main._altar) and main.builder._portal_open, 16.0)
+ 	DevConsole._god = false
+ 	_check(inf.run.bosses.has(boss_id) and is_instance_valid(main._altar) and main._altar.boss, "beaten: the cursed rematch altar rises")
+ 	_check(main.builder._portal_open, "and a portal on opens")
+@@ -16461,6 +16494,179 @@ func _test_infinite_start() -> void:
+ 	Main.pending_infinite = {}
+ 
+ 
++## Olivier's lair in Infinite (inf-olivier 2026-12-23): the portal to the
++## Counting House, his numbers against the Threat (0, 20 and 50, beside
++## Behemoth's and Verrier's lairs), his walk-in, phases and beggars, his fall
++## (texts one at a time, drops on a ring, none of the story's), the altar's
++## cursed rematch and the way on; the dev console's lair olivier. The story's
++## tally, key, journal and end card stay out of it.
++func _test_infinite_olivier() -> void:
++	print("infinite: Olivier's lair")
++	var ev: Dictionary = GameData.infinite.events
++	_check((ev.lair_bosses as Array).has("olivier"), "Olivier is one of the lairs' bosses (%s)" % str(ev.lair_bosses))
++	var keep_bosses: Array = (ev.lair_bosses as Array).duplicate()
++	ev.lair_bosses = ["olivier"]  # (this run's lairs all his: segments are planned as the hero goes)
++	var main := await _inf_main(46, "easy", 0, true)
++	var inf := main.infinite
++	var p := main.player
++	p.stats.hp = 99999.0
++	_clear_enemies(main)
++	inf._rift_t = 9999.0
++	var tally := StoryTally.events().size()
++	# The portal: in the last room of his lair's segment.
++	var ls := await _inf_seek(inf, func(sg): return String(sg.plan.lair) != "", 40)
++	for i in 4:
++		if ls == null or inf.chain.current.index >= ls.index or _inf_step(inf) == null:
++			break
++	ev.lair_bosses = keep_bosses
++	_check(ls != null and String(ls.plan.lair) == "olivier" and is_instance_valid(inf.lair_portal) and "Olivier" in inf.objective(), "a lair's segment ends in a portal to Olivier's lair (%s)" % (inf.objective() if ls else "none"))
++	if ls == null or not is_instance_valid(inf.lair_portal):
++		await _close(main)
++		return
++	_clear_enemies(main)
++	inf.lair_portal.interact(p)
++	await _until(func(): return inf.state == "lair" and main._floor_ready, 10.0)
++	var o := inf.lair_boss as Olivier
++	_check(inf.state == "lair" and main.floor_index == Main.COUNTING_FLOOR and bool(main.layout.get("counting", false)) and o != null and o == main.olivier and inf.chain.segments.is_empty(), "through it: the Counting House, Olivier at his desk, the segments gone")
++	if o == null:
++		await _close(main)
++		return
++	_check(o.state == "waiting" and o.process_mode == Node.PROCESS_MODE_DISABLED and inf.title() == "Olivier's Lair", "he waits for you to walk in (%s)" % inf.title())
++	# His numbers: 4-6's ridden down to infinite.json lair_olivier.numbers_floor, then the Threat.
++	var mode := GameState.mode()
++	var lm := InfiniteMode.olivier_lair_mults(float(o.def.hp))
++	var want_hp := float(o.def.hp) * lm.x * float(mode.enemy_hp) * GameState.threat_bonus("boss_hp", 1.0)
++	var want_dmg := float(o.def.damage) * lm.y * float(mode.enemy_damage) * GameState.threat_bonus("boss_damage", 1.0)
++	_check(absf(o.health.max_hp - want_hp) < 1.0 and absf(o.damage - want_dmg) < 0.01 and o.floor_index == 0 and is_equal_approx(o.health.defence, float(o.def.defence)), "his lair numbers at Threat %d: %.0f health, %.1f a blow, defence %.0f (Infinite's floor)" % [inf.run.threat(), o.health.max_hp, o.damage, o.health.defence])
++	var nf := int(GameData.infinite.get("lair_olivier", {}).get("numbers_floor", -1))
++	var ov := FloorCurve.floor_override("olivier", Main.COUNTING_FLOOR)
++	var home := FloorCurve.override_mults(ov, float(o.def.hp), Main.COUNTING_FLOOR)
++	_check(nf == 5 and not ov.is_empty() and absf(lm.x - home.x * FloorCurve.mult("hp", nf) / FloorCurve.mult("hp", Main.COUNTING_FLOOR)) < 0.0001, "they are his 4-6 numbers ridden down the floor curve to 1-6 (numbers_floor %d)" % nf)
++	# Threat 0, 20 and 50: his, the 4-6 numbers with the Threat on top, Behemoth's and Verrier's lairs.
++	var keep_scaling := GameState.threat_scaling.duplicate()
++	var spot := main.nav.nearest_walkable(Vector3(6, 0, 6))
++	var bdef := GameData.mob("behemoth")
++	var vdef := GameData.mob("verrier")
++	var pools := func(d: Dictionary) -> float:
++		var t := 0.0
++		for v in d.get("phase_hp", [d.get("hp", 0)]):
++			t += float(v)
++		return t
++	var ehp := func(hp: float, dfc: float) -> float: return hp * (100.0 + dfc) / 100.0
++	for t in [0, 20, 50]:
++		GameState.threat_scaling = InfiniteRun.scaling(t)
++		var lo := inf.spawn_lair_olivier(spot)
++		lo.process_mode = Node.PROCESS_MODE_DISABLED
++		var story_hp := float(lo.def.hp) * home.x * float(mode.enemy_hp) * GameState.threat_bonus("boss_hp", 1.0)
++		var story_dmg := float(lo.def.damage) * home.y * float(mode.enemy_damage) * GameState.threat_bonus("boss_damage", 1.0)
++		var b_hp: float = pools.call(bdef) * GameState.diff("boss_hp")
++		var b_dmg := float(bdef.damage) * GameState.diff("boss_damage")
++		var v_hp: float = pools.call(vdef) * GameState.diff("boss_hp")
++		var v_dmg := float(vdef.damage) * GameState.diff("boss_damage")
++		var o_e: float = ehp.call(lo.health.max_hp, lo.health.defence)
++		var b_e: float = ehp.call(b_hp, float(bdef.defence))
++		var v_e: float = ehp.call(v_hp, float(vdef.defence))
++		print("    Threat %d (Easy): Olivier's lair %.0f health (defence %.0f, %.0f effective), %.1f a blow, %d XP | his 4-6 numbers with the Threat %.0f / %.1f | Behemoth's lair %.0f (%.0f eff.) / %.1f | Verrier's %.0f (%.0f eff.) / %.1f" \
++			% [t, lo.health.max_hp, lo.health.defence, o_e, lo.damage, lo.xp, story_hp, story_dmg, b_hp, b_e, b_dmg, v_hp, v_e, v_dmg])
++		_check(o_e >= b_e * 0.6 and o_e <= b_e * 1.4 and o_e < v_e and lo.damage >= b_dmg and lo.damage <= v_dmg * 1.05, "Threat %d: Behemoth's size (%.2fx his effective health, %.2fx Verrier's; a blow %.2fx Behemoth's, %.2fx Verrier's)" % [t, o_e / b_e, o_e / v_e, lo.damage / b_dmg, lo.damage / v_dmg])
++		_check(story_hp > lo.health.max_hp * 3.0 and story_dmg > lo.damage * 2.0, "Threat %d: not his 4-6 numbers with the Threat on top (%.0f health, %.0f a blow)" % [t, story_hp, story_dmg])
++		lo.queue_free()
++	GameState.threat_scaling = keep_scaling
++	await _frames(2)
++	# Walking in: the hall seals, his fight and its music start.
++	DevConsole._god = true
++	main._counting_intro_done = true  # (his 4-6 talk, as the story tests skip it)
++	main._on_boss_arena_entered()
++	_check(await _until(func(): return o.state != "waiting" and o.process_mode != Node.PROCESS_MODE_DISABLED, 8.0), "walking in starts his fight")
++	_check(main.builder._boss_gate_block and not main.builder._boss_gate_block.disabled and Sfx.music_boss == "olivier" and main.hud.boss == o, "the hall seals behind you, his music, his health bar")
++	o._enter_phase(2)
++	_check(o.phase == 2 and Sfx.music_phase == 2, "his second phase (the Weights) turns the music with him")
++	o._enter_phase(3)
++	# No Mercy's beggars: a kill pays its crystals, the story's tally is left alone.
++	var before := p.inventory.crystals
++	var n_beg := o.call_beggars()
++	await _frames(2)
++	var begs := get_tree().get_nodes_in_group("olivier_beggars").filter(func(b): return is_instance_valid(b) and b.boss == o)
++	_check(n_beg >= 2 and begs.size() >= n_beg, "No Mercy: his beggars come (%d)" % begs.size())
++	if not begs.is_empty():
++		(begs[0] as Enemy).health.take_hit(99999.0, false, true)
++		await _frames(3)
++	_check(p.inventory.crystals > before and StoryTally.events().size() == tally, "a beggar killed pays its crystals (+%d), the story's tally untouched" % (p.inventory.crystals - before))
++	# His fall: from well away (crystals fly to a hero close by).
++	p.global_position = main.nav.nearest_walkable(o.global_position + Vector3(0, 0, 14.0))
++	# (his desk stands on the way on's spot: his drops ring off it, InfiniteMode.drops_spot)
++	var fell := inf.drops_spot(o.global_position)
++	var lair_hp := o.health.max_hp
++	o.health.take_hit(o.health.hp + 1.0, false, true)
++	_check(await _until(func(): return main.olivier_text_log.size() >= 2, 6.0) and is_equal_approx(main.screens._banner.offset_top, Main.OLIVIER_TEXT_TOP) and main.screens._banner_title.text == "OLIVIER FALLS", "his last words, then OLIVIER FALLS, high above his drops (%s)" % str(main.olivier_text_log))
++	_check(await _until(func(): return main.entities.get_children().any(func(n): return n is Pickup and Vector2(n.global_position.x - fell.x, n.global_position.z - fell.z).length() < 3.2), 8.0), "his lair's loot drops")
++	await _frames(2)
++	var drops: Array = main.entities.get_children().filter(func(n): return n is Pickup and Vector2(n.global_position.x - fell.x, n.global_position.z - fell.z).length() < 3.2)
++	var closest := 99.0
++	for i in drops.size():
++		for j in range(i + 1, drops.size()):
++			closest = minf(closest, (drops[i] as Node3D).global_position.distance_to((drops[j] as Node3D).global_position))
++	var ring_ok := drops.all(func(n): var rd := Vector2(n.global_position.x - fell.x, n.global_position.z - fell.z).length(); return rd > 1.2 and rd < 2.8)
++	_check(drops.size() >= 5 and ring_ok and closest > 0.8, "on a ring round where he fell, %.1f m apart at least (%d: %s)" % [closest, drops.size(), str(drops.map(func(n): return "%s %.1f" % [n.item.id if n.item else str(n.type), Vector2(n.global_position.x - fell.x, n.global_position.z - fell.z).length()]))])
++	var way := InfiniteMode.LAIR_WAY_AT
++	var off_way := 99.0
++	for n in drops:
++		off_way = minf(off_way, Vector2(n.global_position.x - way.x, n.global_position.z - way.z).length())
++	_check(off_way >= 3.8, "clear of the way on's spot: picking them up never walks you out (the nearest %.1f m off)" % off_way)
++	var all_picks: Array = main.entities.get_children().filter(func(n): return n is Pickup)
++	_check(not all_picks.any(func(n): return n.type == Pickup.Type.KEY or n.type == Pickup.Type.JOURNAL or (n.item != null and n.item.id == "olivier_balance")), "no Fifth Circle key, no journal page, no Balance on a plain lair kill (the story's; his altar pays the Balance)")
++	_check(await _until(func(): return is_instance_valid(main._altar) and main.builder._portal_open, 14.0) and main._altar.guardian_id == "olivier" and main._altar.boss, "the cursed altar rises, then the way on opens")
++	var tl: Array = main.olivier_text_log.duplicate()
++	var at := {}
++	for e in tl:
++		at[String(e[0])] = float(e[1])
++	_check(tl.map(func(e): return String(e[0])) == ["line", "banner", "altar", "way"] and at.banner >= 2.4 and at.altar >= at.banner + 3.5 and at.way >= at.altar + 1.5, "his fall's texts come one at a time: %s" % str(tl))
++	var on_body := 9.0
++	for sk: Skeleton3D in o.model.find_children("*", "Skeleton3D", true, false):
++		for bi in sk.get_bone_count():
++			var bp := sk.global_transform * sk.get_bone_global_pose(bi).origin
++			on_body = minf(on_body, Vector2(bp.x - main._altar.global_position.x, bp.z - main._altar.global_position.z).length())
++	_check(on_body >= 1.4, "the altar stands beside him, off his body (%.1f m)" % on_body)
++	_check(inf.run.bosses.has("olivier") and Profile.count("mobs", "olivier", "kills") > 0 and StoryTally.events().size() == tally and not get_tree().paused, "the run counts him; no tally, no end card")
++	# The altar's cursed rematch: the lair's Olivier, cursed; it pays the Balance at the run's gear level.
++	p.global_position = main.nav.nearest_walkable(main._altar.global_position + Vector3(0, 0, 9.0))
++	main._start_cursed_boss(main._altar)
++	var c := main._cursed_boss as Olivier
++	var cf := float(GameData.mobs.cursed_altar.cursed_form.get("hp", 2.2))
++	var c_want := float(o.def.hp) * lm.x * float(mode.enemy_hp) * GameState.threat_bonus("boss_hp", 1.0) * cf
++	_check(c != null and c.cursed and c.floor_index == 0 and absf(c.health.max_hp - c_want) < 1.0 and c.phase_changed.is_connected(main._on_olivier_phase) and main.builder.exit_locked, "the altar raises the lair's Olivier, cursed (%.0f health, x%.1f his lair's %.0f), the way on shut again" % [c.health.max_hp if c else 0.0, cf, lair_hp])
++	if c:
++		await _frames(2)
++		var cfell := inf.drops_spot(c.global_position)
++		# (The lair kill's drops lie on a ring round much the same spot: only what
++		# the cursed form drops counts here.)
++		var had_picks := {}
++		for n in main.entities.get_children():
++			had_picks[n] = true
++		c.health.take_hit(c.health.hp + 1.0, false, true)
++		_check(await _until(func(): return main.entities.get_children().any(func(n): return n is Pickup and n.item != null and n.item.id == "olivier_balance"), 8.0), "beating his cursed form pays Olivier's Balance")
++		var bal: Array = main.entities.get_children().filter(func(n): return n is Pickup and n.item != null and n.item.id == "olivier_balance")
++		_check(not bal.is_empty() and bal[0].item.rarity == "legendary" and bal[0].item.level == ItemFactory.drop_level(0) and bal[0].item.level < ItemFactory.drop_level(Main.COUNTING_FLOOR), "legendary, at the run's gear level %d (not 4-6's %d)" % [bal[0].item.level if not bal.is_empty() else 0, ItemFactory.drop_level(Main.COUNTING_FLOOR)])
++		var cdrops: Array = main.entities.get_children().filter(func(n): return n is Pickup and not had_picks.has(n) and n.type != Pickup.Type.CRYSTALS and Vector2(n.global_position.x - cfell.x, n.global_position.z - cfell.z).length() < 3.2)
++		_check(cdrops.size() >= 3 and cdrops.all(func(n): var rd := Vector2(n.global_position.x - cfell.x, n.global_position.z - cfell.z).length(); return rd > 1.2 and rd < 2.8), "the cursed form's drops on the ring too (%d)" % cdrops.size())
++		_check(await _until(func(): return main.olivier_text_log.size() >= 2 and String(main.olivier_text_log[-1][0]) == "broken", 6.0) and not main.builder.exit_locked, "his words, then the curse breaks; the way on open again (%s)" % str(main.olivier_text_log))
++	# The way on: a fresh segment, not the story's end card.
++	var seg_before := inf.run.segment
++	main._on_exit_reached(0)
++	_check(await _until(func(): return inf.state == "segment" and main._floor_ready, 10.0) and inf.run.segment == seg_before + 1 and main.floor_index == 0 and not get_tree().paused, "through the way on: a fresh segment (depth %d), no end card" % (inf.run.segment + 1))
++	_check(StoryTally.events().size() == tally, "the story's tally never moved (%d)" % StoryTally.events().size())
++	# The dev console: lair olivier.
++	var real_hash = GameData.build.get("admin_code_sha256", "")
++	GameData.build["admin_code_sha256"] = "test-only-code".sha256_text()
++	DevConsole.try_code("test-only-code")
++	GameData.build["admin_code_sha256"] = real_hash
++	_clear_enemies(main)
++	var said := DevConsole.run(main, "lair olivier")
++	_check(await _until(func(): return inf.state == "lair" and main._floor_ready and inf.lair_boss is Olivier and main.floor_index == Main.COUNTING_FLOOR, 10.0) and said.contains("Olivier"), "the console's lair olivier: into his lair (%s)" % said)
++	DevConsole._god = false
++	await _close(main)
++
++
+ # --- The Second Circle (2-1 to 2-5; AMSA 2026-11-17) ---------------------------------
+ 
+ ## The five floors between Behemoth and Verrier: their ids and names, the
+@@ -20878,6 +21084,95 @@ func _test_coop_infinite() -> void:
+ 	InfiniteProfile.path = "user://infinite.json"
+ 
+ 
++## [co-op Infinite] Olivier's lair with a party (inf-olivier 2026-12-23): the
++## pop-up takes both in, the host's Olivier (his lair numbers, for two) is
++## Bob's too, walking in starts it on both screens, Bob's blow lands on the
++## host's, he falls on both and the way on opens on both; out together.
++func _test_coop_infinite_counting() -> void:
++	print("coop_infinite_counting")
++	InfiniteProfile.path = "user://test_coop_inf_counting.json"
++	InfiniteProfile.reset()
++	InfiniteStart.set_record(0)
++	var hm := await _net_host()
++	var main: Main = hm[0]
++	var lobby: CoopLobby = hm[1]
++	Net.my_character = InfiniteProfile.add_character("Hostia", "easy").duplicate()
++	lobby.set_mode("infinite")
++	var addr := "--net-addr=127.0.0.1:%d" % Net.host_port()
++	_net_spawn("c_bob", ["--net-probe=join", addr, "--net-name=Bob", "--net-inf", "--net-walk=0", "--net-quit-after=600"])
++	_check(await _until(func(): return Net.players() == 2 and Net.can_start(), 60.0), "Bob joins with an Infinite character, ready")
++	lobby._host_start()
++	_check(await _until(func(): return main.infinite != null and main._floor_ready and main.has_node("CoopWorld") and not get_tree().paused, 30.0), "the host starts the party's run")
++	if main.infinite == null or not main.has_node("CoopWorld"):
++		Net.leave()
++		await _close(main)
++		_net_cleanup()
++		InfiniteProfile.path = "user://infinite.json"
++		return
++	var w: CoopWorld = main.get_node("CoopWorld")
++	var inf := main.infinite
++	var bob := _coop_peer("Bob")
++	_check(await _net_until("c_bob", func(r): return r.has("inf") and r.inf.state == "segment", 60.0), "Bob's run starts")
++	_inf_calm(main)
++	DevConsole._god = true
++	# Into Olivier's lair: the pop-up on Bob's screen, a yes takes both in.
++	w.inf.ask("lair", "olivier")
++	_check(await _net_until("c_bob", func(r): return r.inf.vote_box and String(r.inf.vote.get("dest", "")) == "lair"), "the lair's pop-up on Bob's screen")
++	_probe(bob, {"c": "inf_vote", "y": true})
++	_check(await _until(func(): return inf.state == "lair" and main._floor_ready and main.floor_index == Main.COUNTING_FLOOR, 20.0), "Bob says yes: into Olivier's lair")
++	_check(await _net_until("c_bob", func(r): return r.inf.state == "lair" and int(r.inf.floor_index) == Main.COUNTING_FLOOR, 30.0), "Bob comes in with the host")
++	var o := inf.lair_boss as Olivier
++	var want := 0.0
++	if o:
++		want = float(o.def.hp) * InfiniteMode.olivier_lair_mults(float(o.def.hp)).x * float(GameState.mode().enemy_hp) * GameState.threat_bonus("boss_hp", 1.0) * Coop.party_mult("enemy_hp")
++	_check(o != null and absf(o.health.max_hp - want) < 1.0 and Coop.party_mult("enemy_hp") > 1.0 and o.floor_index == 0, "the host's Olivier: his lair numbers, for two (%.0f health)" % (o.health.max_hp if o else 0.0))
++	if o == null:
++		Net.leave()
++		await _close(main)
++		_net_cleanup()
++		InfiniteProfile.path = "user://infinite.json"
++		return
++	_check(await _net_until("c_bob", func(r): return r.remote.any(func(e): return e.id == "olivier" and int(e.n) == o.nid and absf(float(e.mhp) - o.health.max_hp) < 1.0)), "Bob's Olivier is the host's, with the same health")
++	# Walking in starts the fight on both screens.
++	main._counting_intro_done = true
++	main._on_boss_arena_entered()
++	_check(await _until(func(): return o.state != "waiting", 10.0), "the host walks in: his fight starts")
++	_check(await _net_until("c_bob", func(r): return r.gate_closed and r.boss_bar and r.boss_bar_id == "olivier", 20.0), "on Bob's screen too: the hall sealed, his health bar")
++	_probe(bob, {"c": "heal"})
++	var hp0 := o.health.hp
++	_probe(bob, {"c": "goto", "x": o.global_position.x + 1.5, "z": o.global_position.z})
++	await get_tree().create_timer(0.4).timeout
++	_probe(bob, {"c": "hit", "n": o.nid, "f": 400.0})
++	_check(await _until(func(): return o.health.hp < hp0 - 1.0, 10.0), "Bob's blow lands on the host's Olivier (%.0f -> %.0f)" % [hp0, o.health.hp])
++	# He falls: on both screens; his loot comes up for the party's vote; the way on opens on both.
++	main.player.global_position = main.nav.nearest_walkable(o.global_position + Vector3(0, 0, 9.0))
++	var end := Time.get_ticks_msec() + 20000
++	while is_instance_valid(o) and not o.health.dead and Time.get_ticks_msec() < end:
++		o.health.take_hit(o.health.hp + 1.0, false, true)
++		await get_tree().create_timer(0.4).timeout
++	_check(not is_instance_valid(o) or o.health.dead, "Olivier falls")
++	_check(await _net_until("c_bob", func(r): return not r.boss_bar and not r.remote.any(func(e): return e.id == "olivier"), 15.0), "on Bob's screen too")
++	_check(inf.run.bosses.has("olivier"), "the run counts him")
++	if await _until(func(): return w.loot.vote_box != null and is_instance_valid(w.loot.vote_box), 15.0):
++		for n in w.loot.vote_box._rows.keys():
++			w.loot.vote_box._pick(n, false)
++			_probe(bob, {"c": "want", "n": n, "w": false})
++		await _until(func(): return w.loot.vote.is_empty(), 15.0)
++	_check(await _until(func(): return main.builder._portal_open and is_instance_valid(main._altar), 20.0) and await _net_until("c_bob", func(r): return r.portal_open, 20.0), "his altar rises on the host, and the way on opens on both screens")
++	var seg_before := inf.run.segment
++	w.inf.ask("on")
++	_probe(bob, {"c": "inf_vote", "y": true})
++	_check(await _until(func(): return inf.state == "segment" and main._floor_ready and inf.run.segment == seg_before + 1, 20.0), "out of the lair together, on into the depths")
++	_check(await _net_until("c_bob", func(r): return r.inf.state == "segment" and int(r.inf.cur) == inf.run.segment, 30.0) and not get_tree().paused, "Bob too, and no end card on the host")
++	DevConsole._god = false
++	get_tree().paused = false
++	Net.leave()
++	await get_tree().create_timer(2.0).timeout
++	await _close(main)
++	_net_cleanup()
++	InfiniteProfile.path = "user://infinite.json"
++
++
+ # --- Balance (AMSA 2026-11-18) ------------------------------------------------------
+ 
+ ## Damage types: every weapon has a physical and a magic value; skills use
+@@ -28216,9 +28511,16 @@ func _test_olivier_kit_fx() -> void:
+ 	# (session 2) the Sweep: a thick solid wake with a verdigris tail, minted coins shaken off
+ 	OlivierKitFx.made = {}
+ 	OlivierFx.sweep(ol, Vector3(-1, 0, 0), 4.4, 140)
+-	await _frames(2)
+-	var trm := OlivierFx.last_trail.material_override as ShaderMaterial
+-	_check(trm != null and float(trm.get_shader_parameter("solid")) == 1.0 and float(trm.get_shader_parameter("tail_mix")) > 0.5 and int(OlivierKitFx.made.get("coin", 0)) == 5, "the Sweep leaves a solid wake with a verdigris tail and shakes off 5 minted coins")
++	# (read as the Sweep returns: it makes its wake and its 5 coins at once, and
++	# the next frames add coins of their own (his ledger, scales, collectors),
++	# so a slow frame or two used to count more than the Sweep's)
++	var trm: ShaderMaterial = null
++	if is_instance_valid(OlivierFx.last_trail):
++		trm = OlivierFx.last_trail.material_override as ShaderMaterial
++	var solid := float(trm.get_shader_parameter("solid")) if trm != null else -1.0
++	var tail_mix := float(trm.get_shader_parameter("tail_mix")) if trm != null else -1.0
++	var sweep_coins := int(OlivierKitFx.made.get("coin", 0))
++	_check(solid == 1.0 and tail_mix > 0.5 and sweep_coins == 5, "the Sweep leaves a solid wake with a verdigris tail and shakes off 5 minted coins (solid %.1f, tail_mix %.1f, %d coins)" % [solid, tail_mix, sweep_coins])
+ 	# the Ledger flick: a ruled script line on the floor, starting under his quill hand
+ 	OlivierKitFx.made = {}
+ 	OlivierFx.flick(ol, Vector3(-1, 0, 0), 8.5, 1)
+@@ -28390,10 +28692,11 @@ func _test_olivier_debt() -> void:
+ 	ol2._debt_from_hit(sw, main.player)
+ 	_check(ol2.ledger == null and ol2.debt() == 0.0, "with ledger_debt off there is no Debt")
+ 	await _wait(2.0)
++	# (by its id: a lambda holding the account would error once it's freed)
++	var l_id := l.get_instance_id() if is_instance_valid(l) else 0
+ 	ol.queue_free()
+ 	ol2.queue_free()
+-	await _frames(3)
+-	_check(not is_instance_valid(l), "his account goes with him")
++	_check(await _until(func(): return l_id == 0 or not is_instance_id_valid(l_id), 2.0), "his account goes with him")
+ 
+ 
+ ## Olivier round 2 work item 8: Tithe vaults (Olivier.seize, OlivierVault).
+@@ -28564,10 +28867,13 @@ func _test_olivier_worth() -> void:
+ 		main.player.stats.hp = main.player.stats.max_hp()
+ 		main.player.global_position = ol.global_position + Vector3(-3.5, 0, 0)
+ 		ol.state = "chase"
++		var w_was := OlivierFx.last_worth.get_instance_id() if is_instance_valid(OlivierFx.last_worth) else 0
+ 		ol._begin_attack(GameData.ability("olivier_judgement"))
+ 		var cur := ol._cur
+ 		_check(cur.get("worth", false) and cur.get("doomed") == ("gold" if greedy else "dark") and float(cur.arc) == 180.0, "carrying %d crystals vs his hoard: the %s half is doomed" % [inv.crystals, cur.get("doomed")])
+-		await _frames(3)
++		# (this blow's own warning, not the last pass's: wait for it to be made,
++		# not a frame count; it comes as his wind-up starts, before the blow)
++		await _until(func(): return is_instance_valid(OlivierFx.last_worth) and OlivierFx.last_worth.get_instance_id() != w_was, 2.0)
+ 		var w := OlivierFx.last_worth
+ 		_check(w != null and is_instance_valid(w) and w.get_child_count() > 6, "the arena is split by a ruled line, gold leaf on the hero's half (%d plates)" % (w.get_child_count() if w else 0))
+ 		var hp0: float = main.player.stats.hp
