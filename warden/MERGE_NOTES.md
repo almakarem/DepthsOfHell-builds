@@ -1,6 +1,8 @@
 # warden-nb (pushed): the Warden on next-build
 
-- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 7b3546f3 and the warm Moon since 2026-12-28 (tip 085754d5).
+- Branch `warden-nb`, built in `E:/DoH_work/warden_fight/int`, pushed 2026-12-25; on next-build 1b80bde0 (through effects-origin-nb) and the warm Moon since 2026-12-28 (tip f3937f71).
+- **SHARED change for the build thread:** `shaders/particle_mix.gdshader`, a GL/Mobile-only floor fade for every mixed puff in the game. Forward+ is identical. See the section "SHARED change" below.
+- **SHARED change 2, for the effects thread (review) and then the build thread:** branch `effects-origin-nb` e4293a39, on next-build 1b80bde0 alone, so it can be taken by itself. Every shared particle effect is placed before it enters the tree; before, each left a stray particle at its parent's origin (a room's middle). See "SHARED change 2" below.
 - Base: `wk-pit-fwdplus-nb` cd2364c2 (next-build c6e0c0fc + wk-pit-fwdplus 741e099a + the fx_gain commit), so the Pit goes first and shared files like pit_look.gd resolve once.
 - Then, in order: warden-body b586131f, warden-fight 6375bcc6, warden-fx 60d7bddb, warden-audio 0403ab80.
 - The shared fixes (fx-colour 8526da67, warn-fwdplus f64aeb63, dx12-swing 0cde79b6) are already in next-build c6e0c0fc, so warden-nb carries them and needs nothing more for its takes. The take tree is warden-nb itself.
@@ -56,11 +58,86 @@
 | 990e9982 | warden-fight 5c786c6e (take tool only: --fxdump/--fxhide walk into the 3D world under View, a SubViewportContainer; only the HUD's CanvasLayer is skipped). No conflicts. **Pushed 2026-12-28** with 085754d5. |
 | ece1a473, 68935283 | (commits on warden-nb, **shared shader for next-build**) shaders/particle_mix.gdshader: on Compatibility and Mobile a mixed puff fades out over 0.25 m of world height above the floor plane (y 0), passed from the vertex, so a puff centred at the floor no longer shows a hard straight cut where the floor hides its lower half (the GL dark disc at the Warden's unbind: his crater dust, WardenPool_crater, 0.5 m puffs at y 0.2). Only for a particle whose own centre (MODEL_MATRIX[3].y, per particle) is above -0.3 m; below -0.5 m full alpha (eased between), so dust or ash falling past the Pit's rim doesn't vanish at floor level. Forward+ keeps its soft-particle path, unchanged. Proof (builds warden/final/fx_glfade_*): GL before fx_gl2 / after fx_gl3, the abyss puff fx_ab (floor hidden), D3D12 fx_dx3; no SHADER ERROR on GL or D3D12. Headless combat_fx,vfx_,particle,dust,effects: 450 ok, 2 FAIL, both not from this change: vfx_ravus's hidden-mark check passes alone on base and tip; vfx_abbess's trail check (farthest <= 0.65 m) is timing-flaky, failing on the base 990e9982 too (0.80, 0.84 m; one base pass at 0.63). |
 | 085754d5 | warden-fight bd3839d7 (take tool only: then.abyss, the slam dust with its centre 2 m under the floor). No conflicts. **Pushed 2026-12-28.** |
+| 8992e118 | warden-fx e612e622 (floor_drop's falling grit and dust ring under named nodes, WardenDropFall / WardenDropDust, for the take's --fxhide) | none |
+| 3923610e | warden-fight 0c70898f (take tool only: --fxhide takes several hide sets, A,B+C+D: __hid0, __hid1...) | none |
+| 057a58c0 | warden-fx 3a8fbd28 (floor_drop: each emitter made on a holder already standing at its spot, so no stray first puff at the Pit's middle: the GL black blob at the unbind) | none |
+| b57a570d | warden-fx 71528df5 (link_burst placed before it enters the tree) | none |
+| db3680cd | **effects-origin-nb e4293a39** (next-build 1b80bde0 + SHARED change 2) | tests/run_tests.gd, 2 blocks, see SHARED change 2 |
+| f3937f71 | warden-fight d18e8095 (take tool only: then.far, shared dust and a burst made on the world 6 m off the hero) | none |
 
-## Shared particle_mix on GL (in warden-nb ece1a473 + 68935283, for next-build)
-- On Compatibility and Mobile, a mixed puff fades over 0.25 m above the floor plane, **y 0 only**, and only while its own centre is above -0.3 m (see the rows above). Forward+ keeps its own soft particles, unchanged.
-- The crater dust is still a dark cluster on both renderers (its look: ASH at 0.6, 18 puffs). Only its hard GL cut is gone; its bottom now fades like D3D12's (about 16 px at zoom 8).
-- **Follow-up, not a blocker:** the fade is tied to y 0, so puffs on raised floors (stairs, platforms, bridges) still get the hard cut on GL. A per-room floor height (a global uniform, or a per-material floor_y) would cover them.
+## SHARED change: shaders/particle_mix.gdshader (warden-nb ece1a473 + 68935283), for the build thread
+
+- **What:** every mixed (blend_mix) particle puff in the game, on **OpenGL / Compatibility and Mobile only**, fades out over 0.25 m of world height above the floor plane y 0. The height is passed from the vertex as a varying.
+  - A puff that sits on the floor no longer shows a hard straight cut where the floor hides its lower half. The cut used to show as a dark half-disc at the Warden's unbind, and as the bottom of any floor dust.
+- **Forward+ is identical:** its soft-particle path is untouched, byte for byte.
+- **Scope: all of particle_mix's users,** not only the Warden. That covers Effects.dust, dust_ring and every mixed puff that the shared Effects code and the bosses' fx make.
+- **Abyss gate:** the fade applies only while the particle's own centre (MODEL_MATRIX[3].y, per particle) is above -0.3 m.
+  - Below -0.5 m a particle keeps full alpha, eased in between.
+  - So dust or ash falling past the Pit's rim, into the dark, doesn't vanish at floor level.
+- **Limit: y 0 only.** Puffs on raised floors (stairs, platforms, bridges) still get the hard cut on GL.
+  - A per-room floor height would cover them: a global uniform, or a per-material floor_y.
+- **Proof** (builds **d05105c7**, warden/final/fx_glfade_*):
+  - GL before fx_gl2 / after fx_gl3;
+  - the abyss puff with the floor hidden, fx_ab;
+  - D3D12 fx_dx3 (unchanged);
+  - no SHADER ERROR on GL or D3D12;
+  - headless effects groups: no new failures (see the ece1a473, 68935283 row).
+- **Warden-only, corrected 12-28:** the near-black blob beside the hero at the unbind on GL was **not** the crater dust and not this shader. It was the floor drop's ten Effects.dust, each leaving its first puff at the Pit's middle (see SHARED change 2). The crater-dust change once noted here was dropped and never pushed. warden-fx 3a8fbd28 makes the floor drop's emitters on holders that already stand at their spots.
+
+## SHARED change 2: Effects placed before they enter the tree (effects-origin-nb e4293a39), for the effects and build threads
+
+- **Branch:** `effects-origin-nb` e4293a39, one commit on next-build 1b80bde0. Merged into warden-nb as db3680cd.
+- **Cause:** a CPUParticles3D that enters the tree emitting fires its first particles at once (its NOTIFICATION_ENTER_TREE runs `_update_internal()` when time is 0), wherever it stands then.
+  - The shared Effects called `parent.add_child(p)` and only then set `p.global_position`.
+  - So every burst, dust, sparks, debris, flame and embers made on the world left a stray particle at the world's origin, a room's middle.
+  - It showed at the Warden's floor drop: ten dark Effects.dust puffs, drawn squared on GL, stacked into a near-black blob beside the hero (a dark haze on D3D12).
+- **Fix:** `Effects.add_at(parent, node, pos)` sets the node's position before `add_child`.
+  - For an in-tree Node3D parent, the position is `to_local(pos)`.
+  - Otherwise it is pos as given: local to a parent not in the tree yet (projectile trails), or world space under a plain Node.
+  - Emitting still starts on. Nothing switches to `emitting = false`.
+  - The final transform is identical to before (`global_position = pos` after add_child gave the same local origin).
+- **Vector3.ZERO keeps the old path.** Many callers pass ZERO and place the node on its parent themselves right after: Effects.trail, hand flames, orbs, ElementFx's pulls and rings, BuffAuras, SwingPose, FlameBody, MadeleineLook, and Effects.embers/flame on a hand.
+  - Placed at the world's origin first, those would have **gained** a stray there.
+  - So `_particles` with pos == ZERO adds the node first, as before, and it enters on its parent's origin.
+- **Sites fixed (all with the add-then-place order):**
+  - effects.gd: `_particles`, `debris`;
+  - aria_fx.gd:350;
+  - element_fx.gd:920 (`shatter`) and :1948 (the glitch blocks);
+  - element_hit.gd:180 (`_burst`);
+  - hit_fx.gd:138 (`_solid_burst`);
+  - painted_fx.gd:323 (`_emitter`);
+  - olivier.gd:218 (the ink);
+  - weapon_coat.gd:308 (the shards).
+  - On warden-fx (not in this branch): warden_fx.gd `link_burst` (71528df5), and `floor_drop` on holders (3a8fbd28).
+- **Not fixed here:**
+  - **gideon_hoh_reads.gd:248** has the same order (its rain particle, `world.add_child(p)` then `p.global_position = ...`). It is left for the Polish thread, which is working in the Gideon files (gideon-lambda). The fix is one line: `Effects.add_at(world, p, Vector3(at.x, RAIN_TOP, at.z))` in place of the two.
+  - olivier_pusher.gd:49 and infinite_portal.gd:32 are not particle nodes (an enemy and a portal). Nothing to fix; the portal's own Effects.burst/ring are covered by `_particles`.
+  - Particle scenes that are instanced and then placed after add_child were not scanned. The scan covered only `CPUParticles3D.new()`/`GPUParticles3D.new()` in scripts/.
+- **Test:** `effects_origin`, in run_tests.gd: the group-list entry after "vfx_orphans" and `_test_effects_origin` just before `_test_vfx_orphans`. Headless it reads the spot each node stands on as it enters, from the parent's `child_entered_tree`, which is sent after the node's own ENTER_TREE. The parent is offset and turned. Checks:
+  - a control in the old order enters on the parent's origin;
+  - Effects.dust, burst, sparks, debris, flame and embers, ElementFx.shatter, HitFx._solid_burst, ElementHit._burst and PaintedFx._emitter each enter on their own far spot and stay there;
+  - Effects.trail and a ZERO flame on a far carrier enter on the carrier;
+  - a parent not yet in the tree keeps the spot as local.
+  - (CPUParticles3D.capture_aabb reads the multimesh AABB from the RenderingServer, which is empty headless, so particles are not read one by one.)
+- **Merge into warden-nb (db3680cd):** one conflict, tests/run_tests.gd, from next-build's ScriptErrorLog against warden-nb's frame stat. Kept both: `_errlog`/`_only` and `_frame_stat`/`_note_frame`, and `_ready` adds the logger and then connects `_note_frame`. The group list is ours (it has "wk_pit_moon") plus `_errlog.test = t`.
+- **Proof** (builds **38a29934**, warden/final/fx_origin_*):
+  - **01, the Warden's unbind, same frame:**
+    - GL before (fx_gl4): the near-black blob beside the hero.
+    - GL after (fx_gl5, floor_drop on holders): gone. The luminance column at the world origin goes from 0 to 23–26.
+    - D3D12: before (fx_dx4) a dark haze; after (fx_dx5) gone.
+  - **02, then.far** (four Effects.dust and a burst made on the world 6 m off):
+    - GL before (fx_far0, take at a throwaway warden-nb b57a570d + the take tool, not pushed): dark strays at the world origin, right of the hero. Column 3–8.
+    - GL after (fx_far1): clean, 16–24.
+    - D3D12 after: fx_farx.
+  - 10–15 are the full stills.
+  - No SCRIPT/SHADER ERROR in any of these runs.
+- **Tests on warden-nb f3937f71** (the take tree, imported first):
+  - **teo** (effects_origin, combat_fx, vfx_, particle, dust, effects, fire, skill_looks, slams, remains, weapon_coats, wall_debris, olivier_kit_fx, third_circle_rain): 575 ok. effects_origin passed 4/4.
+    - 1 FAIL: vfx_abbess's crozier trail timing (farthest 0.88 m). It is not touched here: AbbessFx's CrookTrail is its own ribbon. It also failed on the base 990e9982 (0.80, 0.84) and passes there at 0.63: a timing flake.
+    - 0 script errors. Godot exited with no crash line.
+    - Exit leak warnings "2 ObjectDB instances / 1 resource": the same in the earlier tfx run.
+  - **twfx3** (warden_fx_*, warden_hooks, warden_bar2, warden_win): ALL TESTS PASSED, 128 ok, 0 errors.
+- **Not run:** effects-origin-nb on its own tree. Taking the take tree off warden-nb would mean two full imports. Its 9 files are byte-identical in warden-nb, except run_tests.gd's merge resolution above.
 
 ## Lights to re-check when the shared Cinematic ambient fix lands (graphics thread)
 
