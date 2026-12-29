@@ -132,3 +132,13 @@ The course is tier easy, so the skeleton paces at 0.75 x 2.0 = 1.5 m/s. It is ci
 - coop_boss_phases on inf-cbp-ef (excl, the lowered gate), with host and guest logs grepped. It is headless; it waits for memory and AMSA's game.
 - The 3-1 bloom probe is dropped (the graphics thread fixed the cause). The D3D12 darkness is intended.
 - The rift platform skeletons don't glow: `PlatformMob.skeleton` sets no `tint()` or emission, so they needed no fix.
+
+### Headless runs after the pause (12-29 / 12-30, coordinator OK; normal c4guard gates, nothing loosened)
+| run | tree | ok/fail | ^SCRIPT ERROR | Lambda capture | end line |
+|---|---|---|---|---|---|
+| u_unlocked_gems | e1fb1adc (inf-allytint-ef) | 20/0 | 0 | 0 | ALL TESTS PASSED |
+| coop_boss_phases (stepsH2, excl) | 33d06ee1 (inf-cbp-ef) | not run yet | | | |
+
+- coop_boss_phases is still waiting on co-op's lowered gate: commit under 70% with both slots free for 30 s.
+  - Commit has stayed at 79-99% since 23:18 while AMSA's game and the c5 jobs ran, so the run hasn't started. The gate stays as it is.
+  - The waiter is still up (E:/doh_work/inf_nb/stepsH2.sh) and holds nothing. Once the gate opens it runs, then appends host and guest counts to E:/doh_work/inf_nb/results_gp_h.txt.
