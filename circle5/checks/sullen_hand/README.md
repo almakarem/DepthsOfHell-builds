@@ -1,9 +1,9 @@
 # The Sullen Hand (Circle 5, the Hands): its own body and clips
 
-- **Game branch:** `c5-rig-sullen-hand` (from origin/circle-five), commit `32190efd`, pushed.
-- **Contract:** c5_contracts.md:15, "a drowned forearm + hand cut from the X8 Mired Soul body", own clips Rise / Grab / Hold / Sink (and Idle). Helper: SullenHandBody (scripts/world/sullen_hand_body.gd, unchanged).
-- **Body:** `assets/characters/mobs/sullen_hand/sullen_hand.glb`, md5 `11a4bff7b49e7ee94602972c1e11f05b`.
-- **Clips:** `sullen_hand_clips.glb` (b2), md5 `79db2e8d90331877d9c637d23629deec`. They import at 60 fps with the keyframe optimizer off.
+- **Game branch:** `c5-rig-sullen-hand` (from origin/circle-five), round 2 tip `c4b9968f`, pushed (round 1 was `32190efd`).
+- **Contract:** c5_contracts.md:15, "a drowned forearm + hand cut from the X8 Mired Soul body", own clips Rise / Grab / Hold / Sink (and Idle). Helper: SullenHandBody (scripts/world/sullen_hand_body.gd; round 2 adds grab_leg, see below).
+- **Body:** `assets/characters/mobs/sullen_hand/sullen_hand.glb` (b5), md5 `4deb5b24d2273d4b384554a5edba27c5` (round 1: 11a4bff7b49e7ee94602972c1e11f05b).
+- **Clips:** `sullen_hand_clips.glb` (b5), md5 `75ae96a94aa97ef0a0754b493becf5a8` (round 1 b2: 79db2e8d90331877d9c637d23629deec). They import at 60 fps with the keyframe optimizer off.
 - **Builder:** `tools/mob_tripo/fv_c5/c5_sullen_hand.py` (Blender, headless; stage A = gate A, stage B = clips + gate B + export).
 - **X8 untouched:** the builder reads a scratch copy of `x8_tripo.glb`. md5s before and after: `x8_tripo.glb` 69272eec39d8434d0c9e740327ecce93, `x8_clips.glb` 3051fdd0fae7663af0fb18a7232f09ce (`checks/x8_md5_before.txt`).
 - **No Tripo, nothing paid or downloaded.**
@@ -23,10 +23,25 @@
   - At the thumb web, thumb_2's share goes to thumb_1 and the hand.
 - **Scale:** the mob_models entry has scale **1.3** (main's call, 12-29). The drowned fist is a little bigger than the hero's small stylised gauntlet. It closes at knee and shin height, between his legs.
 
+## Round 2: a hand grabs your legs (b5, 12-29)
+
+- **Grip (builder, stage B):** a shin cylinder r 0.085 at the low boot, 0.12-0.30 m up the leg (below the tassets, which hide anything higher), touches the palm with 1.5 mm of air. Each finger curls along a searched path, joint by joint, as far as it goes without entering the cylinder; the thumb backs off if it would go in. Fits: index [1.52, 2.0, 1.995], middle [1.2, 2.0, 1.875], ring [1.486, 1.923, 1.803], pinky [1.431, 1.852, 1.736], thumb -0.16. Gaps to the shin: index 0.9 mm, middle 1.6 mm, ring 7.3 mm, pinky 17 mm, thumb -2 mm (2 mm of thumb pad overlap, allowed). Grab, Hold and Sink use the grip; Rise and Idle keep the round-1 fist.
+- **Clips:** Grab opens and wraps (0.36 s), Hold is the wrapped grip with a slow strain (no wrist sway, which pushed fingers in), Sink opens first, then drops straight down (no sweep through the leg). Every frame of Grab/Hold is checked against the shin: fingers 1.5 mm, thumb 4 mm, the rest 1.5 mm; palm at most 1.2 cm off.
+- **Elbow end:** cap top Rise -0.0791, Idle -0.0790, Grab/Hold/Sink -0.0566 (limit -0.03). Worst stretch 5.65 at the ring_1/pinky_1 web.
+- **Game: SullenHandBody.grab_leg(world, hero)** (Hands.at / Hands.look call it when the hero is in reach): the hand takes the leg nearer the camera (IsoCamera), or at yaw 0, where the legs tie, the one away from his sword; it turns so its palm faces the leg from the camera side and follows that leg (BoneAttachment followers on lowerleg/foot) each frame until it sinks.
+- **mob_models "sullen_hand":** `grip` {axis, y 0.16, r 0.085}; body albedo [1.5, 1.5, 1.55] (a pale drowned grey) and the drowned rough map on the hand surface too (wet). Data only, in this hand's own entry; X8's entry and files are untouched. No emission, no light of its own.
+- **Tests (r2i):** import 0 errors; c5_sullen_hand, guardian_tripo, own_clips_only, fifth_circle_rules, fifth_circle_mire, c5_mobs_solo: ok 359, FAIL 0, SCRIPT ERROR 0 (`checks/tests_r2i.log`). The new leg test: the hand holds and follows the leg, the palm is on the boot (0.176-0.178 m from the leg axis, 0.11-0.20 allowed), it is on the camera side (palm side . camera 0.94), no finger joint is inside the boot (nearest 0.117 m from the axis), and it lets go.
+- **Take t11** (`game/t11_pale_wet/`): shot on a local tree only, `c5hand-light-take` = next-build lighting `fe70b8c8` + this branch (never pushed). The take tool prints C5HAND_LEG: palm side . camera 0.99 (yaw 0), 0.94 (yaw 45), 0.98 (yaw 90).
+  - `leg_x3_yaw0_45_90_t10_vs_t11.png`: x3 game-camera crops, X8 look (t10) beside pale and wet (t11). `zz45_raw_bright_x3.png`: yaw 45, raw and brightened. `boot_x6_*`: the boots at x6. `close_yaw45_t10_t11.jpg` and `*_close.png`: zoom 3.5.
+  - **Glow guard:** at the game stills, the hand pixels' luma is mean 25-34, max 65-80; the hero's head and horns are p95 52-55, max 76-147 under the same light. The hand is never brighter than his lighter parts, so it doesn't read as self-lit.
+  - **Honest line:** contact is right and proven in close-ups; at the game camera the hand is ~7 px on the boot. Pale and wet makes it a little lighter clasp in the close-ups; at x3 it is still only a few dull px. The coordinator makes the call.
+- **Wrist lines:** the wrapped UV band at the wrist shows a few dark lines across the wrist and lower palm in the gate close-ups. At the game camera they are not visible (the hand is ~7 px).
+- **Pages:** `pages/gateB_b5/` (every frame, palm/side/top with the shin proxy and wide); `checks/b5.log`, `checks/gateB_b5.json`.
+
 ## Caps (written on the rig as joint_caps, enforced by the builder)
 
 - lean -25..35
-- side 12
+- side -30..+55 (round 2, main's call; it was 12): the forearm leans sideways so the palm can close round a shin
 - forearm roll 45
 - wrist 35, wrist side 20
 - finger joints [-20,85] / [-10,100] / [-10,75]
