@@ -1,0 +1,37 @@
+C5HAND mud cells 153
+C5HAND camera size 22.00, mud spot (0.0, 0.0, 16.0), mud skin y 0.0, ground mud
+C5HAND 131 hands_at_beside
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_1_grab_beside.png
+C5HAND 377 rise_slow
+C5HAND_DIAG rise_start f377 visible true/true clip own/Rise hand.r (-1.466551, -0.486519, 16.92861) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_2_rising.png
+C5HAND_DIAG rising f399 visible true/true clip own/Rise hand.r (-1.340058, 0.257595, 16.83357) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_3_idle.png
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_3_idle_close.png
+C5HAND_DIAG hand_3_idle_close f497 visible true/true clip own/Idle hand.r (-1.307396, 0.346312, 16.79778) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+C5HAND 497 grab_slow
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_4_hold.png
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_4_hold_close.png
+C5HAND_DIAG hand_4_hold_close f529 visible true/true clip own/Hold hand.r (-1.136932, 0.168595, 17.13821) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+C5HAND 698 leg_yaw45
+C5HAND_FEET hand_6_leg_yaw45 960 530
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw45_game.png
+C5HAND_DIAG hand_6_leg_yaw45 f794 visible true/true clip own/Hold hand.r (0.305259, 0.157288, 15.8146) box (-0.042823, 0.016809, 16.00519)..(0.234642, 0.804939, 16.33929) scale (1.3, 1.3, 1.3)
+C5HAND_LEG hand_6_leg_yaw45 hero (0.0, 0.0, 16.0) leg (0.17469, 0.208, 15.6883) palm (0.333386, 0.195476, 15.76338) root (0.094661, 0.0, 16.17225) tocam (0.707107, 0.0, 0.707107) palm-side.tocam 0.94 palm-leg 0.176
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw45_close.png
+C5HAND_DIAG hand_6_leg_yaw45_close f796 visible true/true clip own/Hold hand.r (0.305719, 0.156246, 15.81447) box (-0.042363, 0.016809, 16.00505)..(0.235102, 0.804939, 16.33916) scale (1.3, 1.3, 1.3)
+C5HAND 965 leg_yaw0
+C5HAND_FEET hand_6_leg_yaw0 960 530
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw0_game.png
+C5HAND_DIAG hand_6_leg_yaw0 f1061 visible true/true clip own/Hold hand.r (-0.217161, 0.157288, 16.27482) box (-0.782243, 0.016809, 16.05905)..(-0.452803, 0.804939, 16.27666) scale (1.3, 1.3, 1.3)
+C5HAND_LEG hand_6_leg_yaw0 hero (0.0, 0.0, 16.0) leg (-0.129859, 0.208, 16.11478) palm (-0.160143, 0.195476, 16.28771) root (-0.617697, 0.0, 16.16601) tocam (0.0, 0.0, 1.0) palm-side.tocam 0.99 palm-leg 0.176
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw0_close.png
+C5HAND_DIAG hand_6_leg_yaw0_close f1063 visible true/true clip own/Hold hand.r (-0.216743, 0.156246, 16.27459) box (-0.781826, 0.016809, 16.05882)..(-0.452386, 0.804939, 16.27642) scale (1.3, 1.3, 1.3)
+C5HAND 1232 leg_yaw90
+C5HAND_FEET hand_6_leg_yaw90 960 530
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw90_game.png
+C5HAND_DIAG hand_6_leg_yaw90 f1328 visible true/true clip own/Hold hand.r (0.355086, 0.157288, 15.70787) box (0.31729, 0.016809, 15.95945)..(0.500193, 0.804939, 16.27813) scale (1.3, 1.3, 1.3)
+C5HAND_LEG hand_6_leg_yaw90 hero (0.0, 0.0, 16.0) leg (0.17469, 0.208, 15.6883) palm (0.346111, 0.195476, 15.65041) root (0.407939, 0.0, 16.11981) tocam (1.0, 0.0, -0.0) palm-side.tocam 0.98 palm-leg 0.176
+SHOT E:/doh_work/c5/c5hand/takes/t11/hand_6_leg_yaw90_close.png
+C5HAND_DIAG hand_6_leg_yaw90_close f1330 visible true/true clip own/Hold hand.r (0.355546, 0.156246, 15.70774) box (0.31775, 0.016809, 15.95931)..(0.500653, 0.804939, 16.278) scale (1.3, 1.3, 1.3)
+C5HAND 1494 end
