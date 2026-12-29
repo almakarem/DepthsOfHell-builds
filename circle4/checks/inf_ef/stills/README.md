@@ -93,3 +93,42 @@ The course is tier easy, so the skeleton paces at 0.75 x 2.0 = 1.5 m/s. It is ci
   - Both use ENV_NORMAL for circle 1 and ENV_SECOND for circle 2.
   - Before this stack, Infinite always used ENV_NORMAL. For circle 1 that is the same env.
 - **So the darkness is the general D3D12 look** (Forward+ exposure 2.5 and friends in data/render.json), for the renderer work. It isn't Infinite's own.
+
+## Status at the pause (12-29 22:45): AMSA back at the PC, every take of ours stopped
+
+### Game-repo branches, read back from origin
+| branch | sha | what it is |
+|---|---|---|
+| inf-allytint-ef | e1fb1adc0fa76549a75598ebd3e993bb43822a95 | b864f765 plus one commit. Grave Call's risen get an albedo-only grave-green cast, `GraveAlly.ALLY_TINT` (0.5, 1.0, 0.7), shaded by the room with no emission (next-build's emissive tint is removed). infinite_bodies checks that the ally isn't emissive or unshaded and that it wears the cast. |
+| inf-cbp-ef | 33d06ee197a9cb596eebdc3a9318477d31050792 | b864f765 plus a NetProbe preload in tests/coop_boss_phases_tests.gd. net_probe.gd has no class_name, so the file never parsed. |
+| inf-riftrocks-ef | not pushed | Prepared but not committed: bonus_stage.gd `_build_solids` puts plain `floor_tile_large` on course tops and keeps the `_rng.randf()` roll. Its commit waits on the `--seed=7` rift_c1 retake that confirms the clip. |
+
+### Runs: headless, own APPDATA under E:, c4guard and glock, BelowNormal
+`SE` counts `^SCRIPT ERROR` lines.
+
+| run | tree | ok/fail | SE | Lambda capture | end line |
+|---|---|---|---|---|---|
+| a_parse | e1fb1adc | 2/0 | 0 | 0 | ALL TESTS PASSED |
+| a_infinite_bodies | e1fb1adc | 17/0 | 0 | 0 | ALL TESTS PASSED (includes the two new ally checks) |
+| h_parse_cbp | 33d06ee1 | 2/0 | 0 | 0 | ALL TESTS PASSED |
+| t_tcg1 (third_circle_guardians) | 33d06ee1 | 43/0 | 0 | 0 | ALL TESTS PASSED |
+| t_tcg2 (third_circle_guardians) | 33d06ee1 | 43/0 | 0 | 1 | ALL TESTS PASSED |
+| h_extras_gp1 / gp2 (fourth_circle_extras) | b864f765 | 24/0, 24/0 | 0 | 0 | ALL TESTS PASSED |
+| h_extras_base | ef955360 | 23/1 | 0 | 0 | the same "scales tipped" FAIL: a crit-roll flake in base |
+
+- third_circle_guardians' one Lambda-capture line shows in 1 of 3 runs on our stack, at a different spot each time. Base had 0. It is a timing flake.
+- The Lambda-capture lines in fourth_circle_mobs, fourth_circle_hazards and fourth_circle_labels are at the same spots on plain ef955360, so they are base.
+
+### Crops in this folder
+- `*_crop.png`: 1:1 OpenGL | D3D12, for ally, bones, ossuary, deep_c1 to deep_c4, and the four lairs.
+- `*_sbs.jpg`: the full frames, half size.
+- `rift_c1_strip.jpg`, `rift_c3_strip.jpg`, `ossuary_strip.jpg`: the frame strips.
+- `story_vs_deep_c1_dx.jpg`, `story_vs_deep_c2_dx.jpg`: D3D12 story mode against Infinite.
+
+### Still pending, stopped at the pause; nothing held, no lock or ticket left
+- unlocked_gems on e1fb1adc. It is headless and waits for memory.
+- The ally+enemy crops on e1fb1adc, both renderers: 3-1 floor 12 `--ally`, and 1-1 floor 0 `--ally` with the floor's skeletons around the hero. Windowed, so they wait for word.
+- The rift_c1 `--seed=7` retake on both renderers (windowed). After it: the inf-riftrocks-ef commit, a parse, the rift groups (rift_stage, rift_sections, rift_portal), a retake after the fix, and the push.
+- coop_boss_phases on inf-cbp-ef (excl, the lowered gate), with host and guest logs grepped. It is headless; it waits for memory and AMSA's game.
+- The 3-1 bloom probe is dropped (the graphics thread fixed the cause). The D3D12 darkness is intended.
+- The rift platform skeletons don't glow: `PlatformMob.skeleton` sets no `tint()` or emission, so they needed no fix.
