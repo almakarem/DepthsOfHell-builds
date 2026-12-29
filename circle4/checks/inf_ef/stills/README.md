@@ -1,4 +1,4 @@
-# Infinite -ef stills (partial, 12-29): what the stack changed first
+# Infinite -ef stills (12-29): b864f765 at the game camera, OpenGL | D3D12
 
 **What the game code is.** It is b864f765's. The tree was inf-cbp-ef 33d06ee1, which is b864f765 plus the NetProbe preload in one test file. data/render.json was used as it is, and nothing was tuned.
 
@@ -57,4 +57,39 @@ The course is tier easy, so the skeleton paces at 0.75 x 2.0 = 1.5 m/s. It is ci
   - the telegraph fills are bright, flat orange-red cones and rings, and are the brightest thing on screen (the exposure-2.5 issue d3d12_recheck flagged).
   - A story-mode D3D12 still of each floor is queued, to tell Infinite's light from the general D3D12 look.
 
-Still to come: the four lairs, deep starts c3 and c4, and the story comparison.
+### deep_c3 / deep_c4: Infinite deep starts, circles 3 and 4 (3-1 look on floor 12, 4-1 look on floor 18)
+- **deep_c3 (The Sleet Fields):**
+  - **OpenGL:** rain, wet stone, a lying skeleton prop and a risen skeleton by the hero. All read.
+  - **D3D12:** the same three large white and yellow bloom blobs as on the ally board (one by the floor torch, one above the cauldron, one at the left wall). The hero and skeletons are dark. The blobs are being probed (see below).
+- **deep_c4 (The Gilded Gate):**
+  - Warm and readable on both renderers. D3D12 is darker away from the braziers.
+  - The four gilded hounds around the hero read on both renderers. No self-lit bodies.
+
+### lair_behemoth / lair_verrier / lair_olivier / lair_luvart: the four lairs at the game camera
+`--lair=fight` only stages a fight for Luvart (`InfiniteMode._lair_scenario`). For Behemoth and Verrier it kills the boss and shows the lair after the fight: the altar, the drops and the way on. Olivier comes from `inf_olivier --stage=fight`, a live fight.
+- **lair_behemoth** (kitchen):
+  - **OpenGL:** the beaten Behemoth lies to the left, under the red altar beam and drops.
+  - **D3D12:** the body is lost in the dark floor. The altar beam and the brazier read on both.
+  - The brazier fire is a prop flame, not a light on a character.
+- **lair_verrier** (court):
+  - **OpenGL:** a bright pale court with the rune circle.
+  - **D3D12:** much darker. The rune circle still reads, and the altar's red glow is the brightest thing in it.
+- **lair_olivier** (Counting House):
+  - On both renderers he and the hero fight mid-room, under his scales' chain telegraph.
+  - On D3D12 the telegraph's gold lines blow out a little.
+  - His halo is gold-shaded, not lit.
+- **lair_luvart** (chapel, phase 1):
+  - The rings-of-sound telegraph reads on both renderers.
+  - On D3D12 the hero (left, by the font) is nearly invisible.
+  - Luvart stands at the top edge of the frame, mid-cast.
+
+### story_vs_deep_c1_dx / story_vs_deep_c2_dx: D3D12 story mode against Infinite on the same floors
+- The story stills come from `--scenario=combat` on floor 0 (1-1) and floor 6 (2-1). That scenario stands in each floor's Guardian room, so it carries boss fight light and VFX. Infinite's deep starts stand in an ordinary room.
+- Mean frame brightness, HUD excluded: story 1-1 37 against Infinite 28; story 2-1 35 against Infinite 28.
+- Both are the same dark, purple D3D12 look.
+- **By the code, Infinite lights these floors exactly as story mode does:**
+  - Infinite calls `main._apply_env(main._circle_env(theme))` (infinite_mode.gd:302).
+  - Story's ordinary floors call `_apply_env(_circle_env(index))` (main.gd:1051-1052).
+  - Both use ENV_NORMAL for circle 1 and ENV_SECOND for circle 2.
+  - Before this stack, Infinite always used ENV_NORMAL. For circle 1 that is the same env.
+- **So the darkness is the general D3D12 look** (Forward+ exposure 2.5 and friends in data/render.json), for the renderer work. It isn't Infinite's own.
