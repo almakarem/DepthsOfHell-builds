@@ -1,0 +1,299 @@
+{
+ "id": "death_talk",
+ "lines": {
+  "voice_death_cantor_back": {
+   "take": 3,
+   "voice_id": "McrRijeeBy0xWwDPX9gB",
+   "model": "eleven_v3",
+   "sent_text": "[hushed] Back for the hymn? It never ended. Hush, and listen.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "cantor",
+   "folder": "raw",
+   "dur": 8.65
+  },
+  "voice_death_furies_back": {
+   "take": 2,
+   "voice_id": "h2RHO3CB6UubSMSb1Oh0",
+   "model": "eleven_v3",
+   "sent_text": "[angry] You again? I never stopped being angry. Not for a moment.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "furies",
+   "folder": "raw",
+   "dur": 4.99
+  },
+  "voice_death_furies_megaera_back": {
+   "take": 0,
+   "voice_id": "h2RHO3CB6UubSMSb1Oh0",
+   "model": "eleven_v3",
+   "sent_text": "[cold] [bitter] Back again? I remember every blow you struck. Every one.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "furies_megaera",
+   "folder": "raw",
+   "dur": 5.75
+  },
+  "voice_death_furies_tisiphone_back": {
+   "take": 0,
+   "voice_id": "h2RHO3CB6UubSMSb1Oh0",
+   "model": "eleven_v3",
+   "sent_text": "[low] [menacing] Your blood was paid once. It is owed again.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "furies_tisiphone",
+   "folder": "raw",
+   "dur": 4.13
+  },
+  "voice_death_gressil_back": {
+   "take": 1,
+   "voice_id": "AGPGJFMNBMA9qHWNlGmJ",
+   "model": "eleven_v3",
+   "sent_text": "[sweetly] [spitefully] Back from the wash? You came out no cleaner.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "gressil",
+   "folder": "raw",
+   "dur": 4.34
+  },
+  "voice_death_phlegyas_back": {
+   "take": 0,
+   "voice_id": "7z4jAZUfiRKvvg2klw8U",
+   "model": "eleven_v3",
+   "sent_text": "[grumbling] You again? I sank you once. The Styx has room for twice.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "phlegyas",
+   "folder": "raw",
+   "dur": 6.16
+  },
+  "voice_death_ragnar_back": {
+   "take": 2,
+   "voice_id": "YJPHo73PtQWfy4O1MX0q",
+   "model": "eleven_v3",
+   "sent_text": "[shouting] [gleeful] BACK? Good! I was not done with you!",
+   "voice_settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "ragnar",
+   "folder": "raw",
+   "dur": 3.45
+  },
+  "voice_death_wake_brawler": {
+   "take": 0,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Brawler hits whatever stands nearest, and you stood nearest. Pull him into his own kind next time.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.53
+  },
+  "voice_death_wake_cantor": {
+   "take": 4,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Cantor kept the beat and the hands kept time. Kill his singers, Ajvar, and he has to come up.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.63
+  },
+  "voice_death_wake_crossing_argenti": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Filippo Argenti climbed out of the mud and took you with him. Knock him off the skiff, Ajvar. The other souls will do the rest.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 8.86
+  },
+  "voice_death_wake_crossing_climber": {
+   "take": 5,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The drowned climbed aboard and dragged you over the side. Keep them off the skiff, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 5.46
+  },
+  "voice_death_wake_drowning_soul": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "A Drowning Soul? It never fights, Ajvar. It only reached up, and somehow you went down.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 8.07
+  },
+  "voice_death_wake_furies": {
+   "take": 4,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Alecto. Strike one sister and the other two answer for her. Spread your blows, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.55
+  },
+  "voice_death_wake_furies_megaera": {
+   "take": 5,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Megaera's whip, and one more grudge for her to keep. She forgets nothing, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.16
+  },
+  "voice_death_wake_furies_tisiphone": {
+   "take": 0,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Tisiphone's sickle. She hunts whoever has killed, and you have killed a great deal down here.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.82
+  },
+  "voice_death_wake_gnasher": {
+   "take": 1,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Gnasher bit and would not let go. Dash when it lands on you, Ajvar, and shake it off.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.26
+  },
+  "voice_death_wake_gressil": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Gressil fouled every spring and left you nothing to wash in. Keep one clean, Ajvar, and throw it in his face.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.84
+  },
+  "voice_death_wake_mire_hound": {
+   "take": 4,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The first Mire Hound called the pack and you met them in the open. Find a narrow place, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.61
+  },
+  "voice_death_wake_mire_leech": {
+   "take": 3,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Mire Leech drank its fill of you. Step aside when it lunges, Ajvar. It only knows straight lines.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 8.49
+  },
+  "voice_death_wake_mud_imp": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "A Mud Imp threw the marsh at you until you stopped getting up. Close in, Ajvar. It is soft.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.69
+  },
+  "voice_death_wake_phlegyas": {
+   "take": 3,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Phlegyas rammed you down the lane his fires lit. Watch the fires, Ajvar. They show where the skiff comes.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.31
+  },
+  "voice_death_wake_ragnar": {
+   "take": 0,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "Ragnar's Rage filled and he never slowed. Back off and let him cool, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 5.88
+  },
+  "voice_death_wake_sullen_cantor": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "A Sullen Cantor sang, and the hands rose to the hymn. Strike it before the last note.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.0
+  },
+  "voice_death_wake_sullen_drowned": {
+   "take": 0,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Sullen Drowned came up under you and took you down with it. Watch for the bubbles, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 7.13
+  },
+  "voice_death_wake_washer": {
+   "take": 4,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Washer wrapped you in her shroud. Wash in a clean pool before the Stain fills, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.82
+  },
+  "voice_death_wake_wrath_knight": {
+   "take": 2,
+   "voice_id": "PzbOnG7KhDcFjF26UQHP",
+   "model": "eleven_v3",
+   "sent_text": "The Wrath Knight glowed white and you kept hitting him. Stop before he boils over, Ajvar.",
+   "voice_settings": null,
+   "voice_fx": null,
+   "folder": "final",
+   "dur": 6.27
+  },
+  "voice_death_washer_back": {
+   "take": 0,
+   "voice_id": "xigNur4FcFjFtIpNCAx4",
+   "model": "eleven_v3",
+   "sent_text": "[weary] [scolding] Back, and dirtier than you left. I'll scrub you again.",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "voice_fx": "washer",
+   "folder": "raw",
+   "dur": 4.78
+  }
+ }
+}
