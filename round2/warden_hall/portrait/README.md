@@ -8,3 +8,7 @@ The Warden's dialog portrait (assets/ui/portraits/warden_{mouth0,mouth1,mouth2,b
 - Talk frames (both versions): the dialog cycles mouth0/1/2 while he speaks and shows blink when he blinks. His helm has no mouth, so his eyes glow through the slit: dim on mouth0, brighter on mouth1 and mouth2, dark on blink. Pixel-aligned, so nothing jumps between frames.
 
 Made with Blender 5.3 and Python (PIL/OpenCV). No image AI was used.
+
+## Picked: B (in the game on warden-hall-fixes 232e9302)
+
+- `hall_talk_B_d3d12_line0.png`, `hall_talk_B_d3d12_line1.png`: the Summoning Hall talk after the win with the new portrait. D3D12 Forward+, graphics cinematic, 1280x720, windowed on a hidden desktop. Scenario: `--scenario=warden_fight --phase=4 --bar=2 --zoom=8 --seq=event.win_hall:6.0`, the same win_hall step fin_b2 used.
