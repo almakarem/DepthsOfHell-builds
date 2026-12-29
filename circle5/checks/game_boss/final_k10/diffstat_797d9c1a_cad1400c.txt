@@ -1,0 +1,6 @@
+Since the co-op proof (k7c on 797d9c1a = edit 8150d629~1) to cad1400c's content (edit d21646e2): a08c8df3, c24d4187, fbb8db34, d21646e2
+ scripts/enemies/gressil_fx.gd | 112 +++++++++++++++++----------
+ scripts/world/mire_fight.gd   | 175 ++++++++++++++++++++++++++++++++++--------
+ tests/c5_gressil_tests.gd     |  26 ++++++-
+ tools/gressil_takes.gd        |  49 ++++++++++--
+ 4 files changed, 285 insertions(+), 77 deletions(-)

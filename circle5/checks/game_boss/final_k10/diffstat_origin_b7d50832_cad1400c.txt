@@ -1,0 +1,14 @@
+ MERGE_NOTES.md                                     |   2 +
+ .../characters/guardians/gressil/gressil_clips.glb | Bin 2879196 -> 2879032 bytes
+ data/gems.json                                     |   2 +-
+ scripts/enemies/gressil.gd                         |  26 ++
+ scripts/enemies/gressil_fx.gd                      | 247 ++++++++++--
+ scripts/main.gd                                    |  10 +-
+ scripts/world/brazier.gd                           |  10 +-
+ scripts/world/dungeon_builder.gd                   |   5 +-
+ scripts/world/dungeon_generator.gd                 |   6 +-
+ scripts/world/gressil_spring.gd                    |   7 +-
+ scripts/world/mire_fight.gd                        | 233 ++++++++++-
+ tests/c5_gressil_tests.gd                          | 146 ++++++-
+ tools/gressil_takes.gd                             | 424 ++++++++++++++++++++-
+ 13 files changed, 1041 insertions(+), 77 deletions(-)
