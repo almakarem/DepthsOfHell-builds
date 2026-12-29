@@ -1,0 +1,23 @@
+C5HAND mud cells 153
+C5HAND camera size 22.00, mud spot (0.0, 0.0, 16.0), mud skin y 0.0, ground mud
+C5HAND 131 hands_at_beside
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_1_grab_beside.png
+C5HAND 377 rise_slow
+C5HAND_DIAG rise_start f377 visible true/true clip own/Rise hand.r (-1.466551, -0.486519, 16.92861) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_2_rising.png
+C5HAND_DIAG rising f399 visible true/true clip own/Rise hand.r (-1.340058, 0.257595, 16.83357) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_3_idle.png
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_3_idle_close.png
+C5HAND_DIAG hand_3_idle_close f497 visible true/true clip own/Idle hand.r (-1.307396, 0.346312, 16.79778) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+C5HAND 497 grab_slow
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_4_hold.png
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_4_hold_close.png
+C5HAND_DIAG hand_4_hold_close f529 visible true/true clip own/Hold hand.r (-1.113955, 0.287477, 16.67841) box (-1.482593, 0.016809, 16.61227)..(-1.205854, 0.804939, 16.94647) scale (1.3, 1.3, 1.3)
+C5HAND 662 leg
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_6_leg_game.png
+C5HAND_DIAG leg f747 visible true/true clip own/Hold hand.r (0.085982, 0.290078, 16.02051) box (0.144722, 0.016809, 16.00271)..(0.424384, 0.804939, 16.33646) scale (1.3, 1.3, 1.3)
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_6_leg_close.png
+C5HAND_DIAG hand_6_leg_close f748 visible true/true clip own/Hold hand.r (0.084697, 0.287477, 16.01702) box (0.144722, 0.016809, 16.00271)..(0.424384, 0.804939, 16.33646) scale (1.3, 1.3, 1.3)
+C5HAND 905 hands_at_hero
+SHOT E:/doh_work/c5/c5hand/takes/t5/hand_5_grab_hero.png
+C5HAND 1166 end
