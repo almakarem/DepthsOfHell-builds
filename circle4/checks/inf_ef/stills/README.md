@@ -137,8 +137,11 @@ The course is tier easy, so the skeleton paces at 0.75 x 2.0 = 1.5 m/s. It is ci
 | run | tree | ok/fail | ^SCRIPT ERROR | Lambda capture | end line |
 |---|---|---|---|---|---|
 | u_unlocked_gems | e1fb1adc (inf-allytint-ef) | 20/0 | 0 | 0 | ALL TESTS PASSED |
-| coop_boss_phases (stepsH2, excl) | 33d06ee1 (inf-cbp-ef) | not run yet | | | |
+| h_coop_boss_phases (stepsH2, excl, 12-30 11:54) | 33d06ee1 (inf-cbp-ef) | 56/1 | host 0, guest p_bob 0 | 0 | FAILED: 1 |
 
-- coop_boss_phases is still waiting on co-op's lowered gate: commit under 70% with both slots free for 30 s.
-  - Commit has stayed at 79-99% since 23:18 while AMSA's game and the c5 jobs ran, so the run hasn't started. The gate stays as it is.
-  - The waiter is still up (E:/doh_work/inf_nb/stepsH2.sh) and holds nothing. Once the gate opens it runs, then appends host and guest counts to E:/doh_work/inf_nb/results_gp_h.txt.
+- **coop_boss_phases now parses and runs.** It ran once, at 12-30 11:54-11:56, under co-op's lowered gate (peak commit 73%).
+  - The host log and the guest's own log (net_tests/xdg_p_bob/.../logs/godot.log) both have 0 `^SCRIPT ERROR`, 0 `ERROR:` and 0 Lambda capture.
+  - The guest's directory is xdg_p_bob, not xdg_c_*. So stepsH2's own guest grep found nothing, and the guest log was counted by hand.
+- **The one FAIL:** "her shield broken: the threads glow (3 lit): Bob's luvart shows it within 1 s (never)".
+  - After `Luvart.open_window(8.0)`, the host's own signature shows no lit threads either (`...|000` on both). So this is not a sync miss between host and guest: the test's step doesn't light the threads on the host.
+  - This test came in with inf-luvart 412d6c19. It never parsed before 33d06ee1, so this is its first run anywhere, and ef955360 has no such file to compare against. Its expectation hasn't been checked against the code yet.
