@@ -145,3 +145,29 @@ The course is tier easy, so the skeleton paces at 0.75 x 2.0 = 1.5 m/s. It is ci
 - **The one FAIL:** "her shield broken: the threads glow (3 lit): Bob's luvart shows it within 1 s (never)".
   - After `Luvart.open_window(8.0)`, the host's own signature shows no lit threads either (`...|000` on both). So this is not a sync miss between host and guest: the test's step doesn't light the threads on the host.
   - This test came in with inf-luvart 412d6c19. It never parsed before 33d06ee1, so this is its first run anywhere, and ef955360 has no such file to compare against. Its expectation hasn't been checked against the code yet.
+
+### inf-cbp2-ef: the coop_boss_phases FAIL fixed (12-30)
+**inf-cbp2-ef = 7e5f38ddf9ada5875efe959bf3b14c130b41f93e**, on 33d06ee1 (pushed, read back).
+
+**The cause** was a game-code bug from inf-luvart 412d6c19, not the test. A guest's `Luvart._coop_window` (scripts/enemies/luvart.gd) set the window and the ghost look, but never opened the threads. So `coop_visual`'s lit count stayed 0 on a guest, and a guest never saw the threads glow.
+
+**The fix:** `_coop_window` now opens and closes the tethers the way the host's `open_window` and `close_window` do:
+- on open: `t.open(rule("tether_cap", 0.03) * health.max_hp)`;
+- on close: `t.close()`.
+
+A thread severed for good stays gone: `_coop_settle` runs before the window, and `open()` returns early when `_gone`.
+
+| run (headless, gates unchanged) | tree | ok/fail | ^SCRIPT ERROR | Lambda capture | end line |
+|---|---|---|---|---|---|
+| x_parse | 7e5f38dd | 2/0 | 0 | 0 | ALL TESTS PASSED |
+| x_coop_boss_phases (excl, lowered gate) | 7e5f38dd | 57/0 | host 0, guest p_bob 0 | 0 | ALL TESTS PASSED |
+| x_infinite_olivier | 7e5f38dd | 36/0 | 0 | 0 | ALL TESTS PASSED |
+| x_infinite_luvart | 7e5f38dd | 57/0 | 0 | 0 | ALL TESTS PASSED |
+
+**The guest's log** is at E:/doh_work/inf_nb/appdata/Godot/app_userdata/Depths of Hell/net_tests/xdg_p_bob/Godot/app_userdata/Depths of Hell/logs/godot.log. That is under the worker's own APPDATA, not the project folder.
+- It holds only Godot's 73-byte header line. The guest copy's file log never gets past it before the copy quits.
+- So the guest's 0 can't be fully relied on.
+- The guest's crash trail (crash/trail.log) is clean and ends in "Quit".
+- The test's own check ("Bob's log has no script errors") reads that same file.
+
+Still pending: the windowed takes (ally+enemy crops, the rift_c1 `--seed=7` retake) and then inf-riftrocks-ef. The riftrocks change is saved as E:/doh_work/inf_nb_stills/riftrocks.patch.
