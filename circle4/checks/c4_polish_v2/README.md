@@ -163,3 +163,14 @@ fall back to music_floors. No audio generated.
 - Stills of every changed clip's extreme frames (~450 px on the upper body), with block f20-26 / f44-52, combo f43 / f48 /
   f66 / f97 / f128, hit f0-12 every frame, Usury's swipe f30-65.
 - The B | C | A joint sheets, every frame.
+
+## Usury (a) scroll wrist total twist and (b) 29 deg rest deviation: decision 2027-01-01
+
+Both were our own 12-23 arm-audit items. They were not part of AMSA's rejection, which named only the Knight's idle arm and Usury's contract armpit.
+- ub1-ub3 fixed them in part.
+- uf1 leaves them as shipped.
+- At the game camera (zoom 22, about 2 cm/px at 1080p):
+  - (b) moves the fingertips 0.6-1.3 cm, under 1 px, and steady.
+  - (a) is the scroll's held roll on a wrist 2-3 px wide.
+  - The swipe f29-34 scroll flick differs from ub3's retime by about 2 px on one frame, inside the strike.
+- Decision: uf1 stands, by AMSA's bar ("really good, not perfect"). The coordinator will confirm it on the full-size crops.
