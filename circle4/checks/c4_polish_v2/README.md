@@ -80,6 +80,80 @@ Complete (12-26 07:05Z, every 60 fps frame, vs shipped; every script rc 0):
   gates/ub3/sum_src_holds1-2/ (with md5.txt, the run_order lines and the exact commands in NOTE.txt), so the gate_diff /
   sum_diff verdict traces back to the real runs.
 
+### Usury uf1 (01-01): the two fixes only, installed on c4-polish-nb
+The coordinator narrowed her redo to two fixes, rig r1 (the armpit gusset) and death's left arm, both on her SHIPPED clips.
+The contract keys, the wrist dev/twist and the hinge passes of ub1-ub3 are left out.
+- uf1 = the shipped clips with one arm pass, c4fix out:l:death. Its profile is ub2/ub3's to the line: 0 to f80, eased to 41 deg
+  by f101 and held to f156, steps <= 2.93 deg/frame. clip_diff vs shipped: 11 clips SAME; death changes only shoulder.l,
+  deltoid.l, pit.l, upperarm.l and upperarm_tw.l.
+- Gates vs shipped, every 60 fps frame, every script rc 0: gate_diff PASS (0 new/worse, the 2268 shipped frame-rule fails
+  below untouched); sum_diff PASS (death limb 62 -> 0 frames, worst 2.9 -> 0.0 cm; death hand.l peak 7.6 -> 10.0 cm/frame at
+  f95, where the turn eases in, as in ub3); clip_diff PASS; arm_r>trunk and arm_l>trunk no worse than shipped on all 12 clips.
+- Scroll gate (the Knight's macegate on her scroll): shipped and uf1 are identical. Nothing comes within 25 cm of her head,
+  shoulders or face. The only face cover at the game camera is contract from her right side (270): 31.3% at f27
+  (f22-33, 51-60, 62), the shipped clip's own.
+- Rig r1: rig_same --targets 0 PASS (489 vertices added inside the underarm box, 0 shipped places missing). It still has 2
+  primitives with 0 blend-shape targets (shipped: 2 / 0). The gusset adds no primitive, so no primitive lacks a target.
+  surfcheck: 0 fails over the tree's 183 character glbs (hers prims=2 surfaces=2).
+  Import log: 0 blend-shape lines, 0 ERROR lines.
+- Files: E:/doh_work/c4_polish/uf1/c.glb, r1/madame_usury_tripo.glb, gates/uf1/, gates/mg_uf1/, mgcmp/table_us_uf1.txt.
+- Not measured by any gate: the gusset closing the gap itself. That waits for the armpit crops (render clearance).
+
+### Usury: the 2268 shipped frame-rule fails at the game camera
+These are the lines gate_diff reads as failing in shipped and uf1 alike. The counts are summed frames: contract, foreclose and
+hands each fail several rules at once, so a frame can count more than once.
+
+Game camera: iso orthographic, pitch -38, ortho size 17-25 at 1080p (the dungeon's 22). That is about 2 cm per pixel (1.6-2.3):
+her hand is ~5 px long, her wrist 2-3 px wide, her shoulder 4-6 px. A fault must move or bend something by more than ~2-4 cm,
+or hold for long, to show at all.
+
+Numbers: arm_b's per-frame csv of the shipped clips (gates/ship_us/ab/frames), read by E:/doh_work/c4_polish/vis/vis.py
+(out: vis/vis_ship_us.txt). "Hand swing" = how far the middle of the hand moves in one frame because of the az step alone:
+0.34 m x sin(flex) x 2 sin(step/2).
+
+**Visible at the game camera: none.** The nearest to it are swipe f32-35 and contract f77 (below), at ~2 px in one frame.
+
+Death az jumps (the ones asked about): not visible.
+- Left arm, f35-36 and f40, worst 111 deg. The elbow is straight there: flex 0.2-0.6 deg over f35-40. az is the direction
+  the elbow bends, and on a straight arm it has no meaning. It swings -7 -> -135 -> +9 deg over f33-41 while the forearm
+  stays on the upper arm's line: hand swing 0.2-0.3 cm per frame, about 0.1 px.
+- Right arm, f36 and f42-43, worst 38 deg. The same: flex 0.7-1.2 deg, hand swing 0.3-0.4 cm per frame.
+- Both happen while she is falling (the collapse, f30-45). What moves on screen there is her whole body, not the elbow.
+
+Death r wrist dev, f0-18 and f45-91, worst 31 (limit 25): not visible.
+- Her hand's rest pose already sits 29 deg off the forearm's line, in every clip (rig baseline). So the fail is 2-6 deg past
+  the limit, held steady. The worst is f12-15 (-31), then +25..+26 once she lies still (f45-91).
+- 6.3 deg on a 12 cm hand moves the fingertips 1.3 cm: under 1 px. There is no pop: the dev changes sign once, over f18-44,
+  while she falls.
+
+The rest, all not visible at the game camera:
+- **r wrist dev, every clip (worst 28-29, limit 25, on most frames).** The same rig baseline (rest 29 deg): 3-4 deg past the
+  limit, fingertips 0.6-0.8 cm off, under 1 px. Steady, not a pop.
+- **r wrist joint (the twist at the wrist skin; limit 30), held clips.** bolts f35-110 (71), contract f9-68,74-182 (97),
+  foreclose f4-56,59-114 (94), hands f3-141 (89), hit f2-40 (71), hold f0-144 (74), roar f25-121 (87), run f0-27 (42),
+  swipe f2-30,32-65 (90).
+  - Her right hand holds the scroll, and the whole forearm roll sits at the wrist instead of along the forearm skin (the
+    shipped skin; ub1-ub3's tw pass moved it).
+  - What it can show is a twist or pinch of the wrist skin a few cm long, on a wrist 2-3 px wide: close-up only.
+  - The hand and the scroll are where the clip puts them either way.
+- **r wrist total (the hand's roll vs the lower arm; limit 85), held clips.** contract f18-63,82-85,135-155 (97), foreclose
+  f61-67,77-94 (94), hands f52-58 (89), roar f54-56,92-102 (87), swipe f27-28 (90). This is 2-12 deg past the limit: the
+  scroll's turn in the clip, not a bent joint. It reads as the scroll held turned, not as a broken wrist.
+- **bolts l inverted(a) az, f26-34 (az 91-94, limit 90, at flex 111-113).** The left elbow is bent 1-4 deg past straight-out
+  to the side, not backward. Not visible.
+- **contract l az jump, f77 (179) and f134-135 (45, 39).** Flex is 0-2 deg (straight arm): hand swing 3.5 cm at f77 (~2 px,
+  one frame, at the slam) and 0.7 cm at f134-135.
+- **hands l az jump, f47-48 (35, 58).** Flex 1 deg: hand swing 0.4-0.7 cm.
+- **swipe l az jump, f32 (32, flex 11): hand swing 3.7 cm; swipe r az jump, f33-35 (38/34/32, flex 7-8): 3.1 / 2.5 / 2.4 cm.**
+  These are the largest, about 1.5-2 px in a frame. They sit inside the swipe's strike (the flick at f32, which also has the
+  shipped flipscan SNAP), where her hands already move 17-19 cm a frame (hand.l 17.3 at f30, hand.r 19.2 at f32), so the one-frame swing
+  is lost in the strike's own motion.
+  - If anything of hers shows at the game camera it would be here. It is the shipped clip, unchanged in uf1.
+  - ub3's rtime/hinge passes had fixed it, but those passes are out of scope now.
+- Outside the 2268 (flipscan, not a frame rule): swipe r SNAP at f32, the scroll hand turning 48.7 deg in one frame
+  (the scroll 46.0 deg). It is the strike's flick, at the same frame as the fastest hand. At ~2 cm/px it may read as the
+  scroll flicking (direction not checked here). It is the shipped clip, and it stays so in uf1.
+
 ## Music
 music_circle_4 and music_olivier_1-3 (the files the release already has) are on the branch, so Circle 4 and Olivier no longer
 fall back to music_floors. No audio generated.
